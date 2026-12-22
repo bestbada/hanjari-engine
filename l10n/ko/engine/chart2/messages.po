@@ -16,11 +16,77 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1559488541.000000\n"
 
+#. HCEG9
+#: chart2/inc/strings.hrc:25
+msgctxt "STR_DLG_SMOOTH_LINE_PROPERTIES"
+msgid "Smooth Lines"
+msgstr "부드러운 선"
+
 #. LcVWV
 #: chart2/inc/strings.hrc:27
 msgctxt "STR_DLG_REMOVE_DATA_TABLE"
 msgid "This chart currently contains an internal data table. Do you want to proceed, deleting the internal data table, and set a new data range?"
-msgstr "이 차트에는 내부 데이터 표가 포함되어 있습니다. 내부 데이터 표를 삭제하고, 새 데이터 범위를 설정하겠습니까?"
+msgstr "이 차트에는 내부 데이터 표가 포함되어 있습니다. 내부 데이터 표를 삭제하고, 새 데이터 범위를 설정하시겠습니까?"
+
+#. FE87Y
+#: chart2/inc/strings.hrc:39
+msgctxt "STR_OBJECT_GRIDS"
+msgid "Grids"
+msgstr "격자선"
+
+#. zyanU
+#: chart2/inc/strings.hrc:40
+msgctxt "STR_OBJECT_GRID"
+msgid "Grid"
+msgstr "격자선"
+
+#. pEwe5
+#: chart2/inc/strings.hrc:41
+msgctxt "STR_OBJECT_GRID_MAJOR_X"
+msgid "X Axis Major Grid"
+msgstr "X 축 주 격자선"
+
+#. ETsPn
+#: chart2/inc/strings.hrc:42
+msgctxt "STR_OBJECT_GRID_MAJOR_Y"
+msgid "Y Axis Major Grid"
+msgstr "Y 축 주 격자선"
+
+#. SonFW
+#: chart2/inc/strings.hrc:43
+msgctxt "STR_OBJECT_GRID_MAJOR_Z"
+msgid "Z Axis Major Grid"
+msgstr "Z 축 주 격자선"
+
+#. sBgvb
+#: chart2/inc/strings.hrc:44
+msgctxt "STR_OBJECT_GRID_MINOR_X"
+msgid "X Axis Minor Grid"
+msgstr "X 축 보조 격자선"
+
+#. 3YcEK
+#: chart2/inc/strings.hrc:45
+msgctxt "STR_OBJECT_GRID_MINOR_Y"
+msgid "Y Axis Minor Grid"
+msgstr "Y 축 보조 격자선"
+
+#. hkZQA
+#: chart2/inc/strings.hrc:46
+msgctxt "STR_OBJECT_GRID_MINOR_Z"
+msgid "Z Axis Minor Grid"
+msgstr "Z 축 보조 격자선"
+
+#. ESVL6
+#: chart2/inc/strings.hrc:66
+msgctxt "STR_OBJECT_CURVE_WITH_PARAMETERS"
+msgid "Trend line %FORMULA with accuracy R² = %RSQUARED"
+msgstr "정확도가 R² = %RSQUARED인 추세선 %FORMULA"
+
+#. DrVz3
+#: chart2/inc/strings.hrc:67
+msgctxt "STR_OBJECT_MOVING_AVERAGE_WITH_PARAMETERS"
+msgid "Moving average trend line with period = %PERIOD"
+msgstr "기간이 %PERIOD인 이동 평균 추세선"
 
 #. GB96x
 #: chart2/inc/strings.hrc:85
@@ -28,11 +94,125 @@ msgctxt "STR_STATUS_OBJECT_MARKED"
 msgid "Selection: %OBJECTNAME"
 msgstr "선택: %OBJECTNAME"
 
+#. VVB54
+#: chart2/inc/strings.hrc:88
+msgctxt "STR_OBJECT_FOR_ALL_SERIES"
+msgid "%OBJECTNAME for all Data Series"
+msgstr "모든 데이터 계열을 위한 %OBJECTNAME"
+
 #. Y7hDD
 #: chart2/inc/strings.hrc:93
 msgctxt "STR_ACTION_TOGGLE_LEGEND"
 msgid "Legend on/off"
-msgstr "범례 적용/적용 안 함"
+msgstr "범례 켜기/끄기"
+
+#. fnfBr
+#: chart2/inc/strings.hrc:94
+msgctxt "STR_ACTION_TOGGLE_GRID_HORZ"
+msgid "Horizontal grid major/major&minor/off"
+msgstr "가로 격자선 주/주 및 보조/끄기"
+
+#. jZDDr
+#: chart2/inc/strings.hrc:95
+msgctxt "STR_ACTION_TOGGLE_GRID_VERTICAL"
+msgid "Vertical grid major/major&minor/off"
+msgstr "세로 격자선 주/주 및 보조/끄기"
+
+#. ozAB8
+#: chart2/inc/strings.hrc:103
+msgctxt "STR_DATA_ROLE_X"
+msgid "X-Values"
+msgstr "X 값"
+
+#. FgGiW
+#: chart2/inc/strings.hrc:104
+msgctxt "STR_DATA_ROLE_Y"
+msgid "Y-Values"
+msgstr "Y 값"
+
+#. pMGL4
+#: chart2/inc/strings.hrc:106
+msgctxt "STR_DATA_ROLE_X_ERROR"
+msgid "X-Error-Bars"
+msgstr "X 오차 막대"
+
+#. c9oCh
+#: chart2/inc/strings.hrc:107
+msgctxt "STR_DATA_ROLE_X_ERROR_POSITIVE"
+msgid "Positive X-Error-Bars"
+msgstr "양수 X 오차 막대"
+
+#. uTsVM
+#: chart2/inc/strings.hrc:108
+msgctxt "STR_DATA_ROLE_X_ERROR_NEGATIVE"
+msgid "Negative X-Error-Bars"
+msgstr "음수 X 오차 막대"
+
+#. RZaBP
+#: chart2/inc/strings.hrc:109
+msgctxt "STR_DATA_ROLE_Y_ERROR"
+msgid "Y-Error-Bars"
+msgstr "Y 오차 막대"
+
+#. ZFFKK
+#: chart2/inc/strings.hrc:110
+msgctxt "STR_DATA_ROLE_Y_ERROR_POSITIVE"
+msgid "Positive Y-Error-Bars"
+msgstr "양수 Y 오차 막대"
+
+#. pZ3af
+#: chart2/inc/strings.hrc:111
+msgctxt "STR_DATA_ROLE_Y_ERROR_NEGATIVE"
+msgid "Negative Y-Error-Bars"
+msgstr "음수 Y 오차 막대"
+
+#. SD2nd
+#: chart2/inc/strings.hrc:112
+msgctxt "STR_DATA_ROLE_FIRST"
+msgid "Open Values"
+msgstr "시가"
+
+#. fySNC
+#: chart2/inc/strings.hrc:113
+msgctxt "STR_DATA_ROLE_LAST"
+msgid "Close Values"
+msgstr "종가"
+
+#. j5tve
+#: chart2/inc/strings.hrc:114
+msgctxt "STR_DATA_ROLE_MIN"
+msgid "Low Values"
+msgstr "저가"
+
+#. kr9Ta
+#: chart2/inc/strings.hrc:115
+msgctxt "STR_DATA_ROLE_MAX"
+msgid "High Values"
+msgstr "고가"
+
+#. yL7QE
+#: chart2/inc/strings.hrc:117
+msgctxt "STR_DATA_UNNAMED_SERIES"
+msgid "Series"
+msgstr "계열"
+
+#. EgbkL
+#: chart2/inc/strings.hrc:118
+msgctxt "STR_DATA_UNNAMED_SERIES_WITH_INDEX"
+msgid "Series%NUMBER"
+msgstr "계열%NUMBER"
+
+#. E2YZH
+#: chart2/inc/strings.hrc:119
+msgctxt "STR_DATA_SELECT_RANGE_FOR_SERIES"
+msgid "Select Range for %VALUETYPE of %SERIESNAME"
+msgstr "%SERIESNAME의 %VALUETYPE 범위 선택"
+
+#. GtGu4
+#: chart2/inc/strings.hrc:126
+msgctxt "STR_PROPERTY_ROLE_FILLCOLOR"
+msgid "Fill Color"
+msgstr "채우기 색"
 
 #. KSB4c
 #: chart2/inc/strings.hrc:128
@@ -40,11 +220,77 @@ msgctxt "STR_DATA_TABLE"
 msgid "Data Table"
 msgstr "데이터 표"
 
+#. nD8ay
+#: chart2/inc/strings.hrc:132
+msgctxt "STR_REGRESSION_LOG"
+msgid "Logarithmic"
+msgstr "로그"
+
+#. HqBJV
+#: chart2/inc/strings.hrc:134
+msgctxt "STR_REGRESSION_POWER"
+msgid "Power"
+msgstr "거듭제곱"
+
+#. C8FVd
+#: chart2/inc/strings.hrc:139
+msgctxt "STR_TYPE_COLUMN"
+msgid "Column"
+msgstr "세로 막대"
+
 #. KkcWA
 #: chart2/inc/strings.hrc:143
 msgctxt "STR_TYPE_PIE"
 msgid "Of-Pie"
 msgstr "원형 대 원형/막대"
+
+#. ABjEg
+#: chart2/inc/strings.hrc:155
+msgctxt "STR_TYPE_COMBI_COLUMN_LINE"
+msgid "Column and Line"
+msgstr "세로 막대와 선"
+
+#. nVKfC
+#: chart2/inc/strings.hrc:156
+msgctxt "STR_LINE_COLUMN"
+msgid "Columns and Lines"
+msgstr "세로 막대와 선"
+
+#. QkQSa
+#: chart2/inc/strings.hrc:157
+msgctxt "STR_LINE_STACKEDCOLUMN"
+msgid "Stacked Columns and Lines"
+msgstr "누적 세로 막대와 선"
+
+#. HGKEx
+#: chart2/inc/strings.hrc:158
+msgctxt "STR_TYPE_NET"
+msgid "Net"
+msgstr "방사형"
+
+#. wqtzw
+#: chart2/inc/strings.hrc:166
+msgctxt "STR_PERCENT"
+msgid "Percent Stacked"
+msgstr "100% 누적"
+
+#. EBJjR
+#: chart2/inc/strings.hrc:174
+msgctxt "STR_BAD_LOGARITHM"
+msgid "The logarithmic scale requires positive numbers. Check your input."
+msgstr "로그 배율에는 양수를 입력해야 합니다. 입력 내용을 확인하십시오."
+
+#. K8BCB
+#: chart2/inc/strings.hrc:175
+msgctxt "STR_MIN_GREATER_MAX"
+msgid "The minimum must be lower than the maximum. Check your input."
+msgstr "최솟값은 반드시 최댓값보다 작아야 합니다. 입력 내용을 확인하십시오."
+
+#. VVVyQ
+#: chart2/uiconfig/ui/3dviewdialog.ui:8
+msgctxt "3dviewdialog|3DViewDialog"
+msgid "3D View"
+msgstr "3D 보기"
 
 #. DWGVf
 #: chart2/uiconfig/ui/chartcolorpalettepopup.ui:46
@@ -64,11 +310,35 @@ msgctxt "chartdatadialog|ChartDataDialog"
 msgid "Data Table"
 msgstr "데이터 표"
 
+#. DDsFz
+#: chart2/uiconfig/ui/chartdatadialog.ui:89
+msgctxt "chartdatadialog|InsertColumn"
+msgid "Insert Series"
+msgstr "계열 삽입"
+
+#. KuFy7
+#: chart2/uiconfig/ui/chartdatadialog.ui:106
+msgctxt "chartdatadialog|InsertTextColumn"
+msgid "Insert Text Column"
+msgstr "텍스트 열 삽입"
+
+#. MUkk3
+#: chart2/uiconfig/ui/chartdatadialog.ui:167
+msgctxt "chartdatadialog|MoveLeftColumn"
+msgid "Move Series Left"
+msgstr "계열 왼쪽으로 이동"
+
 #. V7UUB
 #: chart2/uiconfig/ui/chartdatadialog.ui:172
 msgctxt "chartdatadialog|extended_tip|MoveLeftColumn"
 msgid "Switches the current column with its neighbor at the left."
 msgstr "현재 열을 왼쪽에 있는 열과 바꿉니다."
+
+#. DfxQy
+#: chart2/uiconfig/ui/chartdatadialog.ui:184
+msgctxt "chartdatadialog|MoveRightColumn"
+msgid "Move Series Right"
+msgstr "계열 오른쪽으로 이동"
 
 #. DnZTt
 #: chart2/uiconfig/ui/chartdatadialog.ui:206
@@ -117,6 +387,12 @@ msgstr "계열 이름(_S)"
 msgctxt "dlg_DataLabel|extended_tip|CB_DATA_SERIES_NAME"
 msgid "Shows the data series name in the label."
 msgstr "레이블에 데이터 계열 이름을 표시합니다."
+
+#. CAtwB
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:387
+msgctxt "dlg_DataLabel|liststoreSEPARATOR"
+msgid "Period"
+msgstr "마침표"
 
 #. oEFpN
 #: chart2/uiconfig/ui/dlg_DataLabel.ui:406
@@ -178,6 +454,60 @@ msgctxt "dlg_InsertDataTable|dataTablePropertiesLabel"
 msgid "Data Table Properties"
 msgstr "데이터 표 속성"
 
+#. fkUNn
+#: chart2/uiconfig/ui/dlg_InsertErrorBars.ui:215
+msgctxt "dlg_InsertErrorBars|liststoreFUNCTION"
+msgid "Standard Error"
+msgstr "표준 오차"
+
+#. vdvVR
+#: chart2/uiconfig/ui/dlg_InsertErrorBars.ui:266
+msgctxt "dlg_InsertErrorBars|label1"
+msgid "Error Category"
+msgstr "오차 범주"
+
+#. fkKQH
+#: chart2/uiconfig/ui/dlg_InsertErrorBars.ui:393
+msgctxt "dlg_InsertErrorBars|label2"
+msgid "Error Indicator"
+msgstr "오차 표시기"
+
+#. MXxxE
+#: chart2/uiconfig/ui/dlg_InsertErrorBars.ui:639
+msgctxt "dlg_InsertErrorBars|STR_DATA_SELECT_RANGE_FOR_POSITIVE_ERRORBARS"
+msgid "Select Range for Positive Error Bars"
+msgstr "양수 오차 막대 범위 선택"
+
+#. ixAQm
+#: chart2/uiconfig/ui/dlg_InsertErrorBars.ui:650
+msgctxt "dlg_InsertErrorBars|STR_DATA_SELECT_RANGE_FOR_NEGATIVE_ERRORBARS"
+msgid "Select Range for Negative Error Bars"
+msgstr "음수 오차 막대 범위 선택"
+
+#. BbrEG
+#: chart2/uiconfig/ui/dlg_InsertLegend.ui:124
+msgctxt "dlg_InsertLegend|left"
+msgid "_Left"
+msgstr "왼쪽(_L)"
+
+#. 2eGKS
+#: chart2/uiconfig/ui/insertgriddlg.ui:8
+msgctxt "insertgriddlg|InsertGridDialog"
+msgid "Grids"
+msgstr "격자선"
+
+#. 9QbAA
+#: chart2/uiconfig/ui/insertgriddlg.ui:167
+msgctxt "insertgriddlg|label1"
+msgid "Major Grids"
+msgstr "주 격자선"
+
+#. QBQD4
+#: chart2/uiconfig/ui/insertgriddlg.ui:263
+msgctxt "insertgriddlg|label2"
+msgid "Minor Grids"
+msgstr "보조 격자선"
+
 #. BE2dT
 #: chart2/uiconfig/ui/sidebaraxis.ui:75
 msgctxt "sidebaraxis|comboboxtext_label_position"
@@ -214,11 +544,23 @@ msgctxt "sidebarelements|checkbutton_no_overlay"
 msgid "Show the legend without overlapping the chart"
 msgstr "차트와 겹치지 않게 범례 표시"
 
+#. yeE2v
+#: chart2/uiconfig/ui/sidebarelements.ui:339
+msgctxt "sidebarelements|label_gri"
+msgid "Gridlines"
+msgstr "격자선"
+
 #. Ap367
 #: chart2/uiconfig/ui/sidebarerrorbar.ui:65
 msgctxt "sidebarerrorbar|comboboxtext_type"
 msgid "Cell Range or Data Table"
 msgstr "셀 범위/데이터 표"
+
+#. qUL78
+#: chart2/uiconfig/ui/sidebarerrorbar.ui:67
+msgctxt "sidebarerrorbar|comboboxtext_type"
+msgid "Standard error"
+msgstr "표준 오차"
 
 #. iCPU4
 #: chart2/uiconfig/ui/sidebarerrorbar.ui:196
@@ -250,6 +592,12 @@ msgctxt "sidebartype|linetype"
 msgid "Smooth"
 msgstr "부드럽게"
 
+#. xW9CQ
+#: chart2/uiconfig/ui/sidebartype.ui:213
+msgctxt "sidebartype|sort"
+msgid "_Sort by X values"
+msgstr "X 값에 따라 정렬(_S)"
+
 #. thu3G
 #: chart2/uiconfig/ui/sidebartype.ui:229
 msgctxt "sidebartype|nolinesft"
@@ -268,17 +616,47 @@ msgctxt "sidebartype|deep"
 msgid "Deep"
 msgstr "깊게"
 
+#. RyJg5
+#: chart2/uiconfig/ui/steppedlinesdlg.ui:128
+msgctxt "steppedlinesdlg|step_start_rb"
+msgid "_Start with horizontal line"
+msgstr "가로선으로 시작(_S)"
+
 #. ThgqD
 #: chart2/uiconfig/ui/steppedlinesdlg.ui:157
 msgctxt "steppedlinesdlg|extended_tip|step_center_x_rb"
 msgid "Start with horizontal line, step up vertically in the middle of the X values and end with horizontal line."
 msgstr "가로선으로 시작해 X 값의 중간에서 수직으로 올라간 다음 가로선으로 끝납니다."
 
+#. vtGik
+#: chart2/uiconfig/ui/steppedlinesdlg.ui:168
+msgctxt "steppedlinesdlg|step_end_rb"
+msgid "_End with horizontal line"
+msgstr "가로선으로 종료(_E)"
+
 #. VmiBH
 #: chart2/uiconfig/ui/steppedlinesdlg.ui:177
 msgctxt "steppedlinesdlg|extended_tip|step_end_rb"
 msgid "Start to step up vertically and end with horizontal line."
 msgstr "수직으로 올라가며 시작하고 가로선으로 끝납니다."
+
+#. oDDMr
+#: chart2/uiconfig/ui/steppedlinesdlg.ui:223
+msgctxt "steppedlinesdlg|label2"
+msgid "Type of Stepping"
+msgstr "계단 유형"
+
+#. CDDxo
+#: chart2/uiconfig/ui/tp_3D_SceneAppearance.ui:20
+msgctxt "tp_3D_SceneAppearance|FT_SCHEME"
+msgid "Sche_me"
+msgstr "구성표(_M)"
+
+#. U5CTF
+#: chart2/uiconfig/ui/tp_3D_SceneGeometry.ui:37
+msgctxt "tp_3D_SceneGeometry|CBX_RIGHT_ANGLED_AXES"
+msgid "_Right-angled axes"
+msgstr "직각 축(_R)"
 
 #. PP8jT
 #: chart2/uiconfig/ui/tp_3D_SceneGeometry.ui:150
@@ -338,7 +716,7 @@ msgstr "주변광(_A)"
 #: chart2/uiconfig/ui/tp_3D_SceneIllumination.ui:427
 msgctxt "tp_3D_SceneIllumination|CTL_LIGHT_PREVIEW|tooltip_text"
 msgid "Light Preview"
-msgstr "빛효과 미리 보기"
+msgstr "조명 미리 보기"
 
 #. FaKJZ
 #: chart2/uiconfig/ui/tp_AxisPositions.ui:186
@@ -363,6 +741,60 @@ msgstr "축 위치"
 msgctxt "tp_AxisPositions|LB_PLACE_LABELS"
 msgid "Outside start"
 msgstr "바깥쪽 시작"
+
+#. YBk4g
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:382
+msgctxt "tp_AxisPositions|FT_MAJOR"
+msgid "Major:"
+msgstr "주 눈금:"
+
+#. G8MEU
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:398
+msgctxt "tp_AxisPositions|FT_MINOR"
+msgid "Minor:"
+msgstr "보조 눈금:"
+
+#. XWuxR
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:514
+msgctxt "tp_AxisPositions|FT_PLACE_TICKS"
+msgid "Place _marks"
+msgstr "눈금 배치(_M)"
+
+#. jK9rf
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:559
+msgctxt "tp_AxisPositions|TXT_FL_TICKS"
+msgid "Interval Marks"
+msgstr "간격 눈금"
+
+#. 4Jp7G
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:589
+msgctxt "tp_AxisPositions|CB_MAJOR_GRID"
+msgid "Show major _grid"
+msgstr "주 격자선 표시(_G)"
+
+#. 7c2Hs
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:603
+msgctxt "tp_AxisPositions|CB_MINOR_GRID"
+msgid "_Show minor grid"
+msgstr "보조 격자선 표시(_S)"
+
+#. Dp5Ar
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:617
+msgctxt "tp_AxisPositions|PB_MAJOR_GRID"
+msgid "Mo_re..."
+msgstr "자세히(_R)..."
+
+#. k5VQQ
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:630
+msgctxt "tp_AxisPositions|PB_MINOR_GRID"
+msgid "Mor_e..."
+msgstr "자세히(_E)..."
+
+#. 7eDLK
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:647
+msgctxt "tp_AxisPositions|label2"
+msgid "Grids"
+msgstr "격자선"
 
 #. x3adg
 #: chart2/uiconfig/ui/tp_ChartColorPalette.ui:65
@@ -430,6 +862,12 @@ msgctxt "tp_DataLabel|extended_tip|CB_DATA_SERIES_NAME"
 msgid "Shows the data series name in the label."
 msgstr "레이블에 데이터 계열 이름을 표시합니다."
 
+#. bpmiF
+#: chart2/uiconfig/ui/tp_DataLabel.ui:319
+msgctxt "tp_DataLabel|liststoreSEPARATOR"
+msgid "Period"
+msgstr "마침표"
+
 #. mFEKm
 #: chart2/uiconfig/ui/tp_DataLabel.ui:338
 msgctxt "tp_DataLabel|label1"
@@ -478,6 +916,48 @@ msgctxt "tp_axisLabel|textflowL"
 msgid "Data Table Properties"
 msgstr "데이터 표 속성"
 
+#. GnXao
+#: chart2/uiconfig/ui/tp_ErrorBars.ui:152
+msgctxt "tp_ErrorBars|liststoreFUNCTION"
+msgid "Standard Error"
+msgstr "표준 오차"
+
+#. 9Y8Vo
+#: chart2/uiconfig/ui/tp_ErrorBars.ui:205
+msgctxt "tp_ErrorBars|label1"
+msgid "Error Category"
+msgstr "오차 범주"
+
+#. D4Aou
+#: chart2/uiconfig/ui/tp_ErrorBars.ui:339
+msgctxt "tp_ErrorBars|label2"
+msgid "Error Indicator"
+msgstr "오차 표시기"
+
+#. XxRKD
+#: chart2/uiconfig/ui/tp_ErrorBars.ui:584
+msgctxt "tp_ErrorBars|STR_DATA_SELECT_RANGE_FOR_POSITIVE_ERRORBARS"
+msgid "Select Range for Positive Error Bars"
+msgstr "양수 오차 막대 범위 선택"
+
+#. FXjsk
+#: chart2/uiconfig/ui/tp_ErrorBars.ui:595
+msgctxt "tp_ErrorBars|STR_DATA_SELECT_RANGE_FOR_NEGATIVE_ERRORBARS"
+msgid "Select Range for Negative Error Bars"
+msgstr "음수 오차 막대 범위 선택"
+
+#. C9QvS
+#: chart2/uiconfig/ui/tp_LegendPosition.ui:27
+msgctxt "tp_LegendPosition|left"
+msgid "_Left"
+msgstr "왼쪽(_L)"
+
+#. sUDkC
+#: chart2/uiconfig/ui/tp_LegendPosition.ui:174
+msgctxt "tp_LegendPosition|TXT_ORIENTATION"
+msgid "Text Orientation"
+msgstr "텍스트 방향"
+
 #. VsH8A
 #: chart2/uiconfig/ui/tp_LegendPosition.ui:203
 msgctxt "tp_LegendPosition|CB_NO_OVERLAY"
@@ -489,6 +969,42 @@ msgstr "차트와 겹치지 않게 범례 표시"
 msgctxt "tp_LegendPosition|extended_tip|CB_NO_OVERLAY"
 msgid "Specifies whether the legend should overlap the chart."
 msgstr "범례를 차트와 겹쳐 표시할지 지정합니다."
+
+#. F5FTp
+#: chart2/uiconfig/ui/tp_PolarOptions.ui:166
+msgctxt "tp_PolarOptions|label3"
+msgid "Plot Options"
+msgstr "플롯 옵션"
+
+#. CExLY
+#: chart2/uiconfig/ui/tp_RangeChooser.ui:145
+msgctxt "tp_RangeChooser|CB_FIRST_ROW_ASLABELS"
+msgid "_First row as label"
+msgstr "첫 행을 레이블로(_F)"
+
+#. ER2D7
+#: chart2/uiconfig/ui/tp_RangeChooser.ui:164
+msgctxt "tp_RangeChooser|CB_FIRST_COLUMN_ASLABELS"
+msgid "F_irst column as label"
+msgstr "첫 열을 레이블로(_I)"
+
+#. iuxE5
+#: chart2/uiconfig/ui/tp_RangeChooser.ui:244
+msgctxt "tp_RangeChooser|label1"
+msgid "Start Table Index"
+msgstr "시작 표 번호"
+
+#. dnmDQ
+#: chart2/uiconfig/ui/tp_RangeChooser.ui:257
+msgctxt "tp_RangeChooser|label2"
+msgid "End Table Index"
+msgstr "끝 표 번호"
+
+#. TsHtd
+#: chart2/uiconfig/ui/tp_Scale.ui:265
+msgctxt "tp_Scale|TXT_TIME_RESOLUTION"
+msgid "R_esolution"
+msgstr "해상도(_E)"
 
 #. DwrAu
 #: chart2/uiconfig/ui/tp_Scale.ui:281
@@ -508,11 +1024,53 @@ msgctxt "tp_Scale|DATE-RESOLUTION"
 msgid "Years"
 msgstr "년"
 
+#. DbJt9
+#: chart2/uiconfig/ui/tp_Scale.ui:328
+msgctxt "tp_Scale|TXT_STEP_MAIN"
+msgid "Ma_jor interval"
+msgstr "주 간격(_J)"
+
+#. Pv5GU
+#: chart2/uiconfig/ui/tp_Scale.ui:459
+msgctxt "tp_Scale|TXT_STEP_HELP"
+msgid "Minor inter_val"
+msgstr "보조 간격(_V)"
+
+#. WMGqg
+#: chart2/uiconfig/ui/tp_Scale.ui:473
+msgctxt "tp_Scale|TXT_STEP_HELP_COUNT"
+msgid "Minor inter_val count"
+msgstr "보조 간격 수(_V)"
+
+#. 27wWb
+#: chart2/uiconfig/ui/tp_SeriesToAxis.ui:136
+msgctxt "tp_SeriesToAxis|FT_OVERLAP"
+msgid "_Overlap"
+msgstr "겹침(_O)"
+
+#. zaB5V
+#: chart2/uiconfig/ui/tp_SeriesToAxis.ui:272
+msgctxt "tp_SeriesToAxis|FT_MISSING_VALUES"
+msgid "Plot missing values"
+msgstr "누락된 값 표시"
+
+#. LvZ8x
+#: chart2/uiconfig/ui/tp_SeriesToAxis.ui:380
+msgctxt "tp_SeriesToAxis|label3"
+msgid "Plot Options"
+msgstr "플롯 옵션"
+
 #. GFmDA
 #: chart2/uiconfig/ui/tp_SeriesToAxis.ui:417
 msgctxt "tp_SeriesToAxis|extended_tip|CB_LEGEND_ENTRY_HIDDEN"
 msgid "Do not show legend entry for the selected data series or data point."
 msgstr "선택한 데이터 계열이나 데이터 요소의 범례 항목을 표시하지 않습니다."
+
+#. u3nKx
+#: chart2/uiconfig/ui/tp_Trendline.ui:76
+msgctxt "tp_Trendline|logarithmic"
+msgid "L_ogarithmic"
+msgstr "로그(_O)"
 
 #. QLnAh
 #: chart2/uiconfig/ui/tp_Trendline.ui:317
@@ -544,11 +1102,65 @@ msgctxt "tp_Trendline|liststore_moving_type"
 msgid "Averaged Abscissa"
 msgstr "평균 가로 좌표"
 
+#. BGkFJ
+#: chart2/uiconfig/ui/tp_Trendline.ui:476
+msgctxt "tp_Trendline|setIntercept"
+msgid "Force _Intercept"
+msgstr "절편 강제 지정(_I)"
+
+#. cA58s
+#: chart2/uiconfig/ui/tp_Trendline.ui:518
+msgctxt "tp_Trendline|showCorrelationCoefficient"
+msgid "Show _Coefficient of Determination (R²)"
+msgstr "결정 계수(R²) 표시(_C)"
+
+#. tHrCD
+#: chart2/uiconfig/ui/tp_axisLabel.ui:83
+msgctxt "tp_axisLabel|odd"
+msgid "St_agger odd"
+msgstr "홀수 엇갈림(_A)"
+
+#. tByen
+#: chart2/uiconfig/ui/tp_axisLabel.ui:104
+msgctxt "tp_axisLabel|even"
+msgid "Stagger _even"
+msgstr "짝수 엇갈림(_E)"
+
 #. a6qBM
 #: chart2/uiconfig/ui/tp_axisLabel.ui:113
 msgctxt "tp_axisLabel|extended_tip|even"
 msgid "Stagger numbers on the axis, odd numbers lower than even numbers."
 msgstr "축의 숫자를 엇갈리게 배치합니다. 홀수 번째 숫자는 짝수 번째 숫자보다 아래에 놓입니다."
+
+#. AYpQ8
+#: chart2/uiconfig/ui/tp_axisLabel.ui:201
+msgctxt "tp_axisLabel|breakCB"
+msgid "_Break"
+msgstr "줄 바꿈(_B)"
+
+#. 3WhzS
+#: chart2/uiconfig/ui/tp_axisLabel.ui:416
+msgctxt "tp_axisLabel|labelTextOrient"
+msgid "Text Orientation"
+msgstr "텍스트 방향"
+
+#. ejdzz
+#: chart2/uiconfig/ui/wizelementspage.ui:295
+msgctxt "wizelementspage|left"
+msgid "_Left"
+msgstr "왼쪽(_L)"
+
+#. REBEt
+#: chart2/uiconfig/ui/wizelementspage.ui:391
+msgctxt "wizelementspage|Axe"
+msgid "Choose Titles, Legend, and Grid Settings"
+msgstr "제목, 범례 및 격자선 설정 선택"
+
+#. wNqwZ
+#: chart2/uiconfig/ui/wizelementspage.ui:482
+msgctxt "wizelementspage|label2"
+msgid "Display Grids"
+msgstr "격자선 표시"
 
 msgctxt "STR_RANGE_NOTE_DIMENSIONS"
 msgid "The last two columns hold the dimensions; the columns before them are the features."
@@ -576,7 +1188,7 @@ msgstr "구간 너비는 양수여야 합니다. 입력을 확인하십시오."
 
 msgctxt "STR_HISTOGRAM_INVALID_OVERFLOW_UNDERFLOW"
 msgid "The underflow value must be lower than the overflow value. Check your input."
-msgstr "언더플로 값은 오버플로 값보다 작아야 합니다. 입력을 확인하십시오."
+msgstr "미만 구간 값은 초과 구간 값보다 작아야 합니다. 입력을 확인하십시오."
 
 msgctxt "STR_TYPE_FUNNEL"
 msgid "Funnel"
