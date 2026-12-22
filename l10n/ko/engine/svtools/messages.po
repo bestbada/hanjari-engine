@@ -282,6 +282,11 @@ msgctxt "STR_DESCRIPTION_STYLE_ERROR"
 msgid "Bad style"
 msgstr "잘못된 스타일"
 
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
 #. NDS6G
 #: svtools/inc/borderline.hrc:31
 msgctxt "RID_SVXSTR_BORDERLINE"

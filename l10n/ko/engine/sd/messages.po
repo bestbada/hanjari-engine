@@ -16,6 +16,35 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1552719537.000000\n"
 
+#. Fg5nZ
+#: sd/inc/DocumentRenderer.hrc:30
+msgctxt "STR_IMPRESS_PRINT_UI_CONTENT_CHOICES"
+msgid "Notes"
+msgstr "슬라이드 노트"
+
+#. Apz5m
+#: sd/inc/DocumentRenderer.hrc:36
+msgctxt "STR_IMPRESS_PRINT_UI_SLIDESPERPAGE_CHOICES"
+msgid "According to layout"
+msgstr "레이아웃에 따라"
+
+#. C2UoV
+#: sd/inc/DocumentRenderer.hrc:85
+msgctxt "STR_IMPRESS_PRINT_UI_PAGE_RANGE_CHOICE"
+msgid "~Selection"
+msgstr "선택 범위(~S)"
+
+#. wvqvC
+#: sd/inc/DocumentRenderer.hrc:92
+msgctxt "STR_DRAW_PRINT_UI_PAGE_RANGE_CHOICE"
+msgid "~Selection"
+msgstr "선택 범위(~S)"
+
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
 #. eNMWm
 #: sd/inc/pageformatpanel.hrc:25
 msgctxt "RID_PAGEFORMATPANEL_MARGINS_INCH"
@@ -52,11 +81,35 @@ msgctxt "RID_PAGEFORMATPANEL_MARGINS_CM"
 msgid "Wide"
 msgstr "넓게"
 
+#. dHm9F
+#: sd/inc/strings.hrc:27
+msgctxt "STR_INSERTLAYER"
+msgid "Insert Layer"
+msgstr "레이어 삽입"
+
 #. 5GmYw
 #: sd/inc/strings.hrc:28
 msgctxt "STR_MODIFYLAYER"
 msgid "Modify Layer"
 msgstr "레이어 수정"
+
+#. xpwgF
+#: sd/inc/strings.hrc:36
+msgctxt "STR_NORMAL_MODE"
+msgid "Normal"
+msgstr "기본"
+
+#. kYbwc
+#: sd/inc/strings.hrc:39
+msgctxt "STR_NOTES_MODE"
+msgid "Notes"
+msgstr "슬라이드 노트"
+
+#. NJEio
+#: sd/inc/strings.hrc:40
+msgctxt "STR_NOTES_MASTER_MODE"
+msgid "Master Notes"
+msgstr "슬라이드 노트 마스터"
 
 #. LD2DE
 #: sd/inc/strings.hrc:45
@@ -118,17 +171,71 @@ msgctxt "STR_AL_TITLE_VERT_OUTLINE_CLIPART"
 msgid "Title, Two Vertical Boxes"
 msgstr "제목, 세로 상자 2개"
 
+#. CAeFA
+#: sd/inc/strings.hrc:58
+msgctxt "STR_AUTOLAYOUT_HANDOUT1"
+msgid "One Slide"
+msgstr "슬라이드 1개"
+
+#. kGsfV
+#: sd/inc/strings.hrc:59
+msgctxt "STR_AUTOLAYOUT_HANDOUT2"
+msgid "Two Slides"
+msgstr "슬라이드 2개"
+
+#. P3K6D
+#: sd/inc/strings.hrc:60
+msgctxt "STR_AUTOLAYOUT_HANDOUT3"
+msgid "Three Slides"
+msgstr "슬라이드 3개"
+
+#. eMsDY
+#: sd/inc/strings.hrc:61
+msgctxt "STR_AUTOLAYOUT_HANDOUT4"
+msgid "Four Slides"
+msgstr "슬라이드 4개"
+
+#. 69B5i
+#: sd/inc/strings.hrc:62
+msgctxt "STR_AUTOLAYOUT_HANDOUT6"
+msgid "Six Slides"
+msgstr "슬라이드 6개"
+
+#. FeJFF
+#: sd/inc/strings.hrc:63
+msgctxt "STR_AUTOLAYOUT_HANDOUT9"
+msgid "Nine Slides"
+msgstr "슬라이드 9개"
+
+#. khJZE
+#: sd/inc/strings.hrc:64
+msgctxt "STR_AUTOLAYOUT_NOTES"
+msgid "Notes"
+msgstr "슬라이드 노트"
+
 #. qJLT9
 #: sd/inc/strings.hrc:67
 msgctxt "STR_DESC_LINEEND"
 msgid "Please enter a name for the new arrow style:"
 msgstr "새 화살표 스타일의 이름을 입력하십시오:"
 
+#. DCRRn
+#: sd/inc/strings.hrc:70
+msgctxt "STR_UNDO_COPYOBJECTS"
+msgid "Duplicate"
+msgstr "복제"
+
 #. P4bHX
 #: sd/inc/strings.hrc:74
 msgctxt "STR_WARN_PAGE_EXISTS_DRAW"
 msgid "The page name already exists or is invalid. Please enter another name."
 msgstr "페이지 이름이 이미 있거나 잘못되었습니다. 다른 이름을 입력해 주십시오."
+
+#. aAbqr
+#: sd/inc/strings.hrc:82
+msgctxt "STR_LAYER"
+msgid "Layer"
+msgstr "레이어"
 
 #. 8EEWj
 #: sd/inc/strings.hrc:83
@@ -146,11 +253,51 @@ msgstr ""
 "레이어 \"$\"을(를) 삭제하시겠습니까?\n"
 "참고: 이 레이어의 모든 개체가 삭제됩니다!"
 
+#. EcYBg
+#: sd/inc/strings.hrc:88
+msgctxt "STR_ASK_DELETE_ALL_PICTURES"
+msgid "Do you really want to delete all images?"
+msgstr "모든 이미지를 삭제하시겠습니까?"
+
+#. BySwC
+#: sd/inc/strings.hrc:93
+msgctxt "STR_VOC_FILE"
+msgid "Creative Labs Audio"
+msgstr "Creative Labs 오디오"
+
+#. NakLD
+#: sd/inc/strings.hrc:98
+msgctxt "STR_SD_PAGE_COUNT_CUSTOM"
+msgid "Slide %1 of %2 (%3)"
+msgstr "%1 / %2 (%3) 슬라이드"
+
+#. KW7A3
+#: sd/inc/strings.hrc:104
+msgctxt "STR_ACTION_NOTPOSSIBLE"
+msgid ""
+"This function cannot be run \n"
+"with the selected objects."
+msgstr ""
+"선택한 개체에는 \n"
+"이 기능을 실행할 수 없습니다."
+
 #. YC4AD
 #: sd/inc/strings.hrc:108
 msgctxt "STR_SCALE_TOOLTIP"
 msgid "Scaling factor of the document; right-click to change."
 msgstr "문서의 배율입니다. 변경하려면 마우스 오른쪽 단추로 클릭합니다."
+
+#. aeQeS
+#: sd/inc/strings.hrc:124
+msgctxt "STR_ASK_FOR_CONVERT_TO_BEZIER"
+msgid "Convert selected object to curve?"
+msgstr "선택한 개체를 곡선으로 변환하시겠습니까?"
+
+#. wLsLp
+#: sd/inc/strings.hrc:125
+msgctxt "STR_UNDO_CHANGE_PRES_OBJECT"
+msgid "Modify presentation object '$'"
+msgstr "프레젠테이션 개체 '$' 변경"
 
 #. ypaEH
 #: sd/inc/strings.hrc:131
@@ -163,6 +310,16 @@ msgstr "슬라이드 숨기기"
 msgctxt "STR_UNDO_SHOW_SLIDE"
 msgid "Show slide"
 msgstr "슬라이드 표시"
+
+#. nwDUz
+#: sd/inc/strings.hrc:136
+msgctxt "STR_WARN_SCALE_FAIL"
+msgid ""
+"The specified scale is invalid.\n"
+"Do you want to enter a new one?"
+msgstr ""
+"입력한 배율이 유효하지 않습니다.\n"
+"새로 입력하시겠습니까?"
 
 #. W7mPY
 #: sd/inc/strings.hrc:142
@@ -212,11 +369,53 @@ msgctxt "STR_SELECT_PAGE"
 msgid "Select a Page Design"
 msgstr "페이지 디자인 선택"
 
+#. kz9AV
+#: sd/inc/strings.hrc:170
+msgctxt "STR_LOAD_PRESENTATION_LAYOUT"
+msgid "Load Master Slide"
+msgstr "슬라이드 마스터 불러오기"
+
 #. zqDKm
 #: sd/inc/strings.hrc:171
 msgctxt "STR_LOAD_DRAWING_LAYOUT"
 msgid "Load Master Page"
 msgstr "마스터 페이지 불러오기"
+
+#. G4C8x
+#: sd/inc/strings.hrc:202
+msgctxt "STR_IMPRESS_DOCUMENT_FULLTYPE_60"
+msgid "%PRODUCTNAME Presentation format (Impress 6)"
+msgstr "%PRODUCTNAME 프레젠테이션 형식(Impress 6)"
+
+#. rxDQB
+#: sd/inc/strings.hrc:203
+msgctxt "STR_GRAPHIC_DOCUMENT_FULLTYPE_60"
+msgid "%PRODUCTNAME Drawing format (Draw 6)"
+msgstr "%PRODUCTNAME 그리기 형식(Draw 6)"
+
+#. wXCu2
+#: sd/inc/strings.hrc:212
+msgctxt "STR_UNDO_APPLY_3D_FAVOURITE"
+msgid "Apply 3D favorite"
+msgstr "3D 즐겨찾기 적용"
+
+#. DEEG3
+#: sd/inc/strings.hrc:217
+msgctxt "STR_STATUSBAR_MASTERPAGE"
+msgid "Slide Master name. Right-click for list or click for dialog."
+msgstr "슬라이드 마스터 이름. 목록을 보려면 마우스 오른쪽 단추를, 대화 상자를 열려면 클릭합니다."
+
+#. KEEy2
+#: sd/inc/strings.hrc:219
+msgctxt "STR_TITLE_RENAMEPAGE"
+msgid "Rename Page"
+msgstr "페이지 이름 바꾸기"
+
+#. jT7iq
+#: sd/inc/strings.hrc:222
+msgctxt "STR_TITLE_RENAMEMASTERSLIDE"
+msgid "Rename Master Slide"
+msgstr "슬라이드 마스터 이름 바꾸기"
 
 #. fWDxT
 #: sd/inc/strings.hrc:223
@@ -236,6 +435,12 @@ msgctxt "STR_FIELD_PLACEHOLDER_FOOTER"
 msgid "<footer>"
 msgstr "<꼬리말>"
 
+#. ao6iR
+#: sd/inc/strings.hrc:238
+msgctxt "STR_PLACEHOLDER_DESCRIPTION_NOTES"
+msgid "Notes Area"
+msgstr "슬라이드 노트 영역"
+
 #. pKBNk
 #: sd/inc/strings.hrc:241
 msgctxt "STR_LEFT_PANE_IMPRESS_TITLE_MASTER"
@@ -252,13 +457,19 @@ msgstr "마스터 페이지"
 #: sd/inc/strings.hrc:244
 msgctxt "STR_TASKPANEL_NOT_AVAILABLE_SUBSTITUTION"
 msgid "Preview not available"
-msgstr "미리 보기 사용할 수 없음"
+msgstr "미리 보기를 사용할 수 없음"
 
 #. bAJoa
 #: sd/inc/strings.hrc:245
 msgctxt "STR_TASKPANEL_PREPARING_PREVIEW_SUBSTITUTION"
 msgid "Preparing preview"
-msgstr "미리 보기 준비"
+msgstr "미리 보기 준비 중"
+
+#. peCQY
+#: sd/inc/strings.hrc:247
+msgctxt "STR_GRAPHICS_STYLE_FAMILY"
+msgid "Drawing Styles"
+msgstr "그리기 스타일"
 
 #. nBdAL
 #: sd/inc/strings.hrc:250
@@ -266,11 +477,29 @@ msgctxt "STR_NAVIGATOR_CUSTOMSHAPE"
 msgid "Custom Shape"
 msgstr "사용자 정의 도형"
 
+#. m8crC
+#: sd/inc/strings.hrc:258
+msgctxt "STRING_DRAG_AND_DROP_PAGES"
+msgid "Drag and Drop Pages"
+msgstr "페이지 끌어 놓기"
+
+#. CAGzA
+#: sd/inc/strings.hrc:259
+msgctxt "STRING_DRAG_AND_DROP_SLIDES"
+msgid "Drag and Drop Slides"
+msgstr "슬라이드 끌어 놓기"
+
 #. nU2g2
 #: sd/inc/strings.hrc:266
 msgctxt "STR_LAYER_CONTROLS"
 msgid "Controls"
 msgstr "컨트롤"
+
+#. PacSi
+#: sd/inc/strings.hrc:275
+msgctxt "STR_NOTES"
+msgid "(Notes)"
+msgstr "(슬라이드 노트)"
 
 #. MhEh8
 #: sd/inc/strings.hrc:279
@@ -284,6 +513,12 @@ msgctxt "STR_PRESOBJ_MPOUTLINE_MOBILE"
 msgid "Double-tap to edit the outline text format"
 msgstr "두 번 탭하여 개요 텍스트 서식 편집"
 
+#. CuXWS
+#: sd/inc/strings.hrc:288
+msgctxt "STR_PRESOBJ_MPNOTESTEXT"
+msgid "Click to edit the notes format"
+msgstr "슬라이드 노트 서식을 편집하려면 클릭하십시오."
+
 #. Qxj2R
 #: sd/inc/strings.hrc:289
 msgctxt "STR_PRESOBJ_MPNOTESTITLE_MOBILE"
@@ -295,6 +530,12 @@ msgstr "두 번 탭하여 슬라이드 이동"
 msgctxt "STR_PRESOBJ_MPNOTESTEXT_MOBILE"
 msgid "Double-tap to edit the notes format"
 msgstr "두 번 탭하여 슬라이드 노트 서식 편집"
+
+#. 2u7FR
+#: sd/inc/strings.hrc:294
+msgctxt "STR_PRESOBJ_NOTESTEXT"
+msgid "Click to add Notes"
+msgstr "슬라이드 노트를 추가하려면 클릭하십시오."
 
 #. EdPZC
 #: sd/inc/strings.hrc:295
@@ -349,6 +590,12 @@ msgstr "페이지 삽입"
 msgctxt "STR_INSERT_PAGE_DRAW"
 msgid "Insert Page"
 msgstr "페이지 삽입"
+
+#. btJeg
+#: sd/inc/strings.hrc:314
+msgctxt "STR_POOLSHEET_OBJNOLINENOFILL"
+msgid "Object with no fill and no line"
+msgstr "채우기와 선이 없는 개체"
 
 #. ZCLYo
 #: sd/inc/strings.hrc:318
@@ -410,17 +657,133 @@ msgctxt "STR_POOLSHEET_LINES_DASHED"
 msgid "Dashed Line"
 msgstr "파선"
 
+#. EdWfd
+#: sd/inc/strings.hrc:347
+msgctxt "STR_PSEUDOSHEET_NOTES"
+msgid "Notes"
+msgstr "슬라이드 노트"
+
+#. E9zvq
+#. Names and descriptions of the Draw/Impress accessibility views
+#. ==============================================================
+#: sd/inc/strings.hrc:356
+msgctxt "SID_SD_A11Y_D_DRAWVIEW_N"
+msgid "Drawing View"
+msgstr "그리기 보기"
+
+#. vyX8L
+#: sd/inc/strings.hrc:361
+msgctxt "SID_SD_A11Y_I_NOTESVIEW_N"
+msgid "Notes View"
+msgstr "슬라이드 노트 보기"
+
+#. Ycpb4
+#: sd/inc/strings.hrc:363
+msgctxt "SID_SD_A11Y_P_TITLE_N"
+msgid "PresentationTitle"
+msgstr "프레젠테이션 제목"
+
+#. 4WCzf
+#: sd/inc/strings.hrc:364
+msgctxt "SID_SD_A11Y_P_OUTLINER_N"
+msgid "PresentationOutliner"
+msgstr "프레젠테이션 개요"
+
+#. cBoMF
+#: sd/inc/strings.hrc:365
+msgctxt "SID_SD_A11Y_P_SUBTITLE_N"
+msgid "PresentationSubtitle"
+msgstr "프레젠테이션 부제"
+
+#. 8KV99
+#: sd/inc/strings.hrc:366
+msgctxt "SID_SD_A11Y_P_PAGE_N"
+msgid "PresentationPage"
+msgstr "프레젠테이션 페이지"
+
+#. R6kyg
+#: sd/inc/strings.hrc:367
+msgctxt "SID_SD_A11Y_P_NOTES_N"
+msgid "PresentationNotes"
+msgstr "프레젠테이션 슬라이드 노트"
+
+#. FeAdu
+#: sd/inc/strings.hrc:369
+msgctxt "SID_SD_A11Y_P_UNKNOWN_N"
+msgid "UnknownAccessiblePresentationShape"
+msgstr "알 수 없는 접근성 프레젠테이션 도형"
+
 #. sA8of
 #: sd/inc/strings.hrc:370
 msgctxt "SID_SD_A11Y_P_FOOTER_N"
 msgid "PresentationFooter"
-msgstr "프레젠테이션꼬리말"
+msgstr "프레젠테이션 꼬리말"
+
+#. KAC6Z
+#: sd/inc/strings.hrc:371
+msgctxt "SID_SD_A11Y_P_HEADER_N"
+msgid "PresentationHeader"
+msgstr "프레젠테이션 머리글"
+
+#. EfHeH
+#: sd/inc/strings.hrc:372
+msgctxt "SID_SD_A11Y_P_DATE_N"
+msgid "PresentationDateAndTime"
+msgstr "프레젠테이션 날짜 및 시각"
+
+#. WosPZ
+#: sd/inc/strings.hrc:373
+msgctxt "SID_SD_A11Y_P_NUMBER_N"
+msgid "PresentationPageNumber"
+msgstr "프레젠테이션 페이지 번호"
+
+#. WEaeZ
+#: sd/inc/strings.hrc:379
+msgctxt "SID_SD_A11Y_P_NOTES_N_STYLE"
+msgid "Notes"
+msgstr "슬라이드 노트"
+
+#. 4xBQg
+#: sd/inc/strings.hrc:381
+msgctxt "SID_SD_A11Y_P_UNKNOWN_N_STYLE"
+msgid "Unknown Accessible Presentation Shape"
+msgstr "알 수 없는 접근성 프레젠테이션 도형"
 
 #. CGegB
 #: sd/inc/strings.hrc:382
 msgctxt "SID_SD_A11Y_P_FOOTER_N_STYLE"
 msgid "Footer"
 msgstr "꼬리말"
+
+#. EFmn4
+#: sd/inc/strings.hrc:385
+msgctxt "SID_SD_A11Y_P_NUMBER_N_STYLE"
+msgid "Number"
+msgstr "번호"
+
+#. eJ4qZ
+#: sd/inc/strings.hrc:394
+msgctxt "STR_CUSTOMANIMATION_FIRST_COLOR_PROPERTY"
+msgid "First color:"
+msgstr "첫 번째 색상:"
+
+#. CSbCE
+#: sd/inc/strings.hrc:395
+msgctxt "STR_CUSTOMANIMATION_SECOND_COLOR_PROPERTY"
+msgid "Second color:"
+msgstr "두 번째 색상:"
+
+#. YEwoz
+#: sd/inc/strings.hrc:405
+msgctxt "STR_CUSTOMANIMATION_AMOUNT_PROPERTY"
+msgid "Amount:"
+msgstr "양:"
+
+#. CjvLY
+#: sd/inc/strings.hrc:410
+msgctxt "STR_CUSTOMANIMATION_SAMPLE"
+msgid "Sample"
+msgstr "샘플"
 
 #. kg9Yv
 #: sd/inc/strings.hrc:417
@@ -452,11 +815,23 @@ msgctxt "STR_ANNOTATION_UNDO_EDIT"
 msgid "Edit Comment"
 msgstr "코멘트 편집"
 
+#. g6k7E
+#: sd/inc/strings.hrc:431
+msgctxt "STR_ANNOTATION_REPLY"
+msgid "Reply to %1"
+msgstr "%1에게 답글"
+
 #. uBxPs
 #: sd/inc/strings.hrc:438
 msgctxt "STR_IMPRESS_PRINT_UI_SLIDESPERPAGE"
 msgid "Slides per page:"
 msgstr "페이지당 슬라이드 수:"
+
+#. GkLky
+#: sd/inc/strings.hrc:442
+msgctxt "STR_DRAW_PRINT_UI_IS_PRINT_NAME"
+msgid "P~age name"
+msgstr "페이지 이름(~A)"
 
 #. zuGcC
 #: sd/inc/strings.hrc:448
@@ -469,6 +844,12 @@ msgstr "왼쪽에서 오른쪽으로 쓰는 문자"
 msgctxt "STR_IMPRESS_PRINT_UI_RIGHT_SCRIPT"
 msgid "Right-to-left script"
 msgstr "오른쪽에서 왼쪽으로 쓰는 문자"
+
+#. jBxbU
+#: sd/inc/strings.hrc:453
+msgctxt "STR_IMPRESS_PRINT_UI_PAGE_RANGE"
+msgid "Pages:"
+msgstr "페이지:"
 
 #. 6GhtE
 #: sd/inc/strings.hrc:461
@@ -2905,7 +3286,7 @@ msgstr "이미지 압축"
 
 msgctxt "STR_LINT_UNDO_TRIM_IMAGE"
 msgid "Trim cropped image"
-msgstr "자른 이미지 잘라내기"
+msgstr "이미지의 잘린 부분 제거"
 
 msgctxt "STR_LINT_UNDO_DELETE_HIDDEN_SLIDE"
 msgid "Delete hidden slide"

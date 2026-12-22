@@ -16,6 +16,11 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1536591356.000000\n"
 
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
 #. LgS5s
 #: dbaccess/inc/strings.hrc:51
 msgctxt "RID_STR_NO_REFRESH_AFTERLAST"
@@ -373,7 +378,7 @@ msgstr "필드 속성 도움말"
 #: dbaccess/uiconfig/ui/finalpagewizard.ui:75
 msgctxt "finalpagewizard|noregister"
 msgid "N_o, do not register the database"
-msgstr "아니오, 데이터베이스 등록 안 함(_O)"
+msgstr "아니요, 데이터베이스 등록 안 함(_O)"
 
 #. AxE5z
 #: dbaccess/uiconfig/ui/generalpagewizard.ui:77

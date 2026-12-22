@@ -22,6 +22,11 @@ msgctxt "RID_STR_PACKAGE_BUNDLE"
 msgid "Extension"
 msgstr "확장 기능"
 
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
 #. dKqR8
 #: desktop/uiconfig/ui/extensionmanager.ui:8
 msgctxt "extensionmanager|ExtensionManagerDialog"

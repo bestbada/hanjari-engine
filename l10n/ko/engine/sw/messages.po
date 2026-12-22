@@ -16,6 +16,24 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1561793200.000000\n"
 
+#. uzcWr
+#: sw/inc/AccessibilityCheckStrings.hrc:17
+msgctxt "STR_LINKED_GRAPHIC"
+msgid "“%OBJECT_NAME%” referenced as “%LINK%”."
+msgstr "“%OBJECT_NAME%”을(를) “%LINK%”(으)로 참조합니다."
+
+#. aPeze
+#: sw/inc/AccessibilityCheckStrings.hrc:18
+msgctxt "STR_TABLE_MERGE_SPLIT"
+msgid "Table “%OBJECT_NAME%” contains merges or splits."
+msgstr "표 “%OBJECT_NAME%”은(는) 병합되거나 분할된 셀을 포함합니다."
+
+#. jjtWE
+#: sw/inc/AccessibilityCheckStrings.hrc:20
+msgctxt "STR_HYPERLINK_TEXT_IS_LINK"
+msgid "Hyperlink text is the same as the link address “%LINK%”."
+msgstr "하이퍼링크 텍스트가 링크 주소 “%LINK%”와(과) 같습니다."
+
 #. oLvD7
 #: sw/inc/AccessibilityCheckStrings.hrc:23
 msgctxt "STR_LINK_TEXT_IS_NOT_NESTED"
@@ -40,17 +58,35 @@ msgctxt "STR_AVOID_EMPTY_NUM_PARA"
 msgid "Avoid new empty lines between numbered paragraphs."
 msgstr "번호 매긴 단락 사이에 새 빈 줄을 넣지 마십시오."
 
+#. xDMGH
+#: sw/inc/AccessibilityCheckStrings.hrc:35
+msgctxt "STR_HEADINGS_NOT_IN_ORDER"
+msgid "Outline levels of headings not in sequential order."
+msgstr "제목의 개요 수준이 순서대로가 아닙니다."
+
 #. bmMTB
 #: sw/inc/AccessibilityCheckStrings.hrc:38
 msgctxt "STR_FLOATING_TEXT"
 msgid "Anchor Frames/Text boxes “As Character“."
 msgstr "프레임/텍스트 상자는 “문자로” 고정하십시오."
 
+#. 77aXx
+#: sw/inc/AccessibilityCheckStrings.hrc:39
+msgctxt "STR_HEADING_IN_TABLE"
+msgid "Tables must not contain headings."
+msgstr "표에는 제목이 포함되면 안 됩니다."
+
 #. FFGhA
 #: sw/inc/AccessibilityCheckStrings.hrc:40
 msgctxt "STR_HEADING_ORDER"
 msgid "A heading with outline level %LEVEL_CURRENT% must not follow a heading with outline level %LEVEL_PREV%."
 msgstr "개요 수준 %LEVEL_CURRENT%의 제목은 개요 수준 %LEVEL_PREV%의 제목 뒤에 올 수 없습니다."
+
+#. 4HvTE
+#: sw/inc/AccessibilityCheckStrings.hrc:41
+msgctxt "STR_HEADING_START"
+msgid "Outline levels should start with level 1, instead of level %LEVEL_CURRENT%."
+msgstr "개요 수준은 레벨 %LEVEL_CURRENT%이(가) 아닌 레벨 1부터 시작해야 합니다."
 
 #. TBXjj
 #: sw/inc/AccessibilityCheckStrings.hrc:42
@@ -68,7 +104,24 @@ msgstr "서식 지정 용도로 빈 표 셀을 사용하지 마십시오."
 #: sw/inc/AccessibilityCheckStrings.hrc:44
 msgctxt "STR_CONTENT_CONTROL_IN_HEADER"
 msgid "Avoid content controls in header or footer."
-msgstr "머리글이나 꼬리말에 콘텐츠 컨트롤을 사용 안 함."
+msgstr "머리글이나 꼬리말에 콘텐츠 컨트롤 사용 안 함."
+
+#. euwJV
+#: sw/inc/AccessibilityCheckStrings.hrc:48
+msgctxt "STR_DOCUMENT_TITLE"
+msgid "Document title is not set."
+msgstr "문서 제목이 설정되지 않았습니다."
+
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
+#. UyAsq
+#: sw/inc/error.hrc:41 sw/inc/error.hrc:59
+msgctxt "RID_SW_ERRHDL"
+msgid "Format error discovered in the file in sub-document $(ARG1) at $(ARG2)(row,col)."
+msgstr "파일의 하위 문서 $(ARG1)의 $(ARG2)(행, 열) 위치에서 서식 오류가 발견되었습니다."
 
 #. FzXBo
 #: sw/inc/fldref.hrc:29
@@ -1556,17 +1609,35 @@ msgctxt "STR_POOLCHR_STANDARD"
 msgid "No Character Style"
 msgstr "문자 스타일 없음"
 
+#. x6CVW
+#: sw/inc/strings.hrc:42
+msgctxt "STR_POOLCHR_DROPCAPS"
+msgid "Drop Caps"
+msgstr "단락 첫 글자 장식"
+
 #. tGgfq
 #: sw/inc/strings.hrc:44
 msgctxt "STR_POOLCHR_BULLET_LEVEL"
 msgid "Bullets"
 msgstr "글머리 기호"
 
+#. YyCkQ
+#: sw/inc/strings.hrc:51
+msgctxt "STR_POOLCHR_IDX_MAIN_ENTRY"
+msgid "Main Index Entry"
+msgstr "주 색인 항목"
+
 #. rwD6D
 #: sw/inc/strings.hrc:58
 msgctxt "STR_POOLCHR_HTML_CITATION"
 msgid "Quotation"
 msgstr "인용"
+
+#. xqkkc
+#: sw/inc/strings.hrc:71
+msgctxt "STR_POOLFRM_MARGINAL"
+msgid "Marginalia"
+msgstr "여백 글"
 
 #. u7FXB
 #: sw/inc/strings.hrc:74
@@ -1587,6 +1658,12 @@ msgctxt "STR_POOLCOLL_TEXT"
 msgid "Body Text"
 msgstr "본문"
 
+#. ReVdk
+#: sw/inc/strings.hrc:79
+msgctxt "STR_POOLCOLL_TEXT_NEGIDENT"
+msgid "Hanging Indent"
+msgstr "내어쓰기"
+
 #. AUKNc
 #: sw/inc/strings.hrc:80
 msgctxt "STR_POOLCOLL_TEXT_MOVE"
@@ -1598,6 +1675,12 @@ msgstr "본문, 들여쓰기"
 msgctxt "STR_POOLCOLL_NUMBER_BULLET_BASE"
 msgid "List"
 msgstr "목록"
+
+#. ELkzH
+#: sw/inc/strings.hrc:87
+msgctxt "STR_POOLCOLL_MARGINAL"
+msgid "Marginalia"
+msgstr "여백 글"
 
 #. eBvvD
 #: sw/inc/strings.hrc:118
@@ -1743,6 +1826,18 @@ msgctxt "STR_POOLCOLL_FOOTERR"
 msgid "Footer Right"
 msgstr "꼬리말 오른쪽"
 
+#. 5VB54
+#: sw/inc/strings.hrc:146
+msgctxt "STR_POOLCOLL_TABLE_HDLN"
+msgid "Table Heading"
+msgstr "표 제목"
+
+#. GPK5J
+#: sw/inc/strings.hrc:151
+msgctxt "STR_POOLCOLL_LABEL_ABB"
+msgid "Illustration"
+msgstr "삽화"
+
 #. cBbBE
 #: sw/inc/strings.hrc:156
 msgctxt "STR_POOLCOLL_COMMENT"
@@ -1760,6 +1855,18 @@ msgstr "받는 사람"
 msgctxt "STR_POOLCOLL_SEND_ADDRESS"
 msgid "Sender"
 msgstr "보낸 사람"
+
+#. QAWEr
+#: sw/inc/strings.hrc:186
+msgctxt "STR_POOLCOLL_TOX_CITATION"
+msgid "Citation"
+msgstr "인용구"
+
+#. ECpGh
+#: sw/inc/strings.hrc:187
+msgctxt "STR_POOLCOLL_TOX_ILLUSH"
+msgid "Figure Index Heading"
+msgstr "그림 색인 제목"
 
 #. DAGNF
 #. Document title style, not to be confused with Heading style
@@ -1779,6 +1886,18 @@ msgstr "부록"
 msgctxt "STR_POOLCOLL_HTML_BLOCKQUOTE"
 msgid "Block Quotation"
 msgstr "블록 인용문"
+
+#. FPDvM
+#: sw/inc/strings.hrc:200
+msgctxt "STR_POOLCOLL_HTML_PRE"
+msgid "Preformatted Text"
+msgstr "서식이 미리 지정된 텍스트"
+
+#. AA9gY
+#: sw/inc/strings.hrc:201
+msgctxt "STR_POOLCOLL_HTML_HR"
+msgid "Horizontal Line"
+msgstr "가로줄"
 
 #. DHZmi
 #. page style names
@@ -1835,6 +1954,12 @@ msgctxt "STR_POOLNUMRULE_BUL5"
 msgid "Bullet ✗"
 msgstr "글머리 기호 ✗"
 
+#. vpotA
+#: sw/inc/strings.hrc:242
+msgctxt "STR_FRAMESTYLEFAMILY"
+msgid "Frame Styles"
+msgstr "프레임 스타일"
+
 #. oBFxh
 #: sw/inc/strings.hrc:256
 msgctxt "STR_BOOKMARK_DEF_NAME"
@@ -1864,6 +1989,18 @@ msgstr "사용할 수 없는 문자:"
 msgctxt "STR_OUTLINENUMBERING_DISABLED"
 msgid "This option is disabled when heading numbering is assigned to a paragraph style"
 msgstr "제목 번호 매기기가 단락 스타일에 지정되어 있으면 이 옵션을 사용할 수 없습니다"
+
+#. uk874
+#: sw/inc/strings.hrc:277
+msgctxt "STR_STATSTR_HYPHEN"
+msgid "Hyphenation..."
+msgstr "하이픈 넣기..."
+
+#. qHLFq
+#: sw/inc/strings.hrc:286
+msgctxt "STR_SHAPE_DEFNAME"
+msgid "Shape"
+msgstr "도형"
 
 #. XUSDj
 #: sw/inc/strings.hrc:300
@@ -1907,6 +2044,36 @@ msgctxt "STR_AUTHMRK_INSERT"
 msgid "Insert Citation"
 msgstr "인용 삽입"
 
+#. FMXrc
+#: sw/inc/strings.hrc:344
+msgctxt "STR_CAPTION_FRAME"
+msgid "%PRODUCTNAME Writer Frame"
+msgstr "%PRODUCTNAME 라이터 프레임"
+
+#. HmK3X
+#: sw/inc/strings.hrc:353
+msgctxt "STR_EVENT_START_INS_GLOSSARY"
+msgid "Before inserting AutoText"
+msgstr "상용구 삽입 전"
+
+#. aEVDN
+#: sw/inc/strings.hrc:354
+msgctxt "STR_EVENT_END_INS_GLOSSARY"
+msgid "After inserting AutoText"
+msgstr "상용구 삽입 후"
+
+#. MBLgk
+#: sw/inc/strings.hrc:356
+msgctxt "STR_EVENT_MOUSECLICK_OBJECT"
+msgid "Trigger hyperlink"
+msgstr "하이퍼링크 실행"
+
+#. uLNMH
+#: sw/inc/strings.hrc:360
+msgctxt "STR_EVENT_IMAGE_ERROR"
+msgid "Could not load image"
+msgstr "이미지를 불러올 수 없습니다."
+
 #. BL4Es
 #: sw/inc/strings.hrc:370
 msgctxt "STR_CONTENT_TYPE_BOOKMARK"
@@ -1937,11 +2104,29 @@ msgctxt "STR_CONTENT_TYPE_POSTIT"
 msgid "Comments"
 msgstr "코멘트"
 
+#. kbfiB
+#: sw/inc/strings.hrc:381
+msgctxt "STR_IDXEXAMPLE_IDXTXT_ENTRY1"
+msgid "This is the content from the first chapter. This is a user directory entry."
+msgstr "첫 번째 장의 내용입니다. 사용자 디렉터리 항목입니다."
+
+#. wcSRn
+#: sw/inc/strings.hrc:382
+msgctxt "STR_IDXEXAMPLE_IDXTXT_HEADING11"
+msgid "Heading 1.1"
+msgstr "제목 1.1"
+
 #. QDE2j
 #: sw/inc/strings.hrc:383
 msgctxt "STR_IDXEXAMPLE_IDXTXT_ENTRY11"
 msgid "This is the content from subchapter 1.1. This is the entry for the table of contents."
 msgstr "하위 장 1.1의 내용입니다. 목차에 들어갈 항목입니다."
+
+#. bymGA
+#: sw/inc/strings.hrc:384
+msgctxt "STR_IDXEXAMPLE_IDXTXT_HEADING12"
+msgid "Heading 1.2"
+msgstr "제목 1.2"
 
 #. vT3Xi
 #: sw/inc/strings.hrc:385
@@ -2189,6 +2374,24 @@ msgctxt "STR_DELETE_SECTIONS"
 msgid "Delete sections"
 msgstr "구역 삭제"
 
+#. mrWg2
+#: sw/inc/strings.hrc:464
+msgctxt "STR_INSERT_COLUMN_BREAK_UNDO"
+msgid "Insert column break"
+msgstr "단 나누기 삽입"
+
+#. BY9gB
+#: sw/inc/strings.hrc:477
+msgctxt "STR_CHANGEDEFATTR"
+msgid "Modify default values"
+msgstr "기본값 수정"
+
+#. kHVr9
+#: sw/inc/strings.hrc:480
+msgctxt "STR_TEXT_CORRECTION"
+msgid "Text Correction"
+msgstr "텍스트 교정"
+
 #. VfBBy
 #: sw/inc/strings.hrc:481
 msgctxt "STR_OUTLINE_LR"
@@ -2225,6 +2428,18 @@ msgctxt "STR_INC_LEFTMARGIN"
 msgid "Increase Indent"
 msgstr "들여쓰기 늘리기"
 
+#. aJxcG
+#: sw/inc/strings.hrc:491
+msgctxt "STR_DEC_LEFTMARGIN"
+msgid "Decrease indent"
+msgstr "들여쓰기 줄이기"
+
+#. Knr9y
+#: sw/inc/strings.hrc:495
+msgctxt "STR_ACCEPT_REDLINE"
+msgid "Accept change: $1"
+msgstr "변경 내용 수락: $1"
+
 #. YpxYq
 #: sw/inc/strings.hrc:497
 msgctxt "STR_REINSTATE_REDLINE"
@@ -2237,6 +2452,12 @@ msgctxt "STR_UNDO_COPY_HEADER_FOOTER"
 msgid "Undo copy header or footer content"
 msgstr "머리글 또는 꼬리말 내용 복사 취소"
 
+#. BLcCC
+#: sw/inc/strings.hrc:503
+msgctxt "STR_TRANSLITERATE"
+msgid "Change Case"
+msgstr "대/소문자 바꾸기"
+
 #. 4GStA
 #: sw/inc/strings.hrc:526
 msgctxt "STR_UNDO_CHAIN"
@@ -2248,6 +2469,12 @@ msgstr "프레임 연결"
 msgctxt "STR_UNDO_UNCHAIN"
 msgid "Unlink frames"
 msgstr "프레임 연결 해제"
+
+#. wNRhZ
+#: sw/inc/strings.hrc:544
+msgctxt "STR_OCCURRENCES_OF"
+msgid "occurrences of"
+msgstr "개의"
 
 #. hHUZi
 #: sw/inc/strings.hrc:545
@@ -2262,6 +2489,12 @@ msgctxt "STR_UNDO_NLS"
 msgid "One line break"
 msgid_plural "$1 line breaks"
 msgstr[0] "줄 바꿈 $1개"
+
+#. Q4YVg
+#: sw/inc/strings.hrc:548
+msgctxt "STR_UNDO_COLBRKS"
+msgid "column break"
+msgstr "단 나누기"
 
 #. UcTVv
 #: sw/inc/strings.hrc:564
@@ -2286,6 +2519,12 @@ msgstr "텍스트 상자"
 msgctxt "STR_OLE"
 msgid "OLE object"
 msgstr "OLE 개체"
+
+#. db5Tg
+#: sw/inc/strings.hrc:587
+msgctxt "STR_MATH_FORMULA"
+msgid "formula"
+msgstr "수식"
 
 #. YxCuu
 #: sw/inc/strings.hrc:589
@@ -2384,11 +2623,23 @@ msgctxt "STR_ACCESS_ANNOTATION_BUTTON_DESC"
 msgid "Activate this button to open a list of actions which can be performed on this comment and other comments"
 msgstr "이 코멘트 및 다른 코멘트에 대해 수행 가능한 동작 목록을 열려면 이 버튼을 활성화하십시오."
 
+#. 9YxaB
+#: sw/inc/strings.hrc:635
+msgctxt "STR_ACCESS_PREVIEW_DOC_NAME"
+msgid "Document preview"
+msgstr "문서 미리 보기"
+
 #. eYFFo
 #: sw/inc/strings.hrc:636
 msgctxt "STR_ACCESS_PREVIEW_DOC_SUFFIX"
 msgid "(Preview mode)"
 msgstr "(미리 보기 모드)"
+
+#. bXZQD
+#: sw/inc/strings.hrc:643
+msgctxt "STR_COLUMN_BREAK"
+msgid "Manual Column Break"
+msgstr "수동 단 나누기"
 
 #. FFZEr
 #: sw/inc/strings.hrc:651
@@ -2396,11 +2647,23 @@ msgctxt "STR_STYLE_FAMILY_NUMBERING"
 msgid "List"
 msgstr "목록"
 
+#. YPEEH
+#: sw/inc/strings.hrc:661
+msgctxt "STR_PRINTOPTUI_PICTURES"
+msgid "~Images and other graphic objects"
+msgstr "이미지와 기타 그래픽 개체(~I)"
+
 #. JBWVd
 #: sw/inc/strings.hrc:664
 msgctxt "STR_PRINTOPTUI_FORM_CONTROLS"
 msgid "Form control~s"
 msgstr "양식 컨트롤(~S)"
+
+#. DEELn
+#: sw/inc/strings.hrc:667
+msgctxt "STR_PRINTOPTUI_PAGES_TEXT"
+msgid "Pages:"
+msgstr "페이지:"
 
 #. pbQtA
 #: sw/inc/strings.hrc:671
@@ -2413,6 +2676,24 @@ msgstr "코멘트만"
 msgctxt "STR_PRINTOPTUI_COMMENTS"
 msgid "~Comments"
 msgstr "코멘트(~C)"
+
+#. cnqLU
+#: sw/inc/strings.hrc:675
+msgctxt "STR_PRINTOPTUI_BROCHURE"
+msgid "Broch~ure"
+msgstr "브로슈어(~U)"
+
+#. 9EXcV
+#: sw/inc/strings.hrc:681
+msgctxt "STR_PRINTOPTUI_PLACE_MARGINS"
+msgid "Place in margins"
+msgstr "여백에 배치"
+
+#. 3CCa7
+#: sw/inc/strings.hrc:688
+msgctxt "STR_ACCESS_FORMULA_TEXT"
+msgid "Formula Text"
+msgstr "수식 텍스트"
 
 #. aeeRP
 #: sw/inc/strings.hrc:691
@@ -2521,6 +2802,12 @@ msgstr "모두 펼치기"
 msgctxt "STR_COLLAPSEALL"
 msgid "Collapse All"
 msgstr "모두 접기"
+
+#. 3VWjq
+#: sw/inc/strings.hrc:715
+msgctxt "STR_ACTIVE"
+msgid "active"
+msgstr "활성"
 
 #. 7Cp3o
 #: sw/inc/strings.hrc:727
@@ -2702,11 +2989,23 @@ msgctxt "STR_RESOLVED"
 msgid "RESOLVED"
 msgstr "해결됨"
 
+#. C453V
+#: sw/inc/strings.hrc:782
+msgctxt "STR_CALC_OVERFLOW"
+msgid "** Overflow **"
+msgstr "** 오버플로 **"
+
 #. 9iKSD
 #: sw/inc/strings.hrc:790
 msgctxt "STR_TOU"
 msgid "User-Defined Index"
 msgstr "사용자 정의 색인"
+
+#. ZFBUD
+#: sw/inc/strings.hrc:793
+msgctxt "STR_TOX_CITATION"
+msgid "Citation"
+msgstr "인용"
 
 #. NFzTx
 #: sw/inc/strings.hrc:795
@@ -2719,6 +3018,72 @@ msgstr "개체 목차"
 msgctxt "FLD_DOCINFO_COMMENT"
 msgid "Comments"
 msgstr "코멘트"
+
+#. i6psX
+#: sw/inc/strings.hrc:802
+msgctxt "FLD_DOCINFO_CREATE"
+msgid "Created"
+msgstr "만든 날짜"
+
+#. nY3NU
+#: sw/inc/strings.hrc:808
+msgctxt "STR_PAGEDESC_FIRSTNAME"
+msgid "First convert $(ARG1)"
+msgstr "첫 번째 $(ARG1) 변환"
+
+#. eQtGV
+#: sw/inc/strings.hrc:809
+msgctxt "STR_PAGEDESC_FOLLOWNAME"
+msgid "Next convert $(ARG1)"
+msgstr "다음 $(ARG1) 변환"
+
+#. DquVQ
+#: sw/inc/strings.hrc:835
+msgctxt "STR_AUTH_FIELD_ANNOTE"
+msgid "Annotation"
+msgstr "주석"
+
+#. sduuV
+#: sw/inc/strings.hrc:836
+msgctxt "STR_AUTH_FIELD_AUTHOR"
+msgid "Author(s)"
+msgstr "저자"
+
+#. aAFEz
+#: sw/inc/strings.hrc:841
+msgctxt "STR_AUTH_FIELD_HOWPUBLISHED"
+msgid "Publication type"
+msgstr "출판 유형"
+
+#. 8DwdJ
+#: sw/inc/strings.hrc:842
+msgctxt "STR_AUTH_FIELD_INSTITUTION"
+msgid "Institution"
+msgstr "기관"
+
+#. MZYpD
+#: sw/inc/strings.hrc:846
+msgctxt "STR_AUTH_FIELD_NUMBER"
+msgid "Number"
+msgstr "번호"
+
+#. yFPFa
+#: sw/inc/strings.hrc:849
+msgctxt "STR_AUTH_FIELD_PUBLISHER"
+msgid "Publisher"
+msgstr "출판사"
+
+#. Sij9w
+#: sw/inc/strings.hrc:854
+msgctxt "STR_AUTH_FIELD_VOLUME"
+msgid "Volume"
+msgstr "권"
+
+#. K8miv
+#: sw/inc/strings.hrc:855
+msgctxt "STR_AUTH_FIELD_YEAR"
+msgid "Year"
+msgstr "연도"
 
 #. BhDrt
 #: sw/inc/strings.hrc:863
@@ -2762,6 +3127,30 @@ msgctxt "STR_HIDE_COMMENTS"
 msgid "Hide comments"
 msgstr "코멘트 숨기기"
 
+#. FcmEy
+#: sw/inc/strings.hrc:875
+msgctxt "STR_DOUBLE_SHORTNAME"
+msgid "Shortcut name already exists. Please choose another name."
+msgstr "이미 존재하는 단축 이름입니다. 다른 이름을 선택하십시오."
+
+#. VhMST
+#: sw/inc/strings.hrc:876
+msgctxt "STR_QUERY_DELETE"
+msgid "Delete AutoText?"
+msgstr "상용구를 삭제하시겠습니까?"
+
+#. E5MLr
+#: sw/inc/strings.hrc:877
+msgctxt "STR_QUERY_DELETE_GROUP1"
+msgid "Delete the category "
+msgstr "범주를 삭제하시겠습니까 "
+
+#. GaoqR
+#: sw/inc/strings.hrc:884
+msgctxt "STR_NOGLOS"
+msgid "AutoText for Shortcut '%1' not found."
+msgstr "단축 이름 '%1'의 상용구를 찾을 수 없습니다."
+
 #. MwUEP
 #: sw/inc/strings.hrc:885
 msgctxt "STR_NO_TABLE"
@@ -2773,6 +3162,12 @@ msgstr "행이나 셀이 없는 표를 삽입할 수 없습니다."
 msgctxt "STR_TABLE_TOO_LARGE"
 msgid "The table cannot be inserted because it is too large"
 msgstr "표가 너무 커서 삽입할 수 없습니다."
+
+#. 9VEc3
+#: sw/inc/strings.hrc:892
+msgctxt "STR_DDEFORMAT"
+msgid "Dynamic Data Exchange (DDE link)"
+msgstr "동적 데이터 교환(DDE 링크)"
 
 #. svrE7
 #: sw/inc/strings.hrc:894
@@ -2790,13 +3185,31 @@ msgstr "모든 코멘트"
 #: sw/inc/strings.hrc:896
 msgctxt "STR_DELETE_AUTHOR_NOTES"
 msgid "Comments by "
-msgstr "코멘트 작성자 : "
+msgstr "코멘트 작성자: "
+
+#. ytxKG
+#: sw/inc/strings.hrc:898
+msgctxt "STR_NOAUTHOR"
+msgid "(no author)"
+msgstr "(작성자 없음)"
+
+#. Vj6XT
+#: sw/inc/strings.hrc:909
+msgctxt "ST_PUNCTUATION"
+msgid "Punctuation Mark"
+msgstr "문장 부호"
 
 #. zrUsN
 #: sw/inc/strings.hrc:912
 msgctxt "ST_SALUTATIONPREVIEW"
 msgid "Salutation preview"
 msgstr "인사말 미리 보기"
+
+#. 9krzf
+#: sw/inc/strings.hrc:915
+msgctxt "ST_MATCHESTO"
+msgid "Matches to field:"
+msgstr "일치시킬 필드:"
 
 #. oahCQ
 #: sw/inc/strings.hrc:916
@@ -2845,6 +3258,12 @@ msgstr "dBase"
 msgctxt "STR_FILTER_XLS"
 msgid "Microsoft Excel"
 msgstr "Microsoft Excel"
+
+#. e3ndC
+#: sw/inc/strings.hrc:927
+msgctxt "STR_FILTER_DOC"
+msgid "Microsoft Word"
+msgstr "Microsoft Word"
 
 #. 9aA4Y
 #: sw/inc/strings.hrc:928
@@ -2912,6 +3331,12 @@ msgctxt "ST_LAYOUT"
 msgid "Adjust Layout"
 msgstr "레이아웃 조정"
 
+#. HxGAu
+#: sw/inc/strings.hrc:947
+msgctxt "STR_QUERY_SPELL_CONTINUE"
+msgid "Continue checking at beginning of document?"
+msgstr "문서 시작 부분부터 검사를 계속하시겠습니까?"
+
 #. 2SuqF
 #: sw/inc/strings.hrc:949
 msgctxt "STR_DICTIONARY_UNAVAILABLE"
@@ -2929,6 +3354,12 @@ msgstr "제목(~H)"
 msgctxt "STR_PAGENUMBERFLD"
 msgid "Page number"
 msgstr "페이지 번호"
+
+#. 5aFak
+#: sw/inc/strings.hrc:961
+msgctxt "STR_TEMPLNAMEFLD"
+msgid "Templates"
+msgstr "템플릿"
 
 #. 7pLbB
 #: sw/inc/strings.hrc:995
@@ -2953,6 +3384,18 @@ msgstr "페이지 번호 매기기 범위의 페이지 수"
 msgctxt "FLD_EU_FAX"
 msgid "Fax"
 msgstr "팩스"
+
+#. 6GBRm
+#: sw/inc/strings.hrc:1037
+msgctxt "FLD_EU_STATE"
+msgid "State"
+msgstr "도/주"
+
+#. wC8SE
+#: sw/inc/strings.hrc:1039
+msgctxt "FLD_PAGEREF_ON"
+msgid "on"
+msgstr "설정"
 
 #. R6KrL
 #: sw/inc/strings.hrc:1048
@@ -3020,6 +3463,30 @@ msgctxt "FMT_REF_ONLYSEQNO"
 msgid "Number"
 msgstr "번호"
 
+#. zQTNF
+#: sw/inc/strings.hrc:1106
+msgctxt "FMT_REF_WITH_LOWERCASE_HU_ARTICLE"
+msgid "Article a/az + "
+msgstr "관사 a/az + "
+
+#. 97Vs7
+#: sw/inc/strings.hrc:1107
+msgctxt "FMT_REF_WITH_UPPERCASE_HU_ARTICLE"
+msgid "Article A/Az + "
+msgstr "관사 A/Az + "
+
+#. ayQss
+#: sw/inc/strings.hrc:1139
+msgctxt "STR_COLS"
+msgid "Columns"
+msgstr "열"
+
+#. XWMSH
+#: sw/inc/strings.hrc:1142
+msgctxt "STR_WORDCOUNT_HINT"
+msgid "Word and character count. Click to open Word Count dialog."
+msgstr "낱말 및 글자 수입니다. 클릭하면 낱말 수 세기 대화 상자가 열립니다."
+
 #. xBHUG
 #: sw/inc/strings.hrc:1146
 msgctxt "STR_BOOKCTRL_HINT"
@@ -3035,6 +3502,13 @@ msgid ""
 msgstr ""
 "접근성 검사 상태입니다.\n"
 "발견한 문제 수: %issues%."
+
+#. jQAym
+#. Strings for textual attributes.
+#: sw/inc/strings.hrc:1152
+msgctxt "STR_DROP_OVER"
+msgid "Drop Caps over"
+msgstr "단락 첫 문자 장식 범위"
 
 #. G3CQN
 #: sw/inc/strings.hrc:1156
@@ -3065,6 +3539,12 @@ msgstr "최적"
 msgctxt "STR_SURROUND_NONE"
 msgid "None"
 msgstr "없음"
+
+#. 4tA4q
+#: sw/inc/strings.hrc:1169
+msgctxt "STR_SURROUND_THROUGH"
+msgid "Through"
+msgstr "관통"
 
 #. ypvD6
 #: sw/inc/strings.hrc:1170
@@ -3120,6 +3600,18 @@ msgctxt "STR_REGISTER_OFF"
 msgid "Not page line-spacing"
 msgstr "페이지 줄 간격 맞춤 안 함"
 
+#. Hvn8D
+#: sw/inc/strings.hrc:1197
+msgctxt "STR_COLUMNS"
+msgid "Columns"
+msgstr "단"
+
+#. 6j6TA
+#: sw/inc/strings.hrc:1198
+msgctxt "STR_LINE_WIDTH"
+msgid "Separator Width:"
+msgstr "구분선 너비:"
+
 #. CFmBk
 #: sw/inc/strings.hrc:1202
 msgctxt "STR_NUMRULE_ON"
@@ -3131,6 +3623,30 @@ msgstr "목록 스타일: (%LISTSTYLENAME)"
 msgctxt "STR_NUMRULE_OFF"
 msgid "List Style: (None)"
 msgstr "목록 스타일: (없음)"
+
+#. 7Q8qC
+#: sw/inc/strings.hrc:1209
+msgctxt "STR_LUMINANCE"
+msgid "Brightness: "
+msgstr "밝기: "
+
+#. HQCJZ
+#: sw/inc/strings.hrc:1215
+msgctxt "STR_TRANSPARENCY"
+msgid "Transparency: "
+msgstr "투명도: "
+
+#. DVSAx
+#: sw/inc/strings.hrc:1217
+msgctxt "STR_INVERT_NOT"
+msgid "do not invert"
+msgstr "반전하지 않음"
+
+#. eSHEj
+#: sw/inc/strings.hrc:1221
+msgctxt "STR_DRAWMODE_BLACKWHITE"
+msgid "Black & White"
+msgstr "흑백"
 
 #. amiSY
 #: sw/inc/strings.hrc:1233
@@ -3234,6 +3750,12 @@ msgctxt "STR_GOTO_PAGE_DLG_TITLE"
 msgid "Go to Page"
 msgstr "페이지로 이동"
 
+#. cTNEn
+#: sw/inc/strings.hrc:1288
+msgctxt "STR_REDLINE_FORMAT"
+msgid "Formatted"
+msgstr "서식 변경됨"
+
 #. RyLHZ
 #: sw/inc/strings.hrc:1294
 msgctxt "STR_REDLINE_TABLE_COLUMN_INSERT"
@@ -3282,6 +3804,12 @@ msgctxt "STR_RIGHT_FOOTER_TITLE"
 msgid "Right Page Footer (%1)"
 msgstr "오른쪽 페이지 꼬리말 (%1)"
 
+#. s8v3h
+#: sw/inc/strings.hrc:1311
+msgctxt "STR_DELETE_HEADER"
+msgid "Delete Header..."
+msgstr "머리글 삭제..."
+
 #. DrAUe
 #: sw/inc/strings.hrc:1313
 msgctxt "STR_DELETE_FOOTER"
@@ -3298,7 +3826,7 @@ msgstr "꼬리말 서식..."
 #: sw/inc/strings.hrc:1316
 msgctxt "STR_UNFLOAT_TABLE"
 msgid "Un-float Table"
-msgstr "표 떠 있음 해제"
+msgstr "표 띄우기 해제"
 
 #. wVAZJ
 #: sw/inc/strings.hrc:1318
@@ -3306,11 +3834,29 @@ msgctxt "STR_PAGE_BREAK_BUTTON"
 msgid "Edit page break"
 msgstr "페이지 나누기 편집"
 
+#. tEqyq
+#: sw/inc/strings.hrc:1325
+msgctxt "STR_GRFILTER_TOOBIG"
+msgid "Not enough memory to insert the image."
+msgstr "메모리가 부족하여 이미지를 삽입할 수 없습니다."
+
 #. GWzLN
 #: sw/inc/strings.hrc:1327
 msgctxt "STR_REDLINE_COMMENT"
 msgid "Comment: "
 msgstr "코멘트: "
+
+#. YRAQL
+#: sw/inc/strings.hrc:1331
+msgctxt "STR_REDLINE_FORMATTED"
+msgid "Formats"
+msgstr "서식"
+
+#. ELCVU
+#: sw/inc/strings.hrc:1332
+msgctxt "STR_REDLINE_TABLECHG"
+msgid "Table Changes"
+msgstr "표 변경 내용"
 
 #. WghdP
 #: sw/inc/strings.hrc:1334
@@ -3384,6 +3930,24 @@ msgctxt "STR_SWBG_FOOTER"
 msgid "Footer"
 msgstr "꼬리말"
 
+#. AipGR
+#: sw/inc/strings.hrc:1363
+msgctxt "STR_ALPHA"
+msgid "Separator"
+msgstr "구분 기호"
+
+#. JdTF4
+#: sw/inc/strings.hrc:1365
+msgctxt "STR_FILE_NOT_FOUND"
+msgid "The file, \"%1\" in the \"%2\" path could not be found."
+msgstr "\"%2\" 경로에서 \"%1\" 파일을 찾지 못했습니다."
+
+#. zRWDZ
+#: sw/inc/strings.hrc:1366
+msgctxt "STR_USER_DEFINED_INDEX"
+msgid "User-Defined Index"
+msgstr "사용자 정의 색인"
+
 #. WxBG7
 #: sw/inc/strings.hrc:1370
 msgctxt "STR_TOKEN_ENTRY_NO"
@@ -3413,6 +3977,30 @@ msgstr "제목 정보"
 msgctxt "STR_TOKEN_HELP_AUTHORITY"
 msgid "Citation: "
 msgstr "인용: "
+
+#. GBVqD
+#: sw/inc/strings.hrc:1415
+msgctxt "STR_HYP_OK"
+msgid "Hyphenation completed"
+msgstr "하이픈 넣기 완료"
+
+#. rZBXF
+#: sw/inc/strings.hrc:1416
+msgctxt "STR_LANGSTATUS_NONE"
+msgid "None (Do not check spelling)"
+msgstr "없음(맞춤법 검사 안 함)"
+
+#. kSDGu
+#: sw/inc/strings.hrc:1422
+msgctxt "STR_QUERY_SPECIAL_FORCED"
+msgid "Check special regions is deactivated. Check anyway?"
+msgstr "특수 영역 검사가 비활성 상태입니다. 그래도 검사할까요?"
+
+#. KiAdJ
+#: sw/inc/strings.hrc:1423
+msgctxt "STR_NO_MERGE_ENTRY"
+msgid "Could not merge documents."
+msgstr "문서를 병합할 수 없습니다."
 
 #. FqsCt
 #: sw/inc/strings.hrc:1424
@@ -12425,7 +13013,7 @@ msgstr "표 웹"
 
 msgctxt "STR_TABSTYLE_CATALOG_VARIANT_LIGHT"
 msgid "Light"
-msgstr "얇게"
+msgstr "밝게"
 
 msgctxt "STR_TABSTYLE_CATALOG_VARIANT_DARK"
 msgid "Dark"

@@ -16,6 +16,54 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1552719856.000000\n"
 
+#. KAhqG
+#: include/svx/strings.hrc:53
+msgctxt "STR_ObjNameSingulCARC"
+msgid "Arc"
+msgstr "호"
+
+#. ZtPEx
+#: include/svx/strings.hrc:54
+msgctxt "STR_ObjNamePluralCARC"
+msgid "Arcs"
+msgstr "호"
+
+#. 7mXtq
+#: include/svx/strings.hrc:55
+msgctxt "STR_ObjNameSingulCCUT"
+msgid "Circle segment"
+msgstr "활꼴"
+
+#. YkhbA
+#: include/svx/strings.hrc:56
+msgctxt "STR_ObjNamePluralCCUT"
+msgid "Circle segments"
+msgstr "활꼴"
+
+#. 7FXAW
+#: include/svx/strings.hrc:61
+msgctxt "STR_ObjNameSingulCARCE"
+msgid "Elliptical arc"
+msgstr "타원 호"
+
+#. KdtfM
+#: include/svx/strings.hrc:62
+msgctxt "STR_ObjNamePluralCARCE"
+msgid "Elliptical arcs"
+msgstr "타원 호"
+
+#. C4jME
+#: include/svx/strings.hrc:63
+msgctxt "STR_ObjNameSingulCCUTE"
+msgid "Ellipse Segment"
+msgstr "타원 활꼴"
+
+#. wKC5F
+#: include/svx/strings.hrc:64
+msgctxt "STR_ObjNamePluralCCUTE"
+msgid "Ellipse Segments"
+msgstr "타원 활꼴"
+
 #. CdVKa
 #: include/svx/strings.hrc:66
 msgctxt "STR_ObjNameSingulPOLY_PointCount"
@@ -27,6 +75,90 @@ msgstr "점 %2개인 다각형"
 msgctxt "STR_ObjNameSingulPLIN_PointCount"
 msgid "Polyline with %2 points"
 msgstr "점 %2개인 다중 선"
+
+#. E9w8q
+#: include/svx/strings.hrc:90
+msgctxt "STR_ObjNameSingulGRAFLNK"
+msgid "Linked image"
+msgstr "연결된 이미지"
+
+#. YopD6
+#: include/svx/strings.hrc:91
+msgctxt "STR_ObjNamePluralGRAFLNK"
+msgid "Linked images"
+msgstr "연결된 이미지"
+
+#. wWACk
+#: include/svx/strings.hrc:92
+msgctxt "STR_ObjNameSingulGRAFNONE"
+msgid "Blank image object"
+msgstr "빈 이미지 개체"
+
+#. uzsE4
+#: include/svx/strings.hrc:93
+msgctxt "STR_ObjNamePluralGRAFNONE"
+msgid "Blank image objects"
+msgstr "빈 이미지 개체"
+
+#. 8Za3o
+#: include/svx/strings.hrc:94
+msgctxt "STR_ObjNameSingulGRAFNONELNK"
+msgid "Blank linked image"
+msgstr "빈 연결된 이미지"
+
+#. 8W5JS
+#: include/svx/strings.hrc:95
+msgctxt "STR_ObjNamePluralGRAFNONELNK"
+msgid "Blank linked images"
+msgstr "빈 연결된 이미지"
+
+#. WdAhn
+#: include/svx/strings.hrc:101
+msgctxt "STR_ObjNameSingulGRAFBMPTRANS"
+msgid "Image with transparency"
+msgstr "투명도가 있는 이미지"
+
+#. 3FkK6
+#: include/svx/strings.hrc:102
+msgctxt "STR_ObjNameSingulGRAFBMPLNK"
+msgid "Linked Image"
+msgstr "연결된 이미지"
+
+#. ydd77
+#: include/svx/strings.hrc:103
+msgctxt "STR_ObjNameSingulGRAFBMPTRANSLNK"
+msgid "Linked image with transparency"
+msgstr "투명도가 있는 연결된 이미지"
+
+#. mjfjF
+#: include/svx/strings.hrc:105
+msgctxt "STR_ObjNamePluralGRAFBMPTRANS"
+msgid "Images with transparency"
+msgstr "투명도가 있는 이미지"
+
+#. 8kaaN
+#: include/svx/strings.hrc:106
+msgctxt "STR_ObjNamePluralGRAFBMPLNK"
+msgid "Linked images"
+msgstr "연결된 이미지"
+
+#. DKMiE
+#: include/svx/strings.hrc:107
+msgctxt "STR_ObjNamePluralGRAFBMPTRANSLNK"
+msgid "Linked images with transparency"
+msgstr "투명도가 있는 연결된 이미지"
+
+#. LR2x6
+#: include/svx/strings.hrc:113
+msgctxt "STR_ObjNamePluralGRAFWMF"
+msgid "WMFs"
+msgstr "WMF"
+
+#. JtdP2
+#: include/svx/strings.hrc:115
+msgctxt "STR_ObjNamePluralGRAFEMF"
+msgid "EMFs"
+msgstr "EMF"
 
 #. pCiar
 #: include/svx/strings.hrc:116
@@ -52,6 +184,12 @@ msgctxt "STR_ObjNamePluralUno"
 msgid "Controls"
 msgstr "컨트롤"
 
+#. HSDBo
+#: include/svx/strings.hrc:126
+msgctxt "STR_ObjNameSingulCAPTION"
+msgid "Callout"
+msgstr "설명선"
+
 #. BdAJu
 #: include/svx/strings.hrc:127
 msgctxt "STR_ObjNamePluralCAPTION"
@@ -62,13 +200,91 @@ msgstr "설명선"
 #: include/svx/strings.hrc:128
 msgctxt "STR_ObjNameSingulPAGE"
 msgid "Preview object"
-msgstr "개체 미리 보기"
+msgstr "미리 보기 개체"
 
 #. UCECt
 #: include/svx/strings.hrc:129
 msgctxt "STR_ObjNamePluralPAGE"
 msgid "Preview objects"
-msgstr "개체 미리 보기"
+msgstr "미리 보기 개체"
+
+#. LYyRP
+#: include/svx/strings.hrc:135
+msgctxt "STR_ObjNameSingulCube3d"
+msgid "3D cube"
+msgstr "3D 정육면체"
+
+#. ZsF4T
+#: include/svx/strings.hrc:136
+msgctxt "STR_ObjNamePluralCube3d"
+msgid "3D cubes"
+msgstr "3D 정육면체"
+
+#. CE5Gk
+#: include/svx/strings.hrc:141
+msgctxt "STR_ObjNameSingulObj3d"
+msgid "3D object"
+msgstr "3D 개체"
+
+#. pECo3
+#: include/svx/strings.hrc:142
+msgctxt "STR_ObjNamePluralObj3d"
+msgid "3D objects"
+msgstr "3D 개체"
+
+#. Wuqvb
+#: include/svx/strings.hrc:143
+msgctxt "STR_ObjNameSingulScene3d"
+msgid "3D scene"
+msgstr "3D 장면"
+
+#. tH8BD
+#: include/svx/strings.hrc:144
+msgctxt "STR_ObjNamePluralScene3d"
+msgid "3D scenes"
+msgstr "3D 장면"
+
+#. WdWuw
+#: include/svx/strings.hrc:145
+msgctxt "STR_ObjNameSingulSphere3d"
+msgid "Sphere"
+msgstr "구"
+
+#. YNXv5
+#: include/svx/strings.hrc:146
+msgctxt "STR_ObjNamePluralSphere3d"
+msgid "Spheres"
+msgstr "구"
+
+#. AweBA
+#: include/svx/strings.hrc:150
+msgctxt "STR_EditMovToTop"
+msgid "Move %1 forward"
+msgstr "%1 앞으로 이동"
+
+#. G7EUR
+#: include/svx/strings.hrc:151
+msgctxt "STR_EditMovToBtm"
+msgid "Move %1 further back"
+msgstr "%1 더 뒤로 이동"
+
+#. B83UQ
+#: include/svx/strings.hrc:152
+msgctxt "STR_EditPutToTop"
+msgid "Move %1 to front"
+msgstr "%1 맨 앞으로 이동"
+
+#. aHzgz
+#: include/svx/strings.hrc:153
+msgctxt "STR_EditPutToBtm"
+msgid "Move %1 to back"
+msgstr "%1 맨 뒤로 이동"
+
+#. 5KcDa
+#: include/svx/strings.hrc:170
+msgctxt "STR_EditSetGlueEscDir"
+msgid "Set exit direction for %1"
+msgstr "%1의 나가는 방향 설정"
 
 #. G3DCW
 #: include/svx/strings.hrc:206
@@ -81,6 +297,12 @@ msgstr "%1에 붙임점 삽입"
 msgctxt "STR_DragMethGradient"
 msgid "Interactive gradient for %1"
 msgstr "%1에 대한 대화형 그라데이션"
+
+#. ewcHx
+#: include/svx/strings.hrc:229
+msgctxt "STR_DragCircAngle"
+msgid "Adjust angle by %1"
+msgstr "%1의 각도 조정"
 
 #. YxpLB
 #: include/svx/strings.hrc:235
@@ -106,11 +328,59 @@ msgctxt "STR_ViewMarkMoreGluePoints"
 msgid "Mark additional gluepoints"
 msgstr "붙임점 추가 선택"
 
+#. w3W7h
+#: include/svx/strings.hrc:255
+msgctxt "STR_UndoNewLayer"
+msgid "Insert Layer"
+msgstr "레이어 삽입"
+
+#. 7pifL
+#: include/svx/strings.hrc:256
+msgctxt "STR_UndoDelLayer"
+msgid "Delete layer"
+msgstr "레이어 삭제"
+
 #. 9ce3L
 #: include/svx/strings.hrc:261
 msgctxt "STR_UndoObjDecorative"
 msgid "Change decorative of %1"
 msgstr "%1의 장식용 속성 변경"
+
+#. dRtWD
+#: include/svx/strings.hrc:281
+msgctxt "STR_ItemValTEXTVADJSTRETCH"
+msgid "Stretched"
+msgstr "늘임"
+
+#. H7dgd
+#: include/svx/strings.hrc:286
+msgctxt "STR_ItemValTEXTHADJSTRETCH"
+msgid "Stretched"
+msgstr "늘임"
+
+#. A9BQL
+#: include/svx/strings.hrc:290
+msgctxt "STR_ItemValTEXTANI_ALTERNATE"
+msgid "alternating"
+msgstr "번갈아 이동"
+
+#. j6Bc3
+#: include/svx/strings.hrc:309
+msgctxt "STR_ItemValCIRC_CUT"
+msgid "Circle segment"
+msgstr "활꼴"
+
+#. 7sN8d
+#: include/svx/strings.hrc:310
+msgctxt "STR_ItemValCIRC_ARC"
+msgid "Arc"
+msgstr "호"
+
+#. 2UZUA
+#: include/svx/strings.hrc:324
+msgctxt "SIP_XA_LINETRANSPARENCE"
+msgid "Line transparency"
+msgstr "선 투명도"
 
 #. DJM9B
 #: include/svx/strings.hrc:329
@@ -124,11 +394,95 @@ msgctxt "SIP_XA_GRADIENTSTEPCOUNT"
 msgid "Number of gradient steps"
 msgstr "그라데이션 단계의 수"
 
+#. JSVHo
+#: include/svx/strings.hrc:353
+msgctxt "SIP_XA_FORMTXTMIRROR"
+msgid "Fontwork mirror"
+msgstr "폰트워크 대칭 글꼴"
+
+#. 3sPPg
+#: include/svx/strings.hrc:360
+msgctxt "SIP_XA_FORMTXTSHDWTRANSP"
+msgid "Fontwork shadow transparency"
+msgstr "폰트워크 그림자 투명도"
+
+#. u5baB
+#: include/svx/strings.hrc:365
+msgctxt "SIP_SA_SHADOWTRANSPARENCE"
+msgid "Shadow transparency"
+msgstr "그림자 투명도"
+
 #. AtDxf
 #: include/svx/strings.hrc:366
 msgctxt "SIP_SA_SHADOWBLUR"
 msgid "Shadow blur"
 msgstr "그림자 흐림"
+
+#. FGU8f
+#: include/svx/strings.hrc:368
+msgctxt "SIP_SA_SHADOWPERSP"
+msgid "Perspective shadow"
+msgstr "원근감 있는 그림자"
+
+#. MV529
+#: include/svx/strings.hrc:369
+msgctxt "SIP_SA_CAPTIONTYPE"
+msgid "Type of legend"
+msgstr "설명선 유형"
+
+#. GAtWb
+#: include/svx/strings.hrc:370
+msgctxt "SIP_SA_CAPTIONFIXEDANGLE"
+msgid "Fixed legend angle"
+msgstr "설명선 각도 고정"
+
+#. SgHKq
+#: include/svx/strings.hrc:371
+msgctxt "SIP_SA_CAPTIONANGLE"
+msgid "Legend angle"
+msgstr "설명선 각도"
+
+#. gwcQp
+#: include/svx/strings.hrc:372
+msgctxt "SIP_SA_CAPTIONGAP"
+msgid "Legend lines spacing"
+msgstr "설명선 간격"
+
+#. 6uEae
+#: include/svx/strings.hrc:373
+msgctxt "SIP_SA_CAPTIONESCDIR"
+msgid "Legend exit alignment"
+msgstr "설명선 나가는 방향"
+
+#. TXjGv
+#: include/svx/strings.hrc:374
+msgctxt "SIP_SA_CAPTIONESCISREL"
+msgid "Relative exit legend"
+msgstr "설명선 상대적 시작 위치"
+
+#. Z5bQB
+#: include/svx/strings.hrc:375
+msgctxt "SIP_SA_CAPTIONESCREL"
+msgid "Relative exit legend"
+msgstr "설명선 상대적 시작 위치"
+
+#. 4TmFK
+#: include/svx/strings.hrc:376
+msgctxt "SIP_SA_CAPTIONESCABS"
+msgid "Absolute exit of legend"
+msgstr "설명선 절대적 시작 위치"
+
+#. V9TG8
+#: include/svx/strings.hrc:377
+msgctxt "SIP_SA_CAPTIONLINELEN"
+msgid "Legend line length"
+msgstr "설명선 길이"
+
+#. haQgi
+#: include/svx/strings.hrc:378
+msgctxt "SIP_SA_CAPTIONFITLINELEN"
+msgid "AutoLength of legend lines"
+msgstr "설명선 자동 길이"
 
 #. 8sDXi
 #: include/svx/strings.hrc:379
@@ -148,6 +502,48 @@ msgctxt "SIP_SA_TEXTCOLUMNS_SPACING"
 msgid "Column spacing"
 msgstr "단 간격"
 
+#. F9FzF
+#: include/svx/strings.hrc:404
+msgctxt "SIP_SA_TEXT_USEFIXEDCELLHEIGHT"
+msgid "Use font-independent line spacing"
+msgstr "글꼴과 무관한 줄 간격 사용"
+
+#. 2XCPo
+#: include/svx/strings.hrc:419
+msgctxt "SIP_SA_MEASURETEXTHPOS"
+msgid "Dimension value - horizontal position"
+msgstr "치수 값 - 수평 위치"
+
+#. DxA8Z
+#: include/svx/strings.hrc:420
+msgctxt "SIP_SA_MEASURETEXTVPOS"
+msgid "Dimension value - vertical position"
+msgstr "치수 값 - 수직 위치"
+
+#. jw9E7
+#: include/svx/strings.hrc:424
+msgctxt "SIP_SA_MEASUREHELPLINE1LEN"
+msgid "Backlog of dimension help line 1"
+msgstr "치수 안내선 1 길이"
+
+#. CYFg6
+#: include/svx/strings.hrc:425
+msgctxt "SIP_SA_MEASUREHELPLINE2LEN"
+msgid "Backlog of dimension help line 2"
+msgstr "치수 안내선 2 길이"
+
+#. cFVVA
+#: include/svx/strings.hrc:427
+msgctxt "SIP_SA_MEASURETEXTROTA90"
+msgid "Dimension value across dimension line"
+msgstr "치수 값을 치수선에 가로로"
+
+#. VVAgC
+#: include/svx/strings.hrc:428
+msgctxt "SIP_SA_MEASURETEXTUPSIDEDOWN"
+msgid "Rotate dimension value by 180 degree"
+msgstr "치수 값을 180도 회전"
+
 #. R4HoU
 #: include/svx/strings.hrc:430
 msgctxt "SIP_SA_MEASUREUNIT"
@@ -159,6 +555,84 @@ msgstr "측정 단위"
 msgctxt "SIP_SA_MEASURESHOWUNIT"
 msgid "Unit of measurement display"
 msgstr "측정 단위 표시"
+
+#. NFDC3
+#: include/svx/strings.hrc:433
+msgctxt "SIP_SA_MEASUREFORMATSTRING"
+msgid "Dimension value format"
+msgstr "치수 값 서식"
+
+#. UBjQk
+#: include/svx/strings.hrc:434
+msgctxt "SIP_SA_MEASURETEXTAUTOANGLE"
+msgid "AutoPositioning of the dimension value"
+msgstr "치수 값 자동 위치 지정"
+
+#. GDQC3
+#: include/svx/strings.hrc:435
+msgctxt "SIP_SA_MEASURETEXTAUTOANGLEVIEW"
+msgid "Angle for the automatic positioning of the dimension value"
+msgstr "치수 값 자동 위치 지정 각도"
+
+#. DB243
+#: include/svx/strings.hrc:436
+msgctxt "SIP_SA_MEASURETEXTISFIXEDANGLE"
+msgid "Determination of the dimension value angle"
+msgstr "치수 값 각도 지정"
+
+#. i3Bah
+#: include/svx/strings.hrc:437
+msgctxt "SIP_SA_MEASURETEXTFIXEDANGLE"
+msgid "Angle of the dimension value"
+msgstr "치수 값 각도"
+
+#. f3ed2
+#: include/svx/strings.hrc:447
+msgctxt "SIP_SA_LAYERNAME"
+msgid "Layer"
+msgstr "레이어"
+
+#. zNyKY
+#: include/svx/strings.hrc:460
+msgctxt "SIP_SA_SHEARANGLE"
+msgid "Single shear angle"
+msgstr "단일 기울이기 각도"
+
+#. 8Q88u
+#: include/svx/strings.hrc:479
+msgctxt "SIP_EE_PARA_OUTLLRSPACE"
+msgid "Numbering indents"
+msgstr "번호 매기기 들여쓰기"
+
+#. inGxX
+#: include/svx/strings.hrc:480
+msgctxt "SIP_EE_PARA_OUTLLEVEL"
+msgid "Numbering level"
+msgstr "번호 매기기 수준"
+
+#. 2CtLK
+#: include/svx/strings.hrc:481
+msgctxt "SIP_EE_PARA_BULLET"
+msgid "Bullets and Numberings"
+msgstr "글머리 기호 및 번호 매기기"
+
+#. PFSUR
+#: include/svx/strings.hrc:498
+msgctxt "SIP_EE_CHAR_ESCAPEMENT"
+msgid "Superscript/subscript"
+msgstr "위 첨자/아래 첨자"
+
+#. 6aFx2
+#: include/svx/strings.hrc:514
+msgctxt "SIP_SA_GRAFMODE"
+msgid "Image mode"
+msgstr "이미지 모드"
+
+#. Ni9KZ
+#: include/svx/strings.hrc:515
+msgctxt "SIP_SA_GRAFCROP"
+msgid "Crop"
+msgstr "자르기"
 
 #. kVnke
 #: include/svx/strings.hrc:516
@@ -208,6 +682,13 @@ msgctxt "STR_ObjNameSingulFONTWORK"
 msgid "Fontwork"
 msgstr "폰트워크"
 
+#. FgChT
+#. Strings for the Draw-Dialog --------------------------------------------
+#: include/svx/strings.hrc:542
+msgctxt "RID_SVXSTR_SOLID"
+msgid "Continuous"
+msgstr "실선"
+
 #. uNL7M
 #: include/svx/strings.hrc:543
 msgctxt "RID_SVXSTR_GRADIENT"
@@ -219,6 +700,24 @@ msgstr "그라데이션"
 msgctxt "RID_SVXSTR_USE_BACKGROUND"
 msgid "Use Slide Background"
 msgstr "슬라이드 배경 사용"
+
+#. HcGBQ
+#: include/svx/strings.hrc:547
+msgctxt "RID_SVXSTR_PATTERN_UNTITLED"
+msgid "Untitled Pattern"
+msgstr "제목 없는 패턴"
+
+#. hGaEK
+#: include/svx/strings.hrc:557
+msgctxt "RID_SVXSTR_TRANSPARENCE"
+msgid "Transparency"
+msgstr "투명도"
+
+#. RHEXM
+#: include/svx/strings.hrc:562
+msgctxt "RID_SVXSTR_GRAFMODE_MONO"
+msgid "Black/White"
+msgstr "흑백"
 
 #. ZWz8Y
 #: include/svx/strings.hrc:564
@@ -287,6 +786,18 @@ msgstr "진한 파랑 1"
 msgctxt "RID_SVXSTR_COLOR_DEFAULT_SHAPE_FILLING"
 msgid "Light Blue 2"
 msgstr "연한 파랑 2"
+
+#. 5VFSV
+#: include/svx/strings.hrc:606
+msgctxt "RID_SVXSTR_COLOR_LIGHTTEAL"
+msgid "Light Teal"
+msgstr "밝은 청록색"
+
+#. dYdEW
+#: include/svx/strings.hrc:620
+msgctxt "RID_SVXSTR_COLOR_DARKTEAL"
+msgid "Dark Teal"
+msgstr "어두운 청록색"
 
 #. BZGUS
 #. Elements of the Material color palette
@@ -433,17 +944,48 @@ msgctxt "RID_SVXSTR_COLOR_MATERIAL_BLUE_GRAY"
 msgid "Blue Gray"
 msgstr "청회색"
 
+#. 4gHhZ
+#. 16 old AutoFormat Table Styles
+#: include/svx/strings.hrc:679
+msgctxt "RID_SVXSTR_TBLAFMT_3D"
+msgid "3D"
+msgstr "3D"
+
+#. sQpNL
+#: include/svx/strings.hrc:685
+msgctxt "RID_SVXSTR_TBLAFMT_CURRENCY_3D"
+msgid "Currency 3D"
+msgstr "통화 3D"
+
+#. YVY2f
+#: include/svx/strings.hrc:701
+msgctxt "RID_SVXSTR_TBLAFMT_LO6_ELEGANT"
+msgid "Elegant"
+msgstr "우아함"
+
 #. Q9rDT
 #: include/svx/strings.hrc:702
 msgctxt "RID_SVXSTR_TBLAFMT_LO6_FINANCIAL"
 msgid "Financial"
 msgstr "재무"
 
+#. CHXkk
+#: include/svx/strings.hrc:705
+msgctxt "RID_SVXSTR_TBLAFMT_LO6_SIMPLE_LIST_SHADED"
+msgid "Simple List Shaded"
+msgstr "음영이 있는 단순 목록"
+
 #. YXbPg
 #: include/svx/strings.hrc:714
 msgctxt "RID_SVXSTR_GRDT0"
 msgid "Gradient"
 msgstr "그라데이션"
+
+#. WyGuh
+#: include/svx/strings.hrc:716
+msgctxt "RID_SVXSTR_GRDT2"
+msgid "Linear magenta/green"
+msgstr "선형 자홍색/녹색"
 
 #. S3bJ9
 #. gradients of unknown provenience
@@ -487,6 +1029,12 @@ msgstr "청록색 그라데이션"
 msgctxt "RID_SVXSTR_GRDT66"
 msgid "Blue Gradient"
 msgstr "파란색 그라데이션"
+
+#. fFZia
+#: include/svx/strings.hrc:791
+msgctxt "RID_SVXSTR_GRDT68"
+msgid "Night"
+msgstr "밤"
 
 #. 4ECED
 #: include/svx/strings.hrc:792
@@ -657,6 +1205,30 @@ msgctxt "RID_SVXSTR_HATCH15"
 msgid "Hatching"
 msgstr "해칭"
 
+#. FJati
+#: include/svx/strings.hrc:826
+msgctxt "RID_SVXSTR_BMP0"
+msgid "Empty"
+msgstr "비어 있음"
+
+#. Q4jUs
+#: include/svx/strings.hrc:827
+msgctxt "RID_SVXSTR_BMP1"
+msgid "Painted White"
+msgstr "흰색 페인트"
+
+#. AVGfC
+#: include/svx/strings.hrc:842
+msgctxt "RID_SVXSTR_BMP16"
+msgid "Color Stripes"
+msgstr "색 줄무늬"
+
+#. 5FiBd
+#: include/svx/strings.hrc:844
+msgctxt "RID_SVXSTR_BMP18"
+msgid "Parchment Studio"
+msgstr "양피지 스튜디오"
+
 #. yvGs3
 #: include/svx/strings.hrc:848
 msgctxt "RID_SVXSTR_BMP79"
@@ -746,6 +1318,12 @@ msgstr "스튜디오"
 msgctxt "RID_SVXSTR_BMP53"
 msgid "Wave"
 msgstr "물결선"
+
+#. sD7Mf
+#: include/svx/strings.hrc:908
+msgctxt "RID_SVXSTR_BMP68"
+msgid "Outlined Diamond"
+msgstr "윤곽선이 있는 마름모"
 
 #. J4CJa
 #: include/svx/strings.hrc:916
@@ -951,6 +1529,12 @@ msgctxt "RID_SVXSTR_DASH30"
 msgid "Double Dash Dot Dot (Rounded)"
 msgstr "이중 파선 이점(둥근)"
 
+#. iKAwD
+#: include/svx/strings.hrc:951
+msgctxt "RID_SVXSTR_IMAP_ALL_FILTER"
+msgid "All formats"
+msgstr "모든 형식"
+
 #. UydWB
 #. To translators: this is an arrow head style
 #: include/svx/strings.hrc:953
@@ -1098,6 +1682,18 @@ msgctxt "RID_SVXSTR_LEND31"
 msgid "CF Zero Many"
 msgstr "까마귀발 0·다수"
 
+#. LfjDh
+#: include/svx/strings.hrc:1027
+msgctxt "RID_SVXSTR_ORIGDOCRECOV"
+msgid "Original document recovered"
+msgstr "원본 문서 복구됨"
+
+#. tEbUT
+#: include/svx/strings.hrc:1030
+msgctxt "RID_SVXSTR_NOTRECOVYET"
+msgid "Not recovered yet"
+msgstr "아직 복구 안 됨"
+
 #. rDiwr
 #: include/svx/strings.hrc:1031
 msgctxt "RID_SVXSTR_WILLDISCARD"
@@ -1110,11 +1706,71 @@ msgctxt "RID_SVXSTR_RECOVERY_INPROGRESS"
 msgid "%PRODUCTNAME %PRODUCTVERSION has begun recovering your documents. Depending on the size of the documents this process can take some time."
 msgstr "%PRODUCTNAME %PRODUCTVERSION가 문서 복구를 시작합니다. 이 작업은 문서의 크기에 따라 몇 분 정도의 시간이 소요됩니다."
 
+#. xXhtG
+#: include/svx/strings.hrc:1039
+msgctxt "RID_SVXSTR_SAVEAS_IMAGE"
+msgid "Save as Image"
+msgstr "이미지로 저장"
+
 #. 4rBwc
 #: include/svx/strings.hrc:1040
 msgctxt "RID_SVXSTR_PASTE_AS_DIALOG_TITLE"
 msgid "Paste As"
 msgstr "붙여넣기 형식"
+
+#. 4DonY
+#: include/svx/strings.hrc:1046
+msgctxt "RID_SVX_3D_UNDO_LATHE"
+msgid "Create rotation object"
+msgstr "회전 개체 만들기"
+
+#. 5uYha
+#: include/svx/strings.hrc:1055
+msgctxt "RID_GALLERYSTR_THEME_3D"
+msgid "3D Effects"
+msgstr "3D 효과"
+
+#. dAwiC
+#: include/svx/strings.hrc:1059
+msgctxt "RID_GALLERYSTR_THEME_FLAGS"
+msgid "Flags"
+msgstr "깃발"
+
+#. as3XM
+#: include/svx/strings.hrc:1074
+msgctxt "RID_GALLERYSTR_THEME_TXTSHAPES"
+msgid "Textshapes"
+msgstr "텍스트 도형"
+
+#. a46Xm
+#: include/svx/strings.hrc:1083
+msgctxt "RID_GALLERYSTR_THEME_CALENDAR"
+msgid "Calendar"
+msgstr "달력"
+
+#. YpuGv
+#: include/svx/strings.hrc:1084
+msgctxt "RID_GALLERYSTR_THEME_NAVIGATION"
+msgid "Navigation"
+msgstr "탐색"
+
+#. G4Ckx
+#: include/svx/strings.hrc:1111
+msgctxt "RID_SVXSTR_DEPTH_4"
+msgid "10 ~cm"
+msgstr "10cm(~C)"
+
+#. uDT6G
+#: include/svx/strings.hrc:1123
+msgctxt "RID_SVXSTR_BY_AUTHOR"
+msgid "By author"
+msgstr "작성자별"
+
+#. DPbrc
+#: include/svx/strings.hrc:1127
+msgctxt "RID_SVXSTR_MORE"
+msgid "More Options..."
+msgstr "추가 옵션..."
 
 #. PHvFX
 #: include/svx/strings.hrc:1131
@@ -1218,6 +1874,12 @@ msgctxt "RID_SVXSTR_UNDO_THEME_COLOR_CHANGE"
 msgid "Theme Color Change"
 msgstr "테마 색 변경"
 
+#. KDSyh
+#: include/svx/strings.hrc:1159
+msgctxt "RID_SVXSTR_UNDO_APPLY_EXTRUSION_PROJECTION"
+msgid "Change Projection Type"
+msgstr "투영 유형 변경"
+
 #. EoET4
 #. SvxRectCtl
 #: include/svx/strings.hrc:1179
@@ -1238,6 +1900,12 @@ msgctxt "RID_STR_NO_PROPERTIES"
 msgid "No control selected"
 msgstr "선택된 컨트롤 없음"
 
+#. qS9Rn
+#: include/svx/strings.hrc:1203
+msgctxt "RID_STR_FMEXPLORER"
+msgid "Form Navigator"
+msgstr "양식 탐색기"
+
 #. FWPxF
 #: include/svx/strings.hrc:1205
 msgctxt "RID_STR_HIDDEN"
@@ -1256,11 +1924,53 @@ msgctxt "RID_STR_CONTROL"
 msgid "Control"
 msgstr "컨트롤"
 
+#. zzFRi
+#: include/svx/strings.hrc:1213
+msgctxt "RID_STR_SYNTAXERROR"
+msgid "Syntax error in query expression"
+msgstr "쿼리 식의 구문 오류"
+
+#. fS8JJ
+#: include/svx/strings.hrc:1214
+msgctxt "RID_STR_DELETECONFIRM_RECORD"
+msgid "You intend to delete 1 record."
+msgstr "레코드 1개를 삭제하려고 합니다."
+
+#. Qb4Gk
+#: include/svx/strings.hrc:1215
+msgctxt "RID_STR_DELETECONFIRM_RECORDS"
+msgid "# records will be deleted."
+msgstr "레코드 #개가 삭제됩니다."
+
+#. Kb7sF
+#: include/svx/strings.hrc:1217
+msgctxt "RID_STR_NAVIGATIONBAR"
+msgid "Navigation bar"
+msgstr "탐색 막대"
+
+#. pKEQb
+#: include/svx/strings.hrc:1218
+msgctxt "RID_STR_COLUMN"
+msgid "Col"
+msgstr "열"
+
+#. ZeaDk
+#: include/svx/strings.hrc:1222
+msgctxt "RID_STR_UNDO_CONTAINER_REMOVE_MULTIPLE"
+msgid "Delete # objects"
+msgstr "개체 #개 삭제"
+
 #. FoXgt
 #: include/svx/strings.hrc:1224
 msgctxt "RID_STR_UNDO_MODEL_REPLACE"
 msgid "Replace Control"
 msgstr "컨트롤 바꾸기"
+
+#. ZGDAr
+#: include/svx/strings.hrc:1226
+msgctxt "RID_STR_PROPTITLE_EDIT"
+msgid "Text Box"
+msgstr "텍스트 상자"
 
 #. qT2Ed
 #: include/svx/strings.hrc:1242
@@ -1272,7 +1982,13 @@ msgstr "이미지 컨트롤"
 #: include/svx/strings.hrc:1244
 msgctxt "RID_STR_PROPTITLE_DBGRID"
 msgid "Table Control"
-msgstr "표 컨트롤"
+msgstr "테이블 컨트롤"
+
+#. eGgm4
+#: include/svx/strings.hrc:1247
+msgctxt "RID_STR_PROPTITLE_NAVBAR"
+msgid "Navigation Bar"
+msgstr "탐색 막대"
 
 #. s94UU
 #: include/svx/strings.hrc:1250
@@ -1286,11 +2002,47 @@ msgctxt "RID_STR_NODATACONTROLS"
 msgid "No data-related controls in the current form!"
 msgstr "현재의 양식에는 데이터 관련 컨트롤이 없습니다."
 
+#. 2wgdY
+#: include/svx/strings.hrc:1255
+msgctxt "RID_STR_FILTER_NAVIGATOR"
+msgid "Filter navigator"
+msgstr "필터 탐색기"
+
 #. 6RPtu
 #: include/svx/strings.hrc:1258
 msgctxt "RID_STR_NOCONTROLS_FOR_EXTERNALDISPLAY"
 msgid "Valid bound controls which can be used in the table view do not exist in the current form."
 msgstr "현재의 양식에는 표 보기에 사용될 수 있는 유효한 연결된 컨트롤이 없습니다."
+
+#. F8FgA
+#: include/svx/strings.hrc:1265
+msgctxt "RID_STR_SVT_SQL_SYNTAX_TABLE"
+msgid "The database does not contain a table named \"#\"."
+msgstr "데이터베이스에 \"#\" 이름을 가진 테이블이 없습니다."
+
+#. EDcU7
+#: include/svx/strings.hrc:1266
+msgctxt "RID_STR_SVT_SQL_SYNTAX_TABLE_OR_QUERY"
+msgid "The database does contain neither a table nor a query named \"#\"."
+msgstr "데이터베이스에 \"#\" 이름을 가진 테이블이나 쿼리가 없습니다."
+
+#. YBFF5
+#: include/svx/strings.hrc:1267
+msgctxt "RID_STR_SVT_SQL_SYNTAX_TABLE_EXISTS"
+msgid "The database already contains a table or view with name \"#\"."
+msgstr "데이터베이스에 \"#\" 이름을 가진 테이블 또는 보기가 이미 있습니다."
+
+#. VkeLY
+#: include/svx/strings.hrc:1269
+msgctxt "RID_STR_SVT_SQL_SYNTAX_COLUMN"
+msgid "The column \"#1\" is unknown in the table \"#2\"."
+msgstr "\"#1\" 열은 \"#2\" 테이블에서 알 수 없습니다."
+
+#. ZGAAQ
+#: include/svx/strings.hrc:1272
+msgctxt "RID_STR_DATANAVIGATOR"
+msgid "Data Navigator"
+msgstr "데이터 탐색기"
 
 #. JpaM6
 #: include/svx/strings.hrc:1277
@@ -1346,6 +2098,12 @@ msgstr ""
 "\n"
 "이 바인딩을 삭제하시겠습니까?"
 
+#. BTmNa
+#: include/svx/strings.hrc:1315
+msgctxt "RID_SVXSTR_QUERY_EXIT_RECOVERY"
+msgid "Are you sure you want to discard the %PRODUCTNAME document recovery data?"
+msgstr "%PRODUCTNAME 문서 복구 데이터를 삭제하시겠습니까?"
+
 #. hYuHD
 #: include/svx/strings.hrc:1317
 msgctxt "RID_SVXSTR_RULER_TAB_LEFT"
@@ -1363,6 +2121,12 @@ msgstr "오른쪽/아래"
 msgctxt "RID_SVXSTR_RULER_TAB_CENTER"
 msgid "Centered"
 msgstr "가운데"
+
+#. kX7GR
+#: include/svx/strings.hrc:1320
+msgctxt "RID_SVXSTR_RULER_TAB_DECIMAL"
+msgid "Decimal"
+msgstr "소수점"
 
 #. JKJvf
 #: include/svx/strings.hrc:1322
@@ -1388,6 +2152,18 @@ msgctxt "RID_SVXSTR_RULER_TAB_POS_DECIMAL"
 msgid "Tab Position: Decimal"
 msgstr "탭 위치: 소수점"
 
+#. 7vecp
+#: include/svx/strings.hrc:1327
+msgctxt "RID_SVXSTR_INSERT_HELPTEXT"
+msgid "Insert mode. Click to change to overwrite mode."
+msgstr "삽입 모드. 덮어쓰기 모드로 전환하려면 클릭하십시오."
+
+#. ZCWNC
+#: include/svx/strings.hrc:1328
+msgctxt "RID_SVXSTR_OVERWRITE_HELPTEXT"
+msgid "Overwrite mode. Click to change to insert mode."
+msgstr "덮어쓰기 모드. 삽입 모드로 전환하려면 클릭하십시오."
+
 #. qqCSF
 #: include/svx/strings.hrc:1331
 msgctxt "RID_SVXSTR_INSERT_TEXT"
@@ -1398,7 +2174,7 @@ msgstr "삽입"
 #: include/svx/strings.hrc:1332
 msgctxt "RID_SVXSTR_SELECTIONMODE_HELPTEXT"
 msgid "%1. Click to change selection mode."
-msgstr "%1. 선택 모드를 바꾸려면 클릭합니다."
+msgstr "%1. 선택 모드를 바꾸려면 클릭하십시오."
 
 #. Yydkh
 #: include/svx/strings.hrc:1335
@@ -1459,6 +2235,36 @@ msgstr "수식"
 msgctxt "RID_SVXSTR_ROW_COLUMN_HINT"
 msgid "Row and Column"
 msgstr "행 및 열"
+
+#. Bc5Sg
+#: include/svx/strings.hrc:1351
+msgctxt "RID_SVXSTR_ZOOMTOOL_HINT"
+msgid "Zoom factor. Right-click to change zoom factor or click to open Zoom dialog."
+msgstr "확대/축소 비율. 비율을 바꾸려면 마우스 오른쪽 버튼을 클릭하고, 확대/축소 대화 상자를 열려면 클릭하십시오."
+
+#. E5Xj8
+#: include/svx/strings.hrc:1358
+msgctxt "RID_SVXSTR_ZOOM_150"
+msgid "150%"
+msgstr "150%"
+
+#. CVSwo
+#: include/svx/strings.hrc:1370
+msgctxt "RID_SVXSTR_SEARCH_END_WRAPPED"
+msgid "Reached the end of the document, continued from the beginning"
+msgstr "문서 끝에 도달하여 처음부터 계속합니다."
+
+#. xACuY
+#: include/svx/strings.hrc:1373
+msgctxt "RID_SVXSTR_SEARCH_NAV_ELEMENT_NOT_FOUND"
+msgid "Navigation Element not found"
+msgstr "탐색 요소를 찾지 못했습니다."
+
+#. nDCC4
+#: include/svx/strings.hrc:1375
+msgctxt "RID_SVXSTR_SEARCH_START_WRAPPED"
+msgid "Reached the beginning of the document, continued from the end"
+msgstr "문서 처음에 도달하여 끝부터 계속합니다."
 
 #. FNdxE
 #: include/svx/strings.hrc:1376
@@ -1533,6 +2339,12 @@ msgctxt "RID_SVXSTR_FINDBAR_MATCHDIACRITICS"
 msgid "Match Diacritics"
 msgstr "발음 구별 기호 일치"
 
+#. 59ENV
+#: include/svx/strings.hrc:1420
+msgctxt "RID_SVXSTR_FINDBAR_SEARCHFORMATTED"
+msgid "Formatted Display"
+msgstr "서식 있는 표시"
+
 #. hAmnh
 #: include/svx/strings.hrc:1422
 msgctxt "STR_IMAGE_ORIGINAL_SIZE"
@@ -1569,11 +2381,59 @@ msgctxt "STR_IMAGE_JPEG"
 msgid "JPEG image"
 msgstr "JPEG 이미지"
 
+#. oGKBg
+#: include/svx/strings.hrc:1428
+msgctxt "STR_IMAGE_PNG"
+msgid "PNG image"
+msgstr "PNG 이미지"
+
+#. Fkrjs
+#: include/svx/strings.hrc:1429
+msgctxt "STR_IMAGE_TIFF"
+msgid "TIFF image"
+msgstr "TIFF 이미지"
+
+#. VWyEb
+#: include/svx/strings.hrc:1430
+msgctxt "STR_IMAGE_WMF"
+msgid "WMF image"
+msgstr "WMF 이미지"
+
+#. pCpoE
+#: include/svx/strings.hrc:1431
+msgctxt "STR_IMAGE_MET"
+msgid "MET image"
+msgstr "MET 이미지"
+
+#. DELaB
+#: include/svx/strings.hrc:1432
+msgctxt "STR_IMAGE_PCT"
+msgid "PCT image"
+msgstr "PCT 이미지"
+
+#. 3AZAG
+#: include/svx/strings.hrc:1433
+msgctxt "STR_IMAGE_SVG"
+msgid "SVG image"
+msgstr "SVG 이미지"
+
+#. aCEJW
+#: include/svx/strings.hrc:1434
+msgctxt "STR_IMAGE_BMP"
+msgid "BMP image"
+msgstr "BMP 이미지"
+
 #. NBoWH
 #: include/svx/strings.hrc:1435
 msgctxt "STR_IMAGE_WEBP"
 msgid "WebP image"
 msgstr "WebP 이미지"
+
+#. xLF42
+#: include/svx/strings.hrc:1440
+msgctxt "RID_SVXSTR_UNDO_GRAFMODE"
+msgid "Image Mode"
+msgstr "이미지 모드"
 
 #. keSs2
 #: include/svx/strings.hrc:1474
@@ -1594,11 +2454,35 @@ msgctxt "RID_SUBSETMAP"
 msgid "Latin-1 Supplement"
 msgstr "라틴-1 보충"
 
+#. h6THj
+#: include/svx/strings.hrc:1486
+msgctxt "RID_SUBSETMAP"
+msgid "Latin Extended-A"
+msgstr "라틴어 확장-A"
+
+#. o4EF9
+#: include/svx/strings.hrc:1487
+msgctxt "RID_SUBSETMAP"
+msgid "Latin Extended-B"
+msgstr "라틴어 확장-B"
+
 #. AwDCU
 #: include/svx/strings.hrc:1491
 msgctxt "RID_SUBSETMAP"
 msgid "Greek and Coptic"
 msgstr "그리스어 및 콥트어"
+
+#. HqFTh
+#: include/svx/strings.hrc:1509
+msgctxt "RID_SUBSETMAP"
+msgid "Basic Georgian"
+msgstr "기본 조지아어"
+
+#. npAc8
+#: include/svx/strings.hrc:1510
+msgctxt "RID_SUBSETMAP"
+msgid "Georgian Extended"
+msgstr "조지아어 (확장)"
 
 #. dqrF5
 #: include/svx/strings.hrc:1512
@@ -1606,17 +2490,95 @@ msgctxt "RID_SUBSETMAP"
 msgid "Latin Extended Additional"
 msgstr "라틴 확장 추가"
 
+#. jzA5i
+#: include/svx/strings.hrc:1517
+msgctxt "RID_SUBSETMAP"
+msgid "Combining Diacritical Symbols"
+msgstr "기호용 조합 분음 기호"
+
+#. AE5wq
+#: include/svx/strings.hrc:1590
+msgctxt "RID_SUBSETMAP"
+msgid "Cherokee"
+msgstr "체로키어"
+
 #. bPnDb
 #: include/svx/strings.hrc:1591
 msgctxt "RID_SUBSETMAP"
 msgid "Unified Canadian Aboriginal Syllabics"
 msgstr "통합 캐나다 원주민 음절 문자"
 
+#. GGdze
+#: include/svx/strings.hrc:1598
+msgctxt "RID_SUBSETMAP"
+msgid "CJK Radical Supplement"
+msgstr "한중일 부수 추가"
+
+#. WLLAP
+#: include/svx/strings.hrc:1599
+msgctxt "RID_SUBSETMAP"
+msgid "Kangxi Radicals"
+msgstr "강희 부수"
+
+#. fCpRM
+#: include/svx/strings.hrc:1608
+msgctxt "RID_SUBSETMAP"
+msgid "CJK Strokes"
+msgstr "한중일 획"
+
+#. fYpFz
+#: include/svx/strings.hrc:1620
+msgctxt "RID_SUBSETMAP"
+msgid "Georgian Supplement"
+msgstr "조지아어 추가"
+
+#. 428ER
+#: include/svx/strings.hrc:1633
+msgctxt "RID_SUBSETMAP"
+msgid "Latin Extended-C"
+msgstr "라틴어 확장-C"
+
 #. XSygw
 #: include/svx/strings.hrc:1658
 msgctxt "RID_SUBSETMAP"
 msgid "Unified Canadian Aboriginal Syllabics Extended"
 msgstr "통합 캐나다 원주민 음절 문자 확장"
+
+#. UsAq2
+#: include/svx/strings.hrc:1665
+msgctxt "RID_SUBSETMAP"
+msgid "Hangul Jamo Extended-A"
+msgstr "한글 자모 확장-A"
+
+#. xyswt
+#: include/svx/strings.hrc:1688
+msgctxt "RID_SUBSETMAP"
+msgid "Playing Cards"
+msgstr "트럼프 카드"
+
+#. GWufB
+#: include/svx/strings.hrc:1705
+msgctxt "RID_SUBSETMAP"
+msgid "Caucasian Albanian"
+msgstr "캅카스 알바니아 문자"
+
+#. 9NCBd
+#: include/svx/strings.hrc:1736
+msgctxt "RID_SUBSETMAP"
+msgid "Ahom"
+msgstr "아홈 문자"
+
+#. 45hVB
+#: include/svx/strings.hrc:1751
+msgctxt "RID_SUBSETMAP"
+msgid "Marchen"
+msgstr "마르첸 문자"
+
+#. TGJHU
+#: include/svx/strings.hrc:1760
+msgctxt "RID_SUBSETMAP"
+msgid "Nushu"
+msgstr "여서 문자"
 
 #. BYA5Y
 #: include/svx/strings.hrc:1765
@@ -2249,6 +3211,17 @@ msgctxt "STR_WARNING_GRAPHIC_PIXEL_COUNT_HIGH"
 msgid "Image '%NAME%' has too many pixels for the current size (%DPIX% x %DPIY% DPI)"
 msgstr "'%NAME%' 이미지는 현재 크기에 비해 픽셀이 너무 많습니다(%DPIX% x %DPIY% DPI)"
 
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
+#. hdbAu
+#: include/svx/svxitems.hrc:37
+msgctxt "RID_ATTR_NAMES"
+msgid "Character"
+msgstr "문자"
+
 #. gctnb
 #: include/svx/svxitems.hrc:59
 msgctxt "RID_ATTR_NAMES"
@@ -2278,6 +3251,18 @@ msgstr "페이지 줄 간격"
 msgctxt "RID_ATTR_NAMES"
 msgid "Character highlighting color"
 msgstr "문자 강조 색"
+
+#. tkSdX
+#: svx/inc/fieldunit.hrc:40
+msgctxt "RID_SVXSTR_FIELDUNIT_TABLE"
+msgid "Char"
+msgstr "문자"
+
+#. DyFjJ
+#: svx/inc/fieldunit.hrc:41
+msgctxt "RID_SVXSTR_FIELDUNIT_TABLE"
+msgid "Line"
+msgstr "줄"
 
 #. dzYEG
 #: svx/inc/fmstring.hrc:38
@@ -2496,6 +3481,20 @@ msgctxt "RID_SVXSTRARY_NUMBERINGTYPE"
 msgid "α, β, γ, ... (Greek)"
 msgstr "α, β, γ, ... (그리스어)"
 
+#. nR8RG
+#. NUMBER_ARABIC_INDIC
+#: svx/inc/numberingtype.hrc:67
+msgctxt "RID_SVXSTRARY_NUMBERINGTYPE"
+msgid "١, ٢, ٣, ٤, ... (Arabic)"
+msgstr "١, ٢, ٣, ٤, ... (아랍어)"
+
+#. jEE4r
+#. NUMBER_EAST_ARABIC_INDIC
+#: svx/inc/numberingtype.hrc:68
+msgctxt "RID_SVXSTRARY_NUMBERINGTYPE"
+msgid "۱, ۲, ۳, ۴, ... (Farsi)"
+msgstr "۱, ۲, ۳, ۴, ... (페르시아어)"
+
 #. Vd6uV
 #. enum SvxRotateMode ----------------------------------------------------
 #: svx/inc/rotationstrings.hrc:20
@@ -2520,6 +3519,12 @@ msgstr "셀 세로 가운데부터"
 msgctxt "RID_SVXITEMS_ROTATE_MODE_BOTTOM"
 msgid "From lower cell edge"
 msgstr "셀 아래쪽 가장자리부터"
+
+#. XH8p4
+#: svx/inc/samecontent.hrc:23
+msgctxt "RID_SVXSTRARY_SAMECONTENT"
+msgid "First, Left and Right Pages"
+msgstr "첫 번째, 왼쪽, 오른쪽 페이지"
 
 #. GAuJk
 #: svx/inc/spacing.hrc:27
@@ -2703,6 +3708,42 @@ msgctxt "RID_SVXSTRARY_MARGINS_CM"
 msgid "Extra Large (%1)"
 msgstr "아주 넓게(%1)"
 
+#. koHH6
+#: svx/inc/svxerr.hrc:31
+msgctxt "RID_SVXERRCTX"
+msgid "$(ERR) executing the thesaurus."
+msgstr "동의어 사전 실행 시 $(ERR)"
+
+#. fpWGL
+#: svx/inc/svxerr.hrc:33
+msgctxt "RID_SVXERRCTX"
+msgid "$(ERR) executing the spellcheck."
+msgstr "맞춤법 검사 실행 시 $(ERR)"
+
+#. KBiXG
+#: svx/inc/svxerr.hrc:35
+msgctxt "RID_SVXERRCTX"
+msgid "$(ERR) executing the hyphenation."
+msgstr "하이픈 넣기 실행 시 $(ERR)"
+
+#. G3CuN
+#: svx/inc/svxerr.hrc:37
+msgctxt "RID_SVXERRCTX"
+msgid "$(ERR) creating a dictionary."
+msgstr "사전 작성 시 $(ERR)"
+
+#. aLECe
+#: svx/inc/svxerr.hrc:39
+msgctxt "RID_SVXERRCTX"
+msgid "$(ERR) setting background attribute."
+msgstr "배경 속성 설정 시 $(ERR)"
+
+#. YFjdh
+#: svx/inc/svxerr.hrc:41
+msgctxt "RID_SVXERRCTX"
+msgid "$(ERR) loading the graphics."
+msgstr "그래픽 로드 시 $(ERR)"
+
 #. 436yB
 #: svx/inc/svxerr.hrc:49
 msgctxt "RID_SVXERRCODE"
@@ -2768,6 +3809,54 @@ msgstr "프레임 텍스트 영역 왼쪽"
 msgctxt "RID_SVXSW_FRAMEPOSITIONS"
 msgid "Right of frame text area"
 msgstr "프레임 텍스트 영역 오른쪽"
+
+#. gKq8G
+#: svx/inc/tabwin.hrc:29
+msgctxt "RID_RSC_TABWIN_PREFIX"
+msgid "Table"
+msgstr "테이블"
+
+#. 5yMG7
+#: svx/inc/txenctab.hrc:35
+msgctxt "RID_SVXSTR_TEXTENCODING_TABLE"
+msgid "Western Europe (DOS/OS2-850/International)"
+msgstr "서유럽(DOS/OS2-850/국제)"
+
+#. KYDEk
+#: svx/inc/txenctab.hrc:36
+msgctxt "RID_SVXSTR_TEXTENCODING_TABLE"
+msgid "Western Europe (DOS/OS2-437/US)"
+msgstr "서유럽(DOS/OS2-437/미국)"
+
+#. bdxAU
+#: svx/inc/txenctab.hrc:38
+msgctxt "RID_SVXSTR_TEXTENCODING_TABLE"
+msgid "Western Europe (DOS/OS2-861/Icelandic)"
+msgstr "서유럽(DOS/OS2-861/아이슬란드어)"
+
+#. 7f2UV
+#: svx/inc/txenctab.hrc:41
+msgctxt "RID_SVXSTR_TEXTENCODING_TABLE"
+msgid "Western Europe (ASCII/US)"
+msgstr "서유럽(ASCII/미국)"
+
+#. rEWLF
+#: svx/inc/txenctab.hrc:74
+msgctxt "RID_SVXSTR_TEXTENCODING_TABLE"
+msgid "Western Europe (Apple Macintosh/Icelandic)"
+msgstr "서유럽(Apple Macintosh/아이슬란드어)"
+
+#. USeUF
+#: svx/inc/txenctab.hrc:109
+msgctxt "RID_SVXSTR_TEXTENCODING_TABLE"
+msgid "Cyrillic (KOI8-U)"
+msgstr "키릴 자모(KOI8-U)"
+
+#. j4Hms
+#: svx/source/dialog/page.hrc:91
+msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
+msgid "Dia Slide"
+msgstr "필름 슬라이드"
 
 #. hwMzF
 #: svx/source/dialog/page.hrc:95

@@ -49,6 +49,11 @@ msgctxt "STR_FILTER_DOC_SAVING"
 msgid "Saving: "
 msgstr "저장하는 중: "
 
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
 #. QMgsn
 #: filter/uiconfig/ui/pdfgeneralpage.ui:52
 msgctxt "pdfgeneralpage|extended_tip|all"

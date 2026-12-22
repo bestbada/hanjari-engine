@@ -513,6 +513,11 @@ msgctxt "RID_STR_COLORSCHEME_SOLARIZED_LIGHT"
 msgid "Solarized Light"
 msgstr "Solarized 밝게"
 
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
 #. PuxWj
 #: basctl/uiconfig/basicide/ui/basicmacrodialog.ui:26
 msgctxt "basicmacrodialog|BasicMacroDialog"

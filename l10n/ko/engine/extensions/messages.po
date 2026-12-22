@@ -16,6 +16,11 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1552632628.000000\n"
 
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
 #. LZ36B
 #: extensions/inc/stringarrays.hrc:236
 msgctxt "RID_RSC_ENUM_WHEEL_BEHAVIOR"
@@ -146,6 +151,12 @@ msgctxt "datasourcepage|extended_tip|available"
 msgid "Registers the newly created database file in the office suite. The database will then be listed in the Data sources pane (Ctrl+Shift+F4). If this check box is cleared, the database will be available only by opening the database file."
 msgstr "새로 만든 데이터베이스 파일을 오피스 제품군에 등록합니다. 그러면 데이터베이스가 데이터 원본 창(Ctrl+Shift+F4)에 나열됩니다. 이 확인란을 선택하지 않으면 데이터베이스 파일을 열어야만 데이터베이스를 사용할 수 있습니다."
 
+#. gWYi6
+#: extensions/uiconfig/sabpilot/ui/defaultfieldselectionpage.ui:79
+msgctxt "defaultfieldselectionpage|defaultselectionno"
+msgid "No, one particular field is not going to be selected."
+msgstr "아니요, 필드는 선택되지 않습니다."
+
 #. XXEB7
 #: extensions/uiconfig/sabpilot/ui/fieldassignpage.ui:15
 msgctxt "fieldassignpage|label2"
@@ -173,6 +184,12 @@ msgstr "표 요소"
 msgctxt "groupradioselectionpage|label2"
 msgid "Table Element"
 msgstr "표 요소"
+
+#. Kw48Z
+#: extensions/uiconfig/sabpilot/ui/optiondbfieldpage.ui:80
+msgctxt "optiondbfieldpage|noRadiobutton"
+msgid "_No, I only want to save the value in the form."
+msgstr "아니요, 값만 저장하겠습니다(_N)."
 
 #. 2aTdA
 #: extensions/uiconfig/sabpilot/ui/selecttablepage.ui:77

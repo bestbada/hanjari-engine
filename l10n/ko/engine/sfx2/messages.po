@@ -377,6 +377,11 @@ msgctxt "STR_QUERY_CLR_UNAVAILABLE_DOCS_QUESTION"
 msgid "Do you want to clear all unavailable Documents?"
 msgstr "사용할 수 없는 문서를 모두 지우시겠습니까?"
 
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
 #. Fi5fa
 #: sfx2/inc/doctempl.hrc:35
 msgctxt "TEMPLATE_LONG_NAMES_ARY"

@@ -214,3 +214,8 @@ msgstr "데이터베이스로 연결을 하지 못했습니다. 새 버전의 %P
 msgctxt "STR_PARSER_CYCLIC_SUB_QUERIES"
 msgid "The statement contains a cyclic reference to one or more subqueries."
 msgstr "이 문에는 하나 이상의 하위 쿼리에 대한 순환 참조가 있습니다."
+
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"

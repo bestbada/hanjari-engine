@@ -84,6 +84,11 @@ msgstr ""
 "\n"
 "신뢰할 수 없는 이 공개 키로 문서를 암호화하시겠습니까?"
 
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
 #. 9jjfR
 #: xmlsecurity/uiconfig/ui/certgeneral.ui:250
 msgctxt "certgeneral|type"

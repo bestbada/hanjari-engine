@@ -32,6 +32,11 @@ msgstr ""
 "$(ARG1) 파일이 없습니다.\n"
 "올바른 파일 이름을 입력했는지 확인하십시오."
 
+#. dx2yy
+msgctxt "stock"
+msgid "_No"
+msgstr "아니요(_N)"
+
 #. CnQhU
 #: fpicker/uiconfig/ui/explorerfiledialog.ui:296
 msgctxt "explorerfiledialog|add"
