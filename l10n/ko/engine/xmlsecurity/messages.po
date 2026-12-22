@@ -209,3 +209,35 @@ msgstr "인증서 목록을 다시 불러옵니다."
 msgctxt "viewcertdialog|path"
 msgid "Certificate Path"
 msgstr "인증서 경로"
+
+msgctxt "STR_THUMBPRINT_SHA256"
+msgid "Thumbprint SHA256"
+msgstr "SHA256 지문"
+
+msgctxt "STR_XMLSECDLG_OLD_ODF_FORMAT"
+msgid "This document contains signatures in ODF 1.1 (OpenOffice.org 2.x) format. "
+msgstr "이 문서에는 ODF 1.1(OpenOffice.org 2.x) 형식의 서명이 있습니다. "
+
+msgctxt "STR_XMLSECDLG_QUERY_REMOVEDOCSIGNBEFORESIGN"
+msgid "Adding or removing a macro signature will remove all document signatures.\n"
+msgstr "매크로 서명을 추가하거나 제거하면 모든 문서 서명이 제거됩니다.\n"
+
+msgctxt "STR_XMLSECDLG_QUERY_REALLYREMOVE"
+msgid "Document signature cannot be restored, once removed.\n"
+msgstr "문서 서명은 제거하면 복원할 수 없습니다.\n"
+
+msgctxt "selectcertificatedialog|str_loaded_certs_x509_keychain"
+msgid "Keychain Access and the NSS Certificate DB (X.509)"
+msgstr "키체인 접근 및 NSS 인증서 DB(X.509)"
+
+msgctxt "certdetails|valuedetails-atkobject"
+msgid "Value Details"
+msgstr "값 세부 정보"
+
+msgctxt "selectcertificatedialog|search-label"
+msgid "_Search:"
+msgstr "검색(_S):"
+
+msgctxt "selectcertificatedialog|searchbox-atkobject"
+msgid "Search"
+msgstr "검색"

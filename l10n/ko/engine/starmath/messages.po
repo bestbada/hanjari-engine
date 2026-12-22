@@ -649,3 +649,219 @@ msgstr "수식 코드의 크기를 지정한 확대 비율만큼 축소하거나
 msgctxt "extended_tip|SmathSettings"
 msgid "Defines formula settings that will be valid for all documents."
 msgstr "모든 문서에 적용할 수식 설정을 정의합니다."
+
+msgctxt "RID_CATEGORY_LIMITS"
+msgid "Limits"
+msgstr "제한"
+
+msgctxt "RID_CATEGORY_INTEGRALS"
+msgid "Integrals"
+msgstr "적분"
+
+msgctxt "RID_ELEMENTGROUP_UNARY_OPERATORS"
+msgid "Unary Operators"
+msgstr "단항 연산자"
+
+msgctxt "RID_ELEMENTGROUP_BINARY_OPERATORS"
+msgid "Common Binary Operators"
+msgstr "일반 이항 연산자"
+
+msgctxt "RID_ELEMENTGROUP_LOGICAL_OPERATORS"
+msgid "Logical Operators"
+msgstr "논리 연산자"
+
+msgctxt "RID_ELEMENTGROUP_COMMON_RELATIONS"
+msgid "Common Relational Operators"
+msgstr "일반 관계 연산자"
+
+msgctxt "RID_ELEMENTGROUP_ADVANCED_RELATIONS"
+msgid "Advanced Relational Operators"
+msgstr "고급 관계 연산자"
+
+msgctxt "RID_ELEMENTGROUP_DOUBLE_ARROWS"
+msgid "Double Arrows"
+msgstr "이중 화살표"
+
+msgctxt "RID_ELEMENTGROUP_PRECEDENCE"
+msgid "Precedence Relations"
+msgstr "선행 관계"
+
+msgctxt "RID_ELEMENTGROUP_MEMBERSHIP"
+msgid "Membership"
+msgstr "원소 관계"
+
+msgctxt "RID_ELEMENTGROUP_UNIONS_INTERSECTIONS"
+msgid "Unions, Intersections and Subsets"
+msgstr "합집합, 교집합, 부분 집합"
+
+msgctxt "RID_ELEMENTGROUP_NUMBER_SETS"
+msgid "Number Sets"
+msgstr "수 집합"
+
+msgctxt "RID_ELEMENTGROUP_COMMON_FUNCTIONS"
+msgid "Common Functions"
+msgstr "일반 함수"
+
+msgctxt "RID_ELEMENTGROUP_TRIGONOMETRIC"
+msgid "Trigonometric and Hyperbolic Functions"
+msgstr "삼각 함수 및 쌍곡선 함수"
+
+msgctxt "RID_ELEMENTGROUP_ARABIC_TRIGONOMETRIC"
+msgid "Arabic Trigonometric Functions"
+msgstr "아랍어 삼각 함수"
+
+msgctxt "RID_ELEMENTGROUP_ARABIC_TRIGONOMETRIC_ALT"
+msgid "Arabic Trigonometric Functions (Alternative)"
+msgstr "아랍어 삼각 함수(대체)"
+
+msgctxt "RID_ELEMENTGROUP_INVERSE_FUNCTIONS"
+msgid "Inverse Functions"
+msgstr "역함수"
+
+msgctxt "RID_ELEMENTGROUP_OTHER_FUNCTIONS"
+msgid "Other Functions"
+msgstr "기타 함수"
+
+msgctxt "RID_ELEMENTGROUP_LIMITS"
+msgid "Limits"
+msgstr "제한"
+
+msgctxt "RID_ELEMENTGROUP_LIMIT_INFERIOR"
+msgid "Limit Inferior"
+msgstr "하한"
+
+msgctxt "RID_ELEMENTGROUP_LIMIT_SUPERIOR"
+msgid "Limit Superior"
+msgstr "상한"
+
+msgctxt "RID_ELEMENTGROUP_PERSIAN_LIMITS"
+msgid "Persian Limits"
+msgstr "페르시아어 극한"
+
+msgctxt "RID_ELEMENTGROUP_SUMMATIONS"
+msgid "Summations"
+msgstr "합"
+
+msgctxt "RID_ELEMENTGROUP_ARABIC_SUMMATIONS"
+msgid "Arabic Summations"
+msgstr "아랍어 합"
+
+msgctxt "RID_ELEMENTGROUP_PRODUCTS"
+msgid "Products"
+msgstr "제품"
+
+msgctxt "RID_ELEMENTGROUP_COPRODUCTS"
+msgid "Co-Products"
+msgstr "쌍대곱"
+
+msgctxt "RID_ELEMENTGROUP_INTEGRALS"
+msgid "Integrals"
+msgstr "적분"
+
+msgctxt "RID_ELEMENTGROUP_DOUBLE_INTEGRALS"
+msgid "Double Integrals"
+msgstr "이중 적분"
+
+msgctxt "RID_ELEMENTGROUP_TRIPLE_INTEGRALS"
+msgid "Triple Integrals"
+msgstr "삼중 적분"
+
+msgctxt "RID_ELEMENTGROUP_CONTOUR_INTEGRALS"
+msgid "Contour Integrals"
+msgstr "경로 적분"
+
+msgctxt "RID_ELEMENTGROUP_SURFACE_INTEGRALS"
+msgid "Surface Integrals"
+msgstr "면적분"
+
+msgctxt "RID_ELEMENTGROUP_VOLUME_INTEGRALS"
+msgid "Volume Integrals"
+msgstr "부피 적분"
+
+msgctxt "RID_ELEMENTGROUP_OTHER_LARGE_OPERATORS"
+msgid "Other Large Operators"
+msgstr "기타 큰 연산자"
+
+msgctxt "RID_ELEMENTGROUP_ACCENTS"
+msgid "Accents"
+msgstr "악센트"
+
+msgctxt "RID_ELEMENTGROUP_OVERBARS_UNDERBARS"
+msgid "Overbars and Underbars"
+msgstr "윗줄과 밑줄"
+
+msgctxt "RID_ELEMENTGROUP_FONT_ATTRIBUTES"
+msgid "Font Attributes"
+msgstr "글꼴 속성"
+
+msgctxt "RID_ELEMENTGROUP_COLORS"
+msgid "Colors"
+msgstr "색상"
+
+msgctxt "RID_ELEMENTGROUP_MORE_COLORS"
+msgid "More Colors"
+msgstr "추가 색상"
+
+msgctxt "RID_ELEMENTGROUP_GROUPING"
+msgid "Grouping"
+msgstr "그룹화"
+
+msgctxt "RID_ELEMENTGROUP_BRACKETS"
+msgid "Brackets"
+msgstr "괄호"
+
+msgctxt "RID_ELEMENTGROUP_SCALABLE_BRACKETS"
+msgid "Scalable Brackets"
+msgstr "크기 조절 괄호"
+
+msgctxt "RID_ELEMENTGROUP_OVERBRACES_UNDERBRACES"
+msgid "Overbraces and Underbraces"
+msgstr "위 중괄호와 아래 중괄호"
+
+msgctxt "RID_ELEMENTGROUP_EVALUATION_BARS"
+msgid "Evaluation Bars"
+msgstr "값 계산 막대"
+
+msgctxt "RID_ELEMENTGROUP_SCRIPTS"
+msgid "Subscripts and Superscripts"
+msgstr "아래 첨자와 위 첨자"
+
+msgctxt "RID_ELEMENTGROUP_SPACING_ALIGNMENT"
+msgid "Spacing and Alignment"
+msgstr "간격 및 맞춤"
+
+msgctxt "RID_ELEMENTGROUP_STACKS_MATRICES"
+msgid "Stacks and Matrices"
+msgstr "쌓기와 행렬"
+
+msgctxt "RID_ELEMENTGROUP_LETTERLIKE_SYMBOLS"
+msgid "Letter-Like Symbols"
+msgstr "문자형 기호"
+
+msgctxt "RID_ELEMENTGROUP_ARROWS"
+msgid "Arrows"
+msgstr "화살표"
+
+msgctxt "RID_ELEMENTGROUP_DOTS"
+msgid "Dots"
+msgstr "점"
+
+msgctxt "notebookbarelements_math|popupmenu|delete"
+msgid "Delete Formula"
+msgstr "수식 삭제"
+
+msgctxt "notebookbarelements_math|categorylistlabel"
+msgid "_Element Categories"
+msgstr "요소 범주(_E)"
+
+msgctxt "notebookbarelements_math|categorylist|tooltip_text"
+msgid "Element categories"
+msgstr "요소 범주"
+
+msgctxt "notebookbarelements_math|elementsinformulatab"
+msgid "Elements in the Formula tab"
+msgstr "수식 탭의 요소"
+
+msgctxt "mathelementspanel|categorylistlabel"
+msgid "_Element categories"
+msgstr "요소 범주(_E)"

@@ -2660,3 +2660,227 @@ msgstr "줄무늬 행..."
 msgctxt "tabledesignpanel|menuoddcolumns"
 msgid "Banded columns..."
 msgstr "줄무늬 열..."
+
+msgctxt "STR_UNDO_INSERT_VIDEO_BACKGROUND"
+msgid "Set background video"
+msgstr "배경 비디오 설정"
+
+msgctxt "STR_UNDO_REMOVE_VIDEO_BACKGROUND"
+msgid "Remove background video"
+msgstr "배경 비디오 제거"
+
+msgctxt "STR_UNDO_UPDATE_LINKED_SLIDES"
+msgid "Update linked slides"
+msgstr "연결된 슬라이드 업데이트"
+
+msgctxt "STR_UNDO_BREAK_SLIDE_LINK"
+msgid "Unlink slide from its source"
+msgstr "슬라이드의 원본 연결 해제"
+
+msgctxt "STR_UNDO_EDIT_LINKED_SLIDE"
+msgid "Edit linked slide"
+msgstr "연결된 슬라이드 편집"
+
+msgctxt "STR_UNDO_TRANSFORM_DOCUMENT"
+msgid "Edit slides"
+msgstr "슬라이드 편집"
+
+msgctxt "STR_CLICK_ACTION_INVISIBLE"
+msgid "Hide object"
+msgstr "개체 숨기기"
+
+msgctxt "STR_CLICK_ACTION_VANISH"
+msgid "Hide object with effect"
+msgstr "효과를 적용하여 개체 숨기기"
+
+msgctxt "STR_TITLE_SLIDE_PROPERTIES"
+msgid "Slide Properties"
+msgstr "슬라이드 속성"
+
+msgctxt "STR_CUSTOMANIMATION_ON_CLICK"
+msgid "On click"
+msgstr "클릭시"
+
+msgctxt "STR_CUSTOMANIMATION_WITH_PREVIOUS"
+msgid "With previous"
+msgstr "이전 효과와 함께"
+
+msgctxt "STR_CUSTOMANIMATION_AFTER_PREVIOUS"
+msgid "After previous"
+msgstr "이전 효과 다음에"
+
+msgctxt "STR_RENAME_SLIDE_SECTION"
+msgid "Rename Section"
+msgstr "구역 이름 바꾸기"
+
+msgctxt "STR_DEFAULT_SLIDE_SECTION_NAME"
+msgid "Untitled Section"
+msgstr "제목 없는 구역"
+
+msgctxt "STR_UNDO_ADD_SLIDE_SECTION"
+msgid "Add section"
+msgstr "구역 추가"
+
+msgctxt "STR_UNDO_REMOVE_SLIDE_SECTION"
+msgid "Remove section"
+msgstr "구역 제거"
+
+msgctxt "STR_UNDO_RENAME_SLIDE_SECTION"
+msgid "Rename section"
+msgstr "구역 이름 바꾸기"
+
+msgctxt "STR_UNDO_MOVE_SLIDE_SECTION"
+msgid "Move section"
+msgstr "구역 이동"
+
+msgctxt "STR_UNDO_REMOVE_SLIDE_SECTION_AND_SLIDES"
+msgid "Remove section and slides"
+msgstr "구역 및 슬라이드 제거"
+
+msgctxt "STR_UNDO_LINK_SLIDE_SECTION"
+msgid "Link section"
+msgstr "구역 연결"
+
+msgctxt "STR_UNDO_UPDATE_LINKED_SECTION"
+msgid "Update linked section"
+msgstr "연결된 구역 업데이트"
+
+msgctxt "STR_UNDO_UNLINK_SLIDE_SECTION"
+msgid "Unlink section"
+msgstr "구역 연결 해제"
+
+msgctxt "STR_UNDO_LINK_SLIDE_PRESENTATION"
+msgid "Link presentation"
+msgstr "프레젠테이션 연결"
+
+msgctxt "STR_UNDO_ADD_SLIDE_LINK_SOURCE"
+msgid "Add source presentation"
+msgstr "원본 프레젠테이션 추가"
+
+msgctxt "STR_UNDO_REMOVE_SLIDE_LINK_SOURCE"
+msgid "Remove source presentation"
+msgstr "원본 프레젠테이션 제거"
+
+msgctxt "STR_UNDO_UPDATE_LINKED_PRESENTATION"
+msgid "Update linked presentation"
+msgstr "연결된 프레젠테이션 업데이트"
+
+msgctxt "STR_UNDO_UNLINK_SLIDE_PRESENTATION"
+msgid "Unlink presentation"
+msgstr "프레젠테이션 연결 해제"
+
+msgctxt "STR_LINT_UNDO_FIX_ALL"
+msgid "Presentation cleanup"
+msgstr "프레젠테이션 정리"
+
+msgctxt "STR_LINT_UNDO_COMPRESS_IMAGE"
+msgid "Compress image"
+msgstr "이미지 압축"
+
+msgctxt "STR_LINT_UNDO_TRIM_IMAGE"
+msgid "Trim cropped image"
+msgstr "자른 이미지 잘라내기"
+
+msgctxt "STR_LINT_UNDO_DELETE_HIDDEN_SLIDE"
+msgid "Delete hidden slide"
+msgstr "숨겨진 슬라이드 삭제"
+
+msgctxt "STR_LINT_UNDO_DELETE_UNUSED_MASTER"
+msgid "Delete unused master slide"
+msgstr "사용하지 않는 슬라이드 마스터 삭제"
+
+msgctxt "STR_LINT_UNDO_CLEAR_NOTES"
+msgid "Clear speaker notes"
+msgstr "슬라이드 노트 지우기"
+
+msgctxt "STR_LINT_UNDO_REPLACE_OBJECT"
+msgid "Replace object with image"
+msgstr "개체를 이미지로 바꾸기"
+
+msgctxt "STR_UNDO_MOVE_SHAPE_TO_PAGE"
+msgid "Move shape to another page"
+msgstr "도형을 다른 페이지로 이동"
+
+msgctxt "STR_UNDO_INSERT_SHAPE_INTO_SLIDE"
+msgid "Insert shape"
+msgstr "도형 삽입"
+
+msgctxt "sidebarslidebackground|fillattr1-atkobject"
+msgid "Hatching/Bitmap"
+msgstr "해칭/비트맵"
+
+msgctxt "sidebarslidebackground|displaymasterbackground|tooltip_text"
+msgid "Show the master slide background on this slide"
+msgstr "이 슬라이드에 슬라이드 마스터 배경 표시"
+
+msgctxt "interactionpage|bookmark-atkobject"
+msgid "Target"
+msgstr "대상"
+
+msgctxt "interactionpage|document-atkobject"
+msgid "Document"
+msgstr "문서"
+
+msgctxt "interactionpage|program-atkobject"
+msgid "Program"
+msgstr "프로그램"
+
+msgctxt "interactionpage|macro-atkobject"
+msgid "Macro"
+msgstr "매크로"
+
+msgctxt "notespanel|notesedit"
+msgid "Speaker notes"
+msgstr "슬라이드 노트"
+
+msgctxt "navigatorpanel|extended_tip|tree"
+msgid "Lists available slides. Click a slide to make it the active slide."
+msgstr "사용할 수 있는 슬라이드 목록입니다. 슬라이드를 클릭하면 활성 슬라이드가 됩니다."
+
+msgctxt "customanimationtimingtab|trigger_list-atkobject"
+msgid "Trigger"
+msgstr "트리거"
+
+msgctxt "customanimationfragment|fontname-atkobject"
+msgid "Font Name"
+msgstr "글꼴 이름"
+
+msgctxt "customanimationfragment|entry-atkobject"
+msgid "Animation Effect Property"
+msgstr "애니메이션 효과 속성"
+
+msgctxt "customanimationspanel|custom_animation_list"
+msgid "Animation List"
+msgstr "애니메이션 목록"
+
+msgctxt "headerfootertab|replacement_b"
+msgid "Include on Page"
+msgstr "페이지에 포함"
+
+msgctxt "copydlg|typelabel"
+msgid "Inter_polation:"
+msgstr "보간(_P):"
+
+msgctxt "copydlg|rgb"
+msgid "_RGB"
+msgstr "RGB(_R)"
+
+msgctxt "copydlg|extended_tip|rgb"
+msgid "Creates intermediate colors by linear interpolation in each of red, green, blue component"
+msgstr "빨강, 녹색, 파랑 각 구성 요소의 선형 보간으로 중간 색을 만듭니다"
+
+msgctxt "copydlg|hslinc"
+msgid "HSL _increasing"
+msgstr "HSL 증가(_I)"
+
+msgctxt "copydlg|extended_tip|hslinc"
+msgid "Creates intermediate colors in a clockwise direction using the HSL color wheel"
+msgstr "HSL 색상환을 시계 방향으로 따라 중간 색을 만듭니다"
+
+msgctxt "copydlg|hsldec"
+msgid "HSL _decreasing"
+msgstr "HSL 감소(_D)"
+
+msgctxt "copydlg|extended_tip|hsldec"
+msgid "Creates intermediate colors counter-clockwise using the HSL color wheel"
+msgstr "HSL 색상환을 반시계 방향으로 따라 중간 색을 만듭니다"

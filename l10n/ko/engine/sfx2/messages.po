@@ -1522,3 +1522,51 @@ msgstr "코멘트"
 msgctxt "versionsofdialog|extended_tip|VersionsOfDialog"
 msgid "Saves and organizes multiple versions of the current document in the same file. You can also open, delete and compare previous versions."
 msgstr "현재 문서의 여러 버전을 같은 파일에 저장하고 관리합니다. 이전 버전을 열고 삭제하고 비교할 수도 있습니다."
+
+msgctxt "commontemplate|STR_SPOTLIGHT_CHECKBOX"
+msgid "Highlight styles"
+msgstr "스타일 강조 표시"
+
+msgctxt "templatepanel|filterlabel"
+msgid "_Filter"
+msgstr "필터(_F)"
+
+msgctxt "licensedialog|eula"
+msgid "_EULA"
+msgstr "EULA(_E)"
+
+msgctxt "licensedialog|label2"
+msgid "%PRODUCTNAME binary package is made available subject to the terms of the End User License and Subscription Agreement; choose EULA to see exact details in English."
+msgstr "%PRODUCTNAME 바이너리 패키지는 최종 사용자 라이선스 및 구독 계약의 조건에 따라 제공됩니다. 영어로 된 정확한 세부 내용을 보려면 EULA를 선택하십시오."
+
+msgctxt "password|pass1bar-atkobject"
+msgid "Password Level Bar"
+msgstr "암호 강도 막대"
+
+msgctxt "password|pass1bar-atkobject"
+msgid "Shows the strength of password"
+msgstr "암호의 강도를 표시합니다"
+
+msgctxt "password|togglebt1"
+msgid "Show characters"
+msgstr "문자 표시"
+
+msgctxt "password|togglebt2"
+msgid "Show characters"
+msgstr "문자 표시"
+
+msgctxt "password|pass2bar-atkobject"
+msgid "Password Level Bar"
+msgstr "암호 강도 막대"
+
+msgctxt "password|pass2bar-atkobject"
+msgid "Shows the strength of password"
+msgstr "암호의 강도를 표시합니다"
+
+msgctxt "password|togglebt3"
+msgid "Show characters"
+msgstr "문자 표시"
+
+msgctxt "password|togglebt4"
+msgid "Show characters"
+msgstr "문자 표시"

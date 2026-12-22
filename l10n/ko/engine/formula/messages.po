@@ -308,3 +308,99 @@ msgstr "내용:"
 msgctxt "structpage|extended_tip|struct"
 msgid "Displays a hierarchical representation of the current function."
 msgstr "현재 함수를 계층 구조로 표시합니다."
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "LAMBDA"
+msgstr "LAMBDA"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "ISOMITTED"
+msgstr "ISOMITTED"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "BYCOL"
+msgstr "BYCOL"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "BYROW"
+msgstr "BYROW"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "MAKEARRAY"
+msgstr "MAKEARRAY"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "MAP"
+msgstr "MAP"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "REDUCE"
+msgstr "REDUCE"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "SCAN"
+msgstr "SCAN"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "ARRAYTOTEXT"
+msgstr "ARRAYTOTEXT"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "PERCENTOF"
+msgstr "PERCENTOF"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "GROUPBY"
+msgstr "GROUPBY"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "PIVOTBY"
+msgstr "PIVOTBY"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "VALUETOTEXT"
+msgstr "VALUETOTEXT"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "TRIMRANGE"
+msgstr "TRIMRANGE"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "TRO_ALL"
+msgstr "TRO_ALL"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "TRO_LEADING"
+msgstr "TRO_LEADING"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "TRO_TRAILING"
+msgstr "TRO_TRAILING"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "#SPILL!"
+msgstr "#SPILL!"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "#CALC!"
+msgstr "#CALC!"
+
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "MSVD"
+msgstr "MSVD"
+
+msgctxt "functionpage|label_category"
+msgid "_Category:"
+msgstr "카테고리(_C):"
+
+msgctxt "functionpage|label_function"
+msgid "_Function:"
+msgstr "함수(_F):"
+
+msgctxt "structpage|label_struct"
+msgid "Content:"
+msgstr "내용:"
+
+msgctxt "formuladialog|ED_REF-atkobject"
+msgid "Reference"
+msgstr "참조"

@@ -5506,3 +5506,207 @@ msgstr "문서 페이지의 전체 너비를 표시합니다. 페이지의 위�
 msgctxt "zoommenu|extended_tip|optimal"
 msgid "Resizes the display to fit the width of the text in the document at the moment the command is started."
 msgstr "명령을 실행하는 시점의 문서 텍스트 너비에 맞게 화면 크기를 조정합니다."
+
+msgctxt "seclabeldialog|SecurityLabelDialog"
+msgid "Security Label"
+msgstr "보안 레이블"
+
+msgctxt "seclabeldialog|relabel"
+msgid "_Re-label"
+msgstr "레이블 다시 지정(_R)"
+
+msgctxt "seclabeldialog|remove"
+msgid "Re_move"
+msgstr "제거(_M)"
+
+msgctxt "seclabeldialog|policyft"
+msgid "Policy"
+msgstr "정책"
+
+msgctxt "seclabeldialog|classft"
+msgid "Classification"
+msgstr "분류"
+
+msgctxt "seclabeldialog|catft"
+msgid "Categories"
+msgstr "범주"
+
+msgctxt "sidebararea|gradientstylelabel|tooltip_text"
+msgid "Gradient type"
+msgstr "그라데이션 유형"
+
+msgctxt "sidebararea|gradaientstylelabel"
+msgid "_Gradient type:"
+msgstr "그라데이션 유형(_G):"
+
+msgctxt "sidebararea|gradanglelabel|tooltip_text"
+msgid "Gradient angle"
+msgstr "그라데이션 각도"
+
+msgctxt "sidebararea|gradanglelabel"
+msgid "_Gradient angle:"
+msgstr "그라데이션 각도(_G):"
+
+msgctxt "sidebararea|fillgrad2label|tooltip_text"
+msgid "To gradient color"
+msgstr "끝 그라데이션 색"
+
+msgctxt "sidebararea|fillgrad2label"
+msgid "_To:"
+msgstr "받는 사람(_T):"
+
+msgctxt "sidebararea|transparencylabel|tooltip_text"
+msgid "Transparency type"
+msgstr "투명도 유형"
+
+msgctxt "sidebararea|transparencylabel"
+msgid "_Transparency type:"
+msgstr "투명도 유형(_T):"
+
+msgctxt "sidebararea|transparencyratelabel|tooltip_text"
+msgid "Transparency"
+msgstr "투명도"
+
+msgctxt "sidebararea|transparencyratelabel"
+msgid "_Transparency:"
+msgstr "투명도(_T):"
+
+msgctxt "docking3deffects|horiscale-atkobject"
+msgid "Horizontal angle"
+msgstr "수평 각도"
+
+msgctxt "docking3deffects|vertscale-atkobject"
+msgid "Vertical angle"
+msgstr "수직 각도"
+
+msgctxt "findreplacedialog|find_tab_btn"
+msgid "Find"
+msgstr "찾기"
+
+msgctxt "findreplacedialog|replace_tab_btn"
+msgid "Replace"
+msgstr "바꾸기"
+
+msgctxt "findreplacedialog|searchlist-atkobject"
+msgid "Search list"
+msgstr "검색 목록"
+
+msgctxt "findreplacedialog|replacelist-atkobject"
+msgid "Replace list"
+msgstr "바꾸기 목록"
+
+msgctxt "inspectortextpanel|paragraphstyles-atkobject"
+msgid "Paragraph Styles"
+msgstr "단락 스타일"
+
+msgctxt "inspectortextpanel|characterstyles-atkobject"
+msgid "Character Styles"
+msgstr "문자 스타일"
+
+msgctxt "inspectortextpanel|directformatting-atkobject"
+msgid "Direct Formatting"
+msgstr "직접 서식"
+
+msgctxt "notebookbarshapeline|startarrowlabel"
+msgid "_Start:"
+msgstr "시작(_S):"
+
+msgctxt "notebookbarshapeline|startarrowstyle|tooltip_text"
+msgid "Select the style of the start arrowhead."
+msgstr "시작 화살촉 스타일을 선택합니다."
+
+msgctxt "notebookbarshapeline|endarrowlabel"
+msgid "_End:"
+msgstr "끝(_E):"
+
+msgctxt "notebookbarshapeline|endarrowstyle|tooltip_text"
+msgid "Select the style of the end arrowhead."
+msgstr "끝 화살촉 스타일을 선택합니다."
+
+msgctxt "sidebarpossize|keepratiolabel"
+msgid "Keep ratio"
+msgstr "비율 유지"
+
+msgctxt "sidebarline|SelectWidth|tooltip_text"
+msgid "Line Thickness"
+msgstr "선 두께"
+
+msgctxt "sidebarline|SelectWidth-atkobject"
+msgid "Line Thickness"
+msgstr "선 두께"
+
+msgctxt "sidebarline|startarrowlabel"
+msgid "_Start:"
+msgstr "시작(_S):"
+
+msgctxt "sidebarline|startarrowstyle|tooltip_text"
+msgid "Select the style of the start arrowhead."
+msgstr "시작 화살촉 스타일을 선택합니다."
+
+msgctxt "sidebarline|endarrowlabel"
+msgid "_End:"
+msgstr "끝(_E):"
+
+msgctxt "sidebarline|endarrowstyle|tooltip_text"
+msgid "Select the style of the end arrowhead."
+msgstr "끝 화살촉 스타일을 선택합니다."
+
+msgctxt "headfootformatpage|checkNoFP"
+msgid "No content on first page"
+msgstr "첫 페이지에 내용 없음"
+
+msgctxt "headfootformatpage|drawingareaPageHF-atkobject"
+msgid "Header and Footer Preview"
+msgstr "머리글 및 꼬리말 미리 보기"
+
+msgctxt "sidebarreflection|show"
+msgid "Show _reflection"
+msgstr "반사 표시(_R)"
+
+msgctxt "sidebarreflection|transparency"
+msgid "Transparency:"
+msgstr "투명도:"
+
+msgctxt "sidebarreflection|size"
+msgid "Size:"
+msgstr "크기:"
+
+msgctxt "sidebarreflection|distance"
+msgid "Distance:"
+msgstr "거리:"
+
+msgctxt "sidebarreflection|blur"
+msgid "Blur:"
+msgstr "흐림:"
+
+msgctxt "sidebarreflection|reflection"
+msgid "Reflection"
+msgstr "반사"
+
+msgctxt "sidebarparagraph|aboveparaspacinglabel"
+msgid "Above:"
+msgstr "위:"
+
+msgctxt "sidebarparagraph|belowparaspacinglabel"
+msgid "Below:"
+msgstr "아래:"
+
+msgctxt "sidebarparagraph|linespacinglabel"
+msgid "Line Spacing:"
+msgstr "행간:"
+
+msgctxt "sidebarparagraph|beforetextindentlabel"
+msgid "Before:"
+msgstr "앞:"
+
+msgctxt "sidebarparagraph|aftertextindentlabel"
+msgid "After:"
+msgstr "뒤:"
+
+msgctxt "sidebarparagraph|firstlineindentlabel"
+msgid "First:"
+msgstr "첫 줄:"
+
+msgctxt "sidebarshadow|transparency_label"
+msgid "_Transparency:"
+msgstr "투명도(_T):"
