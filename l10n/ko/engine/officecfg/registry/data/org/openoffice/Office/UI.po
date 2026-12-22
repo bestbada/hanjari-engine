@@ -16,6 +16,16 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1552695351.000000\n"
 
+#. AGLtk
+#: BaseWindowState.xcu
+msgctxt ""
+"BaseWindowState.xcu\n"
+"..BaseWindowState.UIElements.States.private:resource/toolbar/tableobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Table"
+msgstr "테이블"
+
 #. seCqR
 #: BasicIDECommands.xcu
 msgctxt ""
@@ -26,6 +36,16 @@ msgctxt ""
 msgid "Toggle Comment"
 msgstr "주석 설정/해제"
 
+#. jKn8k
+#: BasicIDECommands.xcu
+msgctxt ""
+"BasicIDECommands.xcu\n"
+"..BasicIDECommands.UserInterface.Commands..uno:InsertFormRadio\n"
+"Label\n"
+"value.text"
+msgid "Form Option Button"
+msgstr "옵션 버튼 양식"
+
 #. WVJLX
 #: BasicIDEWindowState.xcu
 msgctxt ""
@@ -35,6 +55,66 @@ msgctxt ""
 "value.text"
 msgid "FormControls"
 msgstr "양식 컨트롤"
+
+#. 4D4DL
+#: BasicIDEWindowState.xcu
+msgctxt ""
+"BasicIDEWindowState.xcu\n"
+"..BasicIDEWindowState.UIElements.States.private:resource/toolbar/insertcontrolsbar\n"
+"UIName\n"
+"value.text"
+msgid "Toolbox"
+msgstr "도구 상자"
+
+#. 5DjVB
+#: BibliographyCommands.xcu
+msgctxt ""
+"BibliographyCommands.xcu\n"
+"..BibliographyCommands.UserInterface.Commands..uno:Bib/InsertRecord\n"
+"Label\n"
+"value.text"
+msgid "~Record"
+msgstr "레코드(~R)"
+
+#. DxfLZ
+#: BibliographyCommands.xcu
+msgctxt ""
+"BibliographyCommands.xcu\n"
+"..BibliographyCommands.UserInterface.Commands..uno:Bib/source\n"
+"Label\n"
+"value.text"
+msgid "Table"
+msgstr "테이블"
+
+#. eqFUZ
+#: BibliographyCommands.xcu
+msgctxt ""
+"BibliographyCommands.xcu\n"
+"..BibliographyCommands.UserInterface.Commands..uno:Bib/autoFilter\n"
+"Label\n"
+"value.text"
+msgid "AutoFilter"
+msgstr "자동 필터"
+
+#. YF5sR
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:InsertObjectStarMath\n"
+"Label\n"
+"value.text"
+msgid "~Formula Object..."
+msgstr "수식 개체(~F)..."
+
+#. wZRbB
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatType\n"
+"Label\n"
+"value.text"
+msgid "Number Format Type"
+msgstr "숫자 서식 유형"
 
 #. FoizC
 #: CalcCommands.xcu
@@ -86,6 +166,16 @@ msgctxt ""
 msgid "Freeze First Row"
 msgstr "첫 행 고정"
 
+#. X39jj
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:InsertExternalDataSource\n"
+"Label\n"
+"value.text"
+msgid "E~xternal Links..."
+msgstr "외부 링크(~X)..."
+
 #. FTLfZ
 #: CalcCommands.xcu
 msgctxt ""
@@ -105,6 +195,26 @@ msgctxt ""
 "value.text"
 msgid "Close Preview"
 msgstr "미리 보기 닫기"
+
+#. xCb7D
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:DataDataPilotRun\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Insert or Edit Pivot Table"
+msgstr "피벗 테이블 삽입 또는 편집"
+
+#. kvbcj
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:InsertPivotTable\n"
+"Label\n"
+"value.text"
+msgid "~Insert or Edit..."
+msgstr "삽입 또는 편집(~I)..."
 
 #. faHCB
 #: CalcCommands.xcu
@@ -256,6 +366,36 @@ msgctxt ""
 msgid "Color Scale..."
 msgstr "색 눈금..."
 
+#. qAuk5
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:Deselect\n"
+"Label\n"
+"value.text"
+msgid "Undo Selection"
+msgstr "선택 해제"
+
+#. mwULt
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:GoToCurrentCell\n"
+"Label\n"
+"value.text"
+msgid "To Current Cell"
+msgstr "현재 셀로"
+
+#. qwxGD
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:ToggleRelative\n"
+"Label\n"
+"value.text"
+msgid "Cycle Cell Reference Types"
+msgstr "셀 참조 유형 순환 전환"
+
 #. hvR6b
 #: CalcCommands.xcu
 msgctxt ""
@@ -265,6 +405,26 @@ msgctxt ""
 "value.text"
 msgid "Clear AutoFilter"
 msgstr "자동 필터 지우기"
+
+#. 4tV7E
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:FillSingleEdit\n"
+"Label\n"
+"value.text"
+msgid "Fill Single ~Edit"
+msgstr "단일 편집 채우기(~E)"
+
+#. zvx7S
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:FillSingleEdit\n"
+"ContextLabel\n"
+"value.text"
+msgid "Single ~Edit"
+msgstr "단일 편집(~E)"
 
 #. R4ZP5
 #: CalcCommands.xcu
@@ -376,6 +536,16 @@ msgctxt ""
 msgid "Delete Rows"
 msgstr "행 삭제"
 
+#. Vmt38
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:TraceChangeMode\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Record Track Changes"
+msgstr "변경 내용 추적 기록"
+
 #. 6ZDVH
 #: CalcCommands.xcu
 msgctxt ""
@@ -476,6 +646,16 @@ msgctxt ""
 msgid "Column/Row Highlighting"
 msgstr "열/행 강조"
 
+#. 9WLkW
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:AcceptChanges\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Manage Track Changes"
+msgstr "변경 내용 추적 관리"
+
 #. gzPVU
 #: CalcCommands.xcu
 msgctxt ""
@@ -494,7 +674,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Insert Track Change Comment"
-msgstr "코멘트 변경 사항 추가"
+msgstr "변경 내용 추적 코멘트 삽입"
 
 #. tY4ij
 #: CalcCommands.xcu
@@ -656,6 +836,16 @@ msgctxt ""
 msgid "Insert Columns ~After"
 msgstr "오른쪽에 열 삽입(~A)"
 
+#. WsiBG
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:InsertCellsRight\n"
+"Label\n"
+"value.text"
+msgid "Insert Cells Right"
+msgstr "오른쪽으로 셀 삽입"
+
 #. APBqu
 #: CalcCommands.xcu
 msgctxt ""
@@ -675,6 +865,26 @@ msgctxt ""
 "value.text"
 msgid "~Page Style..."
 msgstr "페이지 스타일(~P)..."
+
+#. LGT6z
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:DataStreams\n"
+"Label\n"
+"value.text"
+msgid "Strea~ms..."
+msgstr "스트림(~M)..."
+
+#. jHBWd
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:DataStreamsPlay\n"
+"Label\n"
+"value.text"
+msgid "Resume streaming"
+msgstr "스트리밍 재개"
 
 #. ZPTh6
 #: CalcCommands.xcu
@@ -696,6 +906,166 @@ msgctxt ""
 msgid "Insert Function"
 msgstr "함수 삽입"
 
+#. NAJXq
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatMenu\n"
+"Label\n"
+"value.text"
+msgid "Number Format"
+msgstr "숫자 서식"
+
+#. Af4hW
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatCurrency\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Format as Currency"
+msgstr "통화 서식으로 지정"
+
+#. 7kfed
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatCurrencySimple\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Format as Currency"
+msgstr "통화 서식으로 지정"
+
+#. 2AvVJ
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatPercent\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Format as Percent"
+msgstr "백분율 서식으로 지정"
+
+#. As36C
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatStandard\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Format as General"
+msgstr "일반 서식으로 지정"
+
+#. 4XpR3
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatDate\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Format as Date"
+msgstr "날짜 서식으로 지정"
+
+#. tprDT
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatDecimal\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Format as Number"
+msgstr "숫자 서식으로 지정"
+
+#. sDWH8
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatScientific\n"
+"Label\n"
+"value.text"
+msgid "Scientific"
+msgstr "지수"
+
+#. oF27A
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatScientific\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Format as Scientific"
+msgstr "지수 서식으로 지정"
+
+#. xPTeE
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatTime\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Format as Time"
+msgstr "시간 서식으로 지정"
+
+#. DbAGi
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatIncDecimals\n"
+"Label\n"
+"value.text"
+msgid "Add Decimal Place"
+msgstr "소수 자릿수 추가"
+
+#. yd9oL
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatDecDecimals\n"
+"Label\n"
+"value.text"
+msgid "Delete Decimal Place"
+msgstr "소수 자릿수 삭제"
+
+#. pCdTP
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NumberFormatThousands\n"
+"Label\n"
+"value.text"
+msgid "Thousands Separator"
+msgstr "천 단위 구분 기호"
+
+#. PGYvW
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:EditLinks\n"
+"Label\n"
+"value.text"
+msgid "Lin~ks to External Files..."
+msgstr "외부 파일 링크(~K)..."
+
+#. DgRvD
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:SendMailDocAsMS\n"
+"Label\n"
+"value.text"
+msgid "Email as ~Microsoft Excel..."
+msgstr "Microsoft Excel 형식으로 이메일 보내기(~M)..."
+
+#. ZiTq5
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:SendMailDocAsOOo\n"
+"Label\n"
+"value.text"
+msgid "Email as ~OpenDocument Spreadsheet..."
+msgstr "OpenDocument 스프레드시트로 이메일 보내기(~O)..."
+
 #. zZstf
 #: CalcCommands.xcu
 msgctxt ""
@@ -706,6 +1076,26 @@ msgctxt ""
 msgid "~Cut but Keep Format"
 msgstr "잘라내고 서식 유지(~C)"
 
+#. aLisf
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:InsertBreakMenu\n"
+"Label\n"
+"value.text"
+msgid "Insert Page ~Break"
+msgstr "페이지 나누기 삽입(~B)"
+
+#. gmCF5
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:DelBreakMenu\n"
+"Label\n"
+"value.text"
+msgid "Delete Page ~Break"
+msgstr "페이지 나누기 삭제(~B)"
+
 #. BFRiL
 #: CalcCommands.xcu
 msgctxt ""
@@ -715,6 +1105,16 @@ msgctxt ""
 "value.text"
 msgid "Edit Comment"
 msgstr "코멘트 편집"
+
+#. VDduU
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:FormatCellBorders\n"
+"Label\n"
+"value.text"
+msgid "Format Cell Borders"
+msgstr "셀 테두리 서식"
 
 #. 4hCcZ
 #: CalcCommands.xcu
@@ -836,6 +1236,36 @@ msgctxt ""
 msgid "Accent 2 Cell Style"
 msgstr "강조 2 셀 스타일"
 
+#. CYM7D
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:BadCellStyles\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Bad Cell Style"
+msgstr "나쁨 셀 스타일"
+
+#. WXjfD
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:ErrorCellStyles\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Error Cell Style"
+msgstr "오류 셀 스타일"
+
+#. Yv3pB
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:GoodCellStyles\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Good Cell Style"
+msgstr "좋음 셀 스타일"
+
 #. Qb5FY
 #: CalcCommands.xcu
 msgctxt ""
@@ -846,6 +1276,56 @@ msgctxt ""
 msgid "Neutral Cell Style"
 msgstr "중립 셀 스타일"
 
+#. 8ZYgN
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:WarningCellStyles\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Warning Cell Style"
+msgstr "경고 셀 스타일"
+
+#. RNKWD
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Note&amp;FamilyName:string=CellStyles\n"
+"Label\n"
+"value.text"
+msgid "Note"
+msgstr "참고"
+
+#. KWwuR
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:NoteCellStyles\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Note Cell Style"
+msgstr "참고 셀 스타일"
+
+#. p4Zjo
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/popupmenu/draw\n"
+"UIName\n"
+"value.text"
+msgid "Shape"
+msgstr "도형"
+
+#. 597A7
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/popupmenu/drawtext\n"
+"UIName\n"
+"value.text"
+msgid "Shape Text"
+msgstr "도형 텍스트"
+
 #. Cnsxu
 #: CalcWindowState.xcu
 msgctxt ""
@@ -855,6 +1335,26 @@ msgctxt ""
 "value.text"
 msgid "Form Control"
 msgstr "양식 컨트롤"
+
+#. wNLF8
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/popupmenu/formrichtext\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
+
+#. FD7ZA
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/popupmenu/notebookbar\n"
+"UIName\n"
+"value.text"
+msgid "Notebookbar"
+msgstr "탭 메뉴"
 
 #. HyD7e
 #: CalcWindowState.xcu
@@ -876,6 +1376,26 @@ msgctxt ""
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
 
+#. oUWGo
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/toolbar/extrusionobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "3D-Settings"
+msgstr "3D 설정"
+
+#. 8buBc
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/toolbar/formtextobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
+
 #. 3iCYb
 #: CalcWindowState.xcu
 msgctxt ""
@@ -886,6 +1406,16 @@ msgctxt ""
 msgid "Form Controls"
 msgstr "양식 컨트롤"
 
+#. 7UGHU
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/toolbar/calloutshapes\n"
+"UIName\n"
+"value.text"
+msgid "Callouts"
+msgstr "설명선"
+
 #. XSV9f
 #: CalcWindowState.xcu
 msgctxt ""
@@ -895,6 +1425,26 @@ msgctxt ""
 "value.text"
 msgid "Connectors"
 msgstr "연결선"
+
+#. vvEtr
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/toolbar/notebookbarshortcuts\n"
+"UIName\n"
+"value.text"
+msgid "Notebookbar shortcuts"
+msgstr "탭 메뉴 바로 가기 키"
+
+#. Ui63V
+#: ChartCommands.xcu
+msgctxt ""
+"ChartCommands.xcu\n"
+"..ChartCommands.UserInterface.Commands..uno:InsertMenuGrids\n"
+"Label\n"
+"value.text"
+msgid "~Grids..."
+msgstr "눈금선(~G)..."
 
 #. 3k9CC
 #: ChartCommands.xcu
@@ -966,6 +1516,16 @@ msgctxt ""
 msgid "Backward One"
 msgstr "뒤로 한 단계"
 
+#. LXJ6q
+#: ChartCommands.xcu
+msgctxt ""
+"ChartCommands.xcu\n"
+"..ChartCommands.UserInterface.Commands..uno:FormatFloor\n"
+"Label\n"
+"value.text"
+msgid "Format Floor..."
+msgstr "바닥 서식..."
+
 #. hD5Nz
 #: ChartCommands.xcu
 msgctxt ""
@@ -1026,6 +1586,26 @@ msgctxt ""
 msgid "Delete Data Table"
 msgstr "데이터 표 삭제"
 
+#. DYE3c
+#: ChartCommands.xcu
+msgctxt ""
+"ChartCommands.xcu\n"
+"..ChartCommands.UserInterface.Commands..uno:ToggleGridHorizontal\n"
+"Label\n"
+"value.text"
+msgid "Horizontal Grids"
+msgstr "수평 눈금선"
+
+#. ZUqBR
+#: ChartCommands.xcu
+msgctxt ""
+"ChartCommands.xcu\n"
+"..ChartCommands.UserInterface.Commands..uno:ToggleGridVertical\n"
+"Label\n"
+"value.text"
+msgid "Vertical Grids"
+msgstr "수직 눈금선"
+
 #. 5LESd
 #: ChartCommands.xcu
 msgctxt ""
@@ -1056,6 +1636,256 @@ msgctxt ""
 msgid "Clear Direct Formatting"
 msgstr "직접 서식 지우기"
 
+#. GJqxW
+#: ChartCommands.xcu
+msgctxt ""
+"ChartCommands.xcu\n"
+"..ChartCommands.UserInterface.Popups..uno:ArrangeRow\n"
+"Label\n"
+"value.text"
+msgid "Arrange~ment"
+msgstr "정렬(~M)"
+
+#. haNWD
+#: ChartWindowState.xcu
+msgctxt ""
+"ChartWindowState.xcu\n"
+"..ChartWindowState.UIElements.States.private:resource/popupmenu/draw\n"
+"UIName\n"
+"value.text"
+msgid "Shape"
+msgstr "도형"
+
+#. MFiQE
+#: ChartWindowState.xcu
+msgctxt ""
+"ChartWindowState.xcu\n"
+"..ChartWindowState.UIElements.States.private:resource/popupmenu/drawtext\n"
+"UIName\n"
+"value.text"
+msgid "Shape Text"
+msgstr "도형 텍스트"
+
+#. LhrkK
+#: ChartWindowState.xcu
+msgctxt ""
+"ChartWindowState.xcu\n"
+"..ChartWindowState.UIElements.States.private:resource/toolbar/calloutshapes\n"
+"UIName\n"
+"value.text"
+msgid "Callouts"
+msgstr "설명선"
+
+#. cdEBm
+#: DbBrowserWindowState.xcu
+msgctxt ""
+"DbBrowserWindowState.xcu\n"
+"..DbBrowserWindowState.UIElements.States.private:resource/toolbar/toolbar\n"
+"UIName\n"
+"value.text"
+msgid "Table Data"
+msgstr "테이블 데이터"
+
+#. b4A86
+#: DbTableDataWindowState.xcu
+msgctxt ""
+"DbTableDataWindowState.xcu\n"
+"..DbTableDataWindowState.UIElements.States.private:resource/toolbar/toolbar\n"
+"UIName\n"
+"value.text"
+msgid "Table Data"
+msgstr "테이블 데이터"
+
+#. SqnAX
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBAddTable\n"
+"Label\n"
+"value.text"
+msgid "Add Tables..."
+msgstr "테이블 추가..."
+
+#. PRT3Y
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBViewTableNames\n"
+"Label\n"
+"value.text"
+msgid "Table name"
+msgstr "테이블 이름"
+
+#. GQNPX
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBDistinctValues\n"
+"Label\n"
+"value.text"
+msgid "Distinct Values"
+msgstr "고유 값"
+
+#. GLKEy
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBDelete\n"
+"Label\n"
+"value.text"
+msgid "Delete"
+msgstr "삭제"
+
+#. N3XGg
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBTableDelete\n"
+"Label\n"
+"value.text"
+msgid "Delete"
+msgstr "삭제"
+
+#. vkpcD
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBQueryDelete\n"
+"Label\n"
+"value.text"
+msgid "Delete"
+msgstr "삭제"
+
+#. dDN76
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBFormDelete\n"
+"Label\n"
+"value.text"
+msgid "Delete"
+msgstr "삭제"
+
+#. KXqkj
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBReportDelete\n"
+"Label\n"
+"value.text"
+msgid "Delete"
+msgstr "삭제"
+
+#. 32Cat
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBConvertToView\n"
+"Label\n"
+"value.text"
+msgid "Create as View"
+msgstr "뷰로 만들기"
+
+#. XX6Ja
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBNewTableAutoPilot\n"
+"Label\n"
+"value.text"
+msgid "Table Wizard..."
+msgstr "테이블 마법사..."
+
+#. px9Co
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBViewTables\n"
+"Label\n"
+"value.text"
+msgid "Tables"
+msgstr "테이블"
+
+#. mBDrN
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBNewQuerySql\n"
+"PopupLabel\n"
+"value.text"
+msgid "New Query (~SQL View)"
+msgstr "새 쿼리(SQL 보기)(~S)"
+
+#. 6YxzA
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBNewTable\n"
+"Label\n"
+"value.text"
+msgid "Table Design..."
+msgstr "테이블 디자인..."
+
+#. Ky6Jx
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBNewView\n"
+"Label\n"
+"value.text"
+msgid "View Design..."
+msgstr "뷰 디자인..."
+
+#. ETnKM
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBNewViewSQL\n"
+"Label\n"
+"value.text"
+msgid "View (Simple)..."
+msgstr "뷰(단순)..."
+
+#. ErGeE
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBTableFilter\n"
+"Label\n"
+"value.text"
+msgid "Table Filter..."
+msgstr "테이블 필터..."
+
+#. ZBbCg
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBRefreshTables\n"
+"Label\n"
+"value.text"
+msgid "Refresh Tables"
+msgstr "테이블 새로 고침"
+
+#. sbLBM
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBSendReportAsMail\n"
+"Label\n"
+"value.text"
+msgid "Report As Email..."
+msgstr "이메일로 보고서 보내기..."
+
+#. dDpPk
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:FormSlots/insertRecord\n"
+"Label\n"
+"value.text"
+msgid "~Record"
+msgstr "레코드(~R)"
+
 #. EopjQ
 #: DbuCommands.xcu
 msgctxt ""
@@ -1085,6 +1915,26 @@ msgctxt ""
 "value.text"
 msgid "Notes ~Pane"
 msgstr "슬라이드 노트 창(~P)"
+
+#. MPRCh
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:Remote\n"
+"Label\n"
+"value.text"
+msgid "Impress R~emote..."
+msgstr "Impress 원격 제어(~E)..."
+
+#. HyyZD
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:TextFitToSizeTool\n"
+"Label\n"
+"value.text"
+msgid "Fit Text in Textbox Size"
+msgstr "텍스트 상자 크기에 텍스트 맞춤"
 
 #. Vk5pz
 #: DrawImpressCommands.xcu
@@ -1125,6 +1975,16 @@ msgctxt ""
 "value.text"
 msgid "Gluepoint Relative"
 msgstr "접착점 상대 위치"
+
+#. XbDqq
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:GlueEscapeDirection\n"
+"Label\n"
+"value.text"
+msgid "Exit Direction"
+msgstr "나가는 방향"
 
 #. qkKD2
 #: DrawImpressCommands.xcu
@@ -1216,6 +2076,36 @@ msgctxt ""
 msgid "Duplicate Page"
 msgstr "페이지 복제"
 
+#. CfpEi
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:LeaveAllGroups\n"
+"Label\n"
+"value.text"
+msgid "Exit All Groups"
+msgstr "모든 그룹에서 나가기"
+
+#. ffjrk
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:NotesMasterPage\n"
+"Label\n"
+"value.text"
+msgid "M~aster Notes"
+msgstr "슬라이드 노트 마스터(~A)"
+
+#. snZ66
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:CustomShowDialog\n"
+"Label\n"
+"value.text"
+msgid "~Custom Slide Show..."
+msgstr "사용자 지정 슬라이드 쇼(~C)..."
+
 #. wTvxC
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -1235,6 +2125,26 @@ msgctxt ""
 "value.text"
 msgid "To 3D ~Rotation Object"
 msgstr "3D 회전체로(~R)"
+
+#. VJJa2
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:ManageLinks\n"
+"Label\n"
+"value.text"
+msgid "E~xternal Links..."
+msgstr "외부 링크(~X)..."
+
+#. pQhVJ
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:ConvertInto3DLathe\n"
+"Label\n"
+"value.text"
+msgid "In 3D Rotation Object"
+msgstr "3D 회전체"
 
 #. oGDd5
 #: DrawImpressCommands.xcu
@@ -1376,6 +2286,16 @@ msgctxt ""
 msgid "Open a dialog to change the layer of the object"
 msgstr "개체의 레이어를 바꾸는 대화 상자 열기"
 
+#. 29538
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:LayerMode\n"
+"Label\n"
+"value.text"
+msgid "~Layer"
+msgstr "레이어(~L)"
+
 #. eYLQW
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -1385,6 +2305,56 @@ msgctxt ""
 "value.text"
 msgid "E~xecute Interaction..."
 msgstr "상호 작용 실행(~X)..."
+
+#. BBXTY
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:NotesMode\n"
+"Label\n"
+"value.text"
+msgid "Not~es"
+msgstr "슬라이드 노트(~E)"
+
+#. fud7F
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:ToggleTabBarVisibility\n"
+"Label\n"
+"value.text"
+msgid "Views Tab ~Bar"
+msgstr "보기 탭 표시줄(~B)"
+
+#. wmwio
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:ToggleTabBarVisibility\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Toggle Views Tab Bar Visibility"
+msgstr "보기 탭 표시줄 표시 전환"
+
+#. LH3FP
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:PageStatus\n"
+"Label\n"
+"value.text"
+msgid "Slide/Layer"
+msgstr "슬라이드/레이어"
+
+#. 5LXd4
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:CrookSlant\n"
+"Label\n"
+"value.text"
+msgid "Set to circle (slant)"
+msgstr "원형(기울이기)"
 
 #. Hvsye
 #: DrawImpressCommands.xcu
@@ -1406,6 +2376,16 @@ msgctxt ""
 msgid "Gradient tool"
 msgstr "그라데이션 도구"
 
+#. fXAX7
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:InteractiveGradient\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Interactive gradient tool"
+msgstr "대화형 그라데이션 도구"
+
 #. XE3LV
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -1415,6 +2395,26 @@ msgctxt ""
 "value.text"
 msgid "~Reverse"
 msgstr "순서 반대로(~R)"
+
+#. Dig77
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:RedactedExportToolbox\n"
+"Label\n"
+"value.text"
+msgid "Redacted Export"
+msgstr "가린 문서 내보내기"
+
+#. 4SNT3
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:ZoomMode\n"
+"Label\n"
+"value.text"
+msgid "Zoom & Pan"
+msgstr "확대/축소 및 이동"
 
 #. GPG85
 #: DrawImpressCommands.xcu
@@ -1476,6 +2476,26 @@ msgctxt ""
 msgid "Pre~view Mode"
 msgstr "미리 보기 모드(~V)"
 
+#. Bieif
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:LayerMenu\n"
+"Label\n"
+"value.text"
+msgid "La~yer"
+msgstr "레이어(~Y)"
+
+#. V4Tud
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:MasterLayoutsNotes\n"
+"Label\n"
+"value.text"
+msgid "Master Notes Layout..."
+msgstr "슬라이드 노트 마스터 레이아웃..."
+
 #. n3pZ9
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -1485,6 +2505,16 @@ msgctxt ""
 "value.text"
 msgid "~Header and Footer..."
 msgstr "머리글 및 꼬리말(~H)..."
+
+#. omkRA
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:NormalMultiPaneGUI\n"
+"Label\n"
+"value.text"
+msgid "~Normal View"
+msgstr "기본 보기(~N)"
 
 #. esEGV
 #: DrawImpressCommands.xcu
@@ -1546,6 +2576,16 @@ msgctxt ""
 msgid "Insert Column Before"
 msgstr "앞에 열 삽입"
 
+#. 3qbMi
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:SelectTable\n"
+"ContextLabel\n"
+"value.text"
+msgid "~Select..."
+msgstr "선택(~S)..."
+
 #. wZN3D
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -1596,6 +2636,26 @@ msgctxt ""
 msgid "Previous Comment"
 msgstr "이전 코멘트"
 
+#. bcYGc
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:TaskPaneInsertPage\n"
+"Label\n"
+"value.text"
+msgid "Insert Slide"
+msgstr "슬라이드 삽입"
+
+#. DpnDu
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:PresentationMinimizer\n"
+"Label\n"
+"value.text"
+msgid "Minimize ~Presentation..."
+msgstr "프레젠테이션 최소화(~P)..."
+
 #. iroMF
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -1626,6 +2686,16 @@ msgctxt ""
 msgid "Go to Next Page"
 msgstr "다음 페이지로 이동"
 
+#. rUeha
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:MovePageFirst\n"
+"ContextLabel\n"
+"value.text"
+msgid "Page to Start"
+msgstr "페이지 맨 처음으로"
+
 #. AdNUh
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -1635,6 +2705,16 @@ msgctxt ""
 "value.text"
 msgid "Slide to Start"
 msgstr "슬라이드를 처음으로"
+
+#. vczob
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:MovePageLast\n"
+"ContextLabel\n"
+"value.text"
+msgid "Page to End"
+msgstr "페이지 맨 끝으로"
 
 #. rY7bg
 #: DrawImpressCommands.xcu
@@ -1746,6 +2826,16 @@ msgctxt ""
 msgid "Title, Two Vertical Boxes"
 msgstr "제목, 세로 상자 2개"
 
+#. CBNFc
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:HangingIndent\n"
+"Label\n"
+"value.text"
+msgid "Hanging Indent"
+msgstr "내어쓰기"
+
 #. GEvf6
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -1776,6 +2866,26 @@ msgctxt ""
 msgid "Export Preview PDF"
 msgstr "미리 보기 PDF 내보내기"
 
+#. ESt3w
+#: DrawWindowState.xcu
+msgctxt ""
+"DrawWindowState.xcu\n"
+"..DrawWindowState.UIElements.States.private:resource/popupmenu/3dobject\n"
+"UIName\n"
+"value.text"
+msgid "3D Object"
+msgstr "3D 개체"
+
+#. w2Yft
+#: DrawWindowState.xcu
+msgctxt ""
+"DrawWindowState.xcu\n"
+"..DrawWindowState.UIElements.States.private:resource/popupmenu/3dscene\n"
+"UIName\n"
+"value.text"
+msgid "3D Scene"
+msgstr "3D 장면"
+
 #. ZSHg4
 #: DrawWindowState.xcu
 msgctxt ""
@@ -1785,6 +2895,16 @@ msgctxt ""
 "value.text"
 msgid "Form Control"
 msgstr "양식 컨트롤"
+
+#. CqAWF
+#: DrawWindowState.xcu
+msgctxt ""
+"DrawWindowState.xcu\n"
+"..DrawWindowState.UIElements.States.private:resource/popupmenu/formrichtext\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
 
 #. 8ZAuc
 #: DrawWindowState.xcu
@@ -1796,6 +2916,36 @@ msgctxt ""
 msgid "Gluepoint"
 msgstr "접착점"
 
+#. R7ADX
+#: DrawWindowState.xcu
+msgctxt ""
+"DrawWindowState.xcu\n"
+"..DrawWindowState.UIElements.States.private:resource/popupmenu/textbox\n"
+"UIName\n"
+"value.text"
+msgid "Text Box (drawing)"
+msgstr "텍스트 상자(그리기)"
+
+#. K4ToC
+#: DrawWindowState.xcu
+msgctxt ""
+"DrawWindowState.xcu\n"
+"..DrawWindowState.UIElements.States.private:resource/toolbar/extrusionobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "3D-Settings"
+msgstr "3D 설정"
+
+#. HtRmf
+#: DrawWindowState.xcu
+msgctxt ""
+"DrawWindowState.xcu\n"
+"..DrawWindowState.UIElements.States.private:resource/toolbar/connectorsbar\n"
+"UIName\n"
+"value.text"
+msgid "Connectors"
+msgstr "연결선"
+
 #. HW8ac
 #: DrawWindowState.xcu
 msgctxt ""
@@ -1805,6 +2955,16 @@ msgctxt ""
 "value.text"
 msgid "Redacted Export"
 msgstr "가린 문서 내보내기"
+
+#. jAXv5
+#: DrawWindowState.xcu
+msgctxt ""
+"DrawWindowState.xcu\n"
+"..DrawWindowState.UIElements.States.private:resource/toolbar/formtextobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
 
 #. zEFDp
 #: DrawWindowState.xcu
@@ -1826,6 +2986,16 @@ msgctxt ""
 msgid "Gluepoints"
 msgstr "접착점"
 
+#. ZXpDE
+#: DrawWindowState.xcu
+msgctxt ""
+"DrawWindowState.xcu\n"
+"..DrawWindowState.UIElements.States.private:resource/toolbar/calloutshapes\n"
+"UIName\n"
+"value.text"
+msgid "Callouts"
+msgstr "설명선"
+
 #. kQmGN
 #: DrawWindowState.xcu
 msgctxt ""
@@ -1835,6 +3005,16 @@ msgctxt ""
 "value.text"
 msgid "Comments"
 msgstr "코멘트"
+
+#. PKP39
+#: DrawWindowState.xcu
+msgctxt ""
+"DrawWindowState.xcu\n"
+"..DrawWindowState.UIElements.States.private:resource/toolbar/redactionbar\n"
+"UIName\n"
+"value.text"
+msgid "Redaction"
+msgstr "가리기"
 
 #. 2ASAw
 #: DrawWindowState.xcu
@@ -1846,6 +3026,176 @@ msgctxt ""
 msgid "Distribute Selection"
 msgstr "선택 항목 분배"
 
+#. ASENz
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-fly-in-slow\n"
+"Label\n"
+"value.text"
+msgid "Fly in Slow"
+msgstr "천천히 날아오기"
+
+#. BKgAC
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-fade-in\n"
+"Label\n"
+"value.text"
+msgid "Fade In"
+msgstr "서서히 나타나기"
+
+#. GDCeM
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-stretchy\n"
+"Label\n"
+"value.text"
+msgid "Stretchy"
+msgstr "늘어나기"
+
+#. Bo3Qt
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-swivel\n"
+"Label\n"
+"value.text"
+msgid "Swivel"
+msgstr "회전시키기"
+
+#. 6fSaC
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-wheel\n"
+"Label\n"
+"value.text"
+msgid "Wheel"
+msgstr "바퀴"
+
+#. eAYG6
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-ease-in\n"
+"Label\n"
+"value.text"
+msgid "Ease In"
+msgstr "천천히 나타나기"
+
+#. XXBjG
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-turn-and-grow\n"
+"Label\n"
+"value.text"
+msgid "Turn and Grow"
+msgstr "회전하며 커지기"
+
+#. Ac8Bz
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-breaks\n"
+"Label\n"
+"value.text"
+msgid "Put on the Brakes"
+msgstr "급제동"
+
+#. wfBGA
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-fade-in-and-swivel\n"
+"Label\n"
+"value.text"
+msgid "Fade in and Swivel"
+msgstr "서서히 나타나며 회전"
+
+#. Li8rn
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-magnify\n"
+"Label\n"
+"value.text"
+msgid "Magnify"
+msgstr "확대하기"
+
+#. P8GgT
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-fade-in-and-zoom\n"
+"Label\n"
+"value.text"
+msgid "Fade in and Zoom"
+msgstr "서서히 나타나며 확대"
+
+#. oUViV
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-entrance-fold\n"
+"Label\n"
+"value.text"
+msgid "Fold"
+msgstr "접기"
+
+#. NsVhi
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-emphasis-color-over-by-word\n"
+"Label\n"
+"value.text"
+msgid "Color Over by Word"
+msgstr "단어별 색 바꾸기"
+
+#. SYSWG
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-emphasis-color-over-by-letter\n"
+"Label\n"
+"value.text"
+msgid "Color Over by Letter"
+msgstr "글자별 색 바꾸기"
+
+#. jkkkv
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-emphasis-complementary-color-2\n"
+"Label\n"
+"value.text"
+msgid "Complementary Color 2"
+msgstr "보색 2"
+
+#. bTTN9
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-emphasis-desaturate\n"
+"Label\n"
+"value.text"
+msgid "Desaturate"
+msgstr "채도 낮추기"
+
+#. Dm4Zc
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-emphasis-vertical-highlight\n"
+"Label\n"
+"value.text"
+msgid "Vertical Highlight"
+msgstr "세로 강조"
+
 #. aR3eg
 #: Effects.xcu
 msgctxt ""
@@ -1856,6 +3206,96 @@ msgctxt ""
 msgid "Wave"
 msgstr "물결선"
 
+#. xCtWC
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-exit-fade-out\n"
+"Label\n"
+"value.text"
+msgid "Fade Out"
+msgstr "서서히 사라지기"
+
+#. 6wBhD
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-exit-fade-out-and-swivel\n"
+"Label\n"
+"value.text"
+msgid "Fade out and Swivel"
+msgstr "서서히 사라지며 회전"
+
+#. dQNEL
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-exit-fade-out-and-zoom\n"
+"Label\n"
+"value.text"
+msgid "Fade out and Zoom"
+msgstr "서서히 사라지며 축소"
+
+#. 4NC4f
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-exit-turn-and-grow\n"
+"Label\n"
+"value.text"
+msgid "Turn and Grow"
+msgstr "회전하며 커지기"
+
+#. orFVx
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-exit-stretchy\n"
+"Label\n"
+"value.text"
+msgid "Stretchy"
+msgstr "늘어나기"
+
+#. WDuZ5
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-exit-fold\n"
+"Label\n"
+"value.text"
+msgid "Fold"
+msgstr "접기"
+
+#. Krm9q
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-exit-breaks\n"
+"Label\n"
+"value.text"
+msgid "Put on the Brakes"
+msgstr "급제동"
+
+#. YGfJ3
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-exit-magnify\n"
+"Label\n"
+"value.text"
+msgid "Magnify"
+msgstr "확대하기"
+
+#. WRyUq
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-exit-swivel\n"
+"Label\n"
+"value.text"
+msgid "Swivel"
+msgstr "회전시키기"
+
 #. XSqUp
 #: Effects.xcu
 msgctxt ""
@@ -1865,6 +3305,16 @@ msgctxt ""
 "value.text"
 msgid "Regular Triangle"
 msgstr "정삼각형"
+
+#. DDCAv
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-motionpath-sine-wave\n"
+"Label\n"
+"value.text"
+msgid "Sine Wave"
+msgstr "사인파"
 
 #. SUuzn
 #: Effects.xcu
@@ -1916,6 +3366,86 @@ msgctxt ""
 msgid "Shoot left and return"
 msgstr "왼쪽으로 발사 후 돌아오기"
 
+#. YDgVh
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Properties.from-bottom-left\n"
+"Label\n"
+"value.text"
+msgid "From bottom left"
+msgstr "왼쪽 아래에서"
+
+#. DgvW6
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Properties.from-bottom-right\n"
+"Label\n"
+"value.text"
+msgid "From bottom right"
+msgstr "오른쪽 아래에서"
+
+#. TLwN7
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Properties.from-top-left\n"
+"Label\n"
+"value.text"
+msgid "From top left"
+msgstr "왼쪽 위에서"
+
+#. 2FZFM
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Properties.from-top-right\n"
+"Label\n"
+"value.text"
+msgid "From top right"
+msgstr "오른쪽 위에서"
+
+#. fGKJj
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Properties.to-bottom-left\n"
+"Label\n"
+"value.text"
+msgid "To bottom-left"
+msgstr "왼쪽 아래"
+
+#. KnAFJ
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Properties.to-bottom-right\n"
+"Label\n"
+"value.text"
+msgid "To bottom-right"
+msgstr "오른쪽 아래"
+
+#. bRDB7
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Properties.to-top-left\n"
+"Label\n"
+"value.text"
+msgid "To top-left"
+msgstr "왼쪽 위"
+
+#. 3YWFU
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Properties.to-top-right\n"
+"Label\n"
+"value.text"
+msgid "To top-right"
+msgstr "오른쪽 위"
+
 #. FCcuN
 #: Effects.xcu
 msgctxt ""
@@ -1926,6 +3456,96 @@ msgctxt ""
 msgid "Venetian"
 msgstr "블라인드"
 
+#. 3CeRi
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionSets.venetian-blinds-3d\n"
+"Label\n"
+"value.text"
+msgid "3D Venetian"
+msgstr "3D 블라인드"
+
+#. u4Fjw
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionSets.checkerboard\n"
+"Label\n"
+"value.text"
+msgid "Checkers"
+msgstr "바둑판"
+
+#. nDEAr
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionSets.cover\n"
+"Label\n"
+"value.text"
+msgid "Cover"
+msgstr "덮기"
+
+#. edszL
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionSets.uncover\n"
+"Label\n"
+"value.text"
+msgid "Uncover"
+msgstr "걷어내기"
+
+#. SANDo
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionSets.fall\n"
+"Label\n"
+"value.text"
+msgid "Fall"
+msgstr "떨어지기"
+
+#. LQEkM
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionSets.iris\n"
+"Label\n"
+"value.text"
+msgid "Iris"
+msgstr "조리개"
+
+#. t4ZfE
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionSets.static\n"
+"Label\n"
+"value.text"
+msgid "Static"
+msgstr "노이즈"
+
+#. CN4ng
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionVariants.smoothly\n"
+"Label\n"
+"value.text"
+msgid "Smoothly"
+msgstr "부드럽게"
+
+#. 6BBXz
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionVariants.through-black\n"
+"Label\n"
+"value.text"
+msgid "Through Black"
+msgstr "검정색을 거쳐"
+
 #. TKERq
 #: Effects.xcu
 msgctxt ""
@@ -1935,6 +3555,76 @@ msgctxt ""
 "value.text"
 msgid "Through White"
 msgstr "흰색을 거쳐"
+
+#. dpatP
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionVariants.bottom-top\n"
+"Label\n"
+"value.text"
+msgid "Bottom to Top"
+msgstr "아래에서 위로"
+
+#. yW4EV
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionVariants.across\n"
+"Label\n"
+"value.text"
+msgid "Across"
+msgstr "가로로"
+
+#. CbLt2
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.Presets.Entrance.special\n"
+"Label\n"
+"value.text"
+msgid "Special"
+msgstr "특수 효과"
+
+#. DDCEr
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.Presets.Emphasis.special\n"
+"Label\n"
+"value.text"
+msgid "Special"
+msgstr "특수 효과"
+
+#. 5MtAD
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.Presets.Exit.special\n"
+"Label\n"
+"value.text"
+msgid "Special"
+msgstr "특수 효과"
+
+#. DpRVG
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.Presets.MotionPaths.special\n"
+"Label\n"
+"value.text"
+msgid "Special"
+msgstr "특수 효과"
+
+#. BBLBq
+#: GenericCategories.xcu
+msgctxt ""
+"GenericCategories.xcu\n"
+"..GenericCategories.Commands.Categories.7\n"
+"Name\n"
+"value.text"
+msgid "Math"
+msgstr "수식"
 
 #. 5vAPZ
 #: GenericCategories.xcu
@@ -1996,6 +3686,36 @@ msgctxt ""
 msgid "Preview in Web Browser"
 msgstr "웹 브라우저에서 미리 보기"
 
+#. WqMB6
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkGalleryFloater\n"
+"Label\n"
+"value.text"
+msgid "Insert Fontwork"
+msgstr "폰트워크 삽입"
+
+#. 6S6oz
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkGalleryFloater\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Insert Fontwork Text"
+msgstr "폰트워크 글자 삽입"
+
+#. TQ2td
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkSameLetterHeights\n"
+"Label\n"
+"value.text"
+msgid "Fontwork Same Letter Heights"
+msgstr "폰트워크 문자 높이 같게"
+
 #. xPy4W
 #: GenericCommands.xcu
 msgctxt ""
@@ -2006,6 +3726,16 @@ msgctxt ""
 msgid "Basic Shapes (double click for multi-selection)"
 msgstr "기본 도형 (다중 선택은 두 번 클릭)"
 
+#. 6D9KS
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:SymbolShapes\n"
+"ContextLabel\n"
+"value.text"
+msgid "~Symbol Shapes"
+msgstr "기호 도형(~S)"
+
 #. B9SbH
 #: GenericCommands.xcu
 msgctxt ""
@@ -2015,6 +3745,66 @@ msgctxt ""
 "value.text"
 msgid "Symbol Shapes (double click for multi-selection)"
 msgstr "기호 도형 (다중 선택은 두 번 클릭)"
+
+#. oxtet
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ParaspaceIncrease\n"
+"Label\n"
+"value.text"
+msgid "Increase"
+msgstr "늘리기"
+
+#. f4wqa
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ParaspaceIncrease\n"
+"ContextLabel\n"
+"value.text"
+msgid "Increase Paragraph Spacing"
+msgstr "단락 간격 늘리기"
+
+#. nAJY2
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ParaspaceIncrease\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Increase Paragraph Spacing"
+msgstr "단락 간격 늘리기"
+
+#. SAcNH
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ParaspaceDecrease\n"
+"ContextLabel\n"
+"value.text"
+msgid "Decrease Paragraph Spacing"
+msgstr "단락 간격 줄이기"
+
+#. sLGEx
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ParaspaceDecrease\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Decrease Paragraph Spacing"
+msgstr "단락 간격 줄이기"
+
+#. vynbt
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ArrowShapes\n"
+"Label\n"
+"value.text"
+msgid "Arrow Shapes"
+msgstr "화살표 도형"
 
 #. EEXGu
 #: GenericCommands.xcu
@@ -2064,7 +3854,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Stars and Banners (double click for multi-selection)"
-msgstr "별 및 현수막 (다중 선택은 두 번 클릭)"
+msgstr "별 및 배너 (다중 선택은 두 번 클릭)"
 
 #. AHa8w
 #: GenericCommands.xcu
@@ -2096,6 +3886,16 @@ msgctxt ""
 msgid "Pentagon"
 msgstr "오각형"
 
+#. xFMXA
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:BasicShapes.block-arc\n"
+"Label\n"
+"value.text"
+msgid "Block Arc"
+msgstr "블록 호"
+
 #. jZ7pu
 #: GenericCommands.xcu
 msgctxt ""
@@ -2116,6 +3916,86 @@ msgctxt ""
 msgid "Cuboid"
 msgstr "직육면체"
 
+#. fEPBG
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ArrowShapes.right-arrow-callout\n"
+"Label\n"
+"value.text"
+msgid "Right Arrow Callout"
+msgstr "오른쪽 화살표 설명선"
+
+#. CbyRM
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ArrowShapes.left-arrow-callout\n"
+"Label\n"
+"value.text"
+msgid "Left Arrow Callout"
+msgstr "왼쪽 화살표 설명선"
+
+#. rzEgN
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ArrowShapes.up-arrow-callout\n"
+"Label\n"
+"value.text"
+msgid "Up Arrow Callout"
+msgstr "위쪽 화살표 설명선"
+
+#. GPrhb
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ArrowShapes.down-arrow-callout\n"
+"Label\n"
+"value.text"
+msgid "Down Arrow Callout"
+msgstr "아래쪽 화살표 설명선"
+
+#. mzATH
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ArrowShapes.left-right-arrow-callout\n"
+"Label\n"
+"value.text"
+msgid "Left and Right Arrow Callout"
+msgstr "왼쪽 화살표 및 오른쪽 화살표 설명선"
+
+#. HqhCb
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ArrowShapes.up-down-arrow-callout\n"
+"Label\n"
+"value.text"
+msgid "Up and Down Arrow Callout"
+msgstr "위쪽 화살표 및 아래쪽 화살표 설명선"
+
+#. yVjmc
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ArrowShapes.up-right-arrow-callout\n"
+"Label\n"
+"value.text"
+msgid "Up and Right Arrow Callout"
+msgstr "위쪽 화살표 및 오른쪽 화살표 설명선"
+
+#. D3xAz
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ArrowShapes.quad-arrow-callout\n"
+"Label\n"
+"value.text"
+msgid "4-way Arrow Callout"
+msgstr "4방향 화살표 설명선"
+
 #. qXkAX
 #: GenericCommands.xcu
 msgctxt ""
@@ -2124,7 +4004,7 @@ msgctxt ""
 "ContextLabel\n"
 "value.text"
 msgid "Process"
-msgstr "처리"
+msgstr "프로세스"
 
 #. 7Ftcj
 #: GenericCommands.xcu
@@ -2134,7 +4014,7 @@ msgctxt ""
 "ContextLabel\n"
 "value.text"
 msgid "Alternate Process"
-msgstr "대체 처리"
+msgstr "대체 프로세스"
 
 #. c9dGm
 #: GenericCommands.xcu
@@ -2164,7 +4044,7 @@ msgctxt ""
 "ContextLabel\n"
 "value.text"
 msgid "Predefined Process"
-msgstr "미리 정의된 처리"
+msgstr "미리 정의된 프로세스"
 
 #. 3xDLK
 #: GenericCommands.xcu
@@ -2196,6 +4076,16 @@ msgctxt ""
 msgid "Multidocument"
 msgstr "다중 문서"
 
+#. G5NHv
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FlowChartShapes.flowchart-terminator\n"
+"Label\n"
+"value.text"
+msgid "Flowchart: Terminator"
+msgstr "순서도: 단말"
+
 #. pa2hu
 #: GenericCommands.xcu
 msgctxt ""
@@ -2226,6 +4116,16 @@ msgctxt ""
 msgid "Manual Input"
 msgstr "수동 입력"
 
+#. ukbmZ
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FlowChartShapes.flowchart-manual-operation\n"
+"Label\n"
+"value.text"
+msgid "Flowchart: Manual Operation"
+msgstr "순서도: 수동 작업"
+
 #. ydLZD
 #: GenericCommands.xcu
 msgctxt ""
@@ -2245,6 +4145,16 @@ msgctxt ""
 "value.text"
 msgid "Connector"
 msgstr "연결자"
+
+#. DwCJA
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FlowChartShapes.flowchart-off-page-connector\n"
+"Label\n"
+"value.text"
+msgid "Flowchart: Off-page Connector"
+msgstr "순서도: 페이지 외부 연결자"
 
 #. 26BGQ
 #: GenericCommands.xcu
@@ -2284,7 +4194,7 @@ msgctxt ""
 "ContextLabel\n"
 "value.text"
 msgid "Summing Junction"
-msgstr "합계 접합"
+msgstr "가산 접합"
 
 #. Unp7o
 #: GenericCommands.xcu
@@ -2356,6 +4266,16 @@ msgctxt ""
 msgid "Delay"
 msgstr "지연"
 
+#. RZpGR
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FlowChartShapes.flowchart-sequential-access\n"
+"Label\n"
+"value.text"
+msgid "Flowchart: Sequential Access"
+msgstr "순서도: 순차 액세스"
+
 #. uAw3h
 #: GenericCommands.xcu
 msgctxt ""
@@ -2386,6 +4306,16 @@ msgctxt ""
 msgid "Direct Access Storage"
 msgstr "직접 액세스 저장소"
 
+#. XfCFj
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FlowChartShapes.flowchart-display\n"
+"Label\n"
+"value.text"
+msgid "Flowchart: Display"
+msgstr "순서도: 화면 표시"
+
 #. tLReR
 #: GenericCommands.xcu
 msgctxt ""
@@ -2396,6 +4326,136 @@ msgctxt ""
 msgid "Display"
 msgstr "화면 표시"
 
+#. KDopC
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:CalloutShapes.rectangular-callout\n"
+"Label\n"
+"value.text"
+msgid "Rectangular Callout"
+msgstr "사각 설명선"
+
+#. FEkuG
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:CalloutShapes.round-rectangular-callout\n"
+"Label\n"
+"value.text"
+msgid "Rounded Rectangular Callout"
+msgstr "모서리가 둥근 사각 설명선"
+
+#. 3BE5G
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:CalloutShapes.round-callout\n"
+"Label\n"
+"value.text"
+msgid "Round Callout"
+msgstr "원형 설명선"
+
+#. XWcmB
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:CalloutShapes.line-callout-1\n"
+"Label\n"
+"value.text"
+msgid "Line Callout 1"
+msgstr "선 설명선 1"
+
+#. DMWcw
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:CalloutShapes.line-callout-2\n"
+"Label\n"
+"value.text"
+msgid "Line Callout 2"
+msgstr "선 설명선 2"
+
+#. nKgAG
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:CalloutShapes.line-callout-3\n"
+"Label\n"
+"value.text"
+msgid "Line Callout 3"
+msgstr "선 설명선 3"
+
+#. TAZww
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:StarShapes.star4\n"
+"Label\n"
+"value.text"
+msgid "4-Point Star"
+msgstr "4꼭짓점 별"
+
+#. tcEaw
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:StarShapes.star5\n"
+"Label\n"
+"value.text"
+msgid "5-Point Star"
+msgstr "5꼭짓점 별"
+
+#. q6DGv
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:StarShapes.star6\n"
+"Label\n"
+"value.text"
+msgid "6-Point Star"
+msgstr "6꼭짓점 별"
+
+#. oDwYr
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:StarShapes.star8\n"
+"Label\n"
+"value.text"
+msgid "8-Point Star"
+msgstr "8꼭짓점 별"
+
+#. 3B8DB
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:StarShapes.star12\n"
+"Label\n"
+"value.text"
+msgid "12-Point Star"
+msgstr "12꼭짓점 별"
+
+#. h6F6Y
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:StarShapes.star24\n"
+"Label\n"
+"value.text"
+msgid "24-Point Star"
+msgstr "24꼭짓점 별"
+
+#. P5F8H
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:StarShapes.concave-star6\n"
+"Label\n"
+"value.text"
+msgid "6-Point Star, Concave"
+msgstr "오목형 6꼭짓점 별"
+
 #. rCAZo
 #: GenericCommands.xcu
 msgctxt ""
@@ -2405,6 +4465,26 @@ msgctxt ""
 "value.text"
 msgid "Wave"
 msgstr "물결선"
+
+#. ncA9k
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkShapeType.fontwork-stop\n"
+"Label\n"
+"value.text"
+msgid "Stop"
+msgstr "정지 표지"
+
+#. 8HvTP
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkShapeType.fontwork-arch-left-pour\n"
+"Label\n"
+"value.text"
+msgid "Arch Left (Pour)"
+msgstr "왼쪽으로 아치 모양(색 칠하기)"
 
 #. ciuuh
 #: GenericCommands.xcu
@@ -2446,6 +4526,26 @@ msgctxt ""
 msgid "Control Focus"
 msgstr "컨트롤 포커스"
 
+#. Vpd3F
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ZoomMenu\n"
+"Label\n"
+"value.text"
+msgid "~Zoom"
+msgstr "확대/축소(~Z)"
+
+#. X8V6t
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ConvertToNavigationBar\n"
+"Label\n"
+"value.text"
+msgid "Replace with Navigation Bar"
+msgstr "탐색 막대로 바꾸기"
+
 #. Z5SBD
 #: GenericCommands.xcu
 msgctxt ""
@@ -2465,6 +4565,16 @@ msgctxt ""
 "value.text"
 msgid "Insert Text Box (double click for multi-selection)"
 msgstr "텍스트 상자 삽입 (다중 선택은 두 번 클릭)"
+
+#. Lo2Sc
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:CharacterBackgroundPattern\n"
+"Label\n"
+"value.text"
+msgid "Highlight Color"
+msgstr "강조 색"
 
 #. TN4dV
 #: GenericCommands.xcu
@@ -2556,6 +4666,16 @@ msgctxt ""
 msgid "Find text in values, to search in formulas use the dialog"
 msgstr "값에서 텍스트를 찾습니다. 수식에서 검색하려면 대화 상자를 사용하십시오."
 
+#. 5AFTW
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:MatchCase\n"
+"Label\n"
+"value.text"
+msgid "Match Case"
+msgstr "대소문자 구분"
+
 #. u482g
 #: GenericCommands.xcu
 msgctxt ""
@@ -2575,6 +4695,36 @@ msgctxt ""
 "value.text"
 msgid "Search results message"
 msgstr "검색 결과 메시지"
+
+#. GByEF
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands.vnd.sun.star.findbar:FocusToFindbar\n"
+"Label\n"
+"value.text"
+msgid "~Find..."
+msgstr "찾기(~F)..."
+
+#. 3BAcD
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ExtendedHelp\n"
+"Label\n"
+"value.text"
+msgid "~What's This?"
+msgstr "이것은 무엇입니까?(~W)"
+
+#. TBFsT
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ActiveHelp\n"
+"Label\n"
+"value.text"
+msgid "~Extended Tips"
+msgstr "확장 도움말(~E)"
 
 #. FRnb6
 #: GenericCommands.xcu
@@ -2625,6 +4775,46 @@ msgctxt ""
 "value.text"
 msgid "Line Spacing"
 msgstr "줄 간격"
+
+#. 32zF5
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:LineSpacing\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Set Line Spacing"
+msgstr "줄 간격 설정"
+
+#. SR7MP
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:StatusGetTitle\n"
+"Label\n"
+"value.text"
+msgid "Current Basic Module"
+msgstr "현재 Basic 모듈"
+
+#. cVAJp
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:OptionsTreeDialog\n"
+"Label\n"
+"value.text"
+msgid "~Options..."
+msgstr "옵션(~O)..."
+
+#. sEZSB
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:Zoom150Percent\n"
+"Label\n"
+"value.text"
+msgid "150%"
+msgstr "150%"
 
 #. RNiBC
 #: GenericCommands.xcu
@@ -2946,6 +5136,46 @@ msgctxt ""
 msgid "Lines and Arrows (double click for multi-selection)"
 msgstr "선 및 화살표 (다중 선택은 두 번 클릭)"
 
+#. BgpD3
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:LineArrowStart\n"
+"Label\n"
+"value.text"
+msgid "Line Starts with Arrow"
+msgstr "화살표로 시작하는 선"
+
+#. WTTfZ
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:LineArrowEnd\n"
+"Label\n"
+"value.text"
+msgid "Line Ends with Arrow"
+msgstr "화살표로 끝나는 선"
+
+#. FYm6x
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:Rect\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Insert Rectangle"
+msgstr "직사각형 삽입"
+
+#. GXMVT
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:Rect?FillTransparence:short=50&amp;FillColor:string=COL_GRAY7&amp;LineStyle:short=0&amp;IsSticky:bool=true&amp;ShapeName:string=RectangleRedactionShape\n"
+"Label\n"
+"value.text"
+msgid "Rectangle"
+msgstr "직사각형"
+
 #. 7hxFJ
 #: GenericCommands.xcu
 msgctxt ""
@@ -2954,7 +5184,37 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Rectangle Redaction"
-msgstr "사각형 가리기"
+msgstr "직사각형 가리기"
+
+#. WWHgW
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:DatasourceAdministration\n"
+"Label\n"
+"value.text"
+msgid "~Data Sources..."
+msgstr "데이터 원본(~D)..."
+
+#. GEk5Z
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:GrafAttrCrop\n"
+"Label\n"
+"value.text"
+msgid "Crop Image Dialog..."
+msgstr "이미지 자르기 대화 상자..."
+
+#. RNGxu
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:GrafAttrCrop\n"
+"ContextLabel\n"
+"value.text"
+msgid "Crop Dialog..."
+msgstr "자르기 대화 상자..."
 
 #. 8ya8G
 #: GenericCommands.xcu
@@ -3076,6 +5336,26 @@ msgctxt ""
 msgid "Open Templates Manager"
 msgstr "템플릿 관리자 열기"
 
+#. FFpcG
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:Arc\n"
+"Label\n"
+"value.text"
+msgid "Arc"
+msgstr "호"
+
+#. 46bBo
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:SaveAsRemote\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Save Remote File"
+msgstr "원격 파일 저장"
+
 #. SwEEv
 #: GenericCommands.xcu
 msgctxt ""
@@ -3146,6 +5426,26 @@ msgctxt ""
 msgid "~Middle"
 msgstr "중간(~M)"
 
+#. mABot
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:VerticalCaption\n"
+"Label\n"
+"value.text"
+msgid "Vertical Callouts"
+msgstr "세로 설명선"
+
+#. 2GGwK
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:TextdirectionLeftToRight\n"
+"Label\n"
+"value.text"
+msgid "Text direction from left to right"
+msgstr "텍스트 방향 왼쪽에서 오른쪽으로"
+
 #. qpzBw
 #: GenericCommands.xcu
 msgctxt ""
@@ -3195,6 +5495,16 @@ msgctxt ""
 "value.text"
 msgid "Full-width"
 msgstr "전각"
+
+#. KcWDe
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:Stop\n"
+"Label\n"
+"value.text"
+msgid "Stop Loading"
+msgstr "로드 중지"
 
 #. J83AS
 #: GenericCommands.xcu
@@ -3246,6 +5556,16 @@ msgctxt ""
 msgid "Promote outline level of selected list paragraphs"
 msgstr "선택한 목록 단락의 개요 수준 올리기"
 
+#. iMBEm
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:DesignerDialog\n"
+"ContextLabel\n"
+"value.text"
+msgid "Manage St~yles"
+msgstr "스타일 관리(~Y)"
+
 #. ZXHAs
 #: GenericCommands.xcu
 msgctxt ""
@@ -3256,6 +5576,16 @@ msgctxt ""
 msgid "Demote outline level of selected list paragraphs"
 msgstr "선택한 목록 단락의 개요 수준 내리기"
 
+#. jgLRo
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:OutlineCollapseAll\n"
+"Label\n"
+"value.text"
+msgid "Show Only First Level"
+msgstr "첫 번째 수준만 표시"
+
 #. BuuAR
 #: GenericCommands.xcu
 msgctxt ""
@@ -3265,6 +5595,26 @@ msgctxt ""
 "value.text"
 msgid "Image Control"
 msgstr "이미지 컨트롤"
+
+#. EGGJz
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ProgressBar\n"
+"Label\n"
+"value.text"
+msgid "Progress Bar"
+msgstr "진행 표시줄"
+
+#. PnADd
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FillStyle\n"
+"Label\n"
+"value.text"
+msgid "Area Style / Filling"
+msgstr "영역 스타일/채우기"
 
 #. 9gSSN
 #: GenericCommands.xcu
@@ -3416,6 +5766,16 @@ msgctxt ""
 msgid "Copy Hyperlink Location"
 msgstr "하이퍼링크 주소 복사"
 
+#. GTo8V
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:InsertMath\n"
+"Label\n"
+"value.text"
+msgid "~Formula Object..."
+msgstr "수식 개체(~F)..."
+
 #. xZDu8
 #: GenericCommands.xcu
 msgctxt ""
@@ -3454,7 +5814,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Preview Dialog"
-msgstr "미리 보기 대화상자"
+msgstr "미리 보기 대화 상자"
 
 #. VuDSH
 #: GenericCommands.xcu
@@ -3486,6 +5846,16 @@ msgctxt ""
 msgid "~Frame"
 msgstr "프레임(~F)"
 
+#. RHenb
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:InsertFootnotesMenu\n"
+"Label\n"
+"value.text"
+msgid "Footnote and Endno~te"
+msgstr "각주 및 미주(~T)"
+
 #. gX9YM
 #: GenericCommands.xcu
 msgctxt ""
@@ -3495,6 +5865,16 @@ msgctxt ""
 "value.text"
 msgid "Text B~ox and Shape"
 msgstr "텍스트 상자 및 도형(~O)"
+
+#. 7NEEL
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FormatFrameMenu\n"
+"Label\n"
+"value.text"
+msgid "Frame and Ob~ject"
+msgstr "프레임과 개체(~J)"
 
 #. KFScF
 #: GenericCommands.xcu
@@ -3515,6 +5895,16 @@ msgctxt ""
 "value.text"
 msgid "Table Styles"
 msgstr "표 스타일"
+
+#. ADqze
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:DrawCaption\n"
+"Label\n"
+"value.text"
+msgid "Callouts"
+msgstr "설명선"
 
 #. oCh2G
 #: GenericCommands.xcu
@@ -3596,6 +5986,16 @@ msgctxt ""
 msgid "Clone Formatting"
 msgstr "서식 복제"
 
+#. 7uXaL
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FormatPaintbrush\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Clone Formatting (double click for multi-selection)"
+msgstr "서식 복제 (다중 선택은 두 번 클릭)"
+
 #. Z5gHF
 #: GenericCommands.xcu
 msgctxt ""
@@ -3606,6 +6006,36 @@ msgctxt ""
 msgid "Paste Unformatted Text"
 msgstr "서식 없는 텍스트 붙여넣기"
 
+#. tEjpF
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:TransformRotationX\n"
+"Label\n"
+"value.text"
+msgid "Rotation Pivot Point X"
+msgstr "회전 중심점 X"
+
+#. RDCdG
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:TransformRotationY\n"
+"Label\n"
+"value.text"
+msgid "Rotation Pivot Point Y"
+msgstr "회전 중심점 Y"
+
+#. wKTWE
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:GoToStart\n"
+"Label\n"
+"value.text"
+msgid "To File Begin"
+msgstr "파일 시작 부분으로"
+
 #. 86dKG
 #: GenericCommands.xcu
 msgctxt ""
@@ -3615,6 +6045,16 @@ msgctxt ""
 "value.text"
 msgid "Na~vigator"
 msgstr "탐색기(~V)"
+
+#. CMEjB
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:Navigator\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Show Navigator Window"
+msgstr "탐색기 창 표시"
 
 #. czVMP
 #: GenericCommands.xcu
@@ -3636,6 +6076,46 @@ msgctxt ""
 msgid "Select Comment In The Navigator Window/Sidebar"
 msgstr "탐색기 창/사이드바에서 코멘트 선택"
 
+#. 8FNgW
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:Notebookbar\n"
+"Label\n"
+"value.text"
+msgid "Notebookbar"
+msgstr "탭 메뉴"
+
+#. ERUDC
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:GoDownSel\n"
+"Label\n"
+"value.text"
+msgid "Select Down"
+msgstr "아래로 선택"
+
+#. Ebx9J
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:GoToStartSel\n"
+"Label\n"
+"value.text"
+msgid "Select to File Begin"
+msgstr "파일 시작 부분까지 선택"
+
+#. MqDj3
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ProtectTraceChangeMode\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Protect Track Changes"
+msgstr "변경 내용 추적 보호"
+
 #. XGBrs
 #: GenericCommands.xcu
 msgctxt ""
@@ -3645,6 +6125,36 @@ msgctxt ""
 "value.text"
 msgid "Protect Track Changes"
 msgstr "변경 내용 추적 보호"
+
+#. cmZqJ
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:CompareDocuments\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Compare Non-Track Changed Document"
+msgstr "변경 내용이 추적되지 않은 문서와 비교"
+
+#. TxGJG
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:MergeDocuments\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Merge Track Changed Document"
+msgstr "변경 내용이 추적된 문서 병합"
+
+#. rEoop
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:NavigationBarVisible\n"
+"Label\n"
+"value.text"
+msgid "Navigation Bar Visible"
+msgstr "탐색 막대 표시"
 
 #. AqQCJ
 #: GenericCommands.xcu
@@ -3746,6 +6256,26 @@ msgctxt ""
 msgid "Freeform Redaction"
 msgstr "자유형 가리기"
 
+#. wSgxg
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:GraphicFilterSmooth\n"
+"Label\n"
+"value.text"
+msgid "Smooth"
+msgstr "부드럽게"
+
+#. ocuEh
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:GraphicFilterPoster\n"
+"Label\n"
+"value.text"
+msgid "Posterize"
+msgstr "포스터화"
+
 #. oFCYw
 #: GenericCommands.xcu
 msgctxt ""
@@ -3786,6 +6316,16 @@ msgctxt ""
 msgid "~Tip of the day"
 msgstr "오늘의 팁(~T)"
 
+#. r3HVt
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:SendMailDocAsPDF\n"
+"Label\n"
+"value.text"
+msgid "Email as P~DF..."
+msgstr "PDF 파일 형식으로 이메일에 첨부하여 보내기(~D)..."
+
 #. XZGNE
 #: GenericCommands.xcu
 msgctxt ""
@@ -3805,6 +6345,16 @@ msgctxt ""
 "value.text"
 msgid "Export Directly as PDF"
 msgstr "PDF로 바로 내보내기"
+
+#. JCirv
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ExportDirectToPDF\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Export Directly as PDF"
+msgstr "PDF 파일 형식으로 바로 내보내기"
 
 #. LrSFu
 #: GenericCommands.xcu
@@ -3835,6 +6385,16 @@ msgctxt ""
 "value.text"
 msgid "Export Directly to PDF as Bitmap"
 msgstr "비트맵 PDF로 바로 내보내기"
+
+#. 2zNxw
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ExportToEPUB\n"
+"ContextLabel\n"
+"value.text"
+msgid "Export as E~PUB..."
+msgstr "EPUB으로 내보내기(~P)..."
 
 #. EdjwU
 #: GenericCommands.xcu
@@ -3926,6 +6486,26 @@ msgctxt ""
 msgid "Send Feedback"
 msgstr "의견 보내기"
 
+#. CAbqR
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:QuestionAnswers\n"
+"Label\n"
+"value.text"
+msgid "~Get Help Online"
+msgstr "온라인에서 도움 얻기(~G)"
+
+#. zdGAU
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:Documentation\n"
+"Label\n"
+"value.text"
+msgid "~User Guides"
+msgstr "사용 설명서(~U)"
+
 #. yeHyu
 #: GenericCommands.xcu
 msgctxt ""
@@ -3986,6 +6566,26 @@ msgctxt ""
 msgid "Import Dialog..."
 msgstr "대화 상자 가져오기..."
 
+#. YtS3G
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:BasicStepInto\n"
+"Label\n"
+"value.text"
+msgid "Step Into"
+msgstr "안으로 들어가기"
+
+#. LtDqH
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:BasicStepOver\n"
+"Label\n"
+"value.text"
+msgid "Step Over"
+msgstr "건너뛰기"
+
 #. hxGYL
 #: GenericCommands.xcu
 msgctxt ""
@@ -3995,6 +6595,16 @@ msgctxt ""
 "value.text"
 msgid "~Basic..."
 msgstr "Basic(~B)..."
+
+#. 6NozA
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:MacroOrganizer?TabId:short=1\n"
+"Label\n"
+"value.text"
+msgid "Organize ~Dialogs..."
+msgstr "대화 상자 관리(~D)..."
 
 #. 7Gs4H
 #: GenericCommands.xcu
@@ -4015,6 +6625,16 @@ msgctxt ""
 "value.text"
 msgid "Find and Rep~lace..."
 msgstr "찾기 및 바꾸기(~L)..."
+
+#. B4Dm5
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:BasicStepOut\n"
+"Label\n"
+"value.text"
+msgid "Step Out"
+msgstr "밖으로 나가기"
 
 #. hiaBF
 #: GenericCommands.xcu
@@ -4045,6 +6665,26 @@ msgctxt ""
 "value.text"
 msgid "Table Control"
 msgstr "표 컨트롤"
+
+#. NFKrC
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ShowFmExplorer\n"
+"Label\n"
+"value.text"
+msgid "Form Navigator..."
+msgstr "양식 탐색기..."
+
+#. nDXSc
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ShowDataNavigator\n"
+"Label\n"
+"value.text"
+msgid "Data Navigator..."
+msgstr "데이터 탐색기..."
 
 #. LS6dC
 #: GenericCommands.xcu
@@ -4086,6 +6726,16 @@ msgctxt ""
 msgid "Image Control"
 msgstr "이미지 컨트롤"
 
+#. DANAj
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:SendMail\n"
+"ContextLabel\n"
+"value.text"
+msgid "~Email Document..."
+msgstr "문서를 이메일로 보내기(~E)..."
+
 #. eiTcz
 #: GenericCommands.xcu
 msgctxt ""
@@ -4094,7 +6744,27 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Gradient Fill Transparency"
-msgstr "그라데이션로 채우기의 투명도"
+msgstr "그라데이션 채우기 투명도"
+
+#. ZKWWm
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:AutoFilter\n"
+"Label\n"
+"value.text"
+msgid "AutoFilter"
+msgstr "자동 필터"
+
+#. pzHbF
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:AddTable\n"
+"Label\n"
+"value.text"
+msgid "Add Table..."
+msgstr "테이블 추가..."
 
 #. D4EUF
 #: GenericCommands.xcu
@@ -4116,6 +6786,16 @@ msgctxt ""
 msgid "Refresh document layout"
 msgstr "문서 레이아웃 새로 고침"
 
+#. Gfump
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ConvertToEdit\n"
+"Label\n"
+"value.text"
+msgid "Replace with Text Box"
+msgstr "텍스트 상자로 바꾸기"
+
 #. Vti4m
 #: GenericCommands.xcu
 msgctxt ""
@@ -4136,6 +6816,26 @@ msgctxt ""
 msgid "Automatic Control Focus"
 msgstr "자동 컨트롤 포커스"
 
+#. cazt5
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ExtrusionDepth\n"
+"Label\n"
+"value.text"
+msgid "Extrusion"
+msgstr "돌출"
+
+#. 7VGej
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ExtrusionDepthDialog\n"
+"Label\n"
+"value.text"
+msgid "Extrusion Depth"
+msgstr "돌출 깊이"
+
 #. YeyBG
 #: GenericCommands.xcu
 msgctxt ""
@@ -4155,6 +6855,16 @@ msgctxt ""
 "value.text"
 msgid "Shows a dialog to select the user interface"
 msgstr "사용자 인터페이스 선택 대화 상자 표시"
+
+#. 2DysH
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:NavigationBar\n"
+"Label\n"
+"value.text"
+msgid "Navigation Bar"
+msgstr "탐색 막대"
 
 #. RFBWU
 #: GenericCommands.xcu
@@ -4366,6 +7076,16 @@ msgctxt ""
 msgid "Character Font Position..."
 msgstr "문자 글꼴 위치..."
 
+#. uKLES
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:ChangesMenu\n"
+"Label\n"
+"value.text"
+msgid "Track Chan~ges"
+msgstr "변경 내용 추적(~G)"
+
 #. CGExU
 #: GenericCommands.xcu
 msgctxt ""
@@ -4455,6 +7175,26 @@ msgctxt ""
 "value.text"
 msgid "Record mode"
 msgstr "기록 모드"
+
+#. oLYuP
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:InsertAVMedia\n"
+"ContextLabel\n"
+"value.text"
+msgid "Audio or ~Video..."
+msgstr "오디오 또는 비디오(~V)..."
+
+#. jB3GF
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:InsertAVMedia\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Insert Audio or Video"
+msgstr "오디오 또는 비디오 삽입"
 
 #. PXy4s
 #: GenericCommands.xcu
@@ -4666,6 +7406,16 @@ msgctxt ""
 msgid "Add To Dictionary"
 msgstr "사전에 추가"
 
+#. 4cXLB
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:MoreDictionaries\n"
+"Label\n"
+"value.text"
+msgid "More Dictionaries Online..."
+msgstr "온라인 사전 더 보기..."
+
 #. 5xbCG
 #: GenericCommands.xcu
 msgctxt ""
@@ -4675,6 +7425,26 @@ msgctxt ""
 "value.text"
 msgid "Basic Macro Organizer..."
 msgstr "Basic 매크로 구성..."
+
+#. ahLAz
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:SendMailDocAsMS\n"
+"Label\n"
+"value.text"
+msgid "Email as ~Microsoft Format..."
+msgstr "Microsoft 형식으로 이메일에 첨부하여 보내기(~M)..."
+
+#. BrAfB
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:SendMailDocAsOOo\n"
+"Label\n"
+"value.text"
+msgid "Email as ~OpenDocument Format..."
+msgstr "OpenDocument 파일 형식으로 이메일에 첨부하여 보내기(~O)..."
 
 #. kJNVF
 #: GenericCommands.xcu
@@ -4715,6 +7485,16 @@ msgctxt ""
 "value.text"
 msgid "Manage Paragraph Classification"
 msgstr "단락 분류 관리"
+
+#. cFBrB
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:Menubar\n"
+"Label\n"
+"value.text"
+msgid "Menubar"
+msgstr "메뉴 표시줄"
 
 #. GCrhD
 #: GenericCommands.xcu
@@ -4816,6 +7596,16 @@ msgctxt ""
 msgid "Add descriptions of non-text content (for accessibility)"
 msgstr "텍스트가 아닌 콘텐츠에 설명 추가(접근성용)"
 
+#. 9Ahvz
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:InsertSignatureLine\n"
+"Label\n"
+"value.text"
+msgid "Signat~ure Line..."
+msgstr "서명란(~U)..."
+
 #. HhCdv
 #: GenericCommands.xcu
 msgctxt ""
@@ -4825,6 +7615,16 @@ msgctxt ""
 "value.text"
 msgid "~Additions..."
 msgstr "추가 기능(~A)..."
+
+#. bFKmR
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:AdditionsDialog\n"
+"ContextLabel\n"
+"value.text"
+msgid "~Additional Extensions..."
+msgstr "추가 확장 기능(~A)..."
 
 #. UqjzD
 #: GenericCommands.xcu
@@ -5096,6 +7896,56 @@ msgctxt ""
 msgid "Theme..."
 msgstr "테마..."
 
+#. e4JiP
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:SidebarDeck.NavigatorDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Navigator Deck"
+msgstr "탐색기 덱 열기"
+
+#. uaVMn
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/popupmenu/3dobject\n"
+"UIName\n"
+"value.text"
+msgid "3D Object"
+msgstr "3D 개체"
+
+#. rC35Y
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/popupmenu/3dscene\n"
+"UIName\n"
+"value.text"
+msgid "3D Scene"
+msgstr "3D 장면"
+
+#. QAEx2
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/popupmenu/draw\n"
+"UIName\n"
+"value.text"
+msgid "Shape"
+msgstr "도형"
+
+#. gFKeo
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/popupmenu/drawtext\n"
+"UIName\n"
+"value.text"
+msgid "Shape Text"
+msgstr "도형 텍스트"
+
 #. nTx3a
 #: ImpressWindowState.xcu
 msgctxt ""
@@ -5105,6 +7955,16 @@ msgctxt ""
 "value.text"
 msgid "Form Control"
 msgstr "양식 컨트롤"
+
+#. NAMFK
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/popupmenu/formrichtext\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
 
 #. 5eXvx
 #: ImpressWindowState.xcu
@@ -5116,6 +7976,46 @@ msgctxt ""
 msgid "Gluepoint"
 msgstr "접착점"
 
+#. NAj9S
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/popupmenu/notebookbar\n"
+"UIName\n"
+"value.text"
+msgid "Notebookbar"
+msgstr "탭 메뉴"
+
+#. AXzBh
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/popupmenu/outline\n"
+"UIName\n"
+"value.text"
+msgid "Outline"
+msgstr "개요"
+
+#. pQGP9
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/popupmenu/textbox\n"
+"UIName\n"
+"value.text"
+msgid "Text Box (drawing)"
+msgstr "텍스트 상자(그리기)"
+
+#. FHq6o
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/toolbar/extrusionobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "3D-Settings"
+msgstr "3D 설정"
+
 #. rfkMb
 #: ImpressWindowState.xcu
 msgctxt ""
@@ -5125,6 +8025,26 @@ msgctxt ""
 "value.text"
 msgid "Lines and Arrows"
 msgstr "선과 화살표"
+
+#. oFrCo
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/toolbar/connectorsbar\n"
+"UIName\n"
+"value.text"
+msgid "Connectors"
+msgstr "연결선"
+
+#. NvwkC
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/toolbar/formtextobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
 
 #. JCLdP
 #: ImpressWindowState.xcu
@@ -5136,6 +8056,26 @@ msgctxt ""
 msgid "Form Controls"
 msgstr "양식 컨트롤"
 
+#. pHcSE
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/toolbar/fontworkshapetype\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork Shape"
+msgstr "폰트워크 도형"
+
+#. 92W6B
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/toolbar/outlinetoolbar\n"
+"UIName\n"
+"value.text"
+msgid "Outline"
+msgstr "개요"
+
 #. mUECT
 #: ImpressWindowState.xcu
 msgctxt ""
@@ -5145,6 +8085,26 @@ msgctxt ""
 "value.text"
 msgid "Curves and Polygons"
 msgstr "곡선과 다각형"
+
+#. RvFcG
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/toolbar/calloutshapes\n"
+"UIName\n"
+"value.text"
+msgid "Callouts"
+msgstr "설명선"
+
+#. RxnxD
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/toolbar/viewerbar\n"
+"UIName\n"
+"value.text"
+msgid "Standard (Viewing Mode)"
+msgstr "표준(보기 모드)"
 
 #. 5GcGF
 #: ImpressWindowState.xcu
@@ -5156,6 +8116,16 @@ msgctxt ""
 msgid "Comments"
 msgstr "코멘트"
 
+#. SoDWX
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/toolbar/notebookbarshortcuts\n"
+"UIName\n"
+"value.text"
+msgid "Notebookbar shortcuts"
+msgstr "탭 메뉴 바로 가기 키"
+
 #. Ggdtj
 #: ImpressWindowState.xcu
 msgctxt ""
@@ -5165,6 +8135,16 @@ msgctxt ""
 "value.text"
 msgid "Distribute Selection"
 msgstr "선택 항목 분배"
+
+#. 4AZZK
+#: MathCommands.xcu
+msgctxt ""
+"MathCommands.xcu\n"
+"..MathCommands.UserInterface.Commands..uno:ModifyStatus\n"
+"Label\n"
+"value.text"
+msgid "Modified"
+msgstr "수정됨"
 
 #. FNP9e
 #: MathCommands.xcu
@@ -5186,6 +8166,56 @@ msgctxt ""
 msgid "Save as User-defined Formula"
 msgstr "사용자 정의 수식으로 저장"
 
+#. w7Af9
+#: MathCommands.xcu
+msgctxt ""
+"MathCommands.xcu\n"
+"..MathCommands.UserInterface.Popups..uno:OperatorsMenu\n"
+"Label\n"
+"value.text"
+msgid "O~perators"
+msgstr "연산자(~P)"
+
+#. uXvss
+#: MathWindowState.xcu
+msgctxt ""
+"MathWindowState.xcu\n"
+"..MathWindowState.UIElements.States.private:resource/popupmenu/edit\n"
+"UIName\n"
+"value.text"
+msgid "Edit Panel"
+msgstr "패널 편집"
+
+#. 7sFjM
+#: ReportCommands.xcu
+msgctxt ""
+"ReportCommands.xcu\n"
+".ReportCommands.UserInterface.Commands..uno:ReportHeaderFooter\n"
+"Label\n"
+"value.text"
+msgid "Report Header/Footer"
+msgstr "보고서 머리글/꼬리말"
+
+#. EACbA
+#: ReportCommands.xcu
+msgctxt ""
+"ReportCommands.xcu\n"
+".ReportCommands.UserInterface.Commands..uno:PageHeaderFooter\n"
+"Label\n"
+"value.text"
+msgid "Page Header/Footer"
+msgstr "페이지 머리글/꼬리말"
+
+#. jyNFG
+#: ReportCommands.xcu
+msgctxt ""
+"ReportCommands.xcu\n"
+".ReportCommands.UserInterface.Commands..uno:AddField\n"
+"Label\n"
+"value.text"
+msgid "~Add Field"
+msgstr "필드 추가(~A)"
+
 #. 9GxFQ
 #: ReportCommands.xcu
 msgctxt ""
@@ -5206,6 +8236,26 @@ msgctxt ""
 msgid "~Column Header/Footer"
 msgstr "열 머리글/꼬리말(~C)"
 
+#. eCwdZ
+#: ReportCommands.xcu
+msgctxt ""
+"ReportCommands.xcu\n"
+".ReportCommands.UserInterface.Commands..uno:ReportNavigator\n"
+"Label\n"
+"value.text"
+msgid "Report Navigator"
+msgstr "보고서 탐색기"
+
+#. 9oHYx
+#: ReportCommands.xcu
+msgctxt ""
+"ReportCommands.xcu\n"
+".ReportCommands.UserInterface.Commands..uno:SectionAlignMiddle\n"
+"Label\n"
+"value.text"
+msgid "Middle on Section"
+msgstr "구역의 중간 맞춤"
+
 #. MgnKX
 #: ReportCommands.xcu
 msgctxt ""
@@ -5215,6 +8265,16 @@ msgctxt ""
 "value.text"
 msgid "Control"
 msgstr "컨트롤"
+
+#. GjVY4
+#: ReportCommands.xcu
+msgctxt ""
+"ReportCommands.xcu\n"
+".ReportCommands.UserInterface.Popups..uno:ObjectResize\n"
+"Label\n"
+"value.text"
+msgid "Object Resizing"
+msgstr "개체 크기 조정"
 
 #. FEjqA
 #: Sidebar.xcu
@@ -5245,6 +8305,16 @@ msgctxt ""
 "value.text"
 msgid "Navigator"
 msgstr "탐색기"
+
+#. 933jA
+#: Sidebar.xcu
+msgctxt ""
+"Sidebar.xcu\n"
+"..Sidebar.Content.DeckList.SwManageChangesDeck\n"
+"Title\n"
+"value.text"
+msgid "Manage Changes"
+msgstr "변경 내용 관리"
 
 #. Eg5uB
 #: Sidebar.xcu
@@ -5326,6 +8396,46 @@ msgctxt ""
 msgid "Slide Transition"
 msgstr "화면 전환"
 
+#. h69L6
+#: Sidebar.xcu
+msgctxt ""
+"Sidebar.xcu\n"
+"..Sidebar.Content.PanelList.SdTableDesignPanel\n"
+"Title\n"
+"value.text"
+msgid "Table Design"
+msgstr "표 디자인"
+
+#. D4pod
+#: Sidebar.xcu
+msgctxt ""
+"Sidebar.xcu\n"
+"..Sidebar.Content.PanelList.EmptyPanel\n"
+"Title\n"
+"value.text"
+msgid "Empty"
+msgstr "비어 있음"
+
+#. uZmEG
+#: Sidebar.xcu
+msgctxt ""
+"Sidebar.xcu\n"
+"..Sidebar.Content.PanelList.ScNumberFormatPropertyPanel\n"
+"Title\n"
+"value.text"
+msgid "Number Format"
+msgstr "숫자 서식"
+
+#. Y8pTf
+#: Sidebar.xcu
+msgctxt ""
+"Sidebar.xcu\n"
+"..Sidebar.Content.PanelList.SwWrapPropertyPanel\n"
+"Title\n"
+"value.text"
+msgid "Wrap"
+msgstr "텍스트 배치"
+
 #. Ge2J6
 #: Sidebar.xcu
 msgctxt ""
@@ -5355,6 +8465,16 @@ msgctxt ""
 "value.text"
 msgid "Navigator"
 msgstr "탐색기"
+
+#. DX8t3
+#: Sidebar.xcu
+msgctxt ""
+"Sidebar.xcu\n"
+"..Sidebar.Content.PanelList.SwManageChangesPanel\n"
+"Title\n"
+"value.text"
+msgid "Manage Changes"
+msgstr "변경 내용 관리"
 
 #. SYFXq
 #: Sidebar.xcu
@@ -5395,6 +8515,16 @@ msgctxt ""
 "value.text"
 msgid "Quick Find"
 msgstr "빠른 찾기"
+
+#. jjRxj
+#: ToolbarMode.xcu
+msgctxt ""
+"ToolbarMode.xcu\n"
+"..ToolbarMode.Applications.Writer.Modes.ContextualSingle\n"
+"Label\n"
+"value.text"
+msgid "Contextual Single"
+msgstr "문맥 단일 도구 모음"
 
 #. sbj8Q
 #: ToolbarMode.xcu
@@ -5476,6 +8606,16 @@ msgctxt ""
 msgid "Contextual Single"
 msgstr "문맥 단일 도구 모음"
 
+#. u385y
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:PrintLayout\n"
+"Label\n"
+"value.text"
+msgid "~Normal View"
+msgstr "기본 보기(~N)"
+
 #. 3CEM5
 #: WriterCommands.xcu
 msgctxt ""
@@ -5514,7 +8654,27 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Preview Zoom"
-msgstr "확대/축소 미리 보기"
+msgstr "미리 보기 확대/축소"
+
+#. jGSZw
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:TableNumberRecognition\n"
+"Label\n"
+"value.text"
+msgid "Number Recognition"
+msgstr "숫자 인식"
+
+#. grDZ8
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:InsertMultiIndex\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Insert Table of Contents, Index or Bibliography"
+msgstr "목차, 색인 또는 참고 문헌 삽입"
 
 #. UEm4k
 #: WriterCommands.xcu
@@ -5535,6 +8695,26 @@ msgctxt ""
 "value.text"
 msgid "~Citation..."
 msgstr "인용(~C)..."
+
+#. jxZGG
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ShadowCursor\n"
+"Label\n"
+"value.text"
+msgid "Toggle Direct Cursor Mode"
+msgstr "직접 커서 모드 전환"
+
+#. ADz36
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ShadowCursor\n"
+"ContextLabel\n"
+"value.text"
+msgid "Direct Cursor Mode"
+msgstr "직접 커서 모드"
 
 #. eFv2z
 #: WriterCommands.xcu
@@ -5626,6 +8806,26 @@ msgctxt ""
 msgid "Reject tracked change but keep it and select the next one"
 msgstr "추적된 변경 내용을 거부하되 기록은 유지하고 다음 항목 선택"
 
+#. aQf94
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:RejectAllTrackedChanges\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Reject All Tracked Changes"
+msgstr "추적된 변경 내용 모두 거부"
+
+#. nzLar
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:RejectAllTrackedChanges\n"
+"PopupLabel\n"
+"value.text"
+msgid "Reject All Changes"
+msgstr "모든 변경 내용 거부"
+
 #. mgLPw
 #: WriterCommands.xcu
 msgctxt ""
@@ -5695,6 +8895,36 @@ msgctxt ""
 "value.text"
 msgid "Accept Tracked Change and select the next one"
 msgstr "추적된 변경 내용을 수락하고 다음 항목 선택"
+
+#. TFCgf
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:AcceptAllTrackedChanges\n"
+"Label\n"
+"value.text"
+msgid "Accept All"
+msgstr "모두 수락"
+
+#. CJ4BF
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:AcceptAllTrackedChanges\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Accept All Tracked Changes"
+msgstr "추적된 변경 내용 모두 수락"
+
+#. VgBB9
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:AcceptAllTrackedChanges\n"
+"PopupLabel\n"
+"value.text"
+msgid "Accept All Changes"
+msgstr "모든 변경 내용 수락"
 
 #. Kvbnc
 #: WriterCommands.xcu
@@ -5805,6 +9035,26 @@ msgctxt ""
 "value.text"
 msgid "Show tracked changes"
 msgstr "추적된 변경 내용 표시"
+
+#. sMgCx
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ShowInlineTooltips\n"
+"Label\n"
+"value.text"
+msgid "T~ooltips"
+msgstr "풍선 도움말(~O)"
+
+#. EitKc
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ShowInlineTooltips\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Show change authorship in tooltips"
+msgstr "풍선 도움말에 변경한 사용자 표시"
 
 #. rYNAa
 #: WriterCommands.xcu
@@ -6076,6 +9326,16 @@ msgctxt ""
 msgid "Set Reminder"
 msgstr "미리 알림 설정"
 
+#. g5xTe
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:InsertAnchor\n"
+"Label\n"
+"value.text"
+msgid "Anc~hor..."
+msgstr "고정 위치(~H)..."
+
 #. X9pbt
 #: WriterCommands.xcu
 msgctxt ""
@@ -6095,6 +9355,16 @@ msgctxt ""
 "value.text"
 msgid "Cross-~reference..."
 msgstr "상호 참조(~R)..."
+
+#. YWBRr
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:InsertLinebreak\n"
+"Label\n"
+"value.text"
+msgid "Insert Manual Row Break"
+msgstr "수동 줄 바꿈 삽입"
 
 #. Fp79D
 #: WriterCommands.xcu
@@ -6316,6 +9586,26 @@ msgctxt ""
 msgid "Insert Combo Box Content Control"
 msgstr "콤보 상자 콘텐츠 컨트롤 삽입"
 
+#. AAfxZ
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:InsertFrameInteract\n"
+"Label\n"
+"value.text"
+msgid "Insert Frame Interactively"
+msgstr "대화형 프레임 삽입"
+
+#. EQiXw
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:InsertFrameInteract\n"
+"ContextLabel\n"
+"value.text"
+msgid "~Frame Interactively"
+msgstr "대화형 프레임(~F)"
+
 #. NABiA
 #: WriterCommands.xcu
 msgctxt ""
@@ -6325,6 +9615,16 @@ msgctxt ""
 "value.text"
 msgid "F~rame..."
 msgstr "프레임(~R)..."
+
+#. f6Qqo
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:InsertFrame\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Insert Frame"
+msgstr "프레임 삽입"
 
 #. Nxrxb
 #: WriterCommands.xcu
@@ -6355,6 +9655,26 @@ msgctxt ""
 "value.text"
 msgid "~Index Entry..."
 msgstr "색인 항목(~I)..."
+
+#. wAnNA
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:InsertFrameInteractNoColumns\n"
+"Label\n"
+"value.text"
+msgid "Insert single-column frame manually"
+msgstr "단일 단 프레임 수동 삽입"
+
+#. FeEz4
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ToggleAnchorType\n"
+"Label\n"
+"value.text"
+msgid "Change Anchor"
+msgstr "고정 위치 변경"
 
 #. 9YUDU
 #: WriterCommands.xcu
@@ -6476,6 +9796,16 @@ msgctxt ""
 msgid "~Changes in all views"
 msgstr "모든 보기의 변경 내용(~C)"
 
+#. 4GmoX
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:MailMergeFirstEntry\n"
+"Label\n"
+"value.text"
+msgid "First Mail Merge Entry"
+msgstr "첫 번째 편지 병합 항목"
+
 #. DWp3J
 #: WriterCommands.xcu
 msgctxt ""
@@ -6495,6 +9825,16 @@ msgctxt ""
 "value.text"
 msgid "Anchor To Frame"
 msgstr "프레임에 위치 고정"
+
+#. 9TgfH
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:InsertObjectStarMath\n"
+"Label\n"
+"value.text"
+msgid "~Formula Object..."
+msgstr "수식 개체(~F)..."
 
 #. kPjbM
 #: WriterCommands.xcu
@@ -6525,6 +9865,16 @@ msgctxt ""
 "value.text"
 msgid "Insert OLE Object"
 msgstr "OLE 개체 삽입"
+
+#. ESBXG
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:FormatObjectMenu\n"
+"Label\n"
+"value.text"
+msgid "Text Box and Shap~e"
+msgstr "텍스트 상자와 도형(~E)"
 
 #. NAhU2
 #: WriterCommands.xcu
@@ -6646,6 +9996,16 @@ msgctxt ""
 msgid "Superscript"
 msgstr "위 첨자"
 
+#. UhbFc
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:StartOfLineSel\n"
+"Label\n"
+"value.text"
+msgid "Select to Begin of Line"
+msgstr "행 시작 부분까지 선택"
+
 #. HqrLX
 #: WriterCommands.xcu
 msgctxt ""
@@ -6666,6 +10026,16 @@ msgctxt ""
 msgid "Select to End of Word"
 msgstr "단어 끝까지 선택"
 
+#. 8SQDi
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:TableNumberFormatDialog\n"
+"Label\n"
+"value.text"
+msgid "Number Format..."
+msgstr "숫자 서식..."
+
 #. FmkiQ
 #: WriterCommands.xcu
 msgctxt ""
@@ -6675,6 +10045,26 @@ msgctxt ""
 "value.text"
 msgid "~Load Styles from Template"
 msgstr "템플릿에서 스타일 불러오기(~L)"
+
+#. AAef2
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:SendAbstractToStarImpress\n"
+"Label\n"
+"value.text"
+msgid "AutoAbst~ract to Presentation..."
+msgstr "자동 요약을 프레젠테이션으로(~R)..."
+
+#. fHAwe
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:PageColumnDialog\n"
+"Label\n"
+"value.text"
+msgid "Page Columns"
+msgstr "페이지 단"
 
 #. Dcn5V
 #: WriterCommands.xcu
@@ -6856,6 +10246,36 @@ msgctxt ""
 msgid "Close Preview"
 msgstr "미리 보기 닫기"
 
+#. MvzBT
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:AlignTop\n"
+"Label\n"
+"value.text"
+msgid "Align Top to Anchor"
+msgstr "고정 위치에 위쪽 맞춤"
+
+#. Ty72F
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:AlignBottom\n"
+"Label\n"
+"value.text"
+msgid "Align Bottom to Anchor"
+msgstr "고정 위치에 아래쪽 맞춤"
+
+#. ySrYN
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:AlignVerticalCenter\n"
+"Label\n"
+"value.text"
+msgid "Align Middle to Anchor"
+msgstr "고정 위치에 중간 맞춤"
+
 #. JrCr9
 #: WriterCommands.xcu
 msgctxt ""
@@ -6875,6 +10295,16 @@ msgctxt ""
 "value.text"
 msgid "Convert Field To Text"
 msgstr "필드를 텍스트로 변환"
+
+#. U9LvE
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:LinkDialog\n"
+"Label\n"
+"value.text"
+msgid "E~xternal Links..."
+msgstr "외부 링크(~X)..."
 
 #. RGGHV
 #: WriterCommands.xcu
@@ -7106,6 +10536,16 @@ msgctxt ""
 msgid "Move Item Down"
 msgstr "항목 아래로 이동"
 
+#. LPfGw
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:InsertNeutralParagraph\n"
+"Label\n"
+"value.text"
+msgid "Insert Unnumbered Entry"
+msgstr "번호 없이 항목 삽입"
+
 #. iDerQ
 #: WriterCommands.xcu
 msgctxt ""
@@ -7116,6 +10556,16 @@ msgctxt ""
 msgid "No List"
 msgstr "목록 없음"
 
+#. jeWSo
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoToStartOfColumn\n"
+"Label\n"
+"value.text"
+msgid "To Column Begin"
+msgstr "단 시작 부분으로"
+
 #. gkB36
 #: WriterCommands.xcu
 msgctxt ""
@@ -7125,6 +10575,16 @@ msgctxt ""
 "value.text"
 msgid "Demote Outline Level with Subpoints"
 msgstr "하위 항목과 함께 개요 수준 내리기"
+
+#. 8u4SF
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoToEndOfColumn\n"
+"Label\n"
+"value.text"
+msgid "To Column End"
+msgstr "단 끝으로"
 
 #. swNye
 #: WriterCommands.xcu
@@ -7155,6 +10615,26 @@ msgctxt ""
 "value.text"
 msgid "Move Item Down with Subpoints"
 msgstr "하위 항목과 함께 아래로 이동"
+
+#. pYrje
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoToPrevWord\n"
+"Label\n"
+"value.text"
+msgid "To Word Left"
+msgstr "왼쪽 단어로"
+
+#. UyiCH
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GotoNextInputField\n"
+"Label\n"
+"value.text"
+msgid "To Next Input Field"
+msgstr "다음 입력 필드로"
 
 #. pWNTi
 #: WriterCommands.xcu
@@ -7216,6 +10696,36 @@ msgctxt ""
 msgid "Select Sentence"
 msgstr "문장 선택"
 
+#. gAsXP
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:NumberFormatStandard\n"
+"Label\n"
+"value.text"
+msgid "Number Format: Standard"
+msgstr "숫자 서식: 표준"
+
+#. G3GcR
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:NumberFormatDecimal\n"
+"Label\n"
+"value.text"
+msgid "Number Format: Decimal"
+msgstr "숫자 서식: 소수"
+
+#. 2Se9E
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:NumberFormatScientific\n"
+"Label\n"
+"value.text"
+msgid "Number Format: Exponential"
+msgstr "숫자 서식: 지수"
+
 #. ABXFu
 #: WriterCommands.xcu
 msgctxt ""
@@ -7225,6 +10735,16 @@ msgctxt ""
 "value.text"
 msgid "To Next Bookmark"
 msgstr "다음 즐겨찾기로"
+
+#. pRZGA
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:NumberFormatDate\n"
+"Label\n"
+"value.text"
+msgid "Number Format: Date"
+msgstr "숫자 서식: 날짜"
 
 #. fnYue
 #: WriterCommands.xcu
@@ -7236,6 +10756,46 @@ msgctxt ""
 msgid "To Previous Bookmark"
 msgstr "이전 즐겨찾기로"
 
+#. 7jvmT
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:NumberFormatTime\n"
+"Label\n"
+"value.text"
+msgid "Number Format: Time"
+msgstr "숫자 서식: 시간"
+
+#. Dpq69
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:NumberFormatCurrency\n"
+"Label\n"
+"value.text"
+msgid "Number Format: Currency"
+msgstr "숫자 서식: 통화"
+
+#. oaAxB
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:NumberFormatPercent\n"
+"Label\n"
+"value.text"
+msgid "Number Format: Percent"
+msgstr "숫자 서식: 백분율"
+
+#. 5eq7D
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoToStartOfNextColumn\n"
+"Label\n"
+"value.text"
+msgid "To Begin of Next Column"
+msgstr "다음 단 시작 부분으로"
+
 #. AMFjV
 #: WriterCommands.xcu
 msgctxt ""
@@ -7245,6 +10805,56 @@ msgctxt ""
 "value.text"
 msgid "~Optimal"
 msgstr "최적(~O)"
+
+#. EFP2w
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoToEndOfNextColumn\n"
+"Label\n"
+"value.text"
+msgid "To End of Next Column"
+msgstr "다음 단의 끝으로"
+
+#. jB3Hi
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoToStartOfPrevColumn\n"
+"Label\n"
+"value.text"
+msgid "To Begin of Previous Column"
+msgstr "이전 단 시작 부분으로"
+
+#. 3U9EA
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoToEndOfPrevColumn\n"
+"Label\n"
+"value.text"
+msgid "To Previous Column"
+msgstr "이전 단으로"
+
+#. SQuFa
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:JumpToFootnoteOrAnchor\n"
+"Label\n"
+"value.text"
+msgid "To Footnote Anchor"
+msgstr "각주 고정 위치로"
+
+#. LDmnA
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoToAnchor\n"
+"Label\n"
+"value.text"
+msgid "Set Cursor To Anchor"
+msgstr "커서를 고정 위치로 설정"
 
 #. htXQ9
 #: WriterCommands.xcu
@@ -7336,6 +10946,16 @@ msgctxt ""
 msgid "Minimal Column Width: Adjust width of selected columns to fit content"
 msgstr "최소 열 너비: 선택한 열의 너비를 내용에 맞게 조정"
 
+#. DpN8E
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:IncrementIndentValue\n"
+"Label\n"
+"value.text"
+msgid "Increment Indent Value"
+msgstr "들여쓰기 값 늘리기"
+
 #. wJUJV
 #: WriterCommands.xcu
 msgctxt ""
@@ -7356,6 +10976,16 @@ msgctxt ""
 msgid "Wrap Contour On"
 msgstr "윤곽 텍스트 배치 적용"
 
+#. UTgiq
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:DecrementIndentValue\n"
+"Label\n"
+"value.text"
+msgid "Decrement Indent Value"
+msgstr "들여쓰기 값 줄이기"
+
 #. GkfWK
 #: WriterCommands.xcu
 msgctxt ""
@@ -7365,6 +10995,46 @@ msgctxt ""
 "value.text"
 msgid "Select Cycle"
 msgstr "선택 순환"
+
+#. 4nDXh
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GotoPrevPlacemarker\n"
+"Label\n"
+"value.text"
+msgid "To Previous Placeholder"
+msgstr "이전 자리 표시자로"
+
+#. wjF7p
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:TableModeFix\n"
+"Label\n"
+"value.text"
+msgid "Table: Fixed"
+msgstr "표: 고정"
+
+#. HGNAD
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:TableModeFixProp\n"
+"Label\n"
+"value.text"
+msgid "Table: Fixed, Proportional"
+msgstr "표: 고정, 비례"
+
+#. 6hFDS
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:JumpToEndOfDoc\n"
+"Label\n"
+"value.text"
+msgid "Directly to Document End"
+msgstr "문서 끝으로 바로"
 
 #. EEnsU
 #: WriterCommands.xcu
@@ -7396,6 +11066,16 @@ msgctxt ""
 msgid "Go to Previous Index Entry"
 msgstr "이전 색인 항목으로 이동"
 
+#. 27XxB
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GotoPrevWrongTableFormula\n"
+"Label\n"
+"value.text"
+msgid "Go to previous faulty table formula"
+msgstr "이전 틀린 표 수식으로 이동"
+
 #. TGCn2
 #: WriterCommands.xcu
 msgctxt ""
@@ -7404,7 +11084,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Show resolved comme~nts"
-msgstr "확인된 코멘트 표시(~N)"
+msgstr "해결된 코멘트 표시(~N)"
 
 #. R3huy
 #: WriterCommands.xcu
@@ -7475,6 +11155,16 @@ msgctxt ""
 "value.text"
 msgid "No Break"
 msgstr "줄 바꿈 안 함"
+
+#. WhAyu
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ChapterNumberingDialog\n"
+"Label\n"
+"value.text"
+msgid "Heading ~Numbering..."
+msgstr "제목 번호 매기기(~N)..."
 
 #. YNpFG
 #: WriterCommands.xcu
@@ -7576,6 +11266,26 @@ msgctxt ""
 msgid "Book Preview"
 msgstr "책 미리 보기"
 
+#. ExWEB
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:SendMailDocAsMS\n"
+"Label\n"
+"value.text"
+msgid "Email as ~Microsoft Word..."
+msgstr "Microsoft Word로 이메일 보내기(~M)..."
+
+#. CRkbD
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:SendMailDocAsOOo\n"
+"Label\n"
+"value.text"
+msgid "Email as ~OpenDocument Text..."
+msgstr "OpenDocument 텍스트로 이메일 보내기(~O)..."
+
 #. oZiqw
 #: WriterCommands.xcu
 msgctxt ""
@@ -7585,6 +11295,16 @@ msgctxt ""
 "value.text"
 msgid "Clone Formatting"
 msgstr "서식 복제"
+
+#. 59EAt
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:FormatPaintbrush\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Clone Formatting (double click and Ctrl or Cmd to alter behavior)"
+msgstr "서식 복제(두 번 클릭 및 Ctrl 또는 Cmd로 동작 변경)"
 
 #. VToen
 #: WriterCommands.xcu
@@ -7806,6 +11526,16 @@ msgctxt ""
 msgid "Arrange"
 msgstr "정렬"
 
+#. 7DFV2
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:PageSettingDialog\n"
+"Label\n"
+"value.text"
+msgid "Page Settings - Paper format"
+msgstr "페이지 설정 - 용지 형식"
+
 #. fK3Zr
 #: WriterCommands.xcu
 msgctxt ""
@@ -7825,6 +11555,36 @@ msgctxt ""
 "value.text"
 msgid "“Add to List” adds selected paragraphs to an immediately preceding list."
 msgstr "“목록에 추가”는 선택한 단락을 바로 앞의 목록에 추가합니다."
+
+#. oCEjg
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:NavElement\n"
+"Label\n"
+"value.text"
+msgid "Navigate By"
+msgstr "탐색 기준"
+
+#. GyeoD
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Subtitle&amp;FamilyName:string=ParagraphStyles\n"
+"Label\n"
+"value.text"
+msgid "Su~btitle"
+msgstr "부제(~B)"
+
+#. Guok9
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:SubtitleParaStyle\n"
+"Label\n"
+"value.text"
+msgid "Su~btitle"
+msgstr "부제(~B)"
 
 #. b8Nqa
 #: WriterCommands.xcu
@@ -7886,6 +11646,66 @@ msgctxt ""
 msgid "Heading ~3"
 msgstr "제목 3(~3)"
 
+#. k53FG
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 4&amp;FamilyName:string=ParagraphStyles\n"
+"Label\n"
+"value.text"
+msgid "Heading ~4"
+msgstr "제목 4(~4)"
+
+#. CjEN7
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:Heading4ParaStyle\n"
+"Label\n"
+"value.text"
+msgid "Heading ~4"
+msgstr "제목 4(~4)"
+
+#. FjBvj
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 5&amp;FamilyName:string=ParagraphStyles\n"
+"Label\n"
+"value.text"
+msgid "Heading ~5"
+msgstr "제목 5(~5)"
+
+#. oyAXE
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:Heading5ParaStyle\n"
+"Label\n"
+"value.text"
+msgid "Heading ~5"
+msgstr "제목 5(~5)"
+
+#. vhWdD
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 6&amp;FamilyName:string=ParagraphStyles\n"
+"Label\n"
+"value.text"
+msgid "Heading ~6"
+msgstr "제목 6(~6)"
+
+#. HEHGi
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:Heading6ParaStyle\n"
+"Label\n"
+"value.text"
+msgid "Heading ~6"
+msgstr "제목 6(~6)"
+
 #. NRz9K
 #: WriterCommands.xcu
 msgctxt ""
@@ -7894,7 +11714,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "~Block Quotation"
-msgstr "인용문 블록(~B)"
+msgstr "블록 인용문(~B)"
 
 #. Zp2mb
 #: WriterCommands.xcu
@@ -7904,7 +11724,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Block Quotation Paragraph Style"
-msgstr "인용문 블록 단락 스타일"
+msgstr "블록 인용문 단락 스타일"
 
 #. ZAcM8
 #: WriterCommands.xcu
@@ -7926,11 +11746,31 @@ msgctxt ""
 msgid "Remove applied character style"
 msgstr "적용된 문자 스타일 제거"
 
+#. d6TqC
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:EmphasisCharStyle\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Emphasis Character Style"
+msgstr "강조 문자 스타일"
+
 #. zdF7o
 #: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Strong Emphasis&amp;FamilyName:string=CharacterStyles\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Strong Emphasis Character Style"
+msgstr "강한 강조 문자 스타일"
+
+#. 7Xm9y
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:StrongEmphasisCharStyle\n"
 "TooltipLabel\n"
 "value.text"
 msgid "Strong Emphasis Character Style"
@@ -7946,6 +11786,46 @@ msgctxt ""
 msgid "Quotation Character Style"
 msgstr "인용 문자 스타일"
 
+#. 4AbSB
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Academic&amp;FamilyName:string=TableStyles\n"
+"Label\n"
+"value.text"
+msgid "Academic"
+msgstr "학술"
+
+#. PaUqk
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Elegant&amp;FamilyName:string=TableStyles\n"
+"Label\n"
+"value.text"
+msgid "Elegant"
+msgstr "우아함"
+
+#. YFspw
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Financial&amp;FamilyName:string=TableStyles\n"
+"Label\n"
+"value.text"
+msgid "Financial"
+msgstr "재무"
+
+#. pGrR5
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:HangingIndent\n"
+"Label\n"
+"value.text"
+msgid "Hanging Indent"
+msgstr "내어쓰기"
+
 #. 94eA6
 #: WriterCommands.xcu
 msgctxt ""
@@ -7955,6 +11835,26 @@ msgctxt ""
 "value.text"
 msgid "Content Controls"
 msgstr "콘텐츠 컨트롤"
+
+#. CdnED
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:ProtectBookmarks\n"
+"Label\n"
+"value.text"
+msgid "Protect Bookmarks"
+msgstr "즐겨찾기 보호"
+
+#. WjWoa
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:ProtectBookmarks\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Protect bookmarks in current document"
+msgstr "현재 문서의 즐겨찾기 보호"
 
 #. VechA
 #: WriterCommands.xcu
@@ -8044,7 +11944,27 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Comment"
-msgstr "코멘트(~E)"
+msgstr "코멘트"
+
+#. cHDC7
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/popupmenu/draw\n"
+"UIName\n"
+"value.text"
+msgid "Shape"
+msgstr "도형"
+
+#. TWYUF
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/popupmenu/drawtext\n"
+"UIName\n"
+"value.text"
+msgid "Shape Text"
+msgstr "도형 텍스트"
 
 #. GZHRT
 #: WriterFormWindowState.xcu
@@ -8056,6 +11976,26 @@ msgctxt ""
 msgid "Form Control"
 msgstr "양식 컨트롤"
 
+#. GA3Aa
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/popupmenu/formrichtext\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
+
+#. qwMqS
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/popupmenu/frame\n"
+"UIName\n"
+"value.text"
+msgid "Text Frame"
+msgstr "텍스트 프레임"
+
 #. GrvFm
 #: WriterFormWindowState.xcu
 msgctxt ""
@@ -8065,6 +12005,26 @@ msgctxt ""
 "value.text"
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
+
+#. BXuPM
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/toolbar/extrusionobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "3D-Settings"
+msgstr "3D 설정"
+
+#. 6eBE7
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/toolbar/formtextobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
 
 #. oWGTe
 #: WriterFormWindowState.xcu
@@ -8096,6 +12056,36 @@ msgctxt ""
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
 
+#. FLAKC
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/toolbar/viewerbar\n"
+"UIName\n"
+"value.text"
+msgid "Standard (Viewing Mode)"
+msgstr "표준(보기 모드)"
+
+#. BC9Eb
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/toolbar/calloutshapes\n"
+"UIName\n"
+"value.text"
+msgid "Callouts"
+msgstr "설명선"
+
+#. ayVFC
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/toolbar/fontworkshapetype\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork Shape"
+msgstr "폰트워크 도형"
+
 #. LeAwq
 #: WriterGlobalWindowState.xcu
 msgctxt ""
@@ -8104,7 +12094,27 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Comment"
-msgstr "코멘트(~E)"
+msgstr "코멘트"
+
+#. 8FgPv
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/popupmenu/draw\n"
+"UIName\n"
+"value.text"
+msgid "Shape"
+msgstr "도형"
+
+#. Rm9Wn
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/popupmenu/drawtext\n"
+"UIName\n"
+"value.text"
+msgid "Shape Text"
+msgstr "도형 텍스트"
 
 #. PbMcx
 #: WriterGlobalWindowState.xcu
@@ -8116,6 +12126,26 @@ msgctxt ""
 msgid "Form Control"
 msgstr "양식 컨트롤"
 
+#. iFdvb
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/popupmenu/formrichtext\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
+
+#. B8gY2
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/popupmenu/frame\n"
+"UIName\n"
+"value.text"
+msgid "Text Frame"
+msgstr "텍스트 프레임"
+
 #. JbpFk
 #: WriterGlobalWindowState.xcu
 msgctxt ""
@@ -8125,6 +12155,26 @@ msgctxt ""
 "value.text"
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
+
+#. VQgMG
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/toolbar/extrusionobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "3D-Settings"
+msgstr "3D 설정"
+
+#. wHCZX
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/toolbar/formtextobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
 
 #. MdcDn
 #: WriterGlobalWindowState.xcu
@@ -8156,6 +12206,36 @@ msgctxt ""
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
 
+#. tBfut
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/toolbar/viewerbar\n"
+"UIName\n"
+"value.text"
+msgid "Standard (Viewing Mode)"
+msgstr "표준(보기 모드)"
+
+#. Eypr9
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/toolbar/calloutshapes\n"
+"UIName\n"
+"value.text"
+msgid "Callouts"
+msgstr "설명선"
+
+#. h3EEL
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/toolbar/fontworkshapetype\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork Shape"
+msgstr "폰트워크 도형"
+
 #. ogQzM
 #: WriterReportWindowState.xcu
 msgctxt ""
@@ -8164,7 +12244,27 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Comment"
-msgstr "코멘트(~E)"
+msgstr "코멘트"
+
+#. WBnWB
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/popupmenu/draw\n"
+"UIName\n"
+"value.text"
+msgid "Shape"
+msgstr "도형"
+
+#. YKnXk
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/popupmenu/drawtext\n"
+"UIName\n"
+"value.text"
+msgid "Shape Text"
+msgstr "도형 텍스트"
 
 #. bShHe
 #: WriterReportWindowState.xcu
@@ -8176,6 +12276,26 @@ msgctxt ""
 msgid "Form Control"
 msgstr "양식 컨트롤"
 
+#. TQfLU
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/popupmenu/formrichtext\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
+
+#. HzDhD
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/popupmenu/frame\n"
+"UIName\n"
+"value.text"
+msgid "Text Frame"
+msgstr "텍스트 프레임"
+
 #. ztD3A
 #: WriterReportWindowState.xcu
 msgctxt ""
@@ -8185,6 +12305,26 @@ msgctxt ""
 "value.text"
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
+
+#. huJTA
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/toolbar/extrusionobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "3D-Settings"
+msgstr "3D 설정"
+
+#. UtUTJ
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/toolbar/formtextobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
 
 #. igDGB
 #: WriterReportWindowState.xcu
@@ -8216,6 +12356,36 @@ msgctxt ""
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
 
+#. c8LhV
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/toolbar/viewerbar\n"
+"UIName\n"
+"value.text"
+msgid "Standard (Viewing Mode)"
+msgstr "표준(보기 모드)"
+
+#. xZ5P2
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/toolbar/calloutshapes\n"
+"UIName\n"
+"value.text"
+msgid "Callouts"
+msgstr "설명선"
+
+#. DNSvk
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/toolbar/fontworkshapetype\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork Shape"
+msgstr "폰트워크 도형"
+
 #. TnUEj
 #: WriterWebWindowState.xcu
 msgctxt ""
@@ -8224,7 +12394,7 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Comment"
-msgstr "코멘트(~E)"
+msgstr "코멘트"
 
 #. kVPFk
 #: WriterWebWindowState.xcu
@@ -8235,6 +12405,26 @@ msgctxt ""
 "value.text"
 msgid "Form Control"
 msgstr "양식 컨트롤"
+
+#. AEFCq
+#: WriterWebWindowState.xcu
+msgctxt ""
+"WriterWebWindowState.xcu\n"
+"..WriterWebWindowState.UIElements.States.private:resource/popupmenu/formrichtext\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
+
+#. 6fPVw
+#: WriterWebWindowState.xcu
+msgctxt ""
+"WriterWebWindowState.xcu\n"
+"..WriterWebWindowState.UIElements.States.private:resource/popupmenu/frame\n"
+"UIName\n"
+"value.text"
+msgid "Text Frame"
+msgstr "텍스트 프레임"
 
 #. WVqNh
 #: WriterWebWindowState.xcu
@@ -8256,6 +12446,26 @@ msgctxt ""
 msgid "OLE Object"
 msgstr "OLE 개체"
 
+#. ntrkB
+#: WriterWebWindowState.xcu
+msgctxt ""
+"WriterWebWindowState.xcu\n"
+"..WriterWebWindowState.UIElements.States.private:resource/toolbar/fontworkshapetype\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork Shape"
+msgstr "폰트워크 도형"
+
+#. 67QjN
+#: WriterWebWindowState.xcu
+msgctxt ""
+"WriterWebWindowState.xcu\n"
+"..WriterWebWindowState.UIElements.States.private:resource/toolbar/formtextobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
+
 #. 47EvE
 #: WriterWebWindowState.xcu
 msgctxt ""
@@ -8276,6 +12486,26 @@ msgctxt ""
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
 
+#. aAcCd
+#: WriterWebWindowState.xcu
+msgctxt ""
+"WriterWebWindowState.xcu\n"
+"..WriterWebWindowState.UIElements.States.private:resource/toolbar/viewerbar\n"
+"UIName\n"
+"value.text"
+msgid "Standard (Viewing Mode)"
+msgstr "표준(보기 모드)"
+
+#. 5vxSP
+#: WriterWebWindowState.xcu
+msgctxt ""
+"WriterWebWindowState.xcu\n"
+"..WriterWebWindowState.UIElements.States.private:resource/toolbar/calloutshapes\n"
+"UIName\n"
+"value.text"
+msgid "Callouts"
+msgstr "설명선"
+
 #. 3E3k8
 #: WriterWindowState.xcu
 msgctxt ""
@@ -8284,7 +12514,27 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Comment"
-msgstr "코멘트(~E)"
+msgstr "코멘트"
+
+#. P3xkB
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/popupmenu/draw\n"
+"UIName\n"
+"value.text"
+msgid "Shape"
+msgstr "도형"
+
+#. 8ESzN
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/popupmenu/drawtext\n"
+"UIName\n"
+"value.text"
+msgid "Shape Text"
+msgstr "도형 텍스트"
 
 #. CE2Wx
 #: WriterWindowState.xcu
@@ -8296,6 +12546,36 @@ msgctxt ""
 msgid "Form Control"
 msgstr "양식 컨트롤"
 
+#. uh3Dw
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/popupmenu/formrichtext\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
+
+#. Wo3oy
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/popupmenu/frame\n"
+"UIName\n"
+"value.text"
+msgid "Text Frame"
+msgstr "텍스트 프레임"
+
+#. q9cZg
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/popupmenu/notebookbar\n"
+"UIName\n"
+"value.text"
+msgid "Notebookbar"
+msgstr "탭 메뉴"
+
 #. s4qQE
 #: WriterWindowState.xcu
 msgctxt ""
@@ -8305,6 +12585,16 @@ msgctxt ""
 "value.text"
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
+
+#. nWTBm
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/toolbar/notebookbarshortcuts\n"
+"UIName\n"
+"value.text"
+msgid "Notebookbar shortcuts"
+msgstr "탭 메뉴 바로 가기 키"
 
 #. KDYnt
 #: WriterWindowState.xcu
@@ -8336,6 +12626,26 @@ msgctxt ""
 msgid "Lines and Arrows"
 msgstr "선과 화살표"
 
+#. d7F2G
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/toolbar/extrusionobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "3D-Settings"
+msgstr "3D 설정"
+
+#. ycpG4
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/toolbar/formtextobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
+
 #. rptAZ
 #: WriterWindowState.xcu
 msgctxt ""
@@ -8355,6 +12665,36 @@ msgctxt ""
 "value.text"
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
+
+#. Det9B
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/toolbar/viewerbar\n"
+"UIName\n"
+"value.text"
+msgid "Standard (Viewing Mode)"
+msgstr "표준(보기 모드)"
+
+#. EMNNE
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/toolbar/calloutshapes\n"
+"UIName\n"
+"value.text"
+msgid "Callouts"
+msgstr "설명선"
+
+#. BKneo
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/toolbar/fontworkshapetype\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork Shape"
+msgstr "폰트워크 도형"
 
 #. S4dvi
 #: WriterWindowState.xcu
@@ -8424,7 +12764,27 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Comment"
-msgstr "코멘트(~E)"
+msgstr "코멘트"
+
+#. NqPah
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/popupmenu/draw\n"
+"UIName\n"
+"value.text"
+msgid "Shape"
+msgstr "도형"
+
+#. CbDZs
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/popupmenu/drawtext\n"
+"UIName\n"
+"value.text"
+msgid "Shape Text"
+msgstr "도형 텍스트"
 
 #. oqbZd
 #: XFormsWindowState.xcu
@@ -8436,6 +12796,26 @@ msgctxt ""
 msgid "Form Control"
 msgstr "양식 컨트롤"
 
+#. nDSnE
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/popupmenu/formrichtext\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
+
+#. DTZxW
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/popupmenu/frame\n"
+"UIName\n"
+"value.text"
+msgid "Text Frame"
+msgstr "텍스트 프레임"
+
 #. LRwDA
 #: XFormsWindowState.xcu
 msgctxt ""
@@ -8445,6 +12825,26 @@ msgctxt ""
 "value.text"
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
+
+#. f7dfz
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/toolbar/extrusionobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "3D-Settings"
+msgstr "3D 설정"
+
+#. ufBAm
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/toolbar/formtextobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Text Box Formatting"
+msgstr "텍스트 상자 서식"
 
 #. GXiJo
 #: XFormsWindowState.xcu
@@ -8465,6 +12865,36 @@ msgctxt ""
 "value.text"
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
+
+#. 4T6xj
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/toolbar/viewerbar\n"
+"UIName\n"
+"value.text"
+msgid "Standard (Viewing Mode)"
+msgstr "표준(보기 모드)"
+
+#. qysbu
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/toolbar/calloutshapes\n"
+"UIName\n"
+"value.text"
+msgid "Callouts"
+msgstr "설명선"
+
+#. BL9Sa
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/toolbar/fontworkshapetype\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork Shape"
+msgstr "폰트워크 도형"
 
 #: CalcCommands.xcu
 msgctxt ""
@@ -8851,7 +13281,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Accept All"
-msgstr "모두 적용"
+msgstr "모두 수락"
 
 #: CalcCommands.xcu
 msgctxt ""
@@ -8860,7 +13290,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Accept All Tracked Changes"
-msgstr "모든 추적된 변경 사항 적용"
+msgstr "모든 추적된 변경 내용 수락"
 
 #: CalcCommands.xcu
 msgctxt ""
@@ -8869,7 +13299,7 @@ msgctxt ""
 "PopupLabel\n"
 "value.text"
 msgid "Accept All Changes"
-msgstr "모든 변경 사항 적용"
+msgstr "모든 변경 내용 수락"
 
 #: CalcCommands.xcu
 msgctxt ""
@@ -8932,7 +13362,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Reject All Tracked Changes"
-msgstr "모든 추적된 변경 사항 거부"
+msgstr "모든 추적된 변경 내용 거부"
 
 #: CalcCommands.xcu
 msgctxt ""
@@ -8941,7 +13371,7 @@ msgctxt ""
 "PopupLabel\n"
 "value.text"
 msgid "Reject All Changes"
-msgstr "모든 변경 사항 되돌리기"
+msgstr "모든 변경 내용 거부"
 
 #: CalcCommands.xcu
 msgctxt ""
@@ -9472,7 +13902,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Hanging Indent"
-msgstr "끌어 맞춤"
+msgstr "내어쓰기"
 
 #: GenericCommands.xcu
 msgctxt ""
@@ -9796,7 +14226,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Su~btitle"
-msgstr "부제(~B)..."
+msgstr "부제(~B)"
 
 #: WriterCommands.xcu
 msgctxt ""
@@ -9832,7 +14262,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Heading ~4"
-msgstr "제목 ~4"
+msgstr "제목 4(~4)"
 
 #: WriterCommands.xcu
 msgctxt ""
@@ -9841,7 +14271,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Heading ~5"
-msgstr "제목 ~5"
+msgstr "제목 5(~5)"
 
 #: WriterCommands.xcu
 msgctxt ""
@@ -9850,7 +14280,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Heading ~6"
-msgstr "제목 ~6"
+msgstr "제목 6(~6)"
 
 #: WriterCommands.xcu
 msgctxt ""
@@ -9913,7 +14343,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Strong Emphasis Character Style"
-msgstr "문자 스타일 강한 강조"
+msgstr "강한 강조 문자 스타일"
 
 #: WriterCommands.xcu
 msgctxt ""
@@ -10021,7 +14451,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Elegant"
-msgstr "우아하게"
+msgstr "우아함"
 
 #: WriterCommands.xcu
 msgctxt ""

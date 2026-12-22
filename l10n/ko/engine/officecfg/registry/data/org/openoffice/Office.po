@@ -16,6 +16,16 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1552718991.000000\n"
 
+#. CXFcL
+#: Addons.xcu
+msgctxt ""
+"Addons.xcu\n"
+".Addons.AddonUI.OfficeToolBar.LibreLogo.OfficeToolBar.m09\n"
+"Title\n"
+"value.text"
+msgid "Set editing layout, format program or translate it into the language of the document"
+msgstr "편집 레이아웃 설정, 프로그램 서식 지정, 문서의 언어로 번역"
+
 #. vVFd6
 #: Common.xcu
 msgctxt ""
@@ -25,6 +35,26 @@ msgctxt ""
 "value.text"
 msgid "Templates..."
 msgstr "템플릿..."
+
+#. z43X7
+#: Embedding.xcu
+msgctxt ""
+"Embedding.xcu\n"
+"..Embedding.Verbs.SAVECOPYAS\n"
+"VerbUIName\n"
+"value.text"
+msgid "Save Copy ~as..."
+msgstr "다른 이름으로 사본 저장(~A)..."
+
+#. iE8oL
+#: ExtendedColorScheme.xcu
+msgctxt ""
+"ExtendedColorScheme.xcu\n"
+".ExtendedColorScheme.EntryNames.SunReportBuilder.Entries.ReportHeader\n"
+"DisplayName\n"
+"value.text"
+msgid "Report Header"
+msgstr "보고서 머리글"
 
 #. Dntv2
 #: ExtendedColorScheme.xcu
@@ -55,6 +85,36 @@ msgctxt ""
 "value.text"
 msgid "Group Footer"
 msgstr "그룹 꼬리말"
+
+#. bMTUY
+#: ExtendedColorScheme.xcu
+msgctxt ""
+"ExtendedColorScheme.xcu\n"
+".ExtendedColorScheme.EntryNames.SunReportBuilder.Entries.ColumnFooter\n"
+"DisplayName\n"
+"value.text"
+msgid "Column Footer"
+msgstr "열 꼬리말"
+
+#. h4QFJ
+#: ExtendedColorScheme.xcu
+msgctxt ""
+"ExtendedColorScheme.xcu\n"
+".ExtendedColorScheme.EntryNames.SunReportBuilder.Entries.TextBoxBoundContent\n"
+"DisplayName\n"
+"value.text"
+msgid "Text Box Bound Content"
+msgstr "텍스트 상자 바인딩 내용"
+
+#. E2j8q
+#: FormWizard.xcu
+msgctxt ""
+"FormWizard.xcu\n"
+"..FormWizard.FormWizard.Styles.style8\n"
+"Name\n"
+"value.text"
+msgid "Water"
+msgstr "물"
 
 #. MJBbc
 #: PresentationMinimizer.xcu
@@ -95,6 +155,16 @@ msgctxt ""
 "value.text"
 msgid "High fidelity: preserves quality of the original picture"
 msgstr "고품질: 원본 그림의 품질 유지"
+
+#. qVVcD
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.ToolBars.ToolBar.Entries.c.Normal\n"
+"Text\n"
+"value.text"
+msgid "Notes"
+msgstr "슬라이드 노트"
 
 #. Gc3tv
 #: PresenterScreen.xcu
@@ -206,6 +276,26 @@ msgctxt ""
 msgid "Use mouse pointer as pen"
 msgstr "마우스 포인터를 펜으로 사용"
 
+#. mAW7G
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.d\n"
+"Left\n"
+"value.text"
+msgid "Home"
+msgstr "Home"
+
+#. LKkgy
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.e\n"
+"Left\n"
+"value.text"
+msgid "End"
+msgstr "End"
+
 #. K3uTA
 #: PresenterScreen.xcu
 msgctxt ""
@@ -225,6 +315,116 @@ msgctxt ""
 "value.text"
 msgid "Erase all ink on slide"
 msgstr "슬라이드의 모든 잉크 지우기"
+
+#. heq4C
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.g\n"
+"Left\n"
+"value.text"
+msgid "Alt-Page Up"
+msgstr "Alt-Page Up"
+
+#. iHibE
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.g\n"
+"Right\n"
+"value.text"
+msgid "Previous slide without effects"
+msgstr "효과 없이 이전 슬라이드"
+
+#. jbbUB
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.h\n"
+"Left\n"
+"value.text"
+msgid "Alt-Page Down"
+msgstr "Alt-Page Down"
+
+#. QgrvA
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.h\n"
+"Right\n"
+"value.text"
+msgid "Next slide without effects"
+msgstr "효과 없이 다음 슬라이드"
+
+#. mGFCh
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.j\n"
+"Right\n"
+"value.text"
+msgid "Blacks/Unblacks the screen"
+msgstr "화면을 검게 하거나 되돌리기"
+
+#. HbFPv
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.k\n"
+"Right\n"
+"value.text"
+msgid "Whites/Unwhites the screen"
+msgstr "화면을 하얗게 하거나 되돌리기"
+
+#. 5A3r8
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.m\n"
+"Right\n"
+"value.text"
+msgid "End slide show"
+msgstr "슬라이드 쇼 종료"
+
+#. 639XX
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.o\n"
+"Left\n"
+"value.text"
+msgid "Number followed by Enter"
+msgstr "번호 입력 후 Enter"
+
+#. kJcSt
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.s\n"
+"Right\n"
+"value.text"
+msgid "Move caret in notes view backward/forward"
+msgstr "슬라이드 노트 보기에서 커서 뒤로/앞으로 이동"
+
+#. JBoAS
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.v\n"
+"Right\n"
+"value.text"
+msgid "Shows the Presentation Notes"
+msgstr "슬라이드 노트 표시"
+
+#. oAZi8
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.w\n"
+"Right\n"
+"value.text"
+msgid "Shows the Slides Overview"
+msgstr "슬라이드 요약 보기 표시"
 
 #. BFFQU
 #: PresenterScreen.xcu
@@ -246,6 +446,16 @@ msgctxt ""
 msgid "Turn off pointer as pen mode"
 msgstr "포인터의 펜 모드 끄기"
 
+#. EMh4x
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.Presenter.Views.CurrentSlidePreview\n"
+"Title\n"
+"value.text"
+msgid "Current Slide (%CURRENT_SLIDE_NUMBER% of %SLIDE_COUNT%)"
+msgstr "현재 슬라이드 (%SLIDE_COUNT% 중 %CURRENT_SLIDE_NUMBER%)"
+
 #. zC8Bg
 #: PresenterScreen.xcu
 msgctxt ""
@@ -255,6 +465,26 @@ msgctxt ""
 "value.text"
 msgid "Current Slide (%CURRENT_SLIDE_NUMBER% of %SLIDE_COUNT%), %CURRENT_SLIDE_NAME%"
 msgstr "현재 슬라이드(%SLIDE_COUNT% 중 %CURRENT_SLIDE_NUMBER%), %CURRENT_SLIDE_NAME%"
+
+#. rMDZZ
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.Presenter.Views.NotesView\n"
+"Title\n"
+"value.text"
+msgid "Notes"
+msgstr "슬라이드 노트"
+
+#. SEZV5
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.Presenter.Views.SlideSorter\n"
+"AccessibleTitle\n"
+"value.text"
+msgid "Slide Overview, %CURRENT_SLIDE_NAME%, %CURRENT_SLIDE_NUMBER% of %SLIDE_COUNT%"
+msgstr "슬라이드 요약 보기, %CURRENT_SLIDE_NAME%, %SLIDE_COUNT% 중 %CURRENT_SLIDE_NUMBER%"
 
 #. EYDGs
 #: PresenterScreen.xcu
@@ -286,6 +516,676 @@ msgctxt ""
 msgid "DUMMY_NO_MORE_USED"
 msgstr "DUMMY_NO_MORE_USED"
 
+#. AZojE
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.products.Fields.unitsinstock\n"
+"Name\n"
+"value.text"
+msgid "UnitsInStock"
+msgstr "재고수량"
+
+#. 97AFF
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.products.Fields.unitsinstock\n"
+"ShortName\n"
+"value.text"
+msgid "UnitsStock"
+msgstr "재고수량"
+
+#. fkNjC
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.products.Fields.unitsonorder\n"
+"Name\n"
+"value.text"
+msgid "UnitsOnOrder"
+msgstr "주문수량"
+
+#. 23szD
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.products.Fields.unitsonorder\n"
+"ShortName\n"
+"value.text"
+msgid "UnitsOrder"
+msgstr "주문수량"
+
+#. KqcS7
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.products.Fields.reorderlevel\n"
+"Name\n"
+"value.text"
+msgid "ReorderLevel"
+msgstr "재주문수준"
+
+#. cCJQe
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.products.Fields.discontinued\n"
+"Name\n"
+"value.text"
+msgid "Discontinued"
+msgstr "단종"
+
+#. ARETj
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.products.Fields.discontinued\n"
+"ShortName\n"
+"value.text"
+msgid "Discontin"
+msgstr "단종"
+
+#. VP49N
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.suppliers.Fields.contacttitle\n"
+"Name\n"
+"value.text"
+msgid "ContactTitle"
+msgstr "연락처직함"
+
+#. ZHx9j
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.suppliers.Fields.contacttitle\n"
+"ShortName\n"
+"value.text"
+msgid "ContctTitl"
+msgstr "연락처직함"
+
+#. Pb9ix
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.suppliers.Fields.stateorprovince\n"
+"Name\n"
+"value.text"
+msgid "StateOrProvince"
+msgstr "시/도"
+
+#. CTw9G
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.suppliers.Fields.paymentterms\n"
+"Name\n"
+"value.text"
+msgid "PaymentTerms"
+msgstr "지불 조건"
+
+#. 6o6vG
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.suppliers.Fields.paymentterms\n"
+"ShortName\n"
+"value.text"
+msgid "PaymntTerm"
+msgstr "지불 조건"
+
+#. TTFZc
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.mailinglist.Fields.mailinglistID\n"
+"ShortName\n"
+"value.text"
+msgid "MailingID"
+msgstr "메일그룹ID"
+
+#. gVzBX
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.mailinglist.Fields.stateorprovince\n"
+"Name\n"
+"value.text"
+msgid "StateOrProvince"
+msgstr "시/도"
+
+#. Hp4rj
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.mailinglist.Fields.datejoined\n"
+"Name\n"
+"value.text"
+msgid "DateJoined"
+msgstr "가입날짜"
+
+#. T5HPk
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.mailinglist.Fields.datejoined\n"
+"ShortName\n"
+"value.text"
+msgid "DateJoined"
+msgstr "가입날짜"
+
+#. 6aNhJ
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.mailinglist.Fields.pledgeamount\n"
+"Name\n"
+"value.text"
+msgid "PledgeAmount"
+msgstr "약정금액"
+
+#. BrLPP
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.mailinglist.Fields.pledgeamount\n"
+"ShortName\n"
+"value.text"
+msgid "PledgeAmnt"
+msgstr "약정금액"
+
+#. Apdz9
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.mailinglist.Fields.pledgepaiddate\n"
+"Name\n"
+"value.text"
+msgid "PledgePaidDate"
+msgstr "약정금지불날짜"
+
+#. gQ9Ds
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.mailinglist.Fields.pledgepaiddate\n"
+"ShortName\n"
+"value.text"
+msgid "PldgPdDate"
+msgstr "약정금지불일"
+
+#. AMJLh
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.contacts.Fields.stateorprovince\n"
+"Name\n"
+"value.text"
+msgid "StateOrProvince"
+msgstr "시/도"
+
+#. BanEt
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.customers.Fields.stateorprovince\n"
+"Name\n"
+"value.text"
+msgid "StateOrProvince"
+msgstr "시/도"
+
+#. Ho6id
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.employees.Fields.extension\n"
+"Name\n"
+"value.text"
+msgid "Extension"
+msgstr "내선번호"
+
+#. Uc9ba
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.employees.Fields.extension\n"
+"ShortName\n"
+"value.text"
+msgid "Extension"
+msgstr "내선번호"
+
+#. EzmFt
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.employees.Fields.stateorprovince\n"
+"Name\n"
+"value.text"
+msgid "StateOrProvince"
+msgstr "시/도"
+
+#. ChHem
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.orders.Fields.shipstateorprovince\n"
+"Name\n"
+"value.text"
+msgid "ShipStateOrProvince"
+msgstr "발송시/도"
+
+#. h96Fc
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.orders.Fields.shipstateorprovince\n"
+"ShortName\n"
+"value.text"
+msgid "ShpStatPro"
+msgstr "발송시/도"
+
+#. ZjkrP
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.orderdetails.Fields.discount\n"
+"Name\n"
+"value.text"
+msgid "Discount"
+msgstr "할인"
+
+#. LxkNT
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.orderdetails.Fields.discount\n"
+"ShortName\n"
+"value.text"
+msgid "Discount"
+msgstr "할인"
+
+#. WtnRB
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.orderdetails.Fields.saleprice\n"
+"Name\n"
+"value.text"
+msgid "SalePrice"
+msgstr "판매가격"
+
+#. 4SLN8
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.orderdetails.Fields.saleprice\n"
+"ShortName\n"
+"value.text"
+msgid "SalePrice"
+msgstr "판매가격"
+
+#. SNAyD
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.payments.Fields.checknumber\n"
+"Name\n"
+"value.text"
+msgid "CheckNumber"
+msgstr "수표번호"
+
+#. oVMj9
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.payments.Fields.checknumber\n"
+"ShortName\n"
+"value.text"
+msgid "CheckNo"
+msgstr "수표번호"
+
+#. BWm6D
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.payments.Fields.paymentterms\n"
+"Name\n"
+"value.text"
+msgid "PaymentTerms"
+msgstr "지불 조건"
+
+#. xJJBA
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.payments.Fields.paymentterms\n"
+"ShortName\n"
+"value.text"
+msgid "PaymntTerm"
+msgstr "지불 조건"
+
+#. fPAWe
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoices\n"
+"Name\n"
+"value.text"
+msgid "Invoices"
+msgstr "청구서"
+
+#. AyrfY
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoices.Fields.invoiceID\n"
+"Name\n"
+"value.text"
+msgid "InvoiceID"
+msgstr "청구서ID"
+
+#. pFAKD
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoices.Fields.invoiceID\n"
+"ShortName\n"
+"value.text"
+msgid "InvoiceID"
+msgstr "청구서ID"
+
+#. p64AT
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoices.Fields.invoicedate\n"
+"Name\n"
+"value.text"
+msgid "InvoiceDate"
+msgstr "청구날짜"
+
+#. DmuxB
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoices.Fields.invoicedate\n"
+"ShortName\n"
+"value.text"
+msgid "InvoiceDat"
+msgstr "청구일"
+
+#. YEPSx
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoicedetails\n"
+"Name\n"
+"value.text"
+msgid "InvoiceDetails"
+msgstr "청구서세부사항"
+
+#. yfbR2
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoicedetails.Fields.invoicedetailID\n"
+"Name\n"
+"value.text"
+msgid "InvoiceDetailID"
+msgstr "청구서세부사항ID"
+
+#. dGCN6
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoicedetails.Fields.invoicedetailID\n"
+"ShortName\n"
+"value.text"
+msgid "InvoiDetID"
+msgstr "청구서세부사항ID"
+
+#. JfVBh
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoicedetails.Fields.invoiceID\n"
+"Name\n"
+"value.text"
+msgid "InvoiceID"
+msgstr "청구서ID"
+
+#. jUE5T
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoicedetails.Fields.invoiceID\n"
+"ShortName\n"
+"value.text"
+msgid "InvoiceID"
+msgstr "청구서ID"
+
+#. ZsXui
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoicedetails.Fields.discount\n"
+"Name\n"
+"value.text"
+msgid "Discount"
+msgstr "할인"
+
+#. BnJkz
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoicedetails.Fields.discount\n"
+"ShortName\n"
+"value.text"
+msgid "Discount"
+msgstr "할인"
+
+#. rPB4z
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoicedetails.Fields.paymentterms\n"
+"Name\n"
+"value.text"
+msgid "PaymentTerms"
+msgstr "지불 조건"
+
+#. vkiyA
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.invoicedetails.Fields.paymentterms\n"
+"ShortName\n"
+"value.text"
+msgid "PaymntTerm"
+msgstr "지불 조건"
+
+#. yDGXd
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.timebilled.Fields.rateperhour\n"
+"Name\n"
+"value.text"
+msgid "RatePerHour"
+msgstr "시간당요금"
+
+#. pLX8c
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.timebilled.Fields.rateperhour\n"
+"ShortName\n"
+"value.text"
+msgid "RatePrHour"
+msgstr "시간당요금"
+
+#. 68i3B
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.destinationaddress\n"
+"Name\n"
+"value.text"
+msgid "DestinationAddress"
+msgstr "도착지주소"
+
+#. 3rkj7
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.destinationaddress\n"
+"ShortName\n"
+"value.text"
+msgid "DestAddres"
+msgstr "도착지주소"
+
+#. nNvQC
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.destinationcity\n"
+"Name\n"
+"value.text"
+msgid "DestinationCity"
+msgstr "도착지도시"
+
+#. Efxpf
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.destinationcity\n"
+"ShortName\n"
+"value.text"
+msgid "DestinCity"
+msgstr "도착지도시"
+
+#. DACJL
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.destinationstateprovince\n"
+"Name\n"
+"value.text"
+msgid "DestinationStateProvince"
+msgstr "도착지시/도"
+
+#. uLVeW
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.destinationstateprovince\n"
+"ShortName\n"
+"value.text"
+msgid "DestStaPro"
+msgstr "도착지시/도"
+
+#. aiGn2
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.destinationpostalcode\n"
+"Name\n"
+"value.text"
+msgid "DestinationPostalCode"
+msgstr "도착지우편번호"
+
+#. tpdoP
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.destinationpostalcode\n"
+"ShortName\n"
+"value.text"
+msgid "DestPstCde"
+msgstr "도착지우편번호"
+
+#. AmFFD
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.destinationcountryregion\n"
+"Name\n"
+"value.text"
+msgid "DestinationCountryRegion"
+msgstr "도착지국가/지역"
+
+#. N53eE
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.destinationcountryregion\n"
+"ShortName\n"
+"value.text"
+msgid "DestCouReg"
+msgstr "도착지국가/지역"
+
+#. 5FHB5
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.packagedimensions\n"
+"Name\n"
+"value.text"
+msgid "PackageDimensions"
+msgstr "상품크기"
+
+#. mFhFs
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.deliveries.Fields.packagedimensions\n"
+"ShortName\n"
+"value.text"
+msgid "PackDimens"
+msgstr "상품크기"
+
+#. GzzDH
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.assets.Fields.make\n"
+"Name\n"
+"value.text"
+msgid "Make"
+msgstr "제조사"
+
+#. CF8fM
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.assets.Fields.make\n"
+"ShortName\n"
+"value.text"
+msgid "Make"
+msgstr "제조사"
+
+#. qciZ5
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.assets.Fields.dateacquired\n"
+"Name\n"
+"value.text"
+msgid "DateAcquired"
+msgstr "취득날짜"
+
+#. 3NJUQ
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.assets.Fields.dateacquired\n"
+"ShortName\n"
+"value.text"
+msgid "DateAcquir"
+msgstr "취득일"
+
 #. Ddmwi
 #: TableWizard.xcu
 msgctxt ""
@@ -305,6 +1205,426 @@ msgctxt ""
 "value.text"
 msgid "Comments"
 msgstr "코멘트"
+
+#. fnSkE
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.transactions.Fields.referencenumber\n"
+"Name\n"
+"value.text"
+msgid "ReferenceNumber"
+msgstr "참조번호"
+
+#. U45tA
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.transactions.Fields.referencenumber\n"
+"ShortName\n"
+"value.text"
+msgid "RefrenceNo"
+msgstr "참조번호"
+
+#. 57dW9
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.transactions.Fields.interestearned\n"
+"Name\n"
+"value.text"
+msgid "InterestEarned"
+msgstr "이자수익"
+
+#. Ag7rr
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.transactions.Fields.interestearned\n"
+"ShortName\n"
+"value.text"
+msgid "IntrstEarn"
+msgstr "이자수익"
+
+#. XcjBK
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.transactions.Fields.buyselldate\n"
+"Name\n"
+"value.text"
+msgid "BuySellDate"
+msgstr "매매날짜"
+
+#. JcXF2
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.transactions.Fields.buyselldate\n"
+"ShortName\n"
+"value.text"
+msgid "BuySellDat"
+msgstr "매매날짜"
+
+#. CwxEP
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.transactions.Fields.buysellprice\n"
+"Name\n"
+"value.text"
+msgid "BuySellPrice"
+msgstr "매매가격"
+
+#. 4XsGs
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.transactions.Fields.buysellprice\n"
+"ShortName\n"
+"value.text"
+msgid "BuySellPrc"
+msgstr "매매가격"
+
+#. P6hgT
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.addresses.Fields.stateorprovince\n"
+"Name\n"
+"value.text"
+msgid "StateOrProvince"
+msgstr "시/도"
+
+#. tTWeP
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.householdinventory.Fields.insured\n"
+"Name\n"
+"value.text"
+msgid "Insured"
+msgstr "보험가입"
+
+#. sLrs6
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.householdinventory.Fields.insured\n"
+"ShortName\n"
+"value.text"
+msgid "Insured"
+msgstr "보험가입"
+
+#. ZtHFA
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.recipes.Fields.vegetarian\n"
+"Name\n"
+"value.text"
+msgid "Vegetarian"
+msgstr "채식"
+
+#. aCrju
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.recipes.Fields.vegetarian\n"
+"ShortName\n"
+"value.text"
+msgid "Vegetarian"
+msgstr "채식"
+
+#. CG4TE
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.recipes.Fields.numberofservings\n"
+"Name\n"
+"value.text"
+msgid "NumberofServings"
+msgstr "인분수"
+
+#. BjqSe
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.recipes.Fields.numberofservings\n"
+"ShortName\n"
+"value.text"
+msgid "NoofServng"
+msgstr "인분수"
+
+#. ZoGu9
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.recipes.Fields.caloriesperserving\n"
+"Name\n"
+"value.text"
+msgid "CaloriesPerServing"
+msgstr "1인분당칼로리"
+
+#. wiGCn
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.recipes.Fields.caloriesperserving\n"
+"ShortName\n"
+"value.text"
+msgid "CalPerServ"
+msgstr "1인분당칼로리"
+
+#. FiijC
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.miniaturefilms.Fields.make\n"
+"Name\n"
+"value.text"
+msgid "Make"
+msgstr "제조사"
+
+#. d4AD2
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.miniaturefilms.Fields.make\n"
+"ShortName\n"
+"value.text"
+msgid "Make"
+msgstr "제조사"
+
+#. qvgAk
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.dvdcollection.Fields.subject\n"
+"Name\n"
+"value.text"
+msgid "Subject"
+msgstr "주제"
+
+#. A4gDf
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.dvdcollection.Fields.subject\n"
+"ShortName\n"
+"value.text"
+msgid "Subject"
+msgstr "주제"
+
+#. tyUoC
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.dvdcollection.Fields.dateacquired\n"
+"Name\n"
+"value.text"
+msgid "DateAcquired"
+msgstr "취득날짜"
+
+#. Azwoc
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.dvdcollection.Fields.dateacquired\n"
+"ShortName\n"
+"value.text"
+msgid "DateAcquir"
+msgstr "취득일"
+
+#. DENB7
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.cdcollection\n"
+"Name\n"
+"value.text"
+msgid "CD-Collection"
+msgstr "CD 수집"
+
+#. 2LKtw
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.cdcollection.Fields.format\n"
+"Name\n"
+"value.text"
+msgid "Format"
+msgstr "형식"
+
+#. WCGD3
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.cdcollection.Fields.format\n"
+"ShortName\n"
+"value.text"
+msgid "Format"
+msgstr "형식"
+
+#. BpvXK
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.authors.Fields.majorinfluences\n"
+"Name\n"
+"value.text"
+msgid "MajorInfluences"
+msgstr "주요영향"
+
+#. qYBcq
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.authors.Fields.majorinfluences\n"
+"ShortName\n"
+"value.text"
+msgid "MajrInflue"
+msgstr "주요영향"
+
+#. jotNm
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.accounts.Fields.accountnumber\n"
+"ShortName\n"
+"value.text"
+msgid "AccountNo"
+msgstr "계좌번호"
+
+#. 6gsFi
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.investments.Fields.securityname\n"
+"Name\n"
+"value.text"
+msgid "SecurityName"
+msgstr "증권이름"
+
+#. x8pFC
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.investments.Fields.securityname\n"
+"ShortName\n"
+"value.text"
+msgid "SecuriName"
+msgstr "증권이름"
+
+#. smQkb
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.investments.Fields.securitysymbol\n"
+"Name\n"
+"value.text"
+msgid "SecuritySymbol"
+msgstr "증권기호"
+
+#. hedqG
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.investments.Fields.securitysymbol\n"
+"ShortName\n"
+"value.text"
+msgid "SecuriSymb"
+msgstr "증권기호"
+
+#. zGFGj
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.investments.Fields.securitytype\n"
+"Name\n"
+"value.text"
+msgid "SecurityType"
+msgstr "증권종류"
+
+#. T3Mfu
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.investments.Fields.securitytype\n"
+"ShortName\n"
+"value.text"
+msgid "SecuriType"
+msgstr "증권종류"
+
+#. g6WyN
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.exerciselog.Fields.timeexercised\n"
+"ShortName\n"
+"value.text"
+msgid "TimeExerci"
+msgstr "총운동시간"
+
+#. nTuBB
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.exerciselog.Fields.distancetraveled\n"
+"Name\n"
+"value.text"
+msgid "DistanceTraveled"
+msgstr "이동거리"
+
+#. PLhTS
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.exerciselog.Fields.distancetraveled\n"
+"ShortName\n"
+"value.text"
+msgid "DistTravel"
+msgstr "이동거리"
+
+#. E4iAC
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.exerciselog.Fields.hourssleep\n"
+"Name\n"
+"value.text"
+msgid "HoursSleep"
+msgstr "수면시간"
+
+#. Ep9GY
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.exerciselog.Fields.hourssleep\n"
+"ShortName\n"
+"value.text"
+msgid "HoursSleep"
+msgstr "수면시간"
+
+#. ymHzB
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.dietlog.Fields.dateacquired\n"
+"Name\n"
+"value.text"
+msgid "DateAcquired"
+msgstr "취득날짜"
+
+#. GWu3Y
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.private.Tables.dietlog.Fields.dateacquired\n"
+"ShortName\n"
+"value.text"
+msgid "DateAcquir"
+msgstr "취득일"
 
 #. UFMvH
 #: UI.xcu
@@ -395,3 +1715,13 @@ msgctxt ""
 "value.text"
 msgid "Microsoft Excel 4.x - 5.0 / 95 Templates"
 msgstr "Microsoft Excel 4.x - 5.0 / 95 템플릿"
+
+#. jkFF3
+#: Writer.xcu
+msgctxt ""
+"Writer.xcu\n"
+"..Writer.MailMergeWizard\n"
+"NeutralGreetingLines\n"
+"value.text"
+msgid "To whom it may concern,;Dear Friends,;Dear Sir or Madam,;Hello,"
+msgstr "담당자 귀하,;친애하는 여러분,;관계자 귀하,;안녕하세요,"
