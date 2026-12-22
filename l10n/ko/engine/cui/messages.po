@@ -7796,6 +7796,12 @@ msgctxt "extended_tip|checkRegisterTrue"
 msgid "If enabled, then all paragraph styles with the option page line-spacing activated will be affected, assuming the line spacing of the Reference Style. This will align them to an invisible vertical page grid, regardless of their font size, so that each line is the same height."
 msgstr "사용하면 페이지 줄 간격 옵션이 활성화된 모든 단락 스타일이 참조 스타일의 줄 간격을 따릅니다. 글꼴 크기에 관계없이 보이지 않는 세로 페이지 눈금에 맞춰 정렬되므로 모든 줄의 높이가 같아집니다."
 
+#. Fhvzk
+#: cui/uiconfig/ui/pageformatpage.ui:607
+msgctxt "pageformatpage|labelTblAlign"
+msgid "Table alignment:"
+msgstr "표 정렬:"
+
 #. FnoPF
 #: cui/uiconfig/ui/pageformatpage.ui:688
 msgctxt "pageformatpage|labelGutterPosition"

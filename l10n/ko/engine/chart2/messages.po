@@ -16,11 +16,23 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1559488541.000000\n"
 
+#. LcVWV
+#: chart2/inc/strings.hrc:27
+msgctxt "STR_DLG_REMOVE_DATA_TABLE"
+msgid "This chart currently contains an internal data table. Do you want to proceed, deleting the internal data table, and set a new data range?"
+msgstr "이 차트에는 내부 데이터 표가 포함되어 있습니다. 내부 데이터 표를 삭제하고, 새 데이터 범위를 설정하겠습니까?"
+
 #. GB96x
 #: chart2/inc/strings.hrc:85
 msgctxt "STR_STATUS_OBJECT_MARKED"
 msgid "Selection: %OBJECTNAME"
 msgstr "선택: %OBJECTNAME"
+
+#. KSB4c
+#: chart2/inc/strings.hrc:128
+msgctxt "STR_DATA_TABLE"
+msgid "Data Table"
+msgstr "데이터 표"
 
 #. KkcWA
 #: chart2/inc/strings.hrc:143
@@ -39,6 +51,12 @@ msgstr "다채로운"
 msgctxt "chartcolorpalettepopup|monochromaticwin"
 msgid "Monochromatic"
 msgstr "단색"
+
+#. vuzAY
+#: chart2/uiconfig/ui/chartdatadialog.ui:8
+msgctxt "chartdatadialog|ChartDataDialog"
+msgid "Data Table"
+msgstr "데이터 표"
 
 #. V7UUB
 #: chart2/uiconfig/ui/chartdatadialog.ui:172
@@ -177,6 +195,12 @@ msgstr "범례 표시"
 msgctxt "sidebarelements|checkbutton_no_overlay"
 msgid "Show the legend without overlapping the chart"
 msgstr "차트와 겹치지 않게 범례 표시"
+
+#. Ap367
+#: chart2/uiconfig/ui/sidebarerrorbar.ui:65
+msgctxt "sidebarerrorbar|comboboxtext_type"
+msgid "Cell Range or Data Table"
+msgstr "셀 범위/데이터 표"
 
 #. mZfrk
 #: chart2/uiconfig/ui/sidebartype.ui:80

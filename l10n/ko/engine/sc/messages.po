@@ -4155,6 +4155,12 @@ msgctxt "externaldata|extended_tip|ranges"
 msgid "Select the table or the data range that you want to insert."
 msgstr "삽입할 표 또는 데이터 범위를 선택합니다."
 
+#. iBSZx
+#: sc/uiconfig/scalc/ui/externaldata.ui:342
+msgctxt "externaldata|label2"
+msgid "_Available Tables/Ranges"
+msgstr "사용 가능한 표/범위(_A)"
+
 #. b9pvu
 #: sc/uiconfig/scalc/ui/externaldata.ui:376
 msgctxt "externaldata|extended_tip|ExternalDataDialog"
@@ -4838,6 +4844,18 @@ msgstr "입력 범위를 실제 데이터 내용에 맞게 자르기"
 msgctxt "movingaveragedialog|extended_tip|MovingAverageDialog"
 msgid "Calculates the moving average of a time series"
 msgstr "시계열의 이동 평균을 계산합니다"
+
+#. Dcu9R
+#: sc/uiconfig/scalc/ui/multipleoperationsdialog.ui:173
+msgctxt "multipleoperationsdialog|extended_tip|row"
+msgid "Enter the input cell reference that you want to use as a variable for the rows in the data table."
+msgstr "데이터 표의 행에 대한 변수로 사용할 입력 셀 참조를 입력합니다."
+
+#. E5T7X
+#: sc/uiconfig/scalc/ui/multipleoperationsdialog.ui:192
+msgctxt "multipleoperationsdialog|extended_tip|col"
+msgid "Enter the input cell reference that you want to use as a variable for the columns in the data table."
+msgstr "데이터 표의 열에 대한 변수로 사용할 입력 셀 참조를 입력합니다."
 
 #. uQeAG
 #: sc/uiconfig/scalc/ui/multipleoperationsdialog.ui:208

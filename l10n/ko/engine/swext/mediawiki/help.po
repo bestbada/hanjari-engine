@@ -70,6 +70,24 @@ msgctxt ""
 msgid "If you have enabled the master password feature on the <emph>Security</emph> tab page of the <item type=\"menuitem\">Tools - Options - %PRODUCTNAME</item> dialog, then the software can store your password and automatically insert the data where necessary. Enable the <emph>Save password</emph> checkbox to store your password."
 msgstr "<item type=\"menuitem\">도구 - 옵션 - %PRODUCTNAME</item> 대화 상자의 <emph>보안</emph> 탭 페이지에서 마스터 암호 기능을 활성화한 경우, 소프트웨어가 암호를 저장하고 필요한 곳에 데이터를 자동으로 삽입할 수 있습니다. 암호를 저장하려면 <emph>암호 저장</emph> 확인란을 선택합니다."
 
+#. b3CZe
+#: wikiformats.xhp
+msgctxt ""
+"wikiformats.xhp\n"
+"par_id8253730\n"
+"help.text"
+msgid "OpenDocument and especially LibreOffice represent tables that have joined cells that span rows as tables with nested tables. In contrast, the wiki model of table is to declare column and row spans for such joined cells."
+msgstr "OpenDocument 특히 리브레오피스에서는 중첩 표로 표로 열을 결합하여 병합된 셀을 갖는 표로 표현됩니다. 반면 wiki의 표 모델은 이러한 병합된 셀의 행과 열의 결합으로 정의됩니다."
+
+#. GXBsK
+#: wikiformats.xhp
+msgctxt ""
+"wikiformats.xhp\n"
+"par_id1831110\n"
+"help.text"
+msgid "Irrespective of custom table styles for border and background, a table is always exported as “prettytable,” which renders in the wiki engine with simple borders and bold header."
+msgstr "배경 및 테두리의 사용자 정의 표 스타일에 관계없이, 표는 항상 “prettytable” 형식으로 내보내기되어 단순한 테두리와 굵은 머리글로 Wiki 엔진에 렌더링됩니다."
+
 #. F4YJF
 #: wikisend.xhp
 msgctxt ""

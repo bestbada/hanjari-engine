@@ -1943,6 +1943,12 @@ msgctxt "STR_IDXEXAMPLE_IDXTXT_ENTRY12"
 msgid "This is the content from subchapter 1.2. This keyword is a main entry."
 msgstr "하위 장 1.2의 내용입니다. 이 키워드는 기본 항목입니다."
 
+#. mFDqo
+#: sw/inc/strings.hrc:386
+msgctxt "STR_IDXEXAMPLE_IDXTXT_TABLE1"
+msgid "Table 1: This is table 1"
+msgstr "표 1: 표 1입니다."
+
 #. EiPU5
 #: sw/inc/strings.hrc:388
 msgctxt "STR_IDXEXAMPLE_IDXMARK_CHAPTER"
@@ -2725,6 +2731,18 @@ msgstr "코멘트 표시"
 msgctxt "STR_HIDE_COMMENTS"
 msgid "Hide comments"
 msgstr "코멘트 숨기기"
+
+#. MwUEP
+#: sw/inc/strings.hrc:885
+msgctxt "STR_NO_TABLE"
+msgid "A table with no rows or no cells cannot be inserted"
+msgstr "행이나 셀이 없는 표를 삽입할 수 없습니다."
+
+#. AawM4
+#: sw/inc/strings.hrc:886
+msgctxt "STR_TABLE_TOO_LARGE"
+msgid "The table cannot be inserted because it is too large"
+msgstr "표가 너무 커서 삽입할 수 없습니다."
 
 #. svrE7
 #: sw/inc/strings.hrc:894
@@ -6521,6 +6539,12 @@ msgctxt "insertcaption|extended_tip|InsertCaptionDialog"
 msgid "Adds a numbered caption to a selected image, table, chart, frame, or shape."
 msgstr "선택한 이미지, 표, 차트, 프레임 또는 도형에 번호가 매겨진 캡션을 추가합니다."
 
+#. q5Z9N
+#: sw/uiconfig/swriter/ui/insertdbcolumnsdialog.ui:268
+msgctxt "insertdbcolumnsdialog|tablecolft"
+msgid "Tab_le column(s)"
+msgstr "표 열(_L)"
+
 #. bGF2A
 #: sw/uiconfig/swriter/ui/insertdbcolumnsdialog.ui:333
 msgctxt "insertdbcolumnsdialog|extended_tip|toedit"
@@ -6532,6 +6556,24 @@ msgstr "데이터베이스 열 목록 상자에서 선택한 필드를 선택 �
 msgctxt "insertdbcolumnsdialog|extended_tip|tabletxtcols"
 msgid "Select the database columns that you want to insert in the document."
 msgstr "문서에 삽입할 데이터베이스 열을 선택합니다."
+
+#. CEFVA
+#: sw/uiconfig/swriter/ui/insertdbcolumnsdialog.ui:673
+msgctxt "insertdbcolumnsdialog|extended_tip|rowonly"
+msgid "Inserts an empty heading line into the text table."
+msgstr "텍스트 표에 빈 제목 줄을 삽입합니다."
+
+#. s2Yfx
+#: sw/uiconfig/swriter/ui/insertdbcolumnsdialog.ui:691
+msgctxt "insertdbcolumnsdialog|extended_tip|tableformat"
+msgid "Opens the Table Format dialog, which enables you to define the table properties such as borders, background, and column width."
+msgstr "테두리, 배경, 열 너비와 같은 표 속성을 지정할 수 있는 표 서식 대화 상자를 엽니다."
+
+#. uc3tJ
+#: sw/uiconfig/swriter/ui/insertdbcolumnsdialog.ui:709
+msgctxt "insertdbcolumnsdialog|extended_tip|autoformat"
+msgid "Opens the AutoFormat dialog, in which you can select format styles that are immediately applied when inserting the table."
+msgstr "표를 삽입할 때 즉시 적용되는 서식 스타일을 선택할 수 있는 자동 서식 대화 상자를 엽니다."
 
 #. PLsmF
 #: sw/uiconfig/swriter/ui/insertfootnote.ui:52
@@ -6610,6 +6652,12 @@ msgstr "표에 제목 행을 포함합니다."
 msgctxt "inserttable|extended_tip|repeatcb"
 msgid "Repeats the heading of the table at the top of subsequent page if the table spans more than one page."
 msgstr "표가 두 페이지 이상에 걸치면 다음 페이지의 맨 위에 표 제목을 반복합니다."
+
+#. EkDeF
+#: sw/uiconfig/swriter/ui/inserttable.ui:331
+msgctxt "inserttable|dontsplitcb"
+msgid "Don’t _split table over pages"
+msgstr "여러 페이지에 걸쳐 표를 나누지 마십시오.(_S)"
 
 #. rGaCK
 #: sw/uiconfig/swriter/ui/inserttable.ui:339
@@ -8996,6 +9044,12 @@ msgstr "어떤 유형의 텍스트 흐름 나누기로도 표가 분할되지 �
 msgctxt "extended_tip|border"
 msgid "Specifies that table cells have a border by default."
 msgstr "표 셀에 기본적으로 테두리를 넣도록 지정합니다."
+
+#. tDqM4
+#: sw/uiconfig/swriter/ui/opttablepage.ui:193
+msgctxt "opttablepage|label1"
+msgid "New Table Defaults"
+msgstr "새 표 기본값"
 
 #. 8Bg9h
 #: sw/uiconfig/swriter/ui/opttablepage.ui:233

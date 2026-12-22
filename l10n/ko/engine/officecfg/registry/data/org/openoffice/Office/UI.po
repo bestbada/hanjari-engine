@@ -516,6 +516,16 @@ msgctxt ""
 msgid "~Y Error Bars..."
 msgstr "Y 오차 막대(~Y)..."
 
+#. b8a7g
+#: ChartCommands.xcu
+msgctxt ""
+"ChartCommands.xcu\n"
+"..ChartCommands.UserInterface.Commands..uno:InsertMenuDataTable\n"
+"Label\n"
+"value.text"
+msgid "Data Table..."
+msgstr "데이터 표..."
+
 #. xLVH9
 #: ChartCommands.xcu
 msgctxt ""
@@ -575,6 +585,26 @@ msgctxt ""
 "value.text"
 msgid "Delete ~Y Error Bars"
 msgstr "Y 오차 막대 삭제(~Y)"
+
+#. J5NGA
+#: ChartCommands.xcu
+msgctxt ""
+"ChartCommands.xcu\n"
+"..ChartCommands.UserInterface.Commands..uno:InsertDataTable\n"
+"Label\n"
+"value.text"
+msgid "Insert Data Table"
+msgstr "데이터 표 삽입"
+
+#. PFPqW
+#: ChartCommands.xcu
+msgctxt ""
+"ChartCommands.xcu\n"
+"..ChartCommands.UserInterface.Commands..uno:DeleteDataTable\n"
+"Label\n"
+"value.text"
+msgid "Delete Data Table"
+msgstr "데이터 표 삭제"
 
 #. 5LESd
 #: ChartCommands.xcu
