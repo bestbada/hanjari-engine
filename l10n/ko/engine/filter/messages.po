@@ -912,3 +912,359 @@ msgstr "이 대화 상자의 도움말 페이지를 표시합니다."
 msgctxt "xsltfilterdialog|extended_tip|XSLTFilterDialog"
 msgid "Opens a dialog for creating a new filter."
 msgstr "새 필터를 만드는 대화 상자를 엽니다."
+
+msgctxt "pdfgeneralpage-mobile|all"
+msgid "_All"
+msgstr "모두(_A)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|all"
+msgid "Exports all defined print ranges. If no print range is defined, exports the entire document."
+msgstr "정의된 모든 인쇄 범위를 내보냅니다. 정의된 인쇄 범위가 없으면 문서 전체를 내보냅니다."
+
+msgctxt "pdfgeneralpage-mobile|pagerange"
+msgid "_Pages:"
+msgstr "쪽수(_P):"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|pagerange"
+msgid "Exports the pages you type in the box."
+msgstr "상자에 입력한 페이지를 내보냅니다."
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|pages"
+msgid "Exports the pages you type in the box."
+msgstr "상자에 입력한 페이지를 내보냅니다."
+
+msgctxt "pdfgeneralpage-mobile|sheetrange"
+msgid "_Sheets:"
+msgstr "시트(_S):"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|sheetrange"
+msgid "Exports the sheets you type in the box."
+msgstr "상자에 입력한 시트를 내보냅니다."
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|sheets"
+msgid "Exports the sheets you type in the box."
+msgstr "상자에 입력한 시트를 내보냅니다."
+
+msgctxt "pdfgeneralpage-mobile|selection"
+msgid "_Selection"
+msgstr "선택(_S)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|selection"
+msgid "Exports the current selection."
+msgstr "현재 선택 영역을 내보냅니다."
+
+msgctxt "pdfgeneralpage-mobile|slides"
+msgid "_Slides:"
+msgstr "슬라이드(_S):"
+
+msgctxt "pdfgeneralpage-mobile|selectedsheets"
+msgid "_Selection/Selected sheet(s)"
+msgstr "선택/선택된 시트(_S)"
+
+msgctxt "pdfgeneralpage-mobile|viewpdf"
+msgid "_View PDF after export"
+msgstr "PDF 내보내기 한 후 보기(_V)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|viewpdf"
+msgid "Open the exported document in the system default PDF viewer."
+msgstr "내보낸 문서를 시스템 기본 PDF 뷰어에서 엽니다."
+
+msgctxt "pdfgeneralpage-mobile|label1"
+msgid "Range"
+msgstr "범위"
+
+msgctxt "pdfgeneralpage-mobile|losslesscompress"
+msgid "_Lossless compression"
+msgstr "무손실 압축(_L)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|losslesscompress"
+msgid "Selects a lossless compression of images. All pixels are preserved."
+msgstr "이미지의 무손실 압축을 선택합니다. 모든 픽셀이 보존됩니다."
+
+msgctxt "pdfgeneralpage-mobile|jpegcompress"
+msgid "_JPEG compression"
+msgstr "_JPEG 압축"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|jpegcompress"
+msgid "Select a JPEG compression level. With a high quality level, almost all pixels are preserved. With a low quality level, some pixels are lost and artifacts are introduced, but file sizes are reduced."
+msgstr "JPEG 압축 수준을 선택합니다. 품질 수준이 높으면 거의 모든 픽셀이 보존됩니다. 품질 수준이 낮으면 일부 픽셀이 손실되고 결함이 생기지만 파일 크기는 줄어듭니다."
+
+msgctxt "pdfgeneralpage-mobile|label6"
+msgid "_Quality:"
+msgstr "품질(_Q):"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|quality"
+msgid "Enter the quality level for JPEG compression."
+msgstr "JPEG 압축의 품질 수준을 입력합니다."
+
+msgctxt "pdfgeneralpage-mobile|changeresolution"
+msgid "Change ima_ge resolution to:"
+msgstr "이미지 해상도 변경(_G):"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|changeresolution"
+msgid "Select to resample or down-size the images to a lower number of pixels per inch."
+msgstr "이미지를 다시 샘플링하거나 인치당 픽셀 수를 낮춰 크기를 줄이려면 선택합니다."
+
+msgctxt "pdfgeneralpage-mobile|resolution"
+msgid "75 DPI"
+msgstr "75 DPI"
+
+msgctxt "pdfgeneralpage-mobile|resolution"
+msgid "150 DPI"
+msgstr "150 DPI"
+
+msgctxt "pdfgeneralpage-mobile|resolution"
+msgid "300 DPI"
+msgstr "300 DPI"
+
+msgctxt "pdfgeneralpage-mobile|resolution"
+msgid "600 DPI"
+msgstr "600 DPI"
+
+msgctxt "pdfgeneralpage-mobile|resolution"
+msgid "1200 DPI"
+msgstr "1200 DPI"
+
+msgctxt "pdfgeneralpage-mobile|comboboxtext-entry"
+msgid "75 DPI"
+msgstr "75 DPI"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|resolution"
+msgid "Select the target resolution for the images."
+msgstr "이미지의 대상 해상도를 선택합니다."
+
+msgctxt "pdfgeneralpage-mobile|label2"
+msgid "Images"
+msgstr "이미지"
+
+msgctxt "pdfgeneralpage-mobile|watermark"
+msgid "Sign with _watermark"
+msgstr "워터마크와 함께 서명(_W)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|watermark"
+msgid "Add a centered, vertical, light green watermark text to the page background. The watermark is not part of the source document."
+msgstr "페이지 배경에 가운데 정렬된 연두색 세로 워터마크 텍스트를 추가합니다. 워터마크는 원본 문서에 포함되지 않습니다."
+
+msgctxt "pdfgeneralpage-mobile|watermarklabel"
+msgid "Text:"
+msgstr "텍스트:"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|watermarkentry"
+msgid "Insert the text for the watermark signature."
+msgstr "워터마크 서명의 텍스트를 삽입합니다."
+
+msgctxt "pdfgeneralpage-mobile|label3"
+msgid "Watermark"
+msgstr "워터마크"
+
+msgctxt "pdfgeneralpage-mobile|pdf_version"
+msgid "PDF_ Version:"
+msgstr "PDF 버전(_V):"
+
+msgctxt "pdfgeneralpage-mobile|pdf_version|tooltip_text"
+msgid "Select the PDF version. PDF/A version variants creates an ISO 19005 compliant PDF file, ideal for long-term document preservation."
+msgstr "PDF 버전을 선택합니다. PDF/A 버전 변형은 ISO 19005를 준수하는 PDF 파일을 만들며, 문서 장기 보존에 적합합니다."
+
+msgctxt "pdfgeneralpage-mobile|pdf_version"
+msgid "PDF 1.7"
+msgstr "PDF 1.7"
+
+msgctxt "pdfgeneralpage-mobile|pdf_version"
+msgid "PDF 2.0"
+msgstr "PDF 2.0"
+
+msgctxt "pdfgeneralpage-mobile|pdf_version"
+msgid "PDF/A-1b (PDF 1.4 base)"
+msgstr "PDF/A-1b(PDF 1.4 기반)"
+
+msgctxt "pdfgeneralpage-mobile|pdf_version"
+msgid "PDF/A-2b (PDF 1.7 base)"
+msgstr "PDF/A-2b(PDF 1.7 기반)"
+
+msgctxt "pdfgeneralpage-mobile|pdf_version"
+msgid "PDF/A-3b (PDF 1.7 base)"
+msgstr "PDF/A-3b(PDF 1.7 기반)"
+
+msgctxt "pdfgeneralpage-mobile|pdf_version"
+msgid "PDF/A-4 (PDF 2.0 base)"
+msgstr "PDF/A-4(PDF 2.0 기반)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|pdf_version"
+msgid "Versions can be either the \"classic\" PDF (i.e. PDF 1.7, PDF 2.0) or PDF/A conformant. PDF/A is defined as an electronic document file format for long term preservation  and archiving. It allows only a subset of PDF features that are compatible with that use case. For example: All fonts that were used in the source document will be embedded into the generated PDF file. PDF tags will be written."
+msgstr "버전은 \"일반\" PDF(PDF 1.7, PDF 2.0) 또는 PDF/A 준수 형식 중 하나일 수 있습니다. PDF/A는 장기 보존 및 보관을 위한 전자 문서 파일 형식으로 정의됩니다. 이 용도에 맞는 PDF 기능의 일부만 허용합니다. 예: 원본 문서에 사용된 모든 글꼴이 생성되는 PDF 파일에 포함됩니다. PDF 태그가 기록됩니다."
+
+msgctxt "pdfgeneralpage-mobile|pdfua"
+msgid "Universal Accessibilit_y (PDF/UA)"
+msgstr "범용 접근성(PDF/UA)(_Y)"
+
+msgctxt "pdfgeneralpage-mobile|pdfua|tooltip_text"
+msgid "Creates a universal accessibility-compliant PDF file that follows the requirements of PDF/UA (ISO 14289) specifications."
+msgstr "PDF/UA(ISO 14289) 사양의 요구 사항을 따르는 범용 접근성 준수 PDF 파일을 만듭니다."
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|pdfua"
+msgid "Creates a universal accessibility-complying PDF file that follows the requirements of PDF/UA (ISO 14289) specifications."
+msgstr "PDF/UA(ISO 14289) 사양의 요구 사항을 따르는 범용 접근성 준수 PDF 파일을 만듭니다."
+
+msgctxt "pdfgeneralpage-mobile|embed"
+msgid "Hybrid PDF (em_bed ODF file)"
+msgstr "하이브리드 PDF (내장된 ODF 파일)(_B)"
+
+msgctxt "pdfgeneralpage-mobile|embed|tooltip_text"
+msgid "Creates a PDF that embeds the original ODF file as an attachment."
+msgstr "원본 ODF 파일을 첨부 파일로 포함하는 PDF를 만듭니다."
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|embed"
+msgid "This setting enables you to export the document as a .pdf file containing two file formats: PDF and ODF as an attachment. "
+msgstr "이 설정을 사용하면 PDF와 첨부 파일인 ODF의 두 가지 파일 형식을 담은 .pdf 파일로 문서를 내보낼 수 있습니다. "
+
+msgctxt "pdfgeneralpage-mobile|general_label"
+msgid "General"
+msgstr "일반"
+
+msgctxt "pdfgeneralpage-mobile|forms"
+msgid "Create PDF for_m"
+msgstr "PDF 양식 만들기(_M)"
+
+msgctxt "pdfgeneralpage-mobile|forms|tooltip_text"
+msgid "Creates a PDF with fields that can be filled out"
+msgstr "수정 가능한 필드가 있는 PDF 만들기"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|forms"
+msgid "Choose to create a PDF form. This can be filled out and printed by the user of the PDF document."
+msgstr "PDF 양식을 만들려면 선택합니다. PDF 문서 사용자가 양식을 작성하고 인쇄할 수 있습니다."
+
+msgctxt "pdfgeneralpage-mobile|label7"
+msgid "Submit _format:"
+msgstr "양식 전송(_F):"
+
+msgctxt "pdfgeneralpage-mobile|format"
+msgid "FDF"
+msgstr "FDF"
+
+msgctxt "pdfgeneralpage-mobile|format"
+msgid "PDF"
+msgstr "PDF"
+
+msgctxt "pdfgeneralpage-mobile|format"
+msgid "HTML"
+msgstr "HTML"
+
+msgctxt "pdfgeneralpage-mobile|format"
+msgid "XML"
+msgstr "XML"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|format"
+msgid "Select the format of submitting forms from within the PDF file."
+msgstr "PDF 파일 안에서 양식을 제출하는 형식을 선택합니다."
+
+msgctxt "pdfgeneralpage-mobile|allowdups"
+msgid "Allow duplicate field _names"
+msgstr "중복 필드명 허용(_N)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|allowdups"
+msgid "Allows you to use the same field name for multiple fields in the generated PDF file. If disabled, field names will be exported using generated unique names."
+msgstr "생성되는 PDF 파일에서 여러 필드에 같은 필드 이름을 사용할 수 있게 합니다. 끄면 필드 이름이 생성된 고유 이름으로 내보내집니다."
+
+msgctxt "pdfgeneralpage-mobile|forms_label"
+msgid "Forms"
+msgstr "양식"
+
+msgctxt "pdfgeneralpage-mobile|tagged"
+msgid "_Tagged PDF (add document structure)"
+msgstr "태깅된 PDF(문서 구조 포함)(_T)"
+
+msgctxt "pdfgeneralpage-mobile|tagged|tooltip_text"
+msgid "Includes a document's content structure information in a PDF"
+msgstr "PDF 파일에 문서의 콘텐츠 구조 정보를 포함"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|tagged"
+msgid "Select to write PDF tags. This can increase file size by huge amounts."
+msgstr "PDF 태그를 기록하려면 선택합니다. 파일 크기가 크게 늘어날 수 있습니다."
+
+msgctxt "pdfgeneralpage-mobile|bookmarks"
+msgid "Export outl_ines"
+msgstr "개요 내보내기(_I)"
+
+msgctxt "pdfgeneralpage-mobile|bookmarks|tooltip_text"
+msgid "Export headings along with hyperlinked entries in Table of Contents as PDF bookmarks."
+msgstr "제목을 목차의 하이퍼링크 항목과 함께 PDF 즐겨찾기로 내보냅니다."
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|bookmarks"
+msgid "PDF bookmarks are created for all paragraphs with outline level 1 or greater and for all “Table of Contents” entries with hyperlinks."
+msgstr "개요 수준이 1 이상인 모든 단락과 하이퍼링크가 있는 모든 “목차” 항목에 대해 PDF 즐겨찾기가 만들어집니다."
+
+msgctxt "pdfgeneralpage-mobile|exportplaceholders"
+msgid "Expo_rt placeholders"
+msgstr "자리 표시자 내보내기(_R)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|exportplaceholders"
+msgid "Export the placeholders fields visual markings only. The exported placeholder is ineffective."
+msgstr "개체 틀 필드의 시각적 표시만 내보냅니다. 내보낸 개체 틀은 작동하지 않습니다."
+
+msgctxt "pdfgeneralpage-mobile|comments"
+msgid "Comm_ents as PDF annotations"
+msgstr "코멘트를 PDF 주석으로(_E)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|comments"
+msgid "Select to export comments of Writer and Calc documents as PDF annotations."
+msgstr "Writer 및 Calc 문서의 코멘트를 PDF 코멘트로 내보내려면 선택합니다."
+
+msgctxt "pdfgeneralpage-mobile|commentsinmargin"
+msgid "_Comments in margin"
+msgstr "여백에 코멘트(_C)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|commentsinmargin"
+msgid "Select to export comments of Writer documents in the page margin."
+msgstr "Writer 문서의 코멘트를 페이지 여백에 내보내려면 선택합니다."
+
+msgctxt "pdfgeneralpage-mobile|notes"
+msgid "Export _notes pages"
+msgstr "슬라이드 노트 페이지 내보내기(_N)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|notes"
+msgid "Export also the Notes pages view at the end of the exported PDF presentation document."
+msgstr "내보낸 PDF 프레젠테이션 문서 끝에 슬라이드 노트 페이지 보기도 함께 내보냅니다."
+
+msgctxt "pdfgeneralpage-mobile|onlynotes"
+msgid "Export onl_y notes pages"
+msgstr "슬라이드 노트 페이지만 내보내기(_Y)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|onlynotes"
+msgid "Exports only the Notes page views."
+msgstr "슬라이드 노트 페이지 보기만 내보냅니다."
+
+msgctxt "pdfgeneralpage-mobile|hiddenpages"
+msgid "Export _hidden pages"
+msgstr "숨겨진 페이지 내보내기(_H)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|hiddenpages"
+msgid "Exports document hidden slides."
+msgstr "문서의 숨겨진 슬라이드를 내보냅니다."
+
+msgctxt "pdfgeneralpage-mobile|singlepagesheets"
+msgid "Whole sheet export"
+msgstr "시트 전체 내보내기"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|singlepagessheets"
+msgid "Ignores each sheet’s paper size, print ranges and shown/hidden status and puts every sheet (even hidden sheets) on exactly one page, which is exactly as small or large as needed to fit the whole contents of the sheet."
+msgstr "각 시트의 용지 크기, 인쇄 범위, 표시/숨김 상태를 무시하고 모든 시트(숨겨진 시트 포함)를 정확히 한 페이지에 넣습니다. 페이지 크기는 시트의 전체 내용이 들어가는 데 필요한 만큼 작아지거나 커집니다."
+
+msgctxt "pdfgeneralpage-mobile|emptypages"
+msgid "Exp_ort automatically inserted blank pages"
+msgstr "자동으로 삽입된 빈 페이지 내보내기(_O)"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|emptypages"
+msgid "If switched on, automatically inserted blank pages are exported to the PDF file. This is best if you are printing the pdf file double-sided. Example: In a book a chapter paragraph style is set to always start with an odd numbered page. If the previous chapter ends on an odd page, then an even numbered blank page is normally automatically inserted. This option controls whether to export that even numbered page or not."
+msgstr "켜면 자동으로 삽입된 빈 페이지도 PDF 파일로 내보냅니다. PDF 파일을 양면 인쇄할 때 가장 적합합니다. 예: 책에서 장 제목 단락 스타일이 항상 홀수 페이지에서 시작하도록 설정되어 있습니다. 이전 장이 홀수 페이지에서 끝나면 보통 짝수 번호의 빈 페이지가 자동으로 삽입됩니다. 이 옵션은 그 짝수 페이지를 내보낼지 여부를 제어합니다."
+
+msgctxt "pdfgeneralpage-mobile|usereferencexobject"
+msgid "Use reference XObjects"
+msgstr "참조 XObjects 사용"
+
+msgctxt "pdfgeneralpage-mobile|extended_tip|usereferencexobject"
+msgid "When the option is enabled, then the reference XObject markup is used:  viewers have to support this markup to show vector images. Otherwise a fallback bitmap is shown in the viewer."
+msgstr "이 옵션을 켜면 참조 XObject 마크업을 사용합니다. 벡터 이미지를 표시하려면 뷰어가 이 마크업을 지원해야 합니다. 그렇지 않으면 뷰어에 대체 비트맵이 표시됩니다."
+
+msgctxt "pdfgeneralpage-mobile|structure_label"
+msgid "Structure"
+msgstr "구조"

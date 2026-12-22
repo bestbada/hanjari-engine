@@ -750,3 +750,7 @@ msgstr "관리(_M)"
 msgctxt "userdetailspage|charsetheader"
 msgid "Data Conversion"
 msgstr "데이터 변환"
+
+msgctxt "RID_STR_COULDNOTCONNECT_UNTRUSTED"
+msgid "The connection to the external data source could not be established. The database document is not in a trusted location."
+msgstr "외부 데이터 원본에 연결할 수 없습니다. 데이터베이스 문서가 신뢰할 수 있는 위치에 있지 않습니다."

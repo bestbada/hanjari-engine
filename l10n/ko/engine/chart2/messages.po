@@ -477,3 +477,411 @@ msgstr "평균 가로 좌표"
 msgctxt "tp_axisLabel|extended_tip|even"
 msgid "Stagger numbers on the axis, odd numbers lower than even numbers."
 msgstr "축의 숫자를 엇갈리게 배치합니다. 홀수 번째 숫자는 짝수 번째 숫자보다 아래에 놓입니다."
+
+msgctxt "STR_RANGE_NOTE_DIMENSIONS"
+msgid "The last two columns hold the dimensions; the columns before them are the features."
+msgstr "마지막 두 열에는 차원이 있고, 그 앞의 열은 특성입니다."
+
+msgctxt "STR_DATA_ROLE_FEATURE"
+msgid "Feature Values"
+msgstr "특성 값"
+
+msgctxt "STR_DATA_SERIES_NAME"
+msgid "Series name"
+msgstr "계열 이름"
+
+msgctxt "STR_TYPE_STATISTICAL"
+msgid "Statistical"
+msgstr "통계"
+
+msgctxt "STR_HISTOGRAM"
+msgid "Histogram Chart"
+msgstr "히스토그램 차트"
+
+msgctxt "STR_HISTOGRAM_BIN_WIDTH_GT_ZERO"
+msgid "The bin width requires a positive number. Check your input."
+msgstr "구간 너비는 양수여야 합니다. 입력을 확인하십시오."
+
+msgctxt "STR_HISTOGRAM_INVALID_OVERFLOW_UNDERFLOW"
+msgid "The underflow value must be lower than the overflow value. Check your input."
+msgstr "언더플로 값은 오버플로 값보다 작아야 합니다. 입력을 확인하십시오."
+
+msgctxt "STR_TYPE_FUNNEL"
+msgid "Funnel"
+msgstr "깔때기"
+
+msgctxt "STR_FUNNEL"
+msgid "Funnel Chart"
+msgstr "깔때기형 차트"
+
+msgctxt "STR_TYPE_WATERFALL"
+msgid "Waterfall"
+msgstr "폭포"
+
+msgctxt "STR_WATERFALL"
+msgid "Waterfall Chart"
+msgstr "폭포 차트"
+
+msgctxt "STR_TYPE_CORRELATION_CIRCLE"
+msgid "Correlation Circle"
+msgstr "상관 원"
+
+msgctxt "STR_CORRELATION_CIRCLE"
+msgid "Correlation Circle Plot"
+msgstr "상관 원 플롯"
+
+msgctxt "STR_UNSUPPORTED_CHART_TYPE"
+msgid "One or more chart types are unsupported in this version of %PRODUCTNAME"
+msgstr "이 버전의 %PRODUCTNAME에서 지원하지 않는 차트 유형이 하나 이상 있습니다"
+
+msgctxt "sidebaraxis|RB_HISTOGRAM_AUTOMATIC"
+msgid "_Automatic"
+msgstr "자동(_A)"
+
+msgctxt "sidebaraxis|RB_HISTOGRAM_BIN_WIDTH"
+msgid "Bin _width"
+msgstr "구간 너비(_W)"
+
+msgctxt "sidebaraxis|EDT_HISTOGRAM_BIN_WIDTH-atkobject"
+msgid "Bin width"
+msgstr "구간 너비"
+
+msgctxt "sidebaraxis|extended_tip|EDT_HISTOGRAM_BIN_WIDTH"
+msgid "Sets the width of each histogram bin."
+msgstr "각 히스토그램 구간의 너비를 설정합니다."
+
+msgctxt "sidebaraxis|RB_HISTOGRAM_BIN_COUNT"
+msgid "_Number of bins"
+msgstr "구간 수(_N)"
+
+msgctxt "sidebaraxis|MT_HISTOGRAM_BIN_COUNT-atkobject"
+msgid "Number of bins"
+msgstr "구간 수"
+
+msgctxt "sidebaraxis|extended_tip|MT_HISTOGRAM_BIN_COUNT"
+msgid "Sets the number of bins used by the histogram."
+msgstr "히스토그램에 사용할 구간 수를 설정합니다."
+
+msgctxt "sidebaraxis|CBX_HISTOGRAM_OVERFLOW"
+msgid "_Overflow bin"
+msgstr "초과 구간(_O)"
+
+msgctxt "sidebaraxis|EDT_HISTOGRAM_OVERFLOW-atkobject"
+msgid "Overflow bin value"
+msgstr "초과 구간 값"
+
+msgctxt "sidebaraxis|extended_tip|EDT_HISTOGRAM_OVERFLOW"
+msgid "Sets the overflow bin value."
+msgstr "초과 구간 값을 설정합니다."
+
+msgctxt "sidebaraxis|CBX_HISTOGRAM_UNDERFLOW"
+msgid "_Underflow bin"
+msgstr "미만 구간(_U)"
+
+msgctxt "sidebaraxis|EDT_HISTOGRAM_UNDERFLOW-atkobject"
+msgid "Underflow bin value"
+msgstr "미만 구간 값"
+
+msgctxt "sidebaraxis|extended_tip|EDT_HISTOGRAM_UNDERFLOW"
+msgid "Sets the underflow bin value."
+msgstr "미만 구간 값을 설정합니다."
+
+msgctxt "sidebaraxis|TXT_HISTOGRAM_BINS"
+msgid "Bins"
+msgstr "구간"
+
+msgctxt "tp_Scale|RB_HISTOGRAM_AUTOMATIC"
+msgid "Auto_matic"
+msgstr "자동(_M)"
+
+msgctxt "tp_Scale|RB_HISTOGRAM_BIN_WIDTH"
+msgid "Bin _width"
+msgstr "구간 너비(_W)"
+
+msgctxt "tp_Scale|EDT_HISTOGRAM_BIN_WIDTH-atkobject"
+msgid "Bin width"
+msgstr "구간 너비"
+
+msgctxt "tp_Scale|extended_tip|EDT_HISTOGRAM_BIN_WIDTH"
+msgid "Sets the width of each histogram bin."
+msgstr "각 히스토그램 구간의 너비를 설정합니다."
+
+msgctxt "tp_Scale|RB_HISTOGRAM_BIN_COUNT"
+msgid "_Number of bins"
+msgstr "구간 수(_N)"
+
+msgctxt "tp_Scale|MT_HISTOGRAM_BIN_COUNT-atkobject"
+msgid "Number of bins"
+msgstr "구간 수"
+
+msgctxt "tp_Scale|extended_tip|MT_HISTOGRAM_BIN_COUNT"
+msgid "Sets the number of bins used by the histogram."
+msgstr "히스토그램에 사용할 구간 수를 설정합니다."
+
+msgctxt "tp_Scale|CBX_HISTOGRAM_OVERFLOW"
+msgid "_Overflow bin"
+msgstr "초과 구간(_O)"
+
+msgctxt "tp_Scale|EDT_HISTOGRAM_OVERFLOW-atkobject"
+msgid "Overflow bin value"
+msgstr "초과 구간 값"
+
+msgctxt "tp_Scale|extended_tip|EDT_HISTOGRAM_OVERFLOW"
+msgid "Sets the overflow bin value."
+msgstr "초과 구간 값을 설정합니다."
+
+msgctxt "tp_Scale|CBX_HISTOGRAM_UNDERFLOW"
+msgid "_Underflow bin"
+msgstr "미만 구간(_U)"
+
+msgctxt "tp_Scale|EDT_HISTOGRAM_UNDERFLOW-atkobject"
+msgid "Underflow bin value"
+msgstr "미만 구간 값"
+
+msgctxt "tp_Scale|extended_tip|EDT_HISTOGRAM_UNDERFLOW"
+msgid "Sets the underflow bin value."
+msgstr "미만 구간 값을 설정합니다."
+
+msgctxt "tp_Scale|TXT_HISTOGRAM_BINS"
+msgid "Bins"
+msgstr "구간"
+
+msgctxt "chartwizard-mobile|ChartWizard"
+msgid "Chart Wizard"
+msgstr "차트 마법사"
+
+msgctxt "chartwizard-mobile|type"
+msgid "Type"
+msgstr "유형"
+
+msgctxt "chartwizard-mobile|range"
+msgid "Data"
+msgstr "데이터"
+
+msgctxt "chartwizard-mobile|elements"
+msgid "Elements"
+msgstr "요소"
+
+msgctxt "dlg_Theme|ChartThemeDialog"
+msgid "Manage Chart Styles"
+msgstr "차트 스타일 관리"
+
+msgctxt "dlg_Theme|iconviewlabel|tooltip_text"
+msgid "Selectable chart styles list."
+msgstr "선택할 수 있는 차트 스타일 목록입니다."
+
+msgctxt "dlg_Theme|iconviewlabel"
+msgid "_Chart styles:"
+msgstr "차트 스타일(_C):"
+
+msgctxt "dlg_Theme|chartload"
+msgid "_Load style to chart"
+msgstr "차트에 스타일 불러오기(_L)"
+
+msgctxt "dlg_Theme|chartsave"
+msgid "_Save to styles"
+msgstr "스타일에 저장(_S)"
+
+msgctxt "dlg_Theme|chartdelete"
+msgid "_Delete style"
+msgstr "스타일 삭제(_D)"
+
+msgctxt "dlg_Theme|chartsavenew"
+msgid "Save to _new style"
+msgstr "새 스타일에 저장(_N)"
+
+msgctxt "dlg_Theme|chartmanage"
+msgid "_Manage chart styles"
+msgstr "차트 스타일 관리(_M)"
+
+msgctxt "sidebartheme|themelist|tooltip_text"
+msgid "Allow to select a theme to apply to the current chart."
+msgstr "현재 차트에 적용할 테마를 선택할 수 있습니다."
+
+msgctxt "sidebartheme|themetype-atkobject"
+msgid "Themes"
+msgstr "테마"
+
+msgctxt "sidebartheme|savetonew"
+msgid "_Save to new theme"
+msgstr "새 테마에 저장(_S)"
+
+msgctxt "tp_ChartType-mobile|FT_CAPTION_FOR_WIZARD"
+msgid "Choose a Chart Type"
+msgstr "차트 유형 선택"
+
+msgctxt "tp_ChartType-mobile|extended_tip|charttype"
+msgid "Select a basic chart type."
+msgstr "기본 차트 유형을 선택합니다."
+
+msgctxt "tp_ChartType-mobile|extended_tip|subtype_iconview"
+msgid "Select a sub type of the basic chart type."
+msgstr "기본 차트 유형의 하위 유형을 선택합니다."
+
+msgctxt "tp_ChartType-mobile|3dlook"
+msgid "_3D Look"
+msgstr "_3D 모양"
+
+msgctxt "tp_ChartType-mobile|extended_tip|3dlook"
+msgid "Enables a 3D look for the data values."
+msgstr "데이터 값을 3D 모양으로 나타냅니다."
+
+msgctxt "tp_ChartType-mobile|3dschemeft"
+msgid "3D _Scheme:"
+msgstr "3D 구성표(_S):"
+
+msgctxt "tp_ChartType-mobile|3dscheme"
+msgid "Simple"
+msgstr "단순"
+
+msgctxt "tp_ChartType-mobile|3dscheme"
+msgid "Realistic"
+msgstr "사실적"
+
+msgctxt "tp_ChartType-mobile|extended_tip|3dscheme"
+msgid "Select the type of 3D look."
+msgstr "3D 모양 유형을 선택합니다."
+
+msgctxt "tp_ChartType-mobile|shapeft"
+msgid "Sh_ape"
+msgstr "모양(_A)"
+
+msgctxt "tp_ChartType-mobile|extended_tip|shape"
+msgid "Select a shape from the list."
+msgstr "목록에서 도형을 선택합니다."
+
+msgctxt "tp_ChartType-mobile|stack"
+msgid "_Stack series"
+msgstr "계열 누적(_S)"
+
+msgctxt "tp_ChartType-mobile|extended_tip|stack"
+msgid "Displays stacked series for Line charts."
+msgstr "선 차트에 대한 연속 누적을 표시합니다."
+
+msgctxt "tp_ChartType-mobile|ontop"
+msgid "On top"
+msgstr "맨 위"
+
+msgctxt "tp_ChartType-mobile|extended_tip|ontop"
+msgid "Stack series display values on top of each other."
+msgstr "연속 누적에서는 값이 이전 값과 누적되어 표시됩니다."
+
+msgctxt "tp_ChartType-mobile|percent"
+msgid "Percent"
+msgstr "백분율"
+
+msgctxt "tp_ChartType-mobile|extended_tip|percent"
+msgid "Stack series display values as percent."
+msgstr "연속 누적에서는 값이 백분율로 표시됩니다."
+
+msgctxt "tp_ChartType-mobile|deep"
+msgid "Deep"
+msgstr "깊이"
+
+msgctxt "tp_ChartType-mobile|linetypeft"
+msgid "_Line type"
+msgstr "선 유형(_L)"
+
+msgctxt "tp_ChartType-mobile|linetype"
+msgid "Straight"
+msgstr "직선"
+
+msgctxt "tp_ChartType-mobile|linetype"
+msgid "Smooth"
+msgstr "부드럽게"
+
+msgctxt "tp_ChartType-mobile|linetype"
+msgid "Stepped"
+msgstr "계단형"
+
+msgctxt "tp_ChartType-mobile|extended_tip|linetype"
+msgid "Choose the type of line to draw."
+msgstr "3D 모양 유형을 선택합니다."
+
+msgctxt "tp_ChartType-mobile|properties"
+msgid "Properties..."
+msgstr "속성..."
+
+msgctxt "tp_ChartType-mobile|extended_tip|properties"
+msgid "Opens a dialog to set the line or curve properties."
+msgstr "대화 상자를 열어 선 속성이나 곡선 속성을 설정합니다."
+
+msgctxt "tp_ChartType-mobile|sort"
+msgid "_Sort by X values"
+msgstr "X 값으로 정렬(_S)"
+
+msgctxt "tp_ChartType-mobile|extended_tip|sort"
+msgid "Connects points by ascending X values, even if the order of values is different, in an XY scatter diagram."
+msgstr "XY 분산형 다이어그램에서 값의 순서가 달라도 X 값을 오름차순으로 정렬하여 포인트를 연결합니다."
+
+msgctxt "tp_ChartType-mobile|nolinesft"
+msgid "_Number of lines"
+msgstr "줄 수(_N)"
+
+msgctxt "tp_ChartType-mobile|extended_tip|nolines"
+msgid "Set the number of lines for the Column and Line chart type."
+msgstr "열 및 선 차트 유형에서 선의 개수를 설정합니다."
+
+msgctxt "tp_ChartType-mobile|compositesizeft"
+msgid "_Size of composite wedge"
+msgstr "복합 조각 크기(_S)"
+
+msgctxt "tp_ChartType-mobile|extended_tip|compositesize"
+msgid "Set the number of entries in an of-pie chart composite wedge."
+msgstr "원형 대 원형 차트의 복합 조각에 들어갈 항목 수를 설정합니다."
+
+msgctxt "tp_ChartGradients|lightwin"
+msgid "Light Variations"
+msgstr "밝은 변형"
+
+msgctxt "tp_ChartGradients|darkwin"
+msgid "Dark Variations"
+msgstr "어두운 변형"
+
+msgctxt "sidebarcolors|bordertype|tooltip_text"
+msgid "Allow to select a color palette to apply to current chart data series."
+msgstr "현재 차트 데이터 계열에 적용할 색 팔레트를 선택할 수 있습니다."
+
+msgctxt "sidebarcolors|cellbordertype-atkobject"
+msgid "Border Style"
+msgstr "테두리 스타일"
+
+msgctxt "sidebargradients|bordertype|tooltip_text"
+msgid "Allow to select a gradient palette to apply to current chart data series."
+msgstr "현재 차트 데이터 계열에 적용할 그라데이션 팔레트를 선택할 수 있습니다."
+
+msgctxt "sidebargradients|cellbordertype-atkobject"
+msgid "Border Style"
+msgstr "테두리 스타일"
+
+msgctxt "sidebartype|3dschemeft"
+msgid "3D _Scheme:"
+msgstr "3D 구성표(_S):"
+
+msgctxt "sidebartype|compositesizeft"
+msgid "_Size of composite wedge"
+msgstr "복합 조각 크기(_S)"
+
+msgctxt "sidebartype|cmb_chartType_label"
+msgid "_Chart Type"
+msgstr "차트 유형(_C)"
+
+msgctxt "tp_ChartType|extended_tip|subtype_iconview"
+msgid "Select a sub type of the basic chart type."
+msgstr "기본 차트 유형의 하위 유형을 선택합니다."
+
+msgctxt "tp_ChartType|3dschemeft"
+msgid "3D _Scheme:"
+msgstr "3D 구성표(_S):"
+
+msgctxt "tp_ChartType|extended_tip|compositesize"
+msgid "Set the number of entries in an of-pie chart composite wedge."
+msgstr "원형 대 원형 차트의 복합 조각에 들어갈 항목 수를 설정합니다."
+
+msgctxt "chartgradientpalettepopup|lightwin"
+msgid "Light Variations"
+msgstr "밝은 변형"
+
+msgctxt "chartgradientpalettepopup|darkwin"
+msgid "Dark Variations"
+msgstr "어두운 변형"

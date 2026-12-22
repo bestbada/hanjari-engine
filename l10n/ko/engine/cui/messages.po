@@ -9439,3 +9439,443 @@ msgstr "문서를 표시할 확대/축소 비율을 입력합니다. 상자에 �
 msgctxt "zoomdialog|extended_tip|ZoomDialog"
 msgid "Reduces or enlarges the screen display."
 msgstr "화면 표시를 축소하거나 확대합니다."
+
+msgctxt "RID_CUISTR_FILL_NONE"
+msgid "None"
+msgstr "없음"
+
+msgctxt "RID_CUISTR_FILL_USE_BACKGROUND"
+msgid "Use Background"
+msgstr "배경 사용"
+
+msgctxt "RID_CUISTR_PATTERN_OWN"
+msgid "Custom pattern"
+msgstr "사용자 지정 패턴"
+
+msgctxt "RID_CUISTR_PREVIEW_COLOR"
+msgid "Color: %1"
+msgstr "색상: %1"
+
+msgctxt "RID_CUISTR_PREVIEW_NAMED_COLOR"
+msgid "Color: %1 (%2)"
+msgstr "색상: %1 (%2)"
+
+msgctxt "RID_CUISTR_PREVIEW_PATTERN"
+msgid "Pattern: %1"
+msgstr "패턴: %1"
+
+msgctxt "RID_CUISTR_PREVIEW_GRADIENT"
+msgid "Gradient: %1"
+msgstr "그라데이션: %1"
+
+msgctxt "RID_CUISTR_PREVIEW_HATCH"
+msgid "Hatch: %1"
+msgstr "해칭: %1"
+
+msgctxt "RID_CUISTR_PREVIEW_IMAGE"
+msgid "Image: %1"
+msgstr "이미지: %1"
+
+msgctxt "RID_CUISTR_PREVIEW_USE_BACKGROUND"
+msgid "Slide background"
+msgstr "슬라이드 배경"
+
+msgctxt "RID_CUISTR_USES_MASTER_BACKGROUND"
+msgid "This slide uses the master slide background. Changes you make here are applied to this slide."
+msgstr "이 슬라이드는 슬라이드 마스터 배경을 사용합니다. 여기에서 변경한 내용은 이 슬라이드에 적용됩니다."
+
+msgctxt "RID_CUISTR_OWN_SLIDE_BACKGROUND"
+msgid "This slide has its own background. Select Use Master Slide Background to use the master slide background instead."
+msgstr "이 슬라이드에는 자체 배경이 있습니다. 슬라이드 마스터 배경을 대신 사용하려면 '슬라이드 마스터 배경 사용'을 선택하십시오."
+
+msgctxt "RID_CUISTR_NO_MASTER_BACKGROUND"
+msgid "This slide shows no background. Select Use Master Slide Background to show the master slide background."
+msgstr "이 슬라이드에는 배경이 표시되지 않습니다. 슬라이드 마스터 배경을 표시하려면 '슬라이드 마스터 배경 사용'을 선택하십시오."
+
+msgctxt "numberingoptionspage|fromdocument"
+msgid "From Document"
+msgstr "문서에서"
+
+msgctxt "numberingoptionspage|label4"
+msgid "Type:"
+msgstr "유형:"
+
+msgctxt "numberingoptionspage|extended_tip|numfmtlb"
+msgid "Select a numbering scheme or a bullet for the selected levels."
+msgstr "선택한 수준에 사용할 번호 매기기 체계나 글머리 기호를 선택합니다."
+
+msgctxt "numberingoptionspage|label2"
+msgid "List Format"
+msgstr "목록 서식"
+
+msgctxt "bulletandposition|fromdocument"
+msgid "From Document"
+msgstr "문서에서"
+
+msgctxt "hyperlinkmailpage|title_label"
+msgid "_Title:"
+msgstr "제목(_T):"
+
+msgctxt "hyperlinkmailpage|extended_tip|title"
+msgid "Enter a short description of where the hyperlink leads."
+msgstr "하이퍼링크가 연결되는 곳에 대한 간단한 설명을 입력합니다."
+
+msgctxt "picknumberingpage|extended_tip|pick_numbering_iconview"
+msgid "Click the numbering scheme that you want to use."
+msgstr "사용할 번호 매기기 체계를 클릭합니다."
+
+msgctxt "borderpage|framesel"
+msgid "Border selector"
+msgstr "테두리 선택기"
+
+msgctxt "borderpage|framesel"
+msgid "Use arrow keys to modify borders."
+msgstr "화살표 키로 테두리를 수정합니다."
+
+msgctxt "pickgraphicpage|extended_tip|pick_graphic_iconview"
+msgid "Click the graphics that you want to use as bullets."
+msgstr "글머리 기호로 사용할 그래픽을 클릭하십시오."
+
+msgctxt "pickgraphicpage|label_doc"
+msgid "Document Images"
+msgstr "문서 이미지"
+
+msgctxt "pickgraphicpage|extended_tip|pick_graphic_iconview_doc"
+msgid "Click one of the images that this document already uses as a bullet."
+msgstr "이 문서에서 이미 글머리 기호로 사용하는 이미지 중 하나를 클릭합니다."
+
+msgctxt "widgettestdialog|combo_box_disable-atkobject"
+msgid "Test Type"
+msgstr "테스트 유형"
+
+msgctxt "pickbulletpage|extended_tip|pick_bullet_iconview"
+msgid "Click the bullet style that you want to use."
+msgstr "사용할 글머리 기호 스타일을 클릭합니다."
+
+msgctxt "pickbulletpage|label_doc"
+msgid "Document Bullets"
+msgstr "문서 글머리 기호"
+
+msgctxt "pickbulletpage|extended_tip|pick_bullet_iconview_doc"
+msgid "Click one of the bullets that this document already uses."
+msgstr "이 문서에서 이미 사용하는 글머리 기호 중 하나를 클릭합니다."
+
+msgctxt "rotationtabpage|rot_angle_label"
+msgid "Rotation Angle"
+msgstr "회전각"
+
+msgctxt "cellalignment|extended_tip|checkAsianMode"
+msgid "Stacks Asian characters vertically in the selected cell(s). If the cell contains more than one line of text, the lines are converted to text columns that are arranged from right to left. Western characters in the converted text are rotated 90 degrees clockwise. Asian characters are not rotated."
+msgstr "선택한 셀에서 아시아 문자를 세로로 쌓습니다. 셀에 텍스트가 두 줄 이상 있으면 줄이 오른쪽에서 왼쪽으로 배열되는 텍스트 단으로 변환됩니다. 변환된 텍스트의 서양 문자는 시계 방향으로 90도 회전합니다. 아시아 문자는 회전하지 않습니다."
+
+msgctxt "cellalignment|dialcontrol"
+msgid "Text orientation"
+msgstr "텍스트 방향"
+
+msgctxt "colorfillpage|label21"
+msgid "Theme color:"
+msgstr "테마 색:"
+
+msgctxt "colorfillpage|iconview_colors-atkobject"
+msgid "Colors"
+msgstr "색상"
+
+msgctxt "colorfillpage|custompattern"
+msgid "Custom _pattern..."
+msgstr "사용자 지정 패턴(_P)..."
+
+msgctxt "colorfillpage|extended_tip|custompattern"
+msgid "Opens the pattern editor, where a pattern can be drawn and added to the list."
+msgstr "패턴 편집기를 엽니다. 여기에서 패턴을 그려 목록에 추가할 수 있습니다."
+
+msgctxt "colorfillpage|moreeffects"
+msgid "More effects..."
+msgstr "추가 효과..."
+
+msgctxt "colorfillpage|extended_tip|moreeffects"
+msgid "Opens a dialog to fill the area with a gradient, a hatch or an image."
+msgstr "그라데이션, 해칭 또는 이미지로 영역을 채우는 대화 상자를 엽니다."
+
+msgctxt "colorfillpage|custompalettelabel"
+msgid "Custom palette"
+msgstr "사용자 지정 팔레트"
+
+msgctxt "colorfillpage|custompalettehelp"
+msgid "Add the selected color here. To remove one, open Custom palette first."
+msgstr "선택한 색을 여기에 추가합니다. 색을 제거하려면 먼저 사용자 지정 팔레트를 여십시오."
+
+msgctxt "colorfillpage|add"
+msgid "_Add to Palette"
+msgstr "팔레트에 추가(_A)"
+
+msgctxt "colorfillpage|extended_tip|add"
+msgid "Adds the selected color to the custom palette."
+msgstr "선택한 색을 사용자 지정 팔레트에 추가합니다."
+
+msgctxt "colorfillpage|delete"
+msgid "Remove from Palette"
+msgstr "팔레트에서 제거"
+
+msgctxt "colorfillpage|extended_tip|delete"
+msgid "Deletes the selected element or elements without requiring confirmation."
+msgstr "선택한 요소를 삭제할 것인지 확인하지 않고 삭제합니다."
+
+msgctxt "colorfillpage|label20"
+msgid "Recent Colors"
+msgstr "최근 사용한 색상"
+
+msgctxt "colorfillpage|customcolor"
+msgid "_Custom color..."
+msgstr "사용자 지정 색(_C)..."
+
+msgctxt "colorfillpage|extended_tip|customcolor"
+msgid "Opens the Pick a Color dialog to define a color that is not in the palette."
+msgstr "팔레트에 없는 색을 정의할 수 있는 색 선택 대화 상자를 엽니다."
+
+msgctxt "colorfillpage|previewlabel"
+msgid "Preview"
+msgstr "미리 보기"
+
+msgctxt "colorfillpage|masterbackground"
+msgid "Use _Master Slide Background"
+msgstr "슬라이드 마스터 배경 사용(_M)"
+
+msgctxt "paraindentspacing|comboLB_LINEDIST"
+msgid "Line Spacing Type"
+msgstr "줄 간격 유형"
+
+msgctxt "paraindentspacing|spinED_LINEDISTPERCENT"
+msgid "Line Spacing Value"
+msgstr "줄 간격 값"
+
+msgctxt "paraindentspacing|spinED_LINEDISTMETRIC"
+msgid "Line Spacing Value"
+msgstr "줄 간격 값"
+
+msgctxt "paraindentspacing|spinED_BLANK"
+msgid "Line Spacing Value"
+msgstr "줄 간격 값"
+
+msgctxt "hyperlinkinternetpage|title_label"
+msgid "_Title:"
+msgstr "제목(_T):"
+
+msgctxt "hyperlinkinternetpage|extended_tip|title"
+msgid "Enter a short description of where the hyperlink leads."
+msgstr "하이퍼링크가 연결되는 곳에 대한 간단한 설명을 입력합니다."
+
+msgctxt "pickoutlinepage|extended_tip|pick_outline_iconview"
+msgid "Click the outline style that you want to use."
+msgstr "사용할 개요 스타일을 클릭합니다."
+
+msgctxt "numberingformatpage|currencylb-atkobject"
+msgid "Currency"
+msgstr "통화"
+
+msgctxt "numberingformatpage|preview-atkobject"
+msgid "Preview"
+msgstr "미리 보기"
+
+msgctxt "jsearchoptionsdialog|JSearchOptionsDialog"
+msgid "Searching in Japanese"
+msgstr "일본어로 검색"
+
+msgctxt "spellingdialog|undo"
+msgid "Undo"
+msgstr "실행취소"
+
+msgctxt "spellingdialog|extended_tip|sentence"
+msgid "Displays the sentence with the misspelled word highlighted. Edit the word or the sentence, or click one of the suggestions in the Suggestions list."
+msgstr "맞춤법이 틀린 단어를 강조 표시한 문장을 보여 줍니다. 단어나 문장을 편집하거나 제안 목록의 제안 중 하나를 클릭합니다."
+
+msgctxt "patterntabpage|patternlabel5"
+msgid "Foreground Color1:"
+msgstr "전경색1:"
+
+msgctxt "patterntabpage|previewlabel"
+msgid "Preview"
+msgstr "미리 보기"
+
+msgctxt "paratabspage|drawingareaWIN_TABLEFT-atkobject"
+msgid "Left tab preview"
+msgstr "왼쪽 탭 미리 보기"
+
+msgctxt "paratabspage|drawingareaWIN_TABRIGHT-atkobject"
+msgid "Right tab preview"
+msgstr "오른쪽 탭 미리 보기"
+
+msgctxt "paratabspage|drawingareaWIN_TABCENTER-atkobject"
+msgid "Center tab preview"
+msgstr "가운데 탭 미리 보기"
+
+msgctxt "paratabspage|drawingareaWIN_TABDECIMAL-atkobject"
+msgid "Decimal tab preview"
+msgstr "소수점 탭 미리 보기"
+
+msgctxt "thesaurus|langcb|accessible_name"
+msgid "Language"
+msgstr "언어"
+
+msgctxt "imagetabpage|tileofflb"
+msgid "Tiling Offset Type"
+msgstr "바둑판식 배열 오프셋 유형"
+
+msgctxt "imagetabpage|tileoffmtr"
+msgid "Tiling Offset Value"
+msgstr "바둑판식 배열 오프셋 값"
+
+msgctxt "imagetabpage|previewlabel"
+msgid "Preview"
+msgstr "미리 보기"
+
+msgctxt "linetabpage|menuitem1"
+msgid "No Symbol"
+msgstr "기호 없음"
+
+msgctxt "linetabpage|menuitem2"
+msgid "Automatic"
+msgstr "자동"
+
+msgctxt "linetabpage|menuitem3"
+msgid "From file..."
+msgstr "파일로부터..."
+
+msgctxt "linetabpage|menuitem4"
+msgid "Gallery"
+msgstr "갤러리"
+
+msgctxt "linetabpage|menuitem5"
+msgid "Symbols"
+msgstr "기호"
+
+msgctxt "calloutpage|linetypes-atkobject"
+msgid "Line types"
+msgstr "선 유형"
+
+msgctxt "areatabpage|tablelb-atkobject"
+msgid "Apply to"
+msgstr "적용 대상"
+
+msgctxt "textflowpage|spinOrphan-atkobject"
+msgid "No split at beginning of paragraph, lines"
+msgstr "단락 시작에서 나누지 않을 줄 수"
+
+msgctxt "textflowpage|spinWidow-atkobject"
+msgid "No split at end of paragraph, lines"
+msgstr "단락 끝에서 나누지 않을 줄 수"
+
+msgctxt "positionpage|opticalsizing"
+msgid "Auto"
+msgstr "자동"
+
+msgctxt "positionpage|opticalsizing"
+msgid "Enable optical font sizing based on font's point size for fonts that support it"
+msgstr "광학적 글꼴 크기 조정을 지원하는 글꼴에서 글꼴의 포인트 크기에 따라 조정합니다"
+
+msgctxt "positionpage|label25"
+msgid "Optical Font Sizing"
+msgstr "광학적 글꼴 크기 조정"
+
+msgctxt "dimensionlinestabpage|LB_UNIT-atkobject"
+msgid "Measurement unit"
+msgstr "측정 단위"
+
+msgctxt "hatchpage|previewlabel"
+msgid "Preview"
+msgstr "미리 보기"
+
+msgctxt "patternstylepage|stylelabel"
+msgid "Pattern _style:"
+msgstr "패턴 스타일(_S):"
+
+msgctxt "patternstylepage|extended_tip|style"
+msgid "Select a pattern to fill the area with."
+msgstr "영역을 채울 패턴을 선택합니다."
+
+msgctxt "effectspage|extended_tip|shadowcb"
+msgid "Adds a drop shadow to the selected characters."
+msgstr "선택한 문자에 그림자를 추가합니다."
+
+msgctxt "charnamepage|preview-atkobject"
+msgid "Font preview"
+msgstr "글꼴 미리 보기"
+
+msgctxt "dbregisterpage|removeembedded"
+msgid "_Remove Embedded Database"
+msgstr "포함된 데이터베이스 제거(_R)"
+
+msgctxt "extended_tip|removeembedded"
+msgid "Removes the database embedded in the current document from that document."
+msgstr "현재 문서에 포함된 데이터베이스를 문서에서 제거합니다."
+
+msgctxt "patternstylepopup|patterns-atkobject"
+msgid "Pattern Style"
+msgstr "패턴 스타일"
+
+msgctxt "hyperlinkdocpage|title_label"
+msgid "_Title:"
+msgstr "제목(_T):"
+
+msgctxt "hyperlinkdocpage|extended_tip|title"
+msgid "Enter a short description of where the hyperlink leads."
+msgstr "하이퍼링크가 연결되는 곳에 대한 간단한 설명을 입력합니다."
+
+msgctxt "hyperlinknewdocpage|title_label"
+msgid "_Title:"
+msgstr "제목(_T):"
+
+msgctxt "hyperlinknewdocpage|extended_tip|title"
+msgid "Enter a short description of where the hyperlink leads."
+msgstr "하이퍼링크가 연결되는 곳에 대한 간단한 설명을 입력합니다."
+
+msgctxt "pageformatpage|drawingareaPageDirection-atkobject"
+msgid "Page Direction"
+msgstr "페이지 방향"
+
+msgctxt "pageformatpage|checkResizeAllPages"
+msgid "Resize all pages"
+msgstr "모든 페이지 크기 조정"
+
+msgctxt "patterndialog|PatternDialog"
+msgid "Pattern"
+msgstr "패턴"
+
+msgctxt "possizetabpage|size_label"
+msgid "Size"
+msgstr "크기"
+
+msgctxt "filleffectsdialog|FillEffectsDialog"
+msgid "Fill Effects"
+msgstr "채우기 효과"
+
+msgctxt "filleffectsdialog|gradient"
+msgid "Gradient"
+msgstr "그라디언트"
+
+msgctxt "filleffectsdialog|hatch"
+msgid "Hatch"
+msgstr "교차 무늬"
+
+msgctxt "filleffectsdialog|bitmap"
+msgid "Image"
+msgstr "이미지"
+
+msgctxt "filleffectsdialog|extended_tip|FillEffectsDialog"
+msgid "Fills the area with a gradient, a hatch or an image."
+msgstr "그라데이션, 해칭 또는 이미지로 영역을 채웁니다."
+
+msgctxt "stock"
+msgid "Close"
+msgstr "닫기"
+
+msgctxt "comment|previous-atkobject"
+msgid "Previous Change"
+msgstr "이전 변경 사항"
+
+msgctxt "comment|next-atkobject"
+msgid "Next Change"
+msgstr "다음 변경 사항"
+
+msgctxt "gradientpage|previewlabel"
+msgid "Preview"
+msgstr "미리 보기"

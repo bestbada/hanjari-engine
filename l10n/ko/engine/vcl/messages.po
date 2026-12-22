@@ -2058,3 +2058,19 @@ msgstr "각 용지에 인쇄할 페이지의 배치를 변경합니다. 미리 �
 msgctxt "printdialog|layoutexpander"
 msgid "Pages per Sheet"
 msgstr "용지당 페이지 수"
+
+msgctxt "STR_REMOTE_CLIPBOARD_RECEIVED_KB"
+msgid "%1 KB received"
+msgstr "%1KB 받음"
+
+msgctxt "STR_REMOTE_CLIPBOARD_RECEIVED_MB"
+msgid "%1 MB received"
+msgstr "%1MB 받음"
+
+msgctxt "remoteclipboardprogress|RemoteClipboardProgressDialog"
+msgid "Downloading Clipboard Content"
+msgstr "클립보드 내용 다운로드 중"
+
+msgctxt "remoteclipboardprogress|description"
+msgid "The clipboard was copied in Collabora Office for Web. Its full content is being downloaded from that server. Cancelling the download pastes the reduced copy that is already on the clipboard."
+msgstr "Collabora Office for Web에서 클립보드를 복사했습니다. 전체 내용을 해당 서버에서 다운로드하는 중입니다. 다운로드를 취소하면 이미 클립보드에 있는 축소된 사본이 붙여넣어집니다."

@@ -11402,3 +11402,411 @@ msgstr "겹침 허용"
 msgctxt "wrappage|extended_tip|WrapPage"
 msgid "Specify the way you want text to wrap around an object."
 msgstr "개체 주위에 텍스트를 배치할 방식을 지정합니다."
+
+msgctxt "STR_COLUMN_ICONVIEW_ITEM0"
+msgid "1 column"
+msgstr "1단"
+
+msgctxt "STR_COLUMN_ICONVIEW_ITEM1"
+msgid "2 columns with equal size"
+msgstr "같은 너비로 2단"
+
+msgctxt "STR_COLUMN_ICONVIEW_ITEM2"
+msgid "3 columns with equal size"
+msgstr "같은 너비로 3단"
+
+msgctxt "STR_COLUMN_ICONVIEW_ITEM3"
+msgid "2 columns with different size (left > right)"
+msgstr "다른 너비로 2단(왼쪽>오른쪽)"
+
+msgctxt "STR_COLUMN_ICONVIEW_ITEM4"
+msgid "2 columns with different size (left < right)"
+msgstr "다른 너비로 2단(왼쪽<오른쪽)"
+
+msgctxt "STR_TABSTYLE_CATALOG_COLORFUL_GRID"
+msgid "Colorful Grid"
+msgstr "색상형 눈금"
+
+msgctxt "STR_TABSTYLE_CATALOG_COLORFUL_LIST"
+msgid "Colorful List"
+msgstr "색상형 목록"
+
+msgctxt "STR_TABSTYLE_CATALOG_COLORFUL_SHADING"
+msgid "Colorful Shading"
+msgstr "색상형 음영"
+
+msgctxt "STR_TABSTYLE_CATALOG_DARK_LIST"
+msgid "Dark List"
+msgstr "어두운 목록"
+
+msgctxt "STR_TABSTYLE_CATALOG_GRID_TABLE"
+msgid "Grid Table"
+msgstr "눈금 표"
+
+msgctxt "STR_TABSTYLE_CATALOG_GRID_TABLE_LIGHT"
+msgid "Grid Table Light"
+msgstr "밝은 눈금 표"
+
+msgctxt "STR_TABSTYLE_CATALOG_LIGHT_GRID"
+msgid "Light Grid"
+msgstr "밝은 눈금"
+
+msgctxt "STR_TABSTYLE_CATALOG_LIGHT_LIST"
+msgid "Light List"
+msgstr "밝은 목록"
+
+msgctxt "STR_TABSTYLE_CATALOG_LIGHT_SHADING"
+msgid "Light Shading"
+msgstr "밝은 음영"
+
+msgctxt "STR_TABSTYLE_CATALOG_LIST_TABLE"
+msgid "List Table"
+msgstr "목록 표"
+
+msgctxt "STR_TABSTYLE_CATALOG_MEDIUM_GRID"
+msgid "Medium Grid"
+msgstr "중간 눈금"
+
+msgctxt "STR_TABSTYLE_CATALOG_MEDIUM_LIST"
+msgid "Medium List"
+msgstr "중간 목록"
+
+msgctxt "STR_TABSTYLE_CATALOG_MEDIUM_SHADING"
+msgid "Medium Shading"
+msgstr "중간 음영"
+
+msgctxt "STR_TABSTYLE_CATALOG_NORMAL_TABLE"
+msgid "Normal Table"
+msgstr "표준 표"
+
+msgctxt "STR_TABSTYLE_CATALOG_PLAIN_TABLE"
+msgid "Plain Table"
+msgstr "일반 표"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_3D_EFFECTS"
+msgid "Table 3D effects"
+msgstr "표 3D 효과"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_CLASSIC"
+msgid "Table Classic"
+msgstr "표 클래식"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_COLORFUL"
+msgid "Table Colorful"
+msgstr "표 색상형"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_COLUMNS"
+msgid "Table Columns"
+msgstr "표 열"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_CONTEMPORARY"
+msgid "Table Contemporary"
+msgstr "표 현대형"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_ELEGANT"
+msgid "Table Elegant"
+msgstr "표 우아한 스타일"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_GRID"
+msgid "Table Grid"
+msgstr "표 눈금"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_LIST"
+msgid "Table List"
+msgstr "표 목록"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_PROFESSIONAL"
+msgid "Table Professional"
+msgstr "표 전문가형"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_SIMPLE"
+msgid "Table Simple"
+msgstr "표 단순형"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_SUBTLE"
+msgid "Table Subtle"
+msgstr "표 은은한 스타일"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_THEME"
+msgid "Table Theme"
+msgstr "표 테마"
+
+msgctxt "STR_TABSTYLE_CATALOG_TABLE_WEB"
+msgid "Table Web"
+msgstr "표 웹"
+
+msgctxt "STR_TABSTYLE_CATALOG_VARIANT_LIGHT"
+msgid "Light"
+msgstr "얇게"
+
+msgctxt "STR_TABSTYLE_CATALOG_VARIANT_DARK"
+msgid "Dark"
+msgstr "어두움"
+
+msgctxt "STR_TABSTYLE_CATALOG_VARIANT_COLORFUL"
+msgid "Colorful"
+msgstr "화려한"
+
+msgctxt "STR_TABSTYLE_CATALOG_ACCENT"
+msgid "Accent %1"
+msgstr "강조색 %1"
+
+msgctxt "STR_TABSTYLE_CATALOG_NAME"
+msgid "%FAMILY %NUMBER %VARIANT %ACCENT"
+msgstr "%FAMILY %NUMBER %VARIANT %ACCENT"
+
+msgctxt "STR_TABSTYLE_GROUP_USED"
+msgid "In This Document"
+msgstr "이 문서에서 사용"
+
+msgctxt "STR_TABSTYLE_GROUP_CUSTOM"
+msgid "Custom"
+msgstr "사용자 정의"
+
+msgctxt "STR_TABSTYLE_GROUP_PLAIN"
+msgid "Plain Tables"
+msgstr "일반 표"
+
+msgctxt "STR_TABSTYLE_GROUP_GRID"
+msgid "Grid Tables"
+msgstr "눈금 표"
+
+msgctxt "STR_TABSTYLE_GROUP_LIST"
+msgid "List Tables"
+msgstr "목록 표"
+
+msgctxt "STR_SWTRANSLATE_ERROR"
+msgid "Error translating document."
+msgstr "문서를 번역하는 중 오류가 발생했습니다."
+
+msgctxt "STR_COLUMN_WIDTH_LABEL"
+msgid "Width %1"
+msgstr "너비 %1"
+
+msgctxt "STR_COLUMN_SPACING_LABEL"
+msgid "Spacing %1-%2"
+msgstr "간격 %1-%2"
+
+msgctxt "STR_RENAMETABLE_UNDO"
+msgid "Rename table"
+msgstr "표 이름 바꾸기"
+
+msgctxt "STR_UNDO_TABLE_STYLE"
+msgid "Apply Table Style"
+msgstr "표 스타일 적용"
+
+msgctxt "STR_UNDO_SECURITY_LABEL"
+msgid "Change security label"
+msgstr "보안 레이블 변경"
+
+msgctxt "STR_UNDO_WATERMARK"
+msgid "Change watermark"
+msgstr "워터마크 변경"
+
+msgctxt "STR_ERR_GLOS_NET_PATH_ACCESS"
+msgid "Access to network paths denied. Please check with Windows Explorer if authentication is required to access."
+msgstr "네트워크 경로에 대한 접근이 거부되었습니다. 접근하는 데 인증이 필요한지 Windows 탐색기에서 확인하십시오."
+
+msgctxt "STR_QUICKFIND_COMMENT"
+msgid "Comment:"
+msgstr "코멘트:"
+
+msgctxt "STR_QUICKFIND_COMMENT_BY"
+msgid "Comment by %1:"
+msgstr "%1의 코멘트:"
+
+msgctxt "footnotesendnotestabpage|ftnnumviewbox-atkobject"
+msgid "Numbering"
+msgstr "번호 매기기"
+
+msgctxt "footnotesendnotestabpage|endnumviewbox-atkobject"
+msgid "Numbering"
+msgstr "번호 매기기"
+
+msgctxt "tocindexpage|extended_tip|addstylescb"
+msgid "Includes the paragraph styles that you specify in the Assign Styles dialog as index entries. To select the paragraph styles that you want to include in the index, click the Assign styles button."
+msgstr "스타일 지정 대화 상자에서 지정한 단락 스타일을 색인 항목으로 포함합니다. 색인에 포함할 단락 스타일을 선택하려면 스타일 지정 단추를 클릭합니다."
+
+msgctxt "columnpage|back-atkobject"
+msgid "Previous Column"
+msgstr "이전 열"
+
+msgctxt "columnpage|next-atkobject"
+msgid "Next Column"
+msgstr "다음 열"
+
+msgctxt "columnpage|columnlinecolorft"
+msgid "_Color:"
+msgstr "색상(_C):"
+
+msgctxt "columnpage|extended_tip|column-iconview"
+msgid "Enter the number of columns that you want in the page, frame, or section."
+msgstr "페이지, 프레임 또는 구역에 원하는 열 수를 입력합니다."
+
+msgctxt "tocentriespage|typeft"
+msgid "_Type"
+msgstr "유형(_T)"
+
+msgctxt "tocentriespage|structure_label"
+msgid "_Structure"
+msgstr "구조(_S)"
+
+msgctxt "tocentriespage|characterstyleft"
+msgid "Character style:"
+msgstr "문자 스타일:"
+
+msgctxt "tocentriespage|authfield-atkobject"
+msgid "Authority field"
+msgstr "인용 근거 필드"
+
+msgctxt "tocentriespage|tabstop|tooltip_text"
+msgid "Inserts a tab stop. To add leader dots, select a character in the Fill character box."
+msgstr "탭 위치를 삽입합니다. 채움선 점을 추가하려면 채울 문자 상자에서 문자를 선택합니다."
+
+msgctxt "tocentriespage|chapterinfo|tooltip_text"
+msgid "Insert to include heading number or contents. Select inserted icon to choose what information to display."
+msgstr "삽입하면 제목 번호 또는 내용이 포함됩니다. 삽입한 아이콘을 선택하여 표시할 정보를 고릅니다."
+
+msgctxt "tocentriespage|pageno|tooltip_text"
+msgid "Inserts the page number of the entry."
+msgstr "항목의 페이지 번호를 삽입합니다."
+
+msgctxt "tocentriespage|hyperlink|tooltip_text"
+msgid "Creates a hyperlink for the part of the entry enclosed by the opening and closing hyperlink tags."
+msgstr "하이퍼링크 시작 태그와 끝 태그로 둘러싼 항목 부분에 하이퍼링크를 만듭니다."
+
+msgctxt "tocentriespage|extended_tip|reltostyle"
+msgid "Positions the tab stop relative to the \"before the text\" indent  value defined in the paragraph style selected on the Styles tab. Otherwise the tab stop is positioned relative to the text area's left margin."
+msgstr "스타일 탭에서 선택한 단락 스타일에 정의된 \"텍스트 앞\" 들여쓰기 값을 기준으로 탭 위치를 정합니다. 그렇지 않으면 텍스트 영역의 왼쪽 여백을 기준으로 탭 위치를 정합니다."
+
+msgctxt "spellmenu|add"
+msgid "Add to _Dictionary (standard.dic)"
+msgstr "사전에 추가(_D) (standard.dic)"
+
+msgctxt "tablecolumnpage|extended_tip|back"
+msgid "Displays the table columns before the current column."
+msgstr "현재 열 앞의 표 열을 표시합니다."
+
+msgctxt "tablecolumnpage|extended_tip|next"
+msgid "Displays the table columns after the current column."
+msgstr "현재 열 뒤의 표 열을 표시합니다."
+
+msgctxt "outlinenumberingpage|preview-atkobject"
+msgid "Header preview"
+msgstr "머리글 미리 보기"
+
+msgctxt "conditionpage|filterft"
+msgid "Style _Group"
+msgstr "스타일 그룹(_G)"
+
+msgctxt "dropcapspage|drawingareaWN_EXAMPLE-atkobject"
+msgid "Example"
+msgstr "예제"
+
+msgctxt "mastercontextmenu|STR_RELINK"
+msgid "Link to moved file"
+msgstr "이동한 파일에 링크"
+
+msgctxt "compareoptionsdialog|CompareOptionsDialog"
+msgid "Comparison Options"
+msgstr "비교 옵션"
+
+msgctxt "compareoptionsdialog|tables"
+msgid "_Tables"
+msgstr "표(_T)"
+
+msgctxt "compareoptionsdialog|extended_tip|tables"
+msgid "Reports changes to the text of tables. When unchecked, a table is taken as unchanged."
+msgstr "표 텍스트의 변경 내용을 보고합니다. 선택을 해제하면 표는 변경되지 않은 것으로 간주합니다."
+
+msgctxt "compareoptionsdialog|textframes"
+msgid "Text _frames"
+msgstr "텍스트 프레임(_F)"
+
+msgctxt "compareoptionsdialog|extended_tip|textframes"
+msgid "Reports changes to the text inside text frames."
+msgstr "텍스트 프레임 안 텍스트의 변경 내용을 보고합니다."
+
+msgctxt "compareoptionsdialog|headersfooters"
+msgid "_Headers and footers"
+msgstr "머리글 및 꼬리말(_H)"
+
+msgctxt "compareoptionsdialog|extended_tip|headersfooters"
+msgid "Reports changes to the text of headers and footers."
+msgstr "머리글과 꼬리말 텍스트의 변경 내용을 보고합니다."
+
+msgctxt "compareoptionsdialog|footnotesendnotes"
+msgid "Footnotes and _endnotes"
+msgstr "각주 및 미주(_E)"
+
+msgctxt "compareoptionsdialog|extended_tip|footnotesendnotes"
+msgid "Reports changes to the text of footnotes and endnotes."
+msgstr "각주와 미주 텍스트의 변경 내용을 보고합니다."
+
+msgctxt "compareoptionsdialog|formatting"
+msgid "F_ormatting"
+msgstr "서식(_O)"
+
+msgctxt "compareoptionsdialog|extended_tip|formatting"
+msgid "Reports paragraphs with the same text but different character or paragraph formatting."
+msgstr "텍스트는 같지만 문자 또는 단락 서식이 다른 단락을 보고합니다."
+
+msgctxt "compareoptionsdialog|label1"
+msgid "Besides the main text, compare"
+msgstr "본문 외에 비교할 항목"
+
+msgctxt "compareoptionsdialog|movedtext"
+msgid "_Moved text"
+msgstr "이동한 텍스트(_M)"
+
+msgctxt "compareoptionsdialog|extended_tip|movedtext"
+msgid "Marks text that was deleted in one place and inserted in another place as moved."
+msgstr "한 곳에서 삭제되고 다른 곳에 삽입된 텍스트를 이동한 것으로 표시합니다."
+
+msgctxt "compareoptionsdialog|label3"
+msgid "Detect"
+msgstr "감지"
+
+msgctxt "compareoptionsdialog|authorlabel"
+msgid "_Name:"
+msgstr "이름(_N):"
+
+msgctxt "compareoptionsdialog|author"
+msgid "From the document or your user name"
+msgstr "문서 또는 내 사용자 이름에서 가져오기"
+
+msgctxt "compareoptionsdialog|extended_tip|author"
+msgid "Shows this name as the author of the changes that the comparison finds."
+msgstr "비교에서 찾은 변경 내용의 작성자로 이 이름을 표시합니다."
+
+msgctxt "compareoptionsdialog|label2"
+msgid "Author of the changes"
+msgstr "변경 내용 작성자"
+
+msgctxt "compareoptionsdialog|extended_tip|CompareOptionsDialog"
+msgid "Selects which kinds of content Compare Documents reports changes in."
+msgstr "문서 비교에서 어떤 종류의 내용에 대한 변경을 보고할지 선택합니다."
+
+msgctxt "tokenwidget|left|tooltip_text"
+msgid "Scroll left"
+msgstr "왼쪽으로 이동"
+
+msgctxt "tokenwidget|right|tooltip_text"
+msgid "Scroll right"
+msgstr "오른쪽으로 이동"
+
+msgctxt "textgridpage|extended_tip|checkCB_RUBYBELOW"
+msgid "Displays Ruby text on the other side of the base text."
+msgstr "기준 텍스트의 반대쪽에 루비 텍스트를 표시합니다."
+
+msgctxt "inputfielddialog|text"
+msgid "Field value"
+msgstr "필드값"
+
+msgctxt "bulletsandnumbering|setdefault"
+msgid "Set as My _Default"
+msgstr "내 기본값으로 설정(_D)"
+
+msgctxt "bulletsandnumbering|setdefault|tooltip_text"
+msgid "Save the current bullet and numbering style as your personal default for new lists."
+msgstr "현재 글머리 기호 및 번호 매기기 스타일을 새 목록의 개인 기본값으로 저장합니다."
