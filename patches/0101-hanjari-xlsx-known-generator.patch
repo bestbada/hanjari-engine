@@ -1,0 +1,15 @@
+diff --git a/engine/sc/source/filter/oox/workbookhelper.cxx b/engine/sc/source/filter/oox/workbookhelper.cxx
+index 81060ae..5d8c106 100644
+--- a/engine/sc/source/filter/oox/workbookhelper.cxx
++++ b/engine/sc/source/filter/oox/workbookhelper.cxx
+@@ -569,7 +569,9 @@ void WorkbookGlobals::initialize()
+         aCalcConfig.SetStringRefSyntax( formula::FormulaGrammar::CONV_XL_A1 ) ;
+         mpDoc->SetCalcConfig(aCalcConfig);
+     }
+-    else if (aGenerator.startsWithIgnoreAsciiCase("LibreOffice") || aGenerator.startsWithIgnoreAsciiCase("Collabora"))
++    // 한자리: 제품 이름을 바꿔 이 앱이 저장한 파일은 "한자리/..."로 시작한다. 뒤에 늘 붙는 LibreOffice_project/로도 알아본다
++    else if (aGenerator.startsWithIgnoreAsciiCase("LibreOffice") || aGenerator.startsWithIgnoreAsciiCase("Collabora")
++             || aGenerator.indexOf("LibreOffice_project/") >= 0)
+     {
+         mbGeneratorKnownGood = true;
+     }

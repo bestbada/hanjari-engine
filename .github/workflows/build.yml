@@ -120,6 +120,9 @@ jobs:
           # 맞춤법 사전은 en-US·ko만 넣는다(상류는 de·en·es·fr·pt-BR이고 ko가 없다). en_GB·en_ZA는 LGPL이라 뺀다. 바뀌지 않으면 멈춘다.
           sed -i "s|includes = \['dictionaries/dict-de/\*\*'.*\]|includes = ['dictionaries/dict-en/en_US.*', 'dictionaries/dict-en/hyph_en_US.dic', 'dictionaries/dict-ko/**']|" android/lib/build.gradle
           grep -n "dictionaries/dict-ko/" android/lib/build.gradle
+          # 엔진이 멈추는 오류 창의 제목에 쓰인다
+          sed -i 's/ProductKey=Collabora Office /ProductKey=한자리 /' android/lib/build.gradle
+          grep -n 'ProductKey=한자리' android/lib/build.gradle
           ./autogen.sh 2>&1 | tail -20
           ./configure --enable-androidapp --disable-branding \
             --with-app-name=한자리 --with-vendor=Hanjari \
