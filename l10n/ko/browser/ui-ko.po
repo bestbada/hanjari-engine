@@ -9855,3 +9855,327 @@ msgstr "분산형 차트"
 #. 한자리 패치 0019·0021·0022에서 쓰는 글귀
 msgid "Finish"
 msgstr "끝내기"
+
+#. CreateContext.ts
+msgid "Tap or click where the next point goes, or on the first point to close the shape. Drag to bend the curve."
+msgstr "다음 점을 놓을 곳을 누르거나, 첫 점을 눌러 도형을 닫으십시오. 끌면 곡선이 휘어집니다."
+
+#. CreateContext.ts
+msgid "Tap or click where the next point goes, or on the first point to close the shape."
+msgstr "다음 점을 놓을 곳을 누르거나, 첫 점을 눌러 도형을 닫으십시오."
+
+#. ShapeLockCalloutSection.tsx
+msgid "%1 s"
+msgstr "%1초"
+
+#. ShapeLockCalloutSection.tsx
+msgid "wants to edit"
+msgstr "편집을 요청합니다"
+
+#. ShapeLockCalloutSection.tsx
+msgid "You took over. Made a mistake?"
+msgstr "편집을 넘겨받았습니다. 잘못 누르셨습니까?"
+
+#. ShapeLockLabelSection.tsx
+msgid "Take over"
+msgstr "넘겨받기"
+
+#. ShapeLockLabelSection.tsx
+msgid "is active"
+msgstr "활동 중"
+
+#. ShapeLockLabelSection.tsx
+msgid "%1 made changes."
+msgstr "%1 님이 변경했습니다."
+
+#. ShapeLockLabelSection.tsx
+msgid "is editing"
+msgstr "편집 중"
+
+#. ShapeLockLabelSection.tsx
+msgid "%1 needs to approve. After %2 seconds you can edit automatically."
+msgstr "%1 님의 승인이 필요합니다. %2초가 지나면 자동으로 편집할 수 있습니다."
+
+#. ShapeLockLabelSection.tsx
+msgid "%1 rejected your request."
+msgstr "%1 님이 요청을 거부했습니다."
+
+#. ShapeLockLabelSection.tsx
+msgid "%1 is active. Use Take over in the label."
+msgstr "%1 님이 활동 중입니다. 이름표의 넘겨받기를 사용하십시오."
+
+#. ShapeLockLabelSection.tsx
+msgid "%1 started typing again, so nothing changes."
+msgstr "%1 님이 다시 입력하기 시작해 그대로 유지됩니다."
+
+#. ShapeLockLabelSection.tsx
+msgid "%1 has taken over editing. Your changes were saved."
+msgstr "%1 님이 편집을 넘겨받았습니다. 변경 내용은 저장되었습니다."
+
+#. ShapeLockLabelSection.tsx
+msgid "You can't edit right now, %1 is actively editing."
+msgstr "지금은 편집할 수 없습니다. %1 님이 편집하고 있습니다."
+
+#. ShapeLockLabelSection.tsx
+msgid "is inactive"
+msgstr "활동 없음"
+
+#. ShapeLockLabelSection.tsx
+msgid "Take over in %1 s"
+msgstr "%1초 후 넘겨받기"
+
+#. TextEditButtonSection.tsx
+msgid "Edit Text"
+msgstr "텍스트 편집"
+
+#. VectorFormControlLayer.tsx
+msgid "Insert Image..."
+msgstr "이미지 삽입..."
+
+#. VectorFormControlRenderer.tsx
+msgid "of"
+msgstr "/"
+
+#. VectorFormControlRenderer.tsx
+msgid "Browse..."
+msgstr "찾아보기..."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Loading the slide..."
+msgstr "슬라이드를 불러오는 중..."
+
+#. Control.SlideLinkCompare.tsx
+msgid "{0} changes have no decision yet. Decide them before you apply."
+msgstr "아직 결정하지 않은 변경 내용이 {0}개 있습니다. 적용하기 전에 결정하십시오."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Compare presentations"
+msgstr "프레젠테이션 비교"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slides with changes"
+msgstr "변경된 슬라이드"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0} as the source holds it now"
+msgstr "현재 원본의 슬라이드 {0}"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Source: {0}"
+msgstr "원본: {0}"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0} of this presentation"
+msgstr "이 프레젠테이션의 슬라이드 {0}"
+
+#. Control.SlideLinkCompare.tsx
+msgid "1 change is no longer there to compare."
+msgstr "변경 내용 1개는 더 이상 비교할 수 없습니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Stay"
+msgstr "머무르기"
+
+#. Control.SlideLinkCompare.tsx
+msgid "The picture of the source slide is not available."
+msgstr "원본 슬라이드의 그림을 사용할 수 없습니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0}, will be removed"
+msgstr "슬라이드 {0}, 제거 예정"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0}, will be updated"
+msgstr "슬라이드 {0}, 업데이트 예정"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0} of {1}."
+msgstr "슬라이드 {0}/{1}."
+
+#. Control.SlideLinkCompare.tsx
+msgid "changed {0}"
+msgstr "{0} 변경됨"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0} was changed again. Decide again."
+msgstr "슬라이드 {0}이(가) 다시 변경되었습니다. 다시 결정하십시오."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0}, no longer in the source, not decided"
+msgstr "슬라이드 {0}, 원본에 더 이상 없음, 결정 안 함"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Leave without applying?"
+msgstr "적용하지 않고 나가시겠습니까?"
+
+#. Control.SlideLinkCompare.tsx
+msgid "The decisions for {0} slides will be dropped, and no slide is updated."
+msgstr "슬라이드 {0}개에 대한 결정이 취소되고 슬라이드는 업데이트되지 않습니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Loading the source slide..."
+msgstr "원본 슬라이드를 불러오는 중..."
+
+#. Control.SlideLinkCompare.tsx
+msgid "1 change has no decision yet. Decide it before you apply."
+msgstr "아직 결정하지 않은 변경 내용이 1개 있습니다. 적용하기 전에 결정하십시오."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Change {0} of {1}"
+msgstr "변경 내용 {0}/{1}"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0} will be updated from the source."
+msgstr "슬라이드 {0}을(를) 원본에서 업데이트합니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0}, will be kept"
+msgstr "슬라이드 {0}, 유지 예정"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Apply is available once every change has a decision."
+msgstr "모든 변경 내용을 결정하면 적용할 수 있습니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "{0} more slides will be updated."
+msgstr "슬라이드 {0}개가 더 업데이트됩니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Leave"
+msgstr "나가기"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0} will be kept as it is here."
+msgstr "슬라이드 {0}을(를) 여기 있는 그대로 유지합니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Comparing"
+msgstr "비교 중"
+
+#. Control.SlideLinkCompare.tsx
+msgid "{0} no longer holds this slide. An update removes it from this presentation."
+msgstr "{0}에 이 슬라이드가 더 이상 없습니다. 업데이트하면 이 프레젠테이션에서 제거됩니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "{0} changes are no longer there to compare."
+msgstr "변경 내용 {0}개는 더 이상 비교할 수 없습니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "The decision for 1 slide will be dropped, and no slide is updated."
+msgstr "슬라이드 1개에 대한 결정이 취소되고 슬라이드는 업데이트되지 않습니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Keep mine"
+msgstr "내 것 유지"
+
+#. Control.SlideLinkCompare.tsx
+msgid "{0} decided, {1} left."
+msgstr "{0}개 결정함, {1}개 남음."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Every slide has a decision already."
+msgstr "모든 슬라이드를 이미 결정했습니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "1 more slide will be updated."
+msgstr "슬라이드 1개가 더 업데이트됩니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0} will be removed."
+msgstr "슬라이드 {0}을(를) 제거합니다."
+
+#. Control.SlideLinkCompare.tsx
+msgid "This presentation"
+msgstr "이 프레젠테이션"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Slide {0}, changed here, not decided"
+msgstr "슬라이드 {0}, 여기서 변경됨, 결정 안 함"
+
+#. Control.SlideLinkCompare.tsx
+msgid "Decision for this slide"
+msgstr "이 슬라이드에 대한 결정"
+
+#. LinkedChapters.tsx
+msgid "Link to {0}"
+msgstr "{0}에 링크"
+
+#. LinkedChapters.tsx
+msgid "The file moved to {0}. Read it there."
+msgstr "파일이 {0}(으)로 이동되었습니다. 그곳에서 읽으십시오."
+
+#. LinkedChapters.tsx
+msgid "The file changed. Update the chapter."
+msgstr "파일이 변경되었습니다. 장을 업데이트하십시오."
+
+#. LinkedChapters.tsx
+msgid "Moved to {0}"
+msgstr "{0}(으)로 이동됨"
+
+#. LinkedChapters.tsx
+msgid "The file moved. Update the chapter."
+msgstr "파일이 이동되었습니다. 장을 업데이트하십시오."
+
+#. SlideLinks.ts
+msgid "Slides {0} were changed in this presentation and {1} no longer holds them. The update removes them."
+msgstr "슬라이드 {0}은(는) 이 프레젠테이션에서 변경되었고 {1}에는 더 이상 없습니다. 업데이트하면 제거됩니다."
+
+#. SlideLinks.ts
+msgid "{0} linked presentations will hold the slides and sections that their source files hold now."
+msgstr "링크된 프레젠테이션 {0}개에는 현재 원본 파일에 있는 슬라이드와 구역이 담깁니다."
+
+#. SlideLinks.ts
+msgid "Slide {0} was not updated, because the source holds no slide for it."
+msgstr "원본에 해당하는 슬라이드가 없어 슬라이드 {0}을(를) 업데이트하지 않았습니다."
+
+#. SlideLinks.ts
+msgid "The section will hold the slides that its section in {0} holds now."
+msgstr "구역에는 현재 {0}의 해당 구역에 있는 슬라이드가 담깁니다."
+
+#. SlideLinks.ts
+msgid "Slides that were changed in this presentation differ from {0}. The update replaces them, and the changes made here will be lost."
+msgstr "이 프레젠테이션에서 변경한 슬라이드가 {0}과(와) 다릅니다. 업데이트하면 원본으로 바뀌고 여기서 변경한 내용은 사라집니다."
+
+#. SlideLinks.ts
+msgid "The slides changed while you compared. Check the decisions and apply again."
+msgstr "비교하는 동안 슬라이드가 변경되었습니다. 결정을 확인하고 다시 적용하십시오."
+
+#. SlideLinks.ts
+msgid "{0} linked sections will hold the slides that their sections in the source files hold now."
+msgstr "링크된 구역 {0}개에는 현재 원본 파일의 해당 구역에 있는 슬라이드가 담깁니다."
+
+#. SlideLinks.ts
+msgid "The linked presentation will hold the slides and sections that {0} holds now."
+msgstr "링크된 프레젠테이션에는 현재 {0}에 있는 슬라이드와 구역이 담깁니다."
+
+#. SlideLinks.ts
+msgid "Slides without a link of their own are replaced as well, and the changes made to them in this presentation will be lost."
+msgstr "자체 링크가 없는 슬라이드도 바뀌며, 이 프레젠테이션에서 해당 슬라이드에 적용한 변경 내용은 사라집니다."
+
+#. SlideLinks.ts
+msgid "Slide {0} was changed in this presentation and differs from {1}. The update replaces it, and the change made here will be lost."
+msgstr "슬라이드 {0}은(는) 이 프레젠테이션에서 변경되어 {1}과(와) 다릅니다. 업데이트하면 원본으로 바뀌고 여기서 변경한 내용은 사라집니다."
+
+#. SlideLinks.ts
+msgid "Slide {0} was changed in this presentation and {1} no longer holds it. The update removes it."
+msgstr "슬라이드 {0}은(는) 이 프레젠테이션에서 변경되었고 {1}에는 더 이상 없습니다. 업데이트하면 제거됩니다."
+
+#. SlideLinks.ts
+msgid "Slides {0} were changed in this presentation and differ from {1}. The update replaces them, and the changes made here will be lost."
+msgstr "슬라이드 {0}은(는) 이 프레젠테이션에서 변경되어 {1}과(와) 다릅니다. 업데이트하면 원본으로 바뀌고 여기서 변경한 내용은 사라집니다."
+
+#. SlideLinks.ts
+msgid "Slides {0} were not updated, because the source holds no slides for them."
+msgstr "원본에 해당하는 슬라이드가 없어 슬라이드 {0}을(를) 업데이트하지 않았습니다."
+
+#. SlideLinks.ts
+msgid "Other slides that were changed in this presentation differ from {0} as well, and the update replaces them too."
+msgstr "이 프레젠테이션에서 변경한 다른 슬라이드도 {0}과(와) 다르며, 업데이트하면 함께 바뀝니다."
+
+#. SlideLinks.ts
+msgid "The section will hold the slides that {0} keeps outside its sections now."
+msgstr "구역에는 현재 {0}의 구역 밖에 있는 슬라이드가 담깁니다."
+
+#. SlideLinks.ts
+msgid "{0} linked sections and presentations will hold the slides that their source files hold now."
+msgstr "링크된 구역과 프레젠테이션 {0}개에는 현재 원본 파일에 있는 슬라이드가 담깁니다."
