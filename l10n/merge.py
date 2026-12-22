@@ -22,10 +22,18 @@ for e in po:
     n += 1
 for o in ours.values():
     src = o.occurrences[0][0] if o.occurrences else None
+    if src and src.endswith('.xcu'):
+        # 원문이 바뀐 명령: 상류의 옛 원문 항목을 뺀다. 같은 자리가 둘이면 엔진 빌드가 "Duplicate entry"로 멈춘다
+        for e in [e for e in po if e.msgctxt == o.msgctxt]:
+            po.remove(e)
     last = max((i for i, e in enumerate(po) if src and e.occurrences and e.occurrences[0][0] == src), default=None)
     if last is None:
         po.append(o)
     else:
         po.insert(last + 1, o)
+xcu = [e.msgctxt for e in po if not e.obsolete and e.occurrences and e.occurrences[0][0].endswith('.xcu')]
+dup = {c for c in xcu if xcu.count(c) > 1} if len(set(xcu)) != len(xcu) else set()
+if dup:
+    sys.exit(f'{target_path}: 같은 자리 중복 {sorted(dup)}')
 po.save(target_path)
 print(f'{target_path}: 덮어씀 {n}, 추가 {len(ours)}')
