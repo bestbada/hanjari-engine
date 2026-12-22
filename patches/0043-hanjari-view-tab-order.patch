@@ -1,0 +1,136 @@
+diff --git a/browser/src/control/Control.NotebookbarCalc.js b/browser/src/control/Control.NotebookbarCalc.js
+index 259a331..095000b 100644
+--- a/browser/src/control/Control.NotebookbarCalc.js
++++ b/browser/src/control/Control.NotebookbarCalc.js
+@@ -68,6 +68,12 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
+ 				'name': 'Review',
+ 				'accessibility': { focusBack: true,	combination: 'R', de: null }
+ 			},
++			{
++				'id': 'View-tab-label',
++				'text': _('View'),
++				'name': 'View',
++				'accessibility': { focusBack: true,	combination: 'W', de: null }
++			},
+ 			{
+ 				'id': 'Format-tab-label',
+ 				'text': _('Format'),
+@@ -97,12 +103,6 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
+ 			},
+ 			app.LOUtil.isAIAssistantAvailable(this.map)
+ 				? JSDialog.AIAssistantTab.getEntry() : null,
+-			{
+-				'id': 'View-tab-label',
+-				'text': _('View'),
+-				'name': 'View',
+-				'accessibility': { focusBack: true,	combination: 'W', de: null }
+-			},
+ 			{
+ 				'id': 'Sparkline-tab-label',
+ 				'text': _('Sparkline'),
+@@ -144,12 +144,12 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
+ 			this.getFormulaTab(),
+ 			this.getDataTab(),
+ 			this.getReviewTab(),
++			this.getViewTab(),
+ 			this.getFormatTab(),
+ 			this.getShapeTab(),
+ 			this.getPictureTab(),
+ 			this.getChartTab(),
+ 			this.getAIAssistantTab(),
+-			this.getViewTab(),
+ 			this.getSparklineTab(),
+ 			this.getCalcTableTab(),
+ 			this.getExtensionsTab(),
+diff --git a/browser/src/control/Control.NotebookbarImpress.js b/browser/src/control/Control.NotebookbarImpress.js
+index 08c1e61..fd25fe7 100644
+--- a/browser/src/control/Control.NotebookbarImpress.js
++++ b/browser/src/control/Control.NotebookbarImpress.js
+@@ -140,6 +140,12 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 				'name': 'Review',
+ 				'accessibility': { focusBack: false, combination: 'R', de: null }
+ 			},
++			{
++				'id': 'View-tab-label',
++				'text': _('View'),
++				'name': 'View',
++				'accessibility': { focusBack: false, combination: 'W', de: null }
++			},
+ 			{
+ 				'id': 'Format-tab-label',
+ 				'text': _('Format'),
+@@ -187,12 +193,6 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 			},
+ 			app.LOUtil.isAIAssistantAvailable(this.map)
+ 				? JSDialog.AIAssistantTab.getEntry() : null,
+-			{
+-				'id': 'View-tab-label',
+-				'text': _('View'),
+-				'name': 'View',
+-				'accessibility': { focusBack: false, combination: 'W', de: null }
+-			},
+ 			{
+ 				'id': 'Extensions-tab-label',
+ 				'text': _('Extensions'),
+@@ -227,6 +227,7 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 			this.getAnimationTab(),
+ 			this.getSlideshowTab(),
+ 			this.getReviewTab(),
++			this.getViewTab(),
+ 			this.getFormatTab(),
+ 			this.getFormTab(),
+ 			this.getTableDesignTab(),
+@@ -236,7 +237,6 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 			this.getChartTab(),
+ 			this.getMasterTab(),
+ 			this.getAIAssistantTab(),
+-			this.getViewTab(),
+ 			this.getExtensionsTab(),
+ 			this.getHelpTab()
+ 		], this._getContributedNotebookbarTabs(), function(tab) {
+diff --git a/browser/src/control/Control.NotebookbarWriter.js b/browser/src/control/Control.NotebookbarWriter.js
+index 1ddd776..53802cb 100644
+--- a/browser/src/control/Control.NotebookbarWriter.js
++++ b/browser/src/control/Control.NotebookbarWriter.js
+@@ -97,6 +97,12 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
+ 				'name': reviewTabName,
+ 				'accessibility': { focusBack: true, combination: 'R', de: 'P' }
+ 			},
++			{
++				'text': _('View'),
++				'id': viewTabName + '-tab-label',
++				'name': viewTabName,
++				'accessibility': { focusBack: true, combination: 'W', de: 'F' }
++			},
+ 			{
+ 				'text': _('Format'),
+ 				'id': formatTabName + '-tab-label',
+@@ -134,12 +140,6 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
+ 			},
+ 			app.LOUtil.isAIAssistantAvailable(this.map)
+ 				? JSDialog.AIAssistantTab.getEntry() : null,
+-			{
+-				'text': _('View'),
+-				'id': viewTabName + '-tab-label',
+-				'name': viewTabName,
+-				'accessibility': { focusBack: true, combination: 'W', de: 'F' }
+-			},
+ 			{
+ 				'text': _('Extensions'),
+ 				'id': 'Extensions-tab-label',
+@@ -179,6 +179,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
+ 			this.getLayoutTab(),
+ 			this.getReferencesTab(),
+ 			this.getReviewTab(),
++			this.getViewTab(),
+ 			this.getFormatTab(),
+ 			this.getFormTab(),
+ 			this.getTableDesignTab(),
+@@ -187,7 +188,6 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
+ 			this.getPictureTab(),
+ 			this.getChartTab(),
+ 			this.getAIAssistantTab(),
+-			this.getViewTab(),
+ 			this.getExtensionsTab(),
+ 			this.getHelpTab(),
+ 			this.getFormulaTab()
