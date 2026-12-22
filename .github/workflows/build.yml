@@ -38,6 +38,9 @@ jobs:
         with: { path: hanjari }
       - name: 한국어 번역 넣기 (번역 저장소가 없으면 엔진이 ko를 버리고 en-US로 빌드한다)
         run: hanjari/l10n/apply.sh /mnt/w/co
+      - name: 한자리 패치 적용 (patches/*.patch, 상류 소스 기준)
+        run: |
+          for p in hanjari/patches/*.patch; do echo "$p"; git -C /mnt/w/co apply --verbose "$GITHUB_WORKSPACE/$p"; done
       - name: 엔진 빌드 (시간 넘으면 끊고 캐시 저장 후 다음 실행에서 이어감)
         id: engine
         run: |
