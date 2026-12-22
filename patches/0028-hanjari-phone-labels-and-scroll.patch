@@ -1,0 +1,119 @@
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6249,3 +6249,25 @@
+ 		overflow-x: auto;
+ 	}
+ }
++
++/* 한자리: 폰 폭 창에서 칸 이름이 한 글자씩 세로로 서지 않게 한다 */
++@media (max-width: 480px) {
++	.hanjari-phone .lokdialog_container .ui-tabs-content label.ui-text {
++		min-width: min-content !important;
++		word-break: keep-all;
++	}
++
++	/* 스타일 창의 일반 탭: 목록 칸을 줄여 '스타일 편집' 단추가 밖으로 밀리지 않게 한다 */
++	.hanjari-phone .lokdialog_container .ui-tabs-content .ui-grid:has(> #editstyle) {
++		grid-template-columns: max-content minmax(0, 1fr) auto !important;
++	}
++
++	.hanjari-phone .lokdialog_container .ui-tabs-content .ui-grid:has(> #editstyle) > * {
++		min-width: 0 !important;
++	}
++
++	.hanjari-phone .lokdialog_container .ui-tabs-content .ui-grid:has(> #editstyle) select {
++		width: 100%;
++		min-width: 0;
++	}
++}
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1648,3 +1648,69 @@
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='insert-insert-slide-title-field'] > button:first-child::after {content: '슬라이드 제목';}
+ html.hanjari-phone:lang(ko) [data-doctype='text'] .unotoolbutton.notebookbar.no-label[modelid='home-background-color'] > button:first-child::after {content: '음영';}
+ html.hanjari-phone:lang(ko) [data-doctype='spreadsheet'] .unotoolbutton.notebookbar.no-label[modelid='home-background-color'] > button:first-child::after {content: '채우기 색';}
++
++/* 한자리: 표·도형·그림 탭의 그림뿐인 단추 이름표 */
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-wrap-off'] > button:first-child::after {content: '위/아래';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-wrap-on'] > button:first-child::after {content: '정사각형';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-wrap-ideal'] > button:first-child::after {content: '최적';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-wrap-left'] > button:first-child::after {content: '왼쪽 배치';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-wrap-through'] > button:first-child::after {content: '투과';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-wrap-right'] > button:first-child::after {content: '오른쪽 배치';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-object-align-left'] > button:first-child::after {content: '왼쪽 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-align-center'] > button:first-child::after {content: '가운데 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-object-align-right'] > button:first-child::after {content: '오른쪽 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-align-up'] > button:first-child::after {content: '위쪽 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-align-middle'] > button:first-child::after {content: '중간 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-align-down'] > button:first-child::after {content: '아래쪽 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-object-forward-one'] > button:first-child::after {content: '앞으로 가져오기';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-bring-to-front'] > button:first-child::after {content: '맨 앞으로';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-object-back-one'] > button:first-child::after {content: '뒤로 보내기';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-send-to-back'] > button:first-child::after {content: '맨 뒤로';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-distribute-horz-left'] > button:first-child::after {content: '가로 왼쪽';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-distribute-horz-center'] > button:first-child::after {content: '가로 가운데';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-distribute-horz-distance'] > button:first-child::after {content: '가로 간격';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-distribute-horz-right'] > button:first-child::after {content: '가로 오른쪽';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-distribute-vert-top'] > button:first-child::after {content: '세로 위쪽';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-distribute-vert-center'] > button:first-child::after {content: '세로 가운데';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-distribute-vert-distance'] > button:first-child::after {content: '세로 간격';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-distribute-vert-bottom'] > button:first-child::after {content: '세로 아래쪽';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='XLineStyle'] > button:first-child::after {content: '선 스타일';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-linestyle'] > button:first-child::after {content: '선 스타일';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='-linewidth'] > button:first-child::after {content: '선 두께';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-entire-column'] > button:first-child::after {content: '열 선택';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-select-table'] > button:first-child::after {content: '표 선택';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-entire-row'] > button:first-child::after {content: '행 선택';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-delete-table'] > button:first-child::after {content: '표 삭제';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-insert-columns-before'] > button:first-child::after {content: '앞에 열';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-insert-columns-after'] > button:first-child::after {content: '뒤에 열';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-insert-delete-columns'] > button:first-child::after {content: '열 삭제';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-delete-columns'] > button:first-child::after {content: '열 삭제';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-insert-rows-before'] > button:first-child::after {content: '위에 행';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-insert-rows-after'] > button:first-child::after {content: '아래에 행';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-insert-delete-rows'] > button:first-child::after {content: '행 삭제';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-delete-rows'] > button:first-child::after {content: '행 삭제';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='SetMinimalRowHeight'] > button:first-child::after {content: '최소 높이';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='SetOptimalRowHeight'] > button:first-child::after {content: '최적 높이';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='DistributeRows'] > button:first-child::after {content: '높이 같게';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='SetMinimalColumnWidth'] > button:first-child::after {content: '최소 너비';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='SetOptimalColumnWidth'] > button:first-child::after {content: '최적 너비';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='DistributeColumns'] > button:first-child::after {content: '너비 같게';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-cell-vert-top'] > button:first-child::after {content: '위쪽 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-cell-vert-center'] > button:first-child::after {content: '중간 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-cell-vert-bottom'] > button:first-child::after {content: '아래쪽 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-cell-vertical-top'] > button:first-child::after {content: '위쪽 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-cell-vertical-center'] > button:first-child::after {content: '중간 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-cell-vertical-bottom'] > button:first-child::after {content: '아래쪽 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-left-para'] > button:first-child::after {content: '왼쪽 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-center-para'] > button:first-child::after {content: '가운데 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-right-para'] > button:first-child::after {content: '오른쪽 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-justify-para'] > button:first-child::after {content: '양쪽 맞춤';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-number-format-currency'] > button:first-child::after {content: '통화';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-number-format-percent'] > button:first-child::after {content: '백분율';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='table-number-format-date'] > button:first-child::after {content: '날짜';}
++
++/* 한자리: 폰에서는 큰 단추 이름이 5em으로 좁아져 낱말 가운데서 끊기고 세 줄이 된다 */
++.hanjari-phone .notebookbar-scroll-wrapper .unotoolbutton.notebookbar.has-label:not(.inline) .unolabel {
++	max-width: 8em;
++	word-break: keep-all;
++}
+--- a/browser/src/control/jsdialog/Widget.IconView.ts
++++ b/browser/src/control/jsdialog/Widget.IconView.ts
+@@ -1165,7 +1165,15 @@
+ 			window.L.DomUtil.addClass(entry, 'selected');
+ 			entry.setAttribute(ariaStateAttr, 'true');
+ 
+-			if (builder.options.useScrollAnimation !== false) {
++			if (
++				document.documentElement.classList.contains('hanjari-phone') &&
++				iconview.closest('.notebookbar-scroll-wrapper')
++			) {
++				// 한자리: scrollIntoView는 탭 줄까지 옆으로 밀어 문서를 열면 홈 탭이 가운데부터 보인다
++				iconview.scrollTop +=
++					entry.getBoundingClientRect().top -
++					iconview.getBoundingClientRect().top;
++			} else if (builder.options.useScrollAnimation !== false) {
+ 				const blockOption = JSDialog.ScrollIntoViewBlockOption('nearest');
+ 				entry.scrollIntoView({
+ 					behavior: 'smooth',
