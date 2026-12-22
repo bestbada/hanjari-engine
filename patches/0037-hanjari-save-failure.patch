@@ -1,0 +1,146 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 822bc9b..29fa8ad 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -1128,7 +1128,8 @@ public class LOActivity extends AppCompatActivity {
+                     closeDocumentThen(() -> {
+                         if (mAutosavedOver && mUserSavedFile != null) {
+                             mTempFile = mUserSavedFile;
+-                            copyTempBackToIntent();
++                            if (!copyBackToIntent(mTempFile))
++                                reportSaveToFileFailed();
+                         }
+                         finishAndRemoveTask();
+                     });
+@@ -1141,7 +1142,10 @@ public class LOActivity extends AppCompatActivity {
+     private void documentSaved(String result) {
+         if (mDiscarding)
+             return;
+-        copyTempBackToIntent();
++        if (!copyBackToIntent(mTempFile)) {
++            originalNotWritten();
++            return;
++        }
+ 
+         final long asked = mUserSaveAsked;
+         if (asked == 0) {
+@@ -1163,16 +1167,32 @@ public class LOActivity extends AppCompatActivity {
+             runOnUiThread(this::closeDocumentAndFinish);
+     }
+ 
+-    /** Check that we have created a temp file, and if yes, copy it back to the content: URI. */
+-    private void copyTempBackToIntent() {
+-        if (!isDocEditable || mTempFile == null || getIntent().getData() == null || !getIntent().getData().getScheme().equals(ContentResolver.SCHEME_CONTENT))
+-            return;
++    // 한자리: 엔진은 저장했지만 원본에 쓰지 못했다. 알리지 않고 닫으면 바꾼 내용이 사라진다
++    /** The engine saved, but the original did not get the content: keep the document open and unsaved. */
++    private void originalNotWritten() {
++        mUserSaveAsked = 0;
++        mCloseAfterSave = false;
++        mAutosavedOver = true; // "저장 안 함"이 되돌리기를 한 번 더 해 보게 한다
++        // Writing to a content: URI empties the file first, so what is there now may be cut short.
++        if (mResolvedFile == null && mUserSavedFile != null)
++            copyBackToIntent(mUserSavedFile);
++        reportSaveToFileFailed();
++        runOnUiThread(() -> {
++            if (mWebView != null)
++                mWebView.evaluateJavascript("window.app && app.map && (app.map._unsavedByUser = true)", null);
++        });
++    }
+ 
+-        if (mResolvedFile != null) {
+-            copyTempBackToFile();
+-            return;
+-        }
++    /** Check that we have created a temp file, and if yes, copy the content back to the content: URI.
++     * @return false when the original did not get the content. */
++    private boolean copyBackToIntent(final File content) {
++        if (!isDocEditable || content == null || getIntent().getData() == null || !getIntent().getData().getScheme().equals(ContentResolver.SCHEME_CONTENT))
++            return true;
++
++        if (mResolvedFile != null)
++            return copyBackToFile(content);
+ 
++        final boolean[] written = {false};
+         final ContentResolver contentResolver = getContentResolver();
+         try {
+             Thread copyThread = new Thread(new Runnable() {
+@@ -1182,7 +1202,7 @@ public class LOActivity extends AppCompatActivity {
+                     OutputStream outputStream = null;
+                     try {
+                         try {
+-                            inputStream = new FileInputStream(mTempFile);
++                            inputStream = new FileInputStream(content);
+ 
+                             int len = inputStream.available();
+                             if (len <= 0)
+@@ -1206,13 +1226,14 @@ public class LOActivity extends AppCompatActivity {
+                                 bytes += length;
+                             }
+ 
+-                            Log.i(TAG, "Success copying " + bytes + " bytes from " + mTempFile + " to " + uri);
++                            Log.i(TAG, "Success copying " + bytes + " bytes from " + content + " to " + uri);
+                         } finally {
+                             if (inputStream != null)
+                                 inputStream.close();
+                             if (outputStream != null)
+                                 outputStream.close();
+                         }
++                        written[0] = true;
+                     } catch (FileNotFoundException e) {
+                         Log.e(TAG, "file not found: " + e.getMessage());
+                     } catch (Exception e) {
+@@ -1223,23 +1244,24 @@ public class LOActivity extends AppCompatActivity {
+             copyThread.start();
+             copyThread.join();
+         } catch (Exception e) {
+-            Log.i(TAG, "copyTempBackToIntent: " + e.getMessage());
++            Log.i(TAG, "copyBackToIntent: " + e.getMessage());
+         }
++        return written[0];
+     }
+ 
+     /** Copy the temp file back to the document. */
+-    private void copyTempBackToFile() {
++    private boolean copyBackToFile(File content) {
+         final File resolvedFile = mResolvedFile;
+         if (resolvedFile == null)
+-            return;
++            return true;
+ 
+         File newContent = new File(resolvedFile.getParentFile(), "." + resolvedFile.getName() + ".part");
+         try {
+             long bytes = 0;
+-            try (InputStream inputStream = new FileInputStream(mTempFile)) {
++            try (InputStream inputStream = new FileInputStream(content)) {
+                 int len = inputStream.available();
+                 if (len <= 0)
+-                    return;
++                    return false;
+ 
+                 try (FileOutputStream outputStream = new FileOutputStream(newContent)) {
+                     byte[] buffer = new byte[1024];
+@@ -1256,18 +1278,18 @@ public class LOActivity extends AppCompatActivity {
+             if (!newContent.renameTo(resolvedFile)) {
+                 Log.e(TAG, "failed to put the new content in place of " + resolvedFile);
+                 newContent.delete();
+-                reportSaveToFileFailed();
+-                return;
++                return false;
+             }
+ 
+-            Log.i(TAG, "Success copying " + bytes + " bytes from " + mTempFile + " to " + resolvedFile);
++            Log.i(TAG, "Success copying " + bytes + " bytes from " + content + " to " + resolvedFile);
+ 
+             // Make the system read the file again to update meta data.
+             MediaScannerConnection.scanFile(this, new String[]{resolvedFile.getAbsolutePath()}, null, null);
++            return true;
+         } catch (Exception e) {
+-            Log.e(TAG, "copyTempBackToFile: " + e.getMessage());
++            Log.e(TAG, "copyBackToFile: " + e.getMessage());
+             newContent.delete();
+-            reportSaveToFileFailed();
++            return false;
+         }
+     }
+ 
