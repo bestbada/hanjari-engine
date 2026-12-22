@@ -5555,7 +5555,7 @@ msgstr "일반"
 
 #: src/control/Control.NotebookbarCalc.js:860
 msgid "Percent"
-msgstr "퍼센트"
+msgstr "백분율"
 
 #: src/control/Control.NotebookbarCalc.js:861
 msgid "Currency"
@@ -5911,7 +5911,7 @@ msgstr "슬라이드 보기"
 
 #: src/control/Control.NotebookbarImpress.js:884
 msgid "Snap to Grid"
-msgstr "눈금에 맞춤"
+msgstr "격자에 맞춤"
 
 #: src/control/Control.NotebookbarImpress.js:927
 msgid "Shapes Sidebar"
@@ -8276,7 +8276,7 @@ msgstr "코멘트 삽입"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2591
 msgid "Insert Note"
-msgstr "메모 삽입"
+msgstr "코멘트 삽입"
 
 #: src/control/jsdialog/Widget.ColorPicker.ts:36
 msgid "Dark 1"
@@ -10179,3 +10179,11 @@ msgstr "구역에는 현재 {0}의 구역 밖에 있는 슬라이드가 담깁�
 #. SlideLinks.ts
 msgid "{0} linked sections and presentations will hold the slides that their source files hold now."
 msgstr "링크된 구역과 프레젠테이션 {0}개에는 현재 원본 파일에 있는 슬라이드가 담깁니다."
+
+#. 엔진 명령과 영어가 같아 번역이 덮이는 것을 피하려고 따로 둔 글귀
+msgid "Page Break Preview"
+msgstr "페이지 나누기 미리 보기"
+
+#. 엔진 명령과 영어가 같아 번역이 덮이는 것을 피하려고 따로 둔 글귀
+msgid "After time"
+msgstr "다음 시간 후"

@@ -1504,7 +1504,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Forward One"
-msgstr "앞으로 한 단계"
+msgstr "앞으로"
 
 #. 4FXxv
 #: ChartCommands.xcu
@@ -2184,7 +2184,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Forward One"
-msgstr "앞으로 한 단계"
+msgstr "앞으로"
 
 #. SDYzA
 #: DrawImpressCommands.xcu
@@ -2554,7 +2554,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Distribute Rows Evenly"
-msgstr "행 높이 같게"
+msgstr "행 높이를 같게"
 
 #. KUbwN
 #: DrawImpressCommands.xcu
@@ -6354,7 +6354,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Export Directly as PDF"
-msgstr "PDF 파일 형식으로 바로 내보내기"
+msgstr "PDF로 바로 내보내기"
 
 #. LrSFu
 #: GenericCommands.xcu
@@ -15077,3 +15077,83 @@ msgctxt ""
 "value.text"
 msgid "Blue"
 msgstr "파란색"
+
+#. 2TbE2
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:NormalViewMode\n"
+"Label\n"
+"value.text"
+msgid "~Normal View"
+msgstr "기본 보기(~N)"
+
+#. tWUMw
+#: ChartCommands.xcu
+msgctxt ""
+"ChartCommands.xcu\n"
+"..ChartCommands.UserInterface.Commands..uno:LineArrowEnd\n"
+"Label\n"
+"value.text"
+msgid "Line Ends with Arrow"
+msgstr "화살표로 끝나는 선"
+
+#. qAfWr
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:DistributeColumns\n"
+"Label\n"
+"value.text"
+msgid "Distribute Columns Evenly"
+msgstr "열 너비를 같게"
+
+#. 2R3hx
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:Grow\n"
+"Label\n"
+"value.text"
+msgid "Increase"
+msgstr "늘리기"
+
+#. fDFCx
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:Shrink\n"
+"Label\n"
+"value.text"
+msgid "Decrease"
+msgstr "줄이기"
+
+#. yPMEe
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:DecrementIndent\n"
+"Label\n"
+"value.text"
+msgid "Decrease"
+msgstr "줄이기"
+
+#. K2K2x
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:IncrementIndent\n"
+"Label\n"
+"value.text"
+msgid "Increase"
+msgstr "늘리기"
+
+#. 9RUey
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:DistributeRows\n"
+"Label\n"
+"value.text"
+msgid "Distribute Rows Evenly"
+msgstr "행 높이를 같게"
