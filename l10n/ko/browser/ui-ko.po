@@ -808,7 +808,7 @@ msgstr "인터페이스 설정"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2126
 msgid "Set default interface preferences."
-msgstr "기본 인터페이스 기본 설정을 지정합니다."
+msgstr "인터페이스 기본 설정을 지정합니다."
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:2202 admin/src/integrator/AdminIntegratorSettings.ts:5834
 msgid "Zoom Behaviour"
@@ -1116,7 +1116,7 @@ msgstr "서버 인증서 검증"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5143
 msgid "Enabled on this server for: {0}"
-msgstr "이 서버에서 다음에 사용: {0}"
+msgstr "이 서버에서 사용 대상: {0}"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:5158
 msgid "Checking level"
@@ -1874,7 +1874,7 @@ msgstr "%2에 %1님이 마지막으로 편집함"
 
 #: src/canvas/sections/OtherViewCellCursorSection.ts:185
 msgid "%n more"
-msgstr "더 보기(%n)"
+msgstr "외 %n명"
 
 #: src/canvas/sections/ShapeHandlesSection.ts:628
 msgid "Document contains unsupported media"
@@ -1954,7 +1954,7 @@ msgstr "삭제로 인해 다른 수식에 #REF! 오류가 발생했습니다. �
 
 #: src/control/CalcNotifications.ts:65
 msgid "Find First"
-msgstr "처음 찾기"
+msgstr "첫 번째 찾기"
 
 #: src/control/ColorPicker.ts:269
 msgid "No color"
@@ -1970,7 +1970,7 @@ msgstr "(새 탭에서 열림)"
 
 #: src/control/Control.AboutDialog.ts:157
 msgid "Served by: "
-msgstr "서비스 제공: "
+msgstr "서비스 제공: "
 
 #: src/control/Control.AboutDialog.ts:180
 msgid "View widgets"
@@ -2204,7 +2204,7 @@ msgstr "말투 초기화"
 
 #: src/control/Control.AIChatSidebar.ts:1221
 msgid "Reset tone of voice"
-msgstr "말투 재설정"
+msgstr "말투 초기화"
 
 #: src/control/Control.AIChatSidebar.ts:1237
 msgid "Your tones"
@@ -8180,7 +8180,7 @@ msgstr "선 스타일"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2148
 msgid "Hairline (0.05 pt)"
-msgstr "실선 (0.05 pt)"
+msgstr "극세선 (0.05 pt)"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2157
 msgid "Very thin (0.50 pt)"
@@ -8204,11 +8204,11 @@ msgstr "매우 굵게 (4.50 pt)"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2202
 msgid "Double Hairline (1.10 pt)"
-msgstr "이중 실선 (1.10 pt)"
+msgstr "이중 극세선 (1.10 pt)"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2211
 msgid "Double Hairline (2.35 pt)"
-msgstr "이중 실선 (2.35 pt)"
+msgstr "이중 극세선 (2.35 pt)"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2220
 msgid "Thin/Medium (3.00 pt)"
@@ -8216,7 +8216,7 @@ msgstr "가늘게/중간 (3.00 pt)"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2229
 msgid "Medium/Hairline (3.05 pt)"
-msgstr "중간/실선 (3.05 pt)"
+msgstr "중간/극세선 (3.05 pt)"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2238
 msgid "Medium/Medium (4.50 pt)"
@@ -9434,7 +9434,7 @@ msgstr "애니메이션 끄기"
 
 #: src/slideshow/PresenterConsole.js:38 src/slideshow/SlideShowPresenter.ts:1123
 msgid "Exchange"
-msgstr "교환"
+msgstr "서로 바꾸기"
 
 #: src/slideshow/PresenterConsole.js:40
 msgid "Restart"
@@ -9687,7 +9687,7 @@ msgstr "www.collaboraoffice.org"
 
 #: welcome/welcome.html%2Bhtml.body.div.div.div.div.p:36-7
 msgid "Are you interested in contributing but don't know where to start? Head over to the <a target=\"_blank\" rel=\"noopener\" href=\"https://www.collaboraoffice.org/post/build-code/\">step-by-step instructions</a> and build {productname}. You can also help out with <a target=\"_blank\" rel=\"noopener\" href=\"https://www.collaboraoffice.org/post/translate/\">translations</a> or by <a target=\"_blank\" rel=\"noopener\" href=\"https://www.collaboraoffice.org/post/filebugs/\">filing a bug report</a>."
-msgstr "기여하고 싶은데 어디서부터 시작해야 할지 모르시겠습니까? <a target=\"_blank\" rel=\"noopener\" href=\"https://www.collaboraoffice.org/post/build-code/\">단계별 안내</a>를 따라 {productname}를 빌드해 보세요. <a target=\"_blank\" rel=\"noopener\" href=\"https://www.collaboraoffice.org/post/translate/\">번역</a>을 돕거나 <a target=\"_blank\" rel=\"noopener\" href=\"https://www.collaboraoffice.org/post/filebugs/\">버그 보고서를 제출</a>하여 도울 수도 있습니다."
+msgstr "기여하고 싶은데 어디서부터 시작해야 할지 막막하십니까? <a target=\"_blank\" rel=\"noopener\" href=\"https://www.collaboraoffice.org/post/build-code/\">단계별 안내</a>를 따라 {productname}를 빌드해 보세요. <a target=\"_blank\" rel=\"noopener\" href=\"https://www.collaboraoffice.org/post/translate/\">번역</a>을 돕거나 <a target=\"_blank\" rel=\"noopener\" href=\"https://www.collaboraoffice.org/post/filebugs/\">버그 보고서를 제출</a>하여 도울 수도 있습니다."
 
 #: welcome/welcome.html%2Bhtml.body.div.div.div:41-5
 msgid "<a id=\"slide-1-indicator\" class=\"active\" href=\"#slide-1\" data-translate=\"true\">1</a> <a id=\"slide-2-indicator\" href=\"#slide-2\" data-translate=\"true\">2</a> <a id=\"slide-3-indicator\" href=\"#slide-3\" data-translate=\"true\">3</a>"
