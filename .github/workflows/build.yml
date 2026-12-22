@@ -64,7 +64,7 @@ jobs:
           ccache -s || true
           df -h /mnt
           if [ $rc -eq 0 ]; then echo "done=true" >> $GITHUB_OUTPUT; fi
-      - name: 캐시 저장 (취소한 빌드는 저장하지 않는다: 저장소 한도 10GB에서 좋은 캐시가 밀려난다)
+      - name: 캐시 저장 (취소한 빌드는 저장하지 않는다, 저장소 한도 10GB에서 좋은 캐시가 밀려난다)
         if: success() || failure()
         uses: actions/cache/save@v4
         with:
