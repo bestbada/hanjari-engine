@@ -1,0 +1,12 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 551979f..f39c987 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -285,6 +285,7 @@ public class LOActivity extends AppCompatActivity {
+                     bytesTransferred += dest.write(buffer);
+                     buffer.clear();
+                 }
++                dest.force(true); // 한자리: "풀었음" 표시만 남고 전원이 끊기면 파일이 0바이트가 되어 문서를 열 때마다 죽는다
+                 Log.v(TAG, "Success copying " + fromAssetPath + " to " + toPath + " bytes: " + bytesTransferred);
+                 return true;
+             } finally {
