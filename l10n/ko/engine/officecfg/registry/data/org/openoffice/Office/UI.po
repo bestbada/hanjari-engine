@@ -5484,7 +5484,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Content from Document..."
-msgstr "문서의 내용..."
+msgstr "파일에서 텍스트 삽입..."
 
 #. ETtoB
 #: GenericCommands.xcu
@@ -6144,7 +6144,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Merge Track Changed Document"
-msgstr "변경 내용이 추적된 문서 병합"
+msgstr "변경 내용이 추적된 다른 사본의 변경 내용 합치기"
 
 #. rEoop
 #: GenericCommands.xcu
@@ -14987,3 +14987,33 @@ msgctxt ""
 "value.text"
 msgid "Master Hando~ut"
 msgstr "유인물 마스터(~U)"
+
+#. iJ8Pt
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:PagebreakMode\n"
+"Label\n"
+"value.text"
+msgid "~Page Break"
+msgstr "페이지 나누기 미리 보기(~P)"
+
+#. 6FC7R
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:MergeDocuments\n"
+"Label\n"
+"value.text"
+msgid "Merge"
+msgstr "변경 내용 합치기"
+
+#. WQw7S
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:MergeDocuments\n"
+"ContextLabel\n"
+"value.text"
+msgid "Merge Documen~t..."
+msgstr "변경 내용 합치기(~T)..."

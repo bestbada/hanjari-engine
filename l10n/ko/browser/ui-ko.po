@@ -5331,11 +5331,11 @@ msgstr "셀 배경"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:24
 msgid "Transition"
-msgstr "화면 전환"
+msgstr "전환"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:40 src/control/Sidebar.FromNotebookbarPanel.ts:137
 msgid "Transitions"
-msgstr "화면 전환"
+msgstr "전환"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:73
 msgid "Variant"
@@ -5471,7 +5471,7 @@ msgstr "파일"
 
 #: src/control/Control.NotebookbarCalc.js:48 src/control/Control.NotebookbarDraw.js:1342
 msgid "Page Layout"
-msgstr "페이지 레이아웃"
+msgstr "레이아웃"
 
 #: src/control/Control.NotebookbarCalc.js:54
 msgid "Formulas"
