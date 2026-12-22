@@ -1,0 +1,17 @@
+diff --git a/scripts/unocommands.py b/scripts/unocommands.py
+index 25abf52..7118a65 100644
+--- a/scripts/unocommands.py
++++ b/scripts/unocommands.py
+@@ -229,6 +229,12 @@ def extractToolbarCommands(path):
+         if line.find("_UNO(") >= 0:
+             commands += commandFromMenuLine(line)
+ 
++    # 한자리: 상류 목록에 빠져 표 나누기·정렬이 SplitTable, TableSort로 나온다
++    f = open(path + '/browser/src/control/Notebookbar.WriterTableTab.ts', 'r', encoding='utf-8')
++    for line in f:
++        if line.find("_UNO(") >= 0:
++            commands += commandFromMenuLine(line)
++
+     # may the list unique
+     return set(commands)
+ 
