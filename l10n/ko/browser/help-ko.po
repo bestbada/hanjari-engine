@@ -2025,3 +2025,30 @@ msgstr "색상표, 현재 색과 새 색 미리 보기, RGB 값 입력란, 사�
 #: html/cool-help.html%2Bdiv.div.div.div.ol.li:895-7
 msgid "Set the properties of the element of the object."
 msgstr "개체 요소의 속성을 설정합니다."
+
+msgid "Show or hide the Navigation panel"
+msgstr "탐색 창 표시 또는 숨기기"
+
+msgid "Show or hide the sidebar"
+msgstr "사이드바 표시 또는 숨기기"
+
+msgid "Show or hide formatting marks"
+msgstr "편집 기호 표시 또는 숨기기"
+
+msgid "Show or hide field names"
+msgstr "필드 이름 표시 또는 숨기기"
+
+msgid "format paintbrush"
+msgstr "서식 복사"
+
+msgid "To hide the changes choose <span class=\"ui\">Review</span> → <span class=\"ui\">View Changes</span> → <span class=\"ui\">Hidden</span>, and <span class=\"ui\">Inline</span> to show them again.&nbsp;Beware that if track changes are enabled but hidden, you still record changes and may inadvertently leave unwanted text available in the document."
+msgstr "변경 내용을 숨기려면 <span class=\"ui\">검토</span> → <span class=\"ui\">변경 내용 보기</span> → <span class=\"ui\">숨김</span>을 선택하고, 다시 표시하려면 <span class=\"ui\">인라인</span>을 선택합니다. 변경 내용 추적이 켜진 상태에서 숨기면 변경이 계속 기록되므로, 원하지 않는 텍스트가 문서에 남을 수 있으니 주의하십시오."
+
+msgid "Click on the <span class=\"ui\">Clone Formatting</span> icon <img alt=\"format paintbrush\" class=\"icon-size\" src=\"images/lc_formatpaintbrush.svg\"> on the <span class=\"ui\">Home</span> tab. The mouse pointer turns to a paint bucket."
+msgstr "<span class=\"ui\">홈</span> 탭에서 <span class=\"ui\">서식 복사</span> 아이콘 <img alt=\"format paintbrush\" class=\"icon-size\" src=\"images/lc_formatpaintbrush.svg\">을 클릭합니다. 마우스 포인터가 페인트 통 모양으로 바뀝니다."
+
+msgid "Either choose <span class=\"ui\">Slide Show</span> → <span class=\"ui\">From Beginning</span> or click on the left-most icon in the bottom of the slide panel: <img alt=\"slide show\" class=\"icon-size\" src=\"images/lc_dia.svg\">"
+msgstr "<span class=\"ui\">슬라이드 쇼</span> → <span class=\"ui\">처음부터</span>를 선택하거나 슬라이드 창 아래쪽의 맨 왼쪽 아이콘을 클릭합니다: <img alt=\"slide show\" class=\"icon-size\" src=\"images/lc_dia.svg\">"
+
+msgid "One use for the <span class=\"ui\">AutoFilter</span> function is to quickly restrict the display to records with identical entries in a data field. <div class=\"screenshot\" id=\"help-autofilter\"><img alt=\"AutoFilter dropdown menu on a spreadsheet column with sort, filter by color, filter by condition, and checkboxes for individual values\" src=\"images/help/en/autofilter.png\"></div>"
+msgstr "<span class=\"ui\">자동 필터</span> 기능의 한 가지 용도는 데이터 필드에 동일한 항목이 있는 레코드만 빠르게 표시하는 것입니다. <div class=\"screenshot\" id=\"help-autofilter\"><img alt=\"AutoFilter dropdown menu on a spreadsheet column with sort, filter by color, filter by condition, and checkboxes for individual values\" src=\"images/help/en/autofilter.png\"></div>"
