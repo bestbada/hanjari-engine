@@ -1,0 +1,24 @@
+--- a/browser/src/app/ViewLayout.ts
++++ b/browser/src/app/ViewLayout.ts
+@@ -839,11 +839,16 @@
+ 				// No layout yet (transient, e.g. before a part switch finishes): snap
+ 				// the scroll back to the start of snapAxis and retry once the layout
+ 				// exists.
+-				app.layoutingService.appendLayoutingTask(() => {
+-					if (snapAxis === 'x') this.scrollProperties.viewX = 0;
+-					else this.scrollProperties.viewY = 0;
+-					this.refreshVisibleAreaRectangle();
+-				});
++				// 한자리: 곧바로 다시 넣으면 그리기 작업을 비우는 반복이 끝나지 않아 화면이 멈춘다.
++				// 잠시 뒤에 넣고, 그새 다른 배치로 바뀌었으면 그만둔다.
++				setTimeout(() => {
++					if (app.activeDocument?.activeLayout !== this) return;
++					app.layoutingService.appendLayoutingTask(() => {
++						if (snapAxis === 'x') this.scrollProperties.viewX = 0;
++						else this.scrollProperties.viewY = 0;
++						this.refreshVisibleAreaRectangle();
++					});
++				}, 50);
+ 				return;
+ 			}
+ 
