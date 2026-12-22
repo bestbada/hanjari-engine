@@ -1616,13 +1616,13 @@ msgstr "현재 탭에서 변경한 내용을 이 대화 상자를 열었을 때�
 #: sw/inc/strings.hrc:34
 msgctxt "STR_APPLY_TOOLTIP"
 msgid "Applies modifications on all tabs without closing dialog. Cannot be reverted with Reset."
-msgstr "대화 상자를 닫지 않고 모든 탭의 수정 사항을 적용합니다. '초기화'으로 되돌릴 수 없습니다."
+msgstr "대화 상자를 닫지 않고 모든 탭의 수정 사항을 적용합니다. '초기화'로 되돌릴 수 없습니다."
 
 #. FbPXG
 #: sw/inc/strings.hrc:35
 msgctxt "STR_APPLY_EXTENDEDTIP"
 msgid "Applies all modifications without closing dialog. Values are saved and cannot be reverted with Reset."
-msgstr "대화 상자를 닫지 않고 모든 수정 사항을 적용합니다. 값이 저장되며 '초기화'으로 되돌릴 수 없습니다."
+msgstr "대화 상자를 닫지 않고 모든 수정 사항을 적용합니다. 값이 저장되며 '초기화'로 되돌릴 수 없습니다."
 
 #. FezFo
 #. Format names
@@ -12799,7 +12799,7 @@ msgstr "현재 정렬 옵션에 따라 표의 열을 정렬합니다."
 #: sw/uiconfig/swriter/ui/sortdialog.ui:695
 msgctxt "sortdialog|extended_tip|tabs"
 msgid "If the selected paragraphs correspond to a list separated by tabs, select this option."
-msgstr "선택된 단락이 탭으로 구분되어 있는 목록과 일치하면 이 옵션를 선택합니다."
+msgstr "선택된 단락이 탭으로 구분되어 있는 목록과 일치하면 이 옵션을 선택합니다."
 
 #. Nd8XG
 #: sw/uiconfig/swriter/ui/sortdialog.ui:882

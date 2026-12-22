@@ -22269,3 +22269,9 @@ msgstr "파란색"
 msgctxt "sidebarnumberformat|negativenumbersred"
 msgid "_Negative numbers in red"
 msgstr "음수는 빨간색으로 표시(_N)"
+
+#. TxD7C
+#: sc/inc/scfuncs.hrc:1248
+msgctxt "SC_OPCODE_SECANT"
+msgid "The angle in radians for which the secant is to be calculated."
+msgstr "시컨트를 계산할 라디안 단위의 각도입니다."

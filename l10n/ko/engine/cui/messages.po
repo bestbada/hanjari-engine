@@ -4386,7 +4386,7 @@ msgstr "디지털 서명에 사용할 올바른 Network Security Services 인증
 #: cui/uiconfig/ui/charnamepage.ui:187
 msgctxt "charnamepage|extended_tip|weststylelb-cjk"
 msgid "Select the formatting that you want to apply."
-msgstr "적용할 그라데이션를 선택합니다."
+msgstr "적용할 서식을 선택합니다."
 
 #. 8quPQ
 #: cui/uiconfig/ui/charnamepage.ui:224
@@ -4410,7 +4410,7 @@ msgstr "서양 문자"
 #: cui/uiconfig/ui/charnamepage.ui:420
 msgctxt "charnamepage|extended_tip|eaststylelb"
 msgid "Select the formatting that you want to apply."
-msgstr "적용할 그라데이션를 선택합니다."
+msgstr "적용할 서식을 선택합니다."
 
 #. JSR99
 #: cui/uiconfig/ui/charnamepage.ui:443
@@ -4434,7 +4434,7 @@ msgstr "아시아 문자"
 #: cui/uiconfig/ui/charnamepage.ui:689
 msgctxt "charnamepage|extended_tip|ctlstylelb"
 msgid "Select the formatting that you want to apply."
-msgstr "적용할 그라데이션를 선택합니다."
+msgstr "적용할 서식을 선택합니다."
 
 #. CeMCG
 #: cui/uiconfig/ui/charnamepage.ui:712
@@ -5401,13 +5401,13 @@ msgstr "%1의 속성"
 #: cui/uiconfig/ui/gradientpage.ui:118
 msgctxt "gradientpage|extended_tip|add"
 msgid "Adds a custom gradient to the current list. Specify the properties of your gradient, and then click this button"
-msgstr "현재 목록에 사용자 정의 그라데이션를 추가합니다. 그라데이션의 속성을 지정한 다음 이 버튼을 클릭합니다."
+msgstr "현재 목록에 사용자 정의 그라데이션을 추가합니다. 그라데이션의 속성을 지정한 다음 이 버튼을 클릭합니다."
 
 #. EeXWP
 #: cui/uiconfig/ui/gradientpage.ui:137
 msgctxt "gradientpage|extended_tip|modify"
 msgid "Applies the current gradient properties to the selected gradient. If you want, you can save the gradient under a different name."
-msgstr "선택한 그라데이션에 현재 그라데이션 속성을 적용합니다. 원할 경우 그라데이션를 다른 이름으로 저장할 수 있습니다."
+msgstr "선택한 그라데이션에 현재 그라데이션 속성을 적용합니다. 원할 경우 그라데이션을 다른 이름으로 저장할 수 있습니다."
 
 #. 7ipyi
 #: cui/uiconfig/ui/gradientpage.ui:160
@@ -5431,7 +5431,7 @@ msgstr "직사각형"
 #: cui/uiconfig/ui/gradientpage.ui:228
 msgctxt "gradientpage|extended_tip|gradienttypelb"
 msgid "Select the gradient that you want to apply."
-msgstr "적용할 그라데이션를 선택합니다."
+msgstr "적용할 그라데이션을 선택합니다."
 
 #. d6UAy
 #: cui/uiconfig/ui/gradientpage.ui:257
@@ -11046,7 +11046,7 @@ msgstr "그라데이션(_G)"
 #: cui/uiconfig/ui/transparencytabpage.ui:125
 msgctxt "transparencytabpage|extended_tip|RBT_TRANS_GRADIENT"
 msgid "Applies a transparency gradient to the current fill color. Select this option, and then set the gradient properties."
-msgstr "현재 채우기 색상에 투명 그라데이션를 적용합니다. 이 옵션을 선택한 다음 그라데이션 속성을 설정합니다."
+msgstr "현재 채우기 색상에 투명 그라데이션을 적용합니다. 이 옵션을 선택한 다음 그라데이션 속성을 설정합니다."
 
 #. 7XQDC
 #: cui/uiconfig/ui/transparencytabpage.ui:184
