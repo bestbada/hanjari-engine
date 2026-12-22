@@ -86,6 +86,12 @@ msgstr ""
 "\"$(ARG1)\"을(를) 여는 것은 위험할 수 있습니다.\n"
 "정말 여시겠습니까?"
 
+#. Ajo4w
+#: include/sfx2/strings.hrc:131
+msgctxt "STR_GID_CONTROLS"
+msgid "Controls"
+msgstr "컨트롤"
+
 #. zxeJ7
 #: include/sfx2/strings.hrc:149
 msgctxt "RID_SVXSTR_XMLSEC_QUERY_LOSINGSCRIPTINGSIGNATURE"

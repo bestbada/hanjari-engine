@@ -40,6 +40,12 @@ msgctxt "RID_STR_AUTOGROW"
 msgid "Auto Grow"
 msgstr "자동 늘이기"
 
+#. aeQBV
+#: reportdesign/inc/strings.hrc:59
+msgctxt "RID_STR_OVERLAP_OTHER_CONTROL"
+msgid "This operation is not allowed. The control overlaps with another one."
+msgstr "이 작업은 수행할 수 없습니다. 컨트롤이 다른 작업과 겹칩니다."
+
 #. uxHZb
 #: reportdesign/inc/strings.hrc:67
 msgctxt "RID_STR_EXPLANATION"
@@ -51,6 +57,18 @@ msgstr "차트를 사용하여 보고서의 현재 레코드에 대한 자세한
 msgctxt "RID_STR_PREVIEW_COUNT"
 msgid "Preview Row(s)"
 msgstr "행 미리 보기"
+
+#. FnkAZ
+#: reportdesign/inc/strings.hrc:81
+msgctxt "RID_STR_BRWTITLE_NO_PROPERTIES"
+msgid "No Control marked"
+msgstr "컨트롤이 표시되지 않음"
+
+#. qT2Ed
+#: reportdesign/inc/strings.hrc:83
+msgctxt "RID_STR_PROPTITLE_IMAGECONTROL"
+msgid "Image Control"
+msgstr "이미지 컨트롤"
 
 #. o9ZV6
 #: reportdesign/inc/strings.hrc:95
@@ -75,6 +93,18 @@ msgstr "그룹 꼬리말 추가 "
 msgctxt "RID_STR_UNDO_REMOVE_GROUP_FOOTER"
 msgid "Remove group footer "
 msgstr "그룹 꼬리말 제거 "
+
+#. zFv2h
+#: reportdesign/inc/strings.hrc:111
+msgctxt "RID_STR_UNDO_INSERT_CONTROL"
+msgid "Insert Control"
+msgstr "컨트롤 삽입"
+
+#. ParuK
+#: reportdesign/inc/strings.hrc:112
+msgctxt "RID_STR_UNDO_DELETE_CONTROL"
+msgid "Delete Control"
+msgstr "컨트롤 삭제"
 
 #. 9Zu4z
 #. # will be replaced with a name.";
@@ -118,6 +148,12 @@ msgstr "이 그룹에 대한 꼬리말을 표시하시겠습니까?"
 msgctxt "RID_STR_GROUP_FOOTER"
 msgid "Group Footer"
 msgstr "그룹 꼬리말"
+
+#. ktd53
+#: reportdesign/inc/strings.hrc:178
+msgctxt "RID_STR_IMAGECONTROL"
+msgid "Image control"
+msgstr "이미지 컨트롤"
 
 #. hwKPG
 #: reportdesign/uiconfig/dbreport/ui/floatingsort.ui:221

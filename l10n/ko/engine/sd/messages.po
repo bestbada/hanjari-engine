@@ -260,6 +260,12 @@ msgctxt "STR_NAVIGATOR_CUSTOMSHAPE"
 msgid "Custom Shape"
 msgstr "사용자 정의 도형"
 
+#. nU2g2
+#: sd/inc/strings.hrc:266
+msgctxt "STR_LAYER_CONTROLS"
+msgid "Controls"
+msgstr "컨트롤"
+
 #. MhEh8
 #: sd/inc/strings.hrc:279
 msgctxt "STR_PRESOBJ_MPTITLE_MOBILE"

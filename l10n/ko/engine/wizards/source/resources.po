@@ -25,6 +25,15 @@ msgctxt ""
 msgid "Layout of headers and footers"
 msgstr "머리글 및 꼬리말 레이아웃"
 
+#. LW9DZ
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"RID_REPORT_66\n"
+"property.text"
+msgid "The following hidden control in the form '<REPORTFORM>' could not be read: '<CONTROLNAME>'."
+msgstr "다음의 '<REPORTFORM>' 양식 안에 숨겨진 컨트롤을 읽지 못했습니다.: '<CONTROLNAME>'"
+
 #. WzptL
 #: resources_en_US.properties
 msgctxt ""
@@ -33,6 +42,24 @@ msgctxt ""
 "property.text"
 msgid "Overview"
 msgstr "미리 보기"
+
+#. orBm4
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"RID_FORM_84\n"
+"property.text"
+msgid "Arrange controls"
+msgstr "컨트롤 배치"
+
+#. DWvza
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"RID_FORM_94\n"
+"property.text"
+msgid "Arrange the controls on your form"
+msgstr "양식에 컨트롤을 배치하십시오."
 
 #. gpGUV
 #: resources_en_US.properties

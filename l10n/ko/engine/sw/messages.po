@@ -2384,6 +2384,12 @@ msgctxt "STR_STYLE_FAMILY_NUMBERING"
 msgid "List"
 msgstr "목록"
 
+#. JBWVd
+#: sw/inc/strings.hrc:664
+msgctxt "STR_PRINTOPTUI_FORM_CONTROLS"
+msgid "Form control~s"
+msgstr "양식 컨트롤(~S)"
+
 #. pbQtA
 #: sw/inc/strings.hrc:671
 msgctxt "STR_PRINTOPTUI_COMMENTS_ONLY"
@@ -3084,6 +3090,12 @@ msgctxt "STR_NUMRULE_OFF"
 msgid "List Style: (None)"
 msgstr "목록 스타일: (없음)"
 
+#. amiSY
+#: sw/inc/strings.hrc:1233
+msgctxt "ST_CTRL"
+msgid "Control"
+msgstr "컨트롤"
+
 #. A6Vgk
 #: sw/inc/strings.hrc:1239
 msgctxt "ST_RECENCY"
@@ -3101,6 +3113,12 @@ msgstr "유형별 필드"
 msgctxt "STR_IMGBTN_FRM_DOWN"
 msgid "Next frame"
 msgstr "다음 프레임"
+
+#. ZVCrD
+#: sw/inc/strings.hrc:1246
+msgctxt "STR_IMGBTN_CTRL_DOWN"
+msgid "Next control"
+msgstr "다음 컨트롤"
 
 #. Mwcvm
 #: sw/inc/strings.hrc:1248
@@ -9699,6 +9717,12 @@ msgctxt "printeroptions|extended_tip|placeholders"
 msgid "Enable this option to print text placeholders. Disable this option to leave the text placeholders blank in the printout."
 msgstr "이 옵션을 활성화하면 텍스트 자리 표시자를 인쇄합니다. 비활성화하면 인쇄물에서 텍스트 자리 표시자가 빈칸으로 남습니다."
 
+#. 3y2Gm
+#: sw/uiconfig/swriter/ui/printeroptions.ui:106
+msgctxt "printeroptions|formcontrols"
+msgid "Form controls"
+msgstr "양식 컨트롤(~S)"
+
 #. y7HG4
 #: sw/uiconfig/swriter/ui/printeroptions.ui:114
 msgctxt "printeroptions|extended_tip|formcontrols"
@@ -9734,6 +9758,18 @@ msgstr "이 옵션을 활성화하면 자동으로 삽입된 빈 페이지를 �
 msgctxt "extended_tip|graphics"
 msgid "Specifies whether the graphics of your text document are printed."
 msgstr "텍스트 문서의 그래픽을 인쇄할지 지정합니다."
+
+#. YXZkf
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:53
+msgctxt "printoptionspage|formcontrols"
+msgid "Form control_s"
+msgstr "양식 컨트롤(_S)"
+
+#. awozF
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:61
+msgctxt "extended_tip|formcontrols"
+msgid "Specifies whether the form control fields of the text document are printed."
+msgstr "텍스트 문서의 양식 컨트롤 필드를 인쇄할지 여부를 지정합니다."
 
 #. DAfze
 #: sw/uiconfig/swriter/ui/printoptionspage.ui:80
@@ -11108,6 +11144,18 @@ msgstr "프레임을 이동할 때 프레임 주위에 맞춤선을 표시합니
 msgctxt "extended_tip|graphics"
 msgid "Specifies whether to display images and objects on the screen."
 msgstr "화면에 이미지와 개체를 표시할지 지정합니다."
+
+#. jfsAp
+#: sw/uiconfig/swriter/ui/viewoptionspage.ui:152
+msgctxt "viewoptionspage|drawings"
+msgid "Dra_wings and controls"
+msgstr "그리기와 컨트롤(_W)"
+
+#. 9Rs4o
+#: sw/uiconfig/swriter/ui/viewoptionspage.ui:160
+msgctxt "extended_tip|drawings"
+msgid "Displays the drawings and controls contained in your document."
+msgstr "문서에 포함된 그리기와 컨트롤을 표시합니다."
 
 #. YonUg
 #: sw/uiconfig/swriter/ui/viewoptionspage.ui:171

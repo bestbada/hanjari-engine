@@ -22,6 +22,18 @@ msgctxt "RID_STR_NO_REFRESH_AFTERLAST"
 msgid "A row cannot be refreshed when the ResultSet is positioned after the last row."
 msgstr "ResultSet이 마지막 행 뒤에 위치해 있으면 행을 새로 고칠 수 없습니다."
 
+#. e4rD6
+#: dbaccess/inc/strings.hrc:175
+msgctxt "RID_STR_FORMS_HELP_TEXT"
+msgid "Create a form by specifying the record source, controls, and control properties."
+msgstr "레코드 원본, 컨트롤 및 컨트롤 속성을 지정하여 양식을 만듭니다."
+
+#. WMRFD
+#: dbaccess/inc/strings.hrc:176
+msgctxt "RID_STR_REPORT_HELP_TEXT"
+msgid "Create a report by specifying the record source, controls, and control properties."
+msgstr "레코드 원본, 컨트롤 및 컨트롤 속성을 지정하여 보고서를 만듭니다."
+
 #. i4BHJ
 #: dbaccess/inc/strings.hrc:186
 msgctxt "STR_PREVIEW"
