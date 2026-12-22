@@ -1,0 +1,95 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 321cc35..f980dfa 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -1413,7 +1413,7 @@ public class LOActivity extends AppCompatActivity {
+                     }
+                     outputStream.flush();
+                 } catch (Exception e) {
+-                    Toast.makeText(this, "Something went wrong while exporting: " + e.getMessage(), Toast.LENGTH_SHORT).show();
++                    Toast.makeText(this, getString(R.string.failed_to_export, e.getMessage()), Toast.LENGTH_SHORT).show();
+                     e.printStackTrace();
+                 } finally {
+                     try {
+@@ -1472,7 +1472,7 @@ public class LOActivity extends AppCompatActivity {
+                         outputStream.flush();
+                         _tempFile = tempFile;
+                     } catch (Exception e) {
+-                        Toast.makeText(this, "Something went wrong while Saving as: " + e.getMessage(), Toast.LENGTH_SHORT).show();
++                        Toast.makeText(this, getString(R.string.failed_to_save_as, e.getMessage()), Toast.LENGTH_SHORT).show();
+                         e.printStackTrace();
+                     } finally {
+                         try {
+diff --git a/android/lib/src/main/res/values-ko/strings.xml b/android/lib/src/main/res/values-ko/strings.xml
+index a9d5013..7af3a1f 100644
+--- a/android/lib/src/main/res/values-ko/strings.xml
++++ b/android/lib/src/main/res/values-ko/strings.xml
+@@ -1,12 +1,12 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="temp_file_saving_disabled">이 파일은 읽기 전용이며, 저장이 비활성화됩니다.</string>
+-    <string name="file_chromeos_read_only">이 파일은 이 위치에 저장할 수 없으며, 읽기 전용으로 열립니다. 전체 읽기/쓰기 액세스를 위해 재생 파일로 이동합니다.</string>
++    <string name="temp_file_saving_disabled">원본 앱에서 읽기 전용으로 공유한 파일입니다. 바꾸려면 \"사본 편집\"을 사용하십시오.</string>
++    <string name="file_chromeos_read_only">이 위치에는 파일을 저장할 수 없어 읽기 전용으로 엽니다. 읽고 쓰려면 파일을 \"Play 파일\"로 옮기십시오.</string>
+     <string name="storage_permission_required">저장 권한이 필요합니다</string>
+-    <string name="failed_to_load_file">불러올 파일을 결정하지 못하였습니다</string>
++    <string name="failed_to_load_file">불러올 파일을 확인하지 못했습니다</string>
+     <string name="failed_to_insert_image">이미지를 삽입하지 못했습니다</string>
+     <string name="cannot_open_file_chooser">파일 선택기를 열 수 없습니다</string>
+-    <string name="preparing_for_the_first_start_after_an_update">업데이트 후 첫 번째 시작을 준비하는 중입니다.</string>
++    <string name="preparing_for_the_first_start_after_an_update">업데이트한 뒤 처음 시작할 준비를 하는 중입니다.</string>
+     <string name="rate_now">지금 평가</string>
+     <string name="rate_our_app_title">%1$s를 이용해 주셔서 감사합니다!</string>
+     <string name="loading">불러오는 중...</string>
+@@ -14,13 +14,26 @@
+     <string name="restarting">다시 시작하는 중...</string>
+     <string name="cant_open_the_document">문서를 열 수 없습니다</string>
+     <string name="view_only">보기 전용</string>
+-    <string name="edit_copy">사본 편집하기</string>
++    <string name="edit_copy">사본 편집</string>
+     <string name="ask_for_copy">이 문서는 읽기 전용입니다. 편집을 위해 사본을 만드시겠습니까?</string>
+-    <string name="use_text">텍스트 형식 사용하기</string>
+-    <string name="use_odf">ODF 형식 사용하기</string>
+-    <string name="ask_for_convert_odf">파일 형식 확정하기</string>
+-    <string name="convert_odf_message">이 문서에는 현재 선택한 \"텍스트\" 파일 형식으로 저장할 수 없는 서식 또는 콘텐츠가 포함되어 있을 수 있습니다.</string>
++    <string name="use_text">텍스트 형식 사용</string>
++    <string name="use_odf">ODF 형식 사용</string>
++    <string name="ask_for_convert_odf">파일 형식 확인</string>
++    <string name="convert_odf_message">이 문서에는 지금 선택한 \"텍스트\" 파일 형식으로 저장할 수 없는 서식이나 내용이 있을 수 있습니다.</string>
+     <string name="ask_save_before_close">바꾼 내용을 저장할까요?</string>
+     <string name="save_and_close">저장</string>
+     <string name="close_without_saving">저장 안 함</string>
++    <string name="all_files_access_title">읽기 전용으로 열었습니다</string>
++    <string name="all_files_access_message">이 파일을 공유한 앱이 변경 내용을 다시 저장하도록 허용하지 않았습니다.\n\n여기에서 편집하려면 이 앱이 파일이 있는 위치에 저장할 수 있도록 \"모든 파일 액세스\" 권한을 허용하십시오.</string>
++    <string name="all_files_access_grant">액세스 허용</string>
++    <string name="do_not_ask_again">다시 묻지 않기</string>
++    <string name="failed_to_save_file">변경 내용을 파일에 저장하지 못했습니다</string>
++    <string name="later">나중에</string>
++    <string name="rate_our_app_text">마음에 드셨다면 Google Play에 평가를 남겨 주십시오. 좋은 의견은 저희에게 큰 힘이 됩니다.</string>
++    <string name="webview_too_old_title">WebView 업데이트 필요</string>
++    <string name="webview_too_old_message">%1$s는 이 기기의 WebView 구성 요소로 문서를 표시하는데, 버전이 너무 오래되었습니다.\n\n설치됨: %2$s, 버전 %3$d\n필요: 버전 %4$d 이상\n\n업데이트가 있는지 확인하십시오. 업데이트가 없으면 이 기기에서는 %1$s로 문서를 열 수 없습니다.</string>
++    <string name="failed_to_export">내보내지 못했습니다: %1$s</string>
++    <string name="failed_to_save_as">다른 이름으로 저장하지 못했습니다: %1$s</string>
++    <string name="webview_update">업데이트 확인</string>
++    <string name="webview_too_old_close">닫기</string>
+ </resources>
+diff --git a/android/lib/src/main/res/values/strings.xml b/android/lib/src/main/res/values/strings.xml
+index bfc0d5d..fbb7557 100644
+--- a/android/lib/src/main/res/values/strings.xml
++++ b/android/lib/src/main/res/values/strings.xml
+@@ -15,7 +15,7 @@
+     <string name="rate_now">Rate now</string>
+     <string name="later">Later</string>
+     <string name="rate_our_app_title">Thank you for using %1$s!</string>
+-    <string name="rate_our_app_text">If you like it, please give us 5 stars in Google Play. Your good reviews are our best motivation.</string>
++    <string name="rate_our_app_text">If you like it, please leave a review in Google Play. Your feedback is our best motivation.</string>
+     <!-- Loading SlideShow Dialog Strings -->
+     <string name="loading">Loading...</string>
+     <string name="exiting">Exiting...</string>
+@@ -37,4 +37,6 @@
+     <string name="ask_save_before_close">Save changes before closing?</string>
+     <string name="save_and_close">Save</string>
+     <string name="close_without_saving">Don\'t save</string>
++    <string name="failed_to_export">Something went wrong while exporting: %1$s</string>
++    <string name="failed_to_save_as">Something went wrong while saving as: %1$s</string>
+ </resources>
