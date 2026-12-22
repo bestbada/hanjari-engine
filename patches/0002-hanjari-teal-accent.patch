@@ -1,0 +1,38 @@
+diff -ru a/browser/css/color-palette.css b/browser/css/color-palette.css
+--- a/browser/css/color-palette.css	2026-12-22 20:48:14.535632038 +0900
++++ b/browser/css/color-palette.css	2026-12-22 20:48:24.723526007 +0900
+@@ -129,7 +129,8 @@
+ /* --doc-type is the accent of each app. --doc-type-fill is the same accent as a fill under white
+    text. The fill keeps these values in the dark palette, where they sit between 5.2:1 and 6.4:1
+    against white. */
+-[data-doctype='text'] {--doc-type: 3, 105, 163; --doc-type-fill: 3, 105, 163;}
+-[data-doctype='spreadsheet'] {--doc-type: 16, 104, 2; --doc-type-fill: 16, 104, 2;}
+-[data-doctype='presentation'] {--doc-type: 163, 62, 3; --doc-type-fill: 163, 62, 3;}
+-[data-doctype='drawing'] {--doc-type: 135, 105, 0; --doc-type-fill: 135, 105, 0;}
++/* 한자리: 문서 종류와 상관없이 한자리 청록(#1f6f78)을 쓴다 */
++[data-doctype='text'] {--doc-type: 31, 111, 120; --doc-type-fill: 31, 111, 120;}
++[data-doctype='spreadsheet'] {--doc-type: 31, 111, 120; --doc-type-fill: 31, 111, 120;}
++[data-doctype='presentation'] {--doc-type: 31, 111, 120; --doc-type-fill: 31, 111, 120;}
++[data-doctype='drawing'] {--doc-type: 31, 111, 120; --doc-type-fill: 31, 111, 120;}
+diff -ru a/browser/css/color-palette-dark.css b/browser/css/color-palette-dark.css
+--- a/browser/css/color-palette-dark.css	2026-12-22 20:48:14.538632007 +0900
++++ b/browser/css/color-palette-dark.css	2026-12-22 20:48:24.724525997 +0900
+@@ -121,14 +121,14 @@
+    meaning needs, and the accent is the only thing marking an open row in
+    the import pane. */
+ [data-theme='dark'] [data-doctype='text'] {
+-	--doc-type: 91, 168, 224;
++	--doc-type: 79, 179, 188;
+ }
+ [data-theme='dark'] [data-doctype='spreadsheet'] {
+-	--doc-type: 106, 186, 106;
++	--doc-type: 79, 179, 188;
+ }
+ [data-theme='dark'] [data-doctype='presentation'] {
+-	--doc-type: 217, 119, 63;
++	--doc-type: 79, 179, 188;
+ }
+ [data-theme='dark'] [data-doctype='drawing'] {
+-	--doc-type: 216, 178, 58;
++	--doc-type: 79, 179, 188;
+ }
