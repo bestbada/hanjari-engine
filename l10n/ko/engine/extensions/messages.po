@@ -171,7 +171,7 @@ msgstr ""
 "\n"
 "예를 들어 전자 메일 주소를 \"email\", \"E-mail\", \"EM\" 또는 전혀 다른 이름의 필드에 저장했을 수 있습니다.\n"
 "\n"
-"아래 단추를 클릭하면 데이터 원본의 설정을 입력할 수 있는 다른 대화 상자가 열립니다."
+"아래 버튼을 클릭하면 데이터 원본의 설정을 입력할 수 있는 다른 대화 상자가 열립니다."
 
 #. 94fxb
 #: extensions/uiconfig/sabpilot/ui/fieldassignpage.ui:46
@@ -279,13 +279,13 @@ msgstr "로컬 사본"
 #: extensions/uiconfig/sbibliography/ui/mappingdialog.ui:1073
 msgctxt "mappingdialog|extended_tip|MappingDialog"
 msgid "Lets you map the column headings to data fields from a different data source. To define a different data source for your bibliography, click the Data Source button on the record's Object bar."
-msgstr "열 제목을 다른 데이터 원본의 데이터 필드에 매핑할 수 있습니다. 참고 문헌에 다른 데이터 원본을 지정하려면 레코드의 개체 모음에서 데이터 원본 단추를 클릭합니다."
+msgstr "열 제목을 다른 데이터 원본의 데이터 필드에 매핑할 수 있습니다. 참고 문헌에 다른 데이터 원본을 지정하려면 레코드의 개체 모음에서 데이터 원본 버튼을 클릭합니다."
 
 #. DGQhT
 #: extensions/uiconfig/sbibliography/ui/toolbar.ui:107
 msgctxt "toolbar|extended_tip|TBC_BT_COL_ASSIGN"
 msgid "Lets you map the column headings to data fields from a different data source. To define a different data source for your bibliography, click the Data Source button on the record's Object bar."
-msgstr "열 제목을 다른 데이터 원본의 데이터 필드에 매핑할 수 있습니다. 참고 문헌에 다른 데이터 원본을 지정하려면 레코드의 개체 모음에서 데이터 원본 단추를 클릭합니다."
+msgstr "열 제목을 다른 데이터 원본의 데이터 필드에 매핑할 수 있습니다. 참고 문헌에 다른 데이터 원본을 지정하려면 레코드의 개체 모음에서 데이터 원본 버튼을 클릭합니다."
 
 #. 8s8QS
 #: extensions/uiconfig/sbibliography/ui/toolbar.ui:118
@@ -469,3 +469,15 @@ msgstr "가로 스크롤 막대"
 msgctxt "RID_STR_VSCROLL"
 msgid "Vertical scroll bar"
 msgstr "세로 스크롤 막대"
+
+#. WZ2Yp
+#: extensions/inc/stringarrays.hrc:244
+msgctxt "RID_RSC_ENUM_TEXT_ANCHOR_TYPE"
+msgid "As Character"
+msgstr "문자처럼"
+
+#. YoyL2
+#: extensions/inc/strings.hrc:237
+msgctxt "RID_STR_ANCHOR_TYPE"
+msgid "Anchor"
+msgstr "고정 위치"

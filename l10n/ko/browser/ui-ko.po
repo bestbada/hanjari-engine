@@ -3944,7 +3944,7 @@ msgstr "도구"
 
 #: src/control/onboarding/OnboardingSteps.ts:61
 msgid "The buttons of the tab you selected appear along this row."
-msgstr "선택한 탭의 단추가 이 줄에 표시됩니다."
+msgstr "선택한 탭의 버튼이 이 줄에 표시됩니다."
 
 #: src/control/onboarding/OnboardingSteps.ts:67
 msgid "The toolbar"
@@ -3952,7 +3952,7 @@ msgstr "도구 모음"
 
 #: src/control/onboarding/OnboardingSteps.ts:68
 msgid "The buttons you need most often sit here, under the menus."
-msgstr "가장 자주 필요한 단추는 메뉴 아래 이곳에 있습니다."
+msgstr "가장 자주 필요한 버튼은 메뉴 아래 이곳에 있습니다."
 
 #: src/control/onboarding/OnboardingSteps.ts:74
 msgid "The formula bar"
@@ -5283,7 +5283,7 @@ msgstr "마지막 열"
 
 #: src/control/Notebookbar.CalcTableTab.ts:317
 msgid "Filter Buttons"
-msgstr "필터 단추"
+msgstr "필터 버튼"
 
 #: src/control/Notebookbar.ImpressAnimationTab.ts:24 src/slideshow/engine/SlideShowHandler.ts:410
 msgid "Animation"
@@ -7479,7 +7479,7 @@ msgstr "앞"
 
 #: src/control/HRuler.ts:404
 msgid "Double-click to insert a tab stop. Right-click for more options."
-msgstr "두 번 클릭하면 탭 정지를 삽입합니다. 추가 옵션을 보려면 마우스 오른쪽 단추를 클릭하십시오."
+msgstr "두 번 클릭하면 탭 정지를 삽입합니다. 추가 옵션을 보려면 마우스 오른쪽 버튼을 클릭하십시오."
 
 #: src/control/HRuler.ts:788 src/control/HRuler.ts:953
 msgid "Left Margin"
@@ -9200,7 +9200,7 @@ msgstr "클립보드에 복사하는 중"
 
 #: src/map/Clipboard.js:1736
 msgid "Your browser has very limited access to the clipboard, so please use the paste buttons on your on-screen keyboard instead."
-msgstr "브라우저의 클립보드 접근이 매우 제한되어 있으므로, 대신 화상 키보드의 붙여넣기 단추를 사용하십시오."
+msgstr "브라우저의 클립보드 접근이 매우 제한되어 있으므로, 대신 화상 키보드의 붙여넣기 버튼을 사용하십시오."
 
 #: src/map/Clipboard.js:1743
 msgid "In a cloud document, paste with these keyboard shortcuts:"

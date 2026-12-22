@@ -2023,13 +2023,13 @@ msgstr "변경 내용 기록을 사용하려면 선택합니다. 편집 - 변경
 #: sfx2/uiconfig/ui/securityinfopage.ui:72
 msgctxt "securityinfopage|extended_tip|protect"
 msgid "Protects the change recording state with a password. If change recording is protected for the current document, the button is named Unprotect. Click Unprotect and type the correct password to disable the protection."
-msgstr "변경 내용 기록 상태를 암호로 보호합니다. 현재 문서의 변경 내용 기록이 보호되어 있으면 단추 이름이 '보호 해제'가 됩니다. '보호 해제'를 클릭하고 올바른 암호를 입력하면 보호가 해제됩니다."
+msgstr "변경 내용 기록 상태를 암호로 보호합니다. 현재 문서의 변경 내용 기록이 보호되어 있으면 버튼 이름이 '보호 해제'가 됩니다. '보호 해제'를 클릭하고 올바른 암호를 입력하면 보호가 해제됩니다."
 
 #. UEdGx
 #: sfx2/uiconfig/ui/securityinfopage.ui:91
 msgctxt "securityinfopage|extended_tip|unprotect"
 msgid "Protects the change recording state with a password. If change recording is protected for the current document, the button is named Unprotect. Click Unprotect and type the correct password to disable the protection."
-msgstr "변경 내용 기록 상태를 암호로 보호합니다. 현재 문서의 변경 내용 기록이 보호되어 있으면 단추 이름이 '보호 해제'가 됩니다. '보호 해제'를 클릭하고 올바른 암호를 입력하면 보호가 해제됩니다."
+msgstr "변경 내용 기록 상태를 암호로 보호합니다. 현재 문서의 변경 내용 기록이 보호되어 있으면 버튼 이름이 '보호 해제'가 됩니다. '보호 해제'를 클릭하고 올바른 암호를 입력하면 보호가 해제됩니다."
 
 #. zmWnH
 #: sfx2/uiconfig/ui/startcenter.ui:24

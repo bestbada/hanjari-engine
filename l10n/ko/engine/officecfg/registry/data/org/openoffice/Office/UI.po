@@ -7904,7 +7904,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Open the Navigator Deck"
-msgstr "탐색기 덱 열기"
+msgstr "탐색기 사이드바 열기"
 
 #. uaVMn
 #: ImpressWindowState.xcu
@@ -9084,7 +9084,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Show outline-folding buttons"
-msgstr "개요 접기 단추 표시"
+msgstr "개요 접기 버튼 표시"
 
 #. 4hvcy
 #: WriterCommands.xcu
@@ -9094,7 +9094,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Shows a button next to headings and subheadings to help with outline folding. Even without the button, you can do outline folding with the Navigator."
-msgstr "제목과 부제목 옆에 개요 접기에 쓰는 단추를 표시합니다. 단추가 없어도 탐색기에서 개요를 접을 수 있습니다."
+msgstr "제목과 부제목 옆에 개요 접기에 쓰는 버튼을 표시합니다. 버튼이 없어도 탐색기에서 개요를 접을 수 있습니다."
 
 #. Y5v4z
 #: WriterCommands.xcu
@@ -9684,7 +9684,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Anchor To Page"
-msgstr "페이지에 위치 고정"
+msgstr "페이지에 고정"
 
 #. cASxB
 #: WriterCommands.xcu
@@ -9694,7 +9694,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Anchor To Paragraph"
-msgstr "단락에 위치 고정"
+msgstr "단락에 고정"
 
 #. VEifD
 #: WriterCommands.xcu
@@ -9824,7 +9824,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Anchor To Frame"
-msgstr "프레임에 위치 고정"
+msgstr "프레임에 고정"
 
 #. 9TgfH
 #: WriterCommands.xcu
@@ -9844,7 +9844,7 @@ msgctxt ""
 "ContextLabel\n"
 "value.text"
 msgid "As C~haracter"
-msgstr "문자로(~H)"
+msgstr "문자처럼(~H)"
 
 #. txrx7
 #: WriterCommands.xcu
@@ -11834,7 +11834,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Open the Manage Changes Deck"
-msgstr "변경 내용 관리 덱 열기"
+msgstr "변경 내용 관리 사이드바 열기"
 
 #. 3FWWs
 #: WriterCommands.xcu
@@ -11844,7 +11844,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Open the Find Deck"
-msgstr "찾기 덱 열기"
+msgstr "찾기 사이드바 열기"
 
 #. utLx9
 #: WriterCommands.xcu
@@ -14777,3 +14777,183 @@ msgctxt ""
 "value.text"
 msgid "Horizontal Scroll Bar"
 msgstr "가로 스크롤 막대"
+
+#. J9vEm
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:ToggleAnchorType\n"
+"Label\n"
+"value.text"
+msgid "Change Anchor"
+msgstr "고정 위치 변경"
+
+#. JeWip
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:SetAnchorToPage\n"
+"Label\n"
+"value.text"
+msgid "Anchor: To P~age"
+msgstr "고정 위치: 페이지(~A)"
+
+#. wbGVH
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:SetAnchorToCell\n"
+"Label\n"
+"value.text"
+msgid "Anchor: To ~Cell"
+msgstr "고정 위치: 셀(~C)"
+
+#. E93yr
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:SetAnchorToCellResize\n"
+"Label\n"
+"value.text"
+msgid "Anchor: To Cell (~resize with cell)"
+msgstr "고정 위치: 셀(셀에 맞춰 크기 조정)(~R)"
+
+#. Rea3m
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:SidebarDeck.ScFunctionsDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Functions Deck"
+msgstr "함수 사이드바 열기"
+
+#. sBp7W
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:SidebarDeck.ShapesDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Shapes Deck"
+msgstr "도형 사이드바 열기"
+
+#. SziV6
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:SidebarDeck.SdSlideTransitionDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Slide Transition Deck"
+msgstr "화면 전환 사이드바 열기"
+
+#. DmUFe
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:SidebarDeck.SdCustomAnimationDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Custom Animation Deck"
+msgstr "사용자 지정 애니메이션 사이드바 열기"
+
+#. H8jxa
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:SidebarDeck.SdMasterPagesDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Master Slides Deck"
+msgstr "슬라이드 마스터 사이드바 열기"
+
+#. ACwaJ
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:SidebarDeck.PropertyDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Properties Deck"
+msgstr "속성 사이드바 열기"
+
+#. kHuni
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:SidebarDeck.StyleListDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Styles Deck"
+msgstr "스타일 사이드바 열기"
+
+#. X4FoZ
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:SidebarDeck.GalleryDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Gallery Deck"
+msgstr "갤러리 사이드바 열기"
+
+#. 3BnCF
+#: MathCommands.xcu
+msgctxt ""
+"MathCommands.xcu\n"
+"..MathCommands.UserInterface.Popups..uno:SidebarDeck.ElementsDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Elements Deck"
+msgstr "요소 사이드바 열기"
+
+#. Eddjt
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:SetAnchorAtChar\n"
+"Label\n"
+"value.text"
+msgid "Anchor to Character"
+msgstr "문자에 고정"
+
+#. 5D2ho
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:SetAnchorToChar\n"
+"Label\n"
+"value.text"
+msgid "Anchor as Character"
+msgstr "문자처럼 고정"
+
+#. nFACE
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:SidebarDeck.WriterPageDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Page Deck"
+msgstr "페이지 사이드바 열기"
+
+#. foho3
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:SidebarDeck.InspectorDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Style Inspector Deck"
+msgstr "스타일 검사기 사이드바 열기"
+
+#. nDjPh
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:SidebarDeck.A11yCheckDeck\n"
+"Label\n"
+"value.text"
+msgid "Open the Accessibility Check Deck"
+msgstr "접근성 검사 사이드바 열기"

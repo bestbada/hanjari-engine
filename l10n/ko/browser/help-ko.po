@@ -1116,7 +1116,7 @@ msgstr "<span class=\"def\">탭:</span> 명령은 문서 유형에 따라 상단
 
 #: html/cool-help.html%2Bdiv.div.div.p:410-5
 msgid "<span class=\"def\">Context menus:</span> On clicking with the right mouse button, a menu appears with commands associated with the underlying object."
-msgstr "<span class=\"def\">상황에 맞는 메뉴:</span> 마우스 오른쪽 단추를 클릭하면 해당 개체와 관련된 명령이 담긴 메뉴가 나타납니다."
+msgstr "<span class=\"def\">상황에 맞는 메뉴:</span> 마우스 오른쪽 버튼을 클릭하면 해당 개체와 관련된 명령이 담긴 메뉴가 나타납니다."
 
 #: html/cool-help.html%2Bdiv.div.div.p:413-5
 msgid "<span class=\"def\">The status bar:</span> The status bar is shown in the bottom, and contains several useful options and features."
@@ -1124,7 +1124,7 @@ msgstr "<span class=\"def\">상태 표시줄:</span> 상태 표시줄은 아래�
 
 #: html/cool-help.html%2Bdiv.div.div.div.img[alt]:414-49
 msgid "Status bar showing the page number, the word count, the language, the view buttons and the zoom"
-msgstr "페이지 번호, 단어 수, 언어, 보기 단추, 확대/축소를 표시하는 상태 표시줄"
+msgstr "페이지 번호, 단어 수, 언어, 보기 버튼, 확대/축소를 표시하는 상태 표시줄"
 
 #: html/cool-help.html%2Bdiv.div.div.p:417-5
 msgid "<span class=\"def\">Searching:</span> Choose <span class=\"ui\">Search</span> on the <span class=\"ui\">Home</span> tab, or press <kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>F</kbd>. In text documents the search box of the <span class=\"ui\">Navigation</span> pane gets the focus: type the text and press <kbd>Enter</kbd> to list the matches on the <span class=\"ui\">Results</span> tab, then click a match to go to it. In spreadsheets, presentations and drawings the <span class=\"ui\">Find and Replace</span> dialog opens."
@@ -1132,7 +1132,7 @@ msgstr "<span class=\"def\">검색:</span> <span class=\"ui\">홈</span> 탭에�
 
 #: html/cool-help.html%2Bdiv.div.div.p:418-5
 msgid "On a phone, the search bar has buttons next to the search box:"
-msgstr "휴대전화에서는 검색 표시줄의 검색 상자 옆에 다음 단추가 있습니다."
+msgstr "휴대전화에서는 검색 표시줄의 검색 상자 옆에 다음 버튼이 있습니다."
 
 #: html/cool-help.html%2Bdiv.div.div.ul.li:420-7
 msgid "Search backwards"
@@ -1148,7 +1148,7 @@ msgstr "검색 취소(텍스트를 검색한 경우에만 나타남)"
 
 #: html/cool-help.html%2Bdiv.div.div.p:426-5
 msgid "<span class=\"def\">The zoom bar:</span> The zoom bar includes buttons to reset zoom to 100%, zoom out and zoom in. The zoom applies to the document area, the user interface is not affected. The current level of zoom is shown in this area."
-msgstr "<span class=\"def\">확대/축소 표시줄:</span> 확대/축소 표시줄에는 배율을 100%로 재설정하는 단추, 축소 단추, 확대 단추가 있습니다. 확대/축소는 문서 영역에 적용되며 사용자 인터페이스에는 영향을 주지 않습니다. 현재 배율이 이 영역에 표시됩니다."
+msgstr "<span class=\"def\">확대/축소 표시줄:</span> 확대/축소 표시줄에는 배율을 100%로 재설정하는 버튼, 축소 버튼, 확대 버튼이 있습니다. 확대/축소는 문서 영역에 적용되며 사용자 인터페이스에는 영향을 주지 않습니다. 현재 배율이 이 영역에 표시됩니다."
 
 #: html/cool-help.html%2Bdiv.div.div.p:427-5
 msgid "Text, charts, shapes and svg images will stay sharp, when zooming in, you will only see pixels appear at inserted images, such as jpg’s or png’s."
@@ -1188,7 +1188,7 @@ msgstr "문서를 열려면 플랫폼의 파일 관리자에서 <span class=\"pr
 
 #: html/cool-help.html%2Bdiv.div.div.p:450-7
 msgid "An existing document opens in view mode, so that you can read it without changing it by accident. To start editing, click <span class=\"ui\">Viewing</span> in the top right corner and choose <span class=\"ui\">Editing Mode</span>. On a phone or tablet, tap the edit button (the pencil) in the bottom right corner instead. New documents and documents created from a template open ready to edit."
-msgstr "기존 문서는 보기 모드로 열리므로 실수로 변경하지 않고 읽을 수 있습니다. 편집을 시작하려면 오른쪽 위 모서리의 <span class=\"ui\">보는 중</span>을 클릭하고 <span class=\"ui\">편집 모드</span>를 선택합니다. 휴대전화나 태블릿에서는 대신 오른쪽 아래 모서리의 편집 단추(연필)를 누릅니다. 새 문서와 템플릿으로 만든 문서는 바로 편집할 수 있는 상태로 열립니다."
+msgstr "기존 문서는 보기 모드로 열리므로 실수로 변경하지 않고 읽을 수 있습니다. 편집을 시작하려면 오른쪽 위 모서리의 <span class=\"ui\">보는 중</span>을 클릭하고 <span class=\"ui\">편집 모드</span>를 선택합니다. 휴대전화나 태블릿에서는 대신 오른쪽 아래 모서리의 편집 버튼(연필)을 누릅니다. 새 문서와 템플릿으로 만든 문서는 바로 편집할 수 있는 상태로 열립니다."
 
 #: html/cool-help.html%2Bdiv.div.div.p:456-7
 msgid "If the document is locked by another application, it stays in view mode."
@@ -1372,7 +1372,7 @@ msgstr "맞춤법 검사"
 
 #: html/cool-help.html%2Bdiv.div.div.p:546-5
 msgid "<span class=\"productname\">{productname}</span> can check spelling in text documents, spreadsheets and presentations. A red wavy underline indicates misspelled words. Click on the right mouse button to open a context menu with suggested misspelling corrections."
-msgstr "<span class=\"productname\">{productname}</span>는 텍스트 문서, 스프레드시트, 프레젠테이션에서 맞춤법을 검사할 수 있습니다. 빨간색 물결 밑줄은 맞춤법이 틀린 단어를 나타냅니다. 마우스 오른쪽 단추를 클릭하면 맞춤법 수정 제안이 담긴 상황에 맞는 메뉴가 열립니다."
+msgstr "<span class=\"productname\">{productname}</span>는 텍스트 문서, 스프레드시트, 프레젠테이션에서 맞춤법을 검사할 수 있습니다. 빨간색 물결 밑줄은 맞춤법이 틀린 단어를 나타냅니다. 마우스 오른쪽 버튼을 클릭하면 맞춤법 수정 제안이 담긴 상황에 맞는 메뉴가 열립니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.img[alt]:547-54
 msgid "Text with a red wavy underline beneath a misspelled word"
@@ -1444,7 +1444,7 @@ msgstr "<span class=\"def\">개요:</span> 데이터의 개요를 만들고 행�
 
 #: html/cool-help.html%2Bdiv.div.div.div.div.img[alt]:591-49
 msgid "Spreadsheet with row and column grouping controls showing outline level buttons and collapse/expand toggles"
-msgstr "개요 수준 단추와 접기/펼치기 토글이 있는 행·열 그룹 컨트롤이 표시된 스프레드시트"
+msgstr "개요 수준 버튼과 접기/펼치기 토글이 있는 행·열 그룹 컨트롤이 표시된 스프레드시트"
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:594-5
 msgid "<span class=\"def\">Data validation:</span> For each cell, you can define entries to be valid. Invalid entries to a cell will be rejected. To enable data validation:"
@@ -1480,7 +1480,7 @@ msgstr "<span class=\"def\">코멘트:</span> 스프레드시트에서는 셀당
 
 #: html/cool-help.html%2Bdiv.div.div.div.div.img[alt]:610-52
 msgid "Spreadsheet cell with a comment popup showing the author, date, comment text, and Save/Cancel buttons"
-msgstr "작성자, 날짜, 코멘트 내용, 저장/취소 단추를 보여 주는 코멘트 팝업이 있는 스프레드시트 셀"
+msgstr "작성자, 날짜, 코멘트 내용, 저장/취소 버튼을 보여 주는 코멘트 팝업이 있는 스프레드시트 셀"
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:613-5
 msgid "<span class=\"def\">Conditional formatting:</span> <span class=\"productname\">{productname}</span> adds symbols to each cell of a range based on cells conditions. Select the cell range and click <span class=\"ui\">Conditional</span> on the <span class=\"ui\">Home</span> tab. Select the symbol set to apply on the range."
@@ -1500,7 +1500,7 @@ msgstr "<span class=\"productname\">{productname}</span>는 문서가 인쇄될 
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:629-30
 msgid "Context menus are available on clicking the right mouse button. The commands available in the context menu are related - not extensively - to the underlying object in the document."
-msgstr "마우스 오른쪽 단추를 클릭하면 상황에 맞는 메뉴를 사용할 수 있습니다. 상황에 맞는 메뉴의 명령은 문서의 해당 개체와 관련되어 있지만, 모든 관련 명령을 담고 있지는 않습니다."
+msgstr "마우스 오른쪽 버튼을 클릭하면 상황에 맞는 메뉴를 사용할 수 있습니다. 상황에 맞는 메뉴의 명령은 문서의 해당 개체와 관련되어 있지만, 모든 관련 명령을 담고 있지는 않습니다."
 
 #: html/cool-help.html%2Bdiv.div.div.h3:632-5
 msgid "Formatting text"
@@ -1556,7 +1556,7 @@ msgstr "변경 종류, 작성자, 날짜를 보여 주는, 삽입된 텍스트 �
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:657-5
 msgid "Changes made by different people are shown in different colors. Point at a change to see who made it and when. To accept or reject a change, right-click it and choose <span class=\"ui\">Accept Change</span> or <span class=\"ui\">Reject Change</span>."
-msgstr "여러 사람이 변경한 내용은 서로 다른 색으로 표시됩니다. 변경 내용을 가리키면 누가 언제 변경했는지 볼 수 있습니다. 변경 내용을 수락하거나 거부하려면 마우스 오른쪽 단추로 클릭한 다음 <span class=\"ui\">변경 내용 수락</span> 또는 <span class=\"ui\">변경 내용 거부</span>를 선택합니다."
+msgstr "여러 사람이 변경한 내용은 서로 다른 색으로 표시됩니다. 변경 내용을 가리키면 누가 언제 변경했는지 볼 수 있습니다. 변경 내용을 수락하거나 거부하려면 마우스 오른쪽 버튼으로 클릭한 다음 <span class=\"ui\">변경 내용 수락</span> 또는 <span class=\"ui\">변경 내용 거부</span>를 선택합니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:658-5
 msgid "If the administrator turned it on, the changes are also shown in boxes on the right of the document, like comments, with icons to accept or reject them. You can also add a comment there."
@@ -1720,7 +1720,7 @@ msgstr "텍스트의 일부 단어에 있는 파란 물결 밑줄은 무엇입�
 
 #: html/cool-help.html%2Bdiv.div.div.p:745-5
 msgid "Grammar errors in the text are marked with the blue wavy underline. Click on the underlined text with the right mouse button to open a menu with suggestions to correct the grammar error and the offending grammar rules. Select the right suggestion to change the text."
-msgstr "텍스트의 문법 오류는 파란 물결 밑줄로 표시됩니다. 밑줄 친 텍스트를 마우스 오른쪽 단추로 클릭하면 문법 오류를 고칠 제안과 위반한 문법 규칙이 있는 메뉴가 열립니다. 알맞은 제안을 선택하여 텍스트를 바꿉니다."
+msgstr "텍스트의 문법 오류는 파란 물결 밑줄로 표시됩니다. 밑줄 친 텍스트를 마우스 오른쪽 버튼으로 클릭하면 문법 오류를 고칠 제안과 위반한 문법 규칙이 있는 메뉴가 열립니다. 알맞은 제안을 선택하여 텍스트를 바꿉니다."
 
 #: html/cool-help.html%2Bdiv.div.div.h4:748-5
 msgid "Is there a thesaurus?"
@@ -1784,7 +1784,7 @@ msgstr "드롭다운 목록으로 표시된 문자를 찾아보거나 <span clas
 
 #: html/cool-help.html%2Bdiv.div.div.div.ol.li:776-7
 msgid "Press <span class=\"ui\">Insert</span> button. To close the dialog, press <span class=\"ui\">Cancel</span>."
-msgstr "<span class=\"ui\">삽입</span> 단추를 누릅니다. 대화 상자를 닫으려면 <span class=\"ui\">취소</span>를 누릅니다."
+msgstr "<span class=\"ui\">삽입</span> 버튼을 누릅니다. 대화 상자를 닫으려면 <span class=\"ui\">취소</span>를 누릅니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.h4:780-5
 msgid "Why can't I delete text? It just gets a strike-through?"
@@ -1824,11 +1824,11 @@ msgstr "변경 내용을 숨기려면 <span class=\"ui\">검토</span> → <span
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:792-5
 msgid "Changes can be accepted or rejected. To accept or reject a change, right-click it and choose <span class=\"ui\">Accept Change</span> or <span class=\"ui\">Reject Change</span>. Alternatively, place the cursor in the change and choose <span class=\"ui\">Review</span> → <span class=\"ui\">Accept</span> or <span class=\"ui\">Reject</span>. Furthermore, if you need to filter changes before accepting or rejecting, choose <span class=\"ui\">Review</span> → <span class=\"ui\">Manage</span>. A dialog shows a list of all tracked changes. Use the dialog buttons accordingly."
-msgstr "변경 내용은 수락하거나 거부할 수 있습니다. 변경 내용을 수락하거나 거부하려면 마우스 오른쪽 단추로 클릭하고 <span class=\"ui\">변경 내용 수락</span> 또는 <span class=\"ui\">변경 내용 거부</span>를 선택합니다. 또는 변경 내용에 커서를 놓고 <span class=\"ui\">검토</span> → <span class=\"ui\">수락</span> 또는 <span class=\"ui\">거부</span>를 선택합니다. 수락하거나 거부하기 전에 변경 내용을 필터링해야 하면 <span class=\"ui\">검토</span> → <span class=\"ui\">관리</span>를 선택합니다. 대화 상자에 추적한 모든 변경 내용 목록이 표시됩니다. 대화 상자의 단추를 알맞게 사용합니다."
+msgstr "변경 내용은 수락하거나 거부할 수 있습니다. 변경 내용을 수락하거나 거부하려면 마우스 오른쪽 버튼으로 클릭하고 <span class=\"ui\">변경 내용 수락</span> 또는 <span class=\"ui\">변경 내용 거부</span>를 선택합니다. 또는 변경 내용에 커서를 놓고 <span class=\"ui\">검토</span> → <span class=\"ui\">수락</span> 또는 <span class=\"ui\">거부</span>를 선택합니다. 수락하거나 거부하기 전에 변경 내용을 필터링해야 하면 <span class=\"ui\">검토</span> → <span class=\"ui\">관리</span>를 선택합니다. 대화 상자에 추적한 모든 변경 내용 목록이 표시됩니다. 대화 상자의 버튼을 알맞게 사용합니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.div.img[alt]:793-54
 msgid "Manage Changes dialog with a list of tracked changes showing action, author, date, and comment columns, and Accept, Reject, Accept All, Reject All buttons"
-msgstr "작업, 작성자, 날짜, 코멘트 열이 있는 변경 내용 목록과 수락, 거부, 모두 수락, 모두 거부 단추가 있는 변경 내용 관리 대화 상자"
+msgstr "작업, 작성자, 날짜, 코멘트 열이 있는 변경 내용 목록과 수락, 거부, 모두 수락, 모두 거부 버튼이 있는 변경 내용 관리 대화 상자"
 
 #: html/cool-help.html%2Bdiv.div.div.div.h4:796-5
 msgid "How do I set the margins of the document?"
@@ -1972,7 +1972,7 @@ msgstr "원본 셀에 글꼴, 배경색 등의 서식을 지정합니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.ol.li:864-7
 msgid "Select the cells you want to format. Release the mouse button."
-msgstr "서식을 지정할 셀을 선택합니다. 마우스 단추를 놓습니다."
+msgstr "서식을 지정할 셀을 선택합니다. 마우스 버튼을 놓습니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.h4:868-5
 msgid "What is “Clear Direct Formatting” icon?"
@@ -1988,7 +1988,7 @@ msgstr "시트 이름을 바꾸려면 어떻게 합니까?"
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:873-5
 msgid "Rename a sheet in the spreadsheet document using the context menu (using the right mouse button) over the sheet tab in the bottom. Enter the new sheet name in the dialog that follows."
-msgstr "아래쪽 시트 탭에서 마우스 오른쪽 단추로 상황에 맞는 메뉴를 열어 스프레드시트 문서의 시트 이름을 바꿉니다. 이어서 나타나는 대화 상자에 새 시트 이름을 입력합니다."
+msgstr "아래쪽 시트 탭에서 마우스 오른쪽 버튼으로 상황에 맞는 메뉴를 열어 스프레드시트 문서의 시트 이름을 바꿉니다. 이어서 나타나는 대화 상자에 새 시트 이름을 입력합니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.h4:881-5
 msgid "How can I run my slide show?"

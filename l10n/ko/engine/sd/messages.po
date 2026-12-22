@@ -303,7 +303,7 @@ msgstr ""
 #: sd/inc/strings.hrc:108
 msgctxt "STR_SCALE_TOOLTIP"
 msgid "Scaling factor of the document; right-click to change."
-msgstr "문서의 배율입니다. 변경하려면 마우스 오른쪽 단추로 클릭합니다."
+msgstr "문서의 배율입니다. 변경하려면 마우스 오른쪽 버튼으로 클릭합니다."
 
 #. aeQeS
 #: sd/inc/strings.hrc:124
@@ -421,7 +421,7 @@ msgstr "3D 즐겨찾기 적용"
 #: sd/inc/strings.hrc:217
 msgctxt "STR_STATUSBAR_MASTERPAGE"
 msgid "Slide Master name. Right-click for list or click for dialog."
-msgstr "슬라이드 마스터 이름. 목록을 보려면 마우스 오른쪽 단추를, 대화 상자를 열려면 클릭합니다."
+msgstr "슬라이드 마스터 이름. 목록을 보려면 마우스 오른쪽 버튼을, 대화 상자를 열려면 클릭합니다."
 
 #. KEEy2
 #: sd/inc/strings.hrc:219
@@ -3160,7 +3160,7 @@ msgstr "프레젠테이션 아래쪽에 탐색 모음 표시"
 #: sd/uiconfig/simpress/ui/presentationdialog.ui:686
 msgctxt "presentationdialog|navbar_btn_size_label"
 msgid "Buttons size:"
-msgstr "단추 크기:"
+msgstr "버튼 크기:"
 
 #. GJSvo
 #: sd/uiconfig/simpress/ui/presentationdialog.ui:699
@@ -3442,13 +3442,13 @@ msgstr "다음 시간 후 :"
 #: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:390
 msgctxt "slidetransitionspanel|extended_tip|rb_auto_repeat"
 msgid "Select to advance to the next slide after a number of seconds. Enter the seconds in the numerical field next to the spin button, or click the spin button."
-msgstr "일정 시간(초)이 지난 후 다음 슬라이드로 전환하려면 선택합니다. 스핀 단추 옆의 숫자 입력란에 시간(초)을 입력하거나 스핀 단추를 클릭합니다."
+msgstr "일정 시간(초)이 지난 후 다음 슬라이드로 전환하려면 선택합니다. 스핀 버튼 옆의 숫자 입력란에 시간(초)을 입력하거나 스핀 버튼을 클릭합니다."
 
 #. YqpBf
 #: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:412
 msgctxt "slidetransitionspanel|extended_tip|rb_auto_repeat_value"
 msgid "Select to advance to the next slide after a number of seconds. Enter the seconds in the numerical field next to the spin button, or click the spin button."
-msgstr "일정 시간(초)이 지난 후 다음 슬라이드로 전환하려면 선택합니다. 스핀 단추 옆의 숫자 입력란에 시간(초)을 입력하거나 스핀 단추를 클릭합니다."
+msgstr "일정 시간(초)이 지난 후 다음 슬라이드로 전환하려면 선택합니다. 스핀 버튼 옆의 숫자 입력란에 시간(초)을 입력하거나 스핀 버튼을 클릭합니다."
 
 #. F5Q8G
 #: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:427

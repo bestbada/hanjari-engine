@@ -5701,7 +5701,7 @@ msgstr "작업:"
 #: sc/uiconfig/scalc/ui/definename.ui:48
 msgctxt "definename|extended_tip|add"
 msgid "Click the Add button to add a new defined name."
-msgstr "추가 단추를 클릭하여 새 정의된 이름을 추가합니다."
+msgstr "추가 버튼을 클릭하여 새 정의된 이름을 추가합니다."
 
 #. EPtbZ
 #: sc/uiconfig/scalc/ui/definename.ui:110
@@ -6799,7 +6799,7 @@ msgstr "참조의 영역 유형(선택 사항)을 지정할 수 있습니다."
 #: sc/uiconfig/scalc/ui/managenamesdialog.ui:472
 msgctxt "managenamesdialog|extended_tip|add"
 msgid "Click the Add button to add a new defined name."
-msgstr "추가 단추를 클릭하여 새 정의된 이름을 추가합니다."
+msgstr "추가 버튼을 클릭하여 새 정의된 이름을 추가합니다."
 
 #. j3EMw
 #: sc/uiconfig/scalc/ui/managenamesdialog.ui:524
@@ -6979,13 +6979,13 @@ msgstr "셀 커서 위치가 나타내는 현재 데이터 범위를 지정합�
 #: sc/uiconfig/scalc/ui/navigatorpanel.ui:206
 msgctxt "navigatorpanel|extended_tip|start"
 msgid "Moves to the cell at the beginning of the current data range, which you can highlight using the Data Range button."
-msgstr "데이터 범위 단추로 강조할 수 있는 현재 데이터 범위의 시작 셀로 이동합니다."
+msgstr "데이터 범위 버튼으로 강조할 수 있는 현재 데이터 범위의 시작 셀로 이동합니다."
 
 #. cVJLu
 #: sc/uiconfig/scalc/ui/navigatorpanel.ui:222
 msgctxt "navigatorpanel|extended_tip|end"
 msgid "Moves to the cell at the end of the current data range, which you can highlight using the Data Range button."
-msgstr "데이터 범위 단추로 강조할 수 있는 현재 데이터 범위의 끝 셀로 이동합니다."
+msgstr "데이터 범위 버튼으로 강조할 수 있는 현재 데이터 범위의 끝 셀로 이동합니다."
 
 #. ZE2UD
 #: sc/uiconfig/scalc/ui/navigatorpanel.ui:262
@@ -7819,7 +7819,7 @@ msgstr "기본값(_D)"
 #: sc/uiconfig/scalc/ui/optsortlists.ui:38
 msgctxt "extended_tip|copy"
 msgid "Copies the contents of the cells in the Copy list from box. If you select a reference to related rows and columns, the Copy List dialog appears after clicking the button. You can use this dialog to define if the reference is converted to sort lists by row or by column."
-msgstr "'복사할 목록 범위' 상자에 있는 셀 내용을 복사합니다. 관련된 행과 열의 참조를 선택한 경우 이 단추를 클릭하면 목록 복사 대화 상자가 나타납니다. 이 대화 상자에서 참조를 행 단위와 열 단위 중 어느 쪽의 정렬 목록으로 변환할지 정할 수 있습니다."
+msgstr "'복사할 목록 범위' 상자에 있는 셀 내용을 복사합니다. 관련된 행과 열의 참조를 선택한 경우 이 버튼을 클릭하면 목록 복사 대화 상자가 나타납니다. 이 대화 상자에서 참조를 행 단위와 열 단위 중 어느 쪽의 정렬 목록으로 변환할지 정할 수 있습니다."
 
 #. QEyMs
 #: sc/uiconfig/scalc/ui/optsortlists.ui:77
@@ -8197,7 +8197,7 @@ msgstr "클립보드의 내용을 지정한 형식으로 현재 문서에 삽입
 #: sc/uiconfig/scalc/ui/pivotfielddialog.ui:41
 msgctxt "pivotfielddialog|extended_tip|options"
 msgid "Opens the Data Field Options dialog. The Options button is visible for filters and column or row fields only."
-msgstr "데이터 필드 옵션 대화 상자를 엽니다. 옵션 단추는 필터와 열 필드 또는 행 필드에만 표시됩니다."
+msgstr "데이터 필드 옵션 대화 상자를 엽니다. 옵션 버튼은 필터와 열 필드 또는 행 필드에만 표시됩니다."
 
 #. ABmZC
 #: sc/uiconfig/scalc/ui/pivotfielddialog.ui:148
@@ -8311,13 +8311,13 @@ msgstr "필터링한 데이터 범위의 이름을 표에 표시합니다."
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:211
 msgctxt "pivottablelayoutdialog|extended_tip|listbox-column"
 msgid "To define the layout of a pivot table, drag and drop data field buttons onto the Filters, Row Fields, Column Fields and Data Fields areas."
-msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 단추를 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
+msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 버튼을 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
 
 #. cvgCA
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:292
 msgctxt "pivottablelayoutdialog|extended_tip|listbox-data"
 msgid "To define the layout of a pivot table, drag and drop data field buttons onto the Filters, Row Fields, Column Fields and Data Fields areas."
-msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 단추를 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
+msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 버튼을 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
 
 #. BhTuC
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:322
@@ -8329,7 +8329,7 @@ msgstr "행 필드:"
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:371
 msgctxt "pivottablelayoutdialog|extended_tip|listbox-row"
 msgid "To define the layout of a pivot table, drag and drop data field buttons onto the Filters, Row Fields, Column Fields and Data Fields areas."
-msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 단추를 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
+msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 버튼을 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
 
 #. 4XvEh
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:401
@@ -8341,13 +8341,13 @@ msgstr "필터:"
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:452
 msgctxt "pivottablelayoutdialog|extended_tip|listbox-page"
 msgid "To define the layout of a pivot table, drag and drop data field buttons onto the Filters, Row Fields, Column Fields and Data Fields areas."
-msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 단추를 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
+msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 버튼을 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
 
 #. FBtEV
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:565
 msgctxt "pivottablelayoutdialog|extended_tip|listbox-fields"
 msgid "To define the layout of a pivot table, drag and drop data field buttons onto the Filters, Row Fields, Column Fields and Data Fields areas."
-msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 단추를 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
+msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 버튼을 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
 
 #. jgyea
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:643
@@ -8377,7 +8377,7 @@ msgstr "합계 열 표시"
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:708
 msgctxt "pivottablelayoutdialog|extended_tip|check-add-filter"
 msgid "Adds a Filter button to pivot tables that are based on spreadsheet data."
-msgstr "스프레드시트 데이터를 기반으로 하는 피벗 테이블에 필터 단추를 추가합니다."
+msgstr "스프레드시트 데이터를 기반으로 하는 피벗 테이블에 필터 버튼을 추가합니다."
 
 #. ud4H8
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:719
@@ -8389,13 +8389,13 @@ msgstr "세부 정보 드릴다운 사용"
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:738
 msgctxt "pivottablelayoutdialog|check-show-expand-collapse"
 msgid "Show expand/collapse buttons"
-msgstr "확장/축소 단추 표시"
+msgstr "확장/축소 버튼 표시"
 
 #. GqjMu
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:746
 msgctxt "pivottablelayoutdialog|extended_tip|check-show-expand-collapse"
 msgid "Select this check box to show expand/collapse buttons for field members"
-msgstr "필드 구성원의 확장/축소 단추를 표시하려면 이 확인란을 선택합니다"
+msgstr "필드 구성원의 확장/축소 버튼을 표시하려면 이 확인란을 선택합니다"
 
 #. A9WmF
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:849
@@ -9337,7 +9337,7 @@ msgstr "지수가 3의 배수가 되도록 합니다."
 #: sc/uiconfig/scalc/ui/simplerefdialog.ui:142
 msgctxt "simplerefdialog|extended_tip|SimpleRefDialog"
 msgid "Filters the list of changes according to the range of cells that you specify. To select a range of cells in your sheet, click the Set Reference button (...)."
-msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니다. 시트에서 셀 범위를 선택하려면 참조 설정 단추(...)를 클릭합니다."
+msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니다. 시트에서 셀 범위를 선택하려면 참조 설정 버튼(...)를 클릭합니다."
 
 #. p9CbY
 #: sc/uiconfig/scalc/ui/solverdlg.ui:39
@@ -9409,7 +9409,7 @@ msgstr "해 찾기 엔진을 선택합니다. 해 찾기 엔진이 하나만 설
 #: sc/uiconfig/scalc/ui/solveroptionsdialog.ui:224
 msgctxt "solveroptionsdialog|extended_tip|edit"
 msgid "If the current entry in the Settings listbox allows you to edit a value, you can click the Edit button. A dialog opens where you can change the value."
-msgstr "설정 목록 상자의 현재 항목이 값 편집을 허용하면 편집 단추를 클릭할 수 있습니다. 값을 바꿀 수 있는 대화 상자가 열립니다."
+msgstr "설정 목록 상자의 현재 항목이 값 편집을 허용하면 편집 버튼을 클릭할 수 있습니다. 값을 바꿀 수 있는 대화 상자가 열립니다."
 
 #. EAFt4
 #: sc/uiconfig/scalc/ui/solversuccessdialog.ui:41
@@ -9859,7 +9859,7 @@ msgstr "1,00"
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:661
 msgctxt "sparklinedialog|extended_tip|seLineWidth"
 msgid "Enter the line thickness number manually or use the spin button."
-msgstr "선 두께 값을 직접 입력하거나 스핀 단추를 사용합니다."
+msgstr "선 두께 값을 직접 입력하거나 스핀 버튼을 사용합니다."
 
 #. 4ciyB
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:674
@@ -9979,7 +9979,7 @@ msgstr "개별: 스파크라인 데이터 범위 값에 따라 각 스파크라�
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:843
 msgctxt "sparklinedialog|extended_tip|seMinAxis"
 msgid "Spin or enter number to set the minimum value for the Y axis."
-msgstr "스핀 단추를 사용하거나 숫자를 입력하여 Y축의 최솟값을 설정합니다."
+msgstr "스핀 버튼을 사용하거나 숫자를 입력하여 Y축의 최솟값을 설정합니다."
 
 #. T8Arr
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:858
@@ -10009,7 +10009,7 @@ msgstr "개별: 스파크라인 데이터 범위 값에 따라 각 스파크라�
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:883
 msgctxt "sparklinedialog|extended_tip|seMaxAxis"
 msgid "Spin or enter number to set the maximum value for the Y axis."
-msgstr "스핀 단추를 사용하거나 숫자를 입력하여 Y축의 최댓값을 설정합니다."
+msgstr "스핀 버튼을 사용하거나 숫자를 입력하여 Y축의 최댓값을 설정합니다."
 
 #. kiBE8
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:897
@@ -21203,7 +21203,7 @@ msgstr "세부 정보 드릴다운 사용"
 
 msgctxt "pivottablelayoutdialog-mobile|check-show-expand-collapse"
 msgid "Show expand/collapse buttons"
-msgstr "확장/축소 단추 표시"
+msgstr "확장/축소 버튼 표시"
 
 msgctxt "pivottablelayoutdialog-mobile|options-tab"
 msgid "Options"
@@ -21681,7 +21681,7 @@ msgstr "요약 행"
 
 msgctxt "sidebardatabase|chk_filter_buttons"
 msgid "Filter Buttons"
-msgstr "필터 단추"
+msgstr "필터 버튼"
 
 msgctxt "sidebardatabase|chk_banded_rows"
 msgid "Banded Rows"

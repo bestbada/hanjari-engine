@@ -62,7 +62,7 @@ msgstr "없음 (맞춤법 검사 안 함)"
 #: framework/inc/strings.hrc:58
 msgctxt "STR_LANGSTATUS_HINT"
 msgid "Text Language. Right-click to set character or paragraph language"
-msgstr "텍스트 언어. 문자 또는 단락 언어를 설정하려면 마우스 오른쪽 단추를 클릭하십시오"
+msgstr "텍스트 언어. 문자 또는 단락 언어를 설정하려면 마우스 오른쪽 버튼을 클릭하십시오"
 
 #. ZGDAr
 #: framework/inc/strings.hrc:60
@@ -128,13 +128,13 @@ msgstr "서식 지정 필드"
 #: framework/inc/strings.hrc:71
 msgctxt "RID_STR_PROPTITLE_PUSHBUTTON"
 msgid "Push Button"
-msgstr "누름 단추"
+msgstr "누름 버튼"
 
 #. TreFC
 #: framework/inc/strings.hrc:72
 msgctxt "RID_STR_PROPTITLE_RADIOBUTTON"
 msgid "Option Button"
-msgstr "옵션 단추"
+msgstr "옵션 버튼"
 
 #. NFysA
 #: framework/inc/strings.hrc:73
@@ -152,7 +152,7 @@ msgstr "그룹 상자"
 #: framework/inc/strings.hrc:75
 msgctxt "RID_STR_PROPTITLE_IMAGEBUTTON"
 msgid "Image Button"
-msgstr "이미지 단추"
+msgstr "이미지 버튼"
 
 #. qT2Ed
 #: framework/inc/strings.hrc:76
@@ -176,7 +176,7 @@ msgstr "스크롤 막대"
 #: framework/inc/strings.hrc:79
 msgctxt "RID_STR_PROPTITLE_SPINBUTTON"
 msgid "Spin Button"
-msgstr "회전 단추"
+msgstr "회전 버튼"
 
 #. eGgm4
 #: framework/inc/strings.hrc:80

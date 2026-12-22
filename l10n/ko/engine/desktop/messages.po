@@ -139,13 +139,13 @@ msgstr "확장 설치를 진행하려면 다음 과정을 따라 하십시오:"
 #: desktop/uiconfig/ui/licensedialog.ui:143
 msgctxt "licensedialog|label4"
 msgid "Read the complete License Agreement. Use the scroll bar or the 'Scroll Down' button in this dialog to view the entire license text."
-msgstr "사용권 계약 전문을 읽으십시오. 이 대화 상자의 스크롤 막대나 '아래로 스크롤' 단추를 사용하면 사용권 전문을 볼 수 있습니다."
+msgstr "사용권 계약 전문을 읽으십시오. 이 대화 상자의 스크롤 막대나 '아래로 스크롤' 버튼을 사용하면 사용권 전문을 볼 수 있습니다."
 
 #. vg6DP
 #: desktop/uiconfig/ui/updateinstalldialog.ui:178
 msgctxt "updateinstalldialog|extended_tip|UpdateInstallDialog"
 msgid "Click the Check for Updates button in the Extensions dialog to check for online updates for all installed extensions. To check for online updates for only the selected extension, right-click to open the context menu, then choose Update."
-msgstr "설치된 모든 확장 기능의 온라인 업데이트를 확인하려면 확장 기능 대화 상자에서 업데이트 확인 단추를 클릭합니다. 선택한 확장 기능의 온라인 업데이트만 확인하려면 마우스 오른쪽 단추를 클릭하여 상황에 맞는 메뉴를 연 다음 업데이트를 선택합니다."
+msgstr "설치된 모든 확장 기능의 온라인 업데이트를 확인하려면 확장 기능 대화 상자에서 업데이트 확인 버튼을 클릭합니다. 선택한 확장 기능의 온라인 업데이트만 확인하려면 마우스 오른쪽 버튼을 클릭하여 상황에 맞는 메뉴를 연 다음 업데이트를 선택합니다."
 
 #. C69Fy
 msgctxt "stock"

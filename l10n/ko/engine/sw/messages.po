@@ -68,7 +68,7 @@ msgstr "제목의 개요 수준이 순서대로가 아닙니다."
 #: sw/inc/AccessibilityCheckStrings.hrc:38
 msgctxt "STR_FLOATING_TEXT"
 msgid "Anchor Frames/Text boxes “As Character“."
-msgstr "프레임/텍스트 상자는 “문자로” 고정하십시오."
+msgstr "프레임/텍스트 상자는 “문자처럼” 고정하십시오."
 
 #. 77aXx
 #: sw/inc/AccessibilityCheckStrings.hrc:39
@@ -2769,7 +2769,7 @@ msgstr "클릭하여 개요 접기/펼치기"
 #: sw/inc/strings.hrc:700
 msgctxt "STR_OUTLINE_CONTENT_TOGGLE_VISIBILITY_EXT"
 msgid "right-click to include sub levels"
-msgstr "마우스 오른쪽 단추로 클릭하면 하위 수준 포함"
+msgstr "마우스 오른쪽 버튼으로 클릭하면 하위 수준 포함"
 
 #. mnZA9
 #: sw/inc/strings.hrc:701
@@ -2781,7 +2781,7 @@ msgstr "클릭하여 개요 접기/펼치기"
 #: sw/inc/strings.hrc:702
 msgctxt "STR_CLICK_OUTLINE_CONTENT_TOGGLE_VISIBILITY_EXT"
 msgid "right-click to include sub levels"
-msgstr "마우스 오른쪽 단추로 클릭하면 하위 수준 포함"
+msgstr "마우스 오른쪽 버튼으로 클릭하면 하위 수준 포함"
 
 #. oBH6y
 #: sw/inc/strings.hrc:703
@@ -6319,7 +6319,7 @@ msgstr "링크로 삽입할 파일을 찾은 다음 삽입을 클릭합니다."
 #: sw/uiconfig/swriter/ui/editsectiondialog.ui:334
 msgctxt "editsectiondialog|extended_tip|filename"
 msgid "Enter the path and the filename for the file that you want to insert, or click the Browse button to locate the file."
-msgstr "삽입할 파일의 경로와 파일 이름을 입력하거나, 찾아보기 단추를 클릭하여 파일을 찾습니다."
+msgstr "삽입할 파일의 경로와 파일 이름을 입력하거나, 찾아보기 버튼을 클릭하여 파일을 찾습니다."
 
 #. SpkZg
 #: sw/uiconfig/swriter/ui/editsectiondialog.ui:372
@@ -7903,7 +7903,7 @@ msgstr "즐겨찾기(_B):"
 #: sw/uiconfig/swriter/ui/insertbookmark.ui:357
 msgctxt "insertbookmark|extended_tip|delete"
 msgid "To delete a bookmark, select the bookmark and click the Delete button. No confirmation dialog will follow."
-msgstr "즐겨찾기를 삭제하려면 즐겨찾기를 선택하고 삭제 단추를 클릭합니다. 확인 대화 상자는 표시되지 않습니다."
+msgstr "즐겨찾기를 삭제하려면 즐겨찾기를 선택하고 삭제 버튼을 클릭합니다. 확인 대화 상자는 표시되지 않습니다."
 
 #. o7sDd
 #: sw/uiconfig/swriter/ui/insertbookmark.ui:370
@@ -8275,7 +8275,7 @@ msgstr "레이블 하나 또는 명함을 배치할 행을 선택합니다."
 #: sw/uiconfig/swriter/ui/labeloptionspage.ui:194
 msgctxt "labeloptionspage|extended_tip|synchronize"
 msgid "Allows you to edit a single label or business card and updates the contents of the remaining labels or business cards on the page when you click the Synchronize Labels button."
-msgstr "레이블 하나 또는 명함을 편집할 수 있으며, 레이블 동기화 단추를 클릭하면 페이지의 나머지 레이블 또는 명함 내용이 업데이트됩니다."
+msgstr "레이블 하나 또는 명함을 편집할 수 있으며, 레이블 동기화 버튼을 클릭하면 페이지의 나머지 레이블 또는 명함 내용이 업데이트됩니다."
 
 #. 97jZe
 #: sw/uiconfig/swriter/ui/labeloptionspage.ui:210
@@ -9577,7 +9577,7 @@ msgstr "페이지로 이동"
 #: sw/uiconfig/swriter/ui/navigatorpanel.ui:354
 msgctxt "navigatorpanel|extended_tip|gotopage"
 msgid "Enter a page that you want to go to and press enter or use the buttons to move to the previous or next page."
-msgstr "이동할 페이지를 입력하고 Enter를 누르거나, 단추를 사용하여 이전 또는 다음 페이지로 이동합니다."
+msgstr "이동할 페이지를 입력하고 Enter를 누르거나, 버튼을 사용하여 이전 또는 다음 페이지로 이동합니다."
 
 #. DgvFE
 #: sw/uiconfig/swriter/ui/navigatorpanel.ui:386
@@ -10207,7 +10207,7 @@ msgstr "저장할 형식을 식별할 이름을 입력합니다."
 #: sw/uiconfig/swriter/ui/numberingnamedialog.ui:158
 msgctxt "numberingnamedialog|extended_tip|entry"
 msgid "Enter a name for the format being saved. Afterwards the name appears in the list shown by the Load/Save button."
-msgstr "저장할 형식의 이름을 입력합니다. 이후 불러오기/저장 단추에서 표시하는 목록에 이 이름이 나타납니다."
+msgstr "저장할 형식의 이름을 입력합니다. 이후 불러오기/저장 버튼에서 표시하는 목록에 이 이름이 나타납니다."
 
 #. 8G5Vp
 #: sw/uiconfig/swriter/ui/numparapage.ui:41
@@ -10707,7 +10707,7 @@ msgstr "문자에"
 #: sw/uiconfig/swriter/ui/optformataidspage.ui:736
 msgctxt "optformataidspage|cxDefaultAnchor3"
 msgid "As Character"
-msgstr "문자로"
+msgstr "문자처럼"
 
 #. B3qDX
 #: sw/uiconfig/swriter/ui/optformataidspage.ui:751
@@ -10725,13 +10725,13 @@ msgstr "문자로 둘러싸기"
 #: sw/uiconfig/swriter/ui/optformataidspage.ui:785
 msgctxt "optformataidspage|enclosewithcharacters|tooltip_text"
 msgid "When enabled you can enclose selected text with parentheses, square brackets, curly braces or double/single quotation marks when pressing the respective button."
-msgstr "활성화하면 해당 단추를 누를 때 선택한 텍스트를 괄호, 대괄호, 중괄호 또는 큰따옴표/작은따옴표로 둘러쌀 수 있습니다."
+msgstr "활성화하면 해당 버튼을 누를 때 선택한 텍스트를 괄호, 대괄호, 중괄호 또는 큰따옴표/작은따옴표로 둘러쌀 수 있습니다."
 
 #. dPwqw
 #: sw/uiconfig/swriter/ui/optformataidspage.ui:790
 msgctxt "extended_tip|enclosewithcharacters"
 msgid "Specifies that you can enclose selected text with parentheses, square brackets, curly braces or double/single quotation marks when pressing the respective button."
-msgstr "해당 단추를 누를 때 선택한 텍스트를 괄호, 대괄호, 중괄호 또는 큰따옴표/작은따옴표로 둘러쌀 수 있도록 지정합니다."
+msgstr "해당 버튼을 누를 때 선택한 텍스트를 괄호, 대괄호, 중괄호 또는 큰따옴표/작은따옴표로 둘러쌀 수 있도록 지정합니다."
 
 #. R8GWb
 #: sw/uiconfig/swriter/ui/optformataidspage.ui:823
@@ -11121,7 +11121,7 @@ msgstr "이 미리 정의된 번호 매기기 형식을 이 문서의 번호 매
 #: sw/uiconfig/swriter/ui/outlinenumbering.ui:139
 msgctxt "outlinenumbering|extended_tip|saveas"
 msgid "Opens a dialog box where you enter a name to identify the current settings. The name you enter will appear in the dropdown list when the Load/Save button is clicked, both in the current and in other documents. Click on the name to load the saved settings into a document."
-msgstr "현재 설정을 식별할 이름을 입력하는 대화 상자를 엽니다. 입력한 이름은 현재 문서와 다른 문서에서 불러오기/저장 단추를 클릭할 때 드롭다운 목록에 나타납니다. 이름을 클릭하면 저장한 설정을 문서에 불러옵니다."
+msgstr "현재 설정을 식별할 이름을 입력하는 대화 상자를 엽니다. 입력한 이름은 현재 문서와 다른 문서에서 불러오기/저장 버튼을 클릭할 때 드롭다운 목록에 나타납니다. 이름을 클릭하면 저장한 설정을 문서에 불러옵니다."
 
 #. yPHBs
 #: sw/uiconfig/swriter/ui/outlinenumbering.ui:146
@@ -12349,7 +12349,7 @@ msgstr "링크로 삽입할 파일을 찾은 다음 삽입을 클릭합니다."
 #: sw/uiconfig/swriter/ui/sectionpage.ui:272
 msgctxt "sectionpage|extended_tip|filename"
 msgid "Enter the path and the filename for the file that you want to insert, or click the Browse button to locate the file."
-msgstr "삽입할 파일의 경로와 파일 이름을 입력하거나, 찾아보기 단추를 클릭하여 파일을 찾습니다."
+msgstr "삽입할 파일의 경로와 파일 이름을 입력하거나, 찾아보기 버튼을 클릭하여 파일을 찾습니다."
 
 #. QCM5c
 #: sw/uiconfig/swriter/ui/sectionpage.ui:298
@@ -12517,7 +12517,7 @@ msgstr "유사 검색"
 #: sw/uiconfig/swriter/ui/sidebarquickfindoptionsdialog.ui:83
 msgctxt "sidebarquickfindoptionsdialog|extended_tip|similarity"
 msgid "Find terms that are similar to the Find text. Select this checkbox, and then click the Similarities button to define the similarity options."
-msgstr "찾을 텍스트와 비슷한 단어를 찾습니다. 이 확인란을 선택한 다음 유사성 단추를 클릭하여 유사 검색 옵션을 정의합니다."
+msgstr "찾을 텍스트와 비슷한 단어를 찾습니다. 이 확인란을 선택한 다음 유사성 버튼을 클릭하여 유사 검색 옵션을 정의합니다."
 
 #. DsaCY
 #: sw/uiconfig/swriter/ui/sidebarquickfindoptionsdialog.ui:95
@@ -13117,7 +13117,7 @@ msgstr "중지(_S)"
 #: sw/uiconfig/swriter/ui/testmailsettings.ui:34
 msgctxt "extended_tip|stop"
 msgid "Click the Stop button to stop a test session manually."
-msgstr "테스트 세션을 수동으로 중지하려면 중지 단추를 클릭합니다."
+msgstr "테스트 세션을 수동으로 중지하려면 중지 버튼을 클릭합니다."
 
 #. BU6es
 #: sw/uiconfig/swriter/ui/testmailsettings.ui:222
@@ -13369,7 +13369,7 @@ msgstr "탭 위치:"
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:543
 msgctxt "tocentriespage|extended_tip|insert"
 msgid "Adds the reference code for the selected citation to the Structure line. Select an entry in the list, click in an empty box, and then click this button."
-msgstr "선택한 인용의 참조 코드를 구조 줄에 추가합니다. 목록에서 항목을 선택하고 빈 상자를 클릭한 다음 이 단추를 클릭합니다."
+msgstr "선택한 인용의 참조 코드를 구조 줄에 추가합니다. 목록에서 항목을 선택하고 빈 상자를 클릭한 다음 이 버튼을 클릭합니다."
 
 #. 3DC4C
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:574
@@ -13465,19 +13465,19 @@ msgstr "인용을 지정한 정렬 키(예: 저자 또는 발행 연도)에 따�
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:958
 msgctxt "tocentriespage|extended_tip|key1lb"
 msgid "Select the entry by which to sort the citations. This option is only available if you select the Content radio button in the Sort by area."
-msgstr "인용을 정렬할 기준 항목을 선택합니다. 이 옵션은 정렬 기준 영역에서 내용 라디오 단추를 선택한 경우에만 사용할 수 있습니다."
+msgstr "인용을 정렬할 기준 항목을 선택합니다. 이 옵션은 정렬 기준 영역에서 내용 라디오 버튼을 선택한 경우에만 사용할 수 있습니다."
 
 #. KyLiZ
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:999
 msgctxt "tocentriespage|extended_tip|key2lb"
 msgid "Select the entry by which to sort the citations. This option is only available if you select the Content radio button in the Sort by area."
-msgstr "인용을 정렬할 기준 항목을 선택합니다. 이 옵션은 정렬 기준 영역에서 내용 라디오 단추를 선택한 경우에만 사용할 수 있습니다."
+msgstr "인용을 정렬할 기준 항목을 선택합니다. 이 옵션은 정렬 기준 영역에서 내용 라디오 버튼을 선택한 경우에만 사용할 수 있습니다."
 
 #. g28FA
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:1016
 msgctxt "tocentriespage|extended_tip|key3lb"
 msgid "Select the entry by which to sort the citations. This option is only available if you select the Content radio button in the Sort by area."
-msgstr "인용을 정렬할 기준 항목을 선택합니다. 이 옵션은 정렬 기준 영역에서 내용 라디오 단추를 선택한 경우에만 사용할 수 있습니다."
+msgstr "인용을 정렬할 기준 항목을 선택합니다. 이 옵션은 정렬 기준 영역에서 내용 라디오 버튼을 선택한 경우에만 사용할 수 있습니다."
 
 #. ExVcY
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:1037
@@ -13639,13 +13639,13 @@ msgstr "표, 그림, 프레임, OLE 개체에 바로 앞 제목의 개요 수준
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:512
 msgctxt "tocindexpage|addstylescb|tooltip_text"
 msgid "Include selected paragraph styles in the index. Click the “Assign Styles” button."
-msgstr "선택한 단락 스타일을 색인에 포함합니다. “스타일 지정” 단추를 클릭합니다."
+msgstr "선택한 단락 스타일을 색인에 포함합니다. “스타일 지정” 버튼을 클릭합니다."
 
 #. mDsDx
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:517
 msgctxt "tocindexpage|extended_tip|addstylescb"
 msgid "Includes the paragraph styles that you specify in the Assign Styles dialog as index entries. To select the paragraph styles that you want to include in the index, click the Assign Styles (...) button to the right of this box."
-msgstr "스타일 지정 대화 상자에서 지정한 단락 스타일을 색인 항목으로 포함합니다. 색인에 포함할 단락 스타일을 선택하려면 이 상자 오른쪽의 스타일 지정(...) 단추를 클릭합니다."
+msgstr "스타일 지정 대화 상자에서 지정한 단락 스타일을 색인 항목으로 포함합니다. 색인에 포함할 단락 스타일을 선택하려면 이 상자 오른쪽의 스타일 지정(...) 버튼을 클릭합니다."
 
 #. QKGJv
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:562
@@ -13795,7 +13795,7 @@ msgstr "지정할 색인 수준을 선택합니다."
 #: sw/uiconfig/swriter/ui/tocstylespage.ui:158
 msgctxt "tocstylespage|extended_tip|styles"
 msgid "Select the paragraph style that you want to assign to the selected index level, then click the Assign (<) button."
-msgstr "선택한 색인 수준에 할당할 단락 스타일을 선택한 다음 할당(<) 단추를 클릭합니다."
+msgstr "선택한 색인 수준에 할당할 단락 스타일을 선택한 다음 할당(<) 버튼을 클릭합니다."
 
 #. avbJP
 #: sw/uiconfig/swriter/ui/tocstylespage.ui:200
@@ -13915,7 +13915,7 @@ msgstr "변경 내용 추적 표시"
 #: sw/uiconfig/swriter/ui/viewoptionspage.ui:492
 msgctxt "viewoptionspage|extended_tip|outlinecontentvisibilitybutton"
 msgid "Displays outline folding buttons on the left of the outline headings."
-msgstr "개요 제목 왼쪽에 개요 접기 단추를 표시합니다."
+msgstr "개요 제목 왼쪽에 개요 접기 버튼을 표시합니다."
 
 #. gAXeG
 #: sw/uiconfig/swriter/ui/viewoptionspage.ui:503
@@ -13927,7 +13927,7 @@ msgstr "하위 수준 포함(_L)"
 #: sw/uiconfig/swriter/ui/viewoptionspage.ui:512
 msgctxt "viewoptionspage|extended_tip|suboutlinelevelsascontent"
 msgid "Displays the folding buttons of the outline sub levels."
-msgstr "개요 하위 수준의 접기 단추를 표시합니다."
+msgstr "개요 하위 수준의 접기 버튼을 표시합니다."
 
 #. P8f3D
 #: sw/uiconfig/swriter/ui/viewoptionspage.ui:553
@@ -14535,7 +14535,7 @@ msgstr "번호 매기기"
 
 msgctxt "tocindexpage|extended_tip|addstylescb"
 msgid "Includes the paragraph styles that you specify in the Assign Styles dialog as index entries. To select the paragraph styles that you want to include in the index, click the Assign styles button."
-msgstr "스타일 지정 대화 상자에서 지정한 단락 스타일을 색인 항목으로 포함합니다. 색인에 포함할 단락 스타일을 선택하려면 스타일 지정 단추를 클릭합니다."
+msgstr "스타일 지정 대화 상자에서 지정한 단락 스타일을 색인 항목으로 포함합니다. 색인에 포함할 단락 스타일을 선택하려면 스타일 지정 버튼을 클릭합니다."
 
 msgctxt "columnpage|back-atkobject"
 msgid "Previous Column"
@@ -14916,7 +14916,7 @@ msgstr "대소문자 구분"
 #: sw/uiconfig/swriter/ui/viewoptionspage.ui:484
 msgctxt "viewoptionspage|outlinecontentvisibilitybutton"
 msgid "_Show outline-folding buttons"
-msgstr "개요 접기 단추 표시(_S)"
+msgstr "개요 접기 버튼 표시(_S)"
 
 #. cES6o
 #: sw/uiconfig/swriter/ui/wrappage.ui:241
@@ -14929,3 +14929,63 @@ msgstr "관통(_U)"
 msgctxt "formattablepage|left"
 msgid "_Left"
 msgstr "왼쪽(_L)"
+
+#. ALgMD
+#: sw/inc/strings.hrc:52
+msgctxt "STR_POOLCHR_FOOTNOTE_ANCHOR"
+msgid "Footnote Anchor"
+msgstr "각주 고정 위치"
+
+#. m7FsY
+#: sw/inc/strings.hrc:53
+msgctxt "STR_POOLCHR_ENDNOTE_ANCHOR"
+msgid "Endnote Anchor"
+msgstr "미주 고정 위치"
+
+#. SrG3D
+#: sw/inc/strings.hrc:1173
+msgctxt "STR_SURROUND_ANCHORONLY"
+msgid "(Anchor only)"
+msgstr "(고정 위치만)"
+
+#. uTqgF
+#: sw/uiconfig/swriter/ui/footnotesendnotestabpage.ui:245
+msgctxt "footnotesendnotestabpage|extended_tip|ftnntattextend"
+msgid "Adds footnotes at the end of the section. If the section spans more than one page, the footnotes are added to the bottom of the page on which the footnote anchors appear."
+msgstr "구역의 끝에 각주를 추가합니다. 구역이 두 개 이상의 페이지에 걸쳐 있으면 각주 고정 위치가 표시된 페이지의 아래에 각주가 추가됩니다."
+
+#. 3DgCP
+#: sw/uiconfig/swriter/ui/frmtypepage.ui:556
+msgctxt "frmtypepage|label1"
+msgid "Anchor"
+msgstr "고정 위치"
+
+#. LdyGB
+#: sw/uiconfig/swriter/ui/insertfootnote.ui:57
+msgctxt "insertfootnote|extended_tip|prev"
+msgid "Moves to the previous footnote or endnote anchor in the document."
+msgstr "문서의 이전 각주나 미주 고정 위치로 이동합니다."
+
+#. 5uMgu
+#: sw/uiconfig/swriter/ui/insertfootnote.ui:77
+msgctxt "insertfootnote|extended_tip|next"
+msgid "Moves to the next footnote or endnote anchor in the document."
+msgstr "문서의 다음 각주나 미주 고정 위치로 이동합니다."
+
+#. Kn3DE
+#: sw/uiconfig/swriter/ui/insertfootnote.ui:281
+msgctxt "insertfootnote|extended_tip|footnote"
+msgid "Inserts a footnote anchor at the current cursor position in the document, and adds a footnote to the bottom of the page."
+msgstr "문서의 현재 커서 위치에 각주 고정 위치를 삽입하고 각주를 페이지 아래에 추가합니다."
+
+#. smdRn
+#: sw/uiconfig/swriter/ui/insertfootnote.ui:303
+msgctxt "insertfootnote|extended_tip|endnote"
+msgid "Inserts an endnote anchor at the current cursor position in the document, and adds an endnote at the end of the document."
+msgstr "문서의 현재 커서 위치에 미주 고정 위치를 삽입하고 미주를 문서 끝에 추가합니다."
+
+#. EefnL
+#: sw/uiconfig/swriter/ui/navigatorpanel.ui:447
+msgctxt "navigatorpanel|anchor|tooltip_text"
+msgid "Anchor<->Text"
+msgstr "고정 위치<->텍스트"

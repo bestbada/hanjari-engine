@@ -3310,7 +3310,7 @@ msgstr "텍스트 상자(~T)"
 #: svx/inc/formnavi.hrc:30
 msgctxt "RID_SVXSW_CONVERTMENU|ConvertToButton"
 msgid "~Button"
-msgstr "단추(~B)"
+msgstr "버튼(~B)"
 
 #. qjKaG
 #: svx/inc/formnavi.hrc:31
@@ -3334,7 +3334,7 @@ msgstr "확인란(~C)"
 #: svx/inc/formnavi.hrc:34
 msgctxt "RID_SVXSW_CONVERTMENU|ConvertToRadio"
 msgid "~Radio Button"
-msgstr "라디오 단추(~R)"
+msgstr "라디오 버튼(~R)"
 
 #. PpgmW
 #: svx/inc/formnavi.hrc:35
@@ -3352,7 +3352,7 @@ msgstr "콤보 상자(~X)"
 #: svx/inc/formnavi.hrc:37
 msgctxt "RID_SVXSW_CONVERTMENU|ConvertToImageBtn"
 msgid "I~mage Button"
-msgstr "이미지 단추(~M)"
+msgstr "이미지 버튼(~M)"
 
 #. gZZqq
 #: svx/inc/formnavi.hrc:38
@@ -3412,7 +3412,7 @@ msgstr "스크롤 막대"
 #: svx/inc/formnavi.hrc:47
 msgctxt "RID_SVXSW_CONVERTMENU|ConvertToSpinButton"
 msgid "Spin Button"
-msgstr "회전 단추"
+msgstr "회전 버튼"
 
 #. HYbc6
 #: svx/inc/formnavi.hrc:48
@@ -3958,13 +3958,13 @@ msgstr "문제를 설명하는 문서 접근성 문제 텍스트 레이블입니
 #: svx/uiconfig/ui/accessibilitycheckentry.ui:45
 msgctxt "accessibilitycheckentry|accessibilityCheckEntryLinkButton - Accessible Name"
 msgid "Document accessibility issue text link button"
-msgstr "문서 접근성 문제 텍스트 링크 단추"
+msgstr "문서 접근성 문제 텍스트 링크 버튼"
 
 #. T43Ec
 #: svx/uiconfig/ui/accessibilitycheckentry.ui:46
 msgctxt "accessibilitycheckentry|accessibilityCheckEntryLinkButton - Accessible Description"
 msgid "This is a document accessibility issue link button, which describes the issue and provides a link, which will jump to the place of the issue in the document when clicked."
-msgstr "문서 접근성 문제 링크 단추입니다. 문제를 설명하며, 클릭하면 문서에서 문제가 있는 위치로 이동하는 링크를 제공합니다."
+msgstr "문서 접근성 문제 링크 버튼입니다. 문제를 설명하며, 클릭하면 문서에서 문제가 있는 위치로 이동하는 링크를 제공합니다."
 
 #. AHooD
 #. This is a verb. Push this button to quickly fix an a11y problem.
@@ -3977,13 +3977,13 @@ msgstr "수정…"
 #: svx/uiconfig/ui/accessibilitycheckentry.ui:65
 msgctxt "accessibilitycheckentry|accessibilityCheckEntryFixButton - Accessible Name"
 msgid "Document accessibility issue fix button"
-msgstr "문서 접근성 문제 수정 단추"
+msgstr "문서 접근성 문제 수정 버튼"
 
 #. rcR6q
 #: svx/uiconfig/ui/accessibilitycheckentry.ui:66
 msgctxt "accessibilitycheckentry|accessibilityCheckEntryFixButton - Accessible Description"
 msgid "This is a document accessibility issue fix button, which will provide a way to fix the issue if clicked."
-msgstr "문서 접근성 문제 수정 단추입니다. 클릭하면 문제를 수정할 방법을 제공합니다."
+msgstr "문서 접근성 문제 수정 버튼입니다. 클릭하면 문제를 수정할 방법을 제공합니다."
 
 #. W7WbY
 #: svx/uiconfig/ui/accessibilitycheckentry.ui:77
@@ -4091,19 +4091,19 @@ msgstr "필수(_R)"
 #: svx/uiconfig/ui/adddataitemdialog.ui:266
 msgctxt "adddataitemdialog|extended_tip|requiredcond"
 msgid "The Condition button opens the Add Condition dialog where you can enter used namespaces and full XPath expressions."
-msgstr "조건 단추를 누르면 조건 추가 대화 상자가 열립니다. 여기에서 사용한 네임스페이스와 전체 XPath 식을 입력할 수 있습니다."
+msgstr "조건 버튼을 누르면 조건 추가 대화 상자가 열립니다. 여기에서 사용한 네임스페이스와 전체 XPath 식을 입력할 수 있습니다."
 
 #. HFeZa
 #: svx/uiconfig/ui/adddataitemdialog.ui:380
 msgctxt "adddataitemdialog|extended_tip|constraintcond"
 msgid "The Condition button opens the Add Condition dialog where you can specify the constraint condition."
-msgstr "조건 단추를 누르면 조건 추가 대화 상자가 열립니다. 여기에서 제약 조건을 지정할 수 있습니다."
+msgstr "조건 버튼을 누르면 조건 추가 대화 상자가 열립니다. 여기에서 제약 조건을 지정할 수 있습니다."
 
 #. F6JBe
 #: svx/uiconfig/ui/adddataitemdialog.ui:418
 msgctxt "adddataitemdialog|extended_tip|calculatecond"
 msgid "The Condition button opens the Add Condition dialog where you can enter the calculation."
-msgstr "조건 단추를 누르면 조건 추가 대화 상자가 열립니다. 여기에서 계산식을 입력할 수 있습니다."
+msgstr "조건 버튼을 누르면 조건 추가 대화 상자가 열립니다. 여기에서 계산식을 입력할 수 있습니다."
 
 #. hngBo
 #: svx/uiconfig/ui/addmodeldialog.ui:93
@@ -4479,7 +4479,7 @@ msgstr "양면 조명"
 #: svx/uiconfig/ui/docking3deffects.ui:651
 msgctxt "docking3deffects|extended_tip|doublesidedillum"
 msgid "Lights the object from the outside and the inside. To use an ambient light source, click this button, and then click the Invert Normals button."
-msgstr "개체를 바깥쪽과 안쪽에서 비춥니다. 주변광을 사용하려면 이 단추를 클릭한 다음 법선 반전 단추를 클릭합니다."
+msgstr "개체를 바깥쪽과 안쪽에서 비춥니다. 주변광을 사용하려면 이 버튼을 클릭한 다음 법선 반전 버튼을 클릭합니다."
 
 #. Jq33F
 #: svx/uiconfig/ui/docking3deffects.ui:665
@@ -4695,7 +4695,7 @@ msgstr "음영 없이 텍스처를 적용합니다."
 #: svx/uiconfig/ui/docking3deffects.ui:1832
 msgctxt "docking3deffects|extended_tip|texmodulate"
 msgid "Applies the texture with shading. To define the shading options for the texture, click the Shading button in this dialog."
-msgstr "음영과 함께 텍스처를 적용합니다. 텍스처의 음영 옵션을 정의하려면 이 대화 상자에서 음영 단추를 클릭합니다."
+msgstr "음영과 함께 텍스처를 적용합니다. 텍스처의 음영 옵션을 정의하려면 이 대화 상자에서 음영 버튼을 클릭합니다."
 
 #. y9Kai
 #: svx/uiconfig/ui/docking3deffects.ui:1854
@@ -4821,7 +4821,7 @@ msgstr "선택한 3D 개체의 음영 및 그림자 옵션을 설정합니다."
 #: svx/uiconfig/ui/docking3deffects.ui:2449
 msgctxt "docking3deffects|extended_tip|geometry"
 msgid "Adjusts the shape of the selected 3D object. You can only modify the shape of a 3D object that was created by converting a 2D object. To convert a 2D object to 3D, select the object, right-click, and then choose Convert - To 3D, or Convert - To 3D Rotation Object."
-msgstr "선택한 3D 개체의 모양을 조정합니다. 2D 개체를 변환하여 만든 3D 개체의 모양만 수정할 수 있습니다. 2D 개체를 3D로 변환하려면 개체를 선택하고 마우스 오른쪽 단추를 클릭한 다음 변환 - 3D로 또는 변환 - 3D 회전 개체로를 선택합니다."
+msgstr "선택한 3D 개체의 모양을 조정합니다. 2D 개체를 변환하여 만든 3D 개체의 모양만 수정할 수 있습니다. 2D 개체를 3D로 변환하려면 개체를 선택하고 마우스 오른쪽 버튼을 클릭한 다음 변환 - 3D로 또는 변환 - 3D 회전 개체로를 선택합니다."
 
 #. 4D9WF
 #: svx/uiconfig/ui/docking3deffects.ui:2466
@@ -5067,7 +5067,7 @@ msgstr "텍스트 그림자 추가"
 #: svx/uiconfig/ui/dockingfontwork.ui:381
 msgctxt "dockingfontwork|extended_tip|vertical"
 msgid "Adds a shadow to the text in the selected object. Click this button, and then enter the dimensions of the shadow in the Distance X and the Distance Y boxes."
-msgstr "선택한 개체의 텍스트에 그림자를 추가합니다. 이 단추를 클릭한 다음 거리 X 및 거리 Y 상자에 그림자의 크기를 입력합니다."
+msgstr "선택한 개체의 텍스트에 그림자를 추가합니다. 이 버튼을 클릭한 다음 거리 X 및 거리 Y 상자에 그림자의 크기를 입력합니다."
 
 #. g3kqr
 #: svx/uiconfig/ui/dockingfontwork.ui:393
@@ -5079,7 +5079,7 @@ msgstr "기울어진 텍스트 그림자"
 #: svx/uiconfig/ui/dockingfontwork.ui:399
 msgctxt "dockingfontwork|extended_tip|slant"
 msgid "Adds a slant shadow to the text in the selected object. Click this button, and then enter the dimensions of the shadow in the Distance X and the Distance Y boxes."
-msgstr "선택한 개체의 텍스트에 기울어진 그림자를 추가합니다. 이 단추를 클릭한 다음 거리 X 및 거리 Y 상자에 그림자의 크기를 입력합니다."
+msgstr "선택한 개체의 텍스트에 기울어진 그림자를 추가합니다. 이 버튼을 클릭한 다음 거리 X 및 거리 Y 상자에 그림자의 크기를 입력합니다."
 
 #. BCrsu
 #: svx/uiconfig/ui/dockingfontwork.ui:414
@@ -5553,13 +5553,13 @@ msgstr "분음 부호 구분(_S)"
 #: svx/uiconfig/ui/findreplacedialog.ui:920
 msgctxt "findreplacedialog|extended_tip|similarity"
 msgid "Find terms that are similar to the Find text. Select this checkbox, and then click the Similarities button to define the similarity options."
-msgstr "찾기 텍스트와 비슷한 용어를 찾습니다. 이 확인란을 선택한 다음 유사성 단추를 클릭하여 유사성 옵션을 정의합니다."
+msgstr "찾기 텍스트와 비슷한 용어를 찾습니다. 이 확인란을 선택한 다음 유사성 버튼을 클릭하여 유사성 옵션을 정의합니다."
 
 #. 2Sw86
 #: svx/uiconfig/ui/findreplacedialog.ui:972
 msgctxt "findreplacedialog|extended_tip|soundslike"
 msgid "Lets you specify the search options for similar notation used in Japanese text. Select this checkbox, and then click the Sounds button to specify the search options."
-msgstr "일본어 텍스트에서 사용되는 유사 표기 검색 옵션을 지정할 수 있습니다. 이 확인란을 선택한 다음 소리 단추를 클릭하여 검색 옵션을 지정합니다."
+msgstr "일본어 텍스트에서 사용되는 유사 표기 검색 옵션을 지정할 수 있습니다. 이 확인란을 선택한 다음 소리 버튼을 클릭하여 검색 옵션을 지정합니다."
 
 #. vFwmA
 #: svx/uiconfig/ui/findreplacedialog.ui:1030
@@ -6219,7 +6219,7 @@ msgstr "그래픽 개체를 만들거나 이동할 때 세로, 가로 또는 대
 #: svx/uiconfig/ui/optgridpage.ui:768
 msgctxt "extended_tip|bigortho"
 msgid "Specifies that a square is created based on the longer side of a rectangle when the Shift key is pressed before you release the mouse button. This also applies to an ellipse (a circle will be created based on the longest diameter of the ellipse). When the Extend edges box is not marked, a square or a circle will be created based on the shorter side or diameter."
-msgstr "마우스 단추를 놓기 전에 Shift 키를 누르면 사각형의 긴 변을 기준으로 정사각형이 만들어지도록 지정합니다. 타원에도 적용됩니다(타원의 가장 긴 지름을 기준으로 원이 만들어집니다). '가장자리 확장' 상자를 선택하지 않으면 짧은 변 또는 지름을 기준으로 정사각형이나 원이 만들어집니다."
+msgstr "마우스 버튼을 놓기 전에 Shift 키를 누르면 사각형의 긴 변을 기준으로 정사각형이 만들어지도록 지정합니다. 타원에도 적용됩니다(타원의 가장 긴 지름을 기준으로 원이 만들어집니다). '가장자리 확장' 상자를 선택하지 않으면 짧은 변 또는 지름을 기준으로 정사각형이나 원이 만들어집니다."
 
 #. UmDxR
 #: svx/uiconfig/ui/optgridpage.ui:796
@@ -6339,7 +6339,7 @@ msgstr "입력한 키워드에 따라 변경 내용의 코멘트를 필터링합
 #: svx/uiconfig/ui/redlinefilterpage.ui:126
 msgctxt "redlinefilterpage|extended_tip|range"
 msgid "Filters the list of changes according to the range of cells that you specify. To select a range of cells in your sheet, click the Set Reference button (...)."
-msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니다. 시트에서 셀 범위를 선택하려면 참조 설정 단추(...)를 클릭합니다."
+msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니다. 시트에서 셀 범위를 선택하려면 참조 설정 버튼(...)를 클릭합니다."
 
 #. uqMjh
 #: svx/uiconfig/ui/redlinefilterpage.ui:148
@@ -6369,7 +6369,7 @@ msgstr "목록에서 선택한 작성자 이름에 따라 변경 내용 목록�
 #: svx/uiconfig/ui/redlinefilterpage.ui:218
 msgctxt "redlinefilterpage|extended_tip|rangeedit"
 msgid "Filters the list of changes according to the range of cells that you specify. To select a range of cells in your sheet, click the Set Reference button (...)."
-msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니다. 시트에서 셀 범위를 선택하려면 참조 설정 단추(...)를 클릭합니다."
+msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니다. 시트에서 셀 범위를 선택하려면 참조 설정 버튼(...)를 클릭합니다."
 
 #. XsdmM
 #: svx/uiconfig/ui/redlinefilterpage.ui:264
@@ -7359,7 +7359,7 @@ msgstr "테마"
 #: svx/uiconfig/ui/themedialog.ui:140
 msgctxt "hatchpage|extended_tip|add"
 msgid "Adds a custom hatching pattern to the current list. Specify the properties of your hatching pattern, and then click this button."
-msgstr "현재 목록에 사용자 지정 해칭 패턴을 추가합니다. 해칭 패턴의 속성을 지정한 다음 이 단추를 클릭합니다."
+msgstr "현재 목록에 사용자 지정 해칭 패턴을 추가합니다. 해칭 패턴의 속성을 지정한 다음 이 버튼을 클릭합니다."
 
 #. mA9bZ
 #: svx/uiconfig/ui/zoommenu.ui:16
@@ -7653,3 +7653,27 @@ msgstr "오른쪽 맞춤"
 msgctxt "imapmenu|front"
 msgid "Bring to Front"
 msgstr "맨 앞으로 보내기"
+
+#. vjFcb
+#: svx/uiconfig/ui/imapdialog.ui:302
+msgctxt "imapdialog|extended_tip|TBI_POLYEDIT"
+msgid "Lets you change the shape of the selected hotspot by editing the anchor points."
+msgstr "기준점을 편집하여 선택한 핫스폿의 모양을 변경할 수 있습니다."
+
+#. ZEetx
+#: svx/uiconfig/ui/imapdialog.ui:319
+msgctxt "imapdialog|extended_tip|TBI_POLYMOVE"
+msgid "Lets you move the individual anchor points of the selected hotspot."
+msgstr "선택한 핫스폿의 개별 기준점을 이동할 수 있습니다."
+
+#. 77x67
+#: svx/uiconfig/ui/imapdialog.ui:336
+msgctxt "imapdialog|extended_tip|TBI_POLYINSERT"
+msgid "Adds an anchor point where you click on the outline of the hotspot."
+msgstr "핫스폿의 외곽선을 클릭한 곳에 기준점을 추가합니다."
+
+#. 6FfFj
+#: svx/uiconfig/ui/imapdialog.ui:353
+msgctxt "imapdialog|extended_tip|TBI_POLYDELETE"
+msgid "Deletes the selected anchor point."
+msgstr "선택한 기준점을 삭제합니다."

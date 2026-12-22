@@ -1143,13 +1143,13 @@ msgstr "바탕색"
 #: cui/inc/strings.hrc:530
 msgctxt "REG_BUTTONCOLOR"
 msgid "Button color"
-msgstr "단추 색"
+msgstr "버튼 색"
 
 #. C3Tj3
 #: cui/inc/strings.hrc:531
 msgctxt "REG_BUTTONTEXTCOLOR"
 msgid "Button text color"
-msgstr "단추 텍스트 색"
+msgstr "버튼 텍스트 색"
 
 #. TXQuQ
 #: cui/inc/strings.hrc:532
@@ -1432,7 +1432,7 @@ msgstr "문서에 대화형 입력 필드가 있는지 검사합니다."
 #: cui/inc/strings.hrc:580
 msgctxt "STR_FLOATING_TEXT"
 msgid "Check if all Frames/Text boxes are anchored “As Character”."
-msgstr "모든 프레임/텍스트 상자가 “문자로” 고정되었는지 검사합니다."
+msgstr "모든 프레임/텍스트 상자가 “문자처럼” 고정되었는지 검사합니다."
 
 #. 9p4Pe
 #: cui/inc/strings.hrc:581
@@ -1712,13 +1712,13 @@ msgstr "숫자를 분수로 표시할 수 있습니다(0.125 = 1/8). 서식 ▸ 
 #: cui/inc/tipoftheday.hrc:68
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "To remove a hyperlink but keep its text, right-click on the hyperlink, and use “Remove Hyperlink”."
-msgstr "하이퍼링크를 제거하고 텍스트는 남기려면 하이퍼링크를 마우스 오른쪽 단추로 클릭하고 “하이퍼링크 제거”를 사용합니다."
+msgstr "하이퍼링크를 제거하고 텍스트는 남기려면 하이퍼링크를 마우스 오른쪽 버튼으로 클릭하고 “하이퍼링크 제거”를 사용합니다."
 
 #. FeNXF
 #: cui/inc/tipoftheday.hrc:69
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "To remove several hyperlinks at once, select the text with the hyperlinks, then right-click and use “Remove Hyperlink”."
-msgstr "여러 하이퍼링크를 한 번에 제거하려면 하이퍼링크가 있는 텍스트를 선택한 다음 마우스 오른쪽 단추를 클릭하고 “하이퍼링크 제거”를 사용합니다."
+msgstr "여러 하이퍼링크를 한 번에 제거하려면 하이퍼링크가 있는 텍스트를 선택한 다음 마우스 오른쪽 버튼을 클릭하고 “하이퍼링크 제거”를 사용합니다."
 
 #. VnFnz
 #: cui/inc/tipoftheday.hrc:70
@@ -1767,7 +1767,7 @@ msgstr "피벗 테이블을 정렬하고 싶으십니까? 행/열 머리글의 �
 #: cui/inc/tipoftheday.hrc:77
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Display photos or images with different shapes in Writer. Insert and select shape, then Insert ▸ Image. To adjust image, right-click on selected shape and choose Area."
-msgstr "Writer에서 사진이나 이미지를 다양한 도형 모양으로 표시할 수 있습니다. 도형을 삽입하고 선택한 다음 삽입 ▸ 이미지를 선택합니다. 이미지를 조정하려면 선택한 도형을 마우스 오른쪽 단추로 클릭하고 영역을 선택합니다."
+msgstr "Writer에서 사진이나 이미지를 다양한 도형 모양으로 표시할 수 있습니다. 도형을 삽입하고 선택한 다음 삽입 ▸ 이미지를 선택합니다. 이미지를 조정하려면 선택한 도형을 마우스 오른쪽 버튼으로 클릭하고 영역을 선택합니다."
 
 #. si5Y9
 #: cui/inc/tipoftheday.hrc:78
@@ -1812,7 +1812,7 @@ msgstr "%PRODUCTNAME Calc에서 A1, A2, A3, A11, A15 같은 계열을 사전순�
 #: cui/inc/tipoftheday.hrc:85
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "You can change the default function in the status bar: right click on the area."
-msgstr "상태 표시줄의 기본 함수를 바꿀 수 있습니다. 해당 영역을 마우스 오른쪽 단추로 클릭합니다."
+msgstr "상태 표시줄의 기본 함수를 바꿀 수 있습니다. 해당 영역을 마우스 오른쪽 버튼으로 클릭합니다."
 
 #. 6soFJ
 #: cui/inc/tipoftheday.hrc:86
@@ -1824,7 +1824,7 @@ msgstr "Draw/Impress에서 같은 도형을 여러 개 추가하고 싶으십니
 #: cui/inc/tipoftheday.hrc:88
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Want to keep a part of an editable document as read-only? Insert ▸ Section. Add text to the section, then right-click “Edit Section” and check “Protect”."
-msgstr "편집 가능한 문서의 일부를 읽기 전용으로 유지하고 싶으십니까? 삽입 ▸ 구역을 선택합니다. 구역에 텍스트를 추가한 다음 마우스 오른쪽 단추로 “구역 편집”을 선택하고 “보호”를 선택합니다."
+msgstr "편집 가능한 문서의 일부를 읽기 전용으로 유지하고 싶으십니까? 삽입 ▸ 구역을 선택합니다. 구역에 텍스트를 추가한 다음 마우스 오른쪽 버튼으로 “구역 편집”을 선택하고 “보호”를 선택합니다."
 
 #. KtRU8
 #: cui/inc/tipoftheday.hrc:89
@@ -1860,7 +1860,7 @@ msgstr "모든 페이지에 행/열을 반복하려면 서식 ▸ 인쇄 범위 
 #: cui/inc/tipoftheday.hrc:94
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Insert images and photos into shapes in Draw and Impress. Right-click on a shape, choose Area ▸ Image ▸ Add / Import, and use Options to adjust appearance."
-msgstr "Draw와 Impress에서는 도형 안에 이미지와 사진을 넣을 수 있습니다. 도형을 마우스 오른쪽 단추로 클릭하고 영역 ▸ 이미지 ▸ 추가 / 가져오기를 선택한 다음 옵션으로 모양을 조정합니다."
+msgstr "Draw와 Impress에서는 도형 안에 이미지와 사진을 넣을 수 있습니다. 도형을 마우스 오른쪽 버튼으로 클릭하고 영역 ▸ 이미지 ▸ 추가 / 가져오기를 선택한 다음 옵션으로 모양을 조정합니다."
 
 #. W6E2A
 #: cui/inc/tipoftheday.hrc:95
@@ -1951,7 +1951,7 @@ msgstr "보기 ▸ 필드 이름(또는 %MOD1+F9)으로 필드 이름과 실제 
 #: cui/inc/tipoftheday.hrc:111
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Show or hide comments in Writer by clicking the comment toggle button in the ruler."
-msgstr "Writer에서 눈금자의 코멘트 전환 단추를 클릭하여 코멘트를 표시하거나 숨깁니다."
+msgstr "Writer에서 눈금자의 코멘트 전환 버튼을 클릭하여 코멘트를 표시하거나 숨깁니다."
 
 #. YQ8cC
 #: cui/inc/tipoftheday.hrc:112
@@ -2049,7 +2049,7 @@ msgstr "모든 열을 인쇄하고 싶지 않으십니까? 필요 없는 열은 
 #: cui/inc/tipoftheday.hrc:127
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "To modify an AutoPlay presentation, open it and after it starts, right click and select Edit in the context menu."
-msgstr "자동 재생 프레젠테이션을 수정하려면 파일을 열고 재생이 시작된 후 마우스 오른쪽 단추를 클릭하여 바로 가기 메뉴에서 편집을 선택합니다."
+msgstr "자동 재생 프레젠테이션을 수정하려면 파일을 열고 재생이 시작된 후 마우스 오른쪽 버튼을 클릭하여 바로 가기 메뉴에서 편집을 선택합니다."
 
 #. zbD2D
 #: cui/inc/tipoftheday.hrc:128
@@ -2067,7 +2067,7 @@ msgstr "내장 도움말을 설치했다면 F1을 눌러 사용할 수 있습니
 #: cui/inc/tipoftheday.hrc:130
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Right-click in the status bar in %PRODUCTNAME Calc and select “Selection count” to display the number of selected cells."
-msgstr "%PRODUCTNAME Calc의 상태 표시줄을 마우스 오른쪽 단추로 클릭하고 “선택 개수”를 선택하면 선택한 셀 수가 표시됩니다."
+msgstr "%PRODUCTNAME Calc의 상태 표시줄을 마우스 오른쪽 버튼으로 클릭하고 “선택 개수”를 선택하면 선택한 셀 수가 표시됩니다."
 
 #. h7afF
 #: cui/inc/tipoftheday.hrc:131
@@ -2212,7 +2212,7 @@ msgstr "스프레드시트에서 가장 높은 값만 표시하고 싶으십니�
 #: cui/inc/tipoftheday.hrc:154
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "To remove the page number from your table of contents go to Insert ▸ Table of Contents and Index (or right-click and Edit Index to edit a previously inserted index). In the Entries tab delete the page number (#) from Structure line."
-msgstr "목차에서 페이지 번호를 제거하려면 삽입 ▸ 목차 및 색인으로 이동합니다(이미 삽입한 색인은 마우스 오른쪽 단추를 클릭하고 색인 편집). 항목 탭의 구조 줄에서 페이지 번호(#)를 삭제합니다."
+msgstr "목차에서 페이지 번호를 제거하려면 삽입 ▸ 목차 및 색인으로 이동합니다(이미 삽입한 색인은 마우스 오른쪽 버튼을 클릭하고 색인 편집). 항목 탭의 구조 줄에서 페이지 번호(#)를 삭제합니다."
 
 #. JPu6C
 #: cui/inc/tipoftheday.hrc:155
@@ -2273,7 +2273,7 @@ msgstr "문서의 일부 텍스트를 숨기고 싶으십니까? 텍스트를 �
 #: cui/inc/tipoftheday.hrc:164
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "You can customize the middle mouse button by going to Tools ▸ Options ▸ %PRODUCTNAME ▸ View ▸ Mouse ▸ Middle button."
-msgstr "도구 ▸ 옵션 ▸ %PRODUCTNAME ▸ 보기 ▸ 마우스 ▸ 가운데 단추에서 마우스 가운데 단추를 사용자 지정할 수 있습니다."
+msgstr "도구 ▸ 옵션 ▸ %PRODUCTNAME ▸ 보기 ▸ 마우스 ▸ 가운데 버튼에서 마우스 가운데 버튼을 사용자 지정할 수 있습니다."
 
 #. qQsXD
 #: cui/inc/tipoftheday.hrc:165
@@ -2285,7 +2285,7 @@ msgstr "가로 용지 한 장에 세로 페이지 두 장을 인쇄하고 싶으
 #: cui/inc/tipoftheday.hrc:166
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "For quick access to your document bookmarks, right-click on the page number of the status bar (lower-left corner of document window)."
-msgstr "문서의 즐겨찾기에 빠르게 접근하려면 상태 표시줄(문서 창 왼쪽 아래)의 페이지 번호를 마우스 오른쪽 단추로 클릭합니다."
+msgstr "문서의 즐겨찾기에 빠르게 접근하려면 상태 표시줄(문서 창 왼쪽 아래)의 페이지 번호를 마우스 오른쪽 버튼으로 클릭합니다."
 
 #. Eb85a
 #: cui/inc/tipoftheday.hrc:167
@@ -2304,7 +2304,7 @@ msgstr "자주 사용하는 텍스트를 상용구로 정의하십시오. 모든
 #: cui/inc/tipoftheday.hrc:169
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Play music throughout a slideshow by assigning the sound to the first slide transition without clicking the “Apply to All Slides” button."
-msgstr "“모든 슬라이드에 적용” 단추를 클릭하지 말고 첫 번째 슬라이드의 화면 전환에 소리를 지정하면 슬라이드 쇼 전체에서 음악이 재생됩니다."
+msgstr "“모든 슬라이드에 적용” 버튼을 클릭하지 말고 첫 번째 슬라이드의 화면 전환에 소리를 지정하면 슬라이드 쇼 전체에서 음악이 재생됩니다."
 
 #. Xrnns
 #: cui/inc/tipoftheday.hrc:170
@@ -2348,7 +2348,7 @@ msgstr "Calc의 각 시트가 자체 확대/축소 비율을 갖게 하려면 �
 #: cui/inc/tipoftheday.hrc:176
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "You can set a color for each tab: right-click the tab or use Sheet ▸ Sheet Tab Color."
-msgstr "탭마다 색을 지정할 수 있습니다. 탭을 마우스 오른쪽 단추로 클릭하거나 시트 ▸ 시트 탭 색을 사용합니다."
+msgstr "탭마다 색을 지정할 수 있습니다. 탭을 마우스 오른쪽 버튼으로 클릭하거나 시트 ▸ 시트 탭 색을 사용합니다."
 
 #. YGUAo
 #: cui/inc/tipoftheday.hrc:177
@@ -2493,7 +2493,7 @@ msgstr "%PRODUCTNAME Draw에서 눈금자의 0/0 지점을 바꾸려면 왼쪽 �
 #: cui/inc/tipoftheday.hrc:199
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Move a column in Calc between two others in one step? Click the header then a cell in the column, keep mouse button and move to the target with %MOD2 key."
-msgstr "Calc에서 열을 다른 두 열 사이로 한 번에 옮기려면 머리글을 클릭한 다음 열의 셀을 클릭하고, 마우스 단추를 누른 채 %MOD2 키와 함께 대상 위치로 이동합니다."
+msgstr "Calc에서 열을 다른 두 열 사이로 한 번에 옮기려면 머리글을 클릭한 다음 열의 셀을 클릭하고, 마우스 버튼을 누른 채 %MOD2 키와 함께 대상 위치로 이동합니다."
 
 #. 3xJeA
 #: cui/inc/tipoftheday.hrc:200
@@ -2562,7 +2562,7 @@ msgstr "큰 문서에서 길을 잃지 마십시오. 탐색기(F5)로 원하는 
 #: cui/inc/tipoftheday.hrc:210
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Edit ▸ Find and Replace lets you insert special characters directly: right click in input fields or press Shift+%MOD1+S."
-msgstr "편집 ▸ 찾기 및 바꾸기에서 특수 문자를 바로 삽입할 수 있습니다. 입력란을 마우스 오른쪽 단추로 클릭하거나 Shift+%MOD1+S를 누르십시오."
+msgstr "편집 ▸ 찾기 및 바꾸기에서 특수 문자를 바로 삽입할 수 있습니다. 입력란을 마우스 오른쪽 버튼으로 클릭하거나 Shift+%MOD1+S를 누르십시오."
 
 #. vNBR3
 #: cui/inc/tipoftheday.hrc:211
@@ -2574,7 +2574,7 @@ msgstr "메타데이터 속성에 원하는 내용을 넣어야 합니까? 파�
 #: cui/inc/tipoftheday.hrc:212
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Want to see, but not print, an object in Draw? Draw it on a layer for which the “Printable” flag is not set (right-click the layer’s tab and choose “Modify Layer”)."
-msgstr "Draw에서 개체를 화면에는 표시하되 인쇄하지 않으려면 “인쇄 가능” 표시가 꺼진 레이어에 그립니다(레이어 탭을 마우스 오른쪽 단추로 클릭하고 “레이어 수정” 선택)."
+msgstr "Draw에서 개체를 화면에는 표시하되 인쇄하지 않으려면 “인쇄 가능” 표시가 꺼진 레이어에 그립니다(레이어 탭을 마우스 오른쪽 버튼으로 클릭하고 “레이어 수정” 선택)."
 
 #. CGQaY
 #: cui/inc/tipoftheday.hrc:213
@@ -2617,7 +2617,7 @@ msgstr "Writer 표의 행과 열을 바꾸려면 표를 복사해 Calc에 붙여
 #: cui/inc/tipoftheday.hrc:219
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "To quickly zoom in on range selection, right click on the zoom part of the status bar and choose Optimal."
-msgstr "선택 범위를 빠르게 확대하려면 상태 표시줄의 확대/축소 부분을 마우스 오른쪽 단추로 클릭하고 최적을 선택합니다."
+msgstr "선택 범위를 빠르게 확대하려면 상태 표시줄의 확대/축소 부분을 마우스 오른쪽 버튼으로 클릭하고 최적을 선택합니다."
 
 #. FDNiA
 #: cui/inc/tipoftheday.hrc:220
@@ -2692,7 +2692,7 @@ msgstr "파일 ▸ 마법사 ▸ 문서 변환 마법사를 사용하면 Microso
 #: cui/inc/tipoftheday.hrc:231
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "When editing a cell in place, you can right click and Insert fields: Date, Sheet name, Document title, etc."
-msgstr "셀을 직접 편집하는 중에 마우스 오른쪽 단추를 클릭하면 날짜, 시트 이름, 문서 제목 등의 필드를 삽입할 수 있습니다."
+msgstr "셀을 직접 편집하는 중에 마우스 오른쪽 버튼을 클릭하면 날짜, 시트 이름, 문서 제목 등의 필드를 삽입할 수 있습니다."
 
 #. qAVmk
 #: cui/inc/tipoftheday.hrc:232
@@ -2854,7 +2854,7 @@ msgstr "Calc의 VLOOKUP 함수로 원하는 것을 찾을 수 없습니까? INDE
 #: cui/inc/tipoftheday.hrc:257
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Want to show hidden column A? Click a cell in column B, press the left mouse button, move the mouse to the left, release. Then switch it on via Format ▸ Columns ▸ Show."
-msgstr "숨겨진 A열을 표시하려면 B열의 셀을 클릭한 상태에서 마우스 왼쪽 단추를 누른 채 왼쪽으로 끌었다가 놓은 다음 서식 ▸ 열 ▸ 표시를 실행합니다."
+msgstr "숨겨진 A열을 표시하려면 B열의 셀을 클릭한 상태에서 마우스 왼쪽 버튼을 누른 채 왼쪽으로 끌었다가 놓은 다음 서식 ▸ 열 ▸ 표시를 실행합니다."
 
 #. Wzpbw
 #: cui/inc/tipoftheday.hrc:258
@@ -2947,7 +2947,7 @@ msgstr "Calc에서 값을 입력한 뒤 커서를 오른쪽 셀로 옮기려면 
 #: cui/inc/tipoftheday.hrc:272
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "To display the scrollbar to the left, enable Tools ▸ Options ▸ Languages and Locales ▸ General ▸ Complex text and right click a sheet in Sheet tabs above Status bar ▸ Right-To-Left."
-msgstr "스크롤 막대를 왼쪽에 표시하려면 도구 ▸ 옵션 ▸ 언어 및 로캘 ▸ 일반 ▸ 복합 텍스트를 사용하도록 설정하고, 상태 표시줄 위의 시트 탭에서 시트를 마우스 오른쪽 단추로 클릭 ▸ 오른쪽에서 왼쪽으로를 선택합니다."
+msgstr "스크롤 막대를 왼쪽에 표시하려면 도구 ▸ 옵션 ▸ 언어 및 로캘 ▸ 일반 ▸ 복합 텍스트를 사용하도록 설정하고, 상태 표시줄 위의 시트 탭에서 시트를 마우스 오른쪽 버튼으로 클릭 ▸ 오른쪽에서 왼쪽으로를 선택합니다."
 
 #. gqs9W
 #: cui/inc/tipoftheday.hrc:273
@@ -2977,7 +2977,7 @@ msgstr "도구 ▸ 옵션 ▸ %PRODUCTNAME ▸ 일반에서 \"확장 도움말\"
 #: cui/inc/tipoftheday.hrc:277
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Never use certain arrow styles? Remove them by using the Delete button on the Format ▸ Text Box and Shape ▸ Line ▸ Arrow Styles tab."
-msgstr "특정 화살표 스타일을 전혀 사용하지 않습니까? 서식 ▸ 텍스트 상자 및 도형 ▸ 선 ▸ 화살표 스타일 탭의 삭제 단추로 제거할 수 있습니다."
+msgstr "특정 화살표 스타일을 전혀 사용하지 않습니까? 서식 ▸ 텍스트 상자 및 도형 ▸ 선 ▸ 화살표 스타일 탭의 삭제 버튼으로 제거할 수 있습니다."
 
 #. q5M6P
 #: cui/inc/tipoftheday.hrc:278
@@ -3942,7 +3942,7 @@ msgstr "자동(_A)"
 #: cui/uiconfig/ui/baselinksdialog.ui:385
 msgctxt "baselinksdialog|extended_tip|MANUAL"
 msgid "Only updates the link when you click the Update button."
-msgstr "업데이트 단추를 클릭할 때만 링크를 업데이트합니다."
+msgstr "업데이트 버튼을 클릭할 때만 링크를 업데이트합니다."
 
 #. D2J77
 #: cui/uiconfig/ui/baselinksdialog.ui:422
@@ -4482,7 +4482,7 @@ msgstr "아래쪽 막대의 오른쪽 부분에는 상위 탭인 색의 원래 �
 #: cui/uiconfig/ui/colorpickerdialog.ui:199
 msgctxt "extended tip | colorField"
 msgid "Click in the big color area on the left to select a new color. Using this selector area you can modify two components of the color as represented in the RGB or HSB color models. Note that these are the two components not selected with the radio buttons on the right side of the dialog."
-msgstr "왼쪽의 큰 색 영역을 클릭하여 새 색을 선택합니다. 이 선택 영역에서는 RGB 또는 HSB 색 모델로 나타낸 색의 두 구성 요소를 수정할 수 있습니다. 이 두 구성 요소는 대화 상자 오른쪽의 라디오 단추로 선택하지 않은 것입니다."
+msgstr "왼쪽의 큰 색 영역을 클릭하여 새 색을 선택합니다. 이 선택 영역에서는 RGB 또는 HSB 색 모델로 나타낸 색의 두 구성 요소를 수정할 수 있습니다. 이 두 구성 요소는 대화 상자 오른쪽의 라디오 버튼으로 선택하지 않은 것입니다."
 
 #. N8gjc
 #: cui/uiconfig/ui/colorpickerdialog.ui:216
@@ -4830,7 +4830,7 @@ msgstr "치수 측정 단위를 표시하거나 숨깁니다. 표시할 측정 �
 #: cui/uiconfig/ui/dimensionlinestabpage.ui:547
 msgctxt "dimensionlinestabpage|extended_tip|CTL_PREVIEW"
 msgid "Preview results. Left-click to enlarge image; right-click to reduce image."
-msgstr "결과를 미리 봅니다. 왼쪽 단추로 클릭하면 이미지를 확대하고, 오른쪽 단추로 클릭하면 축소합니다."
+msgstr "결과를 미리 봅니다. 왼쪽 버튼으로 클릭하면 이미지를 확대하고, 오른쪽 버튼으로 클릭하면 축소합니다."
 
 #. JCLFA
 #: cui/uiconfig/ui/editdictionarydialog.ui:95
@@ -5298,7 +5298,7 @@ msgstr "문자 너비 일치(_D)"
 #: cui/uiconfig/ui/fmsearchdialog.ui:562
 msgctxt "fmsearchdialog|extended_tip|SoundsLikeCJK"
 msgid "Lets you specify the search options for similar notation used in Japanese text. Select this checkbox, and then click the Sounds button to specify the search options."
-msgstr "일본어 텍스트에서 사용되는 유사 표기 검색 옵션을 지정할 수 있습니다. 이 확인란을 선택한 다음 소리 단추를 클릭하여 검색 옵션을 지정합니다."
+msgstr "일본어 텍스트에서 사용되는 유사 표기 검색 옵션을 지정할 수 있습니다. 이 확인란을 선택한 다음 소리 버튼을 클릭하여 검색 옵션을 지정합니다."
 
 #. Ra8jW
 #: cui/uiconfig/ui/fmsearchdialog.ui:604
@@ -5310,13 +5310,13 @@ msgstr "유사성 검색(_I)"
 #: cui/uiconfig/ui/fmsearchdialog.ui:612
 msgctxt "fmsearchdialog|extended_tip|cbApprox"
 msgid "Find terms that are similar to the Find text. Select this checkbox, and then click the Similarities button to define the similarity options."
-msgstr "찾을 텍스트와 비슷한 용어를 찾습니다. 이 확인란을 선택한 다음 유사성 단추를 클릭하여 유사성 옵션을 정의합니다."
+msgstr "찾을 텍스트와 비슷한 용어를 찾습니다. 이 확인란을 선택한 다음 유사성 버튼을 클릭하여 유사성 옵션을 정의합니다."
 
 #. PtuHs
 #: cui/uiconfig/ui/fmsearchdialog.ui:631
 msgctxt "fmsearchdialog|extended_tip|pbApproxSettings"
 msgid "Find terms that are similar to the Find text. Select this checkbox, and then click the Similarities button to define the similarity options."
-msgstr "찾을 텍스트와 비슷한 용어를 찾습니다. 이 확인란을 선택한 다음 유사성 단추를 클릭하여 유사성 옵션을 정의합니다."
+msgstr "찾을 텍스트와 비슷한 용어를 찾습니다. 이 확인란을 선택한 다음 유사성 버튼을 클릭하여 유사성 옵션을 정의합니다."
 
 #. 6BpAF
 #: cui/uiconfig/ui/fmsearchdialog.ui:648
@@ -5569,7 +5569,7 @@ msgstr "테스트 세부 정보"
 #: cui/uiconfig/ui/graphictestentry.ui:31
 msgctxt "graphictestentry|gptestbutton"
 msgid "button"
-msgstr "단추"
+msgstr "버튼"
 
 #. kh2or
 #: cui/uiconfig/ui/hangulhanjaconversiondialog.ui:103
@@ -5881,13 +5881,13 @@ msgstr "프레임(_R):"
 #: cui/uiconfig/ui/hyperlinkdocpage.ui:303
 msgctxt "hyperlinkdocpage|extended_tip|indication"
 msgid "Specifies the visible text or button caption for the hyperlink."
-msgstr "하이퍼링크에 표시할 텍스트나 단추 캡션을 지정합니다."
+msgstr "하이퍼링크에 표시할 텍스트나 버튼 캡션을 지정합니다."
 
 #. 6TBzX
 #: cui/uiconfig/ui/hyperlinkdocpage.ui:358
 msgctxt "hyperlinkdocpage|extended_tip|form"
 msgid "Specifies whether the hyperlink is inserted as text or as a button."
-msgstr "하이퍼링크를 텍스트로 삽입할지 단추로 삽입할지 지정합니다."
+msgstr "하이퍼링크를 텍스트로 삽입할지 버튼으로 삽입할지 지정합니다."
 
 #. EbFym
 #: cui/uiconfig/ui/hyperlinkdocpage.ui:375
@@ -5905,7 +5905,7 @@ msgstr "하이퍼링크 대화 상자의 문서 탭에서 임의의 문서나 �
 #: cui/uiconfig/ui/hyperlinkinternetpage.ui:50
 msgctxt "hyperlinkinternetpage|extended_tip|indication"
 msgid "Specifies the visible text or button caption for the hyperlink."
-msgstr "하이퍼링크에 표시할 텍스트나 단추 캡션을 지정합니다."
+msgstr "하이퍼링크에 표시할 텍스트나 버튼 캡션을 지정합니다."
 
 #. EPGtZ
 #: cui/uiconfig/ui/hyperlinkinternetpage.ui:64
@@ -5941,7 +5941,7 @@ msgstr "이름(_A):"
 #: cui/uiconfig/ui/hyperlinkinternetpage.ui:211
 msgctxt "hyperlinkinternetpage|extended_tip|form"
 msgid "Specifies whether the hyperlink is inserted as text or as a button."
-msgstr "하이퍼링크를 텍스트로 삽입할지 단추로 삽입할지 지정합니다."
+msgstr "하이퍼링크를 텍스트로 삽입할지 버튼으로 삽입할지 지정합니다."
 
 #. sYWVn
 #: cui/uiconfig/ui/hyperlinkinternetpage.ui:228
@@ -6001,13 +6001,13 @@ msgstr "프레임(_R):"
 #: cui/uiconfig/ui/hyperlinkmailpage.ui:228
 msgctxt "hyperlinkmailpage|extended_tip|indication"
 msgid "Specifies the visible text or button caption for the hyperlink."
-msgstr "하이퍼링크에 표시할 텍스트나 단추 캡션을 지정합니다."
+msgstr "하이퍼링크에 표시할 텍스트나 버튼 캡션을 지정합니다."
 
 #. ckEPR
 #: cui/uiconfig/ui/hyperlinkmailpage.ui:283
 msgctxt "hyperlinkmailpage|extended_tip|form"
 msgid "Specifies whether the hyperlink is inserted as text or as a button."
-msgstr "하이퍼링크를 텍스트로 삽입할지 단추로 삽입할지 지정합니다."
+msgstr "하이퍼링크를 텍스트로 삽입할지 버튼으로 삽입할지 지정합니다."
 
 #. rukYs
 #: cui/uiconfig/ui/hyperlinkmailpage.ui:300
@@ -6055,13 +6055,13 @@ msgstr "프레임(_R):"
 #: cui/uiconfig/ui/hyperlinknewdocpage.ui:313
 msgctxt "hyperlinknewdocpage|extended_tip|indication"
 msgid "Specifies the visible text or button caption for the hyperlink."
-msgstr "하이퍼링크에 표시할 텍스트나 단추 캡션을 지정합니다."
+msgstr "하이퍼링크에 표시할 텍스트나 버튼 캡션을 지정합니다."
 
 #. fARTX
 #: cui/uiconfig/ui/hyperlinknewdocpage.ui:367
 msgctxt "hyperlinknewdocpage|extended_tip|form"
 msgid "Specifies whether the hyperlink is inserted as text or as a button."
-msgstr "하이퍼링크를 텍스트로 삽입할지 단추로 삽입할지 지정합니다."
+msgstr "하이퍼링크를 텍스트로 삽입할지 버튼으로 삽입할지 지정합니다."
 
 #. MikBD
 #: cui/uiconfig/ui/hyperlinknewdocpage.ui:384
@@ -6223,7 +6223,7 @@ msgstr "부동 프레임의 이름을 입력합니다. 이름에는 공백이나
 #: cui/uiconfig/ui/insertfloatingframe.ui:128
 msgctxt "insertfloatingframe|extended_tip|edurl"
 msgid "Enter the path and the name of the file that you want to display in the floating frame. You can also click the Browse button and locate the file that you want to display."
-msgstr "부동 프레임에 표시할 파일의 경로와 이름을 입력합니다. 찾아보기 단추를 클릭하여 표시할 파일을 찾을 수도 있습니다."
+msgstr "부동 프레임에 표시할 파일의 경로와 이름을 입력합니다. 찾아보기 버튼을 클릭하여 표시할 파일을 찾을 수도 있습니다."
 
 #. EQDKW
 #: cui/uiconfig/ui/insertfloatingframe.ui:172
@@ -6433,7 +6433,7 @@ msgstr "선택한 도형을 화살표 스타일로 추가합니다."
 #: cui/uiconfig/ui/lineendstabpage.ui:153
 msgctxt "lineendstabpage|extended_tip|BTN_ADD"
 msgid "To add a new Arrow Style, first select the shape in the document to be added, then open this dialog and press Add. If the selected shape is not permitted as an Arrow Style, then the Add button is not active."
-msgstr "새 화살표 스타일을 추가하려면 먼저 문서에서 추가할 도형을 선택한 다음 이 대화 상자를 열고 추가를 누르십시오. 선택한 도형을 화살표 스타일로 사용할 수 없으면 추가 단추가 활성화되지 않습니다."
+msgstr "새 화살표 스타일을 추가하려면 먼저 문서에서 추가할 도형을 선택한 다음 이 대화 상자를 열고 추가를 누르십시오. 선택한 도형을 화살표 스타일로 사용할 수 없으면 추가 버튼이 활성화되지 않습니다."
 
 #. cQTAi
 #: cui/uiconfig/ui/lineendstabpage.ui:169
@@ -6793,13 +6793,13 @@ msgstr "선택한 도구 모음을 수정하거나 삭제하는 명령과 새 �
 #: cui/uiconfig/ui/menuassignpage.ui:786
 msgctxt "menuassignpage|extended_tip|add"
 msgid "Click on the right arrow button to select a function on the left display box and copy to the right display box. This will add the function to the selected menu."
-msgstr "오른쪽 화살표 단추를 클릭하여 왼쪽 표시 상자에서 함수를 선택해 오른쪽 표시 상자로 복사합니다. 이렇게 하면 선택한 메뉴에 함수가 추가됩니다."
+msgstr "오른쪽 화살표 버튼을 클릭하여 왼쪽 표시 상자에서 함수를 선택해 오른쪽 표시 상자로 복사합니다. 이렇게 하면 선택한 메뉴에 함수가 추가됩니다."
 
 #. AsenA
 #: cui/uiconfig/ui/menuassignpage.ui:809
 msgctxt "menuassignpage|extended_tip|remove"
 msgid "Click on the left arrow button to remove the selected command from the current menu."
-msgstr "왼쪽 화살표 단추를 클릭하여 선택한 명령을 현재 메뉴에서 제거합니다."
+msgstr "왼쪽 화살표 버튼을 클릭하여 선택한 명령을 현재 메뉴에서 제거합니다."
 
 #. BH9fq
 #: cui/uiconfig/ui/menuassignpage.ui:841
@@ -8036,7 +8036,7 @@ msgstr "크기 7(_7):"
 #: cui/uiconfig/ui/opthtmlpage.ui:103
 msgctxt "extended_tip|size7"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
-msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
+msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 버튼을 사용합니다."
 
 #. SfHVG
 #: cui/uiconfig/ui/opthtmlpage.ui:116
@@ -8048,7 +8048,7 @@ msgstr "크기 6(_6):"
 #: cui/uiconfig/ui/opthtmlpage.ui:133
 msgctxt "extended_tip|size6"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
-msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
+msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 버튼을 사용합니다."
 
 #. mbGGc
 #: cui/uiconfig/ui/opthtmlpage.ui:146
@@ -8060,7 +8060,7 @@ msgstr "크기 5(_5):"
 #: cui/uiconfig/ui/opthtmlpage.ui:163
 msgctxt "extended_tip|size5"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
-msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
+msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 버튼을 사용합니다."
 
 #. PwaSa
 #: cui/uiconfig/ui/opthtmlpage.ui:176
@@ -8072,7 +8072,7 @@ msgstr "크기 4(_4):"
 #: cui/uiconfig/ui/opthtmlpage.ui:193
 msgctxt "extended_tip|size4"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
-msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
+msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 버튼을 사용합니다."
 
 #. FSRpm
 #: cui/uiconfig/ui/opthtmlpage.ui:206
@@ -8084,7 +8084,7 @@ msgstr "크기 3(_3):"
 #: cui/uiconfig/ui/opthtmlpage.ui:223
 msgctxt "extended_tip|size3"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
-msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
+msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 버튼을 사용합니다."
 
 #. unrKj
 #: cui/uiconfig/ui/opthtmlpage.ui:236
@@ -8096,7 +8096,7 @@ msgstr "크기 2(_2):"
 #: cui/uiconfig/ui/opthtmlpage.ui:253
 msgctxt "extended_tip|size2"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
-msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
+msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 버튼을 사용합니다."
 
 #. aiSoE
 #: cui/uiconfig/ui/opthtmlpage.ui:266
@@ -8108,7 +8108,7 @@ msgstr "크기 1(_1):"
 #: cui/uiconfig/ui/opthtmlpage.ui:283
 msgctxt "extended_tip|size1"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
-msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
+msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 버튼을 사용합니다."
 
 #. kD39h
 #: cui/uiconfig/ui/opthtmlpage.ui:443
@@ -8714,7 +8714,7 @@ msgstr "기본값(_D)"
 #: cui/uiconfig/ui/optpathspage.ui:172
 msgctxt "default"
 msgid "The Default button resets the predefined paths for all selected entries."
-msgstr "기본값 단추는 선택한 모든 항목의 미리 정의된 경로를 초기화합니다."
+msgstr "기본값 버튼은 선택한 모든 항목의 미리 정의된 경로를 초기화합니다."
 
 #. LTD6T
 #: cui/uiconfig/ui/optpathspage.ui:191
@@ -9057,13 +9057,13 @@ msgstr "이 탭 페이지에서 사용자 데이터를 입력하거나 편집합
 #: cui/uiconfig/ui/optviewpage.ui:47
 msgctxt "optviewpage|label12"
 msgid "Middle _button:"
-msgstr "가운데 단추(_B):"
+msgstr "가운데 버튼(_B):"
 
 #. DeQ72
 #: cui/uiconfig/ui/optviewpage.ui:69
 msgctxt "extended_tip | mousemiddle"
 msgid "Defines the function of the middle mouse button."
-msgstr "마우스 가운데 단추의 기능을 정의합니다."
+msgstr "마우스 가운데 버튼의 기능을 정의합니다."
 
 #. zAzHY
 #: cui/uiconfig/ui/optviewpage.ui:141
@@ -9630,7 +9630,7 @@ msgstr "클립보드의 내용을 지정한 형식으로 현재 파일에 삽입
 #: cui/uiconfig/ui/patterntabpage.ui:71
 msgctxt "patterntabpage|extended_tip|BTN_ADD"
 msgid "Adds a custom pattern to the current list. Specify the properties of your pattern, and then click this button."
-msgstr "사용자 지정 무늬를 현재 목록에 추가합니다. 무늬의 속성을 지정한 다음 이 단추를 클릭합니다."
+msgstr "사용자 지정 무늬를 현재 목록에 추가합니다. 무늬의 속성을 지정한 다음 이 버튼을 클릭합니다."
 
 #. 4LFRB
 #: cui/uiconfig/ui/patterntabpage.ui:90
@@ -10332,7 +10332,7 @@ msgstr "인증서 선택"
 #: cui/uiconfig/ui/signsignatureline.ui:216
 msgctxt "signsignatureline|extended_tip|btn_select_certificate"
 msgid "Click on the Select Certificate button to open the Select Certificate dialog box, where your certificates are listed. Select the certificate suitable for signing the document."
-msgstr "인증서 선택 단추를 클릭하여 인증서가 나열된 인증서 선택 대화 상자를 엽니다. 문서 서명에 적합한 인증서를 선택합니다."
+msgstr "인증서 선택 버튼을 클릭하여 인증서가 나열된 인증서 선택 대화 상자를 엽니다. 문서 서명에 적합한 인증서를 선택합니다."
 
 #. J8MFU
 #: cui/uiconfig/ui/signsignatureline.ui:296
@@ -10368,7 +10368,7 @@ msgstr "검색어에서 서로 바뀔 수 있는 문자 수를 입력합니다."
 #: cui/uiconfig/ui/similaritysearchdialog.ui:234
 msgctxt "similaritysearchdialog|extended_tip|SimilaritySearchDialog"
 msgid "Find terms that are similar to the Find text. Select this checkbox, and then click the Similarities button to define the similarity options."
-msgstr "찾을 텍스트와 비슷한 단어를 찾습니다. 이 확인란을 선택한 다음 유사성 단추를 클릭하여 유사성 옵션을 정의합니다."
+msgstr "찾을 텍스트와 비슷한 단어를 찾습니다. 이 확인란을 선택한 다음 유사성 버튼을 클릭하여 유사성 옵션을 정의합니다."
 
 #. 2e5NJ
 #: cui/uiconfig/ui/slantcornertabpage.ui:89
