@@ -3267,6 +3267,18 @@ msgctxt "conditionalentry|typeis"
 msgid "does not contain"
 msgstr "포함하지 않음"
 
+#. PnQGG
+#: sc/uiconfig/scalc/ui/conditionalentry.ui:131
+msgctxt "conditionalentry|datetype"
+msgid "Last week"
+msgstr "지난주"
+
+#. M3xGu
+#: sc/uiconfig/scalc/ui/conditionalentry.ui:134
+msgctxt "conditionalentry|datetype"
+msgid "Last month"
+msgstr "지난달"
+
 #. VP7Xe
 #: sc/uiconfig/scalc/ui/conditionalformatdialog.ui:132
 msgctxt "conditionalformatdialog|extended_tip|list"
@@ -3458,6 +3470,12 @@ msgstr "계산할 부분합 유형을 클릭합니다. 이 옵션은 사용자 �
 msgctxt "datafielddialog|extended_tip|checkbutton1"
 msgid "Includes empty columns and rows in the results table."
 msgstr "결과 표에 빈 열과 행을 포함합니다."
+
+#. bJVVt
+#: sc/uiconfig/scalc/ui/datafielddialog.ui:277
+msgctxt "datafielddialog|baseitemft"
+msgid "Ba_se item:"
+msgstr "기준 항목(_S):"
 
 #. DDPRx
 #: sc/uiconfig/scalc/ui/datafielddialog.ui:305
@@ -3897,6 +3915,18 @@ msgctxt "definename|extended_tip|DefineNameDialog"
 msgid "Opens a dialog where you can specify a name for a selected area or a name for a formula expression."
 msgstr "선택한 영역의 이름 또는 수식 표현식의 이름을 지정할 수 있는 대화 상자를 엽니다."
 
+#. xhSFC
+#: sc/uiconfig/scalc/ui/deletecells.ui:134
+msgctxt "deletecells|rows"
+msgid "Delete entire _row(s)"
+msgstr "전체 행 삭제(_R)"
+
+#. ky4n4
+#: sc/uiconfig/scalc/ui/deletecells.ui:155
+msgctxt "deletecells|cols"
+msgid "Delete entire _column(s)"
+msgstr "전체 열 삭제(_C)"
+
 #. QFtCG
 #: sc/uiconfig/scalc/ui/deletecolumnentry.ui:46
 msgctxt "deletecolumnentry/cols"
@@ -4130,6 +4160,12 @@ msgstr "모두(_A)"
 msgctxt "duplicaterecordsdialog|allcheckbtn"
 msgid "Select/unselect all records."
 msgstr "모든 레코드를 선택하거나 선택 해제합니다."
+
+#. PL8Bz
+#: sc/uiconfig/scalc/ui/erroralerttabpage.ui:15
+msgctxt "erroralerttabpage|tsbshow"
+msgid "Show error _message when invalid values are entered"
+msgstr "잘못된 값을 입력하면 오류 메시지 표시(_M)"
 
 #. kcYtb
 #: sc/uiconfig/scalc/ui/exponentialsmoothingdialog.ui:342
@@ -4443,6 +4479,30 @@ msgctxt "functionpanel|category"
 msgid "Favorites"
 msgstr "즐겨찾기"
 
+#. Cj6Vy
+#: sc/uiconfig/scalc/ui/functionpanel.ui:74
+msgctxt "functionpanel|category"
+msgid "Financial"
+msgstr "재무"
+
+#. rMqtg
+#: sc/uiconfig/scalc/ui/functionpanel.ui:76
+msgctxt "functionpanel|category"
+msgid "Logical"
+msgstr "논리"
+
+#. 6cFkD
+#: sc/uiconfig/scalc/ui/functionpanel.ui:77
+msgctxt "functionpanel|category"
+msgid "Mathematical"
+msgstr "수학"
+
+#. BCiyc
+#: sc/uiconfig/scalc/ui/functionpanel.ui:82
+msgctxt "functionpanel|category"
+msgid "Add-in"
+msgstr "추가 기능"
+
 #. tDNFD
 #: sc/uiconfig/scalc/ui/functionpanel.ui:86
 msgctxt "functionpanel|extended_tip|category"
@@ -4551,6 +4611,12 @@ msgctxt "headerfootercontent|extended_tip|textviewWND_RIGHT"
 msgid "Enter the text to be displayed at the right side of the header or footer."
 msgstr "머리글 또는 꼬리말의 오른쪽에 표시할 텍스트를 입력합니다."
 
+#. h5HbY
+#: sc/uiconfig/scalc/ui/headerfootercontent.ui:238
+msgctxt "headerfootercontent|labelFT_H_DEFINED"
+msgid "_Header"
+msgstr "머리글(_H)"
+
 #. di3Ad
 #: sc/uiconfig/scalc/ui/headerfootercontent.ui:253
 msgctxt "headerfootercontent|labelFT_F_DEFINED"
@@ -4603,7 +4669,7 @@ msgstr "선택한 머리글/꼬리말 영역에 문서의 각 페이지에 있�
 #: sc/uiconfig/scalc/ui/headerfootercontent.ui:467
 msgctxt "headerfootercontent|extended_tip|comboLB_DEFINED"
 msgid "Select a predefined header or footer from the list."
-msgstr "@@@목록에서 미리 지정된 머리글이나 꼬리말을 선택합니다."
+msgstr "목록에서 미리 지정된 머리글이나 꼬리말을 선택합니다."
 
 #. SDx4X
 #: sc/uiconfig/scalc/ui/headerfootercontent.ui:616
@@ -4689,6 +4755,12 @@ msgctxt "insertname|extended_tip|ctrl"
 msgid "Lists all defined cell areas. Double-click an entry to insert the named area into the active sheet at the current cursor position."
 msgstr "정의된 모든 셀 영역을 나열합니다. 항목을 두 번 클릭하면 이름 지정 영역이 활성 시트의 현재 커서 위치에 삽입됩니다."
 
+#. whnDy
+#: sc/uiconfig/scalc/ui/insertsheet.ui:231
+msgctxt "insertsheet|countft"
+msgid "N_o. of sheets:"
+msgstr "시트 수(_O):"
+
 #. hCsQF
 #: sc/uiconfig/scalc/ui/integerdialog.ui:112
 msgctxt "integerdialog|extended_tip|IntegerDialog"
@@ -4725,6 +4797,12 @@ msgctxt "managenamesdialog|extended_tip|names"
 msgid "Select a named range or named formula from the list to modify its properties."
 msgstr "속성을 수정할 이름 지정 범위 또는 이름 지정 수식을 목록에서 선택합니다."
 
+#. XY33d
+#: sc/uiconfig/scalc/ui/managenamesdialog.ui:230
+msgctxt "managenamesdialog|label4"
+msgid "Scope:"
+msgstr "적용 범위:"
+
 #. oXFBG
 #: sc/uiconfig/scalc/ui/managenamesdialog.ui:247
 msgctxt "managenamesdialog|extended_tip|scope"
@@ -4742,6 +4820,12 @@ msgstr "선택한 영역 이름의 참조가 여기에 절댓값으로 표시됩
 msgctxt "managenamesdialog|extended_tip|assign"
 msgid "Click the Shrink icon to reduce the dialog to the size of the input field. It is then easier to mark the required reference in the sheet. The icons then automatically convert to the Maximize icon. Click it to restore the dialog to its original size."
 msgstr "축소 아이콘을 클릭하면 대화 상자가 입력 필드 크기로 줄어듭니다. 그러면 시트에서 필요한 참조를 표시하기가 더 쉽습니다. 이때 아이콘은 자동으로 최대화 아이콘으로 바뀝니다. 최대화 아이콘을 클릭하면 대화 상자가 원래 크기로 복원됩니다."
+
+#. ddGRB
+#: sc/uiconfig/scalc/ui/managenamesdialog.ui:310
+msgctxt "managenamesdialog|label3"
+msgid "Range or formula expression:"
+msgstr "범위 또는 수식 표현식:"
 
 #. AzEvE
 #: sc/uiconfig/scalc/ui/managenamesdialog.ui:329
@@ -4832,6 +4916,18 @@ msgstr "병합할 열 색인 목록으로, 세미콜론으로 구분합니다."
 msgctxt "mergecolumnentry|delete"
 msgid "Delete"
 msgstr "삭제"
+
+#. GPAxW
+#: sc/uiconfig/scalc/ui/movecopysheet.ui:122
+msgctxt "movecopysheet|extended_tip|copy"
+msgid "Specifies that the sheet is to be copied. If the option is unmarked, the sheet is moved."
+msgstr "시트를 복사하도록 지정합니다. 이 옵션을 선택하지 않으면 시트는 이동합니다."
+
+#. xoYVT
+#: sc/uiconfig/scalc/ui/movecopysheet.ui:394
+msgctxt "movecopysheet|warninvalid"
+msgid "Name contains one or more invalid characters."
+msgstr "이름에 유효하지 않은 문자가 있습니다."
 
 #. vJXCf
 #: sc/uiconfig/scalc/ui/movingaveragedialog.ui:182
@@ -4988,6 +5084,12 @@ msgstr "현재 열려 있는 스프레드시트를 나열합니다."
 msgctxt "navigatorpanel|extended_tip|contentbox"
 msgid "Displays all objects in your document."
 msgstr "문서의 모든 개체를 표시합니다."
+
+#. HfX6U
+#: sc/uiconfig/scalc/ui/navigatorpanel.ui:474
+msgctxt "navigatorpanel|extended_tip|NavigatorPanel"
+msgid "Activates and deactivates the Navigator."
+msgstr "탐색기를 활성화 및 비활성화합니다."
 
 #. 5kZRD
 #: sc/uiconfig/scalc/ui/notebookbar.ui:4740
@@ -5709,6 +5811,12 @@ msgctxt "pastespecial|paste_values_formats|label"
 msgid "Values & Formats"
 msgstr "값 및 서식"
 
+#. 7GuDi
+#: sc/uiconfig/scalc/ui/pastespecial.ui:157
+msgctxt "pastespecial|paste_values_formats|tooltip_text"
+msgid "Values & Formats"
+msgstr "값 및 서식"
+
 #. FjJPU
 #: sc/uiconfig/scalc/ui/pastespecial.ui:164
 msgctxt "pastespecial|extended_tip|paste_values_formats"
@@ -6009,6 +6117,12 @@ msgctxt "pastespecial|extended_tip|divide"
 msgid "Divides the values in the target cells by the values in the clipboard cells."
 msgstr "대상 셀의 값을 클립보드 셀의 값으로 나눕니다."
 
+#. 9otLM
+#: sc/uiconfig/scalc/ui/pastespecial.ui:791
+msgctxt "pastespecial|label2"
+msgid "Operations"
+msgstr "연산"
+
 #. cBodz
 #: sc/uiconfig/scalc/ui/pastespecial.ui:825
 msgctxt "pastespecial|extended_tip|PasteSpecial"
@@ -6123,6 +6237,12 @@ msgctxt "pivottablelayoutdialog|extended_tip|listbox-data"
 msgid "To define the layout of a pivot table, drag and drop data field buttons onto the Filters, Row Fields, Column Fields and Data Fields areas."
 msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 단추를 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
 
+#. BhTuC
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:322
+msgctxt "pivottablelayoutdialog|label4"
+msgid "Row Fields:"
+msgstr "행 필드:"
+
 #. n7GRA
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:371
 msgctxt "pivottablelayoutdialog|extended_tip|listbox-row"
@@ -6147,6 +6267,18 @@ msgctxt "pivottablelayoutdialog|extended_tip|listbox-fields"
 msgid "To define the layout of a pivot table, drag and drop data field buttons onto the Filters, Row Fields, Column Fields and Data Fields areas."
 msgstr "피벗 테이블의 레이아웃을 정의하려면 데이터 필드 단추를 필터, 행 필드, 열 필드, 데이터 필드 영역으로 끌어다 놓습니다."
 
+#. jgyea
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:643
+msgctxt "pivottablelayoutdialog|check-identify-categories"
+msgid "Identify categories"
+msgstr "범주 식별"
+
+#. uzKL8
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:651
+msgctxt "pivottablelayoutdialog|extended_tip|check-identify-categories"
+msgid "Automatically assigns rows without labels to the category of the row above."
+msgstr "레이블이 없는 행을 위 행의 범주에 자동으로 할당합니다."
+
 #. 5sEsh
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:662
 msgctxt "pivottablelayoutdialog|check-total-rows"
@@ -6158,6 +6290,18 @@ msgstr "합계 행 표시"
 msgctxt "pivottablelayoutdialog|check-total-columns"
 msgid "Show totals column"
 msgstr "합계 열 표시"
+
+#. TEUXm
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:708
+msgctxt "pivottablelayoutdialog|extended_tip|check-add-filter"
+msgid "Adds a Filter button to pivot tables that are based on spreadsheet data."
+msgstr "스프레드시트 데이터를 기반으로 하는 피벗 테이블에 필터 단추를 추가합니다."
+
+#. ud4H8
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:719
+msgctxt "pivottablelayoutdialog|check-drill-to-details"
+msgid "Enable drill to details"
+msgstr "세부 정보 드릴다운 사용"
 
 #. rAmF9
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:738
@@ -6171,11 +6315,53 @@ msgctxt "pivottablelayoutdialog|extended_tip|check-show-expand-collapse"
 msgid "Select this check box to show expand/collapse buttons for field members"
 msgstr "필드 구성원의 확장/축소 단추를 표시하려면 이 확인란을 선택합니다"
 
+#. A9WmF
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:849
+msgctxt "pivottablelayoutdialog|extended_tip|destination-edit"
+msgid "Select the area where you want to display the results of the pivot table."
+msgstr "피벗 테이블의 결과를 표시할 영역을 선택합니다."
+
 #. WEQjx
 #: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:865
 msgctxt "pivottablelayoutdialog|extended_tip|destination-button"
 msgid "Click the Shrink icon to reduce the dialog to the size of the input field. It is then easier to mark the required reference in the sheet. The icons then automatically convert to the Maximize icon. Click it to restore the dialog to its original size."
 msgstr "축소 아이콘을 클릭하면 대화 상자가 입력 필드 크기로 줄어듭니다. 그러면 시트에서 필요한 참조를 더 쉽게 표시할 수 있습니다. 아이콘은 자동으로 최대화 아이콘으로 바뀝니다. 이 아이콘을 클릭하면 대화 상자가 원래 크기로 복원됩니다."
+
+#. LBRZw
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:880
+msgctxt "pivottablelayoutdialog|extended_tip|destination-list"
+msgid "Select the area where you want to display the results of the pivot table."
+msgstr "피벗 테이블의 결과를 표시할 영역을 선택합니다."
+
+#. AkQEw
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:964
+msgctxt "pivottablelayoutdialog|extended_tip|source-edit"
+msgid "Select the area that contains the data for the current pivot table."
+msgstr "현재 피벗 테이블의 데이터가 포함된 영역을 선택합니다."
+
+#. uq7zD
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:980
+msgctxt "pivottablelayoutdialog|extended_tip|source-button"
+msgid "Select the area that contains the data for the current pivot table."
+msgstr "현재 피벗 테이블의 데이터가 포함된 영역을 선택합니다."
+
+#. QTYpg
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:1021
+msgctxt "pivottablelayoutdialog|label9"
+msgid "Source"
+msgstr "원본"
+
+#. WUqGN
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:1048
+msgctxt "pivottablelayoutdialog|extended_tip|more"
+msgid "Displays or hides additional options for defining the pivot table."
+msgstr "피벗 테이블을 지정하기 위한 추가 옵션을 표시하거나 숨깁니다."
+
+#. rSsEg
+#: sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui:1074
+msgctxt "pivottablelayoutdialog|extended_tip|PivotTableLayout"
+msgid "Specify the layout of the table that is generated by the pivot table."
+msgstr "피벗 테이블로 생성되는 표의 레이아웃을 지정합니다."
 
 #. DrnyM
 #: sc/uiconfig/scalc/ui/printareasdialog.ui:119
@@ -6705,6 +6891,12 @@ msgctxt "showsheetdialog|extended_tip|ShowSheetDialog"
 msgid "Displays a list of all hidden sheets in your spreadsheet document."
 msgstr "스프레드시트 문서에서 숨겨진 모든 시트의 목록을 표시합니다."
 
+#. CgVBh
+#: sc/uiconfig/scalc/ui/sidebaralignment.ui:301
+msgctxt "sidebaralignment|top|tooltip_text"
+msgid "Text Extension From Upper Cell Border"
+msgstr "셀 위 테두리에서부터 텍스트 확장"
+
 #. zjEGi
 #: sc/uiconfig/scalc/ui/sidebarcellappearance.ui:76
 msgctxt "sidebarcellappearance|bordertype|accessible_name"
@@ -6716,6 +6908,12 @@ msgstr "테두리"
 msgctxt "sidebarcellappearance|cellbordertype-atkobject"
 msgid "Border Style"
 msgstr "테두리 스타일"
+
+#. VgXDF
+#: sc/uiconfig/scalc/ui/sidebarcellappearance.ui:141
+msgctxt "sidebarcellappearance|linestyle|tooltip_text"
+msgid "Select the line style of the borders."
+msgstr "테두리 선 스타일을 선택하십시오."
 
 #. CNqCC
 #: sc/uiconfig/scalc/ui/sidebarnumberformat.ui:80
@@ -6789,6 +6987,48 @@ msgctxt "sidebarnumberformat|numberformatcombobox-atkobject"
 msgid "Category"
 msgstr "범주"
 
+#. FqFzG
+#: sc/uiconfig/scalc/ui/sidebarnumberformat.ui:116
+msgctxt "sidebarnumberformat|decimalplaceslabel"
+msgid "_Decimal places:"
+msgstr "소수점 이하 자릿수(_D):"
+
+#. xen2B
+#: sc/uiconfig/scalc/ui/sidebarnumberformat.ui:130
+msgctxt "sidebarnumberformat|denominatorplaceslabel"
+msgid "Den_ominator places:"
+msgstr "분모 자릿수(_O):"
+
+#. cdFDC
+#: sc/uiconfig/scalc/ui/sidebarnumberformat.ui:176
+msgctxt "sidebarnumberformat|denominatorplaces|tooltip_text"
+msgid "Enter the number of places for the denominator that you want to display."
+msgstr "표시하려는 분모의 자릿수를 입력하십시오."
+
+#. ySDGH
+#: sc/uiconfig/scalc/ui/sidebarnumberformat.ui:181
+msgctxt "sidebarnumberformat|denominatorplaces-atkobject"
+msgid "Denominator Places"
+msgstr "분모 자릿수"
+
+#. BJ9Gy
+#: sc/uiconfig/scalc/ui/sidebarnumberformat.ui:249
+msgctxt "sidebarnumberformat|thousandseparator"
+msgid "_Thousands separator"
+msgstr "천 단위 구분 기호 사용(_T)"
+
+#. ykEWn
+#: sc/uiconfig/scalc/ui/sidebarnumberformat.ui:253
+msgctxt "sidebarnumberformat|thousandseparator|tooltip_text"
+msgid "Inserts a separator between thousands."
+msgstr "천 단위 구분 기호를 삽입합니다."
+
+#. 9CEjC
+#: sc/uiconfig/scalc/ui/sidebarnumberformat.ui:269
+msgctxt "sidebarnumberformat|engineeringnotation|tooltip_text"
+msgid "Ensures that exponent is a multiple of 3."
+msgstr "지수가 3의 배수가 되도록 합니다."
+
 #. vvxC7
 #: sc/uiconfig/scalc/ui/simplerefdialog.ui:142
 msgctxt "simplerefdialog|extended_tip|SimpleRefDialog"
@@ -6806,6 +7046,12 @@ msgstr "모두 초기화(_R)"
 msgctxt "solverdlg|extended_tip|options"
 msgid "Opens the solver’s Options dialog."
 msgstr "해 찾기의 옵션 대화 상자를 엽니다."
+
+#. GCmET
+#: sc/uiconfig/scalc/ui/solverdlg.ui:161
+msgctxt "solverdlg|changelabel"
+msgid "_By changing cells"
+msgstr "변경할 셀(_B)"
 
 #. FFcJ5
 #: sc/uiconfig/scalc/ui/solverdlg.ui:184
@@ -6927,6 +7173,12 @@ msgctxt "sortoptionspage|extended_tip|case"
 msgid "Treats lowercase and uppercase variants of a letter as different characters. For Asian locales, special handling applies."
 msgstr "글자의 소문자와 대문자를 서로 다른 문자로 처리합니다. 아시아 언어 로캘에는 특별한 처리 방식이 적용됩니다."
 
+#. RM629
+#: sc/uiconfig/scalc/ui/sortoptionspage.ui:48
+msgctxt "sortoptionspage|formats"
+msgid "Include formats"
+msgstr "서식 포함"
+
 #. KbJnq
 #: sc/uiconfig/scalc/ui/sortoptionspage.ui:56
 msgctxt "sortoptionspage|extended_tip|formats"
@@ -6987,11 +7239,23 @@ msgctxt "sortoptionspage|includenotes"
 msgid "Include boundary column(s) containing only comments"
 msgstr "코멘트만 포함하는 바깥 열 포함"
 
+#. NJ69D
+#: sc/uiconfig/scalc/ui/sortoptionspage.ui:162
+msgctxt "sortoptionspage|includeimages"
+msgid "Include boundary column(s) containing only images"
+msgstr "이미지만 포함하는 바깥 열 포함"
+
 #. gis9V
 #: sc/uiconfig/scalc/ui/sortoptionspage.ui:187
 msgctxt "sortoptionspage|extended_tip|copyresult"
 msgid "Copies the sorted list to the cell range that you specify."
 msgstr "정렬한 목록을 지정한 셀 범위에 복사합니다."
+
+#. GwzEB
+#: sc/uiconfig/scalc/ui/sortoptionspage.ui:198
+msgctxt "sortoptionspage|sortuser"
+msgid "Custom sort order"
+msgstr "사용자 지정 정렬 순서"
 
 #. aDYdR
 #: sc/uiconfig/scalc/ui/sortoptionspage.ui:209
@@ -7010,6 +7274,12 @@ msgstr "정렬한 목록을 표시할 명명된 셀 범위를 선택하거나 �
 msgctxt "sortoptionspage|extended_tip|outareaed"
 msgid "Enter the cell range where you want to display the sorted list, or select a named range from the list."
 msgstr "정렬한 목록을 표시할 셀 범위를 입력하거나 목록에서 명명된 범위를 선택합니다."
+
+#. iWcGs
+#: sc/uiconfig/scalc/ui/sortoptionspage.ui:280
+msgctxt "sortoptionspage|sortuserlb-atkobject"
+msgid "Custom sort order"
+msgstr "사용자 지정 정렬 순서"
 
 #. wkSRh
 #: sc/uiconfig/scalc/ui/sortoptionspage.ui:301
@@ -7647,6 +7917,30 @@ msgctxt "standardfilterdialog|extended_tip|val1"
 msgid "Specifies a value to filter the field."
 msgstr "필드를 필터링할 값을 지정합니다."
 
+#. yud2Z
+#: sc/uiconfig/scalc/ui/standardfilterdialog.ui:974
+msgctxt "standardfilterdialog|header"
+msgid "Range c_ontains column labels"
+msgstr "범위에 열 레이블 포함(_O)"
+
+#. C5Muz
+#: sc/uiconfig/scalc/ui/standardfilterdialog.ui:983
+msgctxt "standardfilterdialog|extended_tip|header"
+msgid "Includes the column labels in the first row of a cell range."
+msgstr "열 레이블을 셀 범위의 첫 번째 행에 포함합니다."
+
+#. CVKch
+#: sc/uiconfig/scalc/ui/standardfilterdialog.ui:1003
+msgctxt "standardfilterdialog|extended_tip|regexp"
+msgid "Allows you to use regular expressions in the filter definition."
+msgstr "필터 지정에 정규 표현식을 사용할 수 있습니다."
+
+#. Y8AtC
+#: sc/uiconfig/scalc/ui/standardfilterdialog.ui:1014
+msgctxt "standardfilterdialog|unique"
+msgid "_No duplications"
+msgstr "중복 허용 안 함(_N)"
+
 #. WSVsk
 #: sc/uiconfig/scalc/ui/standardfilterdialog.ui:1142
 msgctxt "standardfilterdialog|extended_tip|rbcopyarea"
@@ -8097,17 +8391,65 @@ msgctxt "ttestdialog|extended_tip|TTestDialog"
 msgid "Calculates the paired t-Test of two data samples."
 msgstr "두 데이터 표본의 대응 t-검정을 계산합니다."
 
+#. hCaRD
+#: sc/uiconfig/scalc/ui/validationcriteriapage.ui:49
+msgctxt "validationcriteriapage|liststore1"
+msgid "Decimal"
+msgstr "소수"
+
+#. tN45y
+#: sc/uiconfig/scalc/ui/validationcriteriapage.ui:51
+msgctxt "validationcriteriapage|liststore1"
+msgid "Time"
+msgstr "시간"
+
+#. NgLaF
+#: sc/uiconfig/scalc/ui/validationcriteriapage.ui:74
+msgctxt "validationcriteriapage|liststore2"
+msgid "less than"
+msgstr "보다 작음"
+
+#. 9DK6f
+#: sc/uiconfig/scalc/ui/validationcriteriapage.ui:75
+msgctxt "validationcriteriapage|liststore2"
+msgid "greater than"
+msgstr "보다 큼"
+
 #. 8udun
 #: sc/uiconfig/scalc/ui/validationcriteriapage.ui:84
 msgctxt "validationcriteriapage|extended_tip|data"
 msgid "Select the comparison operator that you want to use."
 msgstr "사용할 비교 연산자를 선택합니다."
 
+#. McrSQ
+#: sc/uiconfig/scalc/ui/validationcriteriapage.ui:129
+msgctxt "validationcriteriapage|extended_tip|min"
+msgid "Enter the minimum value for the data validation option that you selected in the Allow box."
+msgstr "허용 상자에서 선택한 데이터 유효성 검사 옵션에 대한 최솟값을 입력합니다."
+
+#. tsgJF
+#: sc/uiconfig/scalc/ui/validationcriteriapage.ui:224
+msgctxt "validationcriteriapage|showlist"
+msgid "Show selection _list"
+msgstr "선택 목록 표시(_L)"
+
 #. 2z3GA
 #: sc/uiconfig/scalc/ui/validationcriteriapage.ui:232
 msgctxt "validationcriteriapage|extended_tip|showlist"
 msgid "Shows a list of all valid strings or values to select from."
 msgstr "선택할 수 있는 모든 유효한 문자열이나 값의 목록을 표시합니다."
+
+#. 9v4Ah
+#: sc/uiconfig/scalc/ui/validationcriteriapage.ui:289
+msgctxt "validationcriteriapage|extended_tip|max"
+msgid "Enter the maximum value for the data validation option that you selected in the Allow box."
+msgstr "허용 상자에서 선택한 데이터 유효성 검사 옵션의 최댓값을 입력합니다."
+
+#. EHf6R
+#: sc/uiconfig/scalc/ui/validationhelptabpage.ui:90
+msgctxt "validationhelptabpage|inputhelp_label"
+msgid "_Input help:"
+msgstr "입력 도움말(_I):"
 
 #. GUS2M
 #: sc/uiconfig/scalc/ui/validationhelptabpage.ui:116

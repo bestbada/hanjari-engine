@@ -695,6 +695,12 @@ msgctxt "addtargetdialog|type"
 msgid "All Images"
 msgstr "모든 이미지"
 
+#. iLkdK
+#: sfx2/uiconfig/ui/bookmarkdialog.ui:8
+msgctxt "bookmarkdialog|BookmarkDialog"
+msgid "Add to Bookmarks"
+msgstr "즐겨찾기에 추가"
+
 #. U6BGv
 #: sfx2/uiconfig/ui/bookmarkdialog.ui:80
 msgctxt "bookmarkdialog|alttitle"
@@ -1427,6 +1433,12 @@ msgctxt "templatedlg|list_view_btn|tooltip_text"
 msgid "List View"
 msgstr "목록 보기"
 
+#. pm89q
+#: sfx2/uiconfig/ui/templatepanel.ui:124
+msgctxt "templatepanel|STR_STYLE_FILL_FORMAT_MODE"
+msgid "Fill Format Mode"
+msgstr "서식 채우기 모드"
+
 #. YHTHB
 #: sfx2/uiconfig/ui/templatepanel.ui:129
 msgctxt "templatepanel|accessible_name|watercan"
@@ -1438,6 +1450,12 @@ msgstr "서식 채우기 모드"
 msgctxt "templatepanel|extended_tip|watercan"
 msgid "Applies the selected style to the object or text that you select in the document. "
 msgstr "문서에서 선택하는 개체나 텍스트에 선택한 스타일을 적용합니다. "
+
+#. GLRFT
+#: sfx2/uiconfig/ui/templatepanel.ui:142
+msgctxt "templatepanel|STR_STYLE_NEW_STYLE_FROM_SELECTION"
+msgid "New Style from Selection"
+msgstr "선택 영역에서 새 스타일"
 
 #. qvBEu
 #: sfx2/uiconfig/ui/templatepanel.ui:147

@@ -3067,11 +3067,23 @@ msgctxt "defaultshapespanel|label5"
 msgid "Symbol Shapes"
 msgstr "기호 도형"
 
+#. sQyYQ
+#: svx/uiconfig/ui/defaultshapespanel.ui:267
+msgctxt "defaultshapespanel|label8"
+msgid "Callouts"
+msgstr "설명선"
+
 #. ABCTr
 #: svx/uiconfig/ui/defaultshapespanel.ui:299
 msgctxt "defaultshapespanel|label9"
 msgid "Stars and Banners"
 msgstr "별 및 현수막"
+
+#. cibWf
+#: svx/uiconfig/ui/defaultshapespanel.ui:331
+msgctxt "defaultshapespanel|label10"
+msgid "3D Objects"
+msgstr "3D 개체"
 
 #. k6PwL
 #: svx/uiconfig/ui/deletefooterdialog.ui:7
@@ -4189,11 +4201,23 @@ msgctxt "findreplacedialog|extended_tip|similarity"
 msgid "Find terms that are similar to the Find text. Select this checkbox, and then click the Similarities button to define the similarity options."
 msgstr "찾기 텍스트와 비슷한 용어를 찾습니다. 이 확인란을 선택한 다음 유사성 단추를 클릭하여 유사성 옵션을 정의합니다."
 
+#. 2Sw86
+#: svx/uiconfig/ui/findreplacedialog.ui:972
+msgctxt "findreplacedialog|extended_tip|soundslike"
+msgid "Lets you specify the search options for similar notation used in Japanese text. Select this checkbox, and then click the Sounds button to specify the search options."
+msgstr "일본어 텍스트에서 사용되는 유사 표기 검색 옵션을 지정할 수 있습니다. 이 확인란을 선택한 다음 소리 단추를 클릭하여 검색 옵션을 지정합니다."
+
 #. vFwmA
 #: svx/uiconfig/ui/findreplacedialog.ui:1030
 msgctxt "findreplacedialog|notes"
 msgid "Comme_nts"
 msgstr "코멘트(_N)"
+
+#. z68pk
+#: svx/uiconfig/ui/findreplacedialog.ui:1038
+msgctxt "findreplacedialog|extended_tip|notes"
+msgid "In Writer, you can select to include the comment texts in your searches."
+msgstr "Writer에서는 검색에 코멘트 텍스트를 포함하도록 선택할 수 있습니다."
 
 #. qrgkN
 #: svx/uiconfig/ui/findreplacedialog.ui:1064
@@ -4380,6 +4404,12 @@ msgstr "왼쪽 및 오른쪽 페이지에 같은 내용(_N)"
 msgctxt "headfootformatpage|checkSameFP"
 msgid "Same content on first _page"
 msgstr "첫 페이지에 같은 내용(_P)"
+
+#. xNArq
+#: svx/uiconfig/ui/headfootformatpage.ui:234
+msgctxt "headfootformatpage|checkDynSpacing"
+msgid "Use d_ynamic spacing"
+msgstr "동적 간격 사용(_Y)"
 
 #. 7Gasc
 #: svx/uiconfig/ui/headfootformatpage.ui:252
@@ -5023,6 +5053,24 @@ msgctxt "sidebararea|fillattrhb-atkobject"
 msgid "Hatching/Bitmap"
 msgstr "해칭/비트맵"
 
+#. 6ziwq
+#: svx/uiconfig/ui/sidebararea.ui:239
+msgctxt "sidebararea|fillgrad1|tooltip_text"
+msgid "Fill gradient from."
+msgstr "그라디언트 시작 색"
+
+#. FjG3M
+#: svx/uiconfig/ui/sidebararea.ui:284
+msgctxt "sidebararea|fillgrad2|tooltip_text"
+msgid "Fill gradient to."
+msgstr "그라디언트 끝 색"
+
+#. AAqxT
+#: svx/uiconfig/ui/sidebararea.ui:319
+msgctxt "sidebararea|transtype"
+msgid "Solid"
+msgstr "단색"
+
 #. jftpo
 #: svx/uiconfig/ui/sidebararea.ui:324
 msgctxt "sidebararea|transtype"
@@ -5179,6 +5227,66 @@ msgctxt "sidebarlists|numberbullet|tooltip_text"
 msgid "Bullets and Numbering"
 msgstr "글머리 기호 및 번호 매기기"
 
+#. wp4PE
+#: svx/uiconfig/ui/sidebarparagraph.ui:313
+msgctxt "sidebarparagraph|aboveparaspacing|tooltip_text"
+msgid "Above Paragraph Spacing"
+msgstr "단락 위 간격"
+
+#. 3qyED
+#: svx/uiconfig/ui/sidebarparagraph.ui:320
+msgctxt "sidebarparagraph|aboveparaspacing-atkobject"
+msgid "Above Paragraph Spacing"
+msgstr "단락 위 간격"
+
+#. 5MAGg
+#: svx/uiconfig/ui/sidebarparagraph.ui:362
+msgctxt "sidebarparagraph|belowparaspacing|tooltip_text"
+msgid "Below Paragraph Spacing"
+msgstr "단락 아래 간격"
+
+#. D6uqC
+#: svx/uiconfig/ui/sidebarparagraph.ui:369
+msgctxt "sidebarparagraph|belowparaspacing-atkobject"
+msgid "Below Paragraph Spacing"
+msgstr "단락 아래 간격"
+
+#. mpMaQ
+#: svx/uiconfig/ui/sidebarparagraph.ui:451
+msgctxt "sidebarparagraph|increaseindent|tooltip_text"
+msgid "Increase Indent"
+msgstr "들여쓰기 늘리기"
+
+#. MqE6b
+#: svx/uiconfig/ui/sidebarparagraph.ui:462
+msgctxt "sidebarparagraph|decreaseindent|tooltip_text"
+msgid "Decrease Indent"
+msgstr "들여쓰기 줄이기"
+
+#. A6fEZ
+#: svx/uiconfig/ui/sidebarparagraph.ui:513
+msgctxt "sidebarparagraph|beforetextindent|tooltip_text"
+msgid "Before Text Indent"
+msgstr "텍스트 앞 들여쓰기"
+
+#. F4XDM
+#: svx/uiconfig/ui/sidebarparagraph.ui:520
+msgctxt "sidebarparagraph|beforetextindent-atkobject"
+msgid "Before Text Indent"
+msgstr "텍스트 앞 들여쓰기"
+
+#. 7FYqL
+#: svx/uiconfig/ui/sidebarparagraph.ui:562
+msgctxt "sidebarparagraph|aftertextindent|tooltip_text"
+msgid "After Text Indent"
+msgstr "텍스트 뒤 들여쓰기"
+
+#. AaRox
+#: svx/uiconfig/ui/sidebarparagraph.ui:569
+msgctxt "sidebarparagraph|aftertextindent-atkobject"
+msgid "After Text Indent"
+msgstr "텍스트 뒤 들여쓰기"
+
 #. nskxs
 #: svx/uiconfig/ui/sidebarparagraph.ui:658
 msgctxt "sidebarparagraph|lineend_label"
@@ -5305,11 +5413,23 @@ msgctxt "sidebarparagraph|hyphenation|hyphenation"
 msgid "Hyphenation"
 msgstr "하이픈 넣기"
 
+#. 5HiLZ
+#: svx/uiconfig/ui/sidebarpossize.ui:52
+msgctxt "sidebarpossize|horizontallabel"
+msgid "Position _X:"
+msgstr "X 위치(_X):"
+
 #. e3DxA
 #: svx/uiconfig/ui/sidebarpossize.ui:73
 msgctxt "sidebarpossize|horizontalpos"
 msgid "Horizontal"
 msgstr "가로"
+
+#. CzgZb
+#: svx/uiconfig/ui/sidebarpossize.ui:87
+msgctxt "sidebarpossize|verticallabel"
+msgid "Position _Y:"
+msgstr "Y 위치(_Y):"
 
 #. EYEMR
 #: svx/uiconfig/ui/sidebarpossize.ui:108

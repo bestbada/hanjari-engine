@@ -16,6 +16,12 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1561794101.000000\n"
 
+#. YPFu3
+#: cui/inc/numcategories.hrc:20
+msgctxt "numberingformatpage|liststore1"
+msgid "Number"
+msgstr "숫자"
+
 #. xqrfE
 #: cui/inc/strings.hrc:60
 msgctxt "RID_SVXSTR_TABBED_COMPACT"
@@ -3482,6 +3488,12 @@ msgctxt "areatabpage|extended_tip|AreaTabPage"
 msgid "Set the fill options for the selected drawing object or document element."
 msgstr "선택한 그리기 개체나 문서 요소의 채우기 옵션을 설정합니다."
 
+#. Xr8Ls
+#: cui/uiconfig/ui/asiantypography.ui:73
+msgctxt "asiantypography|labelLineChange"
+msgid "Line Change"
+msgstr "줄 바꿈"
+
 #. MJb22
 #: cui/uiconfig/ui/baselinksdialog.ui:184
 msgctxt "baselinksdialog|LINKS"
@@ -3619,6 +3631,12 @@ msgstr "수정할 수준을 선택합니다. 모든 수준에 옵션을 적용�
 msgctxt "bulletandposition|extended_tip|startat"
 msgid "For ordered lists, select the value of first item of the list."
 msgstr "순서 있는 목록에서 첫 번째 항목의 값을 선택합니다."
+
+#. Jtk6d
+#: cui/uiconfig/ui/bulletandposition.ui:328
+msgctxt "bulletandposition|bulletft"
+msgid "Character:"
+msgstr "문자:"
 
 #. sNFJM
 #: cui/uiconfig/ui/bulletandposition.ui:346
@@ -4478,11 +4496,35 @@ msgctxt "effectspage|label48"
 msgid "_Underlining:"
 msgstr "밑줄(_U):"
 
+#. kEEBv
+#: cui/uiconfig/ui/effectspage.ui:381 cui/uiconfig/ui/effectspage.ui:415
+msgctxt "effectspage|liststore6"
+msgid "Wave"
+msgstr "물결선"
+
+#. jbrhD
+#: cui/uiconfig/ui/effectspage.ui:421
+msgctxt "effectspage|extended_tip|underlinelb"
+msgid "Select the underlining style that you want to apply. To apply the underlining to words only, select the Individual Words box."
+msgstr "적용할 밑줄 스타일을 선택합니다. 밑줄을 단어에만 적용하려면 개별 단어 상자를 선택합니다."
+
 #. Pmdav
 #: cui/uiconfig/ui/effectspage.ui:444
 msgctxt "effectspage|extended_tip|strikeoutlb"
 msgid "Select a strikethrough style for the selected text."
 msgstr "선택한 텍스트의 취소선 스타일을 선택합니다."
+
+#. qtErr
+#: cui/uiconfig/ui/effectspage.ui:467
+msgctxt "effectspage|extended_tip|underlinecolorlb"
+msgid "Select the color for the underlining."
+msgstr "밑줄의 색상을 선택합니다."
+
+#. vuxpt
+#: cui/uiconfig/ui/effectspage.ui:490
+msgctxt "effectspage|extended_tip|overlinecolorlb"
+msgid "Select the color for the overlining."
+msgstr "윗줄의 색상을 선택합니다."
 
 #. JP4PB
 #: cui/uiconfig/ui/effectspage.ui:501
@@ -4513,6 +4555,12 @@ msgstr "글꼴 색(_F):"
 msgctxt "effectspage|extended_tip|fontcolorlb"
 msgid "Sets the color for the selected text. If you select Automatic, the text color is set to black for light backgrounds and to white for dark backgrounds."
 msgstr "선택한 텍스트의 색을 설정합니다. 자동을 선택하면 밝은 배경에서는 텍스트 색이 검정, 어두운 배경에서는 흰색이 됩니다."
+
+#. aAbzm
+#: cui/uiconfig/ui/effectspage.ui:620
+msgctxt "effectspage|a11ywarning"
+msgid "Accessibility option \"Use automatic font color for screen display\" is active. Font color attributes are not currently used to display text."
+msgstr "접근성 옵션 \"화면 표시에 자동 글꼴 색 사용\"이 활성화되었습니다. 글꼴 색상 속성은 현재 텍스트를 표시하는 데 사용되지 않습니다."
 
 #. AZF8Q
 #: cui/uiconfig/ui/effectspage.ui:634
@@ -4785,11 +4833,35 @@ msgctxt "gradientpage|extended_tip|colortomtr"
 msgid "Enter the intensity for the color in the To Color box, where 0% corresponds to black, and 100 % to the selected color."
 msgstr "끝 색 상자의 색 강도를 입력합니다. 0%는 검정, 100 %는 선택한 색에 해당합니다."
 
+#. tFEUh
+#: cui/uiconfig/ui/gradientpage.ui:512
+msgctxt "gradientpage|colortoft"
+msgid "_To Color:"
+msgstr "끝 색(_T):"
+
 #. B9z2L
 #: cui/uiconfig/ui/gradientpage.ui:553
 msgctxt "gradientpage|extended_tip|colorfrommtr"
 msgid "Enter the intensity for the color in the From Color box, where 0% corresponds to black, and 100 % to the selected color."
 msgstr "시작 색 상자의 색 강도를 입력합니다. 0%는 검정, 100 %는 선택한 색에 해당합니다."
+
+#. TQFE8
+#: cui/uiconfig/ui/gradientpage.ui:566
+msgctxt "gradientpage|colorfromft"
+msgid "_From Color:"
+msgstr "시작 색(_F):"
+
+#. VX2bJ
+#: cui/uiconfig/ui/gradientpage.ui:632
+msgctxt "gradientpage|a11y_percentage_from"
+msgid "From color percentage"
+msgstr "시작 색 비율"
+
+#. 3qVyC
+#: cui/uiconfig/ui/gradientpage.ui:646
+msgctxt "gradientpage|a11y_percentage_to"
+msgid "To color percentage"
+msgstr "끝 색 비율"
 
 #. e2Ai2
 #: cui/uiconfig/ui/gradientpage.ui:734
@@ -5101,13 +5173,25 @@ msgstr "하이퍼링크를 클릭할 때 열 파일의 URL을 입력합니다. �
 #: cui/uiconfig/ui/hyperlinkdocpage.ui:171
 msgctxt "hyperlinkdocpage|extended_tip|browse"
 msgid "Opens the Target in Document dialog."
-msgstr "문서의 대상 대화 상자를 엽니다."
+msgstr "문서 내 대상 대화 상자를 엽니다."
 
 #. 3ndEf
 #: cui/uiconfig/ui/hyperlinkdocpage.ui:188
 msgctxt "hyperlinkdocpage|extended_tip|target"
 msgid "Enter a URL for the file that you want to open when you click the hyperlink. If you do not specify a target frame, the file opens in the current document or frame."
 msgstr "하이퍼링크를 클릭할 때 열 파일의 URL을 입력합니다. 대상 프레임을 지정하지 않으면 파일이 현재 문서나 프레임에서 열립니다."
+
+#. oUByt
+#: cui/uiconfig/ui/hyperlinkdocpage.ui:202
+msgctxt "hyperlinkdocpage|url"
+msgid "Test text"
+msgstr "테스트 텍스트"
+
+#. VQxYG
+#: cui/uiconfig/ui/hyperlinkdocpage.ui:255
+msgctxt "hyperlinkdocpage|frame_label"
+msgid "F_rame:"
+msgstr "프레임(_R):"
 
 #. PuhGD
 #: cui/uiconfig/ui/hyperlinkdocpage.ui:303
@@ -5156,6 +5240,12 @@ msgstr "하이퍼링크를 클릭할 때 열 파일의 URL을 입력합니다. �
 msgctxt "hyperlinkinternetpage|label2"
 msgid "Hyperlink Settings"
 msgstr "하이퍼링크 설정"
+
+#. x4GDd
+#: cui/uiconfig/ui/hyperlinkinternetpage.ui:140
+msgctxt "hyperlinkinternetpage|frame_label"
+msgid "F_rame:"
+msgstr "프레임(_R):"
 
 #. aFZx3
 #: cui/uiconfig/ui/hyperlinkinternetpage.ui:155
@@ -5397,6 +5487,12 @@ msgctxt "imagetabpage|label15"
 msgid "Tiling Offset:"
 msgstr "바둑판식 오프셋:"
 
+#. GQBjR
+#: cui/uiconfig/ui/imagetabpage.ui:547
+msgctxt "imagetabpage|label2"
+msgid "Options"
+msgstr "옵션"
+
 #. y3nG4
 #: cui/uiconfig/ui/imagetabpage.ui:612
 msgctxt "imagetabpage|label8"
@@ -5492,6 +5588,12 @@ msgstr "선택한 부동 프레임의 속성을 변경합니다. 부동 프레�
 msgctxt "insertoleobject|extended_tip|InsertOLEObjectDialog"
 msgid "Inserts an OLE object into the current document. The OLE object is inserted as a link or an embedded object."
 msgstr "현재 문서에 OLE 개체를 삽입합니다. OLE 개체는 링크 또는 포함 개체로 삽입됩니다."
+
+#. ULGtA
+#: cui/uiconfig/ui/insertrowcolumn.ui:107
+msgctxt "insertrowcolumn|label3"
+msgid "_Number:"
+msgstr "개수(_N):"
 
 #. P5PWM
 #: cui/uiconfig/ui/insertrowcolumn.ui:127
@@ -5625,6 +5727,12 @@ msgctxt "lineendstabpage|BTN_MODIFY|tooltip_text"
 msgid "Applies changes to the Style name."
 msgstr "스타일 이름의 변경 내용을 적용합니다."
 
+#. CUTxx
+#: cui/uiconfig/ui/lineendstabpage.ui:225
+msgctxt "lineendstabpage|BTN_SAVE|tooltip_text"
+msgid "Save arrow styles"
+msgstr "화살표 스타일 저장"
+
 #. yN5KM
 #: cui/uiconfig/ui/lineendstabpage.ui:281
 msgctxt "lineendstabpage|CTL_PREVIEW-atkobject"
@@ -5637,11 +5745,23 @@ msgctxt "lineendstabpage|label1"
 msgid "Manage Arrow Styles"
 msgstr "화살표 스타일 관리"
 
+#. FELjh
+#: cui/uiconfig/ui/linestyletabpage.ui:113
+msgctxt "linestyletabpage|FT_NUMBER"
+msgid "_Number:"
+msgstr "개수(_N):"
+
 #. 7F9KA
 #: cui/uiconfig/ui/linestyletabpage.ui:251
 msgctxt "linestyletabpage|CBX_SYNCHRONIZE"
 msgid "_Fit to line thickness"
 msgstr "선 두께에 맞추기(_F)"
+
+#. JCDCi
+#: cui/uiconfig/ui/linestyletabpage.ui:404
+msgctxt "linestyletabpage|BTN_SAVE|tooltip_text"
+msgid "Save Line Styles"
+msgstr "선 스타일 저장"
 
 #. BfBfT
 #: cui/uiconfig/ui/linestyletabpage.ui:453
@@ -5654,6 +5774,18 @@ msgstr "예제"
 msgctxt "linetabpage|FT_LINE_WIDTH"
 msgid "T_hickness:"
 msgstr "두께(_H):"
+
+#. HyxSJ
+#: cui/uiconfig/ui/linetabpage.ui:383
+msgctxt "linetabpage|FT_LINE_ENDS_STYLE"
+msgid "Start st_yle:"
+msgstr "시작 스타일(_Y):"
+
+#. cCsuG
+#: cui/uiconfig/ui/linetabpage.ui:534
+msgctxt "linetabpage|label5"
+msgid "End sty_le:"
+msgstr "끝 스타일(_L):"
 
 #. DgvaF
 #: cui/uiconfig/ui/listdialog.ui:16
@@ -6051,6 +6183,18 @@ msgctxt "numberingformatpage|extended_tip|leadzerosed"
 msgid "Enter the maximum number of zeroes to display in front of the decimal point."
 msgstr "소수점 앞에 표시할 0의 최대 개수를 입력합니다."
 
+#. ZiPyf
+#: cui/uiconfig/ui/numberingformatpage.ui:299
+msgctxt "numberingformatpage|decimalsft"
+msgid "_Decimal places:"
+msgstr "소수점 이하 자릿수(_D):"
+
+#. jQQZk
+#: cui/uiconfig/ui/numberingformatpage.ui:313
+msgctxt "numberingformatpage|denominatorft"
+msgid "Den_ominator places:"
+msgstr "분모 자릿수(_O):"
+
 #. 8SFwc
 #: cui/uiconfig/ui/numberingformatpage.ui:354
 msgctxt "numberingformatpage|extended_tip|negnumred"
@@ -6062,6 +6206,12 @@ msgstr "음수의 글꼴 색을 빨간색으로 변경합니다."
 msgctxt "numberingformatpage|extended_tip|engineering"
 msgid "With scientific format, Engineering notation ensures that exponent is a multiple of 3."
 msgstr "지수 형식에서 공학 표기법을 사용하면 지수가 3의 배수가 됩니다."
+
+#. rrDFo
+#: cui/uiconfig/ui/numberingformatpage.ui:391
+msgctxt "numberingformatpage|thousands"
+msgid "_Thousands separator"
+msgstr "천 단위 구분 기호 사용(_T)"
 
 #. 2NsmQ
 #: cui/uiconfig/ui/numberingformatpage.ui:399
@@ -6087,11 +6237,23 @@ msgctxt "numberingformatpage|extended_tip|formatlb"
 msgid "Select how you want the contents of the selected field to be displayed."
 msgstr "선택한 필드의 내용을 표시할 방식을 선택합니다."
 
+#. Wxkzd
+#: cui/uiconfig/ui/numberingformatpage.ui:594
+msgctxt "numberingformatpage|formatft"
+msgid "Fo_rmat"
+msgstr "서식(_R)"
+
 #. rBZx6
 #: cui/uiconfig/ui/numberingformatpage.ui:630
 msgctxt "numberingformatpage|extended_tip|localelb"
 msgid "Specifies the locale setting for the selected field."
 msgstr "선택한 필드의 로캘 설정을 지정합니다."
+
+#. hx9FX
+#: cui/uiconfig/ui/numberingformatpage.ui:641
+msgctxt "numberingformatpage|sourceformat"
+msgid "So_urce format"
+msgstr "원본 서식(_U)"
 
 #. Pugh9
 #: cui/uiconfig/ui/numberingformatpage.ui:649
@@ -6110,6 +6272,12 @@ msgstr "로캘(_L)"
 msgctxt "numberingformatpage|extended_tip|NumberingFormatPage"
 msgid "Specify the formatting options for the selected cell(s)."
 msgstr "선택한 셀의 서식 옵션을 지정합니다."
+
+#. AxmSa
+#: cui/uiconfig/ui/numberingoptionspage.ui:167
+msgctxt "numberingoptionspage|label4"
+msgid "Number:"
+msgstr "번호:"
 
 #. CJfZf
 #: cui/uiconfig/ui/numberingoptionspage.ui:183
@@ -6141,6 +6309,36 @@ msgctxt "numberingoptionspage|extended_tip|numfmtlb"
 msgid "Select a numbering scheme for the selected levels."
 msgstr "선택한 수준의 번호 매기기 체계를 선택합니다."
 
+#. BJjDU
+#: cui/uiconfig/ui/numberingoptionspage.ui:315
+msgctxt "numberingoptionspage|orientlb"
+msgid "Top of baseline"
+msgstr "기준선 위"
+
+#. YgzFa
+#: cui/uiconfig/ui/numberingoptionspage.ui:316
+msgctxt "numberingoptionspage|orientlb"
+msgid "Center of baseline"
+msgstr "기준선 가운데"
+
+#. rRWyY
+#: cui/uiconfig/ui/numberingoptionspage.ui:317
+msgctxt "numberingoptionspage|orientlb"
+msgid "Bottom of baseline"
+msgstr "기준선 아래"
+
+#. JJEdP
+#: cui/uiconfig/ui/numberingoptionspage.ui:321
+msgctxt "numberingoptionspage|orientlb"
+msgid "Top of line"
+msgstr "줄 위"
+
+#. 7dPkC
+#: cui/uiconfig/ui/numberingoptionspage.ui:323
+msgctxt "numberingoptionspage|orientlb"
+msgid "Bottom of line"
+msgstr "줄 아래"
+
 #. nSL3K
 #: cui/uiconfig/ui/numberingoptionspage.ui:372
 msgctxt "numberingoptionspage|extended_tip|color"
@@ -6153,11 +6351,23 @@ msgctxt "numberingoptionspage|extended_tip|relsize"
 msgid "Enter the amount by which you want to resize the bullet character with respect to the font height of the current paragraph."
 msgstr "현재 단락의 글꼴 높이를 기준으로 글머리 기호 문자의 크기를 얼마나 조정할지 입력합니다."
 
+#. RJa39
+#: cui/uiconfig/ui/numberingoptionspage.ui:421
+msgctxt "numberingoptionspage|prefixft"
+msgid "Before:"
+msgstr "앞:"
+
 #. GCjCU
 #: cui/uiconfig/ui/numberingoptionspage.ui:452
 msgctxt "numberingoptionspage|extended_tip|suffix"
 msgid "Enter a character or the text to display behind the number in the list. To create the numbering scheme \"1.)\", enter \".)\" in this box."
 msgstr "목록에서 번호 뒤에 표시할 문자 또는 텍스트를 입력합니다. \"1.)\" 번호 매기기 체계를 만들려면 이 상자에 \".)\"를 입력합니다."
+
+#. FLJWG
+#: cui/uiconfig/ui/numberingoptionspage.ui:482
+msgctxt "numberingoptionspage|suffixft"
+msgid "After:"
+msgstr "뒤:"
 
 #. fjZCU
 #: cui/uiconfig/ui/numberingoptionspage.ui:663
@@ -6182,6 +6392,12 @@ msgstr "선택한 개체의 크기를 변경할 때 비율을 유지합니다."
 msgctxt "numberingoptionspage|extended_tip|allsame"
 msgid "Increases the numbering by one as you go down each level in the list hierarchy."
 msgstr "목록 계층에서 수준이 하나씩 내려갈 때마다 번호가 1씩 증가합니다."
+
+#. 9VSpp
+#: cui/uiconfig/ui/numberingoptionspage.ui:797
+msgctxt "numberingoptionspage|label3"
+msgid "All Levels"
+msgstr "모든 수준"
 
 #. jMSzB
 #: cui/uiconfig/ui/numberingoptionspage.ui:844
@@ -7881,6 +8097,12 @@ msgctxt "paragalignpage| extended_tip|checkCB_EXPAND"
 msgid "If a justified paragraph ends with a single word, that word stretches to fill the line width."
 msgstr "양쪽 맞춤 단락이 단어 하나로 끝나면 그 단어를 줄 너비에 맞게 늘입니다."
 
+#. rWghT
+#: cui/uiconfig/ui/paragalignpage.ui:218
+msgctxt "paragalignpage|checkCB_SNAP"
+msgid "_Snap to text grid (if active)"
+msgstr "텍스트 격자선에 붙이기(활성 시)(_S)"
+
 #. eJ2zq
 #: cui/uiconfig/ui/paragalignpage.ui:227
 msgctxt "paragalignpage| extended_tip|checkCB_SNAP"
@@ -7940,6 +8162,12 @@ msgstr "단락을 읽는 방향의 줄 시작에 맞춥니다."
 msgctxt "paragalignpage| extended_tip|comboLB_VERTALIGN"
 msgid "Select alignment for oversized/undersized characters in the paragraph."
 msgstr "단락에서 크거나 작은 문자의 맞춤을 선택합니다."
+
+#. JPEFz
+#: cui/uiconfig/ui/paragalignpage.ui:448
+msgctxt "paragalignpage|labelFL_VERTALIGN"
+msgid "Text-to-text"
+msgstr "텍스트 간 맞춤"
 
 #. iNxvu
 #: cui/uiconfig/ui/paragalignpage.ui:499
@@ -8170,6 +8398,12 @@ msgctxt "pastespecial|extended_tip|list"
 msgid "Select a format for the clipboard contents that you want to paste. The available format depends on the copied or cut source format."
 msgstr "붙여넣을 클립보드 내용의 형식을 선택합니다. 사용할 수 있는 형식은 복사하거나 잘라낸 원본 형식에 따라 다릅니다."
 
+#. xNCmW
+#: cui/uiconfig/ui/pastespecial.ui:215
+msgctxt "pastespecial|extended_tip|PasteSpecialDialog"
+msgid "Inserts the contents of the clipboard into the current file in a format that you can specify."
+msgstr "클립보드의 내용을 지정한 형식으로 현재 파일에 삽입합니다."
+
 #. WiEC6
 #: cui/uiconfig/ui/patterntabpage.ui:71
 msgctxt "patterntabpage|extended_tip|BTN_ADD"
@@ -8200,6 +8434,12 @@ msgctxt "patterntabpage|extended_tip|LB_BACKGROUND_COLOR"
 msgid "Set the color of the deactivated pattern pixels."
 msgstr "비활성화된 무늬 픽셀의 색을 설정합니다."
 
+#. hg7RL
+#: cui/uiconfig/ui/patterntabpage.ui:316
+msgctxt "patterntabpage|label1"
+msgid "Options"
+msgstr "옵션"
+
 #. wCrAc
 #: cui/uiconfig/ui/patterntabpage.ui:381
 msgctxt "patterntabpage|label2"
@@ -8217,6 +8457,12 @@ msgstr "이 페이지에서 선택한 단순한 두 가지 색 무늬로 개체�
 msgctxt "pickbulletpage|changeBulletBtn"
 msgid "Change Bullet"
 msgstr "글머리 기호 변경"
+
+#. eYCSe
+#: cui/uiconfig/ui/pickbulletpage.ui:65
+msgctxt "pickbulletpage|extended_tip|PickBulletPage"
+msgid "Displays the different bullet styles that you can apply."
+msgstr "적용할 수 있는 여러 글머리 기호 스타일을 표시합니다."
 
 #. q8tMx
 #: cui/uiconfig/ui/picknumberingpage.ui:30
@@ -8258,7 +8504,7 @@ msgstr "너비 비율:"
 #: cui/uiconfig/ui/positionpage.ui:383
 msgctxt "positionpage|label7"
 msgid "Character spacing:"
-msgstr "글자 간격:"
+msgstr "문자 간격:"
 
 #. pbhEs
 #: cui/uiconfig/ui/positionpage.ui:470
@@ -8278,6 +8524,18 @@ msgctxt "positionpage|preview-atkobject"
 msgid "Preview"
 msgstr "미리 보기"
 
+#. kSZwJ
+#: cui/uiconfig/ui/possizetabpage.ui:58
+msgctxt "possizetabpage|FT_POS_X"
+msgid "Position _X:"
+msgstr "X 위치(_X):"
+
+#. XScrN
+#: cui/uiconfig/ui/possizetabpage.ui:72
+msgctxt "possizetabpage|FT_POS_Y"
+msgid "Position _Y:"
+msgstr "Y 위치(_Y):"
+
 #. gb8JF
 #: cui/uiconfig/ui/possizetabpage.ui:250
 msgctxt "possizetabpage|ratio_tip"
@@ -8289,6 +8547,12 @@ msgstr "비율 유지"
 msgctxt "possizetabpage|accessible_name|CBX_SCALE"
 msgid "Keep Ratio"
 msgstr "비율 유지"
+
+#. XPXA3
+#: cui/uiconfig/ui/possizetabpage.ui:566
+msgctxt "possizetabpage|TSB_AUTOGROW_HEIGHT"
+msgid "Fit _height to text"
+msgstr "텍스트에 높이 맞춤(_H)"
 
 #. DoLFC
 #: cui/uiconfig/ui/posterdialog.ui:203
@@ -8467,6 +8731,18 @@ msgstr "예"
 msgctxt "QueryDialog|Checkbox"
 msgid "Do show again"
 msgstr "다시 표시"
+
+#. aEKBj
+#: cui/uiconfig/ui/rotationtabpage.ui:61
+msgctxt "rotationtabpage|FT_POS_X"
+msgid "Position _X:"
+msgstr "X 위치(_X):"
+
+#. yEEEo
+#: cui/uiconfig/ui/rotationtabpage.ui:75
+msgctxt "rotationtabpage|FT_POS_Y"
+msgid "Position _Y:"
+msgstr "Y 위치(_Y):"
 
 #. 7CNHF
 #: cui/uiconfig/ui/rotationtabpage.ui:203
@@ -8672,6 +8948,12 @@ msgctxt "shadowtabpage|extended_tip|CTL_POSITION"
 msgid "Click where you want to cast the shadow."
 msgstr "그림자를 드리울 위치를 클릭합니다."
 
+#. 4BFuT
+#: cui/uiconfig/ui/shadowtabpage.ui:179
+msgctxt "shadowtabpage|FT_DISTANCE"
+msgid "_Distance:"
+msgstr "거리(_D):"
+
 #. kGyDZ
 #: cui/uiconfig/ui/shadowtabpage.ui:207
 msgctxt "shadowtabpage|FT_SHADOW_BLUR"
@@ -8798,6 +9080,12 @@ msgctxt "slantcornertabpage|extended_tip|controly2"
 msgid "Enter the Y coordinate of the control point 2"
 msgstr "제어점 2의 Y 좌표를 입력합니다"
 
+#. FzWQs
+#: cui/uiconfig/ui/slantcornertabpage.ui:416
+msgctxt "slantcornertabpage|label8"
+msgid "Control Point 2"
+msgstr "제어 포인트 2"
+
 #. RHoUb
 #: cui/uiconfig/ui/smoothdialog.ui:200
 msgctxt "smoothdialog|extended_tip|SmoothDialog"
@@ -8809,6 +9097,12 @@ msgstr "저역 통과 필터를 적용하여 이미지를 부드럽게 하거나
 msgctxt "solarizedialog|extended_tip|SolarizeDialog"
 msgid "Opens a dialog for defining solarization. Solarization refers to an effect that looks like what can happen when there is too much light during photo development. The colors become partly inverted."
 msgstr "솔라리제이션을 정의하는 대화 상자를 엽니다. 솔라리제이션은 사진을 현상할 때 빛이 너무 많으면 생길 수 있는 현상처럼 보이는 효과입니다. 색이 부분적으로 반전됩니다."
+
+#. JpXVy
+#: cui/uiconfig/ui/specialcharacters.ui:8
+msgctxt "specialcharacters|SpecialCharactersDialog"
+msgid "Special Characters"
+msgstr "특수 문자"
 
 #. AEF8q
 #: cui/uiconfig/ui/specialcharacters.ui:109
@@ -8827,6 +9121,18 @@ msgstr "현재 글꼴의 유니코드 블록을 선택합니다."
 msgctxt "specialcharacters|extended_tip|fontlb"
 msgid "Select a font to display the special characters that are associated with it."
 msgstr "연결된 특수 문자를 표시할 글꼴을 선택합니다."
+
+#. REwcC
+#: cui/uiconfig/ui/specialcharacters.ui:324
+msgctxt "specialcharacters|favbtn|tooltip_text"
+msgid "Maximum Limit: 16 Characters"
+msgstr "최대 문자 수: 16글자"
+
+#. LQZ7q
+#: cui/uiconfig/ui/specialcharacters.ui:608
+msgctxt "specialcharacters|favbtn|symboltext2"
+msgid "Favorite Characters:"
+msgstr "즐겨찾는 문자:"
 
 #. DhG6L
 #: cui/uiconfig/ui/specialcharacters.ui:905
@@ -8899,6 +9205,18 @@ msgstr "문법 검사를 사용하면 먼저 모든 맞춤법 오류를 처리�
 msgctxt "spellingdialog|extended_tip|SpellingDialog"
 msgid "Checks the document or the current selection for spelling errors. If a grammar checking extension is installed, the dialog also checks for grammar errors."
 msgstr "문서 또는 현재 선택 영역의 맞춤법 오류를 검사합니다. 문법 검사 확장 기능이 설치되어 있으면 문법 오류도 검사합니다."
+
+#. PaQvp
+#: cui/uiconfig/ui/splitcellsdialog.ui:107
+msgctxt "splitcellsdialog|label3"
+msgid "_Split cell into:"
+msgstr "셀을 다음 개수로 분할(_S):"
+
+#. gYiR4
+#: cui/uiconfig/ui/splitcellsdialog.ui:165
+msgctxt "splitcellsdialog|hori"
+msgid "H_orizontally"
+msgstr "수평으로(_O)"
 
 #. WFHAy
 #: cui/uiconfig/ui/splitcellsdialog.ui:268
@@ -9050,6 +9368,12 @@ msgctxt "textattrtabpage|extended_tip|TSB_FIT_TO_SIZE"
 msgid "Resizes the text to fit the entire area of the drawing or text object."
 msgstr "텍스트를 그리기 개체 또는 텍스트 개체의 전체 영역에 맞게 크기를 조정합니다."
 
+#. CWdDn
+#: cui/uiconfig/ui/textattrtabpage.ui:216
+msgctxt "textattrtabpage|label8"
+msgid "Custom Shape Text"
+msgstr "사용자 정의 도형 텍스트"
+
 #. DCdet
 #: cui/uiconfig/ui/textcolumnstabpage.ui:37
 msgctxt "textcolumnstabpage|labelColNumber"
@@ -9091,6 +9415,18 @@ msgstr "하이픈을 넣을 수 있는 단어의 최소 길이를 문자 수로 
 msgctxt "textflowpage|extended_tip|spinCompoundLineEnd"
 msgid "Enter the minimum number of characters of a compound word to leave at the end of the line before a hyphen is inserted."
 msgstr "하이픈을 삽입하기 전에 줄 끝에 남길 합성어의 최소 문자 수를 입력합니다."
+
+#. c6KN2
+#: cui/uiconfig/ui/textflowpage.ui:232
+msgctxt "textflowpage|labelLineEnd"
+msgid "C_haracters at line end"
+msgstr "줄 끝의 문자 수(_H)"
+
+#. AGfNV
+#: cui/uiconfig/ui/textflowpage.ui:246
+msgctxt "textflowpage|labelLineBegin"
+msgid "Cha_racters at line begin"
+msgstr "줄 시작의 문자 수(_R)"
 
 #. pvsiK
 #: cui/uiconfig/ui/textflowpage.ui:260
@@ -9224,6 +9560,18 @@ msgctxt "insertbreak|pagenumcb-atkobject"
 msgid "Assigns the page number that you specify to the page that follows the manual page break. This option is only available if you assign an arbitrary page style to the page that follows manual page break."
 msgstr "지정한 페이지 번호를 수동 페이지 나누기 뒤의 페이지에 지정합니다. 이 옵션은 수동 페이지 나누기 뒤의 페이지에 임의의 페이지 스타일을 지정한 경우에만 사용할 수 있습니다."
 
+#. XLpSD
+#: cui/uiconfig/ui/textflowpage.ui:868
+msgctxt "textflowpage|extended_tip|checkSplitPara"
+msgid "Shifts the entire paragraph to the next page or column after a break is inserted."
+msgstr "나누기가 삽입되면 전체 단락을 다음 페이지나 단으로 이동합니다."
+
+#. i6pDE
+#: cui/uiconfig/ui/textflowpage.ui:889
+msgctxt "textflowpage|extended_tip|checkKeepPara"
+msgid "Keeps the current paragraph and the following paragraph together when a break or column break is inserted."
+msgstr "나누기 또는 단 나누기를 삽입하면 현재 단락과 다음 단락을 함께 유지합니다."
+
 #. hHdpk
 #: cui/uiconfig/ui/textflowpage.ui:901
 msgctxt "textflowpage|checkOrphan"
@@ -9272,11 +9620,41 @@ msgctxt "TipOfTheDay|Checkbox_Tooltip"
 msgid "Enable the dialog again at Tools - Options - %PRODUCTNAME - General, or Help - Show Tip of the Day"
 msgstr "도구 - 옵션 - %PRODUCTNAME - 일반 또는 도움말 - 오늘의 팁 표시에서 이 대화 상자를 다시 사용할 수 있습니다"
 
+#. kfKen
+#: cui/uiconfig/ui/transparencytabpage.ui:326
+msgctxt "transparencytabpage|FT_TRGR_CENTER_X"
+msgid "Center _X:"
+msgstr "X 중앙(_X):"
+
+#. Nsx4p
+#: cui/uiconfig/ui/transparencytabpage.ui:341
+msgctxt "transparencytabpage|FT_TRGR_CENTER_Y"
+msgid "Center _Y:"
+msgstr "Y 중앙(_Y):"
+
 #. 38jtY
 #: cui/uiconfig/ui/transparencytabpage.ui:371
 msgctxt "transparencytabpage|FT_TRGR_BORDER"
 msgid "Transition start:"
 msgstr "전환 시작:"
+
+#. UMCGy
+#: cui/uiconfig/ui/transparencytabpage.ui:533
+msgctxt "transparencytabpage|FL_PROP"
+msgid "Area Transparency Mode"
+msgstr "영역 투명도 모드"
+
+#. 9PsoZ
+#: cui/uiconfig/ui/twolinespage.ui:51
+msgctxt "twolinespage|label2"
+msgid "Double-lined"
+msgstr "두 줄"
+
+#. CSQEx
+#: cui/uiconfig/ui/twolinespage.ui:189
+msgctxt "twolinespage|label28"
+msgid "Enclosing Characters"
+msgstr "둘러싸는 문자"
 
 #. fwdBe
 #: cui/uiconfig/ui/twolinespage.ui:223
@@ -9404,6 +9782,12 @@ msgctxt "wordcompletionpage|extended_tip|whenclosing"
 msgid "When enabled, the list gets cleared when closing the current document. When disabled, makes the current Word Completion list available to other documents after you close the current document. The list remains available until you exit office suite."
 msgstr "이 옵션을 켜면 현재 문서를 닫을 때 목록이 지워집니다. 끄면 현재 문서를 닫은 후에도 다른 문서에서 현재 단어 완성 목록을 사용할 수 있습니다. 목록은 오피스 제품군을 종료할 때까지 유지됩니다."
 
+#. gzUCC
+#: cui/uiconfig/ui/zoomdialog.ui:19
+msgctxt "zoomdialog|ZoomDialog"
+msgid "Zoom & View Layout"
+msgstr "확대/축소 및 보기 레이아웃"
+
 #. Yd7ht
 #: cui/uiconfig/ui/zoomdialog.ui:117
 msgctxt "zoomdialog|extended_tip|optimal"
@@ -9445,6 +9829,36 @@ msgstr "사용자 정의"
 msgctxt "zoomdialog|extended_tip|zoomsb"
 msgid "Enter the zoom factor at which you want to display the document. Enter a percentage in the box."
 msgstr "문서를 표시할 확대/축소 비율을 입력합니다. 상자에 백분율을 입력하십시오."
+
+#. DBVGM
+#: cui/uiconfig/ui/zoomdialog.ui:305
+msgctxt "zoomdialog|singlepage"
+msgid "Single page"
+msgstr "단일 페이지"
+
+#. oXVAa
+#: cui/uiconfig/ui/zoomdialog.ui:344
+msgctxt "zoomdialog|extended_tip|columns"
+msgid "In columns view layout you see pages in a given number of columns side by side. Enter the number of columns."
+msgstr "열 보기 레이아웃에서는 지정한 개수의 열로 페이지를 나란히 볼 수 있습니다. 열 개수를 입력하십시오."
+
+#. psRyA
+#: cui/uiconfig/ui/zoomdialog.ui:367
+msgctxt "zoomdialog|extended_tip|columnssb"
+msgid "In columns view layout you see pages in a given number of columns side by side. Enter the number of columns."
+msgstr "열 보기 레이아웃에서는 지정한 개수의 열로 페이지를 나란히 볼 수 있습니다. 열 개수를 입력하십시오."
+
+#. egdNS
+#: cui/uiconfig/ui/zoomdialog.ui:398
+msgctxt "zoomdialog|extended_tip|bookmode"
+msgid "In book mode view layout you see two pages side by side as in an open book. The first page is a right page with an odd page number."
+msgstr "책 모드 보기 레이아웃에서는 펼친 책처럼 두 페이지를 나란히 봅니다. 첫 번째 페이지는 홀수 페이지 번호를 가진 오른쪽 페이지입니다."
+
+#. pdZqi
+#: cui/uiconfig/ui/zoomdialog.ui:414
+msgctxt "zoomdialog|label1"
+msgid "View Layout"
+msgstr "보기 레이아웃"
 
 #. DWWgJ
 #: cui/uiconfig/ui/zoomdialog.ui:443
