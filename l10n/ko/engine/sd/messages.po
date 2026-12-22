@@ -1347,6 +1347,12 @@ msgctxt "headerfootertab|extended_tip|footer_cb"
 msgid "Adds the text that you enter in the Footer text box to the bottom of the slide."
 msgstr "꼬리말 텍스트 상자에 입력한 텍스트를 슬라이드 맨 아래에 추가합니다."
 
+#. oA3mG
+#: sd/uiconfig/simpress/ui/headerfootertab.ui:343
+msgctxt "headerfootertab|footer_label"
+msgid "F_ooter text:"
+msgstr "꼬리말 텍스트(_O):"
+
 #. 2uCnf
 #: sd/uiconfig/simpress/ui/impressprinteroptions.ui:47
 msgctxt "impressprinteroptions|label7"

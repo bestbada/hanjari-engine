@@ -311,7 +311,7 @@ msgstr "개체 틀 필드의 시각적 표시만 내보냅니다. 내보낸 개�
 #: filter/uiconfig/ui/pdfgeneralpage.ui:905
 msgctxt "pdfgeneralpage|comments"
 msgid "Comm_ents as PDF annotations"
-msgstr "코멘트를 PDF 주석으로(_E)"
+msgstr "코멘트를 PDF 코멘트로(_E)"
 
 #. SijbK
 #: filter/uiconfig/ui/pdfgeneralpage.ui:914
@@ -1203,7 +1203,7 @@ msgstr "개체 틀 필드의 시각적 표시만 내보냅니다. 내보낸 개�
 
 msgctxt "pdfgeneralpage-mobile|comments"
 msgid "Comm_ents as PDF annotations"
-msgstr "코멘트를 PDF 주석으로(_E)"
+msgstr "코멘트를 PDF 코멘트로(_E)"
 
 msgctxt "pdfgeneralpage-mobile|extended_tip|comments"
 msgid "Select to export comments of Writer and Calc documents as PDF annotations."

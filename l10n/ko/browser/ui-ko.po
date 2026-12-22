@@ -3712,7 +3712,7 @@ msgstr "내 템플릿에서 \"%1\"이(가) 제거됩니다."
 
 #: src/control/backstage/InfoView.tsx:31 src/control/Control.Menubar.ts:446 src/control/Control.Menubar.ts:1513 src/control/Notebookbar.CalcTableTab.ts:62 src/control/Notebookbar.ImpressFormTab.ts:119 src/control/Control.NotebookbarCalc.js:370 src/control/Control.NotebookbarCalc.js:396 src/control/Control.NotebookbarDraw.js:389 src/control/Control.NotebookbarImpress.js:461 src/control/Control.NotebookbarImpress.js:487 src/control/Control.NotebookbarWriter.js:414 src/control/Control.NotebookbarWriter.js:440 src/control/Control.NotebookbarWriter.js:1745
 msgid "Properties"
-msgstr "환경설정"
+msgstr "속성"
 
 #: src/control/backstage/InfoView.tsx:37
 msgid "More Property Info"
@@ -4161,7 +4161,7 @@ msgstr "다시하기"
 
 #: src/control/Control.DocumentRepair.js:171
 msgid "Undo"
-msgstr "되돌리기"
+msgstr "실행 취소"
 
 #: src/control/Control.DownloadProgress.js:43
 msgid "Download Selection"
