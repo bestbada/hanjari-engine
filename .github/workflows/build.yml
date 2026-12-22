@@ -27,13 +27,17 @@ jobs:
           sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
           sudo apt-get update -q
           sudo apt-get build-dep -y -q libreoffice
-          sudo apt-get install -y -q ccache python3-polib python3-lxml libpam0g-dev libcap-dev
+          sudo apt-get install -y -q ccache python3-polib python3-lxml libpam0g-dev libcap-dev gettext
           yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VER" > /dev/null
           ls "$ANDROID_SDK_ROOT/ndk"
       - name: 소스 받기
         run: |
           git clone --depth 1 https://github.com/CollaboraOnline/online.mirror /mnt/w/co
           cd /mnt/w/co && git log -1 --format='%H %cd'
+      - uses: actions/checkout@v4
+        with: { path: hanjari }
+      - name: 한국어 번역 넣기 (번역 저장소가 없으면 엔진이 ko를 버리고 en-US로 빌드한다)
+        run: hanjari/l10n/apply.sh /mnt/w/co
       - name: 엔진 빌드 (시간 넘으면 끊고 캐시 저장 후 다음 실행에서 이어감)
         id: engine
         run: |
