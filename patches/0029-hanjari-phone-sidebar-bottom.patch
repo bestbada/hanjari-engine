@@ -1,0 +1,29 @@
+--- a/browser/css/jssidebar.css
++++ b/browser/css/jssidebar.css
+@@ -1273,3 +1273,26 @@
+ 	grid-template-columns: repeat(6, 1fr);
+ 	justify-content: start;
+ }
++
++/* 한자리: 폰에서는 옆 창(329px)이 문서를 거의 다 가린다. 문서 아래에 붙여 위쪽 절반은 문서가 보이게 한다 */
++@media (max-width: 480px) {
++	.hanjari-phone #main-document-content:has(> #sidebar-dock-wrapper.visible) {
++		flex-direction: column;
++	}
++
++	.hanjari-phone #main-document-content > #sidebar-dock-wrapper.visible {
++		flex: none;
++		width: 100%;
++		max-width: none;
++		height: 50%;
++		border-inline-start: none;
++		border-top: 1px solid var(--color-border);
++	}
++
++	/* 탐색 창까지 함께 열려 있으면 위에 얇게 놓는다 */
++	.hanjari-phone #main-document-content:has(> #sidebar-dock-wrapper.visible) > #navigation-sidebar.visible {
++		flex: none;
++		width: 100%;
++		height: 25%;
++	}
++}
