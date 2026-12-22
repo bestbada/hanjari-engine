@@ -1,0 +1,310 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-07-23 13:31+0200\n"
+"PO-Revision-Date: 2025-03-04 19:16+0000\n"
+"Last-Translator: serval2412 <serval2412@yahoo.fr>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/formulamessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+
+#. vCA22
+#: formula/inc/core_resource.hrc:2613
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "XMATCH"
+msgstr "XMATCH"
+
+#. Lf6uU
+#: formula/inc/core_resource.hrc:2623
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "XLOOKUP"
+msgstr "XLOOKUP"
+
+#. p8f3n
+#: formula/inc/core_resource.hrc:2625
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "FILTER"
+msgstr "FILTER"
+
+#. T3guZ
+#: formula/inc/core_resource.hrc:2626
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "SORT"
+msgstr "SORT"
+
+#. PUE2S
+#: formula/inc/core_resource.hrc:2627
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "SORTBY"
+msgstr "SORTBY"
+
+#. SsL8u
+#: formula/inc/core_resource.hrc:2628
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "CHOOSECOLS"
+msgstr "CHOOSECOLS"
+
+#. zE6Vt
+#: formula/inc/core_resource.hrc:2629
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "CHOOSEROWS"
+msgstr "CHOOSEROWS"
+
+#. TxBq7
+#: formula/inc/core_resource.hrc:2630
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "DROP"
+msgstr "DROP"
+
+#. eTG8r
+#: formula/inc/core_resource.hrc:2631
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "EXPAND"
+msgstr "EXPAND"
+
+#. aJk9K
+#: formula/inc/core_resource.hrc:2632
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "HSTACK"
+msgstr "HSTACK"
+
+#. 4HnRz
+#: formula/inc/core_resource.hrc:2633
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "VSTACK"
+msgstr "VSTACK"
+
+#. JDHX2
+#: formula/inc/core_resource.hrc:2634
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "TAKE"
+msgstr "TAKE"
+
+#. CiTMM
+#: formula/inc/core_resource.hrc:2635
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "TEXTAFTER"
+msgstr "TEXTAFTER"
+
+#. Uz9jV
+#: formula/inc/core_resource.hrc:2636
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "TEXTBEFORE"
+msgstr "TEXTBEFORE"
+
+#. u2Nq4
+#: formula/inc/core_resource.hrc:2637
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "TEXTSPLIT"
+msgstr "TEXTSPLIT"
+
+#. FMVjv
+#: formula/inc/core_resource.hrc:2638
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "TOCOL"
+msgstr "TOCOL"
+
+#. xKDBC
+#: formula/inc/core_resource.hrc:2639
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "TOROW"
+msgstr "TOROW"
+
+#. NUEuu
+#: formula/inc/core_resource.hrc:2640
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "UNIQUE"
+msgstr "UNIQUE"
+
+#. gvi4T
+#: formula/inc/core_resource.hrc:2641
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "LET"
+msgstr "LET"
+
+#. UDke3
+#: formula/inc/core_resource.hrc:2642
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "WRAPCOLS"
+msgstr "WRAPCOLS"
+
+#. 3Tf94
+#: formula/inc/core_resource.hrc:2643
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "WRAPROWS"
+msgstr "WRAPROWS"
+
+#. 7JsnJ
+#: formula/inc/core_resource.hrc:2676
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "SEQUENCE"
+msgstr "SEQUENCE"
+
+#. UVYCV
+#: formula/inc/core_resource.hrc:2853
+msgctxt "RID_STRLIST_FUNCTION_NAMES"
+msgid "RANDARRAY"
+msgstr "RANDARRAY"
+
+#. jzqcb
+#: formula/inc/strings.hrc:32
+msgctxt "FAV_ENABLED"
+msgid "Add or remove function from favorites"
+msgstr "즐겨찾기에 함수 추가 또는 제거"
+
+#. nAfzf
+#: formula/inc/strings.hrc:33
+msgctxt "FAV_DISABLED"
+msgid "Extension functions can not be added to favorites"
+msgstr "확장 기능의 함수는 즐겨찾기에 추가할 수 없습니다"
+
+#. foBtU
+#: formula/uiconfig/ui/formuladialog.ui:153
+msgctxt "formuladialog|functiontab"
+msgid "Functions"
+msgstr "함수"
+
+#. 54kbd
+#: formula/uiconfig/ui/formuladialog.ui:176
+msgctxt "formuladialog|structtab"
+msgid "Structure"
+msgstr "구조"
+
+#. RGrYD
+#: formula/uiconfig/ui/formuladialog.ui:208
+msgctxt "formuladialog|label2"
+msgid "Function result:"
+msgstr "함수 결과:"
+
+#. rqTyQ
+#: formula/uiconfig/ui/formuladialog.ui:300
+msgctxt "formuladialog|favorites|tooltip_text"
+msgid "Add or remove function from favorites"
+msgstr "즐겨찾기에 함수 추가 또는 제거"
+
+#. dN9gA
+#: formula/uiconfig/ui/formuladialog.ui:393
+msgctxt "formuladialog|formula"
+msgid "For_mula:"
+msgstr "수식(_M):"
+
+#. jvCvJ
+#: formula/uiconfig/ui/formuladialog.ui:408
+msgctxt "formuladialog|label1"
+msgid "Result:"
+msgstr "결과:"
+
+#. LMSLg
+#: formula/uiconfig/ui/functionpage.ui:26
+msgctxt "functionpage|label_search"
+msgid "_Search:"
+msgstr "검색(_S):"
+
+#. kBsGA
+#: formula/uiconfig/ui/functionpage.ui:45
+msgctxt "functionpage|extended_tip|search"
+msgid "Search for a function name. Also matches function descriptions."
+msgstr "함수 이름을 검색합니다. 함수 설명도 함께 검색합니다."
+
+#. iht7q
+#: formula/uiconfig/ui/functionpage.ui:57
+msgctxt "functionpage|similaritysearch"
+msgid "Similar"
+msgstr "유사 검색"
+
+#. Com9A
+#: formula/uiconfig/ui/functionpage.ui:65
+msgctxt "functionpage|extended_tip|similaritysearch"
+msgid "Search and Sort functions by similarity"
+msgstr "유사도로 함수 검색 및 정렬"
+
+#. 2vn36
+#: formula/uiconfig/ui/functionpage.ui:80
+msgctxt "functionpage|label1"
+msgid "_Category:"
+msgstr "카테고리(_C):"
+
+#. FzVbs
+#: formula/uiconfig/ui/functionpage.ui:96
+msgctxt "functionpage|category"
+msgid "Favorites"
+msgstr "즐겨찾기"
+
+#. UX9BD
+#: formula/uiconfig/ui/functionpage.ui:101
+msgctxt "functionpage|extended_tip|category"
+msgid "Lists all the categories to which the different functions are assigned. Select a category to view the appropriate functions in the list field below."
+msgstr "여러 함수가 지정된 모든 카테고리를 나열합니다. 카테고리를 선택하면 아래 목록 필드에 해당 함수가 표시됩니다."
+
+#. AZDn7
+#: formula/uiconfig/ui/functionpage.ui:116
+msgctxt "functionpage|label2"
+msgid "_Function:"
+msgstr "함수(_F):"
+
+#. TSCPY
+#: formula/uiconfig/ui/functionpage.ui:162
+msgctxt "functionpage|extended_tip|function"
+msgid "Displays the functions found under the selected category. Double-click to select a function."
+msgstr "선택한 카테고리의 함수를 표시합니다. 함수를 선택하려면 두 번 클릭합니다."
+
+#. due6x
+#: formula/uiconfig/ui/functionpage.ui:176
+msgctxt "functionpage|help"
+msgid "Help"
+msgstr "도움말"
+
+#. mKEZA
+#: formula/uiconfig/ui/functionpage.ui:181
+msgctxt "functionpage|help|tooltip_text"
+msgid "Go to Function's Help Page"
+msgstr "함수 도움말 페이지로 이동"
+
+#. jY887
+#: formula/uiconfig/ui/functionpage.ui:192
+msgctxt "functionpage|extended_tip|FunctionPage"
+msgid "Opens the Function Wizard, which helps you to interactively create formulas."
+msgstr "수식을 대화식으로 만들도록 도와주는 함수 마법사를 엽니다."
+
+#. CUAGC
+#: formula/uiconfig/ui/parameter.ui:229
+msgctxt "parameter|extended_tip|FX1"
+msgid "Allows you to access a subordinate level of the Function Wizard in order to nest another function within the function, instead of a value or reference."
+msgstr "값이나 참조 대신 함수 안에 다른 함수를 중첩할 수 있도록 함수 마법사의 하위 수준에 들어갑니다."
+
+#. u3Zoo
+#: formula/uiconfig/ui/parameter.ui:245
+msgctxt "parameter|extended_tip|FX2"
+msgid "Allows you to access a subordinate level of the Function Wizard in order to nest another function within the function, instead of a value or reference."
+msgstr "값이나 참조 대신 함수 안에 다른 함수를 중첩할 수 있도록 함수 마법사의 하위 수준에 들어갑니다."
+
+#. noEab
+#: formula/uiconfig/ui/parameter.ui:261
+msgctxt "parameter|extended_tip|FX3"
+msgid "Allows you to access a subordinate level of the Function Wizard in order to nest another function within the function, instead of a value or reference."
+msgstr "값이나 참조 대신 함수 안에 다른 함수를 중첩할 수 있도록 함수 마법사의 하위 수준에 들어갑니다."
+
+#. M3LSb
+#: formula/uiconfig/ui/parameter.ui:277
+msgctxt "parameter|extended_tip|FX4"
+msgid "Allows you to access a subordinate level of the Function Wizard in order to nest another function within the function, instead of a value or reference."
+msgstr "값이나 참조 대신 함수 안에 다른 함수를 중첩할 수 있도록 함수 마법사의 하위 수준에 들어갑니다."
+
+#. g4WRa
+#: formula/uiconfig/ui/structpage.ui:28
+msgctxt "structpage|label1"
+msgid "Content:"
+msgstr "내용:"
+
+#. KGSPW
+#: formula/uiconfig/ui/structpage.ui:82
+msgctxt "structpage|extended_tip|struct"
+msgid "Displays a hierarchical representation of the current function."
+msgstr "현재 함수를 계층 구조로 표시합니다."

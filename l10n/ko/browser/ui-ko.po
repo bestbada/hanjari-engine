@@ -504,7 +504,7 @@ msgstr "서식 기호 표시"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:854 src/control/Control.NotebookbarWriter.js:2479 src/control/Control.NotebookbarWriter.js:2495 src/control/jsdialog/Widget.HTMLContent.ts:52
 msgid "Show Comments"
-msgstr "메모 표시"
+msgstr "코멘트 표시"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:855
 msgid "Accessibility Checker"
@@ -1720,15 +1720,15 @@ msgstr "적용"
 
 #: src/canvas/sections/CommentListSection.ts:2336 src/canvas/sections/CommentListSection.ts:2349
 msgid "Comments Updated"
-msgstr "메모가 업데이트됨"
+msgstr "코멘트가 업데이트됨"
 
 #: src/canvas/sections/CommentListSection.ts:2337
 msgid "Another user has removed this comment."
-msgstr "다른 사용자가 이 메모를 제거했습니다."
+msgstr "다른 사용자가 이 코멘트를 제거했습니다."
 
 #: src/canvas/sections/CommentListSection.ts:2350
 msgid "Another user has updated the comment. Would you like to overwrite those changes?"
-msgstr "다른 사용자가 메모를 업데이트했습니다. 해당 변경 내용을 덮어쓰시겠습니까?"
+msgstr "다른 사용자가 코멘트를 업데이트했습니다. 해당 변경 내용을 덮어쓰시겠습니까?"
 
 #: src/canvas/sections/CommentListSection.ts:2351 src/control/Permission.js:949 src/control/Styles.js:39 src/app/Socket.ts:2122
 msgid "Overwrite"
@@ -1740,11 +1740,11 @@ msgstr "업데이트"
 
 #: src/canvas/sections/CommentSection.ts:45
 msgid "Edit comment"
-msgstr "메모 편집"
+msgstr "코멘트 편집"
 
 #: src/canvas/sections/CommentSection.ts:46
 msgid "Reply comment"
-msgstr "메모에 답글"
+msgstr "코멘트에 답글"
 
 #: src/canvas/sections/CommentSection.ts:47
 msgid "Open menu"
@@ -1756,7 +1756,7 @@ msgstr "답변"
 
 #: src/canvas/sections/CommentSection.ts:351
 msgid "comment"
-msgstr "메모"
+msgstr "코멘트"
 
 #: src/canvas/sections/CommentSection.ts:588
 msgid "Press Ctrl + Enter to post"
@@ -1816,7 +1816,7 @@ msgstr "스레드 해결"
 
 #: src/canvas/sections/CommentSection.ts:1411
 msgid "Promote to top comment"
-msgstr "최상위 메모로 올리기"
+msgstr "최상위 코멘트로 올리기"
 
 #: src/canvas/sections/CommentSection.ts:1416
 msgid "Show on the side"
@@ -1942,7 +1942,7 @@ msgstr "머리글"
 
 #: src/canvas/sections/HeaderFooterBoundarySection.ts:159 src/layer/marker/A11yTextInput.js:852
 msgid "Footer"
-msgstr "바닥글"
+msgstr "꼬리말"
 
 #: src/control/CalcNotifications.ts:48
 msgid "A formula range was not extended to include the inserted cells."
@@ -4883,7 +4883,7 @@ msgstr "마지막 수정"
 
 #: src/control/Control.Menubar.ts:507 src/control/Control.Menubar.ts:728
 msgid "Save Comments"
-msgstr "메모 저장"
+msgstr "코멘트 저장"
 
 #: src/control/Control.Menubar.ts:517 src/control/Control.NotebookbarBuilder.js:443
 msgid "Full Page Slides"
@@ -5779,7 +5779,7 @@ msgstr "자동 맞춤법 검사"
 
 #: src/control/Control.NotebookbarCalc.js:2804 src/control/Control.NotebookbarImpress.js:2290 src/control/jsdialog/Widget.HTMLContent.ts:52
 msgid "Comments"
-msgstr "메모"
+msgstr "코멘트"
 
 #: src/control/Control.NotebookbarCalc.js:2854 src/control/Control.NotebookbarWriter.js:2550
 msgid "Tracking"
@@ -5787,7 +5787,7 @@ msgstr "변경 내용 추적"
 
 #: src/control/Control.NotebookbarCalc.js:2943
 msgid "Comment on Change"
-msgstr "변경 내용에 메모"
+msgstr "변경 내용에 코멘트"
 
 #: src/control/Control.NotebookbarCalc.js:2954
 msgid "Protection"
@@ -6007,7 +6007,7 @@ msgstr "목록/글머리 기호"
 
 #: src/control/Control.NotebookbarWriter.js:1498
 msgid "Header & Footer"
-msgstr "머리글 및 바닥글"
+msgstr "머리글 및 꼬리말"
 
 #: src/control/Control.NotebookbarWriter.js:1567
 msgid "Section"
@@ -8264,15 +8264,15 @@ msgstr "점 줄이기"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2576
 msgid "Insert comment"
-msgstr "메모 삽입"
+msgstr "코멘트 삽입"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2580 src/control/jsdialog/Definitions.Menu.ts:2595
 msgid "Comments list"
-msgstr "메모 목록"
+msgstr "코멘트 목록"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2587 src/control/jsdialog/Widget.Comment.ts:58 src/layer/tile/CanvasTileLayer.js:4323
 msgid "Insert Comment"
-msgstr "메모삽입"
+msgstr "코멘트삽입"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2591
 msgid "Insert Note"
@@ -8974,7 +8974,7 @@ msgstr "{0} 선택됨"
 
 #: src/layer/marker/A11yTextInput.js:511 src/layer/marker/A11yTextInput.js:1233
 msgid "Comment by {0}: {1}"
-msgstr "{0} 님의 메모: {1}"
+msgstr "{0} 님의 코멘트: {1}"
 
 #. TRANSLATORS: {0} is the type, the author and the time of a tracked change,
 #. {1} its text
@@ -9000,7 +9000,7 @@ msgstr "머리글에서 벗어남"
 
 #: src/layer/marker/A11yTextInput.js:866
 msgid "Out of footer"
-msgstr "바닥글에서 벗어남"
+msgstr "꼬리말에서 벗어남"
 
 #: src/layer/marker/A11yTextInput.js:868
 msgid "Out of footnote"
@@ -9156,7 +9156,7 @@ msgstr "이름 지정 범위"
 
 #: src/layer/tile/CanvasTileLayer.js:4348
 msgid "No Comments"
-msgstr "메모 없음"
+msgstr "코멘트 없음"
 
 #: src/main.js:347
 msgid "Not connected. Your changes are kept on this computer."

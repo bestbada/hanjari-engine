@@ -1,0 +1,908 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-10-07 13:32+0200\n"
+"PO-Revision-Date: 2025-03-04 18:59+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/filtermessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1552695333.000000\n"
+
+#. UAKJF
+#: filter/inc/strings.hrc:79
+msgctxt "STR_WARN_PDFUA_ISSUES"
+msgid "One accessibility error detected. Do you want to continue?"
+msgid_plural "%1 accessibility errors detected. Do you want to continue?"
+msgstr[0] "접근성 오류 %1개가 발견되었습니다. 계속하시겠습니까?"
+
+#. Kb2AE
+#: filter/inc/strings.hrc:80
+msgctxt "STR_PDFUA_IGNORE"
+msgid "Continue"
+msgstr "계속"
+
+#. CqgUu
+#: filter/inc/strings.hrc:81
+msgctxt "STR_PDFUA_INVESTIGATE"
+msgid "Investigate error"
+msgid_plural "Investigate errors"
+msgstr[0] "오류 조사"
+
+#. eNaMA
+#. Progress bar status indicator when importing or exporting
+#: filter/inc/strings.hrc:84
+msgctxt "STR_FILTER_DOC_LOADING"
+msgid "Loading: "
+msgstr "불러오는 중: "
+
+#. 4YFQR
+#: filter/inc/strings.hrc:85
+msgctxt "STR_FILTER_DOC_SAVING"
+msgid "Saving: "
+msgstr "저장하는 중: "
+
+#. QMgsn
+#: filter/uiconfig/ui/pdfgeneralpage.ui:52
+msgctxt "pdfgeneralpage|extended_tip|all"
+msgid "Exports all defined print ranges. If no print range is defined, exports the entire document."
+msgstr "정의된 모든 인쇄 범위를 내보냅니다. 정의된 인쇄 범위가 없으면 문서 전체를 내보냅니다."
+
+#. mFDan
+#: filter/uiconfig/ui/pdfgeneralpage.ui:64
+msgctxt "pdfgeneralpage|pagerange"
+msgid "_Pages:"
+msgstr "페이지(_P):"
+
+#. PGTnA
+#: filter/uiconfig/ui/pdfgeneralpage.ui:78
+msgctxt "pdfgeneralpage|extended_tip|pagerange"
+msgid "Exports the pages you type in the box."
+msgstr "상자에 입력한 페이지를 내보냅니다."
+
+#. mshTf
+#: filter/uiconfig/ui/pdfgeneralpage.ui:89
+msgctxt "pdfgeneralpage|sheetrange"
+msgid "_Sheets:"
+msgstr "시트(_S):"
+
+#. YL2yA
+#: filter/uiconfig/ui/pdfgeneralpage.ui:103
+msgctxt "pdfgeneralpage|extended_tip|sheetrange"
+msgid "Exports the sheets you type in the box."
+msgstr "상자에 입력한 시트를 내보냅니다."
+
+#. RQeDb
+#: filter/uiconfig/ui/pdfgeneralpage.ui:124
+msgctxt "pdfgeneralpage|extended_tip|selection"
+msgid "Exports the current selection."
+msgstr "현재 선택 영역을 내보냅니다."
+
+#. qQrdx
+#: filter/uiconfig/ui/pdfgeneralpage.ui:146
+msgctxt "pdfgeneralpage|extended_tip|pages"
+msgid "Exports the pages you type in the box."
+msgstr "상자에 입력한 페이지를 내보냅니다."
+
+#. 2xAFV
+#: filter/uiconfig/ui/pdfgeneralpage.ui:167
+msgctxt "pdfgeneralpage|extended_tip|sheets"
+msgid "Exports the sheets you type in the box."
+msgstr "상자에 입력한 시트를 내보냅니다."
+
+#. di5RC
+#: filter/uiconfig/ui/pdfgeneralpage.ui:181
+msgctxt "pdfgeneralpage|slides"
+msgid "_Slides:"
+msgstr "슬라이드(_S):"
+
+#. mwuGG
+#: filter/uiconfig/ui/pdfgeneralpage.ui:199
+msgctxt "pdfgeneralpage|extended_tip|viewpdf"
+msgid "Open the exported document in the system default PDF viewer."
+msgstr "내보낸 문서를 시스템 기본 PDF 뷰어에서 엽니다."
+
+#. 9ut6Q
+#: filter/uiconfig/ui/pdfgeneralpage.ui:267
+msgctxt "pdfgeneralpage|extended_tip|losslesscompress"
+msgid "Selects a lossless compression of images. All pixels are preserved."
+msgstr "이미지의 무손실 압축을 선택합니다. 모든 픽셀이 보존됩니다."
+
+#. PZCPi
+#: filter/uiconfig/ui/pdfgeneralpage.ui:294
+msgctxt "pdfgeneralpage|extended_tip|jpegcompress"
+msgid "Select a JPEG compression level. With a high quality level, almost all pixels are preserved. With a low quality level, some pixels are lost and artifacts are introduced, but file sizes are reduced."
+msgstr "JPEG 압축 수준을 선택합니다. 품질 수준이 높으면 거의 모든 픽셀이 보존됩니다. 품질 수준이 낮으면 일부 픽셀이 손실되고 결함이 생기지만 파일 크기는 줄어듭니다."
+
+#. mEbKx
+#: filter/uiconfig/ui/pdfgeneralpage.ui:339
+msgctxt "pdfgeneralpage|extended_tip|quality"
+msgid "Enter the quality level for JPEG compression."
+msgstr "JPEG 압축의 품질 수준을 입력합니다."
+
+#. GSkFq
+#: filter/uiconfig/ui/pdfgeneralpage.ui:356
+msgctxt "pdfgeneralpage|changeresolution"
+msgid "Change ima_ge resolution to:"
+msgstr "이미지 해상도 변경(_G):"
+
+#. imABE
+#: filter/uiconfig/ui/pdfgeneralpage.ui:368
+msgctxt "pdfgeneralpage|extended_tip|changeresolution"
+msgid "Select to resample or down-size the images to a lower number of pixels per inch."
+msgstr "이미지를 다시 샘플링하거나 인치당 픽셀 수를 낮춰 크기를 줄이려면 선택합니다."
+
+#. SkTeA
+#: filter/uiconfig/ui/pdfgeneralpage.ui:402
+msgctxt "pdfgeneralpage|extended_tip|resolution"
+msgid "Select the target resolution for the images."
+msgstr "이미지의 대상 해상도를 선택합니다."
+
+#. 2uMoT
+#: filter/uiconfig/ui/pdfgeneralpage.ui:456
+msgctxt "pdfgeneralpage|extended_tip|watermark"
+msgid "Add a centered, vertical, light green watermark text to the page background. The watermark is not part of the source document."
+msgstr "페이지 배경에 가운데 정렬된 연두색 세로 워터마크 텍스트를 추가합니다. 워터마크는 원본 문서에 포함되지 않습니다."
+
+#. L7AYx
+#: filter/uiconfig/ui/pdfgeneralpage.ui:473
+msgctxt "pdfgeneralpage|extended_tip|watermarkentry"
+msgid "Insert the text for the watermark signature."
+msgstr "워터마크 서명의 텍스트를 삽입합니다."
+
+#. NCgBM
+#: filter/uiconfig/ui/pdfgeneralpage.ui:562
+msgctxt "pdfgeneralpage|pdf_version|tooltip_text"
+msgid "Select the PDF version. PDF/A version variants creates an ISO 19005 compliant PDF file, ideal for long-term document preservation."
+msgstr "PDF 버전을 선택합니다. PDF/A 버전 변형은 ISO 19005를 준수하는 PDF 파일을 만들며, 문서 장기 보존에 적합합니다."
+
+#. Ac3Ga
+#: filter/uiconfig/ui/pdfgeneralpage.ui:566
+msgctxt "pdfgeneralpage|pdf_version"
+msgid "PDF 1.7"
+msgstr "PDF 1.7"
+
+#. D6SQE
+#: filter/uiconfig/ui/pdfgeneralpage.ui:567
+msgctxt "pdfgeneralpage|pdf_version"
+msgid "PDF 2.0"
+msgstr "PDF 2.0"
+
+#. 5ZmpA
+#: filter/uiconfig/ui/pdfgeneralpage.ui:568
+msgctxt "pdfgeneralpage|pdf_version"
+msgid "PDF/A-1b (PDF 1.4 base)"
+msgstr "PDF/A-1b(PDF 1.4 기반)"
+
+#. wVHBd
+#: filter/uiconfig/ui/pdfgeneralpage.ui:569
+msgctxt "pdfgeneralpage|pdf_version"
+msgid "PDF/A-2b (PDF 1.7 base)"
+msgstr "PDF/A-2b(PDF 1.7 기반)"
+
+#. xFuVe
+#: filter/uiconfig/ui/pdfgeneralpage.ui:570
+msgctxt "pdfgeneralpage|pdf_version"
+msgid "PDF/A-3b (PDF 1.7 base)"
+msgstr "PDF/A-3b(PDF 1.7 기반)"
+
+#. Pk2QP
+#: filter/uiconfig/ui/pdfgeneralpage.ui:571
+msgctxt "pdfgeneralpage|pdf_version"
+msgid "PDF/A-4 (PDF 2.0 base)"
+msgstr "PDF/A-4(PDF 2.0 기반)"
+
+#. S7DSM
+#: filter/uiconfig/ui/pdfgeneralpage.ui:575
+msgctxt "pdfgeneralpage|extended_tip|pdf_version"
+msgid "Versions can be either the \"classic\" PDF (i.e. PDF 1.7, PDF 2.0) or PDF/A conformant. PDF/A is defined as an electronic document file format for long term preservation  and archiving. It allows only a subset of PDF features that are compatible with that use case. For example: All fonts that were used in the source document will be embedded into the generated PDF file. PDF tags will be written."
+msgstr "버전은 \"일반\" PDF(PDF 1.7, PDF 2.0) 또는 PDF/A 준수 형식 중 하나일 수 있습니다. PDF/A는 장기 보존 및 보관을 위한 전자 문서 파일 형식으로 정의됩니다. 이 용도에 맞는 PDF 기능의 일부만 허용합니다. 예: 원본 문서에 사용된 모든 글꼴이 생성되는 PDF 파일에 포함됩니다. PDF 태그가 기록됩니다."
+
+#. te76B
+#: filter/uiconfig/ui/pdfgeneralpage.ui:596
+msgctxt "pdfgeneralpage|pdf_version"
+msgid "PDF_ Version:"
+msgstr "PDF 버전(_V):"
+
+#. VQGHi
+#: filter/uiconfig/ui/pdfgeneralpage.ui:626
+msgctxt "pdfgeneralpage|pdfua"
+msgid "Universal Accessibilit_y (PDF/UA)"
+msgstr "범용 접근성(PDF/UA)(_Y)"
+
+#. 4B3FD
+#: filter/uiconfig/ui/pdfgeneralpage.ui:630
+msgctxt "pdfgeneralpage|pdfua|tooltip_text"
+msgid "Creates a universal accessibility-compliant PDF file that follows the requirements of PDF/UA (ISO 14289) specifications."
+msgstr "PDF/UA(ISO 14289) 사양의 요구 사항을 따르는 범용 접근성 준수 PDF 파일을 만듭니다."
+
+#. Birq5
+#: filter/uiconfig/ui/pdfgeneralpage.ui:636
+msgctxt "pdfgeneralpage|extended_tip|pdfua"
+msgid "Creates a universal accessibility-complying PDF file that follows the requirements of PDF/UA (ISO 14289) specifications."
+msgstr "PDF/UA(ISO 14289) 사양의 요구 사항을 따르는 범용 접근성 준수 PDF 파일을 만듭니다."
+
+#. eNsuA
+#: filter/uiconfig/ui/pdfgeneralpage.ui:651
+msgctxt "pdfgeneralpage|embed|tooltip_text"
+msgid "Creates a PDF that embeds the original ODF file as an attachment."
+msgstr "원본 ODF 파일을 첨부 파일로 포함하는 PDF를 만듭니다."
+
+#. JS7DG
+#: filter/uiconfig/ui/pdfgeneralpage.ui:657
+msgctxt "pdfgeneralpage|extended_tip|embed"
+msgid "This setting enables you to export the document as a .pdf file containing two file formats: PDF and ODF as an attachment. "
+msgstr "이 설정을 사용하면 PDF와 첨부 파일인 ODF의 두 가지 파일 형식을 담은 .pdf 파일로 문서를 내보낼 수 있습니다. "
+
+#. tCrYc
+#: filter/uiconfig/ui/pdfgeneralpage.ui:672
+msgctxt "pdfgeneralpage|general_label"
+msgid "General"
+msgstr "일반"
+
+#. 6sDFd
+#: filter/uiconfig/ui/pdfgeneralpage.ui:701
+msgctxt "pdfgeneralpage|forms"
+msgid "Create PDF for_m"
+msgstr "PDF 양식 만들기(_M)"
+
+#. hmxuq
+#: filter/uiconfig/ui/pdfgeneralpage.ui:711
+msgctxt "pdfgeneralpage|extended_tip|forms"
+msgid "Choose to create a PDF form. This can be filled out and printed by the user of the PDF document."
+msgstr "PDF 양식을 만들려면 선택합니다. PDF 문서 사용자가 양식을 작성하고 인쇄할 수 있습니다."
+
+#. D4MmM
+#: filter/uiconfig/ui/pdfgeneralpage.ui:740
+msgctxt "pdfgeneralpage|extended_tip|allowdups"
+msgid "Allows you to use the same field name for multiple fields in the generated PDF file. If disabled, field names will be exported using generated unique names."
+msgstr "생성되는 PDF 파일에서 여러 필드에 같은 필드 이름을 사용할 수 있게 합니다. 끄면 필드 이름이 생성된 고유 이름으로 내보내집니다."
+
+#. xbYYC
+#: filter/uiconfig/ui/pdfgeneralpage.ui:763
+msgctxt "pdfgeneralpage|extended_tip|format"
+msgid "Select the format of submitting forms from within the PDF file."
+msgstr "PDF 파일 안에서 양식을 제출하는 형식을 선택합니다."
+
+#. 9iu3h
+#: filter/uiconfig/ui/pdfgeneralpage.ui:814
+msgctxt "pdfgeneralpage|forms_label"
+msgid "Forms"
+msgstr "폼"
+
+#. Btxot
+#: filter/uiconfig/ui/pdfgeneralpage.ui:853
+msgctxt "pdfgeneralpage|extended_tip|tagged"
+msgid "Select to write PDF tags. This can increase file size by huge amounts."
+msgstr "PDF 태그를 기록하려면 선택합니다. 파일 크기가 크게 늘어날 수 있습니다."
+
+#. FQzGc
+#: filter/uiconfig/ui/pdfgeneralpage.ui:864
+msgctxt "pdfgeneralpage|bookmarks"
+msgid "Export outl_ines"
+msgstr "개요 내보내기(_I)"
+
+#. Cc2Um
+#: filter/uiconfig/ui/pdfgeneralpage.ui:868
+msgctxt "pdfgeneralpage|bookmarks|tooltip_text"
+msgid "Export headings along with hyperlinked entries in Table of Contents as PDF bookmarks."
+msgstr "제목을 목차의 하이퍼링크 항목과 함께 PDF 즐겨찾기로 내보냅니다."
+
+#. Q3h6b
+#: filter/uiconfig/ui/pdfgeneralpage.ui:874
+msgctxt "pdfgeneralpage|extended_tip|bookmarks"
+msgid "PDF bookmarks are created for all paragraphs with outline level 1 or greater and for all “Table of Contents” entries with hyperlinks."
+msgstr "개요 수준이 1 이상인 모든 단락과 하이퍼링크가 있는 모든 “목차” 항목에 대해 PDF 즐겨찾기가 만들어집니다."
+
+#. T6RjA
+#: filter/uiconfig/ui/pdfgeneralpage.ui:894
+msgctxt "pdfgeneralpage|extended_tip|exportplaceholders"
+msgid "Export the placeholders fields visual markings only. The exported placeholder is ineffective."
+msgstr "개체 틀 필드의 시각적 표시만 내보냅니다. 내보낸 개체 틀은 작동하지 않습니다."
+
+#. P4kGd
+#: filter/uiconfig/ui/pdfgeneralpage.ui:905
+msgctxt "pdfgeneralpage|comments"
+msgid "Comm_ents as PDF annotations"
+msgstr "코멘트를 PDF 주석으로(_E)"
+
+#. SijbK
+#: filter/uiconfig/ui/pdfgeneralpage.ui:914
+msgctxt "pdfgeneralpage|extended_tip|comments"
+msgid "Select to export comments of Writer and Calc documents as PDF annotations."
+msgstr "Writer 및 Calc 문서의 코멘트를 PDF 코멘트로 내보내려면 선택합니다."
+
+#. DiBsa
+#: filter/uiconfig/ui/pdfgeneralpage.ui:925
+msgctxt "pdfgeneralpage|commentsinmargin"
+msgid "_Comments in margin"
+msgstr "여백에 코멘트(_C)"
+
+#. RpDqi
+#: filter/uiconfig/ui/pdfgeneralpage.ui:934
+msgctxt "pdfgeneralpage|extended_tip|commentsinmargin"
+msgid "Select to export comments of Writer documents in the page margin."
+msgstr "Writer 문서의 코멘트를 페이지 여백에 내보내려면 선택합니다."
+
+#. hRjqL
+#: filter/uiconfig/ui/pdfgeneralpage.ui:954
+msgctxt "pdfgeneralpage|extended_tip|notes"
+msgid "Export also the Notes pages view at the end of the exported PDF presentation document."
+msgstr "내보낸 PDF 프레젠테이션 문서 끝에 슬라이드 노트 페이지 보기도 함께 내보냅니다."
+
+#. Gr5rf
+#: filter/uiconfig/ui/pdfgeneralpage.ui:974
+msgctxt "pdfgeneralpage|extended_tip|hiddenpages"
+msgid "Exports document hidden slides."
+msgstr "문서의 숨겨진 슬라이드를 내보냅니다."
+
+#. Mwnea
+#: filter/uiconfig/ui/pdfgeneralpage.ui:995
+msgctxt "pdfgeneralpage|extended_tip|onlynotes"
+msgid "Exports only the Notes page views."
+msgstr "슬라이드 노트 페이지 보기만 내보냅니다."
+
+#. MpRUp
+#: filter/uiconfig/ui/pdfgeneralpage.ui:1006
+msgctxt "pdfgeneralpage|singlepagesheets"
+msgid "Whole sheet export"
+msgstr "시트 전체 내보내기"
+
+#. jRGAS
+#: filter/uiconfig/ui/pdfgeneralpage.ui:1015
+msgctxt "pdfgeneralpage|extended_tip|singlepagessheets"
+msgid "Ignores each sheet’s paper size, print ranges and shown/hidden status and puts every sheet (even hidden sheets) on exactly one page, which is exactly as small or large as needed to fit the whole contents of the sheet."
+msgstr "각 시트의 용지 크기, 인쇄 범위, 표시/숨김 상태를 무시하고 모든 시트(숨겨진 시트 포함)를 정확히 한 페이지에 넣습니다. 페이지 크기는 시트의 전체 내용이 들어가는 데 필요한 만큼 작아지거나 커집니다."
+
+#. Drp3w
+#: filter/uiconfig/ui/pdfgeneralpage.ui:1035
+msgctxt "pdfgeneralpage|extended_tip|emptypages"
+msgid "If switched on, automatically inserted blank pages are exported to the PDF file. This is best if you are printing the pdf file double-sided. Example: In a book a chapter paragraph style is set to always start with an odd numbered page. If the previous chapter ends on an odd page, then an even numbered blank page is normally automatically inserted. This option controls whether to export that even numbered page or not."
+msgstr "켜면 자동으로 삽입된 빈 페이지도 PDF 파일로 내보냅니다. PDF 파일을 양면 인쇄할 때 가장 적합합니다. 예: 책에서 장 제목 단락 스타일이 항상 홀수 페이지에서 시작하도록 설정되어 있습니다. 이전 장이 홀수 페이지에서 끝나면 보통 짝수 번호의 빈 페이지가 자동으로 삽입됩니다. 이 옵션은 그 짝수 페이지를 내보낼지 여부를 제어합니다."
+
+#. avuEd
+#: filter/uiconfig/ui/pdfgeneralpage.ui:1055
+msgctxt "pdfgeneralpage|extended_tip|usereferencexobject"
+msgid "When the option is enabled, then the reference XObject markup is used:  viewers have to support this markup to show vector images. Otherwise a fallback bitmap is shown in the viewer."
+msgstr "이 옵션을 켜면 참조 XObject 마크업을 사용합니다. 벡터 이미지를 표시하려면 뷰어가 이 마크업을 지원해야 합니다. 그렇지 않으면 뷰어에 대체 비트맵이 표시됩니다."
+
+#. kvAZK
+#: filter/uiconfig/ui/pdfgeneralpage.ui:1070
+msgctxt "pdfgeneralpage|structure_label"
+msgid "Structure"
+msgstr "구조"
+
+#. QEAua
+#: filter/uiconfig/ui/pdflinkspage.ui:29
+msgctxt "pdflinkspage|export"
+msgid "Export bookmarks as named destinations"
+msgstr "즐겨찾기를 지정된 대상으로 내보내기"
+
+#. XCKUE
+#: filter/uiconfig/ui/pdflinkspage.ui:33
+msgctxt "pdflinkspage|export|tooltip_text"
+msgid "Enable the checkbox to export bookmarks in your document as named destinations in the PDF document."
+msgstr "문서의 즐겨찾기를 PDF 문서의 명명된 대상으로 내보내려면 확인란을 선택합니다."
+
+#. vECBd
+#: filter/uiconfig/ui/pdflinkspage.ui:38
+msgctxt "pdflinkspage|extended_tip|export"
+msgid "Enable the checkbox to export bookmarks in your document as named destinations in the PDF document. The destinations correspond to the location of your bookmarks. Use these destinations to create URL links that point to these locations in the PDF document."
+msgstr "문서의 즐겨찾기를 PDF 문서의 명명된 대상으로 내보내려면 확인란을 선택합니다. 대상은 즐겨찾기의 위치에 해당합니다. 이 대상을 사용하여 PDF 문서의 해당 위치를 가리키는 URL 링크를 만들 수 있습니다."
+
+#. FEokC
+#: filter/uiconfig/ui/pdflinkspage.ui:57
+msgctxt "pdflinkspage|extended_tip|convert"
+msgid "Enable this checkbox to convert the URLs referencing other ODF files to PDF files with the same name. In the referencing URLs the extensions .odt, .odp, .ods, .odg, and .odm are converted to the extension .pdf."
+msgstr "다른 ODF 파일을 참조하는 URL을 같은 이름의 PDF 파일로 변환하려면 이 확인란을 선택합니다. 참조 URL의 확장자 .odt, .odp, .ods, .odg, .odm이 .pdf 확장자로 바뀝니다."
+
+#. RcdUF
+#: filter/uiconfig/ui/pdflinkspage.ui:76
+msgctxt "pdflinkspage|extended_tip|exporturl"
+msgid "Enable this checkbox to export URLs to other documents as relative URLs in the file system. See \"relative hyperlinks\" in the Help."
+msgstr "다른 문서를 가리키는 URL을 파일 시스템의 상대 URL로 내보내려면 이 확인란을 선택합니다. 도움말의 \"상대 하이퍼링크\"를 참조하십시오."
+
+#. bcgaz
+#: filter/uiconfig/ui/pdflinkspage.ui:129
+msgctxt "pdflinkspage|extended_tip|default"
+msgid "Links from your PDF document to other documents will be handled as it is specified in your operating system."
+msgstr "PDF 문서에서 다른 문서로 연결되는 링크는 운영 체제에 지정된 방식으로 처리됩니다."
+
+#. gmzoA
+#: filter/uiconfig/ui/pdflinkspage.ui:149
+msgctxt "pdflinkspage|extended_tip|openpdf"
+msgid "Cross-document links are opened with the PDF reader application that currently shows the document. The PDF reader application must be able to handle the specified file type inside the hyperlink."
+msgstr "문서 간 링크를 현재 문서를 표시하고 있는 PDF 판독 프로그램으로 엽니다. PDF 판독 프로그램은 하이퍼링크의 지정된 파일 형식을 처리할 수 있어야 합니다."
+
+#. xfRr2
+#: filter/uiconfig/ui/pdflinkspage.ui:169
+msgctxt "pdflinkspage|extended_tip|openinternet"
+msgid "Cross-document links are opened with the Internet browser. The Internet browser must be able to handle the specified file type inside the hyperlink."
+msgstr "문서 간 링크를 인터넷 브라우저로 엽니다. 인터넷 브라우저는 하이퍼링크의 지정된 파일 형식을 처리할 수 있어야 합니다."
+
+#. vw8zA
+#: filter/uiconfig/ui/pdflinkspage.ui:180
+msgctxt "pdflinkspage|removeexternallinks"
+msgid "Remove cross-document links"
+msgstr "문서 간 링크 제거"
+
+#. mkY6P
+#: filter/uiconfig/ui/pdflinkspage.ui:189
+msgctxt "pdflinkspage|extended_tip|removeexternallinks"
+msgid "Cross-document links will be removed from your PDF document."
+msgstr "PDF 문서에서 문서 간 링크가 제거됩니다."
+
+#. C9DhC
+#: filter/uiconfig/ui/pdfsecuritypage.ui:36
+msgctxt "pdfsecuritypage|extended_tip|setpassword"
+msgid "Click to open a dialog where you enter the passwords."
+msgstr "암호를 입력하는 대화 상자를 열려면 클릭합니다."
+
+#. R3Gvm
+#: filter/uiconfig/ui/pdfsecuritypage.ui:303
+msgctxt "pdfsecuritypage|extended_tip|printnone"
+msgid "Printing the document is not permitted."
+msgstr "문서 인쇄가 허용되지 않습니다."
+
+#. kB7dx
+#: filter/uiconfig/ui/pdfsecuritypage.ui:323
+msgctxt "pdfsecuritypage|extended_tip|printlow"
+msgid "The document can only be printed in low resolution (150 dpi). Not all PDF readers honor this setting."
+msgstr "문서를 저해상도(150 dpi)로만 인쇄할 수 있습니다. 모든 PDF 판독 프로그램이 이 설정을 따르는 것은 아닙니다."
+
+#. iBC7m
+#: filter/uiconfig/ui/pdfsecuritypage.ui:343
+msgctxt "pdfsecuritypage|extended_tip|printhigh"
+msgid "The document can be printed in high resolution."
+msgstr "문서를 고해상도로 인쇄할 수 있습니다."
+
+#. McdCx
+#: filter/uiconfig/ui/pdfsecuritypage.ui:396
+msgctxt "pdfsecuritypage|extended_tip|changenone"
+msgid "No changes of the content are permitted."
+msgstr "내용 변경이 허용되지 않습니다."
+
+#. bpyjZ
+#: filter/uiconfig/ui/pdfsecuritypage.ui:416
+msgctxt "pdfsecuritypage|extended_tip|changeinsdel"
+msgid "Only inserting, deleting, and rotating pages is permitted."
+msgstr "페이지 삽입, 삭제, 회전만 허용됩니다."
+
+#. yXs9B
+#: filter/uiconfig/ui/pdfsecuritypage.ui:436
+msgctxt "pdfsecuritypage|extended_tip|changeform"
+msgid "Only filling in form fields is permitted."
+msgstr "양식 필드 입력만 허용됩니다."
+
+#. zGE7J
+#: filter/uiconfig/ui/pdfsecuritypage.ui:447
+msgctxt "pdfsecuritypage|changecomment"
+msgid "_Commenting, filling in form fields"
+msgstr "양식 필드에 코멘트 달기, 채우기(_C)"
+
+#. aeLn4
+#: filter/uiconfig/ui/pdfsecuritypage.ui:456
+msgctxt "pdfsecuritypage|extended_tip|changecomment"
+msgid "Only commenting and filling in form fields is permitted."
+msgstr "코멘트 작성과 양식 필드 입력만 허용됩니다."
+
+#. 3RDPJ
+#: filter/uiconfig/ui/pdfsecuritypage.ui:476
+msgctxt "pdfsecuritypage|extended_tip|changeany"
+msgid "All changes are permitted, except extracting pages."
+msgstr "페이지 추출을 제외한 모든 변경이 허용됩니다."
+
+#. WJuNa
+#: filter/uiconfig/ui/pdfsecuritypage.ui:529
+msgctxt "pdfsecuritypage|extended_tip|enablecopy"
+msgid "Select to enable copying of content to the clipboard."
+msgstr "내용을 클립보드에 복사할 수 있게 하려면 선택합니다."
+
+#. cQrBt
+#: filter/uiconfig/ui/pdfsecuritypage.ui:549
+msgctxt "pdfsecuritypage|extended_tip|enablea11y"
+msgid "Select to enable text access for accessibility tools."
+msgstr "접근성 도구의 텍스트 액세스를 허용하려면 선택합니다."
+
+#. uzDnE
+#: filter/uiconfig/ui/pdfsignpage.ui:33
+msgctxt "pdfsignpage|label2"
+msgid "Use this X.509 certificate to digitally sign PDF documents:"
+msgstr "이 X.509 인증서를 사용하여 PDF 문서에 디지털 서명:"
+
+#. GZgNV
+#: filter/uiconfig/ui/pdfsignpage.ui:53
+msgctxt "pdfsignpage|extended_tip|cert"
+msgid "Allows you to select an X.509 certificate to be used for signing this PDF export."
+msgstr "이 PDF 내보내기에 서명하는 데 사용할 X.509 인증서를 선택할 수 있습니다."
+
+#. UCtFh
+#: filter/uiconfig/ui/pdfsignpage.ui:76
+msgctxt "pdfsignpage|extended_tip|select"
+msgid "Opens the Select X.509 Certificate dialog."
+msgstr "X.509 인증서 선택 대화 상자를 엽니다."
+
+#. zRUyK
+#: filter/uiconfig/ui/pdfsignpage.ui:88
+msgctxt "pdfsignpage|clear"
+msgid "_Clear"
+msgstr "지우기(_C)"
+
+#. UQz9i
+#: filter/uiconfig/ui/pdfsignpage.ui:131
+msgctxt "pdfsignpage|extended_tip|password"
+msgid "Enter the password used for protecting the private key associated with the selected certificate."
+msgstr "선택한 인증서의 개인 키를 보호하는 암호를 입력합니다."
+
+#. 9NEtS
+#: filter/uiconfig/ui/pdfsignpage.ui:149
+msgctxt "pdfsignpage|extended_tip|location"
+msgid "These three fields allow you to optionally enter additional information about the digital signature that will be applied to the PDF (Where, by whom and why it was made). It will be embedded in the appropriate PDF fields and will be visible to anyone viewing the PDF. Each or all of the three fields may be left blank."
+msgstr "이 세 필드에는 PDF에 적용할 디지털 서명에 대한 추가 정보(어디서, 누가, 왜 서명했는지)를 선택적으로 입력할 수 있습니다. 이 정보는 해당 PDF 필드에 포함되며 PDF를 보는 누구에게나 표시됩니다. 세 필드의 각각 또는 전부를 비워 둘 수 있습니다."
+
+#. uVShK
+#: filter/uiconfig/ui/pdfsignpage.ui:167
+msgctxt "pdfsignpage|extended_tip|contact"
+msgid "These three fields allow you to optionally enter additional information about the digital signature that will be applied to the PDF (Where, by whom and why it was made). It will be embedded in the appropriate PDF fields and will be visible to anyone viewing the PDF. Each or all of the three fields may be left blank."
+msgstr "이 세 필드에는 PDF에 적용할 디지털 서명에 대한 추가 정보(어디서, 누가, 왜 서명했는지)를 선택적으로 입력할 수 있습니다. 이 정보는 해당 PDF 필드에 포함되며 PDF를 보는 누구에게나 표시됩니다. 세 필드의 각각 또는 전부를 비워 둘 수 있습니다."
+
+#. 5QBRv
+#: filter/uiconfig/ui/pdfsignpage.ui:185
+msgctxt "pdfsignpage|extended_tip|reason"
+msgid "These three fields allow you to optionally enter additional information about the digital signature that will be applied to the PDF (Where, by whom and why it was made). It will be embedded in the appropriate PDF fields and will be visible to anyone viewing the PDF. Each or all of the three fields may be left blank."
+msgstr "이 세 필드에는 PDF에 적용할 디지털 서명에 대한 추가 정보(어디서, 누가, 왜 서명했는지)를 선택적으로 입력할 수 있습니다. 이 정보는 해당 PDF 필드에 포함되며 PDF를 보는 누구에게나 표시됩니다. 세 필드의 각각 또는 전부를 비워 둘 수 있습니다."
+
+#. FZmZF
+#: filter/uiconfig/ui/pdfsignpage.ui:290
+msgctxt "pdfsignpage|label1"
+msgid "X.509 Certificate"
+msgstr "X.509 인증서"
+
+#. 8RErB
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:51
+msgctxt "pdfuserinterfacepage|extended_tip|resize"
+msgid "Select to generate a PDF file that is shown in a window displaying the whole initial page."
+msgstr "처음 페이지 전체를 표시하는 창으로 열리는 PDF 파일을 생성하려면 선택합니다."
+
+#. fGFCM
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:70
+msgctxt "pdfuserinterfacepage|extended_tip|center"
+msgid "Select to generate a PDF file that is shown in a reader window centered on screen."
+msgstr "화면 가운데에 배치된 판독 프로그램 창으로 열리는 PDF 파일을 생성하려면 선택합니다."
+
+#. oWaHS
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:89
+msgctxt "pdfuserinterfacepage|extended_tip|open"
+msgid "Select to generate a PDF file that is shown in a full screen reader window in front of all other windows."
+msgstr "다른 모든 창 앞의 전체 화면 판독 프로그램 창으로 열리는 PDF 파일을 생성하려면 선택합니다."
+
+#. tdVmB
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:108
+msgctxt "pdfuserinterfacepage|extended_tip|display"
+msgid "Select to generate a PDF file that is shown with the document title in the reader's title bar."
+msgstr "판독 프로그램의 제목 표시줄에 문서 제목이 표시되는 PDF 파일을 생성하려면 선택합니다."
+
+#. qBG8G
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:159
+msgctxt "pdfuserinterfacepage|extended_tip|menubar"
+msgid "Select to hide the reader's menu bar when the document is active."
+msgstr "문서가 활성 상태일 때 판독 프로그램의 메뉴 모음을 숨기려면 선택합니다."
+
+#. eBE9L
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:178
+msgctxt "pdfuserinterfacepage|extended_tip|toolbar"
+msgid "Select to hide the reader's toolbar when the document is active."
+msgstr "문서가 활성 상태일 때 판독 프로그램의 도구 모음을 숨기려면 선택합니다."
+
+#. EhwCr
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:197
+msgctxt "pdfuserinterfacepage|extended_tip|window"
+msgid "Select to hide the reader's controls when the document is active."
+msgstr "문서가 활성 상태일 때 판독 프로그램의 컨트롤을 숨기려면 선택합니다."
+
+#. BMEGm
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:247
+msgctxt "pdfuserinterfacepage|extended_tip|effects"
+msgid "Select to export Impress slide transition effects to respective PDF effects."
+msgstr "Impress 슬라이드 화면 전환 효과를 해당 PDF 효과로 내보내려면 선택합니다."
+
+#. sUC8i
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:291
+msgctxt "pdfuserinterfacepage|allbookmarks"
+msgid "Show _All"
+msgstr "모두 표시(_A)"
+
+#. XLd4F
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:300
+msgctxt "pdfuserinterfacepage|extended_tip|allbookmarks"
+msgid "Select to show all bookmark levels when the reader opens the PDF file."
+msgstr "판독 프로그램에서 PDF 파일을 열 때 모든 즐겨찾기 수준을 표시하려면 선택합니다."
+
+#. WzoF3
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:311
+msgctxt "pdfuserinterfacepage|visiblebookmark"
+msgid "_Visible levels:"
+msgstr "표시할 수준(_V):"
+
+#. FqQPa
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:323
+msgctxt "pdfuserinterfacepage|extended_tip|visiblebookmark"
+msgid "Select to show bookmark levels down to the selected level when the reader opens the PDF file."
+msgstr "판독 프로그램에서 PDF 파일을 열 때 선택한 수준까지 즐겨찾기를 표시하려면 선택합니다."
+
+#. NEDWP
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:343
+msgctxt "pdfuserinterfacepage|extended_tip|visiblelevel"
+msgid "Select to show bookmark levels down to the selected level when the reader opens the PDF file."
+msgstr "판독 프로그램에서 PDF 파일을 열 때 선택한 수준까지 즐겨찾기를 표시하려면 선택합니다."
+
+#. x4kjV
+#: filter/uiconfig/ui/pdfuserinterfacepage.ui:361
+msgctxt "pdfuserinterfacepage|label4"
+msgid "Collapse Outlines"
+msgstr "개요 접기"
+
+#. NCgWy
+#: filter/uiconfig/ui/pdfviewpage.ui:57
+msgctxt "pdfviewpage|extended_tip|pageonly"
+msgid "Select to generate a PDF file that shows only the page contents."
+msgstr "페이지 내용만 표시하는 PDF 파일을 생성하려면 선택합니다."
+
+#. d2FAh
+#: filter/uiconfig/ui/pdfviewpage.ui:68
+msgctxt "pdfviewpage|outline"
+msgid "Outl_ine and page"
+msgstr "개요 및 페이지(_I)"
+
+#. JAAHm
+#: filter/uiconfig/ui/pdfviewpage.ui:77
+msgctxt "pdfviewpage|extended_tip|outline"
+msgid "Select to generate a PDF file that shows a bookmarks palette and the page contents."
+msgstr "즐겨찾기 팔레트와 페이지 내용을 표시하는 PDF 파일을 생성하려면 선택합니다."
+
+#. gDHqJ
+#: filter/uiconfig/ui/pdfviewpage.ui:97
+msgctxt "pdfviewpage|extended_tip|thumbs"
+msgid "Select to generate a PDF file that shows a thumbnails palette and the page contents."
+msgstr "축소판 팔레트와 페이지 내용을 표시하는 PDF 파일을 생성하려면 선택합니다."
+
+#. QrQ84
+#: filter/uiconfig/ui/pdfviewpage.ui:135
+msgctxt "pdfviewpage|extended_tip|page"
+msgid "Select to show the given page when the reader opens the PDF file."
+msgstr "판독 프로그램에서 PDF 파일을 열 때 지정한 페이지를 표시하려면 선택합니다."
+
+#. vQNHv
+#: filter/uiconfig/ui/pdfviewpage.ui:194
+msgctxt "pdfviewpage|extended_tip|fitdefault"
+msgid "Select to generate a PDF file that shows the page contents without zooming. If the reader software is configured to use a zoom factor by default, the page shows with that zoom factor."
+msgstr "확대/축소 없이 페이지 내용을 표시하는 PDF 파일을 생성하려면 선택합니다. 판독 소프트웨어가 기본 확대/축소 비율을 사용하도록 설정되어 있으면 페이지가 그 비율로 표시됩니다."
+
+#. Z6P6B
+#: filter/uiconfig/ui/pdfviewpage.ui:214
+msgctxt "pdfviewpage|extended_tip|fitwin"
+msgid "Select to generate a PDF file that shows the page zoomed to fit entirely into the reader's window."
+msgstr "페이지 전체가 판독 프로그램 창에 맞도록 확대/축소하여 표시하는 PDF 파일을 생성하려면 선택합니다."
+
+#. FkxYn
+#: filter/uiconfig/ui/pdfviewpage.ui:234
+msgctxt "pdfviewpage|extended_tip|fitwidth"
+msgid "Select to generate a PDF file that shows the page zoomed to fit the width of the reader's window."
+msgstr "판독 프로그램 창의 너비에 맞게 페이지를 확대/축소하여 표시하는 PDF 파일을 생성하려면 선택합니다."
+
+#. EBBzj
+#: filter/uiconfig/ui/pdfviewpage.ui:254
+msgctxt "pdfviewpage|extended_tip|fitvis"
+msgid "Select to generate a PDF file that shows the text and graphics on the page zoomed to fit the reader's window."
+msgstr "페이지의 텍스트와 그래픽이 판독 프로그램 창에 맞도록 확대/축소하여 표시하는 PDF 파일을 생성하려면 선택합니다."
+
+#. nQ4Du
+#: filter/uiconfig/ui/pdfviewpage.ui:283
+msgctxt "pdfviewpage|extended_tip|fitzoom"
+msgid "Select a given zoom factor when the reader opens the PDF file."
+msgstr "판독 프로그램에서 PDF 파일을 열 때 사용할 확대/축소 비율을 선택합니다."
+
+#. BBoAW
+#: filter/uiconfig/ui/pdfviewpage.ui:304
+msgctxt "pdfviewpage|extended_tip|zoom"
+msgid "Select a given zoom factor when the reader opens the PDF file."
+msgstr "판독 프로그램에서 PDF 파일을 열 때 사용할 확대/축소 비율을 선택합니다."
+
+#. CtGeC
+#: filter/uiconfig/ui/pdfviewpage.ui:370
+msgctxt "pdfviewpage|extended_tip|defaultlayout"
+msgid "Select to generate a PDF file that shows the pages according to the layout setting of the reader software."
+msgstr "판독 소프트웨어의 레이아웃 설정에 따라 페이지를 표시하는 PDF 파일을 생성하려면 선택합니다."
+
+#. 4PuqY
+#: filter/uiconfig/ui/pdfviewpage.ui:390
+msgctxt "pdfviewpage|extended_tip|singlelayout"
+msgid "Select to generate a PDF file that shows one page at a time."
+msgstr "한 번에 한 페이지씩 표시하는 PDF 파일을 생성하려면 선택합니다."
+
+#. whE6p
+#: filter/uiconfig/ui/pdfviewpage.ui:401
+msgctxt "pdfviewpage|contlayout"
+msgid "C_ontinuous"
+msgstr "연속(_O)"
+
+#. BRxps
+#: filter/uiconfig/ui/pdfviewpage.ui:410
+msgctxt "pdfviewpage|extended_tip|contlayout"
+msgid "Select to generate a PDF file that shows pages in a continuous vertical column."
+msgstr "페이지를 세로로 이어지는 한 단으로 표시하는 PDF 파일을 생성하려면 선택합니다."
+
+#. ALQRE
+#: filter/uiconfig/ui/pdfviewpage.ui:421
+msgctxt "pdfviewpage|contfacinglayout"
+msgid "Co_ntinuous facing"
+msgstr "연속 마주보기(_N)"
+
+#. YyCT7
+#: filter/uiconfig/ui/pdfviewpage.ui:430
+msgctxt "pdfviewpage|extended_tip|contfacinglayout"
+msgid "Select to generate a PDF file that shows pages side by side in a continuous column. For more than two pages, the first page is displayed on the right."
+msgstr "페이지를 연속된 단에 나란히 표시하는 PDF 파일을 생성하려면 선택합니다. 페이지가 셋 이상이면 첫 페이지가 오른쪽에 표시됩니다."
+
+#. z57kb
+#: filter/uiconfig/ui/pdfviewpage.ui:450
+msgctxt "pdfviewpage|extended_tip|firstonleft"
+msgid "Select to generate a PDF file that shows pages side by side in a continuous column. For more than two pages, the first page is displayed on the left. You must enable support for complex text layout on Languages and Locales - General in the Options dialog box."
+msgstr "페이지를 연속된 단에 나란히 표시하는 PDF 파일을 생성하려면 선택합니다. 페이지가 셋 이상이면 첫 페이지가 왼쪽에 표시됩니다. 옵션 대화 상자의 언어 및 로캘 - 일반에서 복합 문자 레이아웃 지원을 켜야 합니다."
+
+#. 6ZGrB
+#: filter/uiconfig/ui/testxmlfilter.ui:117
+msgctxt "testxmlfilter|extended_tip|exportbrowse"
+msgid "Locate the file that you want to apply the XML export filter to. The XML code of the transformed file is opened in your default XML editor after transformation."
+msgstr "XML 내보내기 필터를 적용할 파일을 찾습니다. 변환이 끝나면 변환된 파일의 XML 코드가 기본 XML 편집기에서 열립니다."
+
+#. GRXCc
+#: filter/uiconfig/ui/testxmlfilter.ui:134
+msgctxt "testxmlfilter|extended_tip|currentdocument"
+msgid "The front-most open file that matches the XML filter criteria will be used to test the filter. The current XML export filter transforms the file and the resulting XML code is displayed in the XML Filter output window."
+msgstr "XML 필터 조건에 맞는 열린 파일 중 맨 앞의 파일을 사용하여 필터를 시험합니다. 현재 XML 내보내기 필터가 파일을 변환하고, 결과 XML 코드가 XML 필터 출력 창에 표시됩니다."
+
+#. eR68F
+#: filter/uiconfig/ui/testxmlfilter.ui:235
+msgctxt "testxmlfilter|extended_tip|importbrowse"
+msgid "Opens a file selection dialog. The selected file is opened using the current XML import filter."
+msgstr "파일 선택 대화 상자를 엽니다. 선택한 파일은 현재 XML 가져오기 필터를 사용하여 열립니다."
+
+#. 2vFnT
+#: filter/uiconfig/ui/testxmlfilter.ui:252
+msgctxt "testxmlfilter|extended_tip|recentfile"
+msgid "Re-opens the document that was last opened with this dialog."
+msgstr "이 대화 상자로 마지막에 열었던 문서를 다시 엽니다."
+
+#. CdCp5
+#: filter/uiconfig/ui/testxmlfilter.ui:300
+msgctxt "testxmlfilter|extended_tip|displaysource"
+msgid "Opens the XML source of the selected document in your default XML editor after importing."
+msgstr "가져온 후 선택한 문서의 XML 원본을 기본 XML 편집기에서 엽니다."
+
+#. FdiNb
+#: filter/uiconfig/ui/testxmlfilter.ui:329
+msgctxt "testxmlfilter|extended_tip|importxslttemplate"
+msgid "Displays the file name of the template that you entered on the Transformation tab page."
+msgstr "변환 탭 페이지에 입력한 템플릿의 파일 이름을 표시합니다."
+
+#. RHRHL
+#: filter/uiconfig/ui/testxmlfilter.ui:346
+msgctxt "testxmlfilter|extended_tip|recentfilename"
+msgid "Re-opens the document that was last opened with this dialog."
+msgstr "이 대화 상자로 마지막에 열었던 문서를 다시 엽니다."
+
+#. x9LGg
+#: filter/uiconfig/ui/xmlfiltersettings.ui:42
+msgctxt "xmlfiltersettings|extended_tip|help"
+msgid "Displays the help page for this dialog."
+msgstr "이 대화 상자의 도움말 페이지를 표시합니다."
+
+#. VvrGU
+#: filter/uiconfig/ui/xmlfiltersettings.ui:111
+msgctxt "xmlfiltersettings|header_name"
+msgid "Name"
+msgstr "이름"
+
+#. D6uZS
+#: filter/uiconfig/ui/xmlfiltersettings.ui:124
+msgctxt "xmlfiltersettings|header_type"
+msgid "Type"
+msgstr "유형"
+
+#. A6qWH
+#: filter/uiconfig/ui/xmlfiltersettings.ui:135
+msgctxt "xmlfiltersettings|extended_tip|filterlist"
+msgid "Select one or more filters, then click one of the buttons."
+msgstr "필터를 하나 이상 선택한 다음 단추 중 하나를 클릭합니다."
+
+#. upKZD
+#: filter/uiconfig/ui/xmlfiltersettings.ui:164
+msgctxt "xmlfiltersettings|extended_tip|new"
+msgid "Opens a dialog for creating a new filter."
+msgstr "새 필터를 만드는 대화 상자를 엽니다."
+
+#. GMxC8
+#: filter/uiconfig/ui/xmlfiltersettings.ui:183
+msgctxt "xmlfiltersettings|extended_tip|edit"
+msgid "Opens a dialog for editing the selected filter."
+msgstr "선택한 필터를 편집하는 대화 상자를 엽니다."
+
+#. mWGrq
+#: filter/uiconfig/ui/xmlfiltersettings.ui:202
+msgctxt "xmlfiltersettings|extended_tip|test"
+msgid "Opens a dialog for testing the selected filter."
+msgstr "선택한 필터를 시험하는 대화 상자를 엽니다."
+
+#. bDixG
+#: filter/uiconfig/ui/xmlfiltersettings.ui:221
+msgctxt "xmlfiltersettings|extended_tip|delete"
+msgid "Deletes the selected file after you confirm the dialog that follows."
+msgstr "이어지는 대화 상자에서 확인하면 선택한 파일을 삭제합니다."
+
+#. tPh4b
+#: filter/uiconfig/ui/xmlfiltersettings.ui:240
+msgctxt "xmlfiltersettings|extended_tip|save"
+msgid "Displays a Save as dialog to save the selected file as an XSLT filter package (*.jar)."
+msgstr "선택한 파일을 XSLT 필터 패키지(*.jar)로 저장하는 다른 이름으로 저장 대화 상자를 표시합니다."
+
+#. D3FRp
+#: filter/uiconfig/ui/xmlfiltersettings.ui:259
+msgctxt "xmlfiltersettings|extended_tip|open"
+msgid "Displays an Open dialog to open a filter from an XSLT filter package (*.jar)."
+msgstr "XSLT 필터 패키지(*.jar)에서 필터를 여는 열기 대화 상자를 표시합니다."
+
+#. bC6ha
+#: filter/uiconfig/ui/xmlfiltersettings.ui:291
+msgctxt "xmlfiltersettings|extended_tip|XMLFilterSettingsDialog"
+msgid "Opens the XML Filter Settings dialog, where you can create, edit, delete, and test filters to import and to export XML files."
+msgstr "XML 파일을 가져오고 내보내는 필터를 만들고, 편집하고, 삭제하고, 시험할 수 있는 XML 필터 설정 대화 상자를 엽니다."
+
+#. D5aZP
+#: filter/uiconfig/ui/xmlfiltertabpagegeneral.ui:147
+msgctxt "xmlfiltertabpagegeneral|extended_tip|extension"
+msgid "Enter the file extension to use when you open a file without specifying a filter. The file extension is used to determine which filter to use."
+msgstr "필터를 지정하지 않고 파일을 열 때 사용할 파일 확장자를 입력합니다. 파일 확장자는 사용할 필터를 결정하는 데 쓰입니다."
+
+#. fPxWA
+#: filter/uiconfig/ui/xmlfiltertabpagegeneral.ui:160
+msgctxt "xmlfiltertabpagegeneral|label6"
+msgid "Comment_s:"
+msgstr "코멘트(_S):"
+
+#. QLd25
+#: filter/uiconfig/ui/xmlfiltertabpagetransformation.ui:99
+msgctxt "xmlfiltertabpagetransformation|extended_tip|browseexport"
+msgid "Opens a file selection dialog."
+msgstr "파일 선택 대화 상자를 엽니다."
+
+#. TecWL
+#: filter/uiconfig/ui/xmlfiltertabpagetransformation.ui:154
+msgctxt "xmlfiltertabpagetransformation|extended_tip|browseimport"
+msgid "Opens a file selection dialog."
+msgstr "파일 선택 대화 상자를 엽니다."
+
+#. Dce3n
+#: filter/uiconfig/ui/xmlfiltertabpagetransformation.ui:208
+msgctxt "xmlfiltertabpagetransformation|extended_tip|browsetemp"
+msgid "Opens a file selection dialog."
+msgstr "파일 선택 대화 상자를 엽니다."
+
+#. bCZh2
+#: filter/uiconfig/ui/xsltfilterdialog.ui:62
+msgctxt "xsltfilterdialog|extended_tip|help"
+msgid "Displays the help page for this dialog."
+msgstr "이 대화 상자의 도움말 페이지를 표시합니다."
+
+#. WkALr
+#: filter/uiconfig/ui/xsltfilterdialog.ui:149
+msgctxt "xsltfilterdialog|extended_tip|XSLTFilterDialog"
+msgid "Opens a dialog for creating a new filter."
+msgstr "새 필터를 만드는 대화 상자를 엽니다."

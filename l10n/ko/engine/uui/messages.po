@@ -1,0 +1,278 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-11-18 17:39+0100\n"
+"PO-Revision-Date: 2025-03-05 02:28+0000\n"
+"Last-Translator: \"DaeHyun Sung(성대현, 成大鉉)\" <sungdh86@gmail.com>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/uuimessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1523419144.000000\n"
+
+#. m4G3E
+#: uui/inc/ids.hrc:41
+msgctxt "RID_UUI_ERRHDL"
+msgid ""
+"You are saving a password protected Basic library containing the following large module(s): \n"
+"$(ARG1)\n"
+"Storing those large module(s) in binary format, which is necessary for password protection, makes them unreadable in versions older than LibreOffice 5.0.3. If you want to avoid this please split the module into smaller pieces."
+msgstr ""
+"다음과 같은 큰 모듈이 포함된, 암호로 보호된 Basic 라이브러리를 저장하려고 합니다. \n"
+"$(ARG1)\n"
+"이러한 큰 모듈은 암호 보호를 위해 이진 형식으로 저장해야 하는데, 이렇게 저장하면 LibreOffice 5.0.3 이전 버전에서는 읽을 수 없습니다. 이를 피하려면 모듈을 더 작게 나누십시오."
+
+#. 7Ua8k
+#: uui/inc/strings.hrc:24
+msgctxt "STR_ENTER_PASSWORD_TO_OPEN"
+msgid "The file “%s” is password-protected."
+msgstr "“%s” 파일은 암호로 보호되어 있습니다."
+
+#. U8JGN
+#. : %TITLE is the base dialog title, %FILENAME is the document's filename, %PRODUCTNAME is the application name (e.g. "LibreOfficeDev")
+#: uui/inc/strings.hrc:30
+msgctxt "STR_TITLE_FULL_FORMAT"
+msgid "%TITLE - %FILENAME - %PRODUCTNAME"
+msgstr "%TITLE - %FILENAME - %PRODUCTNAME"
+
+#. QU4jD
+#: uui/inc/strings.hrc:34
+msgctxt "STR_ALREADYOPEN_MSG"
+msgid ""
+"Document file '$(ARG1)' is locked for editing by yourself on a different system since $(ARG2)\n"
+"\n"
+"Open document read-only, or ignore own file locking and open the document for editing.\n"
+"Select Notify to open read-only and get notified when the document becomes editable."
+msgstr ""
+"문서 파일 '$(ARG1)'은(는) $(ARG2)부터 사용자 본인이 다른 시스템에서 편집하려고 잠근 상태입니다.\n"
+"\n"
+"문서를 읽기 전용으로 열거나, 본인의 파일 잠금을 무시하고 편집용으로 여십시오.\n"
+"알림을 선택하면 읽기 전용으로 열고, 문서를 편집할 수 있게 되면 알려 드립니다."
+
+#. FqhkL
+#: uui/inc/strings.hrc:36
+msgctxt "STR_ALREADYOPEN_READONLY_NOTIFY_BTN"
+msgid "~Notify"
+msgstr "알림(~N)"
+
+#. hJ55V
+#: uui/inc/strings.hrc:47
+msgctxt "STR_LOCKFAILED_MSG"
+msgid ""
+"The lock file could not be created for exclusive access by %PRODUCTNAME, due to missing permission to create a lock file on that file location or lack of free disk space.\n"
+"\n"
+"Select Notify to open read-only and get notified when the document becomes editable."
+msgstr ""
+"파일 위치에 잠금 파일을 만들 권한이 없거나 디스크 여유 공간이 부족하여 %PRODUCTNAME이(가) 단독 접근용 잠금 파일을 만들 수 없습니다.\n"
+"\n"
+"알림을 선택하면 읽기 전용으로 열고, 문서를 편집할 수 있게 되면 알려 드립니다."
+
+#. Wuw4K
+#: uui/inc/strings.hrc:49
+msgctxt "STR_LOCKFAILED_OPENREADONLY_NOTIFY_BTN"
+msgid "~Notify"
+msgstr "알림(~N)"
+
+#. q5Dhj
+#: uui/inc/strings.hrc:51
+msgctxt "STR_OPENLOCKED_HIDDEN_DATA"
+msgid ""
+"Document Name: $(ARG1)\n"
+"User Name: $(ARG2)"
+msgstr ""
+"문서 이름: $(ARG1)\n"
+"사용자 이름: $(ARG2)"
+
+#. nkUGA
+#: uui/inc/strings.hrc:75
+msgctxt "STR_LOCKCORRUPT_MSG"
+msgid ""
+"The lock file is corrupted and probably empty. Opening the document read-only and closing it again removes the corrupted lock file.\n"
+"\n"
+"Select Notify to open read-only and get notified when the document becomes editable."
+msgstr ""
+"잠금 파일이 손상되었으며 비어 있는 것 같습니다. 문서를 읽기 전용으로 열었다가 다시 닫으면 손상된 잠금 파일이 제거됩니다.\n"
+"\n"
+"알림을 선택하면 읽기 전용으로 열고, 문서를 편집할 수 있게 되면 알려 드립니다."
+
+#. qRAcY
+#: uui/inc/strings.hrc:77
+msgctxt "STR_LOCKCORRUPT_OPENREADONLY_NOTIFY_BTN"
+msgid "~Notify"
+msgstr "알림(~N)"
+
+#. rBAR3
+#: uui/inc/strings.hrc:79
+msgctxt "STR_RELOADEDITABLE_TITLE"
+msgid "Document is now editable"
+msgstr "이제 문서를 편집할 수 있습니다"
+
+#. cVZuC
+#: uui/inc/strings.hrc:80
+msgctxt "STR_RELOADEDITABLE_MSG"
+msgid ""
+"Document file '$(ARG1)' is now editable \n"
+"\n"
+"Reload this document for editing?"
+msgstr ""
+"이제 문서 파일 '$(ARG1)'을(를) 편집할 수 있습니다. \n"
+"\n"
+"편집하기 위해 이 문서를 다시 불러오시겠습니까?"
+
+#. vynDE
+#: uui/inc/strings.hrc:81
+msgctxt "STR_RELOADEDITABLE_BTN"
+msgid "~Reload"
+msgstr "다시 불러오기(~R)"
+
+#. QCVhW
+#: uui/inc/strings.hrc:82
+msgctxt "STR_LOADREADONLY_MSG"
+msgid "The author would like you to open '$(ARG1)' as read-only unless you need to make changes. Open as read-only?"
+msgstr "작성자는 변경할 필요가 없다면 '$(ARG1)'을(를) 읽기 전용으로 열기를 원합니다. 읽기 전용으로 여시겠습니까?"
+
+#. CjJ2y
+#: uui/inc/strings.hrc:83
+msgctxt "STR_VERIFY_CERT"
+msgid "You need to view the certificate first."
+msgstr "먼저 인증서를 확인해야 합니다."
+
+#. 7MFsT
+#: uui/inc/strings.hrc:85
+msgctxt "STR_READONLY_FONT_TITLE"
+msgid "Font Disallows Editing"
+msgstr "글꼴이 편집을 허용하지 않음"
+
+#. YRahp
+#: uui/inc/strings.hrc:86
+msgctxt "STR_READONLY_FONT_MSG"
+msgid ""
+"One or more fonts embedded in the document have no editing permission.\n"
+"Open document in read-only mode?\n"
+"Pressing [ No ] will drop these fonts from the document:\n"
+"$(ARG1)"
+msgstr ""
+"문서에 포함된 글꼴 중 하나 이상에 편집 권한이 없습니다.\n"
+"문서를 읽기 전용 모드로 여시겠습니까?\n"
+"[ 아니요 ]를 누르면 다음 글꼴이 문서에서 제거됩니다.\n"
+"$(ARG1)"
+
+#. AASJx
+#: uui/uiconfig/ui/logindialog.ui:99
+msgctxt "logindialog|remember"
+msgid "_Remember credentials"
+msgstr "자격 증명 기억(_R)"
+
+#. ZYQ7j
+#: uui/uiconfig/ui/macrowarnmedium.ui:128
+msgctxt "macrowarnmedium|viewSignsButton"
+msgid "_Show Signatures…"
+msgstr "서명 표시(_S)…"
+
+#. fCrAW
+#: uui/uiconfig/ui/macrowarnmedium.ui:145
+msgctxt "macrowarnmedium|viewCertButton"
+msgid "_Show Certificate…"
+msgstr "인증서 표시(_S)…"
+
+#. sd5Xp
+#: uui/uiconfig/ui/macrowarnmedium.ui:171
+msgctxt "macrowarnmedium|certNoLongerValidLabel"
+msgid "Warning: The certificate is no longer valid."
+msgstr "경고: 인증서가 더 이상 유효하지 않습니다."
+
+#. K2umf
+#: uui/uiconfig/ui/macrowarnmedium.ui:183
+msgctxt "macrowarnmedium|certNotYetValidLabel"
+msgid "Warning: The certificate is not yet valid."
+msgstr "경고: 인증서가 아직 유효하지 않습니다."
+
+#. bRcP4
+#: uui/uiconfig/ui/masterpassworddlg.ui:110
+msgctxt "masterpassworddlg|extended_tip|password"
+msgid "Type a password. A password is case sensitive."
+msgstr "암호를 입력합니다. 암호는 대소문자를 구분합니다."
+
+#. 339XH
+#: uui/uiconfig/ui/password.ui:18
+msgctxt "password|PasswordDialog"
+msgid "Password Protection"
+msgstr "암호 보호"
+
+#. GqWfa
+#: uui/uiconfig/ui/password.ui:103
+msgctxt "password|label"
+msgid "The file \"%s\" is password-protected."
+msgstr "\"%s\" 파일은 암호로 보호되어 있습니다."
+
+#. xteyX
+#: uui/uiconfig/ui/password.ui:126
+msgctxt "password|label"
+msgid "_Enter password:"
+msgstr "암호 입력(_E):"
+
+#. iH3WK
+#: uui/uiconfig/ui/password.ui:136
+msgctxt "password|label"
+msgid "_Enter password to edit:"
+msgstr "편집하려면 암호 입력(_E):"
+
+#. XDzCT
+#: uui/uiconfig/ui/password.ui:163
+msgctxt "password|extended_tip|newpassEntry"
+msgid "Type a password. A password is case sensitive."
+msgstr "암호를 입력합니다. 암호는 대소문자를 구분합니다."
+
+#. G9hkG
+#: uui/uiconfig/ui/password.ui:181
+msgctxt "password|togglebt1-atkobject"
+msgid "Show Characters"
+msgstr "문자 표시"
+
+#. rQrpP
+#: uui/uiconfig/ui/password.ui:182
+msgctxt "password|extended_tip|togglebt1"
+msgid "Show or Hide password characters"
+msgstr "암호 문자 표시 또는 숨기기"
+
+#. FbdYx
+#: uui/uiconfig/ui/password.ui:202
+msgctxt "password|label"
+msgid "Reenter password"
+msgstr "암호 다시 입력"
+
+#. FRfH6
+#: uui/uiconfig/ui/password.ui:245
+msgctxt "password|togglebt2-atkobject"
+msgid "Show Characters"
+msgstr "문자 표시"
+
+#. 3DHHi
+#: uui/uiconfig/ui/password.ui:246
+msgctxt "password|extended_tip|togglebt2"
+msgid "Show or Hide password characters"
+msgstr "암호 문자 표시 또는 숨기기"
+
+#. AG7BG
+#: uui/uiconfig/ui/setmasterpassworddlg.ui:151
+msgctxt "extended_tip|password1"
+msgid "Enter the master password."
+msgstr "마스터 암호를 입력합니다."
+
+#. 7EACD
+#: uui/uiconfig/ui/setmasterpassworddlg.ui:165
+msgctxt "setmasterpassworddlg|password1levelbar"
+msgid "Bar that displays password strength visually."
+msgstr "암호 강도를 시각적으로 표시하는 막대입니다."
+
+#. HjihJ
+#: uui/uiconfig/ui/setmasterpassworddlg.ui:198
+msgctxt "extended_tip|password2"
+msgid "Enter the master password again."
+msgstr "마스터 암호를 다시 입력합니다."

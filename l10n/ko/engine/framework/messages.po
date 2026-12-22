@@ -1,0 +1,167 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-12-05 15:03+0100\n"
+"PO-Revision-Date: 2025-03-04 19:21+0000\n"
+"Last-Translator: Sungjoon Moon <sumoon@seoulsaram.org>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/frameworkmessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1523198869.000000\n"
+
+#. PVXtH
+#: framework/inc/strings.hrc:38
+msgctxt "STR_TOGGLE_CURRENT_MODULE"
+msgid "Current Module Only"
+msgstr "현재 모듈만"
+
+#. nHAM8
+#: framework/inc/strings.hrc:39
+msgctxt "STR_TOGGLE_CURRENT_MODULE_HELP"
+msgid "Shows only documents from the current module"
+msgstr "현재 모듈의 문서만 표시합니다"
+
+#. ZGDAr
+#: framework/inc/strings.hrc:60
+msgctxt "RID_STR_PROPTITLE_EDIT"
+msgid "Text Box"
+msgstr "텍스트 상자"
+
+#. CBmAL
+#: framework/inc/strings.hrc:61
+msgctxt "RID_STR_PROPTITLE_CHECKBOX"
+msgid "Check Box"
+msgstr "확인란"
+
+#. xwuJF
+#: framework/inc/strings.hrc:62
+msgctxt "RID_STR_PROPTITLE_COMBOBOX"
+msgid "Combo Box"
+msgstr "콤보 상자"
+
+#. WiNUf
+#: framework/inc/strings.hrc:63
+msgctxt "RID_STR_PROPTITLE_LISTBOX"
+msgid "List Box"
+msgstr "목록 상자"
+
+#. a7gAj
+#: framework/inc/strings.hrc:64
+msgctxt "RID_STR_PROPTITLE_DATEFIELD"
+msgid "Date Field"
+msgstr "날짜 필드"
+
+#. EaBTj
+#: framework/inc/strings.hrc:65
+msgctxt "RID_STR_PROPTITLE_TIMEFIELD"
+msgid "Time Field"
+msgstr "시간 필드"
+
+#. DWfsm
+#: framework/inc/strings.hrc:66
+msgctxt "RID_STR_PROPTITLE_NUMERICFIELD"
+msgid "Numeric Field"
+msgstr "숫자 필드"
+
+#. TYjnr
+#: framework/inc/strings.hrc:67
+msgctxt "RID_STR_PROPTITLE_CURRENCYFIELD"
+msgid "Currency Field"
+msgstr "통화 필드"
+
+#. B6MEP
+#: framework/inc/strings.hrc:68
+msgctxt "RID_STR_PROPTITLE_PATTERNFIELD"
+msgid "Pattern Field"
+msgstr "패턴 필드"
+
+#. DEn9D
+#: framework/inc/strings.hrc:69
+msgctxt "RID_STR_PROPTITLE_FORMATTED"
+msgid "Formatted Field"
+msgstr "서식 지정 필드"
+
+#. V4iMu
+#: framework/inc/strings.hrc:71
+msgctxt "RID_STR_PROPTITLE_PUSHBUTTON"
+msgid "Push Button"
+msgstr "누름 단추"
+
+#. TreFC
+#: framework/inc/strings.hrc:72
+msgctxt "RID_STR_PROPTITLE_RADIOBUTTON"
+msgid "Option Button"
+msgstr "옵션 단추"
+
+#. NFysA
+#: framework/inc/strings.hrc:73
+msgctxt "RID_STR_PROPTITLE_FIXEDTEXT"
+msgid "Label Field"
+msgstr "레이블 필드"
+
+#. E5mMK
+#: framework/inc/strings.hrc:74
+msgctxt "RID_STR_PROPTITLE_GROUPBOX"
+msgid "Group Box"
+msgstr "그룹 상자"
+
+#. 5474w
+#: framework/inc/strings.hrc:75
+msgctxt "RID_STR_PROPTITLE_IMAGEBUTTON"
+msgid "Image Button"
+msgstr "이미지 단추"
+
+#. qT2Ed
+#: framework/inc/strings.hrc:76
+msgctxt "RID_STR_PROPTITLE_IMAGECONTROL"
+msgid "Image Control"
+msgstr "이미지 컨트롤"
+
+#. 6Qvho
+#: framework/inc/strings.hrc:77
+msgctxt "RID_STR_PROPTITLE_FILECONTROL"
+msgid "File Selection"
+msgstr "파일 선택"
+
+#. 3SUEn
+#: framework/inc/strings.hrc:78
+msgctxt "RID_STR_PROPTITLE_SCROLLBAR"
+msgid "Scrollbar"
+msgstr "스크롤 막대"
+
+#. VtEN6
+#: framework/inc/strings.hrc:79
+msgctxt "RID_STR_PROPTITLE_SPINBUTTON"
+msgid "Spin Button"
+msgstr "회전 단추"
+
+#. eGgm4
+#: framework/inc/strings.hrc:80
+msgctxt "RID_STR_PROPTITLE_NAVBAR"
+msgid "Navigation Bar"
+msgstr "탐색 막대"
+
+#. 46Lt9
+#: framework/inc/strings.hrc:82
+msgctxt "STR_QUERY_CLR_RECENTS_DOCS_TITLE"
+msgid "Clear Recent Documents"
+msgstr "최근 문서 지우기"
+
+#. MGeE4
+#: framework/inc/strings.hrc:83
+msgctxt "STR_QUERY_CLR_RECENTS_DOCS_TEXT"
+msgid "This is an irreversible operation."
+msgstr "이 작업은 되돌릴 수 없습니다."
+
+#. jwYGy
+#: framework/inc/strings.hrc:84
+msgctxt "STR_QUERY_CLR_RECENTS_DOCS_QUESTION"
+msgid "Do you want to clear all recent Documents?"
+msgstr "최근 문서를 모두 지우시겠습니까?"

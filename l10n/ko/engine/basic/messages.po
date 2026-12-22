@@ -1,0 +1,557 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2024-09-16 19:50+0200\n"
+"PO-Revision-Date: 2024-10-16 01:45+0000\n"
+"Last-Translator: \"DaeHyun Sung(성대현, 成大鉉)\" <sungdh86@gmail.com>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/basicmessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: Weblate 5.4.3\n"
+"X-POOTLE-MTIME: 1523149145.000000\n"
+
+#. Vg79x
+#: basic/inc/basic.hrc:79
+msgctxt "RID_BASIC_START"
+msgid "External application cannot execute DDE operation."
+msgstr "외부 응용 프로그램은 DDE 작업을 실행할 수 없습니다."
+
+#. DnKBx
+#: basic/inc/basic.hrc:80
+msgctxt "RID_BASIC_START"
+msgid "Timeout while waiting for DDE response."
+msgstr "DDE 응답을 기다리는 중 제한 시간이 초과되었습니다."
+
+#. 4q3yy
+#: basic/inc/basic.hrc:81
+msgctxt "RID_BASIC_START"
+msgid "User pressed ESCAPE during DDE operation."
+msgstr "DDE 작업 중에 사용자가 ESCAPE 키를 눌렀습니다."
+
+#. 7WymF
+#: basic/inc/basic.hrc:82
+msgctxt "RID_BASIC_START"
+msgid "External application busy."
+msgstr "외부 응용 프로그램이 사용 중입니다."
+
+#. GGDRf
+#: basic/inc/basic.hrc:83
+msgctxt "RID_BASIC_START"
+msgid "DDE operation without data."
+msgstr "데이터가 없는 DDE 작업입니다."
+
+#. p7sHC
+#: basic/inc/basic.hrc:84
+msgctxt "RID_BASIC_START"
+msgid "Data are in wrong format."
+msgstr "데이터 형식이 잘못되었습니다."
+
+#. JDnmB
+#: basic/inc/basic.hrc:85
+msgctxt "RID_BASIC_START"
+msgid "External application has been terminated."
+msgstr "외부 응용 프로그램이 종료되었습니다."
+
+#. VT4R2
+#: basic/inc/basic.hrc:86
+msgctxt "RID_BASIC_START"
+msgid "DDE connection interrupted or modified."
+msgstr "DDE 연결이 중단되었거나 수정되었습니다."
+
+#. DgSMR
+#: basic/inc/basic.hrc:87
+msgctxt "RID_BASIC_START"
+msgid "DDE method invoked with no channel open."
+msgstr "열린 채널 없이 DDE 메서드를 호출했습니다."
+
+#. RHck4
+#: basic/inc/basic.hrc:88
+msgctxt "RID_BASIC_START"
+msgid "Invalid DDE link format."
+msgstr "DDE 링크 형식이 잘못되었습니다."
+
+#. DUsPA
+#: basic/inc/basic.hrc:89
+msgctxt "RID_BASIC_START"
+msgid "DDE message has been lost."
+msgstr "DDE 메시지가 손실되었습니다."
+
+#. FhoZY
+#: basic/inc/basic.hrc:90
+msgctxt "RID_BASIC_START"
+msgid "Paste link already performed."
+msgstr "링크 붙여넣기를 이미 수행했습니다."
+
+#. SQyEF
+#: basic/inc/basic.hrc:91
+msgctxt "RID_BASIC_START"
+msgid "Link mode cannot be set due to invalid link topic."
+msgstr "링크 주제가 잘못되어 링크 모드를 설정할 수 없습니다."
+
+#. J2Rf3
+#: basic/inc/basic.hrc:92
+msgctxt "RID_BASIC_START"
+msgid "DDE requires the DDEML.DLL file."
+msgstr "DDE에는 DDEML.DLL 파일이 필요합니다."
+
+#. yfBfX
+#: basic/inc/basic.hrc:93
+msgctxt "RID_BASIC_START"
+msgid "Module cannot be loaded; invalid format."
+msgstr "모듈을 불러올 수 없습니다. 형식이 잘못되었습니다."
+
+#. eCEEV
+#: basic/inc/basic.hrc:94
+msgctxt "RID_BASIC_START"
+msgid "Invalid object index."
+msgstr "개체 색인이 잘못되었습니다."
+
+#. GLCzx
+#: basic/inc/basic.hrc:95
+msgctxt "RID_BASIC_START"
+msgid "Object is not available."
+msgstr "개체를 사용할 수 없습니다."
+
+#. nfXrp
+#: basic/inc/basic.hrc:96
+msgctxt "RID_BASIC_START"
+msgid "Incorrect property value."
+msgstr "속성 값이 잘못되었습니다."
+
+#. 8qjhR
+#: basic/inc/basic.hrc:97
+msgctxt "RID_BASIC_START"
+msgid "This property is read-only."
+msgstr "이 속성은 읽기 전용입니다."
+
+#. ScKEy
+#: basic/inc/basic.hrc:98
+msgctxt "RID_BASIC_START"
+msgid "This property is write only."
+msgstr "이 속성은 쓰기 전용입니다."
+
+#. kTCMC
+#: basic/inc/basic.hrc:99
+msgctxt "RID_BASIC_START"
+msgid "Invalid object reference."
+msgstr "개체 참조가 잘못되었습니다."
+
+#. fz98J
+#: basic/inc/basic.hrc:100
+msgctxt "RID_BASIC_START"
+msgid "Property or method not found: $(ARG1)."
+msgstr "속성 또는 메서드를 찾을 수 없습니다: $(ARG1)."
+
+#. rWwbT
+#: basic/inc/basic.hrc:101
+msgctxt "RID_BASIC_START"
+msgid "Object required."
+msgstr "개체가 필요합니다."
+
+#. b3XBE
+#: basic/inc/basic.hrc:102
+msgctxt "RID_BASIC_START"
+msgid "Invalid use of an object."
+msgstr "개체를 잘못 사용했습니다."
+
+#. pM7Vq
+#: basic/inc/basic.hrc:103
+msgctxt "RID_BASIC_START"
+msgid "OLE Automation is not supported by this object."
+msgstr "이 개체는 OLE 자동화를 지원하지 않습니다."
+
+#. HMAey
+#: basic/inc/basic.hrc:104
+msgctxt "RID_BASIC_START"
+msgid "This property or method is not supported by the object."
+msgstr "이 개체는 이 속성 또는 메서드를 지원하지 않습니다."
+
+#. DMts6
+#: basic/inc/basic.hrc:105
+msgctxt "RID_BASIC_START"
+msgid "OLE Automation Error."
+msgstr "OLE 자동화 오류입니다."
+
+#. 3VsB3
+#: basic/inc/basic.hrc:106
+msgctxt "RID_BASIC_START"
+msgid "This action is not supported by given object."
+msgstr "지정한 개체는 이 작업을 지원하지 않습니다."
+
+#. vgvzF
+#: basic/inc/basic.hrc:107
+msgctxt "RID_BASIC_START"
+msgid "Named arguments are not supported by given object."
+msgstr "지정한 개체는 명명된 인수를 지원하지 않습니다."
+
+#. 4aZxy
+#: basic/inc/basic.hrc:108
+msgctxt "RID_BASIC_START"
+msgid "The current locale setting is not supported by the given object."
+msgstr "지정한 개체는 현재 로캘 설정을 지원하지 않습니다."
+
+#. AoqGh
+#: basic/inc/basic.hrc:109
+msgctxt "RID_BASIC_START"
+msgid "Named argument not found."
+msgstr "명명된 인수를 찾을 수 없습니다."
+
+#. G2sC5
+#: basic/inc/basic.hrc:110
+msgctxt "RID_BASIC_START"
+msgid "Argument is not optional."
+msgstr "인수를 생략할 수 없습니다."
+
+#. v78nF
+#: basic/inc/basic.hrc:111 basic/inc/basic.hrc:119
+msgctxt "RID_BASIC_START"
+msgid "Invalid number of arguments."
+msgstr "인수 개수가 잘못되었습니다."
+
+#. DVFF3
+#: basic/inc/basic.hrc:112
+msgctxt "RID_BASIC_START"
+msgid "Object is not a list."
+msgstr "개체가 목록이 아닙니다."
+
+#. zDijP
+#: basic/inc/basic.hrc:113
+msgctxt "RID_BASIC_START"
+msgid "Invalid ordinal number."
+msgstr "서수가 잘못되었습니다."
+
+#. uY35B
+#: basic/inc/basic.hrc:114
+msgctxt "RID_BASIC_START"
+msgid "Specified DLL function not found."
+msgstr "지정한 DLL 함수를 찾을 수 없습니다."
+
+#. MPTAv
+#: basic/inc/basic.hrc:115
+msgctxt "RID_BASIC_START"
+msgid "Invalid clipboard format."
+msgstr "클립보드 형식이 잘못되었습니다."
+
+#. UC2FV
+#: basic/inc/basic.hrc:116
+msgctxt "RID_BASIC_START"
+msgid "Object does not have this property."
+msgstr "개체에 이 속성이 없습니다."
+
+#. 9JEU2
+#: basic/inc/basic.hrc:117
+msgctxt "RID_BASIC_START"
+msgid "Object does not have this method."
+msgstr "개체에 이 메서드가 없습니다."
+
+#. azsCo
+#: basic/inc/basic.hrc:118
+msgctxt "RID_BASIC_START"
+msgid "Required argument lacking."
+msgstr "필수 인수가 없습니다."
+
+#. 9WA8D
+#: basic/inc/basic.hrc:120
+msgctxt "RID_BASIC_START"
+msgid "Error executing a method."
+msgstr "메서드 실행 중 오류가 발생했습니다."
+
+#. N3vcw
+#: basic/inc/basic.hrc:121
+msgctxt "RID_BASIC_START"
+msgid "Unable to set property."
+msgstr "속성을 설정할 수 없습니다."
+
+#. k82XW
+#: basic/inc/basic.hrc:122
+msgctxt "RID_BASIC_START"
+msgid "Unable to determine property."
+msgstr "속성을 확인할 수 없습니다."
+
+#. 5cGpa
+#. Compiler errors. These are not runtime errors.
+#: basic/inc/basic.hrc:124
+msgctxt "RID_BASIC_START"
+msgid "Unexpected symbol: $(ARG1)."
+msgstr "예기치 않은 기호입니다: $(ARG1)."
+
+#. SBpod
+#: basic/inc/basic.hrc:125
+msgctxt "RID_BASIC_START"
+msgid "Expected: $(ARG1)."
+msgstr "필요한 항목: $(ARG1)."
+
+#. JBaEp
+#: basic/inc/basic.hrc:126
+msgctxt "RID_BASIC_START"
+msgid "Symbol expected."
+msgstr "기호가 필요합니다."
+
+#. CkAE9
+#: basic/inc/basic.hrc:127
+msgctxt "RID_BASIC_START"
+msgid "Variable expected."
+msgstr "변수가 필요합니다."
+
+#. DS5cS
+#: basic/inc/basic.hrc:128
+msgctxt "RID_BASIC_START"
+msgid "Label expected."
+msgstr "레이블이 필요합니다."
+
+#. k2myJ
+#: basic/inc/basic.hrc:129
+msgctxt "RID_BASIC_START"
+msgid "Value cannot be applied."
+msgstr "값을 적용할 수 없습니다."
+
+#. oPCtL
+#: basic/inc/basic.hrc:130
+msgctxt "RID_BASIC_START"
+msgid "Variable $(ARG1) already defined."
+msgstr "변수 $(ARG1)은(는) 이미 정의되어 있습니다."
+
+#. WmiB6
+#: basic/inc/basic.hrc:131
+msgctxt "RID_BASIC_START"
+msgid "Sub procedure or function procedure $(ARG1) already defined."
+msgstr "Sub 프로시저 또는 Function 프로시저 $(ARG1)은(는) 이미 정의되어 있습니다."
+
+#. byksZ
+#: basic/inc/basic.hrc:132
+msgctxt "RID_BASIC_START"
+msgid "Label $(ARG1) already defined."
+msgstr "레이블 $(ARG1)은(는) 이미 정의되어 있습니다."
+
+#. GHdG4
+#: basic/inc/basic.hrc:133
+msgctxt "RID_BASIC_START"
+msgid "Variable $(ARG1) not found."
+msgstr "변수 $(ARG1)을(를) 찾을 수 없습니다."
+
+#. DksBU
+#: basic/inc/basic.hrc:134
+msgctxt "RID_BASIC_START"
+msgid "Array or procedure $(ARG1) not found."
+msgstr "배열 또는 프로시저 $(ARG1)을(를) 찾을 수 없습니다."
+
+#. 7CD6B
+#: basic/inc/basic.hrc:135
+msgctxt "RID_BASIC_START"
+msgid "Procedure $(ARG1) not found."
+msgstr "프로시저 $(ARG1)을(를) 찾을 수 없습니다."
+
+#. GREm3
+#: basic/inc/basic.hrc:136
+msgctxt "RID_BASIC_START"
+msgid "Label $(ARG1) undefined."
+msgstr "레이블 $(ARG1)이(가) 정의되지 않았습니다."
+
+#. 2VFZq
+#: basic/inc/basic.hrc:137
+msgctxt "RID_BASIC_START"
+msgid "Unknown data type $(ARG1)."
+msgstr "알 수 없는 데이터 형식 $(ARG1)입니다."
+
+#. hvsH3
+#: basic/inc/basic.hrc:138
+msgctxt "RID_BASIC_START"
+msgid "Exit $(ARG1) expected."
+msgstr "Exit $(ARG1)이(가) 필요합니다."
+
+#. 7kZX5
+#: basic/inc/basic.hrc:139
+msgctxt "RID_BASIC_START"
+msgid "Statement block still open: $(ARG1) missing."
+msgstr "문 블록이 아직 열려 있습니다: $(ARG1)이(가) 없습니다."
+
+#. EysAe
+#: basic/inc/basic.hrc:140
+msgctxt "RID_BASIC_START"
+msgid "Parentheses do not match."
+msgstr "괄호가 맞지 않습니다."
+
+#. tGqRY
+#: basic/inc/basic.hrc:141
+msgctxt "RID_BASIC_START"
+msgid "Symbol $(ARG1) already defined differently."
+msgstr "기호 $(ARG1)은(는) 이미 다르게 정의되어 있습니다."
+
+#. Nvysh
+#: basic/inc/basic.hrc:142
+msgctxt "RID_BASIC_START"
+msgid "Parameters do not correspond to procedure."
+msgstr "매개 변수가 프로시저에 맞지 않습니다."
+
+#. aLCNz
+#: basic/inc/basic.hrc:143
+msgctxt "RID_BASIC_START"
+msgid "Invalid character in number."
+msgstr "숫자에 잘못된 문자가 있습니다."
+
+#. ZL3GF
+#: basic/inc/basic.hrc:144
+msgctxt "RID_BASIC_START"
+msgid "Array must be dimensioned."
+msgstr "배열의 차원을 지정해야 합니다."
+
+#. bvzvK
+#: basic/inc/basic.hrc:145
+msgctxt "RID_BASIC_START"
+msgid "Else/Endif without If."
+msgstr "If 없이 Else/Endif가 있습니다."
+
+#. BPHwC
+#: basic/inc/basic.hrc:146
+msgctxt "RID_BASIC_START"
+msgid "$(ARG1) not allowed within a procedure."
+msgstr "프로시저 안에서는 $(ARG1)을(를) 사용할 수 없습니다."
+
+#. t4CFy
+#: basic/inc/basic.hrc:147
+msgctxt "RID_BASIC_START"
+msgid "$(ARG1) not allowed outside a procedure."
+msgstr "프로시저 밖에서는 $(ARG1)을(를) 사용할 수 없습니다."
+
+#. BAmBZ
+#: basic/inc/basic.hrc:148
+msgctxt "RID_BASIC_START"
+msgid "Dimension specifications do not match."
+msgstr "차원 지정이 일치하지 않습니다."
+
+#. kKjmy
+#: basic/inc/basic.hrc:149
+msgctxt "RID_BASIC_START"
+msgid "Unknown option: $(ARG1)."
+msgstr "알 수 없는 옵션: $(ARG1)."
+
+#. LCo58
+#: basic/inc/basic.hrc:150
+msgctxt "RID_BASIC_START"
+msgid "Constant $(ARG1) redefined."
+msgstr "상수 $(ARG1)이(가) 다시 정의되었습니다."
+
+#. Dx6YA
+#: basic/inc/basic.hrc:151
+msgctxt "RID_BASIC_START"
+msgid "Program too large."
+msgstr "프로그램이 너무 큽니다."
+
+#. aAKCD
+#: basic/inc/basic.hrc:152
+msgctxt "RID_BASIC_START"
+msgid "Strings or arrays not permitted."
+msgstr "문자열 또는 배열은 허용되지 않습니다."
+
+#. gqBGJ
+#: basic/inc/basic.hrc:153
+msgctxt "RID_BASIC_START"
+msgid "An exception occurred $(ARG1)."
+msgstr "예외가 발생했습니다: $(ARG1)."
+
+#. YTygS
+#: basic/inc/basic.hrc:154
+msgctxt "RID_BASIC_START"
+msgid "This array is fixed or temporarily locked."
+msgstr "이 배열은 고정되었거나 일시적으로 잠겨 있습니다."
+
+#. AwvaS
+#: basic/inc/basic.hrc:155
+msgctxt "RID_BASIC_START"
+msgid "Out of string space."
+msgstr "문자열 공간이 부족합니다."
+
+#. VosXA
+#: basic/inc/basic.hrc:156
+msgctxt "RID_BASIC_START"
+msgid "Expression Too Complex."
+msgstr "식이 너무 복잡합니다."
+
+#. fYWci
+#: basic/inc/basic.hrc:157
+msgctxt "RID_BASIC_START"
+msgid "Can't perform requested operation."
+msgstr "요청한 작업을 수행할 수 없습니다."
+
+#. oGvjJ
+#: basic/inc/basic.hrc:158
+msgctxt "RID_BASIC_START"
+msgid "Too many DLL application clients."
+msgstr "DLL 응용 프로그램 클라이언트가 너무 많습니다."
+
+#. tC47t
+#: basic/inc/basic.hrc:159
+msgctxt "RID_BASIC_START"
+msgid "For loop not initialized."
+msgstr "For 반복문이 초기화되지 않았습니다."
+
+#. DA4GN
+#: basic/inc/basic.hrc:160
+msgctxt "RID_BASIC_START"
+msgid "$(ARG1)"
+msgstr "$(ARG1)"
+
+#. Vtc9n
+#: basic/inc/strings.hrc:24
+msgctxt "STR_BASICKEY_FORMAT_ON"
+msgid "On"
+msgstr "적용"
+
+#. yUCEp
+#: basic/inc/strings.hrc:25
+msgctxt "STR_BASICKEY_FORMAT_OFF"
+msgid "Off"
+msgstr "해제"
+
+#. iGZeR
+#: basic/inc/strings.hrc:26
+msgctxt "STR_BASICKEY_FORMAT_TRUE"
+msgid "True"
+msgstr "TRUE"
+
+#. Vcbum
+#: basic/inc/strings.hrc:27
+msgctxt "STR_BASICKEY_FORMAT_FALSE"
+msgid "False"
+msgstr "FALSE"
+
+#. wGj5U
+#: basic/inc/strings.hrc:28
+msgctxt "STR_BASICKEY_FORMAT_YES"
+msgid "Yes"
+msgstr "예"
+
+#. TYgJR
+#: basic/inc/strings.hrc:29
+msgctxt "STR_BASICKEY_FORMAT_NO"
+msgid "No"
+msgstr "아니요"
+
+#. YXUyZ
+#. format currency: do not localize decimal separators and currency symbol - that is done in code
+#: basic/inc/strings.hrc:31
+msgctxt "STR_BASICKEY_FORMAT_CURRENCY"
+msgid "@0.00 $;@(0.00 $)"
+msgstr "@0.00 $;@(0.00 $)"
+
+#. AP2X4
+#: basic/inc/strings.hrc:33
+msgctxt "IDS_SBERR_TERMINATED"
+msgid "The macro running has been interrupted"
+msgstr "매크로 실행이 중단되었습니다"
+
+#. En542
+#: basic/inc/strings.hrc:34
+msgctxt "STR_ADDITIONAL_INFO"
+msgid ""
+"$ERR\n"
+"Additional information: $MSG"
+msgstr ""
+"$ERR\n"
+"추가 정보: $MSG"

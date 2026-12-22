@@ -1,0 +1,211 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2024-09-16 19:51+0200\n"
+"PO-Revision-Date: 2024-10-16 01:45+0000\n"
+"Last-Translator: \"DaeHyun Sung(성대현, 成大鉉)\" <sungdh86@gmail.com>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/xmlsecuritymessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: Weblate 5.4.3\n"
+"X-POOTLE-MTIME: 1559488563.000000\n"
+
+#. s3fND
+#: xmlsecurity/inc/strings.hrc:38
+msgctxt "STR_XMLSECDLG_OPENED_CRTMGR"
+msgid "You have opened the certificate manager at\n"
+msgstr "다음 위치에서 인증서 관리자를 열었습니다.\n"
+
+#. CiuBD
+#: xmlsecurity/inc/strings.hrc:66
+msgctxt "selectcertificatedialog|str_loaded_certs_base"
+msgid "Certificates are loaded from:\n"
+msgstr "다음 위치에서 인증서를 불러왔습니다.\n"
+
+#. hjY6w
+#: xmlsecurity/inc/strings.hrc:67
+msgctxt "selectcertificatedialog|str_loaded_certs_openpgp_gpg"
+msgid "GPG/GnuPG (OpenPGP)"
+msgstr "GPG/GnuPG (OpenPGP)"
+
+#. x7bmA
+#: xmlsecurity/inc/strings.hrc:68
+msgctxt "selectcertificatedialog|str_loaded_certs_x509_mscrypt"
+msgid "Windows Certificate Manager / CertMgr (X.509)"
+msgstr "Windows 인증서 관리자 / CertMgr (X.509)"
+
+#. 4YPYc
+#: xmlsecurity/inc/strings.hrc:69
+msgctxt "selectcertificatedialog|str_loaded_certs_x509_nss"
+msgid "NSS Certificate DB in the Mozilla Profile (X.509) at:\n"
+msgstr "Mozilla 프로필의 NSS 인증서 DB(X.509) 위치:\n"
+
+#. FSe5D
+#: xmlsecurity/inc/strings.hrc:71
+msgctxt "STR_BROKEN_MACRO_CERTIFICATE_DATA"
+msgid ""
+"Macro security problem!\n"
+"\n"
+"Broken certificate data: %{data}"
+msgstr ""
+"매크로 보안 문제!\n"
+"\n"
+"손상된 인증서 데이터: %{data}"
+
+#. 5xizi
+#: xmlsecurity/inc/strings.hrc:72
+msgctxt "STR_RELOAD_FILE_WARNING"
+msgid "Reload the file to apply the new macro security level"
+msgstr "새 매크로 보안 수준을 적용하려면 파일을 다시 불러오십시오"
+
+#. AeZzq
+#: xmlsecurity/inc/strings.hrc:73
+msgctxt "STR_TRUST_UNTRUSTED_PUBKEY"
+msgid ""
+"Security warning: the following OpenPGP public key is untrusted:\n"
+"\n"
+"%{data}\n"
+"\n"
+"Encrypting with an untrusted public key increases the risk of a \"man-in-the-middle\" attack. A successful \"man-in-the-middle\" attack gives malicious third parties the ability to decrypt your document.\n"
+"\n"
+"Do you really want to encrypt your document with this untrusted public key?"
+msgstr ""
+"보안 경고: 다음 OpenPGP 공개 키는 신뢰할 수 없습니다.\n"
+"\n"
+"%{data}\n"
+"\n"
+"신뢰할 수 없는 공개 키로 암호화하면 \"중간자\" 공격의 위험이 커집니다. \"중간자\" 공격이 성공하면 악의적인 제3자가 문서를 해독할 수 있게 됩니다.\n"
+"\n"
+"신뢰할 수 없는 이 공개 키로 문서를 암호화하시겠습니까?"
+
+#. 9jjfR
+#: xmlsecurity/uiconfig/ui/certgeneral.ui:250
+msgctxt "certgeneral|type"
+msgid "Key type: "
+msgstr "키 유형: "
+
+#. EFAWt
+#: xmlsecurity/uiconfig/ui/certpage.ui:33
+msgctxt "certpage|label1"
+msgid "Certificate Path"
+msgstr "인증서 경로"
+
+#. qhzJy
+#: xmlsecurity/uiconfig/ui/certpage.ui:122
+msgctxt "certpage|label2"
+msgid "Certificate status"
+msgstr "인증서 상태"
+
+#. 5DxsA
+#: xmlsecurity/uiconfig/ui/digitalsignaturesdialog.ui:261
+msgctxt "digitalsignaturesdialog|extended_tip|remove"
+msgid "Removes the selected signature from the list. Removes all subsequent signatures as well, in case of PDF."
+msgstr "선택한 서명을 목록에서 제거합니다. PDF의 경우 이후의 모든 서명도 함께 제거합니다."
+
+#. ScGTp
+#: xmlsecurity/uiconfig/ui/digitalsignaturesdialog.ui:273
+msgctxt "digitalsignaturesdialog|start_certmanager"
+msgid "GPG Certificate Manager"
+msgstr "GPG 인증서 관리자"
+
+#. xN5UF
+#: xmlsecurity/uiconfig/ui/digitalsignaturesdialog.ui:422
+msgctxt "digitalsignaturesdialog|oldsignatureft"
+msgid "At least one signature has problems: the document is only partially signed."
+msgstr "문제가 있는 서명이 하나 이상 있습니다. 문서의 일부만 서명되었습니다."
+
+#. wn85z
+#: xmlsecurity/uiconfig/ui/digitalsignaturesdialog.ui:435
+msgctxt "digitalsignaturesdialog|notvalidatedft"
+msgid "At least one signature has problems: the certificate could not be validated."
+msgstr "문제가 있는 서명이 하나 이상 있습니다. 인증서의 유효성을 확인할 수 없습니다."
+
+#. aRgAD
+#: xmlsecurity/uiconfig/ui/securitylevelpage.ui:63
+msgctxt "securitylevelpage|high"
+msgid ""
+"H_igh.\n"
+"Only signed macros and macros from trusted file locations are executed.\n"
+"Unsigned macros are disabled."
+msgstr ""
+"높음(_I).\n"
+"서명된 매크로와 신뢰할 수 있는 파일 위치의 매크로만 실행합니다.\n"
+"서명되지 않은 매크로는 사용하지 않습니다."
+
+#. nbL9B
+#: xmlsecurity/uiconfig/ui/securitylevelpage.ui:75
+msgctxt "extended_tip|high"
+msgid "Only signed macros or macros from a trusted file location are allowed to run. Macros signed with untrusted certificates will require confirmation to run, when located in untrusted file locations. Trusted certificates and trusted file locations can be set on the Trusted Sources tab page."
+msgstr "서명된 매크로나 신뢰할 수 있는 파일 위치의 매크로만 실행할 수 있습니다. 신뢰할 수 없는 인증서로 서명된 매크로가 신뢰할 수 없는 파일 위치에 있으면 실행할 때 확인이 필요합니다. 신뢰할 수 있는 인증서와 파일 위치는 신뢰할 수 있는 소스 탭 페이지에서 설정할 수 있습니다."
+
+#. 7yBtt
+#: xmlsecurity/uiconfig/ui/securitylevelpage.ui:116
+msgctxt "SecurityLevelPage|vhighimg"
+msgid "Very high security level"
+msgstr "매우 높은 보안 수준"
+
+#. PG9Kz
+#: xmlsecurity/uiconfig/ui/securitylevelpage.ui:134
+msgctxt "SecurityLevelPage|highimg"
+msgid "High security level"
+msgstr "높은 보안 수준"
+
+#. mm6H3
+#: xmlsecurity/uiconfig/ui/securitylevelpage.ui:152
+msgctxt "SecurityLevelPage|medimg"
+msgid "Medium security level"
+msgstr "중간 보안 수준"
+
+#. odkxv
+#: xmlsecurity/uiconfig/ui/securitylevelpage.ui:170
+msgctxt "SecurityLevelPage|lowimg"
+msgid "Low security level"
+msgstr "낮은 보안 수준"
+
+#. Dd4PX
+#: xmlsecurity/uiconfig/ui/securitylevelpage.ui:207
+msgctxt "SecurityLevelPage|warningimg"
+msgid "File reload needed"
+msgstr "파일을 다시 불러와야 함"
+
+#. K2Apq
+#: xmlsecurity/uiconfig/ui/selectcertificatedialog.ui:100
+msgctxt "selectcertificatedialog|sign"
+msgid "Select the certificate you want to use for signing."
+msgstr "서명에 사용할 인증서를 선택합니다."
+
+#. 5imAy
+#: xmlsecurity/uiconfig/ui/selectcertificatedialog.ui:259
+msgctxt "selectcertificatedialog|extended_tip|searchbox"
+msgid "Search for certificate by issuer name or email."
+msgstr "발급자 이름이나 전자 메일로 인증서를 검색합니다."
+
+#. LbnAV
+#: xmlsecurity/uiconfig/ui/selectcertificatedialog.ui:294
+msgctxt "selectcertificatedialog|extended_tip|description"
+msgid "Type a purpose for the signature."
+msgstr "서명의 용도를 입력합니다."
+
+#. VhBN9
+#: xmlsecurity/uiconfig/ui/selectcertificatedialog.ui:338
+msgctxt "selectcertificatedialog|reloadcert"
+msgid "Reload Certificates"
+msgstr "인증서 다시 불러오기"
+
+#. AGWLN
+#: xmlsecurity/uiconfig/ui/selectcertificatedialog.ui:345
+msgctxt "selectcertificatedialog|extended_tip|reloadcert"
+msgid "Reload the list of certificates."
+msgstr "인증서 목록을 다시 불러옵니다."
+
+#. DEXmc
+#: xmlsecurity/uiconfig/ui/viewcertdialog.ui:131
+msgctxt "viewcertdialog|path"
+msgid "Certificate Path"
+msgstr "인증서 경로"

@@ -1,0 +1,29 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-11-18 17:38+0100\n"
+"PO-Revision-Date: 2025-05-30 10:50+0000\n"
+"Last-Translator: \"DaeHyun Sung(성대현, 成大鉉)\" <sungdh86@gmail.com>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/desktopmessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1536591951.000000\n"
+
+#. rirpA
+#: desktop/uiconfig/ui/extensionmanager.ui:240
+msgctxt "extensionmanager|extended_tip|updatebtn"
+msgid "Click to check for online updates of all installed extensions. To check for updates of the selected extension only, choose the Update command from the context menu. The check for availability of updates starts immediately."
+msgstr "설치된 모든 확장 기능의 온라인 업데이트를 확인하려면 클릭합니다. 선택한 확장 기능의 업데이트만 확인하려면 상황에 맞는 메뉴에서 업데이트 명령을 선택합니다. 업데이트 확인은 바로 시작됩니다."
+
+#. vg6DP
+#: desktop/uiconfig/ui/updateinstalldialog.ui:178
+msgctxt "updateinstalldialog|extended_tip|UpdateInstallDialog"
+msgid "Click the Check for Updates button in the Extensions dialog to check for online updates for all installed extensions. To check for online updates for only the selected extension, right-click to open the context menu, then choose Update."
+msgstr "설치된 모든 확장 기능의 온라인 업데이트를 확인하려면 확장 기능 대화 상자에서 업데이트 확인 단추를 클릭합니다. 선택한 확장 기능의 온라인 업데이트만 확인하려면 마우스 오른쪽 단추를 클릭하여 상황에 맞는 메뉴를 연 다음 업데이트를 선택합니다."

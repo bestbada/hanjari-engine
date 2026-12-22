@@ -1,0 +1,188 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-11-18 17:38+0100\n"
+"PO-Revision-Date: 2025-03-04 21:02+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/readlicense_oodocs/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1542023928.000000\n"
+
+#. ioF9A
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"A13b\n"
+"readmeitem.text"
+msgid "If you appreciate their efforts, and would like to ensure that ${PRODUCTNAME} continues to be available far into the future, please consider contributing to the project - see <a href=\"https://www.libreoffice.org/community/get-involved/\">https://www.libreoffice.org/community/get-involved/</a> for details. Everyone can make a contribution of some kind."
+msgstr "이들의 노력에 감사하고 앞으로도 오랫동안 ${PRODUCTNAME}이 계속 제공되기를 바란다면 프로젝트에 기여하는 것을 고려해 주십시오. 자세한 내용은 <a href=\"https://www.libreoffice.org/community/get-involved/\">https://www.libreoffice.org/community/get-involved/</a>를 참조하십시오. 누구나 어떤 형태로든 기여할 수 있습니다."
+
+#. ipu7i
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"macxiOSX\n"
+"readmeitem.text"
+msgid "macOS 11 (Big Sur) or higher"
+msgstr "macOS 11(Big Sur) 이상"
+
+#. HNWt8
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"s2s3sdf21\n"
+"readmeitem.text"
+msgid "Microsoft Windows 10 or higher"
+msgstr "Microsoft Windows 10 이상"
+
+#. jj3UM
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"s2we35\n"
+"readmeitem.text"
+msgid "Linux Kernel version 4.18 or higher;"
+msgstr "Linux 커널 버전 4.18 이상;"
+
+#. rG9Cr
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"s253we\n"
+"readmeitem.text"
+msgid "glibc2 version 2.27 or higher;"
+msgstr "glibc2 버전 2.27 이상;"
+
+#. KdAyk
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"s256we\n"
+"readmeitem.text"
+msgid "GTK version 3.24 and ATK version 2.36 or higher;"
+msgstr "GTK 버전 3.24 및 ATK 버전 2.36 이상;"
+
+#. imC7m
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"wd2dff\n"
+"readmeitem.text"
+msgid "GNOME, or another compatible desktop environment (such as KDE Plasma, among others)."
+msgstr "GNOME 또는 다른 호환 데스크톱 환경(KDE Plasma 등)."
+
+#. ZL8CG
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"Linuxi3a\n"
+"readmeitem.text"
+msgid "There is a wide variety of Linux distributions, and there may be different installation options (KDE vs GNOME, etc.) available from the same Linux vendor. Some distributions ship with their own “native” version of ${PRODUCTNAME}, which may have different features from this community-supplied version of ${PRODUCTNAME}. In many cases, you can install the community-supplied ${PRODUCTNAME} alongside a native version. However, you may prefer to remove the “native” version before installing this community-supplied version. For details on how to do that, please consult the user help resources provided by your particular Linux vendor."
+msgstr "Linux 배포판은 매우 다양하며, 같은 Linux 공급업체에서도 서로 다른 설치 옵션(KDE와 GNOME 등)이 있을 수 있습니다. 일부 배포판에는 자체 “네이티브” 버전의 ${PRODUCTNAME}이 포함되어 있으며, 커뮤니티가 제공하는 이 버전의 ${PRODUCTNAME}과 기능이 다를 수 있습니다. 대부분의 경우 커뮤니티 제공 ${PRODUCTNAME}을 네이티브 버전과 함께 설치할 수 있습니다. 그러나 커뮤니티 제공 버전을 설치하기 전에 “네이티브” 버전을 제거하는 편이 나을 수도 있습니다. 그 방법은 사용 중인 Linux 공급업체가 제공하는 사용자 도움말 자료를 참조하십시오."
+
+#. vaFti
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"debianinstall2\n"
+"readmeitem.text"
+msgid "When you unpack the downloaded archive, you will see that the contents have been decompressed into a sub-directory. Open a file manager window, and change directory to the one starting with \"${PRODUCTNAME}_\", followed by the version number and some platform information."
+msgstr "다운로드한 압축 파일을 풀면 내용이 하위 디렉터리에 풀린 것을 볼 수 있습니다. 파일 관리자 창을 열고, \"${PRODUCTNAME}_\"로 시작하고 뒤에 버전 번호와 플랫폼 정보가 붙은 디렉터리로 이동하십시오."
+
+#. cLuuD
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"debianinstall5\n"
+"readmeitem.text"
+msgid "The following commands will install ${PRODUCTNAME} and the desktop integration packages (you may just copy and paste them into the terminal screen rather than trying to type them):"
+msgstr "다음 명령은 ${PRODUCTNAME}과 데스크톱 통합 패키지를 설치합니다(직접 입력하기보다 터미널 화면에 복사하여 붙여넣어도 됩니다):"
+
+#. tVrBM
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"rpminstall2\n"
+"readmeitem.text"
+msgid "When you unpack the downloaded archive, you will see that the contents have been decompressed into a sub-directory. Open a file manager window, and change directory to the one starting with \"${PRODUCTNAME}_\", followed by the version number and some platform information."
+msgstr "다운로드한 압축 파일을 풀면 내용이 하위 디렉터리에 풀린 것을 볼 수 있습니다. 파일 관리자 창을 열고, \"${PRODUCTNAME}_\"로 시작하고 뒤에 버전 번호와 플랫폼 정보가 붙은 디렉터리로 이동하십시오."
+
+#. p8NNY
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"otherinstall2\n"
+"readmeitem.text"
+msgid "The RPMS (or DEBS, respectively) directory also contains a package named ${LCPRODUCTNAME}${PRODUCTVERSION}-freedesktop-menus-${PRODUCTVERSION}.0.1-1.noarch.rpm (or ${LCPRODUCTNAME}${PRODUCTVERSION}-debian-menus_${PRODUCTVERSION}.0.1-1_all.deb, respectively, or similar). This is a package for all Linux distributions that support the Freedesktop.org specifications/recommendations (<a href=\"https://en.wikipedia.org/wiki/Freedesktop.org\">https://en.wikipedia.org/wiki/Freedesktop.org</a>), and is provided for installation on other Linux distributions not covered in the aforementioned instructions."
+msgstr "RPMS(또는 DEBS) 디렉터리에는 ${LCPRODUCTNAME}${PRODUCTVERSION}-freedesktop-menus-${PRODUCTVERSION}.0.1-1.noarch.rpm(또는 ${LCPRODUCTNAME}${PRODUCTVERSION}-debian-menus_${PRODUCTVERSION}.0.1-1_all.deb 또는 이와 비슷한 이름)이라는 패키지도 들어 있습니다. 이 패키지는 Freedesktop.org 사양/권장 사항(<a href=\"https://en.wikipedia.org/wiki/Freedesktop.org\">https://en.wikipedia.org/wiki/Freedesktop.org</a>)을 지원하는 모든 Linux 배포판용이며, 앞의 설명에서 다루지 않은 다른 Linux 배포판에 설치할 수 있도록 제공됩니다."
+
+#. npbiQ
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"linuxlangpack3\n"
+"readmeitem.text"
+msgid "Now change directory to the directory that was created during the extraction process. For instance, for the French language pack for a 32-bit Debian/Ubuntu-based system, the directory is named ${PRODUCTNAME}_, plus some version information, plus Linux_x86_langpack-deb_fr."
+msgstr "이제 압축을 푸는 과정에서 만들어진 디렉터리로 이동하십시오. 예를 들어 32비트 Debian/Ubuntu 계열 시스템용 프랑스어 언어 팩의 경우 디렉터리 이름은 ${PRODUCTNAME}_에 버전 정보와 Linux_x86_langpack-deb_fr이 붙은 것입니다."
+
+#. EQqhF
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"linuxlangpackA\n"
+"readmeitem.text"
+msgid "Now start one of the ${PRODUCTNAME} applications - Writer, for instance. Go to the Tools menu and choose Options. In the Options dialog box, click on \"Languages and Locales\" and then click on \"General\". Dropdown the \"User interface\" list and select the language you just installed. If you want, do the same thing for the \"Locale setting\", the \"Default currency\", and the \"Default languages for documents\"."
+msgstr "이제 ${PRODUCTNAME} 응용 프로그램 중 하나(예: Writer)를 시작합니다. 도구 메뉴에서 옵션을 선택합니다. 옵션 대화 상자에서 \"언어 및 로캘\"을 클릭한 다음 \"일반\"을 클릭합니다. \"사용자 인터페이스\" 목록을 펼쳐 방금 설치한 언어를 선택합니다. 원하면 \"로캘 설정\", \"기본 통화\", \"문서의 기본 언어\"도 같은 방법으로 설정합니다."
+
+#. fGzkD
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"abcdef\n"
+"readmeitem.text"
+msgid "Difficulties starting ${PRODUCTNAME} (e.g. applications hang) as well as problems with the screen display are often caused by the graphics card driver. If these problems occur, please update your graphics card driver or try using the graphics driver delivered with your operating system."
+msgstr "${PRODUCTNAME}을 시작하기 어렵거나(예: 응용 프로그램이 멈춤) 화면 표시에 문제가 있는 경우는 그래픽 카드 드라이버가 원인일 때가 많습니다. 이런 문제가 생기면 그래픽 카드 드라이버를 업데이트하거나 운영 체제와 함께 제공된 그래픽 드라이버를 사용해 보십시오."
+
+#. bbgfk
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"gfh6w1\n"
+"readmeitem.text"
+msgid "Problems When Sending Documents as Emails From ${PRODUCTNAME}"
+msgstr "${PRODUCTNAME}에서 문서를 전자 메일로 보낼 때의 문제"
+
+#. D5sqw
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"pji76w1\n"
+"readmeitem.text"
+msgid "When sending a document via 'File - Send - Email Document' or 'File - Send - Email as PDF' problems might occur (program crashes or hangs). This is due to the Windows system file \"Mapi\" (Messaging Application Programming Interface) which causes problems in some file versions. Unfortunately, the problem cannot be narrowed down to a certain version number. For more information visit <a href=\"https://www.microsoft.com\">https://www.microsoft.com</a> to search the Microsoft Knowledge Base for \"mapi dll\"."
+msgstr "'파일 - 보내기 - 문서를 전자 메일로 보내기' 또는 '파일 - 보내기 - PDF로 전자 메일 보내기'로 문서를 보낼 때 문제(프로그램 충돌 또는 멈춤)가 생길 수 있습니다. 이는 일부 파일 버전에서 문제를 일으키는 Windows 시스템 파일 \"Mapi\"(Messaging Application Programming Interface) 때문입니다. 아쉽게도 문제를 특정 버전 번호로 좁힐 수는 없습니다. 자세한 내용은 <a href=\"https://www.microsoft.com\">https://www.microsoft.com</a>을 방문하여 Microsoft 기술 자료에서 \"mapi dll\"을 검색하십시오."
+
+#. 7NM9Y
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"support1\n"
+"readmeitem.text"
+msgid "The <a href=\"https://www.libreoffice.org/get-help/community-support/\">main support page</a> offers various possibilities for help with ${PRODUCTNAME}. Your question may have already been answered - check the Community Forum at <a href=\"https://ask.libreoffice.org/\">https://ask.libreoffice.org/</a> or search the archives of the 'users@libreoffice.org' mailing list at <a href=\"https://www.libreoffice.org/lists/users/\">https://www.libreoffice.org/lists/users/</a>. Alternatively, you can send in your questions to <a href=\"mailto:users@libreoffice.org\">users@libreoffice.org</a>. If you like to subscribe to the list (to get email responses), send an empty mail to: <a href=\"mailto:users+subscribe@libreoffice.org\">users+subscribe@libreoffice.org</a>."
+msgstr "<a href=\"https://www.libreoffice.org/get-help/community-support/\">기본 지원 페이지</a>에서는 ${PRODUCTNAME}에 대한 다양한 도움 방법을 제공합니다. 질문에 대한 답이 이미 있을 수 있으니 <a href=\"https://ask.libreoffice.org/\">https://ask.libreoffice.org/</a>의 커뮤니티 포럼을 확인하거나 <a href=\"https://www.libreoffice.org/lists/users/\">https://www.libreoffice.org/lists/users/</a>에서 'users@libreoffice.org' 메일링 리스트의 보관 자료를 검색하십시오. 또는 <a href=\"mailto:users@libreoffice.org\">users@libreoffice.org</a>로 질문을 보낼 수 있습니다. 메일링 리스트를 구독하려면(전자 메일로 답변을 받으려면) <a href=\"mailto:users+subscribe@libreoffice.org\">users+subscribe@libreoffice.org</a>로 빈 메일을 보내십시오."
+
+#. MkEhR
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"reportbugs1\n"
+"readmeitem.text"
+msgid "Our system for reporting, tracking and solving bugs is currently Bugzilla, hosted at <a href=\"https://bugs.documentfoundation.org/\">https://bugs.documentfoundation.org/</a>. We encourage all users to feel entitled and welcome to report bugs that may arise on your particular platform. Energetic reporting of bugs is one of the most important contributions that the user community can make to the ongoing development and improvement of ${PRODUCTNAME}."
+msgstr "버그의 보고, 추적, 해결에는 현재 <a href=\"https://bugs.documentfoundation.org/\">https://bugs.documentfoundation.org/</a>에서 운영하는 Bugzilla를 사용합니다. 모든 사용자가 자신의 플랫폼에서 발생하는 버그를 자유롭게 보고해 주시기를 바랍니다. 적극적인 버그 보고는 ${PRODUCTNAME}의 지속적인 개발과 개선에 사용자 커뮤니티가 할 수 있는 가장 중요한 기여 중 하나입니다."

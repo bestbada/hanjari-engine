@@ -1,0 +1,746 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-10-07 13:32+0200\n"
+"PO-Revision-Date: 2025-05-11 19:56+0000\n"
+"Last-Translator: \"DaeHyun Sung(성대현, 成大鉉)\" <sungdh86@gmail.com>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/dbaccessmessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1536591356.000000\n"
+
+#. LgS5s
+#: dbaccess/inc/strings.hrc:51
+msgctxt "RID_STR_NO_REFRESH_AFTERLAST"
+msgid "A row cannot be refreshed when the ResultSet is positioned after the last row."
+msgstr "ResultSet이 마지막 행 뒤에 위치해 있으면 행을 새로 고칠 수 없습니다."
+
+#. hnyJF
+#: dbaccess/inc/strings.hrc:301
+msgctxt "STR_UNEXPECTED_ERROR"
+msgid "An error occurred. The operation could not be performed."
+msgstr "오류가 발생했습니다. 작업을 수행할 수 없습니다."
+
+#. H3cem
+#: dbaccess/inc/strings.hrc:333
+msgctxt "STR_NAME_OF_ODBC_DATASOURCE"
+msgid "Name of the ODBC data source"
+msgstr "ODBC 데이터 원본 이름"
+
+#. JScWd
+#: dbaccess/inc/strings.hrc:335
+msgctxt "STR_MYSQL_DATABASE_NAME"
+msgid "Name of the MySQL/MariaDB database"
+msgstr "MySQL/MariaDB 데이터베이스 이름"
+
+#. DDLwe
+#: dbaccess/inc/strings.hrc:339
+msgctxt "STR_COMMONURL"
+msgid "Enter the DBMS/driver-specific connection string here"
+msgstr "DBMS/드라이버별 연결 문자열을 여기에 입력하십시오"
+
+#. rdZFv
+#: dbaccess/inc/strings.hrc:368
+msgctxt "STR_PAGETITLE_MYSQL"
+msgid "Set up MySQL/MariaDB connection"
+msgstr "MySQL/MariaDB 연결 설정"
+
+#. E3iYi
+#: dbaccess/inc/strings.hrc:369
+msgctxt "STR_PAGETITLE_POSTGRES"
+msgid "Set up PostgreSQL connection"
+msgstr "PostgreSQL 연결 설정"
+
+#. twW6d
+#: dbaccess/inc/strings.hrc:373
+msgctxt "STR_PAGETITLE_MYSQL_NATIVE"
+msgid "Set up MySQL/MariaDB server data"
+msgstr "MySQL/MariaDB 서버 데이터 설정"
+
+#. f5EbK
+#: dbaccess/inc/strings.hrc:376
+msgctxt "STR_MYSQLJDBC_HEADERTEXT"
+msgid "Set up connection to a MySQL/MariaDB database using JDBC"
+msgstr "JDBC를 사용한 MySQL/MariaDB 데이터베이스 연결 설정"
+
+#. tqpeM
+#: dbaccess/inc/strings.hrc:377
+msgctxt "STR_MYSQLJDBC_HELPTEXT"
+msgid ""
+"Please enter the required information to connect to a MySQL/MariaDB database using JDBC. Note that a JDBC driver class must be installed on your system and registered with %PRODUCTNAME.\n"
+"Please contact your system administrator if you are unsure about the following settings."
+msgstr ""
+"JDBC를 사용하여 MySQL/MariaDB 데이터베이스에 연결하는 데 필요한 정보를 입력하십시오. JDBC 드라이버 클래스가 시스템에 설치되어 있고 %PRODUCTNAME에 등록되어 있어야 합니다.\n"
+"다음 설정을 잘 모르겠으면 시스템 관리자에게 문의하십시오."
+
+#. Lrd3G
+#: dbaccess/inc/strings.hrc:378
+msgctxt "STR_MYSQL_DRIVERCLASSTEXT"
+msgid "MySQL/MariaDB JDBC d~river class:"
+msgstr "MySQL/MariaDB JDBC 드라이버 클래스(~R):"
+
+#. CE5Rv
+#: dbaccess/inc/strings.hrc:389
+msgctxt "STR_ODBC_HEADERTEXT"
+msgid "Set up a connection to an ODBC data source"
+msgstr "ODBC 데이터 원본 연결 설정"
+
+#. BELnF
+#: dbaccess/inc/strings.hrc:390
+msgctxt "STR_ODBC_HELPTEXT"
+msgid ""
+"Enter the name of the ODBC data source you want to use.\n"
+"Click 'Browse...' to select an ODBC data source that is already registered in %PRODUCTNAME.\n"
+"Please contact your system administrator if you are unsure about the following settings."
+msgstr ""
+"사용할 ODBC 데이터 원본의 이름을 입력하십시오.\n"
+"'찾아보기...'를 클릭하면 %PRODUCTNAME에 이미 등록된 ODBC 데이터 원본을 선택할 수 있습니다.\n"
+"다음 설정을 잘 모르겠으면 시스템 관리자에게 문의하십시오."
+
+#. SiCBi
+#: dbaccess/inc/strings.hrc:402
+msgctxt "STR_COMMAND_NROWS"
+msgid "%1 row in set"
+msgid_plural "%1 rows in set"
+msgstr[0] "행 %1개"
+
+#. CXpeS
+#: dbaccess/inc/strings.hrc:426
+msgctxt "STR_ADD_USER"
+msgid "Add User"
+msgstr "사용자 추가"
+
+#. YG5iB
+#: dbaccess/inc/strings.hrc:427
+msgctxt "STR_DELETE_USER"
+msgid "Delete User"
+msgstr "사용자 삭제"
+
+#. mDe9f
+#: dbaccess/inc/strings.hrc:428
+msgctxt "STR_CHANGE_PASSWORD"
+msgid "Change Password"
+msgstr "암호 바꾸기"
+
+#. Fsz7D
+#: dbaccess/inc/templwin.hrc:42
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "Title"
+msgstr "제목"
+
+#. zo57j
+#: dbaccess/inc/templwin.hrc:43
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "By"
+msgstr "작성자"
+
+#. Zh8Ni
+#: dbaccess/inc/templwin.hrc:44
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "Date"
+msgstr "날짜"
+
+#. eHFA4
+#: dbaccess/inc/templwin.hrc:45
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "Keywords"
+msgstr "키워드"
+
+#. eYGnQ
+#: dbaccess/inc/templwin.hrc:46
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "Description"
+msgstr "설명"
+
+#. Eg2eG
+#: dbaccess/inc/templwin.hrc:47
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "Type"
+msgstr "유형"
+
+#. hokZy
+#: dbaccess/inc/templwin.hrc:48
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "Modified on"
+msgstr "수정한 날짜"
+
+#. XMEJb
+#: dbaccess/inc/templwin.hrc:49
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "Modified by"
+msgstr "수정한 사람"
+
+#. MWkd5
+#: dbaccess/inc/templwin.hrc:50
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "Printed on"
+msgstr "인쇄한 날짜"
+
+#. BBEEC
+#: dbaccess/inc/templwin.hrc:51
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "Printed by"
+msgstr "인쇄한 사람"
+
+#. VCGe3
+#: dbaccess/inc/templwin.hrc:52
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "Subject"
+msgstr "주제"
+
+#. HVYdE
+#: dbaccess/inc/templwin.hrc:53
+msgctxt "STRARY_SVT_DOCINFO"
+msgid "Size"
+msgstr "크기"
+
+#. rSTnu
+#: dbaccess/uiconfig/ui/collectionviewdialog.ui:190
+msgctxt "collectionviewdialog|columntitle"
+msgid "Folder Name"
+msgstr "폴더 이름"
+
+#. 3haAx
+#: dbaccess/uiconfig/ui/dbwizmysqlintropage.ui:93
+msgctxt "dbwizmysqlintropage|directly"
+msgid "Connect directly (using MariaDB C connector)"
+msgstr "직접 연결(MariaDB C 커넥터 사용)"
+
+#. C9PGh
+#: dbaccess/uiconfig/ui/dbwizmysqlintropage.ui:128
+msgctxt "dbwizmysqlintropage|header"
+msgid "Set Up a Connection to a MySQL/MariaDB Database"
+msgstr "MySQL/MariaDB 데이터베이스 연결 설정"
+
+#. 3cSEi
+#: dbaccess/uiconfig/ui/dbwizmysqlnativepage.ui:35
+msgctxt "dbwizmysqlnativepage|helptext"
+msgid "Please enter the required information to connect to a MySQL/MariaDB database."
+msgstr "MySQL/MariaDB 데이터베이스에 연결하는 데 필요한 정보를 입력하십시오."
+
+#. 4uetU
+#: dbaccess/uiconfig/ui/dbwizmysqlnativepage.ui:70
+msgctxt "dbwizmysqlnativepage|header"
+msgid "Set Up a Connection to a MySQL/MariaDB Database"
+msgstr "MySQL/MariaDB 데이터베이스 연결 설정"
+
+#. 8LX77
+#: dbaccess/uiconfig/ui/directsqldialog.ui:98
+msgctxt "directsqldialog|extended_tip|sql"
+msgid "Enter the SQL administration command that you want to run."
+msgstr "실행할 SQL 관리 명령을 입력합니다."
+
+#. KDRkq
+#: dbaccess/uiconfig/ui/directsqldialog.ui:133
+msgctxt "directsqldialog|directsql"
+msgid "Run SQL command _directly"
+msgstr "SQL 명령 직접 실행(_D)"
+
+#. dAffv
+#: dbaccess/uiconfig/ui/directsqldialog.ui:141
+msgctxt "directsqldialog|extended_tip|directsql"
+msgid "Execute the SQL command directly without escape processing."
+msgstr "이스케이프 처리 없이 SQL 명령을 직접 실행합니다."
+
+#. YAWEY
+#: dbaccess/uiconfig/ui/directsqldialog.ui:161
+msgctxt "directsqldialog|extended_tip|showoutput"
+msgid "Show the result of the SQL SELECT command in the Output box."
+msgstr "SQL SELECT 명령의 결과를 출력 상자에 표시합니다."
+
+#. heWKD
+#: dbaccess/uiconfig/ui/directsqldialog.ui:197
+msgctxt "directsqldialog|extended_tip|sqlhistory"
+msgid "Lists the previously executed SQL commands. To run a command again, click the command, and then click Execute."
+msgstr "이전에 실행한 SQL 명령을 나열합니다. 명령을 다시 실행하려면 명령을 클릭한 다음 실행을 클릭합니다."
+
+#. eDyEA
+#: dbaccess/uiconfig/ui/directsqldialog.ui:259
+msgctxt "directsqldialog|extended_tip|status"
+msgid "Displays the results, including errors, of the SQL command that you ran."
+msgstr "실행한 SQL 명령의 결과를 오류를 포함하여 표시합니다."
+
+#. 25QR4
+#: dbaccess/uiconfig/ui/directsqldialog.ui:303
+msgctxt "directsqldialog|extended_tip|output"
+msgid "Displays the results of the SQL command that you ran."
+msgstr "실행한 SQL 명령의 결과를 표시합니다."
+
+#. YiZrG
+#: dbaccess/uiconfig/ui/fielddescpage.ui:62
+msgctxt "fielddescpage|STR_TAB_FIELD_NAME"
+msgid "Field name"
+msgstr "필드 이름"
+
+#. jYgBz
+#: dbaccess/uiconfig/ui/fielddescpage.ui:88
+msgctxt "fielddescpage|STR_AUTOINCREMENT_VALUE"
+msgid "A_uto-increment statement"
+msgstr "자동 증가 문(_U)"
+
+#. QXHDX
+#: dbaccess/uiconfig/ui/fielddescpage.ui:115
+msgctxt "fielddescpage|STR_DEFAULT_VALUE"
+msgid "_Default value"
+msgstr "기본값(_D)"
+
+#. niTFN
+#: dbaccess/uiconfig/ui/fielddescpage.ui:141
+msgctxt "fielddescpage|STR_DEFAULT_VALUE"
+msgid "Format example"
+msgstr "서식 예"
+
+#. QMeHq
+#: dbaccess/uiconfig/ui/fielddescpage.ui:172
+msgctxt "fielddescpage|STR_BUTTON_FORMAT"
+msgid "_Format Field"
+msgstr "필드 서식(_F)"
+
+#. Ff2B8
+#: dbaccess/uiconfig/ui/fielddescpage.ui:194 dbaccess/uiconfig/ui/fielddescpage.ui:221
+msgctxt "fielddescpage|STR_LENGTH"
+msgid "_Length"
+msgstr "길이(_L)"
+
+#. 5DRu2
+#: dbaccess/uiconfig/ui/fielddescpage.ui:248
+msgctxt "fielddescpage|STR_LENGTH"
+msgid "Decimal _places"
+msgstr "소수 자릿수(_P)"
+
+#. oXywj
+#: dbaccess/uiconfig/ui/fielddescpage.ui:275
+msgctxt "fielddescpage|STR_FIELD_REQUIRED"
+msgid "_Entry required"
+msgstr "입력 필수(_E)"
+
+#. SWgjj
+#: dbaccess/uiconfig/ui/fielddescpage.ui:300
+msgctxt "fielddescpage|STR_FIELD_AUTOINCREMENT"
+msgid "_AutoValue"
+msgstr "자동 값(_A)"
+
+#. xNbpF
+#: dbaccess/uiconfig/ui/fielddescpage.ui:325
+msgctxt "fielddescpage|STR_FIELD_REQUIRED"
+msgid "_Default value"
+msgstr "기본값(_D)"
+
+#. XYtyx
+#: dbaccess/uiconfig/ui/fielddescpage.ui:350
+msgctxt "fielddescpage|STR_NUMERIC_TYPE"
+msgid "_Type"
+msgstr "유형(_T)"
+
+#. Uym6E
+#: dbaccess/uiconfig/ui/fielddescpage.ui:375
+msgctxt "fielddescpage|STR_TAB_FIELD_DATATYPE"
+msgid "Field _type"
+msgstr "필드 유형(_T)"
+
+#. dUE3D
+#: dbaccess/uiconfig/ui/fielddescpanel.ui:46
+msgctxt "designhelpbox|textview-tooltip"
+msgid "Field Properties Help"
+msgstr "필드 속성 도움말"
+
+#. AxE5z
+#: dbaccess/uiconfig/ui/generalpagewizard.ui:77
+msgctxt "generalpagewizard|extended_tip|createDatabase"
+msgid "Select to create a new database."
+msgstr "새 데이터베이스를 만들려면 선택합니다."
+
+#. qBi4U
+#: dbaccess/uiconfig/ui/generalpagewizard.ui:136
+msgctxt "generalpagewizard|extended_tip|openExistingDatabase"
+msgid "Select to open a database file from a list of recently used files or from a file selection dialog."
+msgstr "최근에 사용한 파일 목록이나 파일 선택 대화 상자에서 데이터베이스 파일을 열려면 선택합니다."
+
+#. bxkCC
+#: dbaccess/uiconfig/ui/generalpagewizard.ui:180
+msgctxt "generalpagewizard|extended_tip|docListBox"
+msgid "Select a database file to open from the list of recently used files. Click Finish to open the file immediately and to exit the wizard."
+msgstr "최근에 사용한 파일 목록에서 열 데이터베이스 파일을 선택합니다. 마침을 클릭하면 파일이 바로 열리고 마법사가 종료됩니다."
+
+#. 6A3Fu
+#: dbaccess/uiconfig/ui/generalpagewizard.ui:202
+msgctxt "generalpagewizard|extended_tip|openDatabase"
+msgid "Opens a file selection dialog where you can select a database file. Click Open or OK in the file selection dialog to open the file immediately and to exit the wizard."
+msgstr "데이터베이스 파일을 선택할 수 있는 파일 선택 대화 상자를 엽니다. 파일 선택 대화 상자에서 열기 또는 확인을 클릭하면 파일이 바로 열리고 마법사가 종료됩니다."
+
+#. 8uBqf
+#: dbaccess/uiconfig/ui/generalpagewizard.ui:223
+msgctxt "generalpagewizard|extended_tip|connectDatabase"
+msgid "Select to create a database document for an existing database connection."
+msgstr "기존 데이터베이스 연결에 대한 데이터베이스 문서를 만들려면 선택합니다."
+
+#. AcsUp
+#: dbaccess/uiconfig/ui/generalpagewizard.ui:242
+msgctxt "generalpagewizard|docListLabelDatasourceType"
+msgid "_Database:"
+msgstr "데이터베이스(_D):"
+
+#. CYq28
+#: dbaccess/uiconfig/ui/generalpagewizard.ui:261
+msgctxt "generalpagewizard|extended_tip|datasourceType"
+msgid "Select the database type for the existing database connection."
+msgstr "기존 데이터베이스 연결의 데이터베이스 유형을 선택합니다."
+
+#. emqeD
+#: dbaccess/uiconfig/ui/generalpagewizard.ui:290
+msgctxt "generalpagewizard|noembeddeddbLabel"
+msgid ""
+"It is not possible to create a new database, because neither HSQLDB, nor Firebird is\n"
+"available in this setup."
+msgstr ""
+"이 설치에서는 HSQLDB와 Firebird를 모두 사용할 수 없으므로\n"
+"새 데이터베이스를 만들 수 없습니다."
+
+#. n2DxH
+#: dbaccess/uiconfig/ui/generalpagewizard.ui:305
+msgctxt "generalpagewizard|extended_tip|PageGeneral"
+msgid "The Database Wizard creates a database file that contains information about a database."
+msgstr "데이터베이스 마법사는 데이터베이스에 대한 정보가 담긴 데이터베이스 파일을 만듭니다."
+
+#. LXX9R
+#: dbaccess/uiconfig/ui/ldapconnectionpage.ui:175
+msgctxt "ldapconnectionpage|useSSLCheckbutton"
+msgid "Use _secure connection (TLS/SSL)"
+msgstr "보안 연결(TLS/SSL) 사용(_S)"
+
+#. iAAWx
+#: dbaccess/uiconfig/ui/ldappage.ui:69
+msgctxt "ldappage|useSSLCheckbutton"
+msgid "Use secure connection (TLS/SSL)"
+msgstr "보안 연결(TLS/SSL) 사용"
+
+#. YEXMF
+#: dbaccess/uiconfig/ui/migrwarndlg.ui:61
+msgctxt "migrationwarndialog|link"
+msgid "Click for important information about migration."
+msgstr "마이그레이션에 관한 중요한 정보를 보려면 클릭하십시오."
+
+#. 4E7F9
+#: dbaccess/uiconfig/ui/postgrespage.ui:24
+msgctxt "postgrespage|header"
+msgid "Set up a connection to a PostgreSQL database"
+msgstr "PostgreSQL 데이터베이스 연결 설정"
+
+#. o8BnM
+#: dbaccess/uiconfig/ui/postgrespage.ui:30
+msgctxt "specialpostgrespage|header"
+msgid "Set up connection to a PostgreSQL database"
+msgstr "PostgreSQL 데이터베이스 연결 설정"
+
+#. ux2MJ
+#: dbaccess/uiconfig/ui/postgrespage.ui:45
+msgctxt "postgrespage|helpLabel"
+msgid "Please enter the required information to connect to a PostgreSQL database, either by entering the host name, port number and server, or by entering the connection string."
+msgstr "호스트 이름, 포트 번호, 서버를 입력하거나 연결 문자열을 입력하여 PostgreSQL 데이터베이스에 연결하는 데 필요한 정보를 입력하십시오."
+
+#. cwtYL
+#: dbaccess/uiconfig/ui/postgrespage.ui:52
+msgctxt "specialpostgrespage|helpLabel"
+msgid "Please enter the required information to connect to a PostgreSQL database. Please contact your system administrator if you are unsure about the following settings. "
+msgstr "PostgreSQL 데이터베이스에 연결하는 데 필요한 정보를 입력하십시오. 다음 설정을 잘 모르겠으면 시스템 관리자에게 문의하십시오. "
+
+#. XWvWU
+#: dbaccess/uiconfig/ui/postgrespage.ui:67
+msgctxt "postgrespage|helpSupport"
+msgid "Please contact your system administrator if you are unsure"
+msgstr "잘 모르겠으면 시스템 관리자에게 문의하십시오"
+
+#. EJzdP
+#: dbaccess/uiconfig/ui/postgrespage.ui:89
+msgctxt "specialpostgrespage|dbNameLabel"
+msgid "_Database name:"
+msgstr "데이터베이스 이름(_D):"
+
+#. P2FVr
+#: dbaccess/uiconfig/ui/postgrespage.ui:103
+msgctxt "specialpostgrespage|hostNameLabel"
+msgid "_Server:"
+msgstr "서버(_S):"
+
+#. MgpLR
+#: dbaccess/uiconfig/ui/postgrespage.ui:117
+msgctxt "specialpostgrespage|portNumLabel"
+msgid "_Port number:"
+msgstr "포트 번호(_P):"
+
+#. D6Ey2
+#: dbaccess/uiconfig/ui/postgrespage.ui:136
+msgctxt "postgrespage|extended_tip|dbNameEntry"
+msgid "Enter the name of the database."
+msgstr "데이터베이스 이름을 입력합니다."
+
+#. LC4Q7
+#: dbaccess/uiconfig/ui/postgrespage.ui:154
+msgctxt "postgrespage|extended_tip|hostNameEntry"
+msgid "Enter the server url of the database. "
+msgstr "데이터베이스의 서버 URL을 입력합니다. "
+
+#. DT5z8
+#: dbaccess/uiconfig/ui/postgrespage.ui:179
+msgctxt "postgrespage|extended_tip|portNumEntry"
+msgid "Enter the port number of the DBMS service. Default for PostgreSQL is 5432."
+msgstr "DBMS 서비스의 포트 번호를 입력합니다. PostgreSQL의 기본값은 5432입니다."
+
+#. oa9jC
+#: dbaccess/uiconfig/ui/postgrespage.ui:193
+msgctxt "specialpostgrespage|portNumDefLabel"
+msgid "Default: 5432"
+msgstr "기본값: 5432"
+
+#. 7hasQ
+#: dbaccess/uiconfig/ui/postgrespage.ui:228
+msgctxt "specialpostgrespage|connectionStringLabel"
+msgid "Alternatively, enter the driver-specific connection string here"
+msgstr "또는 드라이버별 연결 문자열을 여기에 입력하십시오"
+
+#. EoCp5
+#: dbaccess/uiconfig/ui/postgrespage.ui:252
+msgctxt "postgrespage|extended_tip|browseurl"
+msgid "Enter the complete connector URL to access the PostGreSQL DBMS service. The connector URL is in the form \"postgresql://myHost:port/MyDatabase\"."
+msgstr "PostGreSQL DBMS 서비스에 접속할 전체 커넥터 URL을 입력합니다. 커넥터 URL은 \"postgresql://myHost:port/MyDatabase\" 형식입니다."
+
+#. eYDCU
+#: dbaccess/uiconfig/ui/queryfilterdialog.ui:135
+msgctxt "queryfilterdialog|extended_tip|field1"
+msgid "Specifies the field names from the current table to set them in the argument."
+msgstr "인수에 설정할 필드 이름을 현재 표에서 지정합니다."
+
+#. 4qhBZ
+#: dbaccess/uiconfig/ui/queryfilterdialog.ui:164
+msgctxt "queryfilterdialog|extended_tip|cond1"
+msgid "Specifies the comparative operators through which the entries in the Field name and Value fields can be linked."
+msgstr "필드 이름 및 값 필드의 항목을 연결할 수 있는 비교 연산자를 지정합니다."
+
+#. y2FAQ
+#: dbaccess/uiconfig/ui/queryfilterdialog.ui:183
+msgctxt "queryfilterdialog|extended_tip|field2"
+msgid "Specifies the field names from the current table to set them in the argument."
+msgstr "인수에 설정할 필드 이름을 현재 표에서 지정합니다."
+
+#. FvUHF
+#: dbaccess/uiconfig/ui/queryfilterdialog.ui:202
+msgctxt "queryfilterdialog|extended_tip|field3"
+msgid "Specifies the field names from the current table to set them in the argument."
+msgstr "인수에 설정할 필드 이름을 현재 표에서 지정합니다."
+
+#. oCJaY
+#: dbaccess/uiconfig/ui/queryfilterdialog.ui:219
+msgctxt "queryfilterdialog|extended_tip|cond2"
+msgid "Specifies the comparative operators through which the entries in the Field name and Value fields can be linked."
+msgstr "필드 이름 및 값 필드의 항목을 연결할 수 있는 비교 연산자를 지정합니다."
+
+#. rY6Pi
+#: dbaccess/uiconfig/ui/queryfilterdialog.ui:236
+msgctxt "queryfilterdialog|extended_tip|cond3"
+msgid "Specifies the comparative operators through which the entries in the Field name and Value fields can be linked."
+msgstr "필드 이름 및 값 필드의 항목을 연결할 수 있는 비교 연산자를 지정합니다."
+
+#. o2BNC
+#: dbaccess/uiconfig/ui/queryfilterdialog.ui:265
+msgctxt "queryfilterdialog|extended_tip|value1"
+msgid "Specifies a value to filter the field."
+msgstr "필드를 필터링할 값을 지정합니다."
+
+#. w42mr
+#: dbaccess/uiconfig/ui/queryfilterdialog.ui:283
+msgctxt "queryfilterdialog|extended_tip|value2"
+msgid "Specifies a value to filter the field."
+msgstr "필드를 필터링할 값을 지정합니다."
+
+#. tB93H
+#: dbaccess/uiconfig/ui/queryfilterdialog.ui:301
+msgctxt "queryfilterdialog|extended_tip|value3"
+msgid "Specifies a value to filter the field."
+msgstr "필드를 필터링할 값을 지정합니다."
+
+#. msKEj
+#: dbaccess/uiconfig/ui/queryfilterdialog.ui:321
+msgctxt "queryfilterdialog|extended_tip|op2"
+msgid "For the following arguments, you can choose between the logical operators AND / OR."
+msgstr "다음 인수에는 논리 연산자 AND / OR 중에서 선택할 수 있습니다."
+
+#. kdWnt
+#: dbaccess/uiconfig/ui/queryfilterdialog.ui:341
+msgctxt "queryfilterdialog|extended_tip|op3"
+msgid "For the following arguments, you can choose between the logical operators AND / OR."
+msgstr "다음 인수에는 논리 연산자 AND / OR 중에서 선택할 수 있습니다."
+
+#. jgttX
+#: dbaccess/uiconfig/ui/querypropertiesdialog.ui:111
+msgctxt "querypropertiesdialog|extended_tip|distinct"
+msgid "Use distinct values in query."
+msgstr "쿼리에서 고유 값을 사용합니다."
+
+#. QAGhF
+#: dbaccess/uiconfig/ui/querypropertiesdialog.ui:132
+msgctxt "querypropertiesdialog|extended_tip|nondistinct"
+msgid "Not use distinct values in query."
+msgstr "쿼리에서 고유 값을 사용하지 않습니다."
+
+#. asbjN
+#: dbaccess/uiconfig/ui/querypropertiesdialog.ui:175
+msgctxt "querypropertiesdialog|extended_tip|limitbox"
+msgid "Adds a Limit to set the maximum number of records to return."
+msgstr "반환할 레코드의 최대 개수를 설정하는 Limit를 추가합니다."
+
+#. GoEm9
+#: dbaccess/uiconfig/ui/querypropertiesdialog.ui:203
+msgctxt "querypropertiesdialog|extended_tip|QueryPropertiesDialog"
+msgid "In the Query Properties dialog you can set two properties of the SQL Query, i.e. whether to return distinct values, and whether to limit the result set."
+msgstr "쿼리 속성 대화 상자에서는 SQL 쿼리의 두 가지 속성, 즉 고유 값 반환 여부와 결과 집합 제한 여부를 설정할 수 있습니다."
+
+#. nDP3A
+#: dbaccess/uiconfig/ui/specialjdbcconnectionpage.ui:24
+msgctxt "specialjdbcconnectionpage|header"
+msgid "Set up connection to a MySQL/MariaDB database using JDBC"
+msgstr "JDBC를 사용한 MySQL/MariaDB 데이터베이스 연결 설정"
+
+#. EVDCG
+#: dbaccess/uiconfig/ui/specialjdbcconnectionpage.ui:44
+msgctxt "specialjdbcconnectionpage|helpLabel"
+msgid "Please enter the required information to connect to a MySQL/MariaDB database using JDBC. Note that a JDBC driver class must be installed on your system and registered with %PRODUCTNAME. Please contact your system administrator if you are unsure about the following settings. "
+msgstr "JDBC를 사용하여 MySQL/MariaDB 데이터베이스에 연결하는 데 필요한 정보를 입력하십시오. JDBC 드라이버 클래스가 시스템에 설치되어 있고 %PRODUCTNAME에 등록되어 있어야 합니다. 다음 설정을 잘 모르겠으면 시스템 관리자에게 문의하십시오. "
+
+#. o9YhU
+#: dbaccess/uiconfig/ui/specialjdbcconnectionpage.ui:203
+msgctxt "specialjdbcconnectionpage|jdbcDriverLabel"
+msgid "MySQL/MariaDB JDBC d_river class:"
+msgstr "MySQL/MariaDB JDBC 드라이버 클래스(_R):"
+
+#. d8pYB
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:32
+msgctxt "specialsettingspage|extended_tip|usesql92"
+msgid "Only allows characters that conform to the SQL92 naming convention in a name in a data source. All other characters are rejected. Each name must begin with a lowercase letter, an uppercase letter, or an underscore ( _ ). The remaining characters can be ASCII letters, numbers, and underscores."
+msgstr "데이터 원본의 이름에 SQL92 명명 규칙에 맞는 문자만 허용합니다. 그 밖의 문자는 모두 거부합니다. 각 이름은 소문자, 대문자 또는 밑줄( _ )로 시작해야 합니다. 나머지 문자는 ASCII 문자, 숫자, 밑줄을 사용할 수 있습니다."
+
+#. tU88G
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:51
+msgctxt "specialsettings|extended_tip|append"
+msgid "Appends the alias to the table name in SELECT statements."
+msgstr "SELECT 문에서 표 이름 뒤에 별칭을 덧붙입니다."
+
+#. GFzLp
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:70
+msgctxt "specialsettingspage|extended_tip|useas"
+msgid "Some databases use the keyword \"AS\" between a name and its alias, while other databases use a whitespace. Enable this option to insert AS before the alias."
+msgstr "일부 데이터베이스는 이름과 별칭 사이에 키워드 \"AS\"를 사용하고, 다른 데이터베이스는 공백을 사용합니다. 별칭 앞에 AS를 삽입하려면 이 옵션을 켭니다."
+
+#. EFF2V
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:89
+msgctxt "specialsettingsoage|extended_tip|useoj"
+msgid "Use escape sequences for outer joins. The syntax for this escape sequence is {oj outer-join}"
+msgstr "외부 조인에 이스케이프 시퀀스를 사용합니다. 이 이스케이프 시퀀스의 구문은 {oj outer-join}입니다"
+
+#. DEPCt
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:108
+msgctxt "specialsettingspage|extended_tip|ignoreprivs"
+msgid "Ignores access privileges that are provided by the database driver."
+msgstr "데이터베이스 드라이버가 제공하는 액세스 권한을 무시합니다."
+
+#. DBRrE
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:127
+msgctxt "specialsettingspage|extended_tip|replaceparams"
+msgid "Replaces named parameters in a data source with a question mark (?)."
+msgstr "데이터 원본의 명명된 매개 변수를 물음표(?)로 바꿉니다."
+
+#. X4qSb
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:146
+msgctxt "specialsettingspage|extended_tip|displayver"
+msgid "Displays the internal version number of the record in the database table."
+msgstr "데이터베이스 테이블에 있는 레코드의 내부 버전 번호를 표시합니다."
+
+#. YG2AT
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:165
+msgctxt "specialsettingspage|extended_tip|usecatalogname"
+msgid "Uses the current data source of the catalog. This option is useful when the ODBC data source is a database server. Do not select this option if the ODBC data source is a dBASE driver."
+msgstr "카탈로그의 현재 데이터 원본을 사용합니다. 이 옵션은 ODBC 데이터 원본이 데이터베이스 서버일 때 유용합니다. ODBC 데이터 원본이 dBASE 드라이버이면 이 옵션을 선택하지 마십시오."
+
+#. PEM2R
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:184
+msgctxt "specialsettingspage|extended_tip|useschemaname"
+msgid "Allows you to use the schema name in SELECT statements."
+msgstr "SELECT 문에서 스키마 이름을 사용할 수 있게 합니다."
+
+#. 2hRPG
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:203
+msgctxt "specialsettingspage|extended_tip|createindex"
+msgid "Creates an index with ASC or DESC statements."
+msgstr "ASC 또는 DESC 문으로 색인을 만듭니다."
+
+#. vjCZB
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:222
+msgctxt "specialsettingspage|extended_tip|eol"
+msgid "Select to use the CR + LF code pair to end every text line (preferred for DOS and Windows operating systems)."
+msgstr "모든 텍스트 줄을 CR + LF 코드 쌍으로 끝내려면 선택합니다(DOS 및 Windows 운영 체제에 권장)."
+
+#. yQkEn
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:241
+msgctxt "specialsettingspage|extended_tip|ignorecurrency"
+msgid "Only for Oracle JDBC connections. When enabled it specifies that no column is treated as a currency field. The field type returned from the database driver is discarded."
+msgstr "Oracle JDBC 연결에만 해당합니다. 이 옵션을 켜면 어떤 열도 통화 필드로 취급하지 않습니다. 데이터베이스 드라이버가 반환한 필드 유형은 무시됩니다."
+
+#. NyABn
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:260
+msgctxt "specialsettingspage|extended_tip|inputchecks"
+msgid "When you enter a new record or update an existing record in a form, and you leave a field empty which is bound to a database column which requires input, then you will see a message complaining about the empty field."
+msgstr "폼에서 새 레코드를 입력하거나 기존 레코드를 업데이트할 때 입력이 필요한 데이터베이스 열에 연결된 필드를 비워 두면, 필드가 비어 있다는 메시지가 표시됩니다."
+
+#. Lp8bE
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:279
+msgctxt "specialsettingspage|extended_tip|useodbcliterals"
+msgid "Use date/time literals that conform to ODBC standard."
+msgstr "ODBC 표준에 맞는 날짜/시간 리터럴을 사용합니다."
+
+#. SARQc
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:298
+msgctxt "specialsettingspage|extended_tip|primarykeys"
+msgid "Enable to overrule Base's heuristics used to detect whether the database supports primary keys."
+msgstr "데이터베이스의 기본 키 지원 여부를 감지하는 데 사용하는 Base의 추정 방식을 무시하려면 켭니다."
+
+#. xAeze
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:317
+msgctxt "specialsettingspage|extended_tip|resulttype"
+msgid "Use the database driver different scroll capabilities of a result set."
+msgstr "결과 집합에 데이터베이스 드라이버의 다른 스크롤 기능을 사용합니다."
+
+#. FxEbE
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:359
+msgctxt "specialsettingspage|extended_tip|comparison"
+msgid "Select the type of Boolean comparison that you want to use."
+msgstr "사용할 부울 비교 유형을 선택합니다."
+
+#. N2emg
+#: dbaccess/uiconfig/ui/specialsettingspage.ui:391
+msgctxt "specialsettingspage|extended_tip|rows"
+msgid "Select the number of rows to let the driver detect the data type."
+msgstr "드라이버가 데이터 유형을 감지하는 데 사용할 행 수를 선택합니다."
+
+#. YWLXP
+#: dbaccess/uiconfig/ui/taskwindow.ui:109
+msgctxt "taskwindow|STR_DESCRIPTION"
+msgid "Description"
+msgstr "설명"
+
+#. DF5YC
+#: dbaccess/uiconfig/ui/useradminpage.ui:70
+msgctxt "templatedlg|action_menu|label"
+msgid "_Manage"
+msgstr "관리(_M)"
+
+#. 6ZS8N
+#: dbaccess/uiconfig/ui/userdetailspage.ui:203
+msgctxt "userdetailspage|charsetheader"
+msgid "Data Conversion"
+msgstr "데이터 변환"

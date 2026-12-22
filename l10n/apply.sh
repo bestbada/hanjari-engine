@@ -17,8 +17,11 @@ if [ ! -f "$CO/engine/translations/README" ]; then
 fi
 # configure는 README 유무로 번역 저장소를 판단한다
 test -f "$CO/engine/translations/README" || { echo "engine/translations/README 없음: ko가 빌드에서 빠진다" >&2; exit 1; }
-UI=officecfg/registry/data/org/openoffice/Office/UI.po
-python3 "$HERE/merge.py" "$HERE/ko/engine/UI.po" "$CO/engine/translations/source/ko/$UI"
+# 엔진: ko/engine/ 아래 파일은 source/ko/ 아래 같은 경로의 po에 합친다(우리가 채우거나 용어를 바꾼 항목만 들어 있다)
+(cd "$HERE/ko/engine" && find . -name '*.po' | sort) | while read -r rel; do
+  t="$CO/engine/translations/source/ko/${rel#./}"
+  if [ -f "$t" ]; then python3 "$HERE/merge.py" "$HERE/ko/engine/$rel" "$t"; else echo "상류에 없음(건너뜀): $rel" >&2; fi
+done
 for f in ui help descriptions; do
   python3 "$HERE/merge.py" "$HERE/ko/browser/$f-ko.po" "$CO/browser/po/$f-ko.po"
 done

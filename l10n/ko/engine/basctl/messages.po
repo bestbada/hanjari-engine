@@ -1,0 +1,832 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-11-24 12:45+0100\n"
+"PO-Revision-Date: 2025-03-04 14:02+0000\n"
+"Last-Translator: Sungjoon Moon <sumoon@seoulsaram.org>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/basctlmessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1558538491.000000\n"
+
+#. SKVhK
+#: basctl/inc/strings.hrc:87
+msgctxt "RID_STR_MACRO_FROM"
+msgid "Macro From"
+msgstr "매크로 원본"
+
+#. fRFkA
+#: basctl/inc/strings.hrc:88
+msgctxt "RID_STR_SAVE_MACRO_IN"
+msgid "Save Macro In"
+msgstr "매크로 저장 위치"
+
+#. pkAvQ
+#: basctl/inc/strings.hrc:94
+msgctxt "RID_STR_DLGIMP_CLASH_TEXT"
+msgid ""
+"The library already contains a dialog with the name:\n"
+"\n"
+"$(ARG1)\n"
+"\n"
+"Choose “Rename” to give the imported dialog a new automatic name, or “Replace” to overwrite the existing dialog completely.\n"
+" "
+msgstr ""
+"라이브러리에 이미 다음 이름의 대화 상자가 있습니다.\n"
+"\n"
+"$(ARG1)\n"
+"\n"
+"가져오는 대화 상자에 새 이름을 자동으로 붙이려면 “이름 바꾸기”를, 기존 대화 상자를 완전히 덮어쓰려면 “바꾸기”를 선택합니다.\n"
+" "
+
+#. DFDEv
+#: basctl/inc/strings.hrc:105
+msgctxt "RID_STR_OBJECT_BROWSER"
+msgid "Object Browser"
+msgstr "개체 탐색기"
+
+#. fpn5Z
+#: basctl/inc/strings.hrc:106
+msgctxt "RID_STR_OB_DOCS_ERROR_TITLE"
+msgid "Documentation Error"
+msgstr "설명서 오류"
+
+#. kEYQ2
+#: basctl/inc/strings.hrc:107
+msgctxt "RID_STR_OB_BROWSER_LAUNCH_FAILED"
+msgid "Could not open the documentation in an external web browser."
+msgstr "외부 웹 브라우저에서 설명서를 열 수 없습니다."
+
+#. NaMEU
+#: basctl/inc/strings.hrc:108
+msgctxt "RID_STR_OB_GROUP_PROPERTIES"
+msgid "Properties"
+msgstr "속성"
+
+#. Ra8qj
+#: basctl/inc/strings.hrc:109
+msgctxt "RID_STR_OB_GROUP_METHODS"
+msgid "Methods"
+msgstr "메서드"
+
+#. Je3Pf
+#: basctl/inc/strings.hrc:110
+msgctxt "RID_STR_OB_GROUP_FIELDS"
+msgid "Fields"
+msgstr "필드"
+
+#. jCCbm
+#: basctl/inc/strings.hrc:111
+msgctxt "RID_STR_OB_GROUP_MEMBERS"
+msgid "Members"
+msgstr "멤버"
+
+#. iR8tk
+#: basctl/inc/strings.hrc:112
+msgctxt "RID_STR_OB_GROUP_PROCEDURES"
+msgid "Procedures"
+msgstr "프로시저"
+
+#. zVZAq
+#: basctl/inc/strings.hrc:113
+msgctxt "RID_STR_OB_SCOPE_ALL"
+msgid "All Libraries"
+msgstr "모든 라이브러리"
+
+#. hgKH6
+#: basctl/inc/strings.hrc:114
+msgctxt "RID_STR_OB_SCOPE_CURRENT"
+msgid "Current Document"
+msgstr "현재 문서"
+
+#. Jehg7
+#: basctl/inc/strings.hrc:115
+msgctxt "RID_STR_OB_GROUP_FUNCTIONS"
+msgid "Functions"
+msgstr "함수"
+
+#. asghU
+#: basctl/inc/strings.hrc:116
+msgctxt "RID_STR_OB_GROUP_OTHER"
+msgid "Other"
+msgstr "기타"
+
+#. Z38Ha
+#: basctl/inc/strings.hrc:117
+msgctxt "RID_STR_OB_NO_DOCUMENTATION"
+msgid "No documentation link is available for the selected item."
+msgstr "선택한 항목에 대한 설명서 링크가 없습니다."
+
+#. QHmMr
+#: basctl/inc/strings.hrc:118
+msgctxt "RID_STR_OB_SEARCH_PLACEHOLDER"
+msgid "Search objects and members..."
+msgstr "개체 및 멤버 검색..."
+
+#. 7ksFF
+#: basctl/inc/strings.hrc:119
+msgctxt "RID_STR_OB_BACK_BUTTON"
+msgid "Back"
+msgstr "뒤로"
+
+#. 8sApQ
+#: basctl/inc/strings.hrc:120
+msgctxt "RID_STR_OB_FORWARD_BUTTON"
+msgid "Forward"
+msgstr "앞으로"
+
+#. 6eZnt
+#. For Details Pane Formatting and Symbol Types
+#: basctl/inc/strings.hrc:122
+msgctxt "RID_STR_OB_AS"
+msgid " As "
+msgstr " As "
+
+#. UWrzC
+#: basctl/inc/strings.hrc:123
+msgctxt "RID_STR_OB_OPTIONAL"
+msgid "Optional"
+msgstr "선택 사항"
+
+#. zAhKT
+#: basctl/inc/strings.hrc:124
+msgctxt "RID_STR_OB_BYREF"
+msgid "ByRef"
+msgstr "ByRef"
+
+#. 2iVpg
+#: basctl/inc/strings.hrc:125
+msgctxt "RID_STR_OB_OUT_PARAM"
+msgid "[out]"
+msgstr "[out]"
+
+#. upx7A
+#: basctl/inc/strings.hrc:126
+msgctxt "RID_STR_OB_INOUT_PARAM"
+msgid "[inout]"
+msgstr "[inout]"
+
+#. VQKXh
+#: basctl/inc/strings.hrc:127
+msgctxt "RID_STR_OB_ACCESS"
+msgid "Access: "
+msgstr "액세스: "
+
+#. LD7oB
+#: basctl/inc/strings.hrc:128
+msgctxt "RID_STR_OB_RETURNS"
+msgid "Returns: "
+msgstr "반환: "
+
+#. RWVR7
+#: basctl/inc/strings.hrc:129
+msgctxt "RID_STR_OB_TYPE"
+msgid "Type: "
+msgstr "유형: "
+
+#. CSjgL
+#: basctl/inc/strings.hrc:130
+msgctxt "RID_STR_OB_PARAMETERS"
+msgid ""
+"\n"
+"Parameters:\n"
+msgstr ""
+"\n"
+"매개 변수:\n"
+
+#. qj5A2
+#: basctl/inc/strings.hrc:131
+msgctxt "RID_STR_OB_LOCATION_HEADER"
+msgid ""
+"\n"
+"Location\n"
+msgstr ""
+"\n"
+"위치\n"
+
+#. Gi5hT
+#: basctl/inc/strings.hrc:132
+msgctxt "RID_STR_OB_MEMBER_OF"
+msgid "Member of: "
+msgstr "소속: "
+
+#. BSAYz
+#: basctl/inc/strings.hrc:133
+msgctxt "RID_STR_OB_LIBRARY"
+msgid "Library: "
+msgstr "라이브러리: "
+
+#. e4E7b
+#: basctl/inc/strings.hrc:134
+msgctxt "RID_STR_OB_DOCUMENT"
+msgid "Document: "
+msgstr "문서: "
+
+#. UE4Bg
+#: basctl/inc/strings.hrc:135
+msgctxt "RID_STR_OB_LINE"
+msgid "Line: "
+msgstr "줄: "
+
+#. jKzGE
+#: basctl/inc/strings.hrc:136
+msgctxt "RID_STR_OB_FULLNAME_HEADER"
+msgid ""
+"\n"
+"Full Name\n"
+msgstr ""
+"\n"
+"전체 이름\n"
+
+#. p7frC
+#: basctl/inc/strings.hrc:137
+msgctxt "RID_STR_OB_CONTENTS_HEADER"
+msgid "Contents\n"
+msgstr "내용\n"
+
+#. 6FCjd
+#: basctl/inc/strings.hrc:138
+msgctxt "RID_STR_OB_TOTAL_MEMBERS"
+msgid "Total members: "
+msgstr "전체 멤버 수: "
+
+#. XcrPC
+#: basctl/inc/strings.hrc:139
+msgctxt "RID_STR_OB_CONTAINS_ITEMS"
+msgid "Contains %1 items"
+msgstr "항목 %1개 포함"
+
+#. bzmSw
+#. For Access Modifiers
+#: basctl/inc/strings.hrc:141
+msgctxt "RID_STR_OB_ACCESS_PUBLIC"
+msgid "Public"
+msgstr "Public"
+
+#. LHYrs
+#: basctl/inc/strings.hrc:142
+msgctxt "RID_STR_OB_ACCESS_PRIVATE"
+msgid "Private"
+msgstr "Private"
+
+#. kxyiA
+#. For Status Bar
+#: basctl/inc/strings.hrc:144
+msgctxt "RID_STR_OB_MEMBERS_COUNT"
+msgid "%1 members"
+msgstr "멤버 %1개"
+
+#. YU3ph
+#: basctl/inc/strings.hrc:145
+msgctxt "RID_STR_OB_ITEMS_COUNT"
+msgid "%1 items"
+msgstr "항목 %1개"
+
+#. JEfJC
+#: basctl/inc/strings.hrc:146
+msgctxt "RID_STR_OB_READY"
+msgid "Ready"
+msgstr "준비"
+
+#. KFa6C
+#: basctl/inc/strings.hrc:147
+msgctxt "RID_STR_OB_READY_LOADED"
+msgid "✅ Ready (loaded in %1s)"
+msgstr "✅ 준비 (%1초 만에 로드됨)"
+
+#. SCm54
+#. For Symbol Type Names
+#: basctl/inc/strings.hrc:149
+msgctxt "RID_STR_OB_TYPE_UNO_APIS_ROOT"
+msgid "UNO APIs Root"
+msgstr "UNO API 루트"
+
+#. wU83g
+#: basctl/inc/strings.hrc:150
+msgctxt "RID_STR_OB_TYPE_APP_LIBS"
+msgid "Application Libraries"
+msgstr "응용 프로그램 라이브러리"
+
+#. 92R7e
+#: basctl/inc/strings.hrc:151
+msgctxt "RID_STR_OB_TYPE_DOC_LIBS"
+msgid "Document Libraries"
+msgstr "문서 라이브러리"
+
+#. LBHCA
+#: basctl/inc/strings.hrc:152
+msgctxt "RID_STR_OB_TYPE_LIBRARY"
+msgid "Library"
+msgstr "라이브러리"
+
+#. yCWju
+#: basctl/inc/strings.hrc:153
+msgctxt "RID_STR_OB_TYPE_MODULE"
+msgid "Module"
+msgstr "모듈"
+
+#. 4LHq8
+#: basctl/inc/strings.hrc:154
+msgctxt "RID_STR_OB_TYPE_CLASS_MODULE"
+msgid "Class Module"
+msgstr "클래스 모듈"
+
+#. VSNXc
+#: basctl/inc/strings.hrc:155
+msgctxt "RID_STR_OB_TYPE_NAMESPACE"
+msgid "Namespace"
+msgstr "네임스페이스"
+
+#. s5Pdz
+#: basctl/inc/strings.hrc:156
+msgctxt "RID_STR_OB_TYPE_INTERFACE"
+msgid "Interface"
+msgstr "인터페이스"
+
+#. JbKw6
+#: basctl/inc/strings.hrc:157
+msgctxt "RID_STR_OB_TYPE_SERVICE"
+msgid "Service"
+msgstr "서비스"
+
+#. f3BvH
+#: basctl/inc/strings.hrc:158
+msgctxt "RID_STR_OB_TYPE_STRUCT"
+msgid "Struct"
+msgstr "구조체"
+
+#. 4EuF6
+#: basctl/inc/strings.hrc:159
+msgctxt "RID_STR_OB_TYPE_ENUM"
+msgid "Enumeration"
+msgstr "열거형"
+
+#. CRfZM
+#: basctl/inc/strings.hrc:160
+msgctxt "RID_STR_OB_TYPE_CONSTANTS"
+msgid "Constants"
+msgstr "상수"
+
+#. wtyEh
+#: basctl/inc/strings.hrc:161
+msgctxt "RID_STR_OB_TYPE_EXCEPTION"
+msgid "Exception"
+msgstr "예외"
+
+#. B89gJ
+#: basctl/inc/strings.hrc:162
+msgctxt "RID_STR_OB_TYPE_TYPEDEF"
+msgid "Typedef"
+msgstr "Typedef"
+
+#. QinVc
+#: basctl/inc/strings.hrc:163
+msgctxt "RID_STR_OB_TYPE_METHOD"
+msgid "Method"
+msgstr "메서드"
+
+#. U8NNn
+#: basctl/inc/strings.hrc:164
+msgctxt "RID_STR_OB_TYPE_PROPERTY"
+msgid "Property"
+msgstr "속성"
+
+#. PUVBF
+#: basctl/inc/strings.hrc:165
+msgctxt "RID_STR_OB_TYPE_FIELD"
+msgid "Field"
+msgstr "필드"
+
+#. ENKXj
+#: basctl/inc/strings.hrc:166
+msgctxt "RID_STR_OB_TYPE_SUB"
+msgid "Subroutine"
+msgstr "서브루틴"
+
+#. f4mbZ
+#: basctl/inc/strings.hrc:167
+msgctxt "RID_STR_OB_TYPE_FUNCTION"
+msgid "Function"
+msgstr "함수"
+
+#. K87C4
+#: basctl/inc/strings.hrc:168
+msgctxt "RID_STR_OB_TYPE_ENUM_MEMBER"
+msgid "Enum Member"
+msgstr "열거형 멤버"
+
+#. KDkpw
+#: basctl/inc/strings.hrc:169
+msgctxt "RID_STR_OB_TYPE_ITEM"
+msgid "Item"
+msgstr "항목"
+
+#. N7AFg
+#: basctl/inc/strings.hrc:180
+msgctxt "RID_STR_READONLY"
+msgid "Read-only"
+msgstr "읽기 전용"
+
+#. GJEts
+#: basctl/inc/strings.hrc:181
+msgctxt "RID_STR_READONLY_WARNING"
+msgid "This module is read-only and cannot be edited."
+msgstr "이 모듈은 읽기 전용이므로 편집할 수 없습니다."
+
+#. omG33
+#: basctl/inc/strings.hrc:182
+msgctxt "RID_STR_READONLY_WARNING"
+msgid "This dialog is read-only and cannot be edited."
+msgstr "이 대화 상자는 읽기 전용이므로 편집할 수 없습니다."
+
+#. 56TVo
+#: basctl/inc/strings.hrc:183
+msgctxt "RID_LINE_STATUS_CONTROL"
+msgid "Current line and character. Click to open 'Go to Line' dialog."
+msgstr "현재 줄과 문자 위치입니다. 클릭하면 '줄로 이동' 대화 상자가 열립니다."
+
+#. KCUDA
+#: basctl/inc/strings.hrc:184
+msgctxt "RID_VARIABLE_TOO_LARGE_TO_DISPLAY"
+msgid "Variable too large to display in debugger"
+msgstr "변수가 너무 커서 디버거에 표시할 수 없습니다"
+
+#. ErHVd
+#. Color scheme names
+#: basctl/inc/strings.hrc:187
+msgctxt "RID_STR_COLORSCHEME_DEFAULT"
+msgid "Default"
+msgstr "기본"
+
+#. q4Gvv
+#: basctl/inc/strings.hrc:188
+msgctxt "RID_STR_COLORSCHEME_LIGHT"
+msgid "%PRODUCTNAME Light"
+msgstr "%PRODUCTNAME 밝게"
+
+#. eFZzs
+#: basctl/inc/strings.hrc:189
+msgctxt "RID_STR_COLORSCHEME_DARK"
+msgid "%PRODUCTNAME Dark"
+msgstr "%PRODUCTNAME 어둡게"
+
+#. KdGGY
+#: basctl/inc/strings.hrc:190
+msgctxt "RID_STR_COLORSCHEME_BREEZE_LIGHT"
+msgid "Breeze Light"
+msgstr "Breeze 밝게"
+
+#. 6BvWp
+#: basctl/inc/strings.hrc:191
+msgctxt "RID_STR_COLORSCHEME_BREEZE_DARK"
+msgid "Breeze Dark"
+msgstr "Breeze 어둡게"
+
+#. gDC7e
+#: basctl/inc/strings.hrc:192
+msgctxt "RID_STR_COLORSCHEME_SOLARIZED_DARK"
+msgid "Solarized Dark"
+msgstr "Solarized 어둡게"
+
+#. xE2PU
+#: basctl/inc/strings.hrc:193
+msgctxt "RID_STR_COLORSCHEME_SOLARIZED_LIGHT"
+msgid "Solarized Light"
+msgstr "Solarized 밝게"
+
+#. PuxWj
+#: basctl/uiconfig/basicide/ui/basicmacrodialog.ui:26
+msgctxt "basicmacrodialog|BasicMacroDialog"
+msgid "BASIC Macros"
+msgstr "BASIC 매크로"
+
+#. gokwe
+#: basctl/uiconfig/basicide/ui/basicmacrodialog.ui:52
+msgctxt "basicmacrodialog|extended_tip|ok"
+msgid "Runs or saves the current macro."
+msgstr "현재 매크로를 실행하거나 저장합니다."
+
+#. AjFTi
+#: basctl/uiconfig/basicide/ui/basicmacrodialog.ui:269
+msgctxt "basicmacrodialog|extended_tip|macronameedit"
+msgid "Displays the name of the selected macro. To create or to change the name of a macro, enter a name here."
+msgstr "선택한 매크로의 이름을 표시합니다. 매크로를 만들거나 이름을 바꾸려면 여기에 이름을 입력합니다."
+
+#. zrPXg
+#: basctl/uiconfig/basicide/ui/basicmacrodialog.ui:326
+msgctxt "basicmacrodialog|extended_tip|edit"
+msgid "Starts the Basic editor and opens the selected macro or dialog for editing."
+msgstr "Basic 편집기를 시작하고 선택한 매크로나 대화 상자를 편집할 수 있도록 엽니다."
+
+#. Mxvv8
+#: basctl/uiconfig/basicide/ui/basicmacrodialog.ui:345
+msgctxt "basicmacrodialog|extended_tip|delete"
+msgid "Creates a new macro, creates a new module or deletes the selected macro or selected module."
+msgstr "새 매크로나 새 모듈을 만들거나, 선택한 매크로 또는 모듈을 삭제합니다."
+
+#. E5rdD
+#: basctl/uiconfig/basicide/ui/basicmacrodialog.ui:402
+msgctxt "basicmacrodialog|extended_tip|newlibrary"
+msgid "Saves the recorded macro in a new library."
+msgstr "기록한 매크로를 새 라이브러리에 저장합니다."
+
+#. BrAwG
+#: basctl/uiconfig/basicide/ui/basicmacrodialog.ui:421
+msgctxt "basicmacrodialog|extended_tip|newmodule"
+msgid "Saves the recorded macro in a new module."
+msgstr "기록한 매크로를 새 모듈에 저장합니다."
+
+#. nFYGC
+#: basctl/uiconfig/basicide/ui/colorscheme.ui:16
+msgctxt "colorscheme|ColorSchemeDialog"
+msgid "Color Scheme"
+msgstr "색 구성표"
+
+#. Znw4K
+#: basctl/uiconfig/basicide/ui/colorscheme.ui:95
+msgctxt "colorscheme|opt_appcolors"
+msgid "Use Application Colors"
+msgstr "응용 프로그램 색 사용"
+
+#. F3QuC
+#: basctl/uiconfig/basicide/ui/colorscheme.ui:110
+msgctxt "colorscheme|opt_usescheme"
+msgid "Choose Color Scheme"
+msgstr "색 구성표 선택"
+
+#. CovmZ
+#: basctl/uiconfig/basicide/ui/colorscheme.ui:131
+msgctxt "colorscheme|lb_title"
+msgid "Basic IDE Color Options"
+msgstr "Basic IDE 색 옵션"
+
+#. oLXRN
+#: basctl/uiconfig/basicide/ui/colorscheme.ui:198
+msgctxt "colorscheme|lb_schemes"
+msgid "Color Schemes"
+msgstr "색 구성표"
+
+#. XAJ3E
+#: basctl/uiconfig/basicide/ui/dialogpage.ui:128
+msgctxt "dialogpage|extended_tip|edit"
+msgid "Opens the Basic editor so that you can modify the selected library."
+msgstr "선택한 라이브러리를 수정할 수 있도록 Basic 편집기를 엽니다."
+
+#. hfkr2
+#: basctl/uiconfig/basicide/ui/dialogpage.ui:147
+msgctxt "dialogpage|extended_tip|newmodule"
+msgid "Opens the editor and creates a new module."
+msgstr "편집기를 열고 새 모듈을 만듭니다."
+
+#. FeCu5
+#: basctl/uiconfig/basicide/ui/dialogpage.ui:202
+msgctxt "dialogpage|extended_tip|password"
+msgid "Assigns or edits the password for the selected library."
+msgstr "선택한 라이브러리의 암호를 지정하거나 편집합니다."
+
+#. JAYC9
+#: basctl/uiconfig/basicide/ui/dialogpage.ui:221
+msgctxt "dialogpage|extended_tip|import"
+msgid "Locate the Basic library that you want to add to the current list, and then click Open."
+msgstr "현재 목록에 추가할 Basic 라이브러리를 찾은 다음 [열기]를 클릭합니다."
+
+#. weDhB
+#: basctl/uiconfig/basicide/ui/dialogpage.ui:259
+msgctxt "dialogpage|extended_tip|DialogPage"
+msgid "Lists the existing modules or dialogs."
+msgstr "기존 모듈 또는 대화 상자 목록을 표시합니다."
+
+#. mAxtP
+#: basctl/uiconfig/basicide/ui/gotolinedialog.ui:98
+msgctxt "gotolinedialog|line_count"
+msgid "of $1"
+msgstr "/ $1"
+
+#. iHJcm
+#: basctl/uiconfig/basicide/ui/importlibdialog.ui:122
+msgctxt "importlibdialog|extended_tip|ref"
+msgid "Adds the selected library as a read-only file. The library is reloaded each time you start the office suite."
+msgstr "선택한 라이브러리를 읽기 전용 파일로 추가합니다. 라이브러리는 오피스 제품군을 시작할 때마다 다시 로드됩니다."
+
+#. JAxWt
+#: basctl/uiconfig/basicide/ui/libpage.ui:61
+msgctxt "libpage|extended_tip|location"
+msgid "Select the application or the document containing the macro libraries that you want to organize."
+msgstr "관리할 매크로 라이브러리가 들어 있는 응용 프로그램이나 문서를 선택합니다."
+
+#. fFyuF
+#: basctl/uiconfig/basicide/ui/libpage.ui:124
+msgctxt "libpage|treeviewcolumn1"
+msgid "Name"
+msgstr "이름"
+
+#. aA3m7
+#: basctl/uiconfig/basicide/ui/libpage.ui:144
+msgctxt "libpage|treeviewcolumn2"
+msgid "Location"
+msgstr "위치"
+
+#. EjFxw
+#: basctl/uiconfig/basicide/ui/libpage.ui:188
+msgctxt "libpage|extended_tip|edit"
+msgid "Opens the Basic editor so that you can modify the selected library."
+msgstr "선택한 라이브러리를 수정할 수 있도록 Basic 편집기를 엽니다."
+
+#. m79WV
+#: basctl/uiconfig/basicide/ui/libpage.ui:207
+msgctxt "libpage|extended_tip|password"
+msgid "Assigns or edits the password for the selected library."
+msgstr "선택한 라이브러리의 암호를 지정하거나 편집합니다."
+
+#. hSWdE
+#: basctl/uiconfig/basicide/ui/libpage.ui:246
+msgctxt "libpage|extended_tip|import"
+msgid "Locate the Basic library that you want to add to the current list, and then click Open."
+msgstr "현재 목록에 추가할 Basic 라이브러리를 찾은 다음 [열기]를 클릭합니다."
+
+#. dfZKj
+#: basctl/uiconfig/basicide/ui/libpage.ui:307
+msgctxt "libpage|extended_tip|LibPage"
+msgid "Select the application or the document containing the macro libraries that you want to organize."
+msgstr "관리할 매크로 라이브러리가 들어 있는 응용 프로그램이나 문서를 선택합니다."
+
+#. RVBS5
+#: basctl/uiconfig/basicide/ui/managebreakpoints.ui:245
+msgctxt "managebreakpoints|extended_tip|pass"
+msgid "Specify the number of loops to perform before the breakpoint takes effect."
+msgstr "중단점이 작동하기 전에 수행할 반복 횟수를 지정합니다."
+
+#. fpUvr
+#: basctl/uiconfig/basicide/ui/modulepage.ui:95
+msgctxt "modulepage|extended_tip|library"
+msgid "Lists the existing macro libraries for the current application and any open documents."
+msgstr "현재 응용 프로그램과 열려 있는 문서의 기존 매크로 라이브러리 목록을 표시합니다."
+
+#. C4ns2
+#: basctl/uiconfig/basicide/ui/modulepage.ui:128
+msgctxt "modulepage|extended_tip|edit"
+msgid "Opens the Basic editor so that you can modify the selected library."
+msgstr "선택한 라이브러리를 수정할 수 있도록 Basic 편집기를 엽니다."
+
+#. SGQMi
+#: basctl/uiconfig/basicide/ui/modulepage.ui:147
+msgctxt "modulepage|extended_tip|newmodule"
+msgid "Opens the editor and creates a new module."
+msgstr "편집기를 열고 새 모듈을 만듭니다."
+
+#. AvaAy
+#: basctl/uiconfig/basicide/ui/modulepage.ui:167
+msgctxt "modulepage|extended_tip|newdialog"
+msgid "Lets you manage the macro libraries."
+msgstr "매크로 라이브러리를 관리할 수 있습니다."
+
+#. LeigB
+#: basctl/uiconfig/basicide/ui/modulepage.ui:187
+msgctxt "modulepage|extended_tip|delete"
+msgid "Creates a new macro, or deletes the selected macro."
+msgstr "새 매크로를 만들거나 선택한 매크로를 삭제합니다."
+
+#. apZrB
+#: basctl/uiconfig/basicide/ui/modulepage.ui:207
+msgctxt "modulepage|extended_tip|password"
+msgid "Assigns or edits the password for the selected library."
+msgstr "선택한 라이브러리의 암호를 지정하거나 편집합니다."
+
+#. PEoED
+#: basctl/uiconfig/basicide/ui/modulepage.ui:226
+msgctxt "modulepage|extended_tip|import"
+msgid "Locate the Basic library that you want to add to the current list, and then click Open."
+msgstr "현재 목록에 추가할 Basic 라이브러리를 찾은 다음 [열기]를 클릭합니다."
+
+#. 9Z2WP
+#: basctl/uiconfig/basicide/ui/modulepage.ui:264
+msgctxt "modulepage|extended_tip|ModulePage"
+msgid "Lists the existing modules or dialogs."
+msgstr "기존 모듈 또는 대화 상자 목록을 표시합니다."
+
+#. rCNTN
+#: basctl/uiconfig/basicide/ui/newlibdialog.ui:32
+msgctxt "newlibdialog|extended_tip|ok"
+msgid "Runs or saves the current macro."
+msgstr "현재 매크로를 실행하거나 저장합니다."
+
+#. FWXXE
+#: basctl/uiconfig/basicide/ui/newlibdialog.ui:133
+msgctxt "newlibdialog|extended_tip|NewLibDialog"
+msgid "Enter a name for the new library or module."
+msgstr "새 라이브러리 또는 모듈의 이름을 입력합니다."
+
+#. QWu67
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:61
+msgctxt "objectbrowser|FilterBox"
+msgid "Search objects and members..."
+msgstr "개체 및 멤버 검색..."
+
+#. hhVb5
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:75
+msgctxt "objectbrowser|ClearSearchButton"
+msgid "Clear Search"
+msgstr "검색 지우기"
+
+#. 4CvyZ
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:78
+msgctxt "objectbrowser|extended_tip|ClearSearchButton"
+msgid "Clears the existing search."
+msgstr "현재 검색을 지웁니다."
+
+#. cFZCZ
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:108
+msgctxt "objectbrowser|ScopeSelectorLabel"
+msgid "Scope:"
+msgstr "범위:"
+
+#. TD2BL
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:152
+msgctxt "objectbrowser|BackButtonTip"
+msgid "Back in Navigation History"
+msgstr "탐색 기록에서 뒤로"
+
+#. pKeQm
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:157
+msgctxt "objectbrowser|extended_tip|BackButton"
+msgid "Go to the previous entry in navigation history."
+msgstr "탐색 기록의 이전 항목으로 이동합니다."
+
+#. 5TH27
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:173
+msgctxt "objectbrowser|ForwardButtonTip"
+msgid "Forward in Navigation History"
+msgstr "탐색 기록에서 앞으로"
+
+#. SnW5G
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:177
+msgctxt "objectbrowser|extended_tip|ForwardButton"
+msgid "Go to the next entry in navigation history."
+msgstr "탐색 기록의 다음 항목으로 이동합니다."
+
+#. fAtob
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:225
+msgctxt "objectbrowser|LeftPaneLabel"
+msgid "Objects"
+msgstr "개체"
+
+#. Nnkr8
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:256
+msgctxt "ObjectBrowserPanel"
+msgid "Objects"
+msgstr "개체"
+
+#. PCBw5
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:303
+msgctxt "objectbrowser|RightPaneHeaderLabel"
+msgid "Members"
+msgstr "멤버"
+
+#. PCjCR
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:334
+msgctxt "ObjectBrowserMembers"
+msgid "Members"
+msgstr "멤버"
+
+#. xQiGu
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:387
+msgctxt "objectbrowser|DetailPaneLabel"
+msgid "Details"
+msgstr "상세 정보"
+
+#. WAaGi
+#: basctl/uiconfig/basicide/ui/objectbrowser.ui:449
+msgctxt "objectbrowser|StatusLabel"
+msgid "Ready"
+msgstr "준비"
+
+#. uVgXz
+#: basctl/uiconfig/basicide/ui/organizedialog.ui:8
+msgctxt "organizedialog|OrganizeDialog"
+msgid "Basic Macro Organizer"
+msgstr "Basic 매크로 관리"
+
+#. gsjtC
+#: basctl/uiconfig/basicide/ui/sortmenu.ui:12
+msgctxt "sortmenu|macrosort"
+msgid "_Sorting"
+msgstr "정렬(_S)"
+
+#. GCbAJ
+#: basctl/uiconfig/basicide/ui/sortmenu.ui:22
+msgctxt "sortmenu|alphabetically"
+msgid "_Alphabetically"
+msgstr "사전순(_A)"
+
+#. PBmML
+#: basctl/uiconfig/basicide/ui/sortmenu.ui:31
+msgctxt "sortmenu|properorder"
+msgid "_Proper order"
+msgstr "원래 순서(_P)"

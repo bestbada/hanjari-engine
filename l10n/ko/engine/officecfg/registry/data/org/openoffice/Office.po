@@ -1,0 +1,377 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-11-18 17:38+0100\n"
+"PO-Revision-Date: 2025-03-04 19:57+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/officecfgregistrydataorgopenofficeoffice/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1552718991.000000\n"
+
+#. Dntv2
+#: ExtendedColorScheme.xcu
+msgctxt ""
+"ExtendedColorScheme.xcu\n"
+".ExtendedColorScheme.EntryNames.SunReportBuilder.Entries.ReportFooter\n"
+"DisplayName\n"
+"value.text"
+msgid "Report Footer"
+msgstr "보고서 꼬리말"
+
+#. qQZRT
+#: ExtendedColorScheme.xcu
+msgctxt ""
+"ExtendedColorScheme.xcu\n"
+".ExtendedColorScheme.EntryNames.SunReportBuilder.Entries.PageFooter\n"
+"DisplayName\n"
+"value.text"
+msgid "Page Footer"
+msgstr "페이지 꼬리말"
+
+#. DJAB5
+#: ExtendedColorScheme.xcu
+msgctxt ""
+"ExtendedColorScheme.xcu\n"
+".ExtendedColorScheme.EntryNames.SunReportBuilder.Entries.GroupFooter\n"
+"DisplayName\n"
+"value.text"
+msgid "Group Footer"
+msgstr "그룹 꼬리말"
+
+#. MJBbc
+#: PresentationMinimizer.xcu
+msgctxt ""
+"PresentationMinimizer.xcu\n"
+"..PresentationMinimizer.Settings.Templates.template1\n"
+"Name\n"
+"value.text"
+msgid "Email (96 DPI): minimize document size for sharing"
+msgstr "전자 메일(96 DPI): 공유할 수 있게 문서 크기 최소화"
+
+#. mzFCD
+#: PresentationMinimizer.xcu
+msgctxt ""
+"PresentationMinimizer.xcu\n"
+"..PresentationMinimizer.Settings.Templates.template2\n"
+"Name\n"
+"value.text"
+msgid "Web (150 DPI): good for web pages and projectors"
+msgstr "웹(150 DPI): 웹 페이지와 프로젝터에 적합"
+
+#. wageX
+#: PresentationMinimizer.xcu
+msgctxt ""
+"PresentationMinimizer.xcu\n"
+"..PresentationMinimizer.Settings.Templates.template3\n"
+"Name\n"
+"value.text"
+msgid "Print (300 DPI): excellent quality on most printers and screens"
+msgstr "인쇄(300 DPI): 대부분의 프린터와 화면에서 뛰어난 품질"
+
+#. 5BgC2
+#: PresentationMinimizer.xcu
+msgctxt ""
+"PresentationMinimizer.xcu\n"
+"..PresentationMinimizer.Settings.Templates.template4\n"
+"Name\n"
+"value.text"
+msgid "High fidelity: preserves quality of the original picture"
+msgstr "고품질: 원본 그림의 품질 유지"
+
+#. Gc3tv
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.ToolBars.ToolBar.Entries.k.Normal\n"
+"Text\n"
+"value.text"
+msgid "Pause"
+msgstr "일시 중지"
+
+#. KHiJj
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.ToolBars.ToolBar.Entries.k.Selected\n"
+"Text\n"
+"value.text"
+msgid "Resume"
+msgstr "계속"
+
+#. PhNCc
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.ToolBars.ToolBar.Entries.k.MouseOverSelected\n"
+"Text\n"
+"value.text"
+msgid "Resume"
+msgstr "계속"
+
+#. 9xLAe
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.ToolBars.ToolBar.Entries.l.Normal\n"
+"Text\n"
+"value.text"
+msgid "Restart"
+msgstr "다시 시작"
+
+#. zYCFa
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.ToolBars.ToolBar.Entries.n.Normal\n"
+"Text\n"
+"value.text"
+msgid "Exchange"
+msgstr "화면 바꾸기"
+
+#. hAAEf
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.ToolBars.ToolBar.Entries.p.Normal\n"
+"Text\n"
+"value.text"
+msgid "Help"
+msgstr "도움말"
+
+#. AqwYo
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.ToolBars.ToolBar.Entries.r.Normal\n"
+"Text\n"
+"value.text"
+msgid "Exit"
+msgstr "종료"
+
+#. gwJHk
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.a\n"
+"Left\n"
+"value.text"
+msgid "Left click, right or down arrow, spacebar, page down, enter, return"
+msgstr "왼쪽 클릭, 오른쪽 또는 아래쪽 화살표, 스페이스바, Page Down, Enter, Return"
+
+#. AdAmd
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.b\n"
+"Left\n"
+"value.text"
+msgid "Right click, left or up arrow, page up, backspace"
+msgstr "오른쪽 클릭, 왼쪽 또는 위쪽 화살표, Page Up, Backspace"
+
+#. QpQ8t
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.c\n"
+"Left\n"
+"value.text"
+msgid "'P'"
+msgstr "'P'"
+
+#. u8AZ5
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.c\n"
+"Right\n"
+"value.text"
+msgid "Use mouse pointer as pen"
+msgstr "마우스 포인터를 펜으로 사용"
+
+#. K3uTA
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.f\n"
+"Left\n"
+"value.text"
+msgid "'E'"
+msgstr "'E'"
+
+#. 3Cre9
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.f\n"
+"Right\n"
+"value.text"
+msgid "Erase all ink on slide"
+msgstr "슬라이드의 모든 잉크 지우기"
+
+#. BFFQU
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.z\n"
+"Left\n"
+"value.text"
+msgid "Ctrl-'A'"
+msgstr "Ctrl-'A'"
+
+#. GnAKF
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.z\n"
+"Right\n"
+"value.text"
+msgid "Turn off pointer as pen mode"
+msgstr "포인터의 펜 모드 끄기"
+
+#. zC8Bg
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.Presenter.Views.CurrentSlidePreview\n"
+"AccessibleTitle\n"
+"value.text"
+msgid "Current Slide (%CURRENT_SLIDE_NUMBER% of %SLIDE_COUNT%), %CURRENT_SLIDE_NAME%"
+msgstr "현재 슬라이드(%SLIDE_COUNT% 중 %CURRENT_SLIDE_NUMBER%), %CURRENT_SLIDE_NAME%"
+
+#. EYDGs
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.Presenter.Accessibility.Console\n"
+"String\n"
+"value.text"
+msgid "DUMMY_NO_MORE_USED"
+msgstr "DUMMY_NO_MORE_USED"
+
+#. kHsbs
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.Presenter.Accessibility.Preview\n"
+"String\n"
+"value.text"
+msgid "DUMMY_NO_MORE_USED"
+msgstr "DUMMY_NO_MORE_USED"
+
+#. QQf9g
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.Presenter.Accessibility.Notes\n"
+"String\n"
+"value.text"
+msgid "DUMMY_NO_MORE_USED"
+msgstr "DUMMY_NO_MORE_USED"
+
+#. Ddmwi
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.assets.Fields.comments\n"
+"Name\n"
+"value.text"
+msgid "Comments"
+msgstr "코멘트"
+
+#. dCGLA
+#: TableWizard.xcu
+msgctxt ""
+"TableWizard.xcu\n"
+"..TableWizard.TableWizard.business.Tables.assets.Fields.comments\n"
+"ShortName\n"
+"value.text"
+msgid "Comments"
+msgstr "코멘트"
+
+#. UFMvH
+#: UI.xcu
+msgctxt ""
+"UI.xcu\n"
+"..UI.FilterClassification.GlobalFilters.Classes.com.sun.star.text.TextDocument\n"
+"DisplayName\n"
+"value.text"
+msgid "Text documents (Writer)"
+msgstr "텍스트 문서(Writer)"
+
+#. HxKwB
+#: UI.xcu
+msgctxt ""
+"UI.xcu\n"
+"..UI.FilterClassification.GlobalFilters.Classes.com.sun.star.sheet.SpreadsheetDocument\n"
+"DisplayName\n"
+"value.text"
+msgid "Spreadsheets (Calc)"
+msgstr "스프레드시트(Calc)"
+
+#. c3GeA
+#: UI.xcu
+msgctxt ""
+"UI.xcu\n"
+"..UI.FilterClassification.GlobalFilters.Classes.com.sun.star.presentation.PresentationDocument\n"
+"DisplayName\n"
+"value.text"
+msgid "Presentations (Impress)"
+msgstr "프레젠테이션(Impress)"
+
+#. CihR3
+#: UI.xcu
+msgctxt ""
+"UI.xcu\n"
+"..UI.FilterClassification.GlobalFilters.Classes.com.sun.star.drawing.DrawingDocument\n"
+"DisplayName\n"
+"value.text"
+msgid "Drawings (Draw)"
+msgstr "그리기(Draw)"
+
+#. AwUgD
+#: UI.xcu
+msgctxt ""
+"UI.xcu\n"
+"..UI.FilterClassification.GlobalFilters.Classes.com.sun.star.text.WebDocument\n"
+"DisplayName\n"
+"value.text"
+msgid "Web pages (Writer)"
+msgstr "웹 페이지(Writer)"
+
+#. hvLLP
+#: UI.xcu
+msgctxt ""
+"UI.xcu\n"
+"..UI.FilterClassification.GlobalFilters.Classes.com.sun.star.text.GlobalDocument\n"
+"DisplayName\n"
+"value.text"
+msgid "Master documents (Writer)"
+msgstr "마스터 문서(Writer)"
+
+#. bzq3F
+#: UI.xcu
+msgctxt ""
+"UI.xcu\n"
+"..UI.FilterClassification.GlobalFilters.Classes.com.sun.star.formula.FormulaProperties\n"
+"DisplayName\n"
+"value.text"
+msgid "Formulas (Math)"
+msgstr "수식(Math)"
+
+#. 2RAkk
+#: UI.xcu
+msgctxt ""
+"UI.xcu\n"
+"..UI.FilterClassification.GlobalFilters.Classes.com.sun.star.sdb.OfficeDatabaseDocument\n"
+"DisplayName\n"
+"value.text"
+msgid "Database documents (Base)"
+msgstr "데이터베이스 문서(Base)"

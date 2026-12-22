@@ -1,0 +1,2578 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-09-18 11:33+0200\n"
+"PO-Revision-Date: 2025-05-11 19:55+0000\n"
+"Last-Translator: \"DaeHyun Sung(성대현, 成大鉉)\" <sungdh86@gmail.com>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/sdmessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1552719537.000000\n"
+
+#. eNMWm
+#: sd/inc/pageformatpanel.hrc:25
+msgctxt "RID_PAGEFORMATPANEL_MARGINS_INCH"
+msgid "Narrow"
+msgstr "좁게"
+
+#. MHtci
+#: sd/inc/pageformatpanel.hrc:26
+msgctxt "RID_PAGEFORMATPANEL_MARGINS_INCH"
+msgid "Moderate"
+msgstr "보통"
+
+#. DjCNK
+#: sd/inc/pageformatpanel.hrc:33
+msgctxt "RID_PAGEFORMATPANEL_MARGINS_INCH"
+msgid "Wide"
+msgstr "넓게"
+
+#. LxZSX
+#: sd/inc/pageformatpanel.hrc:40
+msgctxt "RID_PAGEFORMATPANEL_MARGINS_CM"
+msgid "Narrow"
+msgstr "좁게"
+
+#. EDy4U
+#: sd/inc/pageformatpanel.hrc:41
+msgctxt "RID_PAGEFORMATPANEL_MARGINS_CM"
+msgid "Moderate"
+msgstr "보통"
+
+#. oJfxD
+#: sd/inc/pageformatpanel.hrc:48
+msgctxt "RID_PAGEFORMATPANEL_MARGINS_CM"
+msgid "Wide"
+msgstr "넓게"
+
+#. LD2DE
+#: sd/inc/strings.hrc:45
+msgctxt "STR_AUTOLAYOUT_TITLE"
+msgid "Title and Subtitle"
+msgstr "제목 및 부제목"
+
+#. 63kfg
+#: sd/inc/strings.hrc:46
+msgctxt "STR_AUTOLAYOUT_CONTENT"
+msgid "One Box"
+msgstr "상자 1개"
+
+#. sbaaL
+#: sd/inc/strings.hrc:47
+msgctxt "STR_AUTOLAYOUT_2CONTENT"
+msgid "Two Boxes"
+msgstr "상자 2개"
+
+#. CuVen
+#: sd/inc/strings.hrc:48
+msgctxt "STR_AUTOLAYOUT_CONTENT_2CONTENT"
+msgid "Three Boxes (1 Left, 2 Right)"
+msgstr "상자 3개(왼쪽 1, 오른쪽 2)"
+
+#. idYyR
+#: sd/inc/strings.hrc:49
+msgctxt "STR_AUTOLAYOUT_2CONTENT_CONTENT"
+msgid "Three Boxes (2 Left, 1 Right)"
+msgstr "상자 3개(왼쪽 2, 오른쪽 1)"
+
+#. 7Fs7p
+#: sd/inc/strings.hrc:50
+msgctxt "STR_AUTOLAYOUT_2CONTENT_OVER_CONTENT"
+msgid "Three Boxes (2 on Top over 1)"
+msgstr "상자 3개(위 2, 아래 1)"
+
+#. rfj4h
+#: sd/inc/strings.hrc:51
+msgctxt "STR_AUTOLAYOUT_CONTENT_OVER_CONTENT"
+msgid "Two Boxes (1 over 1)"
+msgstr "상자 2개(위 1, 아래 1)"
+
+#. Xgdzp
+#: sd/inc/strings.hrc:52
+msgctxt "STR_AUTOLAYOUT_4CONTENT"
+msgid "Four Boxes"
+msgstr "상자 4개"
+
+#. G8M9x
+#: sd/inc/strings.hrc:53
+msgctxt "STR_AUTOLAYOUT_6CONTENT"
+msgid "Six Boxes"
+msgstr "상자 6개"
+
+#. SBCgx
+#: sd/inc/strings.hrc:55
+msgctxt "STR_AL_TITLE_VERT_OUTLINE_CLIPART"
+msgid "Title, Two Vertical Boxes"
+msgstr "제목, 세로 상자 2개"
+
+#. qJLT9
+#: sd/inc/strings.hrc:67
+msgctxt "STR_DESC_LINEEND"
+msgid "Please enter a name for the new arrow style:"
+msgstr "새 화살표 스타일의 이름을 입력하십시오:"
+
+#. P4bHX
+#: sd/inc/strings.hrc:74
+msgctxt "STR_WARN_PAGE_EXISTS_DRAW"
+msgid "The page name already exists or is invalid. Please enter another name."
+msgstr "페이지 이름이 이미 있거나 잘못되었습니다. 다른 이름을 입력해 주십시오."
+
+#. 8EEWj
+#: sd/inc/strings.hrc:83
+msgctxt "STR_LAYER_HIGHLIGHTING_DISABLED"
+msgid "Layer highlighting is disabled for this layer. The number of layer objects exceeds the number set for DisableLayerHighlighting (%1)."
+msgstr "이 레이어에는 레이어 강조를 사용할 수 없습니다. 레이어 개체 수가 DisableLayerHighlighting에 설정한 수(%1)를 초과합니다."
+
+#. 4hGAF
+#: sd/inc/strings.hrc:87
+msgctxt "STR_ASK_DELETE_LAYER"
+msgid ""
+"Are you sure you want to delete the layer \"$\"?\n"
+"Note: All objects on this layer will be deleted!"
+msgstr ""
+"레이어 \"$\"을(를) 삭제하시겠습니까?\n"
+"참고: 이 레이어의 모든 개체가 삭제됩니다!"
+
+#. YC4AD
+#: sd/inc/strings.hrc:108
+msgctxt "STR_SCALE_TOOLTIP"
+msgid "Scaling factor of the document; right-click to change."
+msgstr "문서의 배율입니다. 변경하려면 마우스 오른쪽 단추로 클릭합니다."
+
+#. ypaEH
+#: sd/inc/strings.hrc:131
+msgctxt "STR_UNDO_HIDE_SLIDE"
+msgid "Hide slide"
+msgstr "슬라이드 숨기기"
+
+#. LmH9V
+#: sd/inc/strings.hrc:132
+msgctxt "STR_UNDO_SHOW_SLIDE"
+msgid "Show slide"
+msgstr "슬라이드 표시"
+
+#. W7mPY
+#: sd/inc/strings.hrc:142
+msgctxt "STR_GOTO_PAGE_DLG_TITLE"
+msgid "Go to Page"
+msgstr "페이지로 이동"
+
+#. aw9Sm
+#: sd/inc/strings.hrc:143
+msgctxt "STR_GOTO_SLIDE_DLG_TITLE"
+msgid "Go to Slide"
+msgstr "슬라이드로 이동"
+
+#. huv68
+#: sd/inc/strings.hrc:158
+msgctxt "STR_FULLSCREEN_SLIDESHOW"
+msgid "Presenting: %s"
+msgstr "발표 중: %s"
+
+#. oWDD5
+#: sd/inc/strings.hrc:159
+msgctxt "STR_FULLSCREEN_CONSOLE"
+msgid "Console: %s"
+msgstr "콘솔: %s"
+
+#. hDtuW
+#: sd/inc/strings.hrc:166
+msgctxt "STR_AVAILABLE_MASTERSLIDE"
+msgid "Available Master Slides"
+msgstr "사용 가능한 슬라이드 마스터"
+
+#. pPzCP
+#: sd/inc/strings.hrc:167
+msgctxt "STR_AVAILABLE_MASTERPAGE"
+msgid "Available Master Pages"
+msgstr "사용 가능한 마스터 페이지"
+
+#. PEzLG
+#: sd/inc/strings.hrc:168
+msgctxt "STR_SELECT_SLIDE"
+msgid "Select a Slide Design"
+msgstr "슬라이드 디자인 선택"
+
+#. oTDcL
+#: sd/inc/strings.hrc:169
+msgctxt "STR_SELECT_PAGE"
+msgid "Select a Page Design"
+msgstr "페이지 디자인 선택"
+
+#. zqDKm
+#: sd/inc/strings.hrc:171
+msgctxt "STR_LOAD_DRAWING_LAYOUT"
+msgid "Load Master Page"
+msgstr "마스터 페이지 불러오기"
+
+#. fWDxT
+#: sd/inc/strings.hrc:223
+msgctxt "STR_TITLE_RENAMEMASTERPAGE"
+msgid "Rename Master Page"
+msgstr "마스터 페이지 이름 바꾸기"
+
+#. vS6wi
+#: sd/inc/strings.hrc:226
+msgctxt "STR_PLACEHOLDER_DESCRIPTION_FOOTER"
+msgid "Footer Area"
+msgstr "꼬리말 영역"
+
+#. RoVvC
+#: sd/inc/strings.hrc:232
+msgctxt "STR_FIELD_PLACEHOLDER_FOOTER"
+msgid "<footer>"
+msgstr "<꼬리말>"
+
+#. pKBNk
+#: sd/inc/strings.hrc:241
+msgctxt "STR_LEFT_PANE_IMPRESS_TITLE_MASTER"
+msgid "Master Slides"
+msgstr "슬라이드 마스터"
+
+#. wnWVD
+#: sd/inc/strings.hrc:243
+msgctxt "STR_LEFT_PANE_DRAW_TITLE_MASTER"
+msgid "Master Pages"
+msgstr "마스터 페이지"
+
+#. nBdAL
+#: sd/inc/strings.hrc:250
+msgctxt "STR_NAVIGATOR_CUSTOMSHAPE"
+msgid "Custom Shape"
+msgstr "사용자 정의 도형"
+
+#. MhEh8
+#: sd/inc/strings.hrc:279
+msgctxt "STR_PRESOBJ_MPTITLE_MOBILE"
+msgid "Double-tap to edit the title text format"
+msgstr "두 번 탭하여 제목 텍스트 서식 편집"
+
+#. eMDBG
+#: sd/inc/strings.hrc:280
+msgctxt "STR_PRESOBJ_MPOUTLINE_MOBILE"
+msgid "Double-tap to edit the outline text format"
+msgstr "두 번 탭하여 개요 텍스트 서식 편집"
+
+#. Qxj2R
+#: sd/inc/strings.hrc:289
+msgctxt "STR_PRESOBJ_MPNOTESTITLE_MOBILE"
+msgid "Double-tap to move the slide"
+msgstr "두 번 탭하여 슬라이드 이동"
+
+#. iibds
+#: sd/inc/strings.hrc:290
+msgctxt "STR_PRESOBJ_MPNOTESTEXT_MOBILE"
+msgid "Double-tap to edit the notes format"
+msgstr "두 번 탭하여 슬라이드 노트 서식 편집"
+
+#. EdPZC
+#: sd/inc/strings.hrc:295
+msgctxt "STR_PRESOBJ_NOTESTEXT_MISSING"
+msgid "Notes placeholder object is missing for the current slide."
+msgstr "현재 슬라이드에 슬라이드 노트 자리표시자 개체가 없습니다."
+
+#. js2X9
+#: sd/inc/strings.hrc:296
+msgctxt "STR_PRESOBJ_TITLE_MOBILE"
+msgid "Double-tap to add Title"
+msgstr "두 번 탭하여 제목 추가"
+
+#. jLtyS
+#: sd/inc/strings.hrc:297
+msgctxt "STR_PRESOBJ_OUTLINE_MOBILE"
+msgid "Double-tap to add Text"
+msgstr "두 번 탭하여 텍스트 추가"
+
+#. KAFJh
+#: sd/inc/strings.hrc:298
+msgctxt "STR_PRESOBJ_TEXT_MOBILE"
+msgid "Double-tap to add Text"
+msgstr "두 번 탭하여 텍스트 추가"
+
+#. ksTwQ
+#: sd/inc/strings.hrc:299
+msgctxt "STR_PRESOBJ_TEXT_MOBILE"
+msgid "Tap to edit text"
+msgstr "탭하여 텍스트 편집"
+
+#. bRhRR
+#: sd/inc/strings.hrc:300
+msgctxt "STR_PRESOBJ_NOTESTEXT_MOBILE"
+msgid "Double-tap to add Notes"
+msgstr "두 번 탭하여 슬라이드 노트 추가"
+
+#. zT4rH
+#: sd/inc/strings.hrc:308
+msgctxt "STR_STANDARD_STYLESHEET_NAME"
+msgid "Default Drawing Style"
+msgstr "기본 그리기 스타일"
+
+#. uDXFb
+#: sd/inc/strings.hrc:310
+msgctxt "STR_INSERT_PAGES"
+msgid "Insert Pages"
+msgstr "페이지 삽입"
+
+#. 7Z6kC
+#: sd/inc/strings.hrc:311
+msgctxt "STR_INSERT_PAGE_DRAW"
+msgid "Insert Page"
+msgstr "페이지 삽입"
+
+#. ZCLYo
+#: sd/inc/strings.hrc:318
+msgctxt "STR_POOLSHEET_A4_HEADLINE"
+msgid "Heading A4"
+msgstr "표제 A4"
+
+#. epKM4
+#: sd/inc/strings.hrc:319
+msgctxt "STR_POOLSHEET_A4_TEXT"
+msgid "Text A4"
+msgstr "텍스트 A4"
+
+#. mhBmK
+#: sd/inc/strings.hrc:321
+msgctxt "STR_POOLSHEET_A0_TITLE"
+msgid "Title A0"
+msgstr "제목 A0"
+
+#. 6AG4z
+#: sd/inc/strings.hrc:322
+msgctxt "STR_POOLSHEET_A0_HEADLINE"
+msgid "Heading A0"
+msgstr "표제 A0"
+
+#. gLfCw
+#: sd/inc/strings.hrc:323
+msgctxt "STR_POOLSHEET_A0_TEXT"
+msgid "Text A0"
+msgstr "텍스트 A0"
+
+#. eDG7h
+#: sd/inc/strings.hrc:324
+msgctxt "STR_POOLSHEET_GRAPHIC"
+msgid "Graphic"
+msgstr "그래픽"
+
+#. o4g3u
+#: sd/inc/strings.hrc:325
+msgctxt "STR_POOLSHEET_GRAPHIC"
+msgid "Shapes"
+msgstr "도형"
+
+#. i6AnZ
+#: sd/inc/strings.hrc:326
+msgctxt "STR_POOLSHEET_LINES"
+msgid "Lines"
+msgstr "선"
+
+#. 2ohzZ
+#: sd/inc/strings.hrc:327
+msgctxt "STR_POOLSHEET_MEASURE"
+msgid "Arrow Line"
+msgstr "화살표 선"
+
+#. mLCYV
+#: sd/inc/strings.hrc:328
+msgctxt "STR_POOLSHEET_LINES_DASHED"
+msgid "Dashed Line"
+msgstr "파선"
+
+#. sA8of
+#: sd/inc/strings.hrc:370
+msgctxt "SID_SD_A11Y_P_FOOTER_N"
+msgid "PresentationFooter"
+msgstr "프레젠테이션꼬리말"
+
+#. CGegB
+#: sd/inc/strings.hrc:382
+msgctxt "SID_SD_A11Y_P_FOOTER_N_STYLE"
+msgid "Footer"
+msgstr "꼬리말"
+
+#. kg9Yv
+#: sd/inc/strings.hrc:417
+msgctxt "STR_CUSTOMANIMATION_MISC"
+msgid "Misc: %1"
+msgstr "기타: %1"
+
+#. eP7Vm
+#: sd/inc/strings.hrc:427
+msgctxt "STR_ANNOTATION_UNDO_INSERT"
+msgid "Insert Comment"
+msgstr "코멘트 삽입"
+
+#. s4c9W
+#: sd/inc/strings.hrc:428
+msgctxt "STR_ANNOTATION_UNDO_DELETE"
+msgid "Delete Comment(s)"
+msgstr "코멘트 삭제"
+
+#. bxiPE
+#: sd/inc/strings.hrc:429
+msgctxt "STR_ANNOTATION_UNDO_MOVE"
+msgid "Move Comment"
+msgstr "코멘트 이동"
+
+#. hQbpd
+#: sd/inc/strings.hrc:430
+msgctxt "STR_ANNOTATION_UNDO_EDIT"
+msgid "Edit Comment"
+msgstr "코멘트 편집"
+
+#. uBxPs
+#: sd/inc/strings.hrc:438
+msgctxt "STR_IMPRESS_PRINT_UI_SLIDESPERPAGE"
+msgid "Slides per page:"
+msgstr "페이지당 슬라이드 수:"
+
+#. zuGcC
+#: sd/inc/strings.hrc:448
+msgctxt "STR_IMPRESS_PRINT_UI_LEFT_SCRIPT"
+msgid "Left-to-right script"
+msgstr "왼쪽에서 오른쪽으로 쓰는 문자"
+
+#. DS9ct
+#: sd/inc/strings.hrc:449
+msgctxt "STR_IMPRESS_PRINT_UI_RIGHT_SCRIPT"
+msgid "Right-to-left script"
+msgstr "오른쪽에서 왼쪽으로 쓰는 문자"
+
+#. 6GhtE
+#: sd/inc/strings.hrc:461
+msgctxt "STR_ANIMATION_DIALOG_TITLE"
+msgid "Animation"
+msgstr "애니메이션"
+
+#. X9CWA
+#: sd/inc/strings.hrc:463
+msgctxt "RID_SVXSTR_EDIT_GRAPHIC"
+msgid "Link"
+msgstr "링크"
+
+#. yYhnC
+#: sd/inc/strings.hrc:465
+msgctxt "RID_SVXSTR_MENU_NEXT"
+msgid "~Next"
+msgstr "다음(~N)"
+
+#. YG7NQ
+#: sd/inc/strings.hrc:466
+msgctxt "RID_SVXSTR_MENU_NEXT"
+msgid "~Previous"
+msgstr "이전(~P)"
+
+#. A9eJu
+#: sd/inc/strings.hrc:467
+msgctxt "RID_SVXSTR_MENU_FIRST"
+msgid "~First Slide"
+msgstr "첫 번째 슬라이드(~F)"
+
+#. CVatA
+#: sd/inc/strings.hrc:468
+msgctxt "RID_SVXSTR_MENU_LAST"
+msgid "~Last Slide"
+msgstr "마지막 슬라이드(~L)"
+
+#. Wkvpi
+#: sd/inc/strings.hrc:470
+msgctxt "STR_CLOSE_PANE"
+msgid "Close Pane"
+msgstr "창 닫기"
+
+#. KfamK
+#: sd/inc/strings.hrc:471
+msgctxt "STR_INSERT_TABLESTYLE"
+msgid "Add a new design"
+msgstr "새 디자인 추가"
+
+#. a9JBA
+#: sd/inc/strings.hrc:472
+msgctxt "STR_REMOVE_TABLESTYLE"
+msgid ""
+"The selected style is in use in this document.\n"
+"If you will delete this style, tables using it will revert to the default style.\n"
+"Do you still wish to delete this style?\n"
+msgstr ""
+"선택한 스타일은 이 문서에서 사용 중입니다.\n"
+"이 스타일을 삭제하면 이 스타일을 사용하는 표가 기본 스타일로 되돌아갑니다.\n"
+"그래도 이 스타일을 삭제하시겠습니까?\n"
+
+#. D2sXE
+#. To translators: %n is replaced by a large number, 100 at the time of introduction
+#: sd/inc/strings.hrc:475
+msgctxt "STR_MANY_MASTER_PAGES"
+msgid "%n Master Slides"
+msgstr "슬라이드 마스터 %n개"
+
+#. AqWFL
+#: sd/inc/strings.hrc:476
+msgctxt "STR_MANY_MASTER_PAGES_DETAIL"
+msgid "Large amounts of Master Slides degrade loading performance"
+msgstr "슬라이드 마스터가 많으면 불러오기 성능이 떨어집니다"
+
+#. Z9Utm
+#: sd/inc/strings.hrc:478
+msgctxt "STR_A11Y_PRESENTER_CONSOLE"
+msgid "Presenter Console"
+msgstr "발표자 콘솔"
+
+#. AGGGp
+#: sd/inc/strings.hrc:479
+msgctxt "STR_A11Y_PRESENTER_PREVIEW"
+msgid "Current Slide Info"
+msgstr "현재 슬라이드 정보"
+
+#. xb2PP
+#: sd/inc/strings.hrc:480
+msgctxt "STR_A11Y_PRESENTER_NOTES"
+msgid "Presenter Notes"
+msgstr "발표자 노트"
+
+#. BCDCG
+#: sd/uiconfig/sdraw/ui/copydlg.ui:49
+msgctxt "copydlg|extended_tip|default"
+msgid "Resets the values visible in the dialog back to the default installation values."
+msgstr "대화 상자에 표시된 값을 설치 시의 기본값으로 되돌립니다."
+
+#. uyLiW
+#: sd/uiconfig/sdraw/ui/copydlg.ui:305
+msgctxt "copydlg|extended_tip|angle"
+msgid "Enter the angle (0 to 359 degrees) by which you want to rotate the duplicate object. Positive values rotate the duplicate object in a clockwise direction and negative values in a counterclockwise direction."
+msgstr "복제한 개체를 회전할 각도(0도부터 359도까지)를 입력합니다. 양수 값은 복제한 개체를 시계 방향으로, 음수 값은 시계 반대 방향으로 회전합니다."
+
+#. AAoBa
+#: sd/uiconfig/sdraw/ui/copydlg.ui:517
+msgctxt "copydlg|extended_tip|end"
+msgid "Choose a color for the duplicate object. If you are making more than one copy, this color is applied to the last copy."
+msgstr "복제한 개체의 색상을 선택합니다. 복사본을 두 개 이상 만드는 경우 이 색상은 마지막 복사본에 적용됩니다."
+
+#. rsfpn
+#: sd/uiconfig/sdraw/ui/dlgsnap.ui:8
+msgctxt "dlgsnap|SnapObjectDialog"
+msgid "New Snap Guide"
+msgstr "새 스냅 안내선"
+
+#. FmQfj
+#: sd/uiconfig/sdraw/ui/drawprinteroptions.ui:36
+msgctxt "drawprinteroptions|extended_tip|printname"
+msgid "Specifies whether to print the page name of a document."
+msgstr "문서의 페이지 이름을 인쇄할지 지정합니다."
+
+#. xk6WG
+#: sd/uiconfig/sdraw/ui/drawprinteroptions.ui:56
+msgctxt "drawprinteroptions|extended_tip|printdatetime"
+msgid "Specifies whether to print the current date and time."
+msgstr "현재 날짜와 시간을 인쇄할지 지정합니다."
+
+#. vxJf8
+#: sd/uiconfig/sdraw/ui/drawprinteroptions.ui:101
+msgctxt "drawprinteroptions|originalcolors"
+msgid "Original colors"
+msgstr "원래 색상"
+
+#. 4hoE9
+#: sd/uiconfig/sdraw/ui/drawprinteroptions.ui:110
+msgctxt "drawprinteroptions|extended_tip|originalcolors"
+msgid "Specifies to print in original colors."
+msgstr "원래 색상으로 인쇄하도록 지정합니다."
+
+#. 2TphV
+#: sd/uiconfig/sdraw/ui/drawprinteroptions.ui:131
+msgctxt "drawprinteroptions|extended_tip|grayscale"
+msgid "Specifies to print colors as grayscale."
+msgstr "색상을 회색조로 인쇄하도록 지정합니다."
+
+#. Et9Qj
+#: sd/uiconfig/sdraw/ui/drawprinteroptions.ui:152
+msgctxt "drawprinteroptions|extended_tip|blackandwhite"
+msgid "Specifies to print colors as black and white."
+msgstr "색상을 흑백으로 인쇄하도록 지정합니다."
+
+#. S9Vgh
+#: sd/uiconfig/sdraw/ui/drawprinteroptions.ui:206
+msgctxt "drawprinteroptions|extended_tip|originalsize"
+msgid "Specifies that you do not want to further scale pages when printing."
+msgstr "인쇄 시 페이지 배율을 추가로 조정하지 않도록 지정합니다."
+
+#. dETyo
+#: sd/uiconfig/sdraw/ui/drawprinteroptions.ui:227
+msgctxt "drawprinteroptions|extended_tip|fittoprinttable"
+msgid "Specifies whether to scale down objects that are beyond the margins of the current printer so they fit on the paper in the printer."
+msgstr "현재 프린터의 여백을 벗어난 개체를 프린터의 용지에 맞게 축소할지 지정합니다."
+
+#. gYaD7
+#: sd/uiconfig/sdraw/ui/drawprinteroptions.ui:248
+msgctxt "drawprinteroptions|extended_tip|distributeonmultiple"
+msgid "Prints a large format document, such as a poster or banner, by distributing the document page across multiple sheets of paper. The distribution option calculates how many sheets of paper are needed. You can then piece together the sheets."
+msgstr "포스터나 현수막 같은 대형 문서를 문서 페이지를 여러 장의 용지에 나누어 인쇄합니다. 분할 옵션은 필요한 용지 수를 계산합니다. 인쇄한 용지는 이어 붙일 수 있습니다."
+
+#. dBYC3
+#: sd/uiconfig/sdraw/ui/drawprinteroptions.ui:269
+msgctxt "drawprinteroptions|extended_tip|tilesheet"
+msgid "Specifies that pages are to be printed in tiled format. If the pages are smaller than the paper, the page will be repeated multiple times on one sheet of paper."
+msgstr "페이지를 바둑판식으로 인쇄하도록 지정합니다. 페이지가 용지보다 작으면 한 장의 용지에 페이지가 여러 번 반복됩니다."
+
+#. FFtqd
+#: sd/uiconfig/sdraw/ui/insertlayer.ui:100
+msgctxt "insertlayer|extended_tip|name"
+msgid "Enter a name for the new layer."
+msgstr "새 레이어의 이름을 입력합니다."
+
+#. FbChP
+#: sd/uiconfig/sdraw/ui/insertlayer.ui:140
+msgctxt "insertlayer|extended_tip|title"
+msgid "Enter the title of the layer."
+msgstr "레이어의 제목을 입력합니다."
+
+#. KKC7D
+#: sd/uiconfig/sdraw/ui/insertlayer.ui:190
+msgctxt "insertlayer|extended_tip|textview"
+msgid "Enter a description of the layer."
+msgstr "레이어에 대한 설명을 입력합니다."
+
+#. oXY4U
+#: sd/uiconfig/sdraw/ui/insertlayer.ui:237
+msgctxt "insertlayer|extended_tip|visible"
+msgid "Show or hide the layer."
+msgstr "레이어를 표시하거나 숨깁니다."
+
+#. VASG2
+#: sd/uiconfig/sdraw/ui/insertlayer.ui:257
+msgctxt "insertlayer|extended_tip|printable"
+msgid "When printing, print or ignore this particular layer."
+msgstr "인쇄할 때 이 레이어를 인쇄하거나 무시합니다."
+
+#. uaSTH
+#: sd/uiconfig/sdraw/ui/insertlayer.ui:277
+msgctxt "insertlayer|extended_tip|locked"
+msgid "Prevent elements on the layer from being edited."
+msgstr "레이어의 요소를 편집하지 못하게 합니다."
+
+#. WzZxq
+#: sd/uiconfig/sdraw/ui/insertlayer.ui:293
+msgctxt "insertlayer|properties"
+msgid "Properties"
+msgstr "속성"
+
+#. ogtGC
+#: sd/uiconfig/sdraw/ui/insertlayer.ui:322
+msgctxt "insertlayer|extended_tip|InsertLayerDialog"
+msgid "Inserts a new layer in the document. Layers are only available in Draw, not in Impress."
+msgstr "문서에 새 레이어를 삽입합니다. 레이어는 Impress가 아닌 Draw에서만 사용할 수 있습니다."
+
+#. EsBU2
+#: sd/uiconfig/sdraw/ui/navigatorcontextmenu.ui:12
+msgctxt "navigatorcontextmenu|STR_RENAME"
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+#. TVDXM
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:6242
+msgctxt "drawnotebookbar|PageMenuButton"
+msgid "_Layout"
+msgstr "레이아웃(_L)"
+
+#. Rv7x4
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:6327
+msgctxt "drawnotebookbar|PageLabel"
+msgid "~Layout"
+msgstr "레이아웃(~L)"
+
+#. EF3TH
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:8116
+msgctxt "drawnotebookbar|ViewLabel"
+msgid "~View"
+msgstr "보기(~V)"
+
+#. 94L75
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:9461
+msgctxt "drawnotebookbar|TextMenuButton"
+msgid "T_ext"
+msgstr "텍스트(_E)"
+
+#. PQtWE
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:9556
+msgctxt "drawnotebookbar|ReferencesLabel"
+msgid "T~ext"
+msgstr "텍스트(~E)"
+
+#. QAEDd
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:14536
+msgctxt "drawnotebookbar|ObjectMenuButton"
+msgid "_Object"
+msgstr "개체(_O)"
+
+#. SL4NA
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:14643
+msgctxt "drawnotebookbar|ObjectLabel"
+msgid "~Object"
+msgstr "개체(~O)"
+
+#. 4aAxG
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:15109
+msgctxt "drawnotebookbar|MediaMenuButton"
+msgid "_Media"
+msgstr "미디어(_M)"
+
+#. ed3LH
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:15213
+msgctxt "drawnotebookbar|MediaLabel"
+msgid "~Media"
+msgstr "미디어(~M)"
+
+#. FAL6c
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:16021
+msgctxt "drawnotebookbar|FormMenuButton"
+msgid "Fo_rm"
+msgstr "양식(_R)"
+
+#. oaAJU
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:16105
+msgctxt "DrawNotebookbar|FormLabel"
+msgid "Fo~rm"
+msgstr "양식(~R)"
+
+#. ZBVGA
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:16892
+msgctxt "DrawNotebookbar|FormMenuButton"
+msgid "3_d"
+msgstr "3D(_D)"
+
+#. fEyRX
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:16999
+msgctxt "DrawNotebookbar|FormLabel"
+msgid "3~d"
+msgstr "3D(~D)"
+
+#. 7ZLQw
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:17523
+msgctxt "DrawNotebookbar|FormMenuButton"
+msgid "_Master"
+msgstr "마스터(_M)"
+
+#. oiXVg
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:17607
+msgctxt "DrawNotebookbar|MasterLabel"
+msgid "~Master"
+msgstr "마스터(~M)"
+
+#. yzvja
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:17664
+msgctxt "drawnotebookbar|FormMenuButton"
+msgid "E_xtension"
+msgstr "확장(_X)"
+
+#. L3eG5
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:17738
+msgctxt "drawnotebookbar|ExtensionLabel"
+msgid "E~xtension"
+msgstr "확장(~X)"
+
+#. uuFFm
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:2982
+msgctxt "notebookbar_draw_compact|FileMenuButton"
+msgid "_File"
+msgstr "파일(_F)"
+
+#. oum9B
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:3031
+msgctxt "notebookbar_draw_compact|FileLabel"
+msgid "~File"
+msgstr "파일(~F)"
+
+#. FcC26
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:4424
+msgctxt "notebookbar_draw_compact|HomeMenuButton"
+msgid "_Home"
+msgstr "홈(_H)"
+
+#. msJmR
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:4476
+msgctxt "notebookbar_draw_compact|HomeLabel"
+msgid "~Home"
+msgstr "홈(~H)"
+
+#. j6zsX
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:4996
+msgctxt "notebookbar_draw_compact|FieldMenuButton"
+msgid "Fiel_d"
+msgstr "필드(_D)"
+
+#. ZDsWu
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:5497
+msgctxt "notebookbar_draw_compact|InsertMenuButton"
+msgid "_Insert"
+msgstr "삽입(_I)"
+
+#. d8cey
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:5548
+msgctxt "notebookbar_draw_compact|InsertLabel"
+msgid "~Insert"
+msgstr "삽입(~I)"
+
+#. kkPza
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:6247
+msgctxt "notebookbar_draw_compact|LayoutMenuButton"
+msgid "Layout"
+msgstr "레이아웃"
+
+#. 2wBCF
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:6299
+msgctxt "notebookbar_draw_compact|LayoutLabel"
+msgid "~Layout"
+msgstr "레이아웃(~L)"
+
+#. GG7uL
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:6814
+msgctxt "notebookbar_draw_compact|ReviewMenuButton"
+msgid "_Review"
+msgstr "검토(_R)"
+
+#. twxEq
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:6866
+msgctxt "notebookbar_draw_compact|ReviewLabel"
+msgid "~Review"
+msgstr "검토(~R)"
+
+#. H5eNL
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:7561
+msgctxt "notebookbar_draw_compact|ViewMenuButton"
+msgid "_View"
+msgstr "보기(_V)"
+
+#. GGEXu
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:7613
+msgctxt "notebookbar_draw_compact|ViewLabel"
+msgid "~View"
+msgstr "보기(~V)"
+
+#. CqEAM
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:9095
+msgctxt "notebookbar_draw_compact|TextMenuButton"
+msgid "T_ext"
+msgstr "텍스트(_E)"
+
+#. LFcJC
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:9149
+msgctxt "notebookbar_draw_compact|ReferencesLabel"
+msgid "T~ext"
+msgstr "텍스트(~E)"
+
+#. sdACh
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:10842
+msgctxt "notebookbar_draw_compact|TableMenuButton"
+msgid "T_able"
+msgstr "표(_A)"
+
+#. GEmbu
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:10893
+msgctxt "notebookbar_draw_compact|TableLabel"
+msgid "~Table"
+msgstr "표(~T)"
+
+#. EGCcN
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:12242
+msgctxt "notebookbar_draw_compact|ImageMenuButton"
+msgid "Image"
+msgstr "이미지"
+
+#. 2eQcW
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:12294
+msgctxt "notebookbar_draw_compact|ImageLabel"
+msgid "Ima~ge"
+msgstr "이미지(~G)"
+
+#. CezAN
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:14128
+msgctxt "notebookbar_draw_compact|DrawMenuButton"
+msgid "D_raw"
+msgstr "그리기(_R)"
+
+#. tAMd5
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:14183
+msgctxt "notebookbar_draw_compact|ShapeLabel"
+msgid "~Draw"
+msgstr "그리기(~D)"
+
+#. A49xv
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:15182
+msgctxt "notebookbar_draw_compact|ObjectMenuButton"
+msgid "Object"
+msgstr "개체"
+
+#. 3gubF
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:15238
+msgctxt "notebookbar_draw_compact|FrameLabel"
+msgid "~Object"
+msgstr "개체(~O)"
+
+#. fDRf9
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:16383
+msgctxt "notebookbar_draw_compact|MediaButton"
+msgid "_Media"
+msgstr "미디어(_M)"
+
+#. dAbX4
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:16437
+msgctxt "notebookbar_draw_compact|MediaLabel"
+msgid "~Media"
+msgstr "미디어(~M)"
+
+#. SCSH8
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:17674
+msgctxt "notebookbar_draw_compact|FormButton"
+msgid "Fo_rm"
+msgstr "양식(_R)"
+
+#. vzdXF
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:17729
+msgctxt "notebookbar_draw_compact|FormLabel"
+msgid "Fo~rm"
+msgstr "양식(~R)"
+
+#. zEK2o
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:18250
+msgctxt "notebookbar_draw_compact|PrintPreviewButton"
+msgid "_Master"
+msgstr "마스터(_M)"
+
+#. S3huE
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:18302
+msgctxt "notebookbar_draw_compact|FormLabel"
+msgid "~Master"
+msgstr "마스터(~M)"
+
+#. T3Z8R
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:19264
+msgctxt "notebookbar_draw_compact|FormButton"
+msgid "3_d"
+msgstr "3D(_D)"
+
+#. ZCuDe
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:19319
+msgctxt "notebookbar_draw_compact|FormLabel"
+msgid "3~d"
+msgstr "3D(~D)"
+
+#. YpLRj
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:19398
+msgctxt "notebookbar_draw_compact|ExtensionMenuButton"
+msgid "E_xtension"
+msgstr "확장(_X)"
+
+#. uRrEt
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:19456
+msgctxt "notebookbar_draw_compact|ExtensionLabel"
+msgid "E~xtension"
+msgstr "확장(~X)"
+
+#. L3xmd
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:20457
+msgctxt "notebookbar_draw_compact|ToolsMenuButton"
+msgid "_Tools"
+msgstr "도구(_T)"
+
+#. LhBTk
+#: sd/uiconfig/sdraw/ui/notebookbar_compact.ui:20509
+msgctxt "notebookbar_draw_compact|DevLabel"
+msgid "~Tools"
+msgstr "도구(~T)"
+
+#. DsE2d
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:3884 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:7611 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:9466 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:10555 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:11212 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:12074 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:12996
+msgctxt "draw_notebookbar_groupedbar_compact|insertText"
+msgid "_Snap"
+msgstr "스냅(_S)"
+
+#. Dsr5A
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:4020 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:13132
+msgctxt "draw_notebookbar_groupedbar_compact|reviewb"
+msgid "_Review"
+msgstr "검토(_R)"
+
+#. Pxoj8
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:4131 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:5336 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:13243
+msgctxt "draw_notebookbar_groupedbar_compact|viewT"
+msgid "_View"
+msgstr "보기(_V)"
+
+#. cjxQa
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:4240 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:13375
+msgctxt "draw_notebookbar_groupedbar_compact|FormButton"
+msgid "Fo_rm"
+msgstr "양식(_R)"
+
+#. eAioD
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:4332
+msgctxt "draw_notebookbar_groupedbar_compact|ExtensionMenuButton"
+msgid "E_xtension"
+msgstr "확장(_X)"
+
+#. pUqDJ
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:4805 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:5731
+msgctxt "draw_notebookbar_groupedbar_compact|paragrapht"
+msgid "_Paragraph"
+msgstr "단락(_P)"
+
+#. MRg9E
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:5988
+msgctxt "draw_notebookbar_groupedbar_compact|rowscolumnst"
+msgid "_Table"
+msgstr "표(_T)"
+
+#. QzCG4
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:6653
+msgctxt "draw_notebookbar_groupedbar_compact|calculatet"
+msgid "_Calc"
+msgstr "Calc(_C)"
+
+#. 5GKtj
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:6919 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:11382
+msgctxt "draw_notebookbar_groupedbar_compact|editdrawb"
+msgid "D_raw"
+msgstr "그리기(_R)"
+
+#. dc5qG
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:7344 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:9199 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:10288 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:10944 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:11807
+msgctxt "draw_notebookbar_groupedbar_compact|ArrangeButton"
+msgid "_Arrange"
+msgstr "정렬(_A)"
+
+#. ApB4j
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:7795
+msgctxt "draw_notebookbar_groupedbar_compact|draw"
+msgid "_Shape"
+msgstr "도형(_S)"
+
+#. R5YZh
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:8061 sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:12210
+msgctxt "draw_notebookbar_groupedbar_compact|viewDrawb"
+msgid "Grou_p"
+msgstr "그룹(_P)"
+
+#. TCPHC
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:8297
+msgctxt "draw_notebookbar_groupedbar_compact|3Db"
+msgid "3_D"
+msgstr "3D(_D)"
+
+#. hgFay
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:8524
+msgctxt "draw_notebookbar_groupedbar_compact|GridButton"
+msgid "_Fontwork"
+msgstr "폰트워크(_F)"
+
+#. Q6ELJ
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:8635
+msgctxt "draw_notebookbar_groupedbar_compact|GridButton"
+msgid "_Grid"
+msgstr "격자(_G)"
+
+#. fQJRZ
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:8771
+msgctxt "draw_notebookbar_groupedbar_compact|graphicB"
+msgid "_Image"
+msgstr "이미지(_I)"
+
+#. xudwE
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:9582
+msgctxt "draw_notebookbar_groupedbar_compact|GridB"
+msgid "Fi_lter"
+msgstr "필터(_L)"
+
+#. 8qSXf
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:9863
+msgctxt "draw_notebookbar_groupedbar_compact|graphicB"
+msgid "_Object"
+msgstr "개체(_O)"
+
+#. QdUM9
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:10715
+msgctxt "draw_notebookbar_groupedbar_compact|graphicB"
+msgid "_Media"
+msgstr "미디어(_M)"
+
+#. kwxYr
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:12344
+msgctxt "draw_notebookbar_groupedbar_compact|oleB"
+msgid "_Master"
+msgstr "마스터(_M)"
+
+#. ue5PR
+#: sd/uiconfig/sdraw/ui/selectlayerdialog.ui:16
+msgctxt "selectlayerdialog|SelectLayerDialog"
+msgid "Select Layer"
+msgstr "레이어 선택"
+
+#. NEFQb
+#: sd/uiconfig/sdraw/ui/selectlayerdialog.ui:131
+msgctxt "selectlayerdialog|label1"
+msgid "Layer"
+msgstr "레이어"
+
+#. KBsVD
+#: sd/uiconfig/sdraw/ui/vectorize.ui:145
+msgctxt "vectorize|extended_tip|colors"
+msgid "Enter the number of colors to be displayed in the converted image. A polygon is generated for each occurrence of a color in the image."
+msgstr "변환한 이미지에 표시할 색상 수를 입력합니다. 이미지에 색상이 나타날 때마다 다각형이 생성됩니다."
+
+#. rtez6
+#: sd/uiconfig/simpress/ui/annotation.ui:32
+msgctxt "annotationmenu|delete"
+msgid "_Delete Comment"
+msgstr "코멘트 삭제(_D)"
+
+#. gAzBF
+#: sd/uiconfig/simpress/ui/annotation.ui:40
+msgctxt "annotationmenu|deleteby"
+msgid "Delete All Comments b_y %1"
+msgstr "%1이(가) 작성한 모든 코멘트 삭제(_Y)"
+
+#. VUb8r
+#: sd/uiconfig/simpress/ui/annotation.ui:48
+msgctxt "annotationmenu|deleteall"
+msgid "Delete _All Comments"
+msgstr "모든 코멘트 삭제(_A)"
+
+#. z4GFf
+#: sd/uiconfig/simpress/ui/annotationtagmenu.ui:26
+msgctxt "annotationtagmenu|delete"
+msgid "_Delete Comment"
+msgstr "코멘트 삭제(_D)"
+
+#. qtvyS
+#: sd/uiconfig/simpress/ui/annotationtagmenu.ui:34
+msgctxt "annotationtagmenu|deleteby"
+msgid "Delete All Comments b_y %1"
+msgstr "%1이(가) 작성한 모든 코멘트 삭제(_Y)"
+
+#. fByWA
+#: sd/uiconfig/simpress/ui/annotationtagmenu.ui:42
+msgctxt "annotationtagmenu|deleteall"
+msgid "Delete _All Comments"
+msgstr "모든 코멘트 삭제(_A)"
+
+#. bCCCX
+#: sd/uiconfig/simpress/ui/clientboxfragment.ui:13
+msgctxt "clientboxfragment|STR_DEAUTHORISE_CLIENT"
+msgid "Remove Client Authorization"
+msgstr "클라이언트 인증 제거"
+
+#. 9UB3T
+#: sd/uiconfig/simpress/ui/clientboxfragment.ui:43
+msgctxt "clientboxfragment|STR_ENTER_PIN"
+msgid "Enter PIN:"
+msgstr "PIN 입력:"
+
+#. qAefu
+#: sd/uiconfig/simpress/ui/customanimationeffecttab.ui:327
+msgctxt "customanimationeffecttab|text_delay_label"
+msgid "Delay between characters"
+msgstr "문자 간 지연"
+
+#. GKUGV
+#: sd/uiconfig/simpress/ui/customanimationfragment.ui:33 sd/uiconfig/simpress/ui/customanimationfragment.ui:131
+msgctxt "customanimationfragment|25"
+msgid "Tiny"
+msgstr "매우 작게"
+
+#. KFKEz
+#: sd/uiconfig/simpress/ui/customanimationfragment.ui:41 sd/uiconfig/simpress/ui/customanimationfragment.ui:139
+msgctxt "customanimationfragment|50"
+msgid "Smaller"
+msgstr "더 작게"
+
+#. 6PRME
+#: sd/uiconfig/simpress/ui/customanimationfragment.ui:49 sd/uiconfig/simpress/ui/customanimationfragment.ui:147
+msgctxt "customanimationfragment|150"
+msgid "Larger"
+msgstr "더 크게"
+
+#. kt7nE
+#: sd/uiconfig/simpress/ui/customanimationfragment.ui:57 sd/uiconfig/simpress/ui/customanimationfragment.ui:155
+msgctxt "customanimationfragment|400"
+msgid "Extra Large"
+msgstr "매우 크게"
+
+#. BzHuh
+#: sd/uiconfig/simpress/ui/customanimationfragment.ui:69
+msgctxt "customanimationfragment|90"
+msgid "Quarter Spin"
+msgstr "90도 회전"
+
+#. qJUof
+#: sd/uiconfig/simpress/ui/customanimationfragment.ui:77
+msgctxt "customanimationfragment|180"
+msgid "Half Spin"
+msgstr "180도 회전"
+
+#. ZPJWF
+#: sd/uiconfig/simpress/ui/customanimationfragment.ui:85
+msgctxt "customanimationfragment|360"
+msgid "Full Spin"
+msgstr "360도 회전"
+
+#. SgA3D
+#: sd/uiconfig/simpress/ui/customanimationfragment.ui:93
+msgctxt "customanimationfragment|720"
+msgid "Two Spins"
+msgstr "두 바퀴 회전"
+
+#. esALs
+#: sd/uiconfig/simpress/ui/customanimationfragment.ui:107
+msgctxt "customanimationfragment|clockwise"
+msgid "Clockwise"
+msgstr "시계 방향"
+
+#. eoS4e
+#: sd/uiconfig/simpress/ui/customanimationfragment.ui:115
+msgctxt "customanimationfragment|counterclock"
+msgid "Counter-clockwise"
+msgstr "시계 반대 방향"
+
+#. VBxbo
+#: sd/uiconfig/simpress/ui/customanimationspanel.ui:167
+msgctxt "customanimationspanel|STR_CUSTOMANIMATION_LIST_HELPTEXT"
+msgid "First select the slide element and then click 'Add' to add an animation effect."
+msgstr "먼저 슬라이드 요소를 선택한 다음 '추가'를 클릭하여 애니메이션 효과를 추가합니다."
+
+#. jkPKA
+#: sd/uiconfig/simpress/ui/customanimationtimingtab.ui:179
+msgctxt "customanimationtimingtab|label11"
+msgid "Timing"
+msgstr "타이밍"
+
+#. JZ8B7
+#: sd/uiconfig/simpress/ui/customslideshows.ui:54
+msgctxt "customslideshows|extended_tip|startshow"
+msgid "Runs the slide show. Ensure that a custom slide show is selected if you want to run a custom presentation."
+msgstr "슬라이드 쇼를 실행합니다. 사용자 지정 프레젠테이션을 실행하려면 사용자 지정 슬라이드 쇼가 선택되어 있는지 확인합니다."
+
+#. PsSmN
+#: sd/uiconfig/simpress/ui/displaywindow.ui:55
+msgctxt "displaywindow|STR_DISPLAYMODE_EDITMODES"
+msgid "Edit Modes"
+msgstr "편집 모드"
+
+#. 2ruat
+#: sd/uiconfig/simpress/ui/displaywindow.ui:107
+msgctxt "displaywindow|STR_DISPLAYMODE_MASTERMODES"
+msgid "Master Modes"
+msgstr "마스터 모드"
+
+#. EFWzn
+#: sd/uiconfig/simpress/ui/dockinganimation.ui:409
+msgctxt "dockinganimation|label1"
+msgid "Animation Group"
+msgstr "애니메이션 그룹"
+
+#. RbsTq
+#: sd/uiconfig/simpress/ui/dockinganimation.ui:653
+msgctxt "dockinganimation|extended_tip|DockingAnimation"
+msgid "Creates a custom animation on the current slide."
+msgstr "현재 슬라이드에 사용자 지정 애니메이션을 만듭니다."
+
+#. BnypD
+#: sd/uiconfig/simpress/ui/headerfooterdialog.ui:8
+msgctxt "headerfooterdialog|HeaderFooterDialog"
+msgid "Header and Footer"
+msgstr "머리글 및 꼬리말"
+
+#. htD4f
+#: sd/uiconfig/simpress/ui/headerfootertab.ui:315
+msgctxt "headerfootertab|footer_cb"
+msgid "_Footer"
+msgstr "꼬리말(_F)"
+
+#. 8m2Zk
+#: sd/uiconfig/simpress/ui/headerfootertab.ui:323
+msgctxt "headerfootertab|extended_tip|footer_cb"
+msgid "Adds the text that you enter in the Footer text box to the bottom of the slide."
+msgstr "꼬리말 텍스트 상자에 입력한 텍스트를 슬라이드 맨 아래에 추가합니다."
+
+#. 2uCnf
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:47
+msgctxt "impressprinteroptions|label7"
+msgid "Slides per page:"
+msgstr "페이지당 슬라이드 수:"
+
+#. XehMv
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:61
+msgctxt "impressprinteroptions|label1"
+msgid "Order:"
+msgstr "순서:"
+
+#. Bx8SG
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:76
+msgctxt "impressprinteroptions|extended_tip|impressdocument"
+msgid "Select which parts of the document should be printed."
+msgstr "문서에서 인쇄할 부분을 선택합니다."
+
+#. nPeoT
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:91
+msgctxt "impressprinteroptions|extended_tip|slidesperpage"
+msgid "Select how many slides to print per page."
+msgstr "페이지당 인쇄할 슬라이드 수를 선택합니다."
+
+#. B3gRG
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:106
+msgctxt "impressprinteroptions|extended_tip|slideperpageorder"
+msgid "Specify how to arrange slides on the printed page."
+msgstr "인쇄 페이지에 슬라이드를 배열하는 방법을 지정합니다."
+
+#. xTmU5
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:121
+msgctxt "impressprinteroptions|label3"
+msgid "Document"
+msgstr "문서"
+
+#. Hnm8g
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:158
+msgctxt "impressprinteroptions|extended_tip|printname"
+msgid "Specifies whether to print the page name of a document."
+msgstr "문서의 페이지 이름을 인쇄할지 지정합니다."
+
+#. LCGUQ
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:178
+msgctxt "impressprinteroptions|extended_tip|printdatetime"
+msgid "Specifies whether to print the current date and time."
+msgstr "현재 날짜와 시간을 인쇄할지 지정합니다."
+
+#. CsBqK
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:198
+msgctxt "impressprinteroptions|extended_tip|printhidden"
+msgid "Specifies whether to print the pages that are currently hidden."
+msgstr "현재 숨겨진 페이지를 인쇄할지 지정합니다."
+
+#. rA69H
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:243
+msgctxt "impressprinteroptions|originalcolors"
+msgid "Original colors"
+msgstr "원래 색상"
+
+#. XqwZg
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:252
+msgctxt "impressprinteroptions|extended_tip|originalcolors"
+msgid "Specifies to print in original colors."
+msgstr "원래 색상으로 인쇄하도록 지정합니다."
+
+#. udszJ
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:273
+msgctxt "impressprinteroptions|extended_tip|grayscale"
+msgid "Specifies to print colors as grayscale."
+msgstr "색상을 회색조로 인쇄하도록 지정합니다."
+
+#. fKqNu
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:294
+msgctxt "impressprinteroptions|extended_tip|blackandwhite"
+msgid "Specifies to print colors as black and white."
+msgstr "색상을 흑백으로 인쇄하도록 지정합니다."
+
+#. d9Se3
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:348
+msgctxt "impressprinteroptions|extended_tip|originalsize"
+msgid "Specifies that you do not want to further scale pages when printing."
+msgstr "인쇄 시 페이지 배율을 추가로 조정하지 않도록 지정합니다."
+
+#. od3P9
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:369
+msgctxt "impressprinteroptions|extended_tip|fittoprintable"
+msgid "Specifies whether to scale down objects that are beyond the margins of the current printer so they fit on the paper in the printer."
+msgstr "현재 프린터의 여백을 벗어난 개체를 프린터의 용지에 맞게 축소할지 지정합니다."
+
+#. XuTF9
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:390
+msgctxt "impressprinteroptions|extended_tip|distributeonmultiple"
+msgid "Prints a large format document, such as a poster or banner, by distributing the document page across multiple sheets of paper. The distribution option calculates how many sheets of paper are needed. You can then piece together the sheets."
+msgstr "포스터나 현수막 같은 대형 문서를 문서 페이지를 여러 장의 용지에 나누어 인쇄합니다. 분할 옵션은 필요한 용지 수를 계산합니다. 인쇄한 용지는 이어 붙일 수 있습니다."
+
+#. NDyEg
+#: sd/uiconfig/simpress/ui/impressprinteroptions.ui:411
+msgctxt "impressprinteroptions|extended_tip|tilesheet"
+msgid "Specifies that slides are to be printed in tiled format. If the slides are smaller than the paper, the slide will be repeated multiple times on one sheet of paper."
+msgstr "슬라이드를 바둑판식으로 인쇄하도록 지정합니다. 슬라이드가 용지보다 작으면 한 장의 용지에 슬라이드가 여러 번 반복됩니다."
+
+#. TLECB
+#: sd/uiconfig/simpress/ui/interactionpage.ui:203
+msgctxt "interactionpage|extended_tip|treedoc"
+msgid "Opens and displays a file during a slide show. If you select an ODF file as the target document, you can also specify the page that will open."
+msgstr "슬라이드 쇼 중에 파일을 열어 표시합니다. 대상 문서로 ODF 파일을 선택하면 열릴 페이지도 지정할 수 있습니다."
+
+#. DPToC
+#: sd/uiconfig/simpress/ui/layoutpanel.ui:41
+msgctxt "layoutpanel|extended_tip|layoutpanel_icons"
+msgid "List of available layout templates."
+msgstr "사용할 수 있는 레이아웃 템플릿 목록입니다."
+
+#. e84v4
+#: sd/uiconfig/simpress/ui/layoutwindow.ui:60
+msgctxt "layoutwindow|label5"
+msgid "Horizontal"
+msgstr "가로"
+
+#. usUqJ
+#: sd/uiconfig/simpress/ui/layoutwindow.ui:112
+msgctxt "layoutwindow|label6"
+msgid "Vertical"
+msgstr "세로"
+
+#. SFrZg
+#: sd/uiconfig/simpress/ui/masterlayoutdlg.ui:132
+msgctxt "masterlayoutdlg|footer"
+msgid "_Footer"
+msgstr "꼬리말(_F)"
+
+#. SFDjB
+#: sd/uiconfig/simpress/ui/masterlayoutdlg.ui:140
+msgctxt "masterlayoutdlg|extended_tip|footer"
+msgid "Adds a footer placeholder to the master slide."
+msgstr "슬라이드 마스터에 꼬리말 자리 표시자를 추가합니다."
+
+#. 2iPYT
+#: sd/uiconfig/simpress/ui/masterlayoutdlg.ui:213
+msgctxt "masterlayoutdlg|extended_tip|MasterLayoutDialog"
+msgid "Adds or removes header, footer, date, and slide number placeholders to the layout of the master slide."
+msgstr "슬라이드 마스터의 레이아웃에 머리글, 꼬리말, 날짜, 슬라이드 번호 자리 표시자를 추가하거나 제거합니다."
+
+#. DkLc7
+#: sd/uiconfig/simpress/ui/masterpagepanel.ui:41
+msgctxt "masterpagecurrentpanel|extended_tip|masterpagecurrent_icons"
+msgid "Currently selected master slide."
+msgstr "현재 선택한 슬라이드 마스터입니다."
+
+#. HCCBQ
+#: sd/uiconfig/simpress/ui/masterpagepanelall.ui:41
+msgctxt "masterpageallpanel|extended_tip|masterpageall_icons"
+msgid "Select master slide from available."
+msgstr "사용 가능한 항목에서 슬라이드 마스터를 선택합니다."
+
+#. tKDB6
+#: sd/uiconfig/simpress/ui/masterpagepanelrecent.ui:41
+msgctxt "masterpagerecentpanel|extended_tip|masterpagerecent_icons"
+msgid "Select recently used master slide."
+msgstr "최근에 사용한 슬라이드 마스터를 선택합니다."
+
+#. qF7zf
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:12
+msgctxt "navigatorpanelSTR_DRAGTYPE_URL"
+msgid "Insert as Hyperlink"
+msgstr "하이퍼링크로 삽입"
+
+#. ptpuN
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:20
+msgctxt "navigatorpanel|STR_DRAGTYPE_LINK"
+msgid "Insert as Link"
+msgstr "링크로 삽입"
+
+#. z7JSR
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:29
+msgctxt "navigatorpanel|STR_DRAGTYPE_EMBEDDED"
+msgid "Insert as Copy"
+msgstr "복사본으로 삽입"
+
+#. ZsXkT
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:65
+msgctxt "navigatorpanel|documents|tooltip_text"
+msgid "Open Documents"
+msgstr "열린 문서"
+
+#. LYLQc
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:69
+msgctxt "navigatorpanel|extended_tip|documents"
+msgid "Lists currently open presentations or drawings."
+msgstr "현재 열려 있는 프레젠테이션 또는 그리기 문서를 나열합니다."
+
+#. D6ag8
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:119
+msgctxt "navigatorpanel|STR_OBJECTS_TREE"
+msgid "Page Tree"
+msgstr "페이지 트리"
+
+#. Lqedn
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:145
+msgctxt "navigatorpanel|extended_tip|first"
+msgid "Jumps to the first page."
+msgstr "첫 페이지로 이동합니다."
+
+#. PJUma
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:161
+msgctxt "navigatorpanel|extended_tip|previous"
+msgid "Moves back one page."
+msgstr "한 페이지 뒤로 이동합니다."
+
+#. zbUVG
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:177
+msgctxt "navigatorpanel|extended_tip|next"
+msgid "Move forward one page."
+msgstr "한 페이지 앞으로 이동합니다."
+
+#. aPU7Y
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:193
+msgctxt "navigatorpanel|extended_tip|last"
+msgid "Jumps to the last page."
+msgstr "마지막 페이지로 이동합니다."
+
+#. pzb3K
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:271
+msgctxt "navigatorpanel|STR_NAVIGATOR_SHOW_NAMED_SHAPES"
+msgid "Named shapes"
+msgstr "이름 있는 도형"
+
+#. dLEPF
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:281
+msgctxt "navigatorpanel|STR_NAVIGATOR_SHOW_ALL_SHAPES"
+msgid "All shapes"
+msgstr "모든 도형"
+
+#. BJmWa
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:297
+msgctxt "navigatorpanel|STR_NAVIGATOR_FRONT_TO_BACK"
+msgid "Front to back"
+msgstr "앞에서 뒤로"
+
+#. 4e3oj
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:307
+msgctxt "navigatorpanel|STR_NAVIGATOR_BACK_TO_FRONT"
+msgid "Back to front"
+msgstr "뒤에서 앞으로"
+
+#. qGFEo
+#: sd/uiconfig/simpress/ui/notebookbar.ui:3058
+msgctxt "impressnotebookbar|FileLabel"
+msgid "_File"
+msgstr "파일(_F)"
+
+#. PyC4c
+#: sd/uiconfig/simpress/ui/notebookbar.ui:3077
+msgctxt "impressnotebookbar|HelpMenuButton"
+msgid "_Help"
+msgstr "도움말(_H)"
+
+#. DEQhQ
+#: sd/uiconfig/simpress/ui/notebookbar.ui:5245
+msgctxt "impressnotebookbar|FieldMenuButton"
+msgid "Fiel_d"
+msgstr "필드(_D)"
+
+#. 9GEAC
+#: sd/uiconfig/simpress/ui/notebookbar.ui:5763
+msgctxt "impressnotebookbar|InsertMenuButton"
+msgid "_Insert"
+msgstr "삽입(_I)"
+
+#. t3YwN
+#: sd/uiconfig/simpress/ui/notebookbar.ui:5866
+msgctxt "impressnotebookbar|InsertLabel"
+msgid "~Insert"
+msgstr "삽입(~I)"
+
+#. 58fjG
+#: sd/uiconfig/simpress/ui/notebookbar.ui:6512
+msgctxt "impressnotebookbar|SlideMenuButton"
+msgid "_Layout"
+msgstr "레이아웃(_L)"
+
+#. ArPLp
+#: sd/uiconfig/simpress/ui/notebookbar.ui:6597
+msgctxt "impressnotebookbar|LayoutLabel"
+msgid "~Layout"
+msgstr "레이아웃(~L)"
+
+#. p3Faf
+#: sd/uiconfig/simpress/ui/notebookbar.ui:14047
+msgctxt "impressnotebookbar|ObjectMenuButton"
+msgid "_Object"
+msgstr "개체(_O)"
+
+#. wL8mu
+#: sd/uiconfig/simpress/ui/notebookbar.ui:14154
+msgctxt "impressnotebookbar|ObjectLabel"
+msgid "~Object"
+msgstr "개체(~O)"
+
+#. AAosj
+#: sd/uiconfig/simpress/ui/notebookbar.ui:14620
+msgctxt "impressnotebookbar|MediaMenuButton"
+msgid "_Media"
+msgstr "미디어(_M)"
+
+#. GgHEg
+#: sd/uiconfig/simpress/ui/notebookbar.ui:14724
+msgctxt "impressnotebookbar|MediaLabel"
+msgid "~Media"
+msgstr "미디어(~M)"
+
+#. W9oCC
+#: sd/uiconfig/simpress/ui/notebookbar.ui:15532
+msgctxt "impressnotebookbar|FormMenuButton"
+msgid "Fo_rm"
+msgstr "양식(_R)"
+
+#. 7sAbT
+#: sd/uiconfig/simpress/ui/notebookbar.ui:15616
+msgctxt "ImpressNotebookbar|FormLabel"
+msgid "Fo~rm"
+msgstr "양식(~R)"
+
+#. aAdZJ
+#: sd/uiconfig/simpress/ui/notebookbar.ui:16411
+msgctxt "impressnotebookbar|FormMenuButton"
+msgid "_Master"
+msgstr "마스터(_M)"
+
+#. XAZEm
+#: sd/uiconfig/simpress/ui/notebookbar.ui:16495
+msgctxt "ImpressNotebookbar|MasterLabel"
+msgid "~Master"
+msgstr "마스터(~M)"
+
+#. DyZAq
+#: sd/uiconfig/simpress/ui/notebookbar.ui:17305
+msgctxt "ImpressNotebookbar|FormMenuButton"
+msgid "_View"
+msgstr "보기(_V)"
+
+#. rUJFu
+#: sd/uiconfig/simpress/ui/notebookbar.ui:17389
+msgctxt "ImpressNotebookbar|View2Label"
+msgid "~Outline"
+msgstr "개요(~O)"
+
+#. pA8DH
+#: sd/uiconfig/simpress/ui/notebookbar.ui:18176
+msgctxt "impressnotebookbar|FormMenuButton"
+msgid "3_d"
+msgstr "3D(_D)"
+
+#. xwrog
+#: sd/uiconfig/simpress/ui/notebookbar.ui:18283
+msgctxt "impressnotebookbar|FormLabel"
+msgid "3~d"
+msgstr "3D(~D)"
+
+#. syaDA
+#: sd/uiconfig/simpress/ui/notebookbar.ui:18340
+msgctxt "impressnotebookbar|FormMenuButton"
+msgid "E_xtension"
+msgstr "확장(_X)"
+
+#. Nwrnv
+#: sd/uiconfig/simpress/ui/notebookbar.ui:18414
+msgctxt "impressnotebookbar|ExtensionLabel"
+msgid "E~xtension"
+msgstr "확장(~X)"
+
+#. FSDrH
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:3267
+msgctxt "notebookbar_impress_compact|FileMenuButton"
+msgid "_File"
+msgstr "파일(_F)"
+
+#. LEEM5
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:3316
+msgctxt "notebookbar_impress_compact|FileLabel"
+msgid "~File"
+msgstr "파일(~F)"
+
+#. ujGqT
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:4685
+msgctxt "notebookbar_impress_compact|HomeMenuButton"
+msgid "_Home"
+msgstr "홈(_H)"
+
+#. NGYSB
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:4737
+msgctxt "notebookbar_impress_compact|HomeLabel"
+msgid "~Home"
+msgstr "홈(~H)"
+
+#. 4g3iJ
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:5260
+msgctxt "notebookbar_impress_compact|FieldMenuButton"
+msgid "Fiel_d"
+msgstr "필드(_D)"
+
+#. 927AD
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:5761
+msgctxt "notebookbar_impress_compact|InsertMenuButton"
+msgid "_Insert"
+msgstr "삽입(_I)"
+
+#. ZPHaB
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:5812
+msgctxt "notebookbar_impress_compact|InsertLabel"
+msgid "~Insert"
+msgstr "삽입(~I)"
+
+#. zEEiz
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:6598
+msgctxt "notebookbar_impress_compact|LayoutMenuButton"
+msgid "Layout"
+msgstr "레이아웃"
+
+#. EZeGS
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:6650
+msgctxt "notebookbar_impress_compact|LayoutLabel"
+msgid "~Layout"
+msgstr "레이아웃(~L)"
+
+#. sMsGk
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:7165
+msgctxt "notebookbar_impress_compact|ReviewMenuButton"
+msgid "_Review"
+msgstr "검토(_R)"
+
+#. pZ4A3
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:7217
+msgctxt "notebookbar_impress_compact|ReviewLabel"
+msgid "~Review"
+msgstr "검토(~R)"
+
+#. cRSR3
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:7754
+msgctxt "notebookbar_impress_compact|LayoutMenuButton"
+msgid "_Slide Show"
+msgstr "슬라이드 쇼(_S)"
+
+#. KAo9c
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:7806
+msgctxt "notebookbar_impress_compact|LayoutLabel"
+msgid "~Slide Show"
+msgstr "슬라이드 쇼(~S)"
+
+#. URjcx
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:8638
+msgctxt "notebookbar_impress_compact|ViewMenuButton"
+msgid "_View"
+msgstr "보기(_V)"
+
+#. SScpo
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:8690
+msgctxt "notebookbar_impress_compact|ViewLabel"
+msgid "~View"
+msgstr "보기(~V)"
+
+#. CzCMC
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:10374
+msgctxt "notebookbar_impress_compact|TableMenuButton"
+msgid "T_able"
+msgstr "표(_A)"
+
+#. mnepU
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:10425
+msgctxt "notebookbar_impress_compact|TableLabel"
+msgid "~Table"
+msgstr "표(~T)"
+
+#. BzXPB
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:11772
+msgctxt "notebookbar_impress_compact|ImageMenuButton"
+msgid "Image"
+msgstr "이미지"
+
+#. wD2ow
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:11827
+msgctxt "notebookbar_impress_compact|ImageLabel"
+msgid "Ima~ge"
+msgstr "이미지(~G)"
+
+#. ZqPYr
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:13602
+msgctxt "notebookbar_impress_compact|DrawMenuButton"
+msgid "D_raw"
+msgstr "그리기(_R)"
+
+#. 78DU3
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:13654
+msgctxt "notebookbar_impress_compact|ShapeLabel"
+msgid "~Draw"
+msgstr "그리기(~D)"
+
+#. uv2FE
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:14651
+msgctxt "notebookbar_impress_compact|ObjectMenuButton"
+msgid "Object"
+msgstr "개체"
+
+#. FSjqt
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:14703
+msgctxt "notebookbar_impress_compact|FrameLabel"
+msgid "~Object"
+msgstr "개체(~O)"
+
+#. t3Fmv
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:15846
+msgctxt "notebookbar_impress_compact|MediaButton"
+msgid "_Media"
+msgstr "미디어(_M)"
+
+#. HbptL
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:15897
+msgctxt "notebookbar_impress_compact|MediaLabel"
+msgid "~Media"
+msgstr "미디어(~M)"
+
+#. NNqQ2
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:17134
+msgctxt "notebookbar_impress_compact|FormButton"
+msgid "Fo_rm"
+msgstr "양식(_R)"
+
+#. DpFpM
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:17186
+msgctxt "notebookbar_impress_compact|FormLabel"
+msgid "Fo~rm"
+msgstr "양식(~R)"
+
+#. MNUFm
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:17938
+msgctxt "notebookbar_impress_compact|PrintPreviewButton"
+msgid "_Master"
+msgstr "마스터(_M)"
+
+#. NUiWE
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:17990
+msgctxt "notebookbar_impress_compact|FormLabel"
+msgid "~Master"
+msgstr "마스터(~M)"
+
+#. 4f9xG
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:18950
+msgctxt "notebookbar_impress_compact|FormButton"
+msgid "3_d"
+msgstr "3D(_D)"
+
+#. ntfL7
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:19002
+msgctxt "notebookbar_impress_compact|FormLabel"
+msgid "3~d"
+msgstr "3D(~D)"
+
+#. ntjaC
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:19081
+msgctxt "notebookbar_impress_compact|ExtensionMenuButton"
+msgid "E_xtension"
+msgstr "확장(_X)"
+
+#. Tu5f8
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:19139
+msgctxt "notebookbar_impress_compact|ExtensionLabel"
+msgid "E~xtension"
+msgstr "확장(~X)"
+
+#. abvtG
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:20140
+msgctxt "notebookbar_impress_compact|ToolsMenuButton"
+msgid "_Tools"
+msgstr "도구(_T)"
+
+#. oKhkv
+#: sd/uiconfig/simpress/ui/notebookbar_compact.ui:20192
+msgctxt "notebookbar_impress_compact|DevLabel"
+msgid "~Tools"
+msgstr "도구(~T)"
+
+#. GYqWX
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:3925 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:7575 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:9428 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:10517 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:11174 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:12036 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:12968
+msgctxt "notebookbar_groupedbar_compact|insertText"
+msgid "_Snap"
+msgstr "스냅(_S)"
+
+#. 5fAr4
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:4391
+msgctxt "notebookbar_groupedbar_compact|ExtensionMenuButton"
+msgid "E_xtension"
+msgstr "확장(_X)"
+
+#. fED72
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:4675 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:5494
+msgctxt "notebookbar_groupedbar_compact|formatt"
+msgid "F_ont"
+msgstr "글꼴(_O)"
+
+#. Tgwxy
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:5965
+msgctxt "notebookbar_groupedbar_compact|rowscolumnst"
+msgid "_Table"
+msgstr "표(_T)"
+
+#. DC7Hv
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:6883 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:11344
+msgctxt "notebookbar_groupedbar_compact|editdrawb"
+msgid "D_raw"
+msgstr "그리기(_R)"
+
+#. ncAKi
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:7308 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:9161 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:10250 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:10906 sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:11769
+msgctxt "notebookbar_groupedbar_compact|ArrangeButton"
+msgid "_Arrange"
+msgstr "정렬(_A)"
+
+#. 8pLR3
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:7759
+msgctxt "notebookbar_groupedbar_compact|draw"
+msgid "_Shape"
+msgstr "도형(_S)"
+
+#. BTzDn
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:8486
+msgctxt "notebookbar_groupedbar_compact|GridButton"
+msgid "_Fontwork"
+msgstr "폰트워크(_F)"
+
+#. PLqyG
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:8597
+msgctxt "notebookbar_groupedbar_compact|GridButton"
+msgid "_Grid"
+msgstr "격자(_G)"
+
+#. XL8kc
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:8733
+msgctxt "notebookbar_groupedbar_compact|graphicB"
+msgid "_Image"
+msgstr "이미지(_I)"
+
+#. snvvw
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:9544
+msgctxt "notebookbar_groupedbar_compact|GridB"
+msgid "Fi_lter"
+msgstr "필터(_L)"
+
+#. 5a4zV
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:9825
+msgctxt "notebookbar_groupedbar_compact|graphicB"
+msgid "_Object"
+msgstr "개체(_O)"
+
+#. Ghwp6
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:10677
+msgctxt "notebookbar_groupedbar_compact|graphicB"
+msgid "_Media"
+msgstr "미디어(_M)"
+
+#. w6MPS
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:12306
+msgctxt "notebookbar_groupedbar_compact|oleB"
+msgid "_Master"
+msgstr "마스터(_M)"
+
+#. MGQxe
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:13359
+msgctxt "impress_notebookbar_groupedbar_compact|FormButton"
+msgid "Fo_rm"
+msgstr "양식(_R)"
+
+#. sorSJ
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_full.ui:6147
+msgctxt "notebookbar_groupedbar_full|reviewp"
+msgid "_Review"
+msgstr "검토(_R)"
+
+#. L97gv
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:72
+msgctxt "extended_tip|startwithwizard"
+msgid "Specifies whether to activate the Select a Template window when opening a presentation with File - New - Presentation."
+msgstr "파일 - 새로 만들기 - 프레젠테이션으로 프레젠테이션을 열 때 템플릿 선택 창을 띄울지 지정합니다."
+
+#. a92dE
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:142
+msgctxt "extended_tip|copywhenmove"
+msgid "If enabled, a copy is created when you move an object while holding down the Ctrl key."
+msgstr "사용하면 Ctrl 키를 누른 채 개체를 이동할 때 복사본이 만들어집니다."
+
+#. vhiR2
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:177
+msgctxt "extended_tip|units"
+msgid "Determines the Unit of measurement for presentations."
+msgstr "프레젠테이션의 측정 단위를 정합니다."
+
+#. T9ukC
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:202
+msgctxt "optimpressgeneralpage|tabstoplabel"
+msgid "Ta_b stops:"
+msgstr "탭 간격(_B):"
+
+#. WQBqF
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:225
+msgctxt "extended_tip|metricFields"
+msgid "Defines the spacing between tab stops."
+msgstr "탭 사이의 간격을 정의합니다."
+
+#. tgZUG
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:251
+msgctxt "extended_tip|objalwymov"
+msgid "Specifies that you want to move an object with the Rotate tool enabled. If Objects always moveable is not marked, the Rotate tool can only be used to rotate an object."
+msgstr "회전 도구가 사용 중인 상태에서 개체를 이동하도록 지정합니다. '개체를 항상 이동 가능'이 선택되어 있지 않으면 회전 도구는 개체를 회전할 때만 사용할 수 있습니다."
+
+#. 8cyDE
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:262
+msgctxt "optimpressgeneralpage|distortcb"
+msgid "Do not distort objects in curve"
+msgstr "곡선에서 개체를 왜곡하지 않음"
+
+#. Di3Vo
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:286
+msgctxt "extended_tip|backgroundback"
+msgid "Specifies whether to use the cache for displaying objects on the master slide."
+msgstr "슬라이드 마스터의 개체를 표시할 때 캐시를 사용할지 지정합니다."
+
+#. 4dCoV
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:418
+msgctxt "extended_tip|cbCompatibility"
+msgid "Specifies that Impress calculates the paragraph spacing exactly like Microsoft PowerPoint."
+msgstr "Impress가 단락 간격을 Microsoft PowerPoint와 똑같이 계산하도록 지정합니다."
+
+#. EQqRZ
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:520
+msgctxt "extended_tip|textselected"
+msgid "Specifies whether to select a text box by clicking the text."
+msgstr "텍스트를 클릭하여 텍스트 상자를 선택할지 지정합니다."
+
+#. g2KSM
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:733
+msgctxt "extended_tip|scaleBox"
+msgid "Determines the drawing scale on the status bar."
+msgstr "상태 표시줄의 그리기 배율을 정합니다."
+
+#. 67gzU
+#: sd/uiconfig/simpress/ui/optimpressgeneralpage.ui:798
+msgctxt "extended_tip|OptSavePage"
+msgid "Defines the general options for drawing or presentation documents."
+msgstr "그리기 또는 프레젠테이션 문서의 일반 옵션을 정의합니다."
+
+#. c5owK
+#: sd/uiconfig/simpress/ui/pmimagespage.ui:41
+msgctxt "pmimagespage|STR_REMOVE_CROP_AREA"
+msgid "_Delete cropped image areas"
+msgstr "잘라낸 이미지 영역 삭제(_D)"
+
+#. bw3Ac
+#: sd/uiconfig/simpress/ui/pmimagespage.ui:55
+msgctxt "pmimagespage|STR_EMBED_LINKED_GRAPHICS"
+msgid "_Embed external images"
+msgstr "외부 이미지 포함(_E)"
+
+#. vF2CP
+#: sd/uiconfig/simpress/ui/pmimagespage.ui:76
+msgctxt "pmimagespage|STR_IMAGE_RESOLUTION"
+msgid "Reduce _image resolution"
+msgstr "이미지 해상도 줄이기(_I)"
+
+#. JXujg
+#: sd/uiconfig/simpress/ui/pmimagespage.ui:94
+msgctxt "pmimagespage|LB_RESOLUTION"
+msgid "150 DPI (projector resolution)"
+msgstr "150 DPI (프로젝터 해상도)"
+
+#. 2hKhk
+#: sd/uiconfig/simpress/ui/pmimagespage.ui:113
+msgctxt "pmimagespage|STR_LOSSLESS_COMPRESSION"
+msgid "_Lossless compression"
+msgstr "무손실 압축(_L)"
+
+#. GLtSt
+#: sd/uiconfig/simpress/ui/pmimagespage.ui:128
+msgctxt "pmimagespage|STR_JPEG_COMPRESSION"
+msgid "_JPEG compression"
+msgstr "JPEG 압축(_J)"
+
+#. 22Nif
+#: sd/uiconfig/simpress/ui/pmimagespage.ui:152
+msgctxt "pmimagespage|STR_IMAGE_RESOLUTION"
+msgid "_Quality in %"
+msgstr "품질(%)(_Q)"
+
+#. xYnbA
+#: sd/uiconfig/simpress/ui/pmimagespage.ui:188
+msgctxt "pmimagespages|STR_GRAPHIC_OPTIMIZATION"
+msgid "Choose settings for optimizing images"
+msgstr "이미지 최적화 설정 선택"
+
+#. w6qX4
+#: sd/uiconfig/simpress/ui/pminfodialog.ui:29
+msgctxt "pminfodialog|ask"
+msgid "_Open newly created presentation"
+msgstr "새로 만든 프레젠테이션 열기(_O)"
+
+#. 9HUiB
+#: sd/uiconfig/simpress/ui/pmintropage.ui:40
+msgctxt "pmintropage|STR_INTRODUCTION_T"
+msgid ""
+"The Presentation Minimizer is used to reduce the file size of the current presentation. Images will be compressed and data, that is no longer needed, will be removed.\n"
+"\n"
+"        At the last step of the wizard you can choose to apply the changes to the current presentation or to create an optimized new version of the presentation."
+msgstr ""
+"프레젠테이션 최소화 도구는 현재 프레젠테이션의 파일 크기를 줄이는 데 사용합니다. 이미지는 압축되고 더 이상 필요하지 않은 데이터는 제거됩니다.\n"
+"\n"
+"        마법사의 마지막 단계에서 변경 내용을 현재 프레젠테이션에 적용하거나 최적화한 새 버전의 프레젠테이션을 만들 수 있습니다."
+
+#. NPMR9
+#: sd/uiconfig/simpress/ui/pmintropage.ui:95
+msgctxt "pmintropage|STR_CHOSE_SETTINGS"
+msgid "_Choose settings for Presentation Minimizer"
+msgstr "프레젠테이션 최소화 도구 설정 선택(_C)"
+
+#. kJS2d
+#: sd/uiconfig/simpress/ui/pmobjectspage.ui:36
+msgctxt "pmimagespage|STR_OLE_REPLACE"
+msgid "Create static replacement images for OLE objects"
+msgstr "OLE 개체의 정적 대체 이미지 만들기"
+
+#. LkYsy
+#: sd/uiconfig/simpress/ui/pmobjectspage.ui:51
+msgctxt "pmobjectspage|STR_ALL_OLE_OBJECTS"
+msgid "For _all OLE objects"
+msgstr "모든 OLE 개체(_A)"
+
+#. hocJG
+#: sd/uiconfig/simpress/ui/pmobjectspage.ui:67
+msgctxt "pmobjectspage|STR_ALIEN_OLE_OBJECTS_ONLY"
+msgid "_For OLE objects not based on OpenDocument format"
+msgstr "OpenDocument 형식 기반이 아닌 OLE 개체만(_F)"
+
+#. CcCfe
+#: sd/uiconfig/simpress/ui/pmobjectspage.ui:106
+msgctxt "pmobjectspages|STR_OLE_OPTIMIZATION"
+msgid "Choose settings for replacing OLE objects"
+msgstr "OLE 개체 대체 설정 선택"
+
+#. bRB3B
+#: sd/uiconfig/simpress/ui/pmslidespage.ui:36
+msgctxt "pmslidespage|STR_DELETE_MASTER_PAGES"
+msgid "Delete unused _master slides"
+msgstr "사용하지 않는 슬라이드 마스터 삭제(_M)"
+
+#. wDvum
+#: sd/uiconfig/simpress/ui/pmslidespage.ui:50
+msgctxt "pmslidespage|STR_DELETE_HIDDEN_SLIDES"
+msgid "Delete hidden _slides"
+msgstr "숨겨진 슬라이드 삭제(_S)"
+
+#. EoDRG
+#: sd/uiconfig/simpress/ui/pmslidespage.ui:64
+msgctxt "pmslidespage|STR_CUSTOM_SHOW"
+msgid "Delete slides that are not used for the _custom slide show"
+msgstr "사용자 지정 슬라이드 쇼에 사용하지 않는 슬라이드 삭제(_C)"
+
+#. TEzVE
+#: sd/uiconfig/simpress/ui/pmslidespage.ui:97
+msgctxt "pmslidespage|STR_DELETE_NOTES_PAGES"
+msgid "_Clear notes"
+msgstr "슬라이드 노트 지우기(_C)"
+
+#. Jsmp2
+#: sd/uiconfig/simpress/ui/pmslidespage.ui:115
+msgctxt "pmslidespages|STR_CHOOSE_SLIDES"
+msgid "Choose which slides to delete"
+msgstr "삭제할 슬라이드 선택"
+
+#. cBtLF
+#: sd/uiconfig/simpress/ui/pmsummarypage.ui:47
+msgctxt "pmsummarypage|STR_APPLY_TO_CURRENT"
+msgid "_Apply changes to current presentation"
+msgstr "현재 프레젠테이션에 변경 내용 적용(_A)"
+
+#. mBhDk
+#: sd/uiconfig/simpress/ui/pmsummarypage.ui:63
+msgctxt "pmsummarypage|STR_SAVE_AS"
+msgid "_Duplicate presentation before applying changes"
+msgstr "변경 내용을 적용하기 전에 프레젠테이션 복제(_D)"
+
+#. PiAHE
+#: sd/uiconfig/simpress/ui/pmsummarypage.ui:105
+msgctxt "pmsummarypage|STR_SAVE_SETTINGS"
+msgid "_Save settings as"
+msgstr "설정을 다음 이름으로 저장(_S)"
+
+#. Ubstx
+#: sd/uiconfig/simpress/ui/pmsummarypage.ui:250
+msgctxt "pmsummarypages|STR_SUMMARY_TITLE"
+msgid "Choose where to apply the following changes"
+msgstr "다음 변경 내용을 적용할 위치 선택"
+
+#. mGQKG
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:308
+msgctxt "presentationdialog|extended_tip|window"
+msgid "Slide show runs in the Impress program window."
+msgstr "슬라이드 쇼가 Impress 프로그램 창에서 실행됩니다."
+
+#. Pf7Lq
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:366
+msgctxt "presentationdialog|showlogo"
+msgid "Show _logo during pause"
+msgstr "일시 중지 중에 로고 표시(_L)"
+
+#. jCenX
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:375
+msgctxt "presentationdialog|extended_tip|showlogo"
+msgid "Displays the application logo on the pause slide."
+msgstr "일시 중지 슬라이드에 응용 프로그램 로고를 표시합니다."
+
+#. VwyTM
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:422
+msgctxt "presentationdialog|manualslides"
+msgid "Disable auto_matic change of slides"
+msgstr "슬라이드 자동 전환 사용 안 함(_M)"
+
+#. ZDh3S
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:498
+msgctxt "presentationdialog|animationsallowed"
+msgid "Enable _animated images"
+msgstr "움직이는 이미지 사용(_A)"
+
+#. ABNgK
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:517
+msgctxt "presentationdialog|alwaysontop"
+msgid "Keep Presentation always _on top"
+msgstr "프레젠테이션을 항상 위에 유지(_O)"
+
+#. 49nwd
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:525
+msgctxt "presentationdialog|extended_tip|alwaysontop"
+msgid "The Impress window remains on top during the presentation. No other program will show its window in front of your presentation."
+msgstr "프레젠테이션 중에 Impress 창이 맨 위에 유지됩니다. 다른 프로그램 창은 프레젠테이션 앞에 표시되지 않습니다."
+
+#. qEFbc
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:536
+msgctxt "presentationdialog|enableinteractivemode"
+msgid "Live-mode slideshow editing"
+msgstr "라이브 모드 슬라이드 쇼 편집"
+
+#. LBA6D
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:544
+msgctxt "presentationdialog|extended_tip|enableinteractivemode"
+msgid "The Impress main document window remains active during the presentation. Users can continue editing slide content, which will be reflected in the running slideshow."
+msgstr "프레젠테이션 중에도 Impress 주 문서 창이 활성 상태로 유지됩니다. 사용자는 슬라이드 내용을 계속 편집할 수 있으며, 변경 내용은 실행 중인 슬라이드 쇼에 반영됩니다."
+
+#. HiAEG
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:559
+msgctxt "presentationdialog|label4"
+msgid "Presentation Options"
+msgstr "프레젠테이션 옵션"
+
+#. AZSrN
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:640
+msgctxt "presentationdialog|console_cb"
+msgid "Full screen"
+msgstr "전체 화면"
+
+#. 4k2RM
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:641
+msgctxt "presentationdialog|console_cb"
+msgid "Windowed"
+msgstr "창 모드"
+
+#. CSkxv
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:642
+msgctxt "presentationdialog|console_cb"
+msgid "Disabled"
+msgstr "사용 안 함"
+
+#. NBk5R
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:654
+msgctxt "presentationdialog|console_label"
+msgid "Presenter console:"
+msgstr "발표자 콘솔:"
+
+#. LzBuo
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:666
+msgctxt "presentationdialog|shownavigationbutton"
+msgid "Show navigation bar"
+msgstr "탐색 모음 표시"
+
+#. etSay
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:670
+msgctxt "presentationdialog|shownavigationbutton|tooltip_text"
+msgid "Show navigation bar at the bottom of the presentation"
+msgstr "프레젠테이션 아래쪽에 탐색 모음 표시"
+
+#. VDHC6
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:686
+msgctxt "presentationdialog|navbar_btn_size_label"
+msgid "Buttons size:"
+msgstr "단추 크기:"
+
+#. GJSvo
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:699
+msgctxt "presentationdialog|navigation_buttons_size_cb"
+msgid "Automatic"
+msgstr "자동"
+
+#. J27bK
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:700
+msgctxt "presentationdialog|navigation_buttons_size_cb"
+msgid "Small"
+msgstr "작게"
+
+#. oGcUo
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:701
+msgctxt "presentationdialog|navigation_buttons_size_cb"
+msgid "Large"
+msgstr "크게"
+
+#. KVU6G
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:702
+msgctxt "presentationdialog|navigation_buttons_size_cb"
+msgid "Extra Large"
+msgstr "매우 크게"
+
+#. ax8fc
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:706
+msgctxt "extended_tip | iconsize"
+msgid "Specifies the display size of navigation bar icons."
+msgstr "탐색 모음 아이콘의 표시 크기를 지정합니다."
+
+#. fNbWu
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:777
+msgctxt "presentationdialog|label3"
+msgid "Display"
+msgstr "표시"
+
+#. oUP7T
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:808
+msgctxt "presentationdialog|enableremote"
+msgid "Enable remote control"
+msgstr "원격 제어 사용"
+
+#. 8jdZL
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:822
+msgctxt "presentationdialog|learnmore"
+msgid "Download App ..."
+msgstr "앱 다운로드 ..."
+
+#. j9Lh8
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:826
+msgctxt "presentationdialog|learnmore|tooltip_text"
+msgid "Download LibreOffice Impress Remote to remotely control the presentation from your smartphone or smartwatch."
+msgstr "LibreOffice Impress Remote를 다운로드하여 스마트폰이나 스마트워치에서 프레젠테이션을 원격으로 제어합니다."
+
+#. VqnxK
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:839
+msgctxt "presentationdialog|enableremoteinsecure"
+msgid "Enable insecure WiFi connections"
+msgstr "안전하지 않은 WiFi 연결 사용"
+
+#. HjN2b
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:843
+msgctxt "presentationdialog|enableremoteinsecure|tooltip_text"
+msgid "In addition to Bluetooth connections, enable insecure and unencrypted connections via IP on all network interfaces. Not recommended in public settings."
+msgstr "블루투스 연결 외에도 모든 네트워크 인터페이스에서 IP를 통한 안전하지 않고 암호화되지 않은 연결을 사용합니다. 공공장소에서는 권장하지 않습니다."
+
+#. hReeE
+#: sd/uiconfig/simpress/ui/presentationdialog.ui:861
+msgctxt "presentationdialog|label3"
+msgid "Remote control"
+msgstr "원격 제어"
+
+#. KFsSk
+#: sd/uiconfig/simpress/ui/prntopts.ui:41
+msgctxt "extended_tip|papertryfrmprntrcb"
+msgid "Determines that the paper tray to be used is the one defined in the printer setup."
+msgstr "사용할 용지함을 프린터 설정에 정의된 것으로 정합니다."
+
+#. BY9Lo
+#: sd/uiconfig/simpress/ui/prntopts.ui:90
+msgctxt "extended_tip|fittopgrb"
+msgid "Specifies whether to scale down objects that are beyond the margins of the current printer, so that they fit on the paper in the printer."
+msgstr "현재 프린터의 여백을 벗어난 개체를 프린터의 용지에 맞게 축소할지 지정합니다."
+
+#. afFiH
+#: sd/uiconfig/simpress/ui/prntopts.ui:158
+msgctxt "extended_tip|frontcb"
+msgid "Select Front to print the front of a brochure."
+msgstr "브로슈어의 앞면을 인쇄하려면 '앞면'을 선택합니다."
+
+#. B3z27
+#: sd/uiconfig/simpress/ui/prntopts.ui:178
+msgctxt "extended_tip|backcb"
+msgid "Select Back to print the back of a brochure."
+msgstr "브로슈어의 뒷면을 인쇄하려면 '뒷면'을 선택합니다."
+
+#. tFJRe
+#: sd/uiconfig/simpress/ui/prntopts.ui:284
+msgctxt "extended_tip|pagenmcb"
+msgid "Specifies whether to print the page name."
+msgstr "페이지 이름을 인쇄할지 지정합니다."
+
+#. RFT4B
+#: sd/uiconfig/simpress/ui/prntopts.ui:304
+msgctxt "extended_tip|datecb"
+msgid "Specifies whether to print the current date."
+msgstr "현재 날짜를 인쇄할지 지정합니다."
+
+#. aPHPX
+#: sd/uiconfig/simpress/ui/prntopts.ui:324
+msgctxt "extended_tip|timecb"
+msgid "Specifies whether to print the current time."
+msgstr "현재 시간을 인쇄할지 지정합니다."
+
+#. CZxYk
+#: sd/uiconfig/simpress/ui/prntopts.ui:344
+msgctxt "extended_tip|hiddenpgcb"
+msgid "Specifies whether to print the pages that are hidden from the presentation."
+msgstr "프레젠테이션에서 숨겨진 페이지를 인쇄할지 지정합니다."
+
+#. pjmw3
+#: sd/uiconfig/simpress/ui/prntopts.ui:462
+msgctxt "extended_tip|defaultrb"
+msgid "Specifies that you want to print in original colors."
+msgstr "원래 색상으로 인쇄하도록 지정합니다."
+
+#. 85Da5
+#: sd/uiconfig/simpress/ui/prntopts.ui:483
+msgctxt "extended_tip|grayscalerb"
+msgid "Specifies that you want to print colors as grayscale."
+msgstr "색상을 회색조로 인쇄하도록 지정합니다."
+
+#. CcezY
+#: sd/uiconfig/simpress/ui/prntopts.ui:504
+msgctxt "extended_tip|blackwhiterb"
+msgid "Specifies that you want to print the document in black and white."
+msgstr "문서를 흑백으로 인쇄하도록 지정합니다."
+
+#. XxPhN
+#: sd/uiconfig/simpress/ui/prntopts.ui:654
+msgctxt "extended_tip|prntopts"
+msgid "Specifies print settings within a drawing or presentation document."
+msgstr "그리기 또는 프레젠테이션 문서의 인쇄 설정을 지정합니다."
+
+#. zoP5A
+#: sd/uiconfig/simpress/ui/remotedialog.ui:163
+msgctxt "remotedialog|extended_tip|RemoteDialog"
+msgid "List all Impress Remote available connections."
+msgstr "사용 가능한 모든 Impress Remote 연결을 나열합니다."
+
+#. mUwRB
+#: sd/uiconfig/simpress/ui/sdviewpage.ui:30
+msgctxt "extended_tip|ruler"
+msgid "Specifies whether to display the rulers at the top and to the left of the work area."
+msgstr "작업 영역의 위쪽과 왼쪽에 눈금자를 표시할지 지정합니다."
+
+#. B2eHZ
+#: sd/uiconfig/simpress/ui/sdviewpage.ui:49
+msgctxt "extended_tip|dragstripes"
+msgid "Specifies whether to display guides when moving an object."
+msgstr "개체를 이동할 때 안내선을 표시할지 지정합니다."
+
+#. rRDtR
+#: sd/uiconfig/simpress/ui/sdviewpage.ui:68
+msgctxt "extended_tip|handlesbezier"
+msgid "Displays the control points of all Bézier points if you have previously selected a Bézier curve. If the All control points in Bézier editor option is not marked, only the control points of the selected Bézier points will be visible."
+msgstr "이전에 베지어 곡선을 선택한 경우 모든 베지어 점의 조절점을 표시합니다. '베지어 편집기의 모든 조절점' 옵션이 선택되어 있지 않으면 선택한 베지어 점의 조절점만 표시됩니다."
+
+#. CqfUG
+#: sd/uiconfig/simpress/ui/sdviewpage.ui:87
+msgctxt "extended_tip|moveoutline"
+msgid "The contour line of each individual object is displayed when moving this object."
+msgstr "개체를 이동할 때 각 개체의 윤곽선이 표시됩니다."
+
+#. peBce
+#: sd/uiconfig/simpress/ui/sdviewpage.ui:162
+msgctxt "extended_tip|SdViewPage"
+msgid "Specifies the available display modes."
+msgstr "사용할 수 있는 표시 모드를 지정합니다."
+
+#. rCXNj
+#: sd/uiconfig/simpress/ui/slidecontextmenu.ui:38
+msgctxt "slidecontextmenu|pen"
+msgid "Mouse Pointer as _Pen"
+msgstr "마우스 포인터를 펜으로(_P)"
+
+#. Mfe9M
+#: sd/uiconfig/simpress/ui/slidecontextmenu.ui:46
+msgctxt "slidecontextmenu|width"
+msgid "_Pen Thickness"
+msgstr "펜 두께(_P)"
+
+#. DBgNQ
+#: sd/uiconfig/simpress/ui/slidedesigndialog.ui:8
+msgctxt "slidedesigndialog|SlideDesignDialog"
+msgid "Available Master Slides"
+msgstr "사용 가능한 슬라이드 마스터"
+
+#. KDCjh
+#: sd/uiconfig/simpress/ui/slidedesigndialog.ui:33
+msgctxt "slidedesigndialog|extended_tip|load"
+msgid "Displays the Load Master Slide dialog, where you can select additional slide designs."
+msgstr "'슬라이드 마스터 불러오기' 대화 상자를 표시합니다. 여기에서 추가 슬라이드 디자인을 선택할 수 있습니다."
+
+#. SRRvK
+#: sd/uiconfig/simpress/ui/slidedesigndialog.ui:212
+msgctxt "slidedesigndialog|extended_tip|SlideDesignDialog"
+msgid "Displays the Available Master Slides dialog, where you can select a layout scheme for the current slide. Any objects in the slide design are inserted behind objects in the current slide."
+msgstr "'사용 가능한 슬라이드 마스터' 대화 상자를 표시합니다. 여기에서 현재 슬라이드의 레이아웃 구성을 선택할 수 있습니다. 슬라이드 디자인의 개체는 현재 슬라이드의 개체 뒤에 삽입됩니다."
+
+#. bFejF
+#: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:278
+msgctxt "slidetransitionspanel|rb_auto_after"
+msgid "After:"
+msgstr "다음 시간 후:"
+
+#. s8FTF
+#: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:357
+msgctxt "slidetransitionspanel|rb_disabled"
+msgid "Disabled"
+msgstr "사용 안 함"
+
+#. iURkx
+#: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:366
+msgctxt "slidetransitionspanel|extended_tip|rb_disabled"
+msgid "Select to advance to the next slide on a mouse click."
+msgstr "마우스를 클릭할 때 다음 슬라이드로 전환하려면 선택합니다."
+
+#. p4uH3
+#: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:378
+msgctxt "slidetransitionspanel|rb_auto_repeat"
+msgid "After :"
+msgstr "다음 시간 후 :"
+
+#. a9TLd
+#: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:390
+msgctxt "slidetransitionspanel|extended_tip|rb_auto_repeat"
+msgid "Select to advance to the next slide after a number of seconds. Enter the seconds in the numerical field next to the spin button, or click the spin button."
+msgstr "일정 시간(초)이 지난 후 다음 슬라이드로 전환하려면 선택합니다. 스핀 단추 옆의 숫자 입력란에 시간(초)을 입력하거나 스핀 단추를 클릭합니다."
+
+#. YqpBf
+#: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:412
+msgctxt "slidetransitionspanel|extended_tip|rb_auto_repeat_value"
+msgid "Select to advance to the next slide after a number of seconds. Enter the seconds in the numerical field next to the spin button, or click the spin button."
+msgstr "일정 시간(초)이 지난 후 다음 슬라이드로 전환하려면 선택합니다. 스핀 단추 옆의 숫자 입력란에 시간(초)을 입력하거나 스핀 단추를 클릭합니다."
+
+#. F5Q8G
+#: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:427
+msgctxt "slidetransitionspanel|rb_auto_repeat"
+msgid "Repeat Slideshow"
+msgstr "슬라이드 쇼 반복"
+
+#. fKBVs
+#: sd/uiconfig/simpress/ui/tabledesignpanel.ui:152
+msgctxt "tabledesignpanel|menunew"
+msgid "New"
+msgstr "새로 만들기"
+
+#. 8myJL
+#: sd/uiconfig/simpress/ui/tabledesignpanel.ui:194
+msgctxt "tabledesignpanel|menufirstrow"
+msgid "Header row..."
+msgstr "머리글 행..."
+
+#. 3yZqr
+#: sd/uiconfig/simpress/ui/tabledesignpanel.ui:210
+msgctxt "tabledesignpanel|menuoddrows"
+msgid "Banded rows..."
+msgstr "줄무늬 행..."
+
+#. MhPWp
+#: sd/uiconfig/simpress/ui/tabledesignpanel.ui:240
+msgctxt "tabledesignpanel|menuoddcolumns"
+msgid "Banded columns..."
+msgstr "줄무늬 열..."

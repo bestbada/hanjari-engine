@@ -1,0 +1,5454 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-12-16 19:13+0100\n"
+"PO-Revision-Date: 2025-11-21 19:55+0000\n"
+"Last-Translator: \"DaeHyun Sung(성대현, 成大鉉)\" <sungdh86@gmail.com>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/svxmessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1552719856.000000\n"
+
+#. CdVKa
+#: include/svx/strings.hrc:66
+msgctxt "STR_ObjNameSingulPOLY_PointCount"
+msgid "Polygon with %2 points"
+msgstr "점 %2개인 다각형"
+
+#. LFcmm
+#: include/svx/strings.hrc:69
+msgctxt "STR_ObjNameSingulPLIN_PointCount"
+msgid "Polyline with %2 points"
+msgstr "점 %2개인 다중 선"
+
+#. pCiar
+#: include/svx/strings.hrc:116
+msgctxt "STR_ObjNameSingulGRAFPDF"
+msgid "PDF"
+msgstr "PDF"
+
+#. 7zF99
+#: include/svx/strings.hrc:117
+msgctxt "STR_ObjNamePluralGRAFPDF"
+msgid "PDFs"
+msgstr "PDF"
+
+#. G3DCW
+#: include/svx/strings.hrc:206
+msgctxt "STR_DragInsertGluePoint"
+msgid "Insert gluepoint to %1"
+msgstr "%1에 붙임점 삽입"
+
+#. YxpLB
+#: include/svx/strings.hrc:235
+msgctxt "STR_ViewMarkedGluePoint"
+msgid "Gluepoint from %1"
+msgstr "%1의 붙임점"
+
+#. qCFmV
+#: include/svx/strings.hrc:236
+msgctxt "STR_ViewMarkedGluePoints"
+msgid "%2 gluepoints from %1"
+msgstr "%1의 붙임점 %2개"
+
+#. BLEE8
+#: include/svx/strings.hrc:241
+msgctxt "STR_ViewMarkGluePoints"
+msgid "Mark gluepoints"
+msgstr "붙임점 선택"
+
+#. eH9Vs
+#: include/svx/strings.hrc:242
+msgctxt "STR_ViewMarkMoreGluePoints"
+msgid "Mark additional gluepoints"
+msgstr "붙임점 추가 선택"
+
+#. 9ce3L
+#: include/svx/strings.hrc:261
+msgctxt "STR_UndoObjDecorative"
+msgid "Change decorative of %1"
+msgstr "%1의 장식용 속성 변경"
+
+#. AtDxf
+#: include/svx/strings.hrc:366
+msgctxt "SIP_SA_SHADOWBLUR"
+msgid "Shadow blur"
+msgstr "그림자 흐림"
+
+#. 8sDXi
+#: include/svx/strings.hrc:379
+msgctxt "SIP_SA_CORNER_RADIUS"
+msgid "Corner radius"
+msgstr "모서리 반경"
+
+#. uhu4u
+#: include/svx/strings.hrc:401
+msgctxt "SIP_SA_TEXTCOLUMNS_NUMBER"
+msgid "Number of columns"
+msgstr "단 수"
+
+#. PWMSJ
+#: include/svx/strings.hrc:402
+msgctxt "SIP_SA_TEXTCOLUMNS_SPACING"
+msgid "Column spacing"
+msgstr "단 간격"
+
+#. R4HoU
+#: include/svx/strings.hrc:430
+msgctxt "SIP_SA_MEASUREUNIT"
+msgid "Unit of measurement"
+msgstr "측정 단위"
+
+#. sVVe2
+#: include/svx/strings.hrc:432
+msgctxt "SIP_SA_MEASURESHOWUNIT"
+msgid "Unit of measurement display"
+msgstr "측정 단위 표시"
+
+#. kVnke
+#: include/svx/strings.hrc:516
+msgctxt "SIP_SA_GLOW_RADIUS"
+msgid "Radius of glow effect"
+msgstr "네온 효과 반경"
+
+#. 3hvai
+#: include/svx/strings.hrc:517
+msgctxt "SIP_SA_GLOW_COLOR"
+msgid "Color of glow effect"
+msgstr "네온 효과 색"
+
+#. eCSE2
+#: include/svx/strings.hrc:518
+msgctxt "SIP_SA_GLOW_TRANSPARENCY"
+msgid "Transparency of glow effect"
+msgstr "네온 효과 투명도"
+
+#. CvF8X
+#: include/svx/strings.hrc:519
+msgctxt "SIP_SA_GLOW_TEXT_RADIUS"
+msgid "Radius of text glow effect"
+msgstr "텍스트 네온 효과 반경"
+
+#. 3YqAj
+#: include/svx/strings.hrc:520
+msgctxt "SIP_SA_GLOW_TEXT_COLOR"
+msgid "Color of text glow effect"
+msgstr "텍스트 네온 효과 색"
+
+#. Abrzq
+#: include/svx/strings.hrc:521
+msgctxt "SIP_SA_GLOW_TEXT_TRANSPARENCY"
+msgid "Transparency of text glow effect"
+msgstr "텍스트 네온 효과 투명도"
+
+#. 8qNHk
+#: include/svx/strings.hrc:522
+msgctxt "SIP_SA_SOFTEDGE_RADIUS"
+msgid "Radius of soft edge effect"
+msgstr "부드러운 가장자리 효과 반경"
+
+#. 8Gnwd
+#: include/svx/strings.hrc:540
+msgctxt "STR_ObjNameSingulFONTWORK"
+msgid "Fontwork"
+msgstr "폰트워크"
+
+#. BYCbC
+#: include/svx/strings.hrc:546
+msgctxt "RID_SVXSTR_USE_BACKGROUND"
+msgid "Use Slide Background"
+msgstr "슬라이드 배경 사용"
+
+#. ZWz8Y
+#: include/svx/strings.hrc:564
+msgctxt "RID_SVXSTR_COLORBAR"
+msgid "Left click to apply as background color, right click to set line color"
+msgstr "왼쪽 클릭하면 배경색으로 적용하고 오른쪽 클릭하면 선 색을 설정합니다"
+
+#. ZFMtH
+#. SOC color palettes
+#: include/svx/strings.hrc:566
+msgctxt "RID_SVXSTR_COLOR_PALETTE_STANDARD"
+msgid "Standard"
+msgstr "표준"
+
+#. vtCyR
+#: include/svx/strings.hrc:567
+msgctxt "RID_SVXSTR_COLOR_PALETTE_TONAL"
+msgid "Tonal"
+msgstr "톤 색상"
+
+#. SjTEc
+#: include/svx/strings.hrc:568
+msgctxt "RID_SVXSTR_COLOR_PALETTE_HTML"
+msgid "HTML"
+msgstr "HTML"
+
+#. TLEDM
+#: include/svx/strings.hrc:569
+msgctxt "RID_SVXSTR_COLOR_PALETTE_CHARTPALETTES"
+msgid "Chart Palettes"
+msgstr "차트 색상표"
+
+#. EHMAd
+#: include/svx/strings.hrc:570
+msgctxt "RID_SVXSTR_COLOR_PALETTE_COMPATIBILITY"
+msgid "Compatibility"
+msgstr "호환성"
+
+#. JipGy
+#: include/svx/strings.hrc:571
+msgctxt "RID_SVXSTR_COLOR_PALETTE_MATERIAL"
+msgid "Material"
+msgstr "머티리얼"
+
+#. Fj3FD
+#: include/svx/strings.hrc:572
+msgctxt "RID_SVXSTR_COLOR_PALETTE_FREECOLOURHLC"
+msgid "Freecolour HLC"
+msgstr "Freecolour HLC"
+
+#. mFU2A
+#. Default colors
+#: include/svx/strings.hrc:574
+msgctxt "RID_SVXSTR_COLOR_DEFAULT_FONTCOLOR"
+msgid "Dark Red 2"
+msgstr "진한 빨강 2"
+
+#. 9AUDK
+#: include/svx/strings.hrc:577
+msgctxt "RID_SVXSTR_COLOR_DEFAULT_SHAPE_STROKE"
+msgid "Dark Blue 1"
+msgstr "진한 파랑 1"
+
+#. aSWwv
+#: include/svx/strings.hrc:578
+msgctxt "RID_SVXSTR_COLOR_DEFAULT_SHAPE_FILLING"
+msgid "Light Blue 2"
+msgstr "연한 파랑 2"
+
+#. BZGUS
+#. Elements of the Material color palette
+#: include/svx/strings.hrc:640
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_GRAY_A"
+msgid "Gray A"
+msgstr "회색 A"
+
+#. 3b7sB
+#: include/svx/strings.hrc:641
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_YELLOW_A"
+msgid "Yellow A"
+msgstr "노랑 A"
+
+#. DbqvY
+#: include/svx/strings.hrc:642
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_AMBER_A"
+msgid "Amber A"
+msgstr "호박색 A"
+
+#. nFENC
+#: include/svx/strings.hrc:643
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_AMBER"
+msgid "Amber"
+msgstr "호박색"
+
+#. i8Tx3
+#: include/svx/strings.hrc:644
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_ORANGE_A"
+msgid "Orange A"
+msgstr "주황 A"
+
+#. DMVTT
+#: include/svx/strings.hrc:645
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_DEEP_ORANGE_A"
+msgid "Deep Orange A"
+msgstr "진한 주황 A"
+
+#. LgNfg
+#: include/svx/strings.hrc:646
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_DEEP_ORANGE"
+msgid "Deep Orange"
+msgstr "진한 주황"
+
+#. A4JAB
+#: include/svx/strings.hrc:647
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_RED_A"
+msgid "Red A"
+msgstr "빨강 A"
+
+#. jsEPc
+#: include/svx/strings.hrc:648
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_PINK_A"
+msgid "Pink A"
+msgstr "분홍 A"
+
+#. cFBzv
+#: include/svx/strings.hrc:649
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_PURPLE_A"
+msgid "Purple A"
+msgstr "자주 A"
+
+#. p6AAX
+#: include/svx/strings.hrc:650
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_DEEP_PURPLE_A"
+msgid "Deep Purple A"
+msgstr "진한 자주 A"
+
+#. WcMy9
+#: include/svx/strings.hrc:651
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_DEEP_PURPLE"
+msgid "Deep Purple"
+msgstr "진한 자주"
+
+#. e4rqj
+#: include/svx/strings.hrc:652
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_INDIGO_A"
+msgid "Indigo A"
+msgstr "남색 A"
+
+#. r3rtQ
+#: include/svx/strings.hrc:653
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_BLUE_A"
+msgid "Blue A"
+msgstr "파랑 A"
+
+#. dDQEi
+#: include/svx/strings.hrc:654
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_LIGHT_BLUE_A"
+msgid "Light Blue A"
+msgstr "연한 파랑 A"
+
+#. BepQT
+#: include/svx/strings.hrc:655
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_CYAN_A"
+msgid "Cyan A"
+msgstr "청록 A"
+
+#. PvkCw
+#: include/svx/strings.hrc:656
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_TEAL_A"
+msgid "Teal A"
+msgstr "암청록 A"
+
+#. znZyu
+#: include/svx/strings.hrc:657
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_GREEN_A"
+msgid "Green A"
+msgstr "초록 A"
+
+#. nZDMp
+#: include/svx/strings.hrc:658
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_LIGHT_GREEN_A"
+msgid "Light Green A"
+msgstr "연두 A"
+
+#. 7RWqh
+#: include/svx/strings.hrc:659
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_LIME_A"
+msgid "Lime A"
+msgstr "라임 A"
+
+#. vuq8i
+#: include/svx/strings.hrc:660
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_BROWN_A"
+msgid "Brown A"
+msgstr "갈색 A"
+
+#. wcNMK
+#: include/svx/strings.hrc:661
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_BROWN"
+msgid "Brown"
+msgstr "갈색"
+
+#. RA8KB
+#: include/svx/strings.hrc:662
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_BLUE_GRAY_A"
+msgid "Blue Gray A"
+msgstr "청회색 A"
+
+#. yXhED
+#: include/svx/strings.hrc:663
+msgctxt "RID_SVXSTR_COLOR_MATERIAL_BLUE_GRAY"
+msgid "Blue Gray"
+msgstr "청회색"
+
+#. vVBTx
+#: include/svx/strings.hrc:798
+msgctxt "RID_SVXSTR_GRDT74"
+msgid "London Mist"
+msgstr "런던 안개"
+
+#. gZsGN
+#: include/svx/strings.hrc:799
+msgctxt "RID_SVXSTR_GRDT75"
+msgid "Submarine"
+msgstr "잠수함"
+
+#. X8WL6
+#: include/svx/strings.hrc:800
+msgctxt "RID_SVXSTR_GRDT76"
+msgid "Midnight"
+msgstr "한밤중"
+
+#. DF87L
+#: include/svx/strings.hrc:801
+msgctxt "RID_SVXSTR_GRDT77"
+msgid "Deep Ocean"
+msgstr "심해"
+
+#. zsAFg
+#: include/svx/strings.hrc:802
+msgctxt "RID_SVXSTR_GRDT78"
+msgid "Mahogany"
+msgstr "마호가니"
+
+#. WDVCY
+#: include/svx/strings.hrc:803
+msgctxt "RID_SVXSTR_GRDT79"
+msgid "Green Grass"
+msgstr "푸른 잔디"
+
+#. CTUCy
+#: include/svx/strings.hrc:804
+msgctxt "RID_SVXSTR_GRDT80"
+msgid "Neon Light"
+msgstr "네온 빛"
+
+#. HteaB
+#: include/svx/strings.hrc:805
+msgctxt "RID_SVXSTR_GRDT81"
+msgid "Sunshine"
+msgstr "햇살"
+
+#. 7Hyvv
+#: include/svx/strings.hrc:806
+msgctxt "RID_SVXSTR_GRDT82"
+msgid "Rainbow"
+msgstr "무지개"
+
+#. RoXm5
+#: include/svx/strings.hrc:807
+msgctxt "RID_SVXSTR_GRDT83"
+msgid "Sunrise"
+msgstr "일출"
+
+#. FECYz
+#: include/svx/strings.hrc:808
+msgctxt "RID_SVXSTR_GRDT84"
+msgid "Sunset"
+msgstr "석양"
+
+#. Z8RH9
+#. /gradients
+#: include/svx/strings.hrc:810
+msgctxt "RID_SVXSTR_HATCH0"
+msgid "Black 0 Degrees"
+msgstr "검정 0도"
+
+#. BUCv6
+#: include/svx/strings.hrc:811
+msgctxt "RID_SVXSTR_HATCH1"
+msgid "Black 90 Degrees"
+msgstr "검정 90도"
+
+#. gyzNu
+#: include/svx/strings.hrc:812
+msgctxt "RID_SVXSTR_HATCH2"
+msgid "Black 180 Degrees Crossed"
+msgstr "검정 180도 교차"
+
+#. KYmyj
+#: include/svx/strings.hrc:813
+msgctxt "RID_SVXSTR_HATCH3"
+msgid "Blue 45 Degrees"
+msgstr "파랑 45도"
+
+#. 2qkyC
+#: include/svx/strings.hrc:814
+msgctxt "RID_SVXSTR_HATCH4"
+msgid "Blue -45 Degrees"
+msgstr "파랑 -45도"
+
+#. GFqzJ
+#: include/svx/strings.hrc:815
+msgctxt "RID_SVXSTR_HATCH5"
+msgid "Blue 45 Degrees Crossed"
+msgstr "파랑 45도 교차"
+
+#. wRXH2
+#: include/svx/strings.hrc:816
+msgctxt "RID_SVXSTR_HATCH6"
+msgid "Green 30 Degrees"
+msgstr "초록 30도"
+
+#. JAkb9
+#: include/svx/strings.hrc:817
+msgctxt "RID_SVXSTR_HATCH7"
+msgid "Green 60 Degrees"
+msgstr "초록 60도"
+
+#. DnKyA
+#: include/svx/strings.hrc:818
+msgctxt "RID_SVXSTR_HATCH8"
+msgid "Green 90 Degrees Triple"
+msgstr "초록 90도 삼중"
+
+#. oTAUx
+#: include/svx/strings.hrc:819
+msgctxt "RID_SVXSTR_HATCH9"
+msgid "Red 45 Degrees"
+msgstr "빨강 45도"
+
+#. xcHED
+#: include/svx/strings.hrc:820
+msgctxt "RID_SVXSTR_HATCH10"
+msgid "Red 90 Degrees Crossed"
+msgstr "빨강 90도 교차"
+
+#. UZM2R
+#: include/svx/strings.hrc:821
+msgctxt "RID_SVXSTR_HATCH11"
+msgid "Red -45 Degrees Triple"
+msgstr "빨강 -45도 삼중"
+
+#. TypfV
+#: include/svx/strings.hrc:822
+msgctxt "RID_SVXSTR_HATCH12"
+msgid "Yellow 45 Degrees"
+msgstr "노랑 45도"
+
+#. eRFD8
+#: include/svx/strings.hrc:823
+msgctxt "RID_SVXSTR_HATCH13"
+msgid "Yellow 45 Degrees Crossed"
+msgstr "노랑 45도 교차"
+
+#. JhXx3
+#: include/svx/strings.hrc:824
+msgctxt "RID_SVXSTR_HATCH14"
+msgid "Yellow 45 Degrees Triple"
+msgstr "노랑 45도 삼중"
+
+#. 78jyB
+#: include/svx/strings.hrc:825
+msgctxt "RID_SVXSTR_HATCH15"
+msgid "Hatching"
+msgstr "해칭"
+
+#. yvGs3
+#: include/svx/strings.hrc:848
+msgctxt "RID_SVXSTR_BMP79"
+msgid "Kraft Paper"
+msgstr "크라프트지"
+
+#. x5eiA
+#: include/svx/strings.hrc:849
+msgctxt "RID_SVXSTR_BMP80"
+msgid "Concrete"
+msgstr "콘크리트"
+
+#. RxiMA
+#: include/svx/strings.hrc:850
+msgctxt "RID_SVXSTR_BMP81"
+msgid "Brick Wall"
+msgstr "벽돌담"
+
+#. WNEfT
+#: include/svx/strings.hrc:851
+msgctxt "RID_SVXSTR_BMP82"
+msgid "Stone Wall"
+msgstr "돌담"
+
+#. dFqW3
+#: include/svx/strings.hrc:852
+msgctxt "RID_SVXSTR_BMP83"
+msgid "Floral"
+msgstr "꽃무늬"
+
+#. FzePv
+#: include/svx/strings.hrc:853
+msgctxt "RID_SVXSTR_BMP84"
+msgid "Space"
+msgstr "우주"
+
+#. FzVch
+#: include/svx/strings.hrc:854
+msgctxt "RID_SVXSTR_BMP85"
+msgid "Ice light"
+msgstr "얼음빛"
+
+#. YGtzc
+#: include/svx/strings.hrc:855
+msgctxt "RID_SVXSTR_BMP86"
+msgid "Marble"
+msgstr "대리석"
+
+#. Rzgwp
+#: include/svx/strings.hrc:856
+msgctxt "RID_SVXSTR_BMP87"
+msgid "Sand light"
+msgstr "고운 모래"
+
+#. cK72d
+#: include/svx/strings.hrc:857
+msgctxt "RID_SVXSTR_BMP88"
+msgid "Stone"
+msgstr "돌"
+
+#. TnkWd
+#: include/svx/strings.hrc:858
+msgctxt "RID_SVXSTR_BMP89"
+msgid "White Diffusion"
+msgstr "흰색 확산"
+
+#. kksvW
+#: include/svx/strings.hrc:859
+msgctxt "RID_SVXSTR_BMP90"
+msgid "Surface"
+msgstr "표면"
+
+#. BQj9p
+#: include/svx/strings.hrc:860
+msgctxt "RID_SVXSTR_BMP91"
+msgid "Cardboard"
+msgstr "판지"
+
+#. poA6e
+#: include/svx/strings.hrc:861
+msgctxt "RID_SVXSTR_BMP92"
+msgid "Studio"
+msgstr "스튜디오"
+
+#. J4CJa
+#: include/svx/strings.hrc:916
+msgctxt "RID_SVXSTR_BMP76"
+msgid "Dashed Dotted"
+msgstr "파선 점선"
+
+#. Rno6q
+#: include/svx/strings.hrc:917
+msgctxt "RID_SVXSTR_BMP77"
+msgid "Dashed Dotted Upward Diagonal"
+msgstr "파선 점선 오른쪽 위 대각선"
+
+#. pFZkq
+#: include/svx/strings.hrc:918
+msgctxt "RID_SVXSTR_BMP78"
+msgid "Solid Dotted"
+msgstr "실선 점선"
+
+#. NA5sT
+#: include/svx/strings.hrc:919
+msgctxt "RID_SVXSTR_DASH0"
+msgid "Dot"
+msgstr "점"
+
+#. nCpL4
+#: include/svx/strings.hrc:920
+msgctxt "RID_SVXSTR_DASH1"
+msgid "Long Dot"
+msgstr "긴 점"
+
+#. tHgFv
+#: include/svx/strings.hrc:921
+msgctxt "RID_SVXSTR_DASH2"
+msgid "Dot (Rounded)"
+msgstr "점(둥근)"
+
+#. 2X7pw
+#: include/svx/strings.hrc:922
+msgctxt "RID_SVXSTR_DASH3"
+msgid "Dash"
+msgstr "파선"
+
+#. A46B5
+#: include/svx/strings.hrc:923
+msgctxt "RID_SVXSTR_DASH4"
+msgid "Long Dash"
+msgstr "긴 파선"
+
+#. axE2r
+#: include/svx/strings.hrc:924
+msgctxt "RID_SVXSTR_DASH5"
+msgid "Double Dash"
+msgstr "이중 파선"
+
+#. beDTh
+#: include/svx/strings.hrc:925
+msgctxt "RID_SVXSTR_DASH6"
+msgid "Long Dash Dot"
+msgstr "긴 일점 쇄선"
+
+#. gVPtU
+#: include/svx/strings.hrc:926
+msgctxt "RID_SVXSTR_DASH7"
+msgid "Double Dash Dot"
+msgstr "이중 파선 일점"
+
+#. UFaLC
+#: include/svx/strings.hrc:927
+msgctxt "RID_SVXSTR_DASH8"
+msgid "Double Dash Dot Dot"
+msgstr "이중 파선 이점"
+
+#. F9cPw
+#: include/svx/strings.hrc:928
+msgctxt "RID_SVXSTR_DASH9"
+msgid "Ultrafine Dotted"
+msgstr "아주 가는 점선"
+
+#. s3rBZ
+#: include/svx/strings.hrc:929
+msgctxt "RID_SVXSTR_DASH10"
+msgid "Fine Dotted"
+msgstr "가는 점선"
+
+#. w7W8j
+#: include/svx/strings.hrc:930
+msgctxt "RID_SVXSTR_DASH11"
+msgid "Ultrafine Dashed"
+msgstr "아주 가는 파선"
+
+#. xWgiA
+#: include/svx/strings.hrc:931
+msgctxt "RID_SVXSTR_DASH12"
+msgid "Fine Dashed"
+msgstr "가는 파선"
+
+#. u34Ff
+#: include/svx/strings.hrc:932
+msgctxt "RID_SVXSTR_DASH13"
+msgid "Fine Dashed"
+msgstr "가는 파선"
+
+#. hT4CE
+#: include/svx/strings.hrc:933
+msgctxt "RID_SVXSTR_DASH14"
+msgid "Dashed"
+msgstr "파선"
+
+#. XAree
+#: include/svx/strings.hrc:934
+msgctxt "RID_SVXSTR_DASH15"
+msgid "Sparse Dash"
+msgstr "성긴 파선"
+
+#. evPXr
+#: include/svx/strings.hrc:935
+msgctxt "RID_SVXSTR_DASH16"
+msgid "3 Dashes 3 Dots"
+msgstr "파선 3개 점 3개"
+
+#. H7iUz
+#: include/svx/strings.hrc:936
+msgctxt "RID_SVXSTR_DASH17"
+msgid "Ultrafine 2 Dots 3 Dashes"
+msgstr "아주 가는 점 2개 파선 3개"
+
+#. KpCzr
+#: include/svx/strings.hrc:937
+msgctxt "RID_SVXSTR_DASH18"
+msgid "2 Dots 1 Dash"
+msgstr "점 2개 파선 1개"
+
+#. zbWk3
+#: include/svx/strings.hrc:938
+msgctxt "RID_SVXSTR_DASH19"
+msgid "Line with Fine Dots"
+msgstr "가는 점이 있는 선"
+
+#. qqS4v
+#: include/svx/strings.hrc:939
+msgctxt "RID_SVXSTR_DASH20"
+msgid "Dash Dot"
+msgstr "일점 쇄선"
+
+#. 5ZGZy
+#: include/svx/strings.hrc:940
+msgctxt "RID_SVXSTR_DASH21"
+msgid "Long Dot (Rounded)"
+msgstr "긴 점(둥근)"
+
+#. Ac2F2
+#: include/svx/strings.hrc:941
+msgctxt "RID_SVXSTR_DASH22"
+msgid "Dash Dot Dot"
+msgstr "이점 쇄선"
+
+#. mWMXG
+#: include/svx/strings.hrc:942
+msgctxt "RID_SVXSTR_DASH23"
+msgid "Dash (Rounded)"
+msgstr "파선(둥근)"
+
+#. B6fd2
+#: include/svx/strings.hrc:943
+msgctxt "RID_SVXSTR_DASH24"
+msgid "Long Dash (Rounded)"
+msgstr "긴 파선(둥근)"
+
+#. ds2VE
+#: include/svx/strings.hrc:944
+msgctxt "RID_SVXSTR_DASH25"
+msgid "Double Dash (Rounded)"
+msgstr "이중 파선(둥근)"
+
+#. qtCkm
+#: include/svx/strings.hrc:945
+msgctxt "RID_SVXSTR_DASH26"
+msgid "Dash Dot (Rounded)"
+msgstr "일점 쇄선(둥근)"
+
+#. psNix
+#: include/svx/strings.hrc:946
+msgctxt "RID_SVXSTR_DASH27"
+msgid "Long Dash Dot (Rounded)"
+msgstr "긴 일점 쇄선(둥근)"
+
+#. FWkBJ
+#: include/svx/strings.hrc:947
+msgctxt "RID_SVXSTR_DASH28"
+msgid "Double Dash Dot (Rounded)"
+msgstr "이중 파선 일점(둥근)"
+
+#. eiCNz
+#: include/svx/strings.hrc:948
+msgctxt "RID_SVXSTR_DASH29"
+msgid "Dash Dot Dot (Rounded)"
+msgstr "이점 쇄선(둥근)"
+
+#. BbE5B
+#: include/svx/strings.hrc:949
+msgctxt "RID_SVXSTR_DASH30"
+msgid "Double Dash Dot Dot (Rounded)"
+msgstr "이중 파선 이점(둥근)"
+
+#. UydWB
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:953
+msgctxt "RID_SVXSTR_LEND0"
+msgid "Concave short"
+msgstr "짧은 오목 화살표"
+
+#. Hu6DB
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:957
+msgctxt "RID_SVXSTR_LEND2"
+msgid "Arrow short"
+msgstr "짧은 화살표"
+
+#. j6u8M
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:959
+msgctxt "RID_SVXSTR_LEND3"
+msgid "Dimension Lines"
+msgstr "치수선"
+
+#. o38zt
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:963
+msgctxt "RID_SVXSTR_LEND5"
+msgid "Triangle"
+msgstr "삼각형"
+
+#. XvcqE
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:965
+msgctxt "RID_SVXSTR_LEND6"
+msgid "Concave"
+msgstr "오목 화살표"
+
+#. JD6qL
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:967
+msgctxt "RID_SVXSTR_LEND7"
+msgid "Arrow large"
+msgstr "큰 화살표"
+
+#. 3CPw6
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:969
+msgctxt "RID_SVXSTR_LEND8"
+msgid "Dimension Line"
+msgstr "치수선"
+
+#. CXazS
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:977
+msgctxt "RID_SVXSTR_LEND12"
+msgid "Half Circle"
+msgstr "반원"
+
+#. ALFbk
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:991
+msgctxt "RID_SVXSTR_LEND19"
+msgid "Half Circle unfilled"
+msgstr "빈 반원"
+
+#. mfGCE
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:993
+msgctxt "RID_SVXSTR_LEND20"
+msgid "Dimension Line Arrow"
+msgstr "치수선 화살표"
+
+#. epSjr
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:995
+msgctxt "RID_SVXSTR_LEND21"
+msgid "Line short"
+msgstr "짧은 선"
+
+#. yVmQp
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:997
+msgctxt "RID_SVXSTR_LEND22"
+msgid "Line"
+msgstr "선"
+
+#. im8fN
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:999
+msgctxt "RID_SVXSTR_LEND23"
+msgid "Half Arrow left"
+msgstr "왼쪽 반화살표"
+
+#. EVYD7
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:1001
+msgctxt "RID_SVXSTR_LEND24"
+msgid "Half Arrow right"
+msgstr "오른쪽 반화살표"
+
+#. VZ8vx
+#. To translators: this is an arrow head style
+#: include/svx/strings.hrc:1003
+msgctxt "RID_SVXSTR_LEND25"
+msgid "Reversed Arrow"
+msgstr "반대 방향 화살표"
+
+#. yTXvH
+#. To translators: this is an arrow head style, CF is Crow's Foot, of Crow's Foot Notation
+#: include/svx/strings.hrc:1005
+msgctxt "RID_SVXSTR_LEND26"
+msgid "CF One"
+msgstr "까마귀발 하나"
+
+#. cF4FB
+#. To translators: this is an arrow head style, CF is Crow's Foot, of Crow's Foot Notation
+#: include/svx/strings.hrc:1007
+msgctxt "RID_SVXSTR_LEND27"
+msgid "CF Only One"
+msgstr "까마귀발 하나만"
+
+#. qbpvv
+#. To translators: this is an arrow head style, CF is Crow's Foot, of Crow's Foot Notation
+#: include/svx/strings.hrc:1009
+msgctxt "RID_SVXSTR_LEND28"
+msgid "CF Many"
+msgstr "까마귀발 다수"
+
+#. 6wQxC
+#. To translators: this is an arrow head style, CF is Crow's Foot, of Crow's Foot Notation
+#: include/svx/strings.hrc:1011
+msgctxt "RID_SVXSTR_LEND29"
+msgid "CF Many One"
+msgstr "까마귀발 다수·하나"
+
+#. JzCsB
+#. To translators: this is an arrow head style, CF is Crow's Foot, of Crow's Foot Notation
+#: include/svx/strings.hrc:1013
+msgctxt "RID_SVXSTR_LEND30"
+msgid "CF Zero One"
+msgstr "까마귀발 0·하나"
+
+#. SBCut
+#. To translators: this is an arrow head style, CF is Crow's Foot, of Crow's Foot Notation
+#: include/svx/strings.hrc:1015
+msgctxt "RID_SVXSTR_LEND31"
+msgid "CF Zero Many"
+msgstr "까마귀발 0·다수"
+
+#. rDiwr
+#: include/svx/strings.hrc:1031
+msgctxt "RID_SVXSTR_WILLDISCARD"
+msgid "Will be discarded"
+msgstr "삭제될 예정"
+
+#. 4rBwc
+#: include/svx/strings.hrc:1040
+msgctxt "RID_SVXSTR_PASTE_AS_DIALOG_TITLE"
+msgid "Paste As"
+msgstr "붙여넣기 형식"
+
+#. PHvFX
+#: include/svx/strings.hrc:1131
+msgctxt "RID_SVXSTR_CUSTOM_PAL"
+msgid "Custom"
+msgstr "사용자 정의"
+
+#. aVTAG
+#: include/svx/strings.hrc:1133
+msgctxt "RID_SVXSTR_THEME_COLORS"
+msgid "Theme colors"
+msgstr "테마 색"
+
+#. a69Ax
+#: include/svx/strings.hrc:1135
+msgctxt "RID_SVXSTR_THEME_COLOR1"
+msgid "Dark 1"
+msgstr "어둡게 1"
+
+#. VPmLC
+#: include/svx/strings.hrc:1136
+msgctxt "RID_SVXSTR_THEME_COLOR2"
+msgid "Light 1"
+msgstr "밝게 1"
+
+#. hxE36
+#: include/svx/strings.hrc:1137
+msgctxt "RID_SVXSTR_THEME_COLOR3"
+msgid "Dark 2"
+msgstr "어둡게 2"
+
+#. mwTQr
+#: include/svx/strings.hrc:1138
+msgctxt "RID_SVXSTR_THEME_COLOR4"
+msgid "Light 2"
+msgstr "밝게 2"
+
+#. NAAZJ
+#: include/svx/strings.hrc:1139
+msgctxt "RID_SVXSTR_THEME_COLOR5"
+msgid "Accent 1"
+msgstr "강조 1"
+
+#. 6txaB
+#: include/svx/strings.hrc:1140
+msgctxt "RID_SVXSTR_THEME_COLOR6"
+msgid "Accent 2"
+msgstr "강조 2"
+
+#. fECsk
+#: include/svx/strings.hrc:1141
+msgctxt "RID_SVXSTR_THEME_COLOR7"
+msgid "Accent 3"
+msgstr "강조 3"
+
+#. 4DH3P
+#: include/svx/strings.hrc:1142
+msgctxt "RID_SVXSTR_THEME_COLOR8"
+msgid "Accent 4"
+msgstr "강조 4"
+
+#. dUUDX
+#: include/svx/strings.hrc:1143
+msgctxt "RID_SVXSTR_THEME_COLOR9"
+msgid "Accent 5"
+msgstr "강조 5"
+
+#. 73ZEk
+#: include/svx/strings.hrc:1144
+msgctxt "RID_SVXSTR_THEME_COLOR10"
+msgid "Accent 6"
+msgstr "강조 6"
+
+#. VKjfB
+#: include/svx/strings.hrc:1145
+msgctxt "RID_SVXSTR_THEME_COLOR11"
+msgid "Hyperlink"
+msgstr "하이퍼링크"
+
+#. DBfXC
+#: include/svx/strings.hrc:1146
+msgctxt "RID_SVXSTR_THEME_COLOR12"
+msgid "Followed Hyperlink"
+msgstr "방문한 하이퍼링크"
+
+#. hDGyB
+#: include/svx/strings.hrc:1147
+msgctxt "RID_SVXSTR_THEME_EFFECT_LIGHTER"
+msgid "$THEME_NAME, $PERCENTAGE% Lighter"
+msgstr "$THEME_NAME, $PERCENTAGE% 밝게"
+
+#. 92crm
+#: include/svx/strings.hrc:1148
+msgctxt "RID_SVXSTR_THEME_EFFECT_DARKER"
+msgid "$THEME_NAME, $PERCENTAGE% Darker"
+msgstr "$THEME_NAME, $PERCENTAGE% 어둡게"
+
+#. PWRtb
+#: include/svx/strings.hrc:1149
+msgctxt "RID_SVXSTR_UNDO_THEME_COLOR_CHANGE"
+msgid "Theme Color Change"
+msgstr "테마 색 변경"
+
+#. FWPxF
+#: include/svx/strings.hrc:1205
+msgctxt "RID_STR_HIDDEN"
+msgid "Hidden"
+msgstr "숨김"
+
+#. op5EA
+#: include/svx/strings.hrc:1244
+msgctxt "RID_STR_PROPTITLE_DBGRID"
+msgid "Table Control"
+msgstr "표 컨트롤"
+
+#. s94UU
+#: include/svx/strings.hrc:1250
+msgctxt "RID_STR_DATE_AND_TIME"
+msgid "Date and Time Field"
+msgstr "날짜 및 시간 필드"
+
+#. hYuHD
+#: include/svx/strings.hrc:1317
+msgctxt "RID_SVXSTR_RULER_TAB_LEFT"
+msgid "Left/Top"
+msgstr "왼쪽/위"
+
+#. Rr562
+#: include/svx/strings.hrc:1318
+msgctxt "RID_SVXSTR_RULER_TAB_RIGHT"
+msgid "Right/Bottom"
+msgstr "오른쪽/아래"
+
+#. DNUPm
+#: include/svx/strings.hrc:1319
+msgctxt "RID_SVXSTR_RULER_TAB_CENTER"
+msgid "Centered"
+msgstr "가운데"
+
+#. JKJvf
+#: include/svx/strings.hrc:1322
+msgctxt "RID_SVXSTR_RULER_TAB_POS_LEFT"
+msgid "Tab Position: Left/Top"
+msgstr "탭 위치: 왼쪽/위"
+
+#. tm6wW
+#: include/svx/strings.hrc:1323
+msgctxt "RID_SVXSTR_RULER_TAB_POS_RIGHT"
+msgid "Tab Position: Right/Bottom"
+msgstr "탭 위치: 오른쪽/아래"
+
+#. DvRiW
+#: include/svx/strings.hrc:1324
+msgctxt "RID_SVXSTR_RULER_TAB_POS_CENTER"
+msgid "Tab Position: Centered"
+msgstr "탭 위치: 가운데"
+
+#. vx6fQ
+#: include/svx/strings.hrc:1325
+msgctxt "RID_SVXSTR_RULER_TAB_POS_DECIMAL"
+msgid "Tab Position: Decimal"
+msgstr "탭 위치: 소수점"
+
+#. qqCSF
+#: include/svx/strings.hrc:1331
+msgctxt "RID_SVXSTR_INSERT_TEXT"
+msgid "Insert"
+msgstr "삽입"
+
+#. 2BBEb
+#: include/svx/strings.hrc:1332
+msgctxt "RID_SVXSTR_SELECTIONMODE_HELPTEXT"
+msgid "%1. Click to change selection mode."
+msgstr "%1. 선택 모드를 바꾸려면 클릭합니다."
+
+#. Yydkh
+#: include/svx/strings.hrc:1335
+msgctxt "RID_SVXSTR_XMLSEC_SIG_NOT_OK"
+msgid "Digital Signature: The document signature does not match the document content. We strongly recommend you not to trust this document."
+msgstr "디지털 서명: 문서 서명이 문서 내용과 일치하지 않습니다. 이 문서를 신뢰하지 않는 것이 좋습니다."
+
+#. MJums
+#: include/svx/strings.hrc:1342
+msgctxt "RID_SVXSTR_FIT_PAGE"
+msgid "Fit page to current window."
+msgstr "현재 창에 페이지를 맞춥니다."
+
+#. Fpkx2
+#: include/svx/strings.hrc:1343
+msgctxt "RID_SVXSTR_WARN_MISSING_SMARTART"
+msgid "Could not load all SmartArt objects. Saving in Microsoft Office 2010 or later would avoid this issue."
+msgstr "일부 SmartArt 개체를 불러올 수 없습니다. Microsoft Office 2010 이상에서 저장하면 이 문제를 방지할 수 있습니다."
+
+#. CKqDa
+#: include/svx/strings.hrc:1344
+msgctxt "RID_SVXSTR_TABLECELL_HINT"
+msgid "Table cell address. Click to open Table Properties dialog."
+msgstr "표 셀 주소. 클릭하면 표 속성 대화 상자가 열립니다."
+
+#. MG6GF
+#: include/svx/strings.hrc:1345
+msgctxt "RID_SVXSTR_SECTION_HINT"
+msgid "Section name. Click to open Edit Sections dialog."
+msgstr "구역 이름. 클릭하면 구역 편집 대화 상자가 열립니다."
+
+#. rLN6T
+#: include/svx/strings.hrc:1346
+msgctxt "RID_SVXSTR_TOC_HINT"
+msgid "Table of Contents. Click to open Table of Contents dialog."
+msgstr "목차. 클릭하면 목차 대화 상자가 열립니다."
+
+#. gnk6E
+#: include/svx/strings.hrc:1347
+msgctxt "RID_SVXSTR_NUMBERING_HINT"
+msgid "Numbering Level. Click to open Numbering dialog."
+msgstr "번호 매기기 수준. 클릭하면 번호 매기기 대화 상자가 열립니다."
+
+#. aT6VC
+#: include/svx/strings.hrc:1348
+msgctxt "RID_SVXSTR_LIST_STYLE_HINT"
+msgid "List Style and Level."
+msgstr "목록 스타일 및 수준."
+
+#. G5sCs
+#: include/svx/strings.hrc:1349
+msgctxt "RID_SVXSTR_FORMULA_HINT"
+msgid "Formula"
+msgstr "수식"
+
+#. rBgY5
+#: include/svx/strings.hrc:1350
+msgctxt "RID_SVXSTR_ROW_COLUMN_HINT"
+msgid "Row and Column"
+msgstr "행 및 열"
+
+#. FNdxE
+#: include/svx/strings.hrc:1376
+msgctxt "RID_SVXSTR_SEARCH_REMINDER_START_WRAPPED"
+msgid "Reached the first reminder, continued from the last"
+msgstr "첫 번째 알림에 도달하여 마지막 알림부터 계속합니다"
+
+#. hAzCn
+#: include/svx/strings.hrc:1377
+msgctxt "RID_SVXSTR_SEARCH_REMINDER_END_WRAPPED"
+msgid "Reached the last reminder, continued from the first"
+msgstr "마지막 알림에 도달하여 첫 번째 알림부터 계속합니다"
+
+#. sDL47
+#: include/svx/strings.hrc:1380
+msgctxt "RID_SVXDLG_BMPMASK_STR_TITLE"
+msgid "Color Replacer"
+msgstr "색 바꾸기"
+
+#. 7FcWA
+#: include/svx/strings.hrc:1382
+msgctxt "RID_SVXDLG_FLOAT3D_STR_TITLE"
+msgid "3D Effects"
+msgstr "3D 효과"
+
+#. VAgDM
+#. do not translate this; instead describe the nth outline style (LC_OutLineNumberingLevel) defined by your locale
+#: include/svx/strings.hrc:1398
+msgctxt "RID_SVXSTR_OUTLINENUM_DESCRIPTION_0"
+msgid "Uppercase Roman, uppercase letters, numeric, lowercase letters, lowercase Roman, solid small circular bullet"
+msgstr "대문자 로마 숫자, 대문자, 숫자, 소문자, 소문자 로마 숫자, 작은 원형 글머리 기호"
+
+#. DbqB2
+#: include/svx/strings.hrc:1399
+msgctxt "RID_SVXSTR_OUTLINENUM_DESCRIPTION_1"
+msgid "Uppercase letters, numeric, lowercase letters, numeric, solid small circular bullet"
+msgstr "대문자, 숫자, 소문자, 숫자, 작은 원형 글머리 기호"
+
+#. FTvR2
+#: include/svx/strings.hrc:1400
+msgctxt "RID_SVXSTR_OUTLINENUM_DESCRIPTION_2"
+msgid "Numeric"
+msgstr "숫자"
+
+#. EiF5E
+#: include/svx/strings.hrc:1401
+msgctxt "RID_SVXSTR_OUTLINENUM_DESCRIPTION_3"
+msgid "Numeric, numeric, lowercase letters, solid small circular bullet"
+msgstr "숫자, 숫자, 소문자, 작은 원형 글머리 기호"
+
+#. DZGS4
+#: include/svx/strings.hrc:1402
+msgctxt "RID_SVXSTR_OUTLINENUM_DESCRIPTION_4"
+msgid "Uppercase letters, uppercase Roman, lowercase letters, lowercase Roman, solid small circular bullet"
+msgstr "대문자, 대문자 로마 숫자, 소문자, 소문자 로마 숫자, 작은 원형 글머리 기호"
+
+#. upcZy
+#: include/svx/strings.hrc:1403
+msgctxt "RID_SVXSTR_OUTLINENUM_DESCRIPTION_5"
+msgid "Numeric, lowercase letters, numeric, uppercase letters, solid small circular bullet"
+msgstr "숫자, 소문자, 숫자, 대문자, 작은 원형 글머리 기호"
+
+#. PqEay
+#: include/svx/strings.hrc:1408
+msgctxt "RID_SVXSTR_SAFEMODE_USER_PROFILE_EXPORTED"
+msgid "Your user profile has been exported as 'libreoffice-profile.zip'."
+msgstr "사용자 프로필을 'libreoffice-profile.zip'(으)로 내보냈습니다."
+
+#. 7C3h2
+#: include/svx/strings.hrc:1419
+msgctxt "RID_SVXSTR_FINDBAR_MATCHDIACRITICS"
+msgid "Match Diacritics"
+msgstr "발음 구별 기호 일치"
+
+#. hAmnh
+#: include/svx/strings.hrc:1422
+msgctxt "STR_IMAGE_ORIGINAL_SIZE"
+msgid "$(WIDTH) × $(HEIGHT) ($(WIDTH_IN_PX) × $(HEIGHT_IN_PX) px)"
+msgstr "$(WIDTH) × $(HEIGHT)($(WIDTH_IN_PX) × $(HEIGHT_IN_PX) px)"
+
+#. ntSYA
+#: include/svx/strings.hrc:1423
+msgctxt "STR_IMAGE_VIEW_SIZE"
+msgid "$(WIDTH) × $(HEIGHT) at $(DPI) DPI"
+msgstr "$(WIDTH) × $(HEIGHT), $(DPI) DPI"
+
+#. EvHUn
+#: include/svx/strings.hrc:1424
+msgctxt "STR_IMAGE_CAPACITY"
+msgid "$(CAPACITY) KiB"
+msgstr "$(CAPACITY) KiB"
+
+#. 5qx2C
+#: include/svx/strings.hrc:1425
+msgctxt "STR_IMAGE_CAPACITY_WITH_REDUCTION"
+msgid "$(CAPACITY) KiB ($(REDUCTION)% reduction)"
+msgstr "$(CAPACITY) KiB($(REDUCTION)% 감소)"
+
+#. ESUpG
+#: include/svx/strings.hrc:1426
+msgctxt "STR_IMAGE_GIF"
+msgid "GIF image"
+msgstr "GIF 이미지"
+
+#. yWL9G
+#: include/svx/strings.hrc:1427
+msgctxt "STR_IMAGE_JPEG"
+msgid "JPEG image"
+msgstr "JPEG 이미지"
+
+#. NBoWH
+#: include/svx/strings.hrc:1435
+msgctxt "STR_IMAGE_WEBP"
+msgid "WebP image"
+msgstr "WebP 이미지"
+
+#. keSs2
+#: include/svx/strings.hrc:1474
+msgctxt "RID_SVXITEMS_BRUSH_CHAR"
+msgid "Character highlighting color"
+msgstr "문자 강조 색"
+
+#. 9XFJS
+#. Used in the Slide Setup dialog of Impress
+#: include/svx/strings.hrc:1479
+msgctxt "STR_SLIDE_NUMBERS"
+msgid "Slide numbers:"
+msgstr "슬라이드 번호:"
+
+#. fTWLW
+#: include/svx/strings.hrc:1485
+msgctxt "RID_SUBSETMAP"
+msgid "Latin-1 Supplement"
+msgstr "라틴-1 보충"
+
+#. AwDCU
+#: include/svx/strings.hrc:1491
+msgctxt "RID_SUBSETMAP"
+msgid "Greek and Coptic"
+msgstr "그리스어 및 콥트어"
+
+#. dqrF5
+#: include/svx/strings.hrc:1512
+msgctxt "RID_SUBSETMAP"
+msgid "Latin Extended Additional"
+msgstr "라틴 확장 추가"
+
+#. bPnDb
+#: include/svx/strings.hrc:1591
+msgctxt "RID_SUBSETMAP"
+msgid "Unified Canadian Aboriginal Syllabics"
+msgstr "통합 캐나다 원주민 음절 문자"
+
+#. XSygw
+#: include/svx/strings.hrc:1658
+msgctxt "RID_SUBSETMAP"
+msgid "Unified Canadian Aboriginal Syllabics Extended"
+msgstr "통합 캐나다 원주민 음절 문자 확장"
+
+#. BYA5Y
+#: include/svx/strings.hrc:1765
+msgctxt "RID_SUBSETMAP"
+msgid "Dogra"
+msgstr "도그라 문자"
+
+#. xDvRL
+#: include/svx/strings.hrc:1766
+msgctxt "RID_SUBSETMAP"
+msgid "Gunjala Gondi"
+msgstr "군잘라 곤디 문자"
+
+#. uzq7e
+#: include/svx/strings.hrc:1767
+msgctxt "RID_SUBSETMAP"
+msgid "Hanifi Rohingya"
+msgstr "하니피 로힝야 문자"
+
+#. FAwvP
+#: include/svx/strings.hrc:1768
+msgctxt "RID_SUBSETMAP"
+msgid "Indic Siyaq Numbers"
+msgstr "인도 시야크 숫자"
+
+#. TYjtp
+#: include/svx/strings.hrc:1769
+msgctxt "RID_SUBSETMAP"
+msgid "Makasar"
+msgstr "마카사르 문자"
+
+#. abFR5
+#: include/svx/strings.hrc:1770
+msgctxt "RID_SUBSETMAP"
+msgid "Mayan Numerals"
+msgstr "마야 숫자"
+
+#. aDjHx
+#: include/svx/strings.hrc:1771
+msgctxt "RID_SUBSETMAP"
+msgid "Medefaidrin"
+msgstr "메데파이드린 문자"
+
+#. qMf5N
+#: include/svx/strings.hrc:1772
+msgctxt "RID_SUBSETMAP"
+msgid "Old Sogdian"
+msgstr "고대 소그드 문자"
+
+#. B6UKP
+#: include/svx/strings.hrc:1774
+msgctxt "RID_SUBSETMAP"
+msgid "Egyptian Hieroglyph Format Controls"
+msgstr "이집트 상형 문자 서식 제어"
+
+#. YBxAE
+#: include/svx/strings.hrc:1775
+msgctxt "RID_SUBSETMAP"
+msgid "Elymaic"
+msgstr "엘리마이 문자"
+
+#. ibmgu
+#: include/svx/strings.hrc:1776
+msgctxt "RID_SUBSETMAP"
+msgid "Nandinagari"
+msgstr "난디나가리 문자"
+
+#. 8A7FD
+#: include/svx/strings.hrc:1777
+msgctxt "RID_SUBSETMAP"
+msgid "Nyiakeng Puachue Hmong"
+msgstr "니아켕 푸아추에 몽 문자"
+
+#. DajDi
+#: include/svx/strings.hrc:1778
+msgctxt "RID_SUBSETMAP"
+msgid "Ottoman Siyaq Numbers"
+msgstr "오스만 시야크 숫자"
+
+#. FAb6M
+#: include/svx/strings.hrc:1779
+msgctxt "RID_SUBSETMAP"
+msgid "Small Kana Extension"
+msgstr "작은 가나 확장"
+
+#. bmviu
+#: include/svx/strings.hrc:1780
+msgctxt "RID_SUBSETMAP"
+msgid "Symbols and Pictographs Extended-A"
+msgstr "기호 및 그림 문자 확장-A"
+
+#. SmFqD
+#: include/svx/strings.hrc:1781
+msgctxt "RID_SUBSETMAP"
+msgid "Tamil Supplement"
+msgstr "타밀어 보충"
+
+#. qNixg
+#: include/svx/strings.hrc:1782
+msgctxt "RID_SUBSETMAP"
+msgid "Wancho"
+msgstr "완초 문자"
+
+#. EDpqy
+#: include/svx/strings.hrc:1783
+msgctxt "RID_SUBSETMAP"
+msgid "Chorasmian"
+msgstr "호라즘 문자"
+
+#. EH9Xf
+#: include/svx/strings.hrc:1784
+msgctxt "RID_SUBSETMAP"
+msgid "CJK Unified Ideographs Extension G"
+msgstr "한중일 통합 한자 확장 G"
+
+#. wBzzY
+#: include/svx/strings.hrc:1785
+msgctxt "RID_SUBSETMAP"
+msgid "Dhives Akuru"
+msgstr "디베스 아쿠루 문자"
+
+#. CX5R4
+#: include/svx/strings.hrc:1786
+msgctxt "RID_SUBSETMAP"
+msgid "Khitan small script"
+msgstr "거란 소자"
+
+#. onKAu
+#: include/svx/strings.hrc:1787
+msgctxt "RID_SUBSETMAP"
+msgid "Lisu Supplement"
+msgstr "리수 문자 보충"
+
+#. yMTF4
+#: include/svx/strings.hrc:1788
+msgctxt "RID_SUBSETMAP"
+msgid "Symbols for Legacy Computing"
+msgstr "레거시 컴퓨팅 기호"
+
+#. SZmB5
+#: include/svx/strings.hrc:1789
+msgctxt "RID_SUBSETMAP"
+msgid "Tangut Supplement"
+msgstr "탕구트 문자 보충"
+
+#. zxpCG
+#: include/svx/strings.hrc:1790
+msgctxt "RID_SUBSETMAP"
+msgid "Yezidi"
+msgstr "야지디 문자"
+
+#. 9UAmW
+#: include/svx/strings.hrc:1791
+msgctxt "RID_SUBSETMAP"
+msgid "Arabic Extended-B"
+msgstr "아랍 문자 확장-B"
+
+#. QFLaj
+#: include/svx/strings.hrc:1792
+msgctxt "RID_SUBSETMAP"
+msgid "Cypro-Minoan"
+msgstr "키프로스-미노스 문자"
+
+#. CYEeS
+#: include/svx/strings.hrc:1793
+msgctxt "RID_SUBSETMAP"
+msgid "Ethiopic Extended-B"
+msgstr "에티오피아 문자 확장-B"
+
+#. ABqB6
+#: include/svx/strings.hrc:1794
+msgctxt "RID_SUBSETMAP"
+msgid "Kana Extended-B"
+msgstr "가나 확장-B"
+
+#. DmagG
+#: include/svx/strings.hrc:1795
+msgctxt "RID_SUBSETMAP"
+msgid "Latin Extended-F"
+msgstr "라틴 확장-F"
+
+#. tjuhJ
+#: include/svx/strings.hrc:1796
+msgctxt "RID_SUBSETMAP"
+msgid "Latin Extended-G"
+msgstr "라틴 확장-G"
+
+#. naYAA
+#: include/svx/strings.hrc:1797
+msgctxt "RID_SUBSETMAP"
+msgid "Old Uyghur"
+msgstr "고대 위구르 문자"
+
+#. JGVtT
+#: include/svx/strings.hrc:1798
+msgctxt "RID_SUBSETMAP"
+msgid "Tangsa"
+msgstr "탕사 문자"
+
+#. pkBYF
+#: include/svx/strings.hrc:1799
+msgctxt "RID_SUBSETMAP"
+msgid "Toto"
+msgstr "토토 문자"
+
+#. ETaVw
+#: include/svx/strings.hrc:1800
+msgctxt "RID_SUBSETMAP"
+msgid "Unified Canadian Aboriginal Syllabics Extended-A"
+msgstr "통합 캐나다 원주민 음절 문자 확장-A"
+
+#. NpBis
+#: include/svx/strings.hrc:1801
+msgctxt "RID_SUBSETMAP"
+msgid "Vithkuqi"
+msgstr "비스쿠키 문자"
+
+#. ssh5F
+#: include/svx/strings.hrc:1802
+msgctxt "RID_SUBSETMAP"
+msgid "Znamenny Musical Notation"
+msgstr "즈나메니 음악 기호"
+
+#. xSLkm
+#: include/svx/strings.hrc:1803
+msgctxt "RID_SUBSETMAP"
+msgid "Arabic Extended-C"
+msgstr "아랍 문자 확장-C"
+
+#. v2KBP
+#: include/svx/strings.hrc:1804
+msgctxt "RID_SUBSETMAP"
+msgid "CJK Unified Ideographs Extension H"
+msgstr "한중일 통합 한자 확장 H"
+
+#. VXDJy
+#: include/svx/strings.hrc:1805
+msgctxt "RID_SUBSETMAP"
+msgid "Cyrillic Extended-D"
+msgstr "키릴 문자 확장-D"
+
+#. aWGSA
+#: include/svx/strings.hrc:1806
+msgctxt "RID_SUBSETMAP"
+msgid "Devanagari Extended-A"
+msgstr "데바나가리 확장-A"
+
+#. BMCBt
+#: include/svx/strings.hrc:1807
+msgctxt "RID_SUBSETMAP"
+msgid "Kaktovik Numerals"
+msgstr "카크토비크 숫자"
+
+#. VUVDF
+#: include/svx/strings.hrc:1808
+msgctxt "RID_SUBSETMAP"
+msgid "Kawi"
+msgstr "카위 문자"
+
+#. EyKCr
+#: include/svx/strings.hrc:1809
+msgctxt "RID_SUBSETMAP"
+msgid "Nag Mundari"
+msgstr "나그 문다리 문자"
+
+#. B4BCB
+#: include/svx/strings.hrc:1810
+msgctxt "RID_SUBSETMAP"
+msgid "CJK Unified Ideographs Extension I"
+msgstr "한중일 통합 한자 확장 I"
+
+#. JSwaS
+#: include/svx/strings.hrc:1811
+msgctxt "RID_SUBSETMAP"
+msgid "Egyptian Hieroglyphs Extended-A"
+msgstr "이집트 상형 문자 확장-A"
+
+#. EAdzb
+#: include/svx/strings.hrc:1812
+msgctxt "RID_SUBSETMAP"
+msgid "Garay"
+msgstr "가라이 문자"
+
+#. ehHsG
+#: include/svx/strings.hrc:1813
+msgctxt "RID_SUBSETMAP"
+msgid "Gurung Khema"
+msgstr "구룽 케마 문자"
+
+#. 6bmt8
+#: include/svx/strings.hrc:1814
+msgctxt "RID_SUBSETMAP"
+msgid "Kirat Rai"
+msgstr "키라트 라이 문자"
+
+#. Hkqkv
+#: include/svx/strings.hrc:1815
+msgctxt "RID_SUBSETMAP"
+msgid "Myanmar Extended-C"
+msgstr "미얀마 문자 확장-C"
+
+#. 4wLoN
+#: include/svx/strings.hrc:1816
+msgctxt "RID_SUBSETMAP"
+msgid "Ol Onal"
+msgstr "올 오날 문자"
+
+#. uZoqb
+#: include/svx/strings.hrc:1817
+msgctxt "RID_SUBSETMAP"
+msgid "Sunuwar"
+msgstr "수누와르 문자"
+
+#. APZFB
+#: include/svx/strings.hrc:1818
+msgctxt "RID_SUBSETMAP"
+msgid "Symbols for Legacy Computing Supplement"
+msgstr "레거시 컴퓨팅 기호 보충"
+
+#. DFKxf
+#: include/svx/strings.hrc:1819
+msgctxt "RID_SUBSETMAP"
+msgid "Todhri"
+msgstr "토드리 문자"
+
+#. YLkEK
+#: include/svx/strings.hrc:1820
+msgctxt "RID_SUBSETMAP"
+msgid "Tulu-Tigalari"
+msgstr "툴루-티갈라리 문자"
+
+#. QBVrj
+#: include/svx/strings.hrc:1821
+msgctxt "RID_SUBSETMAP"
+msgid "Beria Erfe"
+msgstr "베리아 에르페 문자"
+
+#. A6yAm
+#: include/svx/strings.hrc:1822
+msgctxt "RID_SUBSETMAP"
+msgid "CJK Unified Ideographs Extension J"
+msgstr "한중일 통합 한자 확장 J"
+
+#. BYXKE
+#: include/svx/strings.hrc:1823
+msgctxt "RID_SUBSETMAP"
+msgid "Miscellaneous Symbols Supplement"
+msgstr "기타 기호 보충"
+
+#. zfKZC
+#: include/svx/strings.hrc:1824
+msgctxt "RID_SUBSETMAP"
+msgid "Sharada Supplement"
+msgstr "샤라다 문자 보충"
+
+#. Y3NDZ
+#: include/svx/strings.hrc:1825
+msgctxt "RID_SUBSETMAP"
+msgid "Sidetic"
+msgstr "시데 문자"
+
+#. d5Hg2
+#: include/svx/strings.hrc:1826
+msgctxt "RID_SUBSETMAP"
+msgid "Tai Yo"
+msgstr "타이 요 문자"
+
+#. xEzhw
+#: include/svx/strings.hrc:1827
+msgctxt "RID_SUBSETMAP"
+msgid "Tangut Components Supplement"
+msgstr "탕구트 구성 요소 보충"
+
+#. og3Fq
+#: include/svx/strings.hrc:1828
+msgctxt "RID_SUBSETMAP"
+msgid "Tolong Siki"
+msgstr "톨롱 시키 문자"
+
+#. DF4B8
+#: include/svx/strings.hrc:1838
+msgctxt "RID_SVXSTR_PAGEDIR_LTR_BTT_VERT"
+msgid "Bottom-to-top, left-to-right (vertical)"
+msgstr "아래에서 위로, 왼쪽에서 오른쪽으로(세로)"
+
+#. XVXn4
+#: include/svx/strings.hrc:1840
+msgctxt "RID_SVXSTR_FONTWORK"
+msgid "Text along Path..."
+msgstr "경로를 따라 텍스트 배치..."
+
+#. Eg8QT
+#: include/svx/strings.hrc:1842
+msgctxt "RID_SVXSTR_SIGNATURELINE_DSIGNED_BY"
+msgid "Digitally signed by:"
+msgstr "디지털 서명한 사람:"
+
+#. NyP2E
+#: include/svx/strings.hrc:1843
+msgctxt "RID_SVXSTR_SIGNATURELINE_DATE"
+msgid "Date: %1"
+msgstr "날짜: %1"
+
+#. gsDhD
+#: include/svx/strings.hrc:1845
+msgctxt "RID_SVXSTR_TRANSPARENCY"
+msgid "Transparency:"
+msgstr "투명도:"
+
+#. PGuXa
+#. strings related to borders
+#: include/svx/strings.hrc:1849
+msgctxt "RID_SVXSTR_TABLE_PRESET_NONE"
+msgid "No Borders"
+msgstr "테두리 없음"
+
+#. qXGbD
+#: include/svx/strings.hrc:1850
+msgctxt "RID_SVXSTR_TABLE_PRESET_OUTER"
+msgid "Outer Border"
+msgstr "바깥쪽 테두리"
+
+#. LzhYZ
+#. Sidebar/toolbar
+#: include/svx/strings.hrc:1851
+msgctxt "RID_SVXSTR_TABLE_PRESET_ONLYOUTER"
+msgid "Outer Border Only"
+msgstr "바깥쪽 테두리만"
+
+#. EniNF
+#. Format dialog
+#: include/svx/strings.hrc:1852
+msgctxt "RID_SVXSTR_TABLE_PRESET_OUTERHORI"
+msgid "Outer Border and Horizontal Lines"
+msgstr "바깥쪽 테두리와 가로선"
+
+#. BuDWX
+#: include/svx/strings.hrc:1853
+msgctxt "RID_SVXSTR_TABLE_PRESET_OUTERALL"
+msgid "Outer Border and All Inner Lines"
+msgstr "바깥쪽 테두리와 모든 안쪽 선"
+
+#. ckL2Z
+#: include/svx/strings.hrc:1854
+msgctxt "RID_SVXSTR_TABLE_PRESET_OUTERVERI"
+msgid "Outer Border and Vertical Lines"
+msgstr "바깥쪽 테두리와 세로선"
+
+#. Q9hj4
+#: include/svx/strings.hrc:1855
+msgctxt "RID_SVXSTR_TABLE_PRESET_OUTERINNER"
+msgid "Outer Border Without Changing Inner Lines"
+msgstr "안쪽 선을 바꾸지 않고 바깥쪽 테두리"
+
+#. b7wCr
+#: include/svx/strings.hrc:1856
+msgctxt "RID_SVXSTR_PARA_PRESET_DIAGONAL"
+msgid "Diagonal Lines Only"
+msgstr "대각선만"
+
+#. 8r98a
+#: include/svx/strings.hrc:1857
+msgctxt "RID_SVXSTR_PARA_PRESET_DIAGONALDOWN"
+msgid "Diagonal Down Border"
+msgstr "오른쪽 아래 대각선 테두리"
+
+#. P4FGE
+#: include/svx/strings.hrc:1858
+msgctxt "RID_SVXSTR_PARA_PRESET_DIAGONALUP"
+msgid "Diagonal Up Border"
+msgstr "오른쪽 위 대각선 테두리"
+
+#. VxBrT
+#: include/svx/strings.hrc:1859
+msgctxt "RID_SVXSTR_PARA_PRESET_CRISSCROSS"
+msgid "Criss-Cross Border"
+msgstr "X자 테두리"
+
+#. hTi3j
+#: include/svx/strings.hrc:1860
+msgctxt "RID_SVXSTR_PARA_PRESET_ALL"
+msgid "All Four Borders"
+msgstr "네 면 테두리 모두"
+
+#. sBGgw
+#: include/svx/strings.hrc:1861
+msgctxt "RID_SVXSTR_PARA_PRESET_LEFTRIGHT"
+msgid "Left and Right Borders"
+msgstr "왼쪽 및 오른쪽 테두리"
+
+#. Qmtji
+#: include/svx/strings.hrc:1862
+msgctxt "RID_SVXSTR_PARA_PRESET_ONLYLEFTRIGHT"
+msgid "Left and Right Borders Only"
+msgstr "왼쪽 및 오른쪽 테두리만"
+
+#. WnRti
+#: include/svx/strings.hrc:1863
+msgctxt "RID_SVXSTR_PARA_PRESET_TOPBOTTOM"
+msgid "Top and Bottom Borders"
+msgstr "위쪽 및 아래쪽 테두리"
+
+#. gaVup
+#: include/svx/strings.hrc:1864
+msgctxt "RID_SVXSTR_PARA_PRESET_ONLYTOPBOTTOM"
+msgid "Top and Bottom Borders Only"
+msgstr "위쪽 및 아래쪽 테두리만"
+
+#. KTYVW
+#: include/svx/strings.hrc:1865
+msgctxt "RID_SVXSTR_PARA_PRESET_TOPBOTTOMHORI"
+msgid "Top and Bottom Borders, and All Horizontal Lines"
+msgstr "위쪽 및 아래쪽 테두리와 모든 가로선"
+
+#. G9fxd
+#: include/svx/strings.hrc:1866
+msgctxt "RID_SVXSTR_PARA_PRESET_ONLYLEFT"
+msgid "Left Border"
+msgstr "왼쪽 테두리"
+
+#. uDRfq
+#: include/svx/strings.hrc:1867
+msgctxt "RID_SVXSTR_PARA_PRESET_ONLYRIGHT"
+msgid "Right Border"
+msgstr "오른쪽 테두리"
+
+#. c8Pkg
+#: include/svx/strings.hrc:1868
+msgctxt "RID_SVXSTR_PARA_PRESET_ONLYTOP"
+msgid "Top Border"
+msgstr "위쪽 테두리"
+
+#. ivB9S
+#: include/svx/strings.hrc:1869
+msgctxt "RID_SVXSTR_PARA_PRESET_ONLYBOTTOM"
+msgid "Bottom Border"
+msgstr "아래쪽 테두리"
+
+#. aCMGz
+#: include/svx/strings.hrc:1870
+msgctxt "RID_SVXSTR_HOR_PRESET_ONLYHOR"
+msgid "Top and Bottom Borders, and All Inner Lines"
+msgstr "위쪽 및 아래쪽 테두리와 모든 안쪽 선"
+
+#. t38dT
+#: include/svx/strings.hrc:1871
+msgctxt "RID_SVXSTR_VER_PRESET_ONLYVER"
+msgid "Left and Right Borders, and All Inner Lines"
+msgstr "왼쪽 및 오른쪽 테두리와 모든 안쪽 선"
+
+#. uEzgn
+#: include/svx/strings.hrc:1872
+msgctxt "RID_SVXSTR_TABLE_PRESET_THICK"
+msgid "Thick Box Border"
+msgstr "굵은 상자 테두리"
+
+#. Ra4XK
+#: include/svx/strings.hrc:1873
+msgctxt "RID_SVXSTR_TABLE_PRESET_THICKBOTTOM"
+msgid "Thick Bottom Border"
+msgstr "굵은 아래쪽 테두리"
+
+#. tAz5S
+#: include/svx/strings.hrc:1874
+msgctxt "RID_SVXSTR_TABLE_PRESET_TOPTHICKBOTTOM"
+msgid "Top and Thick Bottom Borders"
+msgstr "위쪽 테두리 및 굵은 아래쪽 테두리"
+
+#. GF6Sd
+#: include/svx/strings.hrc:1875
+msgctxt "RID_SVXSTR_TABLE_PRESET_DOUBLEBOTTOM"
+msgid "Double Bottom Border"
+msgstr "이중 아래쪽 테두리"
+
+#. BPUB7
+#: include/svx/strings.hrc:1876
+msgctxt "RID_SVXSTR_TABLE_PRESET_TOPDOUBLEBOTTOM"
+msgid "Top and Double Bottom Borders"
+msgstr "위쪽 테두리 및 이중 아래쪽 테두리"
+
+#. c8nou
+#: include/svx/strings.hrc:1878
+msgctxt "RID_SVXSTR_REMOVE_FAVORITES"
+msgid "Remove from Favorites"
+msgstr "즐겨찾기에서 제거"
+
+#. XpjRm
+#: include/svx/strings.hrc:1879
+msgctxt "RID_SVXSTR_MISSING_CHAR"
+msgid "Missing character"
+msgstr "누락된 문자"
+
+#. 7tBGT
+#: include/svx/strings.hrc:1880
+msgctxt "RID_SVXSTR_ADD_FAVORITES"
+msgid "Add to Favorites"
+msgstr "즐겨찾기에 추가"
+
+#. PcEBp
+#. strings for "Header"/"Footer" tab page
+#: include/svx/strings.hrc:1883
+msgctxt "RID_SVXSTR_FOOTER"
+msgid "Footer"
+msgstr "꼬리말"
+
+#. iWtrR
+#: include/svx/strings.hrc:1884
+msgctxt "RID_SVXSTR_HEADER"
+msgid "Header"
+msgstr "머리글"
+
+#. EPdAS
+#. --------------------------------------------------------------------
+#. Description: GraphicSizeCheck strings
+#. --------------------------------------------------------------------
+#: include/svx/strings.hrc:1889
+msgctxt "STR_GRAPHIC_SIZE_CHECK_DIALOG_TITLE"
+msgid "Graphic Size Check"
+msgstr "그래픽 크기 검사"
+
+#. D66VS
+#: include/svx/strings.hrc:1890
+msgctxt "STR_WARNING_GRAPHIC_PIXEL_COUNT_LOW"
+msgid "Image '%NAME%' has too few pixels for the current size (%DPIX% x %DPIY% DPI)"
+msgstr "'%NAME%' 이미지는 현재 크기에 비해 픽셀이 너무 적습니다(%DPIX% x %DPIY% DPI)"
+
+#. Q2kMw
+#: include/svx/strings.hrc:1891
+msgctxt "STR_WARNING_GRAPHIC_PIXEL_COUNT_HIGH"
+msgid "Image '%NAME%' has too many pixels for the current size (%DPIX% x %DPIY% DPI)"
+msgstr "'%NAME%' 이미지는 현재 크기에 비해 픽셀이 너무 많습니다(%DPIX% x %DPIY% DPI)"
+
+#. gctnb
+#: include/svx/svxitems.hrc:59
+msgctxt "RID_ATTR_NAMES"
+msgid "Don’t split paragraph"
+msgstr "단락 나누지 않음"
+
+#. JgctV
+#: include/svx/svxitems.hrc:60
+msgctxt "RID_ATTR_NAMES"
+msgid "Don’t split at beginning of paragraph"
+msgstr "단락 시작 부분에서 나누지 않음"
+
+#. 9a9MN
+#: include/svx/svxitems.hrc:61
+msgctxt "RID_ATTR_NAMES"
+msgid "Don’t split at end of paragraph"
+msgstr "단락 끝 부분에서 나누지 않음"
+
+#. D4Kxy
+#: include/svx/svxitems.hrc:70
+msgctxt "RID_ATTR_NAMES"
+msgid "Page line-spacing"
+msgstr "페이지 줄 간격"
+
+#. f5BSW
+#: include/svx/svxitems.hrc:71
+msgctxt "RID_ATTR_NAMES"
+msgid "Character highlighting color"
+msgstr "문자 강조 색"
+
+#. dzYEG
+#: svx/inc/fmstring.hrc:38
+msgctxt "RID_RSC_SQL_INTERNATIONAL"
+msgid "AVG"
+msgstr "AVG"
+
+#. 8DMsd
+#: svx/inc/formnavi.hrc:29
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToEdit"
+msgid "~Text Box"
+msgstr "텍스트 상자(~T)"
+
+#. LaRik
+#: svx/inc/formnavi.hrc:30
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToButton"
+msgid "~Button"
+msgstr "단추(~B)"
+
+#. qjKaG
+#: svx/inc/formnavi.hrc:31
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToFixed"
+msgid "La~bel field"
+msgstr "레이블 필드(~B)"
+
+#. sq3AT
+#: svx/inc/formnavi.hrc:32
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToList"
+msgid "L~ist Box"
+msgstr "목록 상자(~I)"
+
+#. agpbk
+#: svx/inc/formnavi.hrc:33
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToCheckBox"
+msgid "~Check Box"
+msgstr "확인란(~C)"
+
+#. 9WA4B
+#: svx/inc/formnavi.hrc:34
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToRadio"
+msgid "~Radio Button"
+msgstr "라디오 단추(~R)"
+
+#. PpgmW
+#: svx/inc/formnavi.hrc:35
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToGroup"
+msgid "G~roup Box"
+msgstr "그룹 상자(~R)"
+
+#. A8Dbz
+#: svx/inc/formnavi.hrc:36
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToCombo"
+msgid "Combo Bo~x"
+msgstr "콤보 상자(~X)"
+
+#. HRAoH
+#: svx/inc/formnavi.hrc:37
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToImageBtn"
+msgid "I~mage Button"
+msgstr "이미지 단추(~M)"
+
+#. gZZqq
+#: svx/inc/formnavi.hrc:38
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToFileControl"
+msgid "~File Selection"
+msgstr "파일 선택(~F)"
+
+#. EEADE
+#: svx/inc/formnavi.hrc:39
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToDate"
+msgid "~Date Field"
+msgstr "날짜 필드(~D)"
+
+#. gDr8N
+#: svx/inc/formnavi.hrc:40
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToTime"
+msgid "Tim~e Field"
+msgstr "시간 필드(~E)"
+
+#. jAbfP
+#: svx/inc/formnavi.hrc:41
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToNumeric"
+msgid "~Numerical Field"
+msgstr "숫자 필드(~N)"
+
+#. ryXjj
+#: svx/inc/formnavi.hrc:42
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToCurrency"
+msgid "C~urrency Field"
+msgstr "통화 필드(~U)"
+
+#. GXHFr
+#: svx/inc/formnavi.hrc:43
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToPattern"
+msgid "~Pattern Field"
+msgstr "패턴 필드(~P)"
+
+#. a7jCc
+#: svx/inc/formnavi.hrc:44
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToImageControl"
+msgid "Ima~ge Control"
+msgstr "이미지 컨트롤(~G)"
+
+#. WDsBh
+#: svx/inc/formnavi.hrc:45
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToFormatted"
+msgid "Fo~rmatted Field"
+msgstr "서식 지정 필드(~R)"
+
+#. aEXn5
+#: svx/inc/formnavi.hrc:46
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToScrollBar"
+msgid "Scroll bar"
+msgstr "스크롤 막대"
+
+#. cGxjA
+#: svx/inc/formnavi.hrc:47
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToSpinButton"
+msgid "Spin Button"
+msgstr "회전 단추"
+
+#. HYbc6
+#: svx/inc/formnavi.hrc:48
+msgctxt "RID_SVXSW_CONVERTMENU|ConvertToNavigationBar"
+msgid "Navigation Bar"
+msgstr "탐색 막대"
+
+#. Xx2Fj
+#. --------------------------------------------------------------------
+#. Description: API names for Paragraph, Character
+#. and Text cursor values
+#. --------------------------------------------------------------------
+#. Node names
+#: svx/inc/inspectorvalues.hrc:21
+msgctxt "RID_ATTRIBUTE_NAMES_MAP"
+msgid "Normal"
+msgstr "표준"
+
+#. d2zEw
+#: svx/inc/inspectorvalues.hrc:22
+msgctxt "RID_ATTRIBUTE_NAMES_MAP"
+msgid "Bold"
+msgstr "굵게"
+
+#. jjrLz
+#: svx/inc/inspectorvalues.hrc:23
+msgctxt "RID_ATTRIBUTE_NAMES_MAP"
+msgid "Italic"
+msgstr "기울임꼴"
+
+#. RTu5D
+#: svx/inc/inspectorvalues.hrc:25
+msgctxt "RID_ATTRIBUTE_NAMES_MAP"
+msgid "False"
+msgstr "거짓"
+
+#. 67Lpi
+#: svx/inc/inspectorvalues.hrc:26
+msgctxt "RID_ATTRIBUTE_NAMES_MAP"
+msgid "True"
+msgstr "참"
+
+#. uPBZs
+#. TEXT_ORDINAL
+#: svx/inc/numberingtype.hrc:42
+msgctxt "RID_SVXSTRARY_NUMBERINGTYPE"
+msgid "First, Second, Third, ..."
+msgstr "첫째, 둘째, 셋째, ..."
+
+#. 2jYQi
+#. SYMBOL_CHICAGO
+#: svx/inc/numberingtype.hrc:45
+msgctxt "RID_SVXSTRARY_NUMBERINGTYPE"
+msgid "*, †, ‡, §, **, ††, ..."
+msgstr "*, †, ‡, §, **, ††, ..."
+
+#. SDWCw
+#. CHARS_CYRILLIC_UPPER_LETTER_UK
+#: svx/inc/numberingtype.hrc:59
+msgctxt "RID_SVXSTRARY_NUMBERINGTYPE"
+msgid "А, Б, .., Аа, Аб, ... (Ukrainian)"
+msgstr "А, Б, .., Аа, Аб, ... (우크라이나어)"
+
+#. 82HYD
+#. CHARS_CYRILLIC_LOWER_LETTER_UK
+#: svx/inc/numberingtype.hrc:60
+msgctxt "RID_SVXSTRARY_NUMBERINGTYPE"
+msgid "а, б, .., аа, аб, ... (Ukrainian)"
+msgstr "а, б, .., аа, аб, ... (우크라이나어)"
+
+#. YTqdJ
+#. CHARS_CYRILLIC_UPPER_LETTER_N_UK
+#: svx/inc/numberingtype.hrc:61
+msgctxt "RID_SVXSTRARY_NUMBERINGTYPE"
+msgid "А, Б, .., Аа, Бб, ... (Ukrainian)"
+msgstr "А, Б, .., Аа, Бб, ... (우크라이나어)"
+
+#. 2e5Rp
+#. CHARS_CYRILLIC_LOWER_LETTER_N_UK
+#: svx/inc/numberingtype.hrc:62
+msgctxt "RID_SVXSTRARY_NUMBERINGTYPE"
+msgid "а, б, .., аа, бб, ... (Ukrainian)"
+msgstr "а, б, .., аа, бб, ... (우크라이나어)"
+
+#. SDSQ6
+#. CHARS_GREEK_UPPER_LETTER
+#: svx/inc/numberingtype.hrc:63
+msgctxt "RID_SVXSTRARY_NUMBERINGTYPE"
+msgid "Α, Β, Γ, ... (Greek)"
+msgstr "Α, Β, Γ, ... (그리스어)"
+
+#. CMFjw
+#. CHARS_GREEK_LOWER_LETTER
+#: svx/inc/numberingtype.hrc:64
+msgctxt "RID_SVXSTRARY_NUMBERINGTYPE"
+msgid "α, β, γ, ... (Greek)"
+msgstr "α, β, γ, ... (그리스어)"
+
+#. Vd6uV
+#. enum SvxRotateMode ----------------------------------------------------
+#: svx/inc/rotationstrings.hrc:20
+msgctxt "RID_SVXITEMS_ROTATE_MODE_STANDARD"
+msgid "Rotation only within cell"
+msgstr "셀 안에서만 회전"
+
+#. r8WzF
+#: svx/inc/rotationstrings.hrc:21
+msgctxt "RID_SVXITEMS_ROTATE_MODE_TOP"
+msgid "From upper cell edge"
+msgstr "셀 위쪽 가장자리부터"
+
+#. E7EVi
+#: svx/inc/rotationstrings.hrc:22
+msgctxt "RID_SVXITEMS_ROTATE_MODE_CENTER"
+msgid "From vertical middle cell"
+msgstr "셀 세로 가운데부터"
+
+#. NEwyu
+#: svx/inc/rotationstrings.hrc:23
+msgctxt "RID_SVXITEMS_ROTATE_MODE_BOTTOM"
+msgid "From lower cell edge"
+msgstr "셀 아래쪽 가장자리부터"
+
+#. GAuJk
+#: svx/inc/spacing.hrc:27
+msgctxt "RID_SVXSTRARY_SPACING_INCH"
+msgid "Extra Small (1/16″)"
+msgstr "아주 작게(1/16″)"
+
+#. DB9aM
+#: svx/inc/spacing.hrc:28
+msgctxt "RID_SVXSTRARY_SPACING_INCH"
+msgid "Small (1/8″)"
+msgstr "작게(1/8″)"
+
+#. 5PhsT
+#: svx/inc/spacing.hrc:29
+msgctxt "RID_SVXSTRARY_SPACING_INCH"
+msgid "Small Medium (1/4″)"
+msgstr "약간 작게(1/4″)"
+
+#. 3LSyH
+#: svx/inc/spacing.hrc:30
+msgctxt "RID_SVXSTRARY_SPACING_INCH"
+msgid "Medium (3/8″)"
+msgstr "보통(3/8″)"
+
+#. NzRZJ
+#: svx/inc/spacing.hrc:31
+msgctxt "RID_SVXSTRARY_SPACING_INCH"
+msgid "Medium Large (1/2″)"
+msgstr "약간 크게(1/2″)"
+
+#. JBwJZ
+#: svx/inc/spacing.hrc:32
+msgctxt "RID_SVXSTRARY_SPACING_INCH"
+msgid "Large (3/4″)"
+msgstr "크게(3/4″)"
+
+#. AwWUq
+#: svx/inc/spacing.hrc:33
+msgctxt "RID_SVXSTRARY_SPACING_INCH"
+msgid "Extra Large (1″)"
+msgstr "아주 크게(1″)"
+
+#. ZAZbV
+#. Extra Small (0.16 cm)
+#: svx/inc/spacing.hrc:42
+msgctxt "RID_SVXSTRARY_SPACING_CM"
+msgid "Extra Small (%1)"
+msgstr "아주 작게(%1)"
+
+#. DJAZx
+#. Small (0.32 cm)
+#: svx/inc/spacing.hrc:44
+msgctxt "RID_SVXSTRARY_SPACING_CM"
+msgid "Small (%1)"
+msgstr "작게(%1)"
+
+#. scXTX
+#. Small Medium (0.64 cm)
+#: svx/inc/spacing.hrc:46
+msgctxt "RID_SVXSTRARY_SPACING_CM"
+msgid "Small Medium (%1)"
+msgstr "약간 작게(%1)"
+
+#. zN8GJ
+#. Medium (0.95 cm)
+#: svx/inc/spacing.hrc:48
+msgctxt "RID_SVXSTRARY_SPACING_CM"
+msgid "Medium (%1)"
+msgstr "보통(%1)"
+
+#. cbhBF
+#. Medium Large (1.27 cm)
+#: svx/inc/spacing.hrc:50
+msgctxt "RID_SVXSTRARY_SPACING_CM"
+msgid "Medium Large (%1)"
+msgstr "약간 크게(%1)"
+
+#. 8kTDK
+#. Large (1.9 cm)
+#: svx/inc/spacing.hrc:52
+msgctxt "RID_SVXSTRARY_SPACING_CM"
+msgid "Large (%1)"
+msgstr "크게(%1)"
+
+#. etG35
+#. Extra Large (2.54 cm)
+#: svx/inc/spacing.hrc:54
+msgctxt "RID_SVXSTRARY_SPACING_CM"
+msgid "Extra Large (%1)"
+msgstr "아주 크게(%1)"
+
+#. ZNunF
+#: svx/inc/spacing.hrc:62
+msgctxt "RID_SVXSTRARY_MARGINS_INCH"
+msgid "Extra Small (1/16″)"
+msgstr "아주 좁게(1/16″)"
+
+#. BUnaC
+#: svx/inc/spacing.hrc:63
+msgctxt "RID_SVXSTRARY_MARGINS_INCH"
+msgid "Small (1/8″)"
+msgstr "좁게(1/8″)"
+
+#. oBhFP
+#: svx/inc/spacing.hrc:64
+msgctxt "RID_SVXSTRARY_MARGINS_INCH"
+msgid "Small Medium (1/4″)"
+msgstr "약간 좁게(1/4″)"
+
+#. tDBA3
+#: svx/inc/spacing.hrc:65
+msgctxt "RID_SVXSTRARY_MARGINS_INCH"
+msgid "Medium (3/8″)"
+msgstr "보통(3/8″)"
+
+#. fDRCW
+#: svx/inc/spacing.hrc:66
+msgctxt "RID_SVXSTRARY_MARGINS_INCH"
+msgid "Medium Large (1/2″)"
+msgstr "약간 넓게(1/2″)"
+
+#. Ls2Jq
+#: svx/inc/spacing.hrc:67
+msgctxt "RID_SVXSTRARY_MARGINS_INCH"
+msgid "Large (3/4″)"
+msgstr "넓게(3/4″)"
+
+#. DLXcU
+#: svx/inc/spacing.hrc:68
+msgctxt "RID_SVXSTRARY_MARGINS_INCH"
+msgid "Extra Large (1″)"
+msgstr "아주 넓게(1″)"
+
+#. XVMbm
+#. Extra Small (0.16 cm)
+#: svx/inc/spacing.hrc:77
+msgctxt "RID_SVXSTRARY_MARGINS_CM"
+msgid "Extra Small (%1)"
+msgstr "아주 좁게(%1)"
+
+#. L3BfG
+#. Small (0.32 cm)
+#: svx/inc/spacing.hrc:79
+msgctxt "RID_SVXSTRARY_MARGINS_CM"
+msgid "Small (%1)"
+msgstr "좁게(%1)"
+
+#. 2VGHi
+#. Small Medium (0.64 cm)
+#: svx/inc/spacing.hrc:81
+msgctxt "RID_SVXSTRARY_MARGINS_CM"
+msgid "Small Medium (%1)"
+msgstr "약간 좁게(%1)"
+
+#. Z7Wot
+#. Medium (0.95 cm)
+#: svx/inc/spacing.hrc:83
+msgctxt "RID_SVXSTRARY_MARGINS_CM"
+msgid "Medium (%1)"
+msgstr "보통(%1)"
+
+#. CS6Zz
+#. Medium Large (1.27 cm)
+#: svx/inc/spacing.hrc:85
+msgctxt "RID_SVXSTRARY_MARGINS_CM"
+msgid "Medium Large (%1)"
+msgstr "약간 넓게(%1)"
+
+#. BaS7j
+#. Large (1.9 cm)
+#: svx/inc/spacing.hrc:87
+msgctxt "RID_SVXSTRARY_MARGINS_CM"
+msgid "Large (%1)"
+msgstr "넓게(%1)"
+
+#. gAc3E
+#. Extra Large (2.54 cm)
+#: svx/inc/spacing.hrc:89
+msgctxt "RID_SVXSTRARY_MARGINS_CM"
+msgid "Extra Large (%1)"
+msgstr "아주 넓게(%1)"
+
+#. 436yB
+#: svx/inc/svxerr.hrc:49
+msgctxt "RID_SVXERRCODE"
+msgid ""
+"$(ARG1) is not supported by the spellcheck function or is not presently active.\n"
+"Please check your installation and, if necessary, install the required language module\n"
+"or activate it under 'Tools - Options - Languages and Locales - Writing Aids'."
+msgstr ""
+"맞춤법 검사 기능이 $(ARG1)을(를) 지원하지 않거나 현재 활성화되어 있지 않습니다.\n"
+"설치 상태를 확인하고, 필요하면 해당 언어 모듈을 설치하거나\n"
+"'도구 - 옵션 - 언어 및 로캘 - 쓰기 지원'에서 활성화하십시오."
+
+#. XK3PD
+#: svx/inc/swframeposstrings.hrc:36 svx/inc/swframeposstrings.hrc:53
+msgctxt "RID_SVXSW_FRAMEPOSITIONS"
+msgid "Entire paragraph area"
+msgstr "전체 단락 영역"
+
+#. irDjf
+#: svx/inc/swframeposstrings.hrc:38
+msgctxt "RID_SVXSW_FRAMEPOSITIONS"
+msgid "Left of page text area"
+msgstr "페이지 텍스트 영역 왼쪽"
+
+#. uio8s
+#: svx/inc/swframeposstrings.hrc:39
+msgctxt "RID_SVXSW_FRAMEPOSITIONS"
+msgid "Right of page text area"
+msgstr "페이지 텍스트 영역 오른쪽"
+
+#. MjjYE
+#: svx/inc/swframeposstrings.hrc:40
+msgctxt "RID_SVXSW_FRAMEPOSITIONS"
+msgid "Left of paragraph text area"
+msgstr "단락 텍스트 영역 왼쪽"
+
+#. DAEs9
+#: svx/inc/swframeposstrings.hrc:41
+msgctxt "RID_SVXSW_FRAMEPOSITIONS"
+msgid "Right of paragraph text area"
+msgstr "단락 텍스트 영역 오른쪽"
+
+#. fM45X
+#: svx/inc/swframeposstrings.hrc:48
+msgctxt "RID_SVXSW_FRAMEPOSITIONS"
+msgid "Above page text area"
+msgstr "페이지 텍스트 영역 위"
+
+#. mEkrP
+#: svx/inc/swframeposstrings.hrc:49
+msgctxt "RID_SVXSW_FRAMEPOSITIONS"
+msgid "Below page text area"
+msgstr "페이지 텍스트 영역 아래"
+
+#. mnw2J
+#: svx/inc/swframeposstrings.hrc:55
+msgctxt "RID_SVXSW_FRAMEPOSITIONS"
+msgid "Left of frame text area"
+msgstr "프레임 텍스트 영역 왼쪽"
+
+#. KuFJh
+#: svx/inc/swframeposstrings.hrc:56
+msgctxt "RID_SVXSW_FRAMEPOSITIONS"
+msgid "Right of frame text area"
+msgstr "프레임 텍스트 영역 오른쪽"
+
+#. hwMzF
+#: svx/source/dialog/page.hrc:95
+msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
+msgid "Widescreen"
+msgstr "와이드스크린"
+
+#. HqpFJ
+#: svx/source/dialog/page.hrc:96
+msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
+msgid "On-screen Show (4:3)"
+msgstr "화면 쇼(4:3)"
+
+#. PFU8U
+#: svx/source/dialog/page.hrc:97
+msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
+msgid "On-screen Show (16:9)"
+msgstr "화면 쇼(16:9)"
+
+#. 48LFY
+#: svx/source/dialog/page.hrc:98
+msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
+msgid "On-screen Show (16:10)"
+msgstr "화면 쇼(16:10)"
+
+#. Jyka9
+#: svx/uiconfig/ui/acceptrejectchangesdialog.ui:89
+msgctxt "acceptrejectchangesdialog|calcedit"
+msgid "Edit Comment..."
+msgstr "코멘트 편집..."
+
+#. EnZSS
+#: svx/uiconfig/ui/acceptrejectchangesdialog.ui:92
+msgctxt "acceptrejectchangesdialog|extended_tip|calcedit"
+msgid "Edit the comment for the selected change."
+msgstr "선택한 변경 내용의 코멘트를 편집합니다."
+
+#. VDtBL
+#: svx/uiconfig/ui/acceptrejectchangesdialog.ui:163
+msgctxt "acceptrejectchangesdialog|writeredit"
+msgid "Edit Comment..."
+msgstr "코멘트 편집..."
+
+#. eRArW
+#: svx/uiconfig/ui/acceptrejectchangesdialog.ui:166
+msgctxt "acceptrejectchangesdialog|extended_tip|writeredit"
+msgid "Edit the comment for the selected change."
+msgstr "선택한 변경 내용의 코멘트를 편집합니다."
+
+#. 8qG3o
+#: svx/uiconfig/ui/acceptrejectchangesdialog.ui:211
+msgctxt "acceptrejectchangesdialog|writerdesc"
+msgid "Comment"
+msgstr "코멘트"
+
+#. MFYMT
+#: svx/uiconfig/ui/accessibilitycheckentry.ui:24
+msgctxt "accessibilitycheckentry|accessibilityCheckEntryLabel - Accessible Name"
+msgid "Document accessibility issue text label"
+msgstr "문서 접근성 문제 텍스트 레이블"
+
+#. GVo9u
+#: svx/uiconfig/ui/accessibilitycheckentry.ui:25
+msgctxt "accessibilitycheckentry|accessibilityCheckEntryLabel - Accessible Description"
+msgid "This is a document accessibility issue text label, which describes the issue."
+msgstr "문제를 설명하는 문서 접근성 문제 텍스트 레이블입니다."
+
+#. gY2AD
+#: svx/uiconfig/ui/accessibilitycheckentry.ui:45
+msgctxt "accessibilitycheckentry|accessibilityCheckEntryLinkButton - Accessible Name"
+msgid "Document accessibility issue text link button"
+msgstr "문서 접근성 문제 텍스트 링크 단추"
+
+#. T43Ec
+#: svx/uiconfig/ui/accessibilitycheckentry.ui:46
+msgctxt "accessibilitycheckentry|accessibilityCheckEntryLinkButton - Accessible Description"
+msgid "This is a document accessibility issue link button, which describes the issue and provides a link, which will jump to the place of the issue in the document when clicked."
+msgstr "문서 접근성 문제 링크 단추입니다. 문제를 설명하며, 클릭하면 문서에서 문제가 있는 위치로 이동하는 링크를 제공합니다."
+
+#. AHooD
+#. This is a verb. Push this button to quickly fix an a11y problem.
+#: svx/uiconfig/ui/accessibilitycheckentry.ui:57
+msgctxt "accessibilitycheckentry|accessibilityCheckEntryFixButton"
+msgid "Fix…"
+msgstr "수정…"
+
+#. AJV9y
+#: svx/uiconfig/ui/accessibilitycheckentry.ui:65
+msgctxt "accessibilitycheckentry|accessibilityCheckEntryFixButton - Accessible Name"
+msgid "Document accessibility issue fix button"
+msgstr "문서 접근성 문제 수정 단추"
+
+#. rcR6q
+#: svx/uiconfig/ui/accessibilitycheckentry.ui:66
+msgctxt "accessibilitycheckentry|accessibilityCheckEntryFixButton - Accessible Description"
+msgid "This is a document accessibility issue fix button, which will provide a way to fix the issue if clicked."
+msgstr "문서 접근성 문제 수정 단추입니다. 클릭하면 문제를 수정할 방법을 제공합니다."
+
+#. W7WbY
+#: svx/uiconfig/ui/accessibilitycheckentry.ui:77
+msgctxt "accessibilitycheckentry|accessibilityCheckEntryBox - Accessible Name"
+msgid "Document accessibility issue container"
+msgstr "문서 접근성 문제 컨테이너"
+
+#. VFhns
+#: svx/uiconfig/ui/accessibilitycheckentry.ui:78
+msgctxt "accessibilitycheckentry|accessibilityCheckEntryBox - Accessible Description"
+msgid "This is a document accessibility issue container, which describes an document accessibility issue and potentially provides a solution how to fix the issue."
+msgstr "문서 접근성 문제 컨테이너입니다. 문서 접근성 문제를 설명하고, 가능한 경우 해결 방법을 제공합니다."
+
+#. 5CptG
+#: svx/uiconfig/ui/accessibilitychecklevel.ui:29
+msgctxt "accessibilitychecklevel|expand_document_lb"
+msgid "Document"
+msgstr "문서"
+
+#. RRnrb
+#: svx/uiconfig/ui/accessibilitychecklevel.ui:57
+msgctxt "accessibilitychecklevel|expand_styles_lb"
+msgid "Styles"
+msgstr "스타일"
+
+#. Bjayp
+#: svx/uiconfig/ui/accessibilitychecklevel.ui:86
+msgctxt "accessibilitychecklevel|expand_linked_lb"
+msgid "Missing linked graphic"
+msgstr "연결된 그래픽 누락"
+
+#. AEmBg
+#: svx/uiconfig/ui/accessibilitychecklevel.ui:115
+msgctxt "accessibilitychecklevel|expand_no_alt_lb"
+msgid "Missing alternative or description text"
+msgstr "대체 텍스트 또는 설명 텍스트 누락"
+
+#. Ecz9C
+#: svx/uiconfig/ui/accessibilitychecklevel.ui:143
+msgctxt "accessibilitychecklevel|expand_table_lb"
+msgid "Table"
+msgstr "표"
+
+#. Q5Yun
+#: svx/uiconfig/ui/accessibilitychecklevel.ui:180
+msgctxt "accessibilitychecklevel|expand_direct_formatting_lb"
+msgid "Direct Formatting"
+msgstr "직접 서식"
+
+#. xqnvj
+#: svx/uiconfig/ui/accessibilitychecklevel.ui:199
+msgctxt "accessibilitychecklevel|expand_formatting_lb"
+msgid "Formatting"
+msgstr "서식"
+
+#. vriHp
+#: svx/uiconfig/ui/accessibilitychecklevel.ui:227
+msgctxt "accessibilitychecklevel|expand_hyperlink_lb"
+msgid "Hyperlink"
+msgstr "하이퍼링크"
+
+#. WtUAC
+#: svx/uiconfig/ui/accessibilitychecklevel.ui:255
+msgctxt "accessibilitychecklevel|expand_fakes_lb"
+msgid "Simulated captions"
+msgstr "가짜 캡션"
+
+#. FwXUa
+#: svx/uiconfig/ui/accessibilitychecklevel.ui:283
+msgctxt "accessibilitychecklevel|expand_numbering_lb"
+msgid "Numbering"
+msgstr "번호 매기기"
+
+#. hMQQA
+#: svx/uiconfig/ui/accessibilitychecklevel.ui:311
+msgctxt "accessibilitychecklevel|expand_other_lb"
+msgid "Other"
+msgstr "기타"
+
+#. 7dmUi
+#: svx/uiconfig/ui/addconditiondialog.ui:164
+msgctxt "addconditiondialog|extended_tip|edit"
+msgid "Opens the Namespaces for Form dialog where you can add, edit, or delete namespaces."
+msgstr "양식의 네임스페이스 대화 상자를 엽니다. 여기에서 네임스페이스를 추가, 편집, 삭제할 수 있습니다."
+
+#. ZmXJi
+#: svx/uiconfig/ui/adddataitemdialog.ui:266
+msgctxt "adddataitemdialog|extended_tip|requiredcond"
+msgid "The Condition button opens the Add Condition dialog where you can enter used namespaces and full XPath expressions."
+msgstr "조건 단추를 누르면 조건 추가 대화 상자가 열립니다. 여기에서 사용한 네임스페이스와 전체 XPath 식을 입력할 수 있습니다."
+
+#. HFeZa
+#: svx/uiconfig/ui/adddataitemdialog.ui:380
+msgctxt "adddataitemdialog|extended_tip|constraintcond"
+msgid "The Condition button opens the Add Condition dialog where you can specify the constraint condition."
+msgstr "조건 단추를 누르면 조건 추가 대화 상자가 열립니다. 여기에서 제약 조건을 지정할 수 있습니다."
+
+#. F6JBe
+#: svx/uiconfig/ui/adddataitemdialog.ui:418
+msgctxt "adddataitemdialog|extended_tip|calculatecond"
+msgid "The Condition button opens the Add Condition dialog where you can enter the calculation."
+msgstr "조건 단추를 누르면 조건 추가 대화 상자가 열립니다. 여기에서 계산식을 입력할 수 있습니다."
+
+#. SgNio
+#: svx/uiconfig/ui/applystylebox.ui:25
+msgctxt "applystylebox|applystyle|accessible_name"
+msgid "Paragraph style"
+msgstr "단락 스타일"
+
+#. v8dzx
+#: svx/uiconfig/ui/asianphoneticguidedialog.ui:351
+msgctxt "asianphoneticguidedialog|extended_tip|styles"
+msgid "Opens the Styles deck of the Sidebar where you can select a character style for the ruby text."
+msgstr "사이드바의 스타일 영역을 엽니다. 여기에서 덧말에 사용할 문자 스타일을 선택할 수 있습니다."
+
+#. P3jGw
+#: svx/uiconfig/ui/asianphoneticguidedialog.ui:373
+msgctxt "asianphoneticguidedialog|extended_tip|adjustlb"
+msgid "Select the horizontal alignment for the ruby text."
+msgstr "덧말의 가로 맞춤을 선택합니다."
+
+#. QNW9g
+#: svx/uiconfig/ui/asianphoneticguidedialog.ui:511
+msgctxt "asianphoneticguidedialog|selectiongroup"
+msgid "_Group"
+msgstr "그룹(_G)"
+
+#. HvZVJ
+#: svx/uiconfig/ui/asianphoneticguidedialog.ui:525
+msgctxt "asianphoneticguidedialog|selectionmono"
+msgid "_Mono"
+msgstr "모노(_M)"
+
+#. HG9Rn
+#: svx/uiconfig/ui/asianphoneticguidedialog.ui:562
+msgctxt "asianphoneticguidedialog|extended_tip|AsianPhoneticGuideDialog"
+msgid "Allows you to add comments next to Asian characters to serve as a pronunciation guide."
+msgstr "아시아 문자 옆에 발음 안내용 덧말을 추가할 수 있습니다."
+
+#. FAEyQ
+#: svx/uiconfig/ui/chineseconversiondialog.ui:253
+msgctxt "chineseconversiondialog|extended_tip|ChineseConversionDialog"
+msgid "Converts the selected Chinese text from one Chinese writing system to the other. If no text is selected, the entire document is converted."
+msgstr "선택한 중국어 텍스트를 한 중국어 문자 체계에서 다른 체계로 변환합니다. 선택한 텍스트가 없으면 문서 전체를 변환합니다."
+
+#. T5CsA
+#: svx/uiconfig/ui/classificationdialog.ui:158
+msgctxt "classificationdialog|extended_tip|classiticationCB"
+msgid "Lists the translated document and paragraph classification levels of your installation."
+msgstr "설치된 프로그램의 번역된 문서 및 단락 분류 수준을 나열합니다."
+
+#. BKBcj
+#: svx/uiconfig/ui/classificationdialog.ui:176
+msgctxt "classificationdialog|extended_tip|internationalclassiticationCB"
+msgid "Lists the international document and paragraph classification levels of your installation."
+msgstr "설치된 프로그램의 국제 문서 및 단락 분류 수준을 나열합니다."
+
+#. nBJnS
+#: svx/uiconfig/ui/classificationdialog.ui:226
+msgctxt "classificationdialog|extended_tip|recentlyUsedCB"
+msgid "Lists the most recently used classification terms."
+msgstr "가장 최근에 사용한 분류 용어를 나열합니다."
+
+#. E4AUF
+#: svx/uiconfig/ui/classificationdialog.ui:270
+msgctxt "classificationdialog|extended_tip|markingLB"
+msgid "Lists the specific classification markings for  document and paragraph classification of your installation."
+msgstr "설치된 프로그램의 문서 및 단락 분류에 사용하는 특정 분류 표시를 나열합니다."
+
+#. ob6c4
+#: svx/uiconfig/ui/classificationdialog.ui:327
+msgctxt "classificationdialog|extended_tip|toolboxCB"
+msgid "Applies bold character style to the classification contents."
+msgstr "분류 내용에 굵은 문자 스타일을 적용합니다."
+
+#. zGuTE
+#: svx/uiconfig/ui/classificationdialog.ui:345
+msgctxt "classificationdialog|extended_tip|signButton"
+msgid "Opens the Select Certificate dialog to select a digital certificate for paragraph signature."
+msgstr "인증서 선택 대화 상자를 열어 단락 서명에 사용할 디지털 인증서를 선택합니다."
+
+#. xjChP
+#: svx/uiconfig/ui/classificationdialog.ui:382
+msgctxt "classificationdialog|extended_tip|classiticationEditWindow"
+msgid "Displays the current classification terms of the document or paragraph."
+msgstr "문서 또는 단락의 현재 분류 용어를 표시합니다."
+
+#. AEUjh
+#: svx/uiconfig/ui/classificationdialog.ui:449
+msgctxt "classificationdialog|label-PartNumber"
+msgid "Part text:"
+msgstr "부분 텍스트:"
+
+#. 9CyuA
+#: svx/uiconfig/ui/classificationdialog.ui:472
+msgctxt "classificationdialog|extended_tip|intellectualPropertyPartEntry"
+msgid "Enter a custom intellectual property text for the document."
+msgstr "문서에 사용할 사용자 정의 지식 재산권 텍스트를 입력합니다."
+
+#. Q3nGA
+#: svx/uiconfig/ui/classificationdialog.ui:517
+msgctxt "classificationdialog|extended_tip|intellectualPropertyPartLB"
+msgid "Lists the available intellectual property licenses defined for your installation."
+msgstr "설치된 프로그램에 정의된 지식 재산권 라이선스를 나열합니다."
+
+#. GR2S8
+#: svx/uiconfig/ui/classificationdialog.ui:563
+msgctxt "classificationdialog|extended_tip|intellectual PropertyPartNumberLB"
+msgid "Lists the available intellectual property part numbers of your installation."
+msgstr "설치된 프로그램의 지식 재산권 부분 번호를 나열합니다."
+
+#. Uy6aW
+#: svx/uiconfig/ui/classificationdialog.ui:584
+msgctxt "classificationdialog|extended_tip|intelectualPropertyPartAddButton"
+msgid "Click to add the part text to the intellectual property classification content."
+msgstr "클릭하면 부분 텍스트를 지식 재산권 분류 내용에 추가합니다."
+
+#. DNcAG
+#: svx/uiconfig/ui/compressgraphicdialog.ui:317
+msgctxt "compressgraphicdialog|checkbox-change-resolution"
+msgid "Change image resolution to:"
+msgstr "이미지 해상도 변경:"
+
+#. Qg8UC
+#: svx/uiconfig/ui/crashreportdlg.ui:40
+msgctxt "crashreportdlg|btn_cancel"
+msgid "Do _Not Send"
+msgstr "보내지 않음(_N)"
+
+#. Mygeq
+#: svx/uiconfig/ui/crashreportdlg.ui:122
+msgctxt "crashreportdlg|ed_post"
+msgid "The crash report was successfully uploaded. You can soon find the report at:"
+msgstr "충돌 보고서를 업로드했습니다. 잠시 후 다음 위치에서 보고서를 확인할 수 있습니다:"
+
+#. zZsER
+#: svx/uiconfig/ui/crashreportdlg.ui:146
+msgctxt "crashreportdlg|ed_bugreport"
+msgid ""
+"Please check the report and if no bug report is connected to the crash report yet, open a new bug report at bugs.documentfoundation.org.\n"
+"\n"
+"Add detailed instructions on how to reproduce the crash and the shown crash ID into the crash report field.\n"
+"\n"
+"Thank you for your help in improving %PRODUCTNAME."
+msgstr ""
+"보고서를 확인하고, 충돌 보고서에 연결된 버그 보고가 아직 없으면 bugs.documentfoundation.org에서 새 버그 보고를 작성해 주십시오.\n"
+"\n"
+"충돌 보고서 필드에 충돌 재현 방법을 자세히 적고 표시된 충돌 ID를 추가해 주십시오.\n"
+"\n"
+"%PRODUCTNAME 개선에 도움을 주셔서 감사합니다."
+
+#. w9G97
+#: svx/uiconfig/ui/crashreportdlg.ui:177
+msgctxt "crashreportdlg|privacy"
+msgid "Privacy Policy"
+msgstr "개인정보처리방침"
+
+#. 7r8CE
+#: svx/uiconfig/ui/datanavigator.ui:91
+msgctxt "datanavigator|extended_tip|modelsedit"
+msgid "Renames the selected XForms model."
+msgstr "선택한 XForms 모델의 이름을 바꿉니다."
+
+#. 2xX4C
+#: svx/uiconfig/ui/defaultshapespanel.ui:43
+msgctxt "defaultshapespanel|label1"
+msgid "Lines and Arrows"
+msgstr "선과 화살표"
+
+#. xvX8C
+#: svx/uiconfig/ui/defaultshapespanel.ui:75
+msgctxt "defaultshapespanel|label2"
+msgid "Curves and Polygons"
+msgstr "곡선과 다각형"
+
+#. 6QEJj
+#: svx/uiconfig/ui/defaultshapespanel.ui:171
+msgctxt "defaultshapespanel|label5"
+msgid "Symbol Shapes"
+msgstr "기호 도형"
+
+#. ABCTr
+#: svx/uiconfig/ui/defaultshapespanel.ui:299
+msgctxt "defaultshapespanel|label9"
+msgid "Stars and Banners"
+msgstr "별 및 현수막"
+
+#. k6PwL
+#: svx/uiconfig/ui/deletefooterdialog.ui:7
+msgctxt "deletefooterdialog|DeleteFooterDialog"
+msgid "Delete footer?"
+msgstr "꼬리말을 삭제하겠습니까?"
+
+#. GE3hT
+#: svx/uiconfig/ui/deletefooterdialog.ui:13
+msgctxt "deletefooterdialog|DeleteFooterDialog"
+msgid "Are you sure you want to delete the footer?"
+msgstr "꼬리말을 정말로 삭제하겠습니까?"
+
+#. EthWp
+#: svx/uiconfig/ui/deletefooterdialog.ui:14
+msgctxt "deletefooterdialog|DeleteFooterDialog"
+msgid "All contents of the footer will be deleted and can not be restored."
+msgstr "꼬리말에 있는 모든 내용은 삭제되며, 복구할 수 없습니다."
+
+#. MAb2C
+#: svx/uiconfig/ui/depthwindow.ui:133
+msgctxt "depthwindow|RID_SVXSTR_INFINITY"
+msgid "_Infinity"
+msgstr "무한대(_I)"
+
+#. uwFgU
+#: svx/uiconfig/ui/depthwindow.ui:151
+msgctxt "depthwindow|RID_SVXSTR_CUSTOM"
+msgid "_Custom..."
+msgstr "사용자 정의(_C)..."
+
+#. sgwXf
+#: svx/uiconfig/ui/directionwindow.ui:59
+msgctxt "directionwindow|RID_SVXSTR_PERSPECTIVE"
+msgid "_Perspective"
+msgstr "원근(_P)"
+
+#. svnJ7
+#: svx/uiconfig/ui/directionwindow.ui:77
+msgctxt "dockingwindow|RID_SVXSTR_PARALLEL"
+msgid "P_arallel"
+msgstr "평행(_A)"
+
+#. Mk8WM
+#: svx/uiconfig/ui/docking3deffects.ui:351
+msgctxt "docking3deffects|extended_tip|diagonal"
+msgid "Enter the amount by which you want to round the corners of the selected 3D object."
+msgstr "선택한 3D 개체의 모서리를 둥글게 할 정도를 입력합니다."
+
+#. W4Agm
+#: svx/uiconfig/ui/docking3deffects.ui:369
+msgctxt "docking3deffects|extended_tip|scaleddepth"
+msgid "Enter the amount by which to increase or decrease the area of the front side of the selected 3D object."
+msgstr "선택한 3D 개체 앞면의 면적을 늘리거나 줄일 정도를 입력합니다."
+
+#. zHDZb
+#: svx/uiconfig/ui/docking3deffects.ui:388
+msgctxt "docking3deffects|extended_tip|angle"
+msgid "Enter the angle in degrees to rotate the selected 3D rotation object."
+msgstr "선택한 3D 회전 개체를 회전할 각도를 도 단위로 입력합니다."
+
+#. 8x6QY
+#: svx/uiconfig/ui/docking3deffects.ui:407
+msgctxt "docking3deffects|extended_tip|depth"
+msgid "Enter the extrusion depth for the selected 3D object. This option is not valid for 3D rotation objects."
+msgstr "선택한 3D 개체의 돌출 깊이를 입력합니다. 이 옵션은 3D 회전 개체에는 적용되지 않습니다."
+
+#. eECGL
+#: svx/uiconfig/ui/docking3deffects.ui:486
+msgctxt "docking3deffects|extended_tip|veri"
+msgid "Enter the number of vertical segments to use in the selected 3D rotation object"
+msgstr "선택한 3D 회전 개체에 사용할 세로 분할 수를 입력합니다"
+
+#. zDoUt
+#: svx/uiconfig/ui/docking3deffects.ui:504
+msgctxt "docking3deffects|extended_tip|hori"
+msgid "Enter the number of horizontal segments to use in the selected 3D rotation object."
+msgstr "선택한 3D 회전 개체에 사용할 가로 분할 수를 입력합니다."
+
+#. 6Eqby
+#: svx/uiconfig/ui/docking3deffects.ui:575
+msgctxt "docking3deffects|extended_tip|objspecific"
+msgid "Renders the 3D surface according to the shape of the object. For example, a circular shape is rendered with a spherical surface."
+msgstr "개체의 모양에 따라 3D 표면을 렌더링합니다. 예를 들어 원형 모양은 구면으로 렌더링됩니다."
+
+#. MgFbn
+#: svx/uiconfig/ui/docking3deffects.ui:594
+msgctxt "docking3deffects|extended_tip|flat"
+msgid "Renders the 3D surface as polygons."
+msgstr "3D 표면을 다각형으로 렌더링합니다."
+
+#. Ant38
+#: svx/uiconfig/ui/docking3deffects.ui:613
+msgctxt "docking3deffects|extended_tip|spherical"
+msgid "Renders a smooth 3D surface."
+msgstr "매끄러운 3D 표면을 렌더링합니다."
+
+#. mbsm2
+#: svx/uiconfig/ui/docking3deffects.ui:632
+msgctxt "docking3deffects|extended_tip|invertnormals"
+msgid "Inverts the light source."
+msgstr "광원을 반전합니다."
+
+#. Du7J2
+#: svx/uiconfig/ui/docking3deffects.ui:651
+msgctxt "docking3deffects|extended_tip|doublesidedillum"
+msgid "Lights the object from the outside and the inside. To use an ambient light source, click this button, and then click the Invert Normals button."
+msgstr "개체를 바깥쪽과 안쪽에서 비춥니다. 주변광을 사용하려면 이 단추를 클릭한 다음 법선 반전 단추를 클릭합니다."
+
+#. KhQUE
+#: svx/uiconfig/ui/docking3deffects.ui:670
+msgctxt "docking3deffects|extended_tip|doublesided"
+msgid "Closes the shape of a 3D object that was created by extruding a freeform line (Convert - To 3D)."
+msgstr "자유형 선을 돌출하여 만든 3D 개체의 모양을 닫습니다(변환 - 3D로)."
+
+#. jGHSC
+#: svx/uiconfig/ui/docking3deffects.ui:728
+msgctxt "docking3deffects|extended_tip|to3d"
+msgid "Use this icon to convert a selected 2D object to a 3D object."
+msgstr "이 아이콘을 사용하면 선택한 2D 개체를 3D 개체로 변환합니다."
+
+#. 3tj7D
+#: svx/uiconfig/ui/docking3deffects.ui:747
+msgctxt "docking3deffects|extended_tip|tolathe"
+msgid "Click here to convert a selected 2D object to a 3D rotation object."
+msgstr "클릭하면 선택한 2D 개체를 3D 회전 개체로 변환합니다."
+
+#. snUGf
+#: svx/uiconfig/ui/docking3deffects.ui:832
+msgctxt "tp_3D_SceneIllumination|CTL_LIGHT_PREVIEW|tooltip_text"
+msgid "Light Preview"
+msgstr "빛 미리 보기"
+
+#. oq9Aj
+#: svx/uiconfig/ui/docking3deffects.ui:945
+msgctxt "docking3deffects|extended_tip|mode"
+msgid "Select the shading method that you want to use. Flat shading assigns a single color to a single polygon on the surface of the object. Gouraud shading blends colors across the polygons. Phong shading averages the color of each pixel based on the pixels that surround it, and requires the most processing power."
+msgstr "사용할 음영 처리 방법을 선택합니다. 플랫 음영은 개체 표면의 다각형 하나에 단일 색을 지정합니다. 구로(Gouraud) 음영은 다각형 전체에 걸쳐 색을 혼합합니다. 퐁(Phong) 음영은 각 픽셀의 색을 주변 픽셀을 바탕으로 평균하며, 처리 성능이 가장 많이 필요합니다."
+
+#. iTSnF
+#: svx/uiconfig/ui/docking3deffects.ui:996
+msgctxt "docking3deffects|extended_tip|slant"
+msgid "Enter an angle from 0 to 90 degrees for an imaginary plane on which the shadow is cast."
+msgstr "그림자가 드리워지는 가상 평면의 각도를 0에서 90도 사이로 입력합니다."
+
+#. uPZTo
+#: svx/uiconfig/ui/docking3deffects.ui:1019
+msgctxt "docking3deffects|extended_tip|shadow"
+msgid "Adds or removes a shadow from the selected 3D object."
+msgstr "선택한 3D 개체에 그림자를 추가하거나 제거합니다."
+
+#. 84Xfy
+#: svx/uiconfig/ui/docking3deffects.ui:1094
+msgctxt "docking3deffects|extended_tip|focal"
+msgid "Enter the focal length of the camera, where a small value corresponds to a \"fisheye\" lens, and a large value to a telephoto lens."
+msgstr "카메라의 초점 거리를 입력합니다. 값이 작으면 '어안' 렌즈, 크면 망원 렌즈에 해당합니다."
+
+#. QDWn9
+#: svx/uiconfig/ui/docking3deffects.ui:1112
+msgctxt "docking3deffects|extended_tip|distance"
+msgid "Enter the distance to leave between the camera and the center of the selected object."
+msgstr "카메라와 선택한 개체 중심 사이의 거리를 입력합니다."
+
+#. 9QFz2
+#: svx/uiconfig/ui/docking3deffects.ui:1297
+msgctxt "docking3deffects|extended_tip|light1"
+msgid "Click twice to turn the light source on, and then select a color for the light from the list. If you want, you can also set the color of the surrounding light, by selecting a color from the Ambient light box."
+msgstr "두 번 클릭하여 광원을 켠 다음 목록에서 빛의 색을 선택합니다. 원하면 주변광 상자에서 색을 선택하여 주변광 색을 설정할 수도 있습니다."
+
+#. jwgPB
+#: svx/uiconfig/ui/docking3deffects.ui:1318
+msgctxt "docking3deffects|extended_tip|light2"
+msgid "Click twice to turn the light source on, and then select a color for the light from the list. If you want, you can also set the color of the surrounding light, by selecting a color from the Ambient light box."
+msgstr "두 번 클릭하여 광원을 켠 다음 목록에서 빛의 색을 선택합니다. 원하면 주변광 상자에서 색을 선택하여 주변광 색을 설정할 수도 있습니다."
+
+#. sCqw6
+#: svx/uiconfig/ui/docking3deffects.ui:1339
+msgctxt "docking3deffects|extended_tip|light3"
+msgid "Click twice to turn the light source on, and then select a color for the light from the list. If you want, you can also set the color of the surrounding light, by selecting a color from the Ambient light box."
+msgstr "두 번 클릭하여 광원을 켠 다음 목록에서 빛의 색을 선택합니다. 원하면 주변광 상자에서 색을 선택하여 주변광 색을 설정할 수도 있습니다."
+
+#. Vus8w
+#: svx/uiconfig/ui/docking3deffects.ui:1360
+msgctxt "docking3deffects|extended_tip|light4"
+msgid "Click twice to turn the light source on, and then select a color for the light from the list. If you want, you can also set the color of the surrounding light, by selecting a color from the Ambient light box."
+msgstr "두 번 클릭하여 광원을 켠 다음 목록에서 빛의 색을 선택합니다. 원하면 주변광 상자에서 색을 선택하여 주변광 색을 설정할 수도 있습니다."
+
+#. dESZk
+#: svx/uiconfig/ui/docking3deffects.ui:1381
+msgctxt "docking3deffects|extended_tip|light5"
+msgid "Click twice to turn the light source on, and then select a color for the light from the list. If you want, you can also set the color of the surrounding light, by selecting a color from the Ambient light box."
+msgstr "두 번 클릭하여 광원을 켠 다음 목록에서 빛의 색을 선택합니다. 원하면 주변광 상자에서 색을 선택하여 주변광 색을 설정할 수도 있습니다."
+
+#. CgMts
+#: svx/uiconfig/ui/docking3deffects.ui:1402
+msgctxt "docking3deffects|extended_tip|light6"
+msgid "Click twice to turn the light source on, and then select a color for the light from the list. If you want, you can also set the color of the surrounding light, by selecting a color from the Ambient light box."
+msgstr "두 번 클릭하여 광원을 켠 다음 목록에서 빛의 색을 선택합니다. 원하면 주변광 상자에서 색을 선택하여 주변광 색을 설정할 수도 있습니다."
+
+#. LJ3Lp
+#: svx/uiconfig/ui/docking3deffects.ui:1423
+msgctxt "docking3deffects|extended_tip|light7"
+msgid "Click twice to turn the light source on, and then select a color for the light from the list. If you want, you can also set the color of the surrounding light, by selecting a color from the Ambient light box."
+msgstr "두 번 클릭하여 광원을 켠 다음 목록에서 빛의 색을 선택합니다. 원하면 주변광 상자에서 색을 선택하여 주변광 색을 설정할 수도 있습니다."
+
+#. 7GZgb
+#: svx/uiconfig/ui/docking3deffects.ui:1444
+msgctxt "docking3deffects|extended_tip|light8"
+msgid "Click twice to turn the light source on, and then select a color for the light from the list. If you want, you can also set the color of the surrounding light, by selecting a color from the Ambient light box."
+msgstr "두 번 클릭하여 광원을 켠 다음 목록에서 빛의 색을 선택합니다. 원하면 주변광 상자에서 색을 선택하여 주변광 색을 설정할 수도 있습니다."
+
+#. FN3e6
+#: svx/uiconfig/ui/docking3deffects.ui:1469
+msgctxt "docking3deffects|lightcolor1|tooltip_text"
+msgid "Light 1 color"
+msgstr "광원 1 색"
+
+#. djVxQ
+#: svx/uiconfig/ui/docking3deffects.ui:1479
+msgctxt "docking3deffects|extended_tip|lightcolor1"
+msgid "Select a color for the current light source."
+msgstr "현재 광원의 색을 선택합니다."
+
+#. EBVTG
+#: svx/uiconfig/ui/docking3deffects.ui:1493
+msgctxt "docking3deffects|lightcolor2|tooltip_text"
+msgid "Light 2 color"
+msgstr "조명 2 색상"
+
+#. wiDjj
+#: svx/uiconfig/ui/docking3deffects.ui:1512
+msgctxt "docking3deffects|lightcolor3|tooltip_text"
+msgid "Light 3 color"
+msgstr "조명 3 색상"
+
+#. zZSLi
+#: svx/uiconfig/ui/docking3deffects.ui:1531
+msgctxt "docking3deffects|lightcolor4|tooltip_text"
+msgid "Light 4 color"
+msgstr "조명 4 색상"
+
+#. bPGBH
+#: svx/uiconfig/ui/docking3deffects.ui:1550
+msgctxt "docking3deffects|lightcolor5|tooltip_text"
+msgid "Light 5 color"
+msgstr "조명 5 색상"
+
+#. mCg85
+#: svx/uiconfig/ui/docking3deffects.ui:1569
+msgctxt "docking3deffects|lightcolor6|tooltip_text"
+msgid "Light 6 color"
+msgstr "조명 6 색상"
+
+#. Lj2HV
+#: svx/uiconfig/ui/docking3deffects.ui:1588
+msgctxt "docking3deffects|lightcolor7|tooltip_text"
+msgid "Light 7 color"
+msgstr "조명 7 색상"
+
+#. aNZDv
+#: svx/uiconfig/ui/docking3deffects.ui:1607
+msgctxt "docking3deffects|lightcolor8|tooltip_text"
+msgid "Light 8 color"
+msgstr "조명 8 색상"
+
+#. S5ACF
+#: svx/uiconfig/ui/docking3deffects.ui:1766
+msgctxt "docking3deffects|extended_tip|textype"
+msgid "Converts the texture to black and white."
+msgstr "텍스처를 흑백으로 변환합니다."
+
+#. dkTiY
+#: svx/uiconfig/ui/docking3deffects.ui:1788
+msgctxt "docking3deffects|extended_tip|texcolor"
+msgid "Converts the texture to color."
+msgstr "텍스처를 컬러로 변환합니다."
+
+#. hMAv6
+#: svx/uiconfig/ui/docking3deffects.ui:1810
+msgctxt "docking3deffects|extended_tip|texreplace"
+msgid "Applies the texture without shading."
+msgstr "음영 없이 텍스처를 적용합니다."
+
+#. 3g4zG
+#: svx/uiconfig/ui/docking3deffects.ui:1832
+msgctxt "docking3deffects|extended_tip|texmodulate"
+msgid "Applies the texture with shading. To define the shading options for the texture, click the Shading button in this dialog."
+msgstr "음영과 함께 텍스처를 적용합니다. 텍스처의 음영 옵션을 정의하려면 이 대화 상자에서 음영 단추를 클릭합니다."
+
+#. y9Kai
+#: svx/uiconfig/ui/docking3deffects.ui:1854
+msgctxt "docking3deffects|extended_tip|texobjx"
+msgid "Automatically adjusts the texture based on the shape and size of the object."
+msgstr "개체의 모양과 크기에 따라 텍스처를 자동으로 조정합니다."
+
+#. SjaUF
+#: svx/uiconfig/ui/docking3deffects.ui:1876
+msgctxt "docking3deffects|extended_tip|texparallelx"
+msgid "Applies the texture parallel to the horizontal axis."
+msgstr "텍스처를 가로축에 평행하게 적용합니다."
+
+#. pfLqS
+#: svx/uiconfig/ui/docking3deffects.ui:1899
+msgctxt "docking3deffects|extended_tip|texcirclex"
+msgid "Wraps the horizontal axis of the texture pattern around a sphere."
+msgstr "텍스처 패턴의 가로축을 구 주위로 감쌉니다."
+
+#. Li9zf
+#: svx/uiconfig/ui/docking3deffects.ui:1921
+msgctxt "docking3deffects|extended_tip|texobjy"
+msgid "Automatically adjusts the texture based on the shape and size of the object."
+msgstr "개체의 모양과 크기에 따라 텍스처를 자동으로 조정합니다."
+
+#. UuRg4
+#: svx/uiconfig/ui/docking3deffects.ui:1943
+msgctxt "docking3deffects|extended_tip|texparallely"
+msgid "Applies the texture parallel to the vertical axis."
+msgstr "텍스처를 세로축에 평행하게 적용합니다."
+
+#. FyRf5
+#: svx/uiconfig/ui/docking3deffects.ui:1965
+msgctxt "docking3deffects|extended_tip|texcircley"
+msgid "Wraps the vertical axis of the texture pattern around a sphere."
+msgstr "텍스처 패턴의 세로축을 구 주위로 감쌉니다."
+
+#. mMhpy
+#: svx/uiconfig/ui/docking3deffects.ui:1987
+msgctxt "docking3deffects|extended_tip|texfilter"
+msgid "Blurs the texture slightly to remove unwanted speckles."
+msgstr "원하지 않는 반점을 없애기 위해 텍스처를 약간 흐리게 합니다."
+
+#. UmpFS
+#: svx/uiconfig/ui/docking3deffects.ui:2100
+msgctxt "docking3deffects|extended_tip|objcolor"
+msgid "Select the color that you want to apply to the object."
+msgstr "개체에 적용할 색상을 선택합니다."
+
+#. 8ufuo
+#: svx/uiconfig/ui/docking3deffects.ui:2124
+msgctxt "docking3deffects|extended_tip|illumcolor"
+msgid "Select the color to illuminate the object."
+msgstr "개체를 비출 색상을 선택합니다."
+
+#. KDxBg
+#: svx/uiconfig/ui/docking3deffects.ui:2150
+msgctxt "docking3deffects|extended_tip|favorites"
+msgid "Select a predefined color scheme, or select User-defined to define a custom color scheme."
+msgstr "미리 정의된 색 구성표를 선택하거나, 사용자 정의를 선택하여 사용자 지정 색 구성표를 정의합니다."
+
+#. BT3GD
+#: svx/uiconfig/ui/docking3deffects.ui:2170
+msgctxt "docking3deffects|extended_tip|colorbutton3"
+msgid "Select the color to illuminate the object."
+msgstr "개체를 비출 색상을 선택합니다."
+
+#. TAoRf
+#: svx/uiconfig/ui/docking3deffects.ui:2269
+msgctxt "docking3deffects|extended_tip|speccolor"
+msgid "Select the color that you want the object to reflect."
+msgstr "개체가 반사할 색상을 선택합니다."
+
+#. GjQ2i
+#: svx/uiconfig/ui/docking3deffects.ui:2288
+msgctxt "docking3deffects|extended_tip|colorbutton5"
+msgid "Enter the intensity of the specular effect."
+msgstr "반사광 효과의 강도를 입력합니다."
+
+#. tcm3D
+#: svx/uiconfig/ui/docking3deffects.ui:2305
+msgctxt "docking3deffects|extended_tip|intensity"
+msgid "Enter the intensity of the specular effect."
+msgstr "반사광 효과의 강도를 입력합니다."
+
+#. xN7Sr
+#: svx/uiconfig/ui/docking3deffects.ui:2377
+msgctxt "docking3deffects|extended_tip|material"
+msgid "Changes the coloring of the selected 3D object."
+msgstr "선택한 3D 개체의 색을 변경합니다."
+
+#. DVwWG
+#: svx/uiconfig/ui/docking3deffects.ui:2395
+msgctxt "docking3deffects|extended_tip|texture"
+msgid "Sets the properties of the surface texture for the selected 3D object. This feature is only available after you apply a surface texture to the selected object. To quickly apply a surface texture, open the Gallery, hold down Shift+Ctrl, and then drag an image onto the selected 3D object."
+msgstr "선택한 3D 개체의 표면 텍스처 속성을 설정합니다. 이 기능은 선택한 개체에 표면 텍스처를 적용한 후에만 사용할 수 있습니다. 표면 텍스처를 빠르게 적용하려면 갤러리를 열고 Shift+Ctrl을 누른 상태에서 선택한 3D 개체 위로 이미지를 끌어다 놓습니다."
+
+#. 9WEJD
+#: svx/uiconfig/ui/docking3deffects.ui:2413
+msgctxt "docking3deffects|extended_tip|light"
+msgid "Define the light source for the selected 3D object."
+msgstr "선택한 3D 개체의 광원을 정의합니다."
+
+#. HF3KP
+#: svx/uiconfig/ui/docking3deffects.ui:2431
+msgctxt "docking3deffects|extended_tip|representation"
+msgid "Sets the shading and shadow options for the selected 3D object."
+msgstr "선택한 3D 개체의 음영 및 그림자 옵션을 설정합니다."
+
+#. h4c39
+#: svx/uiconfig/ui/docking3deffects.ui:2449
+msgctxt "docking3deffects|extended_tip|geometry"
+msgid "Adjusts the shape of the selected 3D object. You can only modify the shape of a 3D object that was created by converting a 2D object. To convert a 2D object to 3D, select the object, right-click, and then choose Convert - To 3D, or Convert - To 3D Rotation Object."
+msgstr "선택한 3D 개체의 모양을 조정합니다. 2D 개체를 변환하여 만든 3D 개체의 모양만 수정할 수 있습니다. 2D 개체를 3D로 변환하려면 개체를 선택하고 마우스 오른쪽 단추를 클릭한 다음 변환 - 3D로 또는 변환 - 3D 회전 개체로를 선택합니다."
+
+#. 4D9WF
+#: svx/uiconfig/ui/docking3deffects.ui:2466
+msgctxt "docking3deffects|extended_tip|Docking3DEffects"
+msgid "Specifies the properties of 3D object(s) in the current document or converts a 2D object to 3D."
+msgstr "현재 문서의 3D 개체 속성을 지정하거나 2D 개체를 3D로 변환합니다."
+
+#. PQMJr
+#: svx/uiconfig/ui/dockingcolorreplace.ui:101
+msgctxt "dockingcolorreplace|extended_tip|cbx2"
+msgid "Select this checkbox to replace the current Source color with the color that you specify in the Replace with box."
+msgstr "현재 원본 색상을 '바꿀 색' 상자에서 지정한 색상으로 바꾸려면 이 확인란을 선택합니다."
+
+#. N86Pu
+#: svx/uiconfig/ui/dockingcolorreplace.ui:120
+msgctxt "dockingcolorreplace|extended_tip|cbx3"
+msgid "Select this checkbox to replace the current Source color with the color that you specify in the Replace with box."
+msgstr "현재 원본 색상을 '바꿀 색' 상자에서 지정한 색상으로 바꾸려면 이 확인란을 선택합니다."
+
+#. LBfJA
+#: svx/uiconfig/ui/dockingcolorreplace.ui:139
+msgctxt "dockingcolorreplace|extended_tip|cbx4"
+msgid "Select this checkbox to replace the current Source color with the color that you specify in the Replace with box."
+msgstr "현재 원본 색상을 '바꿀 색' 상자에서 지정한 색상으로 바꾸려면 이 확인란을 선택합니다."
+
+#. QFJGw
+#: svx/uiconfig/ui/dockingcolorreplace.ui:158
+msgctxt "dockingcolorreplace|extended_tip|cbx1"
+msgid "Select this checkbox to replace the current Source color with the color that you specify in the Replace with box."
+msgstr "현재 원본 색상을 '바꿀 색' 상자에서 지정한 색상으로 바꾸려면 이 확인란을 선택합니다."
+
+#. GTTDs
+#: svx/uiconfig/ui/dockingcolorreplace.ui:180
+msgctxt "dockingcolorreplace|extended_tip|cbx5"
+msgid "Replaces transparent areas in the current image with the color that you select."
+msgstr "현재 이미지의 투명 영역을 선택한 색상으로 바꿉니다."
+
+#. 5yRXd
+#: svx/uiconfig/ui/dockingcolorreplace.ui:199
+msgctxt "dockingcolorreplace|extended_tip|tol1"
+msgid "Set the tolerance for replacing a source color in the source image. To replace colors that are similar to the color that you selected, enter a low value. To replace a wider range of colors, enter a higher value."
+msgstr "원본 이미지에서 원본 색상을 바꿀 때의 허용 오차를 설정합니다. 선택한 색상과 비슷한 색상만 바꾸려면 낮은 값을 입력합니다. 더 넓은 범위의 색상을 바꾸려면 높은 값을 입력합니다."
+
+#. meE29
+#: svx/uiconfig/ui/dockingcolorreplace.ui:219
+msgctxt "dockingcolorreplace|extended_tip|tol2"
+msgid "Set the tolerance for replacing a source color in the source image. To replace colors that are similar to the color that you selected, enter a low value. To replace a wider range of colors, enter a higher value."
+msgstr "원본 이미지에서 원본 색상을 바꿀 때의 허용 오차를 설정합니다. 선택한 색상과 비슷한 색상만 바꾸려면 낮은 값을 입력합니다. 더 넓은 범위의 색상을 바꾸려면 높은 값을 입력합니다."
+
+#. TFmby
+#: svx/uiconfig/ui/dockingcolorreplace.ui:239
+msgctxt "dockingcolorreplace|extended_tip|tol3"
+msgid "Set the tolerance for replacing a source color in the source image. To replace colors that are similar to the color that you selected, enter a low value. To replace a wider range of colors, enter a higher value."
+msgstr "원본 이미지에서 원본 색상을 바꿀 때의 허용 오차를 설정합니다. 선택한 색상과 비슷한 색상만 바꾸려면 낮은 값을 입력합니다. 더 넓은 범위의 색상을 바꾸려면 높은 값을 입력합니다."
+
+#. PBa9G
+#: svx/uiconfig/ui/dockingcolorreplace.ui:259
+msgctxt "dockingcolorreplace|extended_tip|tol4"
+msgid "Set the tolerance for replacing a source color in the source image. To replace colors that are similar to the color that you selected, enter a low value. To replace a wider range of colors, enter a higher value."
+msgstr "원본 이미지에서 원본 색상을 바꿀 때의 허용 오차를 설정합니다. 선택한 색상과 비슷한 색상만 바꾸려면 낮은 값을 입력합니다. 더 넓은 범위의 색상을 바꾸려면 높은 값을 입력합니다."
+
+#. HHM3q
+#: svx/uiconfig/ui/dockingcolorreplace.ui:283
+msgctxt "dockingcolorreplace|extended_tip|color1"
+msgid "Lists the available replacement colors. To modify the current list of colors, deselect the image, choose Format - Area, and then click the Colors tab."
+msgstr "사용 가능한 대체 색상 목록입니다. 현재 색상 목록을 수정하려면 이미지 선택을 해제하고 서식 - 영역을 선택한 다음 색상 탭을 클릭합니다."
+
+#. Xov5N
+#: svx/uiconfig/ui/dockingcolorreplace.ui:307
+msgctxt "dockingcolorreplace|extended_tip|color2"
+msgid "Lists the available replacement colors. To modify the current list of colors, deselect the image, choose Format - Area, and then click the Colors tab."
+msgstr "사용 가능한 대체 색상 목록입니다. 현재 색상 목록을 수정하려면 이미지 선택을 해제하고 서식 - 영역을 선택한 다음 색상 탭을 클릭합니다."
+
+#. n4BEe
+#: svx/uiconfig/ui/dockingcolorreplace.ui:331
+msgctxt "dockingcolorreplace|extended_tip|color3"
+msgid "Lists the available replacement colors. To modify the current list of colors, deselect the image, choose Format - Area, and then click the Colors tab."
+msgstr "사용 가능한 대체 색상 목록입니다. 현재 색상 목록을 수정하려면 이미지 선택을 해제하고 서식 - 영역을 선택한 다음 색상 탭을 클릭합니다."
+
+#. 2jmAc
+#: svx/uiconfig/ui/dockingcolorreplace.ui:355
+msgctxt "dockingcolorreplace|extended_tip|color4"
+msgid "Lists the available replacement colors. To modify the current list of colors, deselect the image, choose Format - Area, and then click the Colors tab."
+msgstr "사용 가능한 대체 색상 목록입니다. 현재 색상 목록을 수정하려면 이미지 선택을 해제하고 서식 - 영역을 선택한 다음 색상 탭을 클릭합니다."
+
+#. JaAwK
+#: svx/uiconfig/ui/dockingcolorreplace.ui:380
+msgctxt "dockingcolorreplace|extended_tip|color5"
+msgid "Select the color to replace the transparent areas in the current image."
+msgstr "현재 이미지의 투명 영역을 대체할 색상을 선택합니다."
+
+#. 8uHoS
+#: svx/uiconfig/ui/dockingcolorreplace.ui:477
+msgctxt "dockingcolorreplace|extended_tip|replace"
+msgid "Replaces the selected source colors in the current image with the colors that you specify in the Replace with boxes."
+msgstr "현재 이미지에서 선택한 원본 색상을 '바꿀 색' 상자에서 지정한 색상으로 바꿉니다."
+
+#. gbska
+#: svx/uiconfig/ui/dockingcolorreplace.ui:568
+msgctxt "dockingcolorreplace|extended_tip|DockingColorReplace"
+msgid "Opens the Color Replacer dialog, where you can replace colors in bitmap and meta file graphics."
+msgstr "비트맵 및 메타 파일 그래픽의 색상을 바꿀 수 있는 색 바꾸기 대화 상자를 엽니다."
+
+#. CxBXh
+#: svx/uiconfig/ui/dockingfontwork.ui:54
+msgctxt "dockingfontwork|off|tooltip_text"
+msgid "Baseline Off"
+msgstr "기준선 끄기"
+
+#. toQVa
+#: svx/uiconfig/ui/dockingfontwork.ui:60
+msgctxt "dockingfontwork|extended_tip|off"
+msgid "Removes baseline formatting."
+msgstr "기준선 서식을 제거합니다."
+
+#. 8SRC7
+#: svx/uiconfig/ui/dockingfontwork.ui:88
+msgctxt "dockingfontwork|extended_tip|rotate"
+msgid "Uses the top or the bottom edge of the selected object as the text baseline."
+msgstr "선택한 개체의 위쪽 또는 아래쪽 가장자리를 텍스트 기준선으로 사용합니다."
+
+#. T5AzQ
+#: svx/uiconfig/ui/dockingfontwork.ui:106
+msgctxt "dockingfontwork|extended_tip|upright"
+msgid "Uses the top or the bottom edge of the selected object as the text baseline and preserves the original vertical alignment of the individual characters."
+msgstr "선택한 개체의 위쪽 또는 아래쪽 가장자리를 텍스트 기준선으로 사용하고 각 문자의 원래 세로 정렬을 유지합니다."
+
+#. HCLXn
+#: svx/uiconfig/ui/dockingfontwork.ui:124
+msgctxt "dockingfontwork|extended_tip|hori"
+msgid "Horizontally slants the characters in the text object."
+msgstr "텍스트 개체의 문자를 가로 방향으로 기울입니다."
+
+#. YuPLk
+#: svx/uiconfig/ui/dockingfontwork.ui:142
+msgctxt "dockingfontwork|extended_tip|vert"
+msgid "Vertically slants the characters in the text object."
+msgstr "텍스트 개체의 문자를 세로 방향으로 기울입니다."
+
+#. 9HmBK
+#: svx/uiconfig/ui/dockingfontwork.ui:157
+msgctxt "dockingfontwork|frameStyle"
+msgid "Style"
+msgstr "스타일"
+
+#. JmdEd
+#: svx/uiconfig/ui/dockingfontwork.ui:189
+msgctxt "dockingfontwork|extended_tip|orientation"
+msgid "Reverses the text flow direction, and flips the text horizontally or vertically. To use this command, you must first apply a different baseline to the text."
+msgstr "텍스트 흐름 방향을 반대로 하고 텍스트를 가로 또는 세로로 뒤집습니다. 이 명령을 사용하려면 먼저 텍스트에 다른 기준선을 적용해야 합니다."
+
+#. Kf8Ro
+#: svx/uiconfig/ui/dockingfontwork.ui:217
+msgctxt "dockingfontwork|extended_tip|left"
+msgid "Aligns the text to the left end of the text baseline."
+msgstr "텍스트를 텍스트 기준선의 왼쪽 끝에 맞춥니다."
+
+#. csjEb
+#: svx/uiconfig/ui/dockingfontwork.ui:229
+msgctxt "dockingfontwork|center|tooltip_text"
+msgid "Align Center"
+msgstr "가운데 정렬"
+
+#. QvAnd
+#: svx/uiconfig/ui/dockingfontwork.ui:235
+msgctxt "dockingfontwork|extended_tip|center"
+msgid "Centers the text on the text baseline."
+msgstr "텍스트를 텍스트 기준선의 가운데에 맞춥니다."
+
+#. 5HCvt
+#: svx/uiconfig/ui/dockingfontwork.ui:253
+msgctxt "dockingfontwork|extended_tip|right"
+msgid "Aligns the text to the right end of the text baseline."
+msgstr "텍스트를 텍스트 기준선의 오른쪽 끝에 맞춥니다."
+
+#. 3eAum
+#: svx/uiconfig/ui/dockingfontwork.ui:271
+msgctxt "dockingfontwork|extended_tip|autosize"
+msgid "Resizes the text to fit the length of the text baseline."
+msgstr "텍스트 기준선 길이에 맞게 텍스트 크기를 조정합니다."
+
+#. 6pAwu
+#: svx/uiconfig/ui/dockingfontwork.ui:286
+msgctxt "dockingfontwork|frameAdjust"
+msgid "Adjust"
+msgstr "조정"
+
+#. hwZ5Q
+#: svx/uiconfig/ui/dockingfontwork.ui:318
+msgctxt "dockingfontwork|extended_tip|contour"
+msgid "Shows or hides the text baseline, or the edges of the selected object."
+msgstr "텍스트 기준선 또는 선택한 개체의 가장자리를 표시하거나 숨깁니다."
+
+#. ZjKrD
+#: svx/uiconfig/ui/dockingfontwork.ui:335
+msgctxt "dockingfontwork|extended_tip|textcontour"
+msgid "Shows or hides the borders of the individual characters in the text."
+msgstr "텍스트에서 각 문자의 테두리를 표시하거나 숨깁니다."
+
+#. EFkFx
+#: svx/uiconfig/ui/dockingfontwork.ui:357
+msgctxt "dockingfontwork|noshadow|tooltip_text"
+msgid "No Text Shadow"
+msgstr "텍스트 그림자 없음"
+
+#. WfHcG
+#: svx/uiconfig/ui/dockingfontwork.ui:363
+msgctxt "dockingfontwork|extended_tip|noshadow"
+msgid "Removes the shadow effects that you applied to the text."
+msgstr "텍스트에 적용한 그림자 효과를 제거합니다."
+
+#. QNgtY
+#: svx/uiconfig/ui/dockingfontwork.ui:375
+msgctxt "dockingfontwork|vertical|tooltip_text"
+msgid "Add Text Shadow"
+msgstr "텍스트 그림자 추가"
+
+#. yAtee
+#: svx/uiconfig/ui/dockingfontwork.ui:381
+msgctxt "dockingfontwork|extended_tip|vertical"
+msgid "Adds a shadow to the text in the selected object. Click this button, and then enter the dimensions of the shadow in the Distance X and the Distance Y boxes."
+msgstr "선택한 개체의 텍스트에 그림자를 추가합니다. 이 단추를 클릭한 다음 거리 X 및 거리 Y 상자에 그림자의 크기를 입력합니다."
+
+#. g3kqr
+#: svx/uiconfig/ui/dockingfontwork.ui:393
+msgctxt "dockingfontwork|slant|tooltip_text"
+msgid "Slant Text Shadow"
+msgstr "기울어진 텍스트 그림자"
+
+#. WxAZv
+#: svx/uiconfig/ui/dockingfontwork.ui:399
+msgctxt "dockingfontwork|extended_tip|slant"
+msgid "Adds a slant shadow to the text in the selected object. Click this button, and then enter the dimensions of the shadow in the Distance X and the Distance Y boxes."
+msgstr "선택한 개체의 텍스트에 기울어진 그림자를 추가합니다. 이 단추를 클릭한 다음 거리 X 및 거리 Y 상자에 그림자의 크기를 입력합니다."
+
+#. BCrsu
+#: svx/uiconfig/ui/dockingfontwork.ui:414
+msgctxt "dockingfontwork|frameShadow"
+msgid "Shadow"
+msgstr "그림자"
+
+#. bNpUP
+#: svx/uiconfig/ui/dockingfontwork.ui:447
+msgctxt "dockingfontwork|extended_tip|color"
+msgid "Select a color for the text shadow."
+msgstr "텍스트 그림자의 색상을 선택합니다."
+
+#. AxCG7
+#: svx/uiconfig/ui/dockingfontwork.ui:456
+msgctxt "dockingfontwork|frameColor"
+msgid "Shadow Color"
+msgstr "그림자 색상"
+
+#. GiW9s
+#: svx/uiconfig/ui/dockingfontwork.ui:490
+msgctxt "dockingfontwork|extended_tip|shadowx"
+msgid "Enter the horizontal distance between the text characters and the edge of the shadow or the angle of the shadow slant from vertical."
+msgstr "텍스트 문자와 그림자 가장자리 사이의 가로 거리 또는 세로 방향에서 그림자가 기울어지는 각도를 입력합니다."
+
+#. EpEbG
+#: svx/uiconfig/ui/dockingfontwork.ui:510
+msgctxt "dockingfontwork|extended_tip|distancex"
+msgid "Enter the horizontal distance between the text characters and the edge of the shadow or the angle of the shadow slant from vertical."
+msgstr "텍스트 문자와 그림자 가장자리 사이의 가로 거리 또는 세로 방향에서 그림자가 기울어지는 각도를 입력합니다."
+
+#. aLHQi
+#: svx/uiconfig/ui/dockingfontwork.ui:527
+msgctxt "dockingfontwork|extended_tip|shadowy"
+msgid "Enter the vertical distance between the text characters and the edge of the shadow, or the size of the shadow in percent values of the character size."
+msgstr "텍스트 문자와 그림자 가장자리 사이의 세로 거리 또는 문자 크기에 대한 백분율 값으로 그림자 크기를 입력합니다."
+
+#. ej7TE
+#: svx/uiconfig/ui/dockingfontwork.ui:547
+msgctxt "dockingfontwork|extended_tip|distancey"
+msgid "Enter the vertical distance between the text characters and the edge of the shadow, or the size of the shadow in percent values of the character size."
+msgstr "텍스트 문자와 그림자 가장자리 사이의 세로 거리 또는 문자 크기에 대한 백분율 값으로 그림자 크기를 입력합니다."
+
+#. EhJx4
+#: svx/uiconfig/ui/dockingfontwork.ui:562
+msgctxt "dockingfontwork|frameShadowOffset"
+msgid "Shadow Offset"
+msgstr "그림자 오프셋"
+
+#. tZx4a
+#: svx/uiconfig/ui/dockingfontwork.ui:596 svx/uiconfig/ui/dockingfontwork.ui:615
+msgctxt "dockingfontwork|extended_tip|distance"
+msgid "Enter the amount of space that you want to leave between the text baseline and the base of the individual characters."
+msgstr "텍스트 기준선과 각 문자의 밑부분 사이에 둘 간격을 입력합니다."
+
+#. nQpqX
+#: svx/uiconfig/ui/dockingfontwork.ui:632 svx/uiconfig/ui/dockingfontwork.ui:652
+msgctxt "dockingfontwork|extended_tip|indent"
+msgid "Enter the amount of space to leave between the beginning of the text baseline, and the beginning of the text."
+msgstr "텍스트 기준선의 시작점과 텍스트의 시작점 사이에 둘 간격을 입력합니다."
+
+#. sCQDo
+#: svx/uiconfig/ui/dockingfontwork.ui:667
+msgctxt "dockingfontwork|framePosition"
+msgid "Position and Indent"
+msgstr "위치 및 들여쓰기"
+
+#. Eovtw
+#: svx/uiconfig/ui/dockingfontwork.ui:688
+msgctxt "dockingfontwork|extended_tip|DockingFontwork"
+msgid "Simple tool for putting text along a curve without any fancy effects."
+msgstr "복잡한 효과 없이 곡선을 따라 텍스트를 배치하는 간단한 도구입니다."
+
+#. Mnk3v
+#: svx/uiconfig/ui/docrecoveryrecoverdialog.ui:45
+msgctxt "docrecoveryrecoverdialog|cancel"
+msgid "_Discard All"
+msgstr "모두 버리기(_D)"
+
+#. iqEKy
+#: svx/uiconfig/ui/docrecoveryrecoverdialog.ui:60
+msgctxt "docrecoveryrecoverdialog|next"
+msgid "_Recover Selected"
+msgstr "선택 항목 복구(_R)"
+
+#. P8cfU
+#: svx/uiconfig/ui/docrecoveryrecoverdialog.ui:94
+msgctxt "docrecoveryrecoverdialog|desc"
+msgid "%PRODUCTNAME will attempt to recover the state of the files you were working on before it crashed. Click 'Recover Selected' to begin the process, or click 'Discard' to cancel the recovery."
+msgstr "%PRODUCTNAME에서 비정상 종료 전에 작업하던 파일의 상태를 복구하려고 시도합니다. '선택 항목 복구'를 클릭하면 복구를 시작하고, '버리기'를 클릭하면 복구를 취소합니다."
+
+#. C5vAs
+#: svx/uiconfig/ui/docrecoveryrecoverdialog.ui:142
+msgctxt "docrecoveryrecoverdialog|recoverft"
+msgid "Recover Document"
+msgstr "문서 복구"
+
+#. 4TuGM
+#: svx/uiconfig/ui/docrecoverysavedialog.ui:75
+msgctxt "docrecoverysavedialog|label1"
+msgid "Due to an error, %PRODUCTNAME crashed. All the files you were working on will now be saved. The next time %PRODUCTNAME is launched, your files will be recovered automatically."
+msgstr "오류로 인해 %PRODUCTNAME이(가) 비정상 종료되었습니다. 작업하던 모든 파일을 지금 저장합니다. 다음에 %PRODUCTNAME을(를) 실행하면 파일이 자동으로 복구됩니다."
+
+#. aNZNw
+#: svx/uiconfig/ui/dropdownfielddialog.ui:31
+msgctxt "dropdownDialog|OK"
+msgid "OK"
+msgstr "확인"
+
+#. 54Dmg
+#: svx/uiconfig/ui/dropdownfielddialog.ui:44
+msgctxt "dropdownDialog|CANCEL"
+msgid "Cancel"
+msgstr "취소"
+
+#. pFxTG
+#: svx/uiconfig/ui/extrustiondepthdialog.ui:156
+msgctxt "extrustiondepthdialog|extended_tip|ExtrustionDepthDialog"
+msgid "Enter an extrusion depth."
+msgstr "돌출 깊이를 입력합니다."
+
+#. HFRc8
+#: svx/uiconfig/ui/fileexporteddialog.ui:8
+msgctxt "fileexporteddialog|FileExportedDialog"
+msgid "File Exported"
+msgstr "파일을 내보냈습니다"
+
+#. H7wJB
+#: svx/uiconfig/ui/fileexporteddialog.ui:42
+msgctxt "fileexporteddialog|openfolder"
+msgid "Open Containing _Folder"
+msgstr "포함 폴더 열기(_F)"
+
+#. sthpX
+#: svx/uiconfig/ui/fileexporteddialog.ui:66
+msgctxt "fileexporteddialog|Filelabel"
+msgid "File Name"
+msgstr "파일 이름"
+
+#. v3yEp
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:8
+msgctxt "findreplacedialog-mobile|FindReplaceDialog"
+msgid "Find & Replace"
+msgstr "찾기 및 바꾸기"
+
+#. eByBj
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:138
+msgctxt "findreplacedialog-mobile|label4"
+msgid "_Find:"
+msgstr "찾기(_F):"
+
+#. oNJkY
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:192
+msgctxt "findreplacedialog-mobile|matchcase"
+msgid "Ma_tch case"
+msgstr "대/소문자 구분(_T)"
+
+#. uiV7G
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:207
+msgctxt "findreplacedialog-mobile|searchformatted"
+msgid "For_matted display"
+msgstr "서식 적용된 표시(_M)"
+
+#. 3KibH
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:226
+msgctxt "findreplacedialog-mobile|wholewords"
+msgid "Whole wor_ds only"
+msgstr "전체 단어만(_D)"
+
+#. BRbAi
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:243
+msgctxt "findreplacedialog-mobile|entirecells"
+msgid "_Entire cells"
+msgstr "전체 셀(_E)"
+
+#. xFvzF
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:261
+msgctxt "findreplacedialog-mobile|allsheets"
+msgid "All _sheets"
+msgstr "모든 시트(_S)"
+
+#. 8a3TB
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:297
+msgctxt "findreplacedialog-mobile|label1"
+msgid "_Search For"
+msgstr "찾을 내용(_S)"
+
+#. aHAoN
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:380
+msgctxt "findreplacedialog-mobile|label5"
+msgid "Re_place:"
+msgstr "바꾸기(_P):"
+
+#. PhyMv
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:418
+msgctxt "findreplacedialog-mobile|label2"
+msgid "Re_place With"
+msgstr "바꿀 내용(_P)"
+
+#. gi3jL
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:444
+msgctxt "findreplacedialog-mobile|searchall"
+msgid "Find _All"
+msgstr "모두 찾기(_A)"
+
+#. xizGS
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:458
+msgctxt "findreplacedialog-mobile|backsearch"
+msgid "Find Pre_vious"
+msgstr "이전 찾기(_V)"
+
+#. Fnoy9
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:472
+msgctxt "findreplacedialog-mobile|search"
+msgid "Find Ne_xt"
+msgstr "다음 찾기(_X)"
+
+#. 4xbpA
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:488
+msgctxt "findreplacedialog-mobile|replace"
+msgid "_Replace"
+msgstr "바꾸기(_R)"
+
+#. LXUGG
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:502
+msgctxt "findreplacedialog-mobile|replaceall"
+msgid "Replace A_ll"
+msgstr "모두 바꾸기(_L)"
+
+#. 8pjvL
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:650
+msgctxt "findreplacedialog-mobile|selection"
+msgid "C_urrent selection only"
+msgstr "현재 선택 영역만(_U)"
+
+#. kXCyp
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:664
+msgctxt "findreplacedialog-mobile|regexp"
+msgid "Re_gular expressions"
+msgstr "정규 표현식(_G)"
+
+#. PHsrD
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:685
+msgctxt "findreplacedialog-mobile|attributes"
+msgid "Attribut_es..."
+msgstr "속성(_E)..."
+
+#. GRaeC
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:699
+msgctxt "findreplacedialog-mobile|format"
+msgid "For_mat..."
+msgstr "서식(_M)..."
+
+#. cx7u7
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:713
+msgctxt "findreplacedialog-mobile|noformat"
+msgid "_No Format"
+msgstr "서식 없음(_N)"
+
+#. TnTGs
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:734
+msgctxt "findreplacedialog-mobile|layout"
+msgid "Search for st_yles"
+msgstr "스타일 검색(_Y)"
+
+#. QZvqy
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:748
+msgctxt "findreplacedialog-mobile|includediacritics"
+msgid "Diac_ritic-sensitive"
+msgstr "분음 부호 구분(_R)"
+
+#. jgEBu
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:762
+msgctxt "findreplacedialog-mobile|includekashida"
+msgid "_Kashida-sensitive"
+msgstr "카시다 구분(_K)"
+
+#. HEtSQ
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:776
+msgctxt "findreplacedialog-mobile|matchcharwidth"
+msgid "Match character _width"
+msgstr "문자 너비 구분(_W)"
+
+#. PeENq
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:795
+msgctxt "findreplacedialog-mobile|similarity"
+msgid "S_imilarity search"
+msgstr "유사 검색(_I)"
+
+#. BxPGW
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:810
+msgctxt "findreplacedialog-mobile|similaritybtn"
+msgid "Similarities..."
+msgstr "유사성..."
+
+#. z8Uiz
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:837
+msgctxt "findreplacedialog-mobile|soundslike"
+msgid "Sounds like (_Japanese)"
+msgstr "발음이 비슷한 단어 (일본어)(_J)"
+
+#. e7EkJ
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:852
+msgctxt "findreplacedialog-mobile|soundslikebtn"
+msgid "Sounds..."
+msgstr "발음..."
+
+#. ZvWKZ
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:878
+msgctxt "findreplacedialog-mobile|wildcard"
+msgid "Wil_dcards"
+msgstr "와일드카드(_D)"
+
+#. jCtqG
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:893
+msgctxt "findreplacedialog-mobile|notes"
+msgid "_Comments"
+msgstr "코멘트(_C)"
+
+#. CABZs
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:914
+msgctxt "findreplacedialog-mobile|replace_backwards"
+msgid "Replace _backwards"
+msgstr "거꾸로 바꾸기(_B)"
+
+#. EjXBb
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:950
+msgctxt "findreplacedialog-mobile|searchinlabel"
+msgid "Search i_n:"
+msgstr "검색 위치(_N):"
+
+#. vHG2V
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:965
+msgctxt "findreplacedialog-mobile|calcsearchin"
+msgid "Formulas"
+msgstr "수식"
+
+#. BC8U6
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:966
+msgctxt "findreplacedialog-mobile|calcsearchin"
+msgid "Values"
+msgstr "값"
+
+#. BkByZ
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:967
+msgctxt "findreplacedialog-mobile|calcsearchin"
+msgid "Notes"
+msgstr "코멘트"
+
+#. a8BE2
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:992
+msgctxt "findreplacedialog-mobile|searchdir"
+msgid "Direction:"
+msgstr "방향:"
+
+#. GPC8q
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:1013
+msgctxt "findreplacedialog-mobile|rows"
+msgid "Ro_ws"
+msgstr "행(_W)"
+
+#. xCeTz
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:1032
+msgctxt "findreplacedialog-mobile|cols"
+msgid "Colum_ns"
+msgstr "열(_N)"
+
+#. fPE4f
+#: svx/uiconfig/ui/findreplacedialog-mobile.ui:1076
+msgctxt "findreplacedialog-mobile|label3"
+msgid "Other _options"
+msgstr "기타 옵션(_O)"
+
+#. 2B7FQ
+#: svx/uiconfig/ui/findreplacedialog.ui:8
+msgctxt "findreplacedialog|FindReplaceDialog"
+msgid "Find and Replace"
+msgstr "찾기 및 바꾸기"
+
+#. 52T26
+#: svx/uiconfig/ui/findreplacedialog.ui:107
+msgctxt "findreplacedialog|extended_tip|searchterm"
+msgid "Enter the text that you want to find, or select a previous search from the list."
+msgstr "찾을 텍스트를 입력하거나 목록에서 이전 검색어를 선택합니다."
+
+#. qZujP
+#: svx/uiconfig/ui/findreplacedialog.ui:123
+msgctxt "findreplacedialog|extended_tip|searchlist"
+msgid "Enter the text that you want to find, or select a previous search from the list."
+msgstr "찾을 텍스트를 입력하거나 목록에서 이전 검색어를 선택합니다."
+
+#. mMSX7
+#: svx/uiconfig/ui/findreplacedialog.ui:189
+msgctxt "findreplacedialog|extended_tip|matchcase"
+msgid "Distinguishes between uppercase and lowercase characters."
+msgstr "대문자와 소문자를 구분합니다."
+
+#. vzB7B
+#: svx/uiconfig/ui/findreplacedialog.ui:209
+msgctxt "findreplacedialog|extended_tip|searchformatted"
+msgid "Includes number formatting characters in the search."
+msgstr "숫자 서식 문자를 검색에 포함합니다."
+
+#. FgEuC
+#: svx/uiconfig/ui/findreplacedialog.ui:233
+msgctxt "findreplacedialog|extended_tip|wholewords"
+msgid "Searches for whole words or cells that are identical to the search text."
+msgstr "검색 텍스트와 일치하는 전체 단어 또는 셀을 검색합니다."
+
+#. BcS9B
+#: svx/uiconfig/ui/findreplacedialog.ui:301
+msgctxt "findreplacedialog|searchicon"
+msgid "Search icon"
+msgstr "검색 아이콘"
+
+#. L5FnC
+#: svx/uiconfig/ui/findreplacedialog.ui:360
+msgctxt "findreplacedialog|label1"
+msgid "Search For"
+msgstr "찾을 내용"
+
+#. iuwJD
+#: svx/uiconfig/ui/findreplacedialog.ui:544
+msgctxt "findreplacedialog|extended_tip|backsearch"
+msgid "Finds and selects the previous occurrence of the text or format that you are searching for in the document."
+msgstr "문서에서 검색 중인 텍스트 또는 서식의 이전 항목을 찾아 선택합니다."
+
+#. YCMFa
+#: svx/uiconfig/ui/findreplacedialog.ui:565
+msgctxt "findreplacedialog|extended_tip|search"
+msgid "Finds and selects the next occurrence of the text or format that you are searching for in the document."
+msgstr "문서에서 검색 중인 텍스트 또는 서식의 다음 항목을 찾아 선택합니다."
+
+#. EhyYm
+#: svx/uiconfig/ui/findreplacedialog.ui:606
+msgctxt "findreplacedialog|extended_tip|replaceall"
+msgid "Replaces all of the occurrences of the text or format that you want to replace."
+msgstr "바꾸려는 텍스트 또는 서식을 모두 바꿉니다."
+
+#. Fkfjb
+#: svx/uiconfig/ui/findreplacedialog.ui:755
+msgctxt "findreplacedialog|extended_tip|selection"
+msgid "Searches only the selected text or cells."
+msgstr "선택한 텍스트 또는 셀에서만 검색합니다."
+
+#. Eaomj
+#: svx/uiconfig/ui/findreplacedialog.ui:808
+msgctxt "findreplacedialog|extended_tip|format"
+msgid "Finds specific text formatting features, such as font types, font effects, and text flow characteristics."
+msgstr "글꼴 종류, 글꼴 효과, 텍스트 흐름 특성 같은 특정 텍스트 서식 기능을 찾습니다."
+
+#. JEwqr
+#: svx/uiconfig/ui/findreplacedialog.ui:849
+msgctxt "findreplacedialog|extended_tip|layout"
+msgid "Searches for text formatted with the style that you specify. Select this checkbox, and then select a style from the Find list. To specify a replacement style, select a style from the Replace list."
+msgstr "지정한 스타일이 적용된 텍스트를 검색합니다. 이 확인란을 선택한 다음 찾기 목록에서 스타일을 선택합니다. 대체 스타일을 지정하려면 바꾸기 목록에서 스타일을 선택합니다."
+
+#. wjEUp
+#: svx/uiconfig/ui/findreplacedialog.ui:860
+msgctxt "findreplacedialog|includediacritics"
+msgid "Diacritic-_sensitive"
+msgstr "분음 부호 구분(_S)"
+
+#. 9Div9
+#: svx/uiconfig/ui/findreplacedialog.ui:920
+msgctxt "findreplacedialog|extended_tip|similarity"
+msgid "Find terms that are similar to the Find text. Select this checkbox, and then click the Similarities button to define the similarity options."
+msgstr "찾기 텍스트와 비슷한 용어를 찾습니다. 이 확인란을 선택한 다음 유사성 단추를 클릭하여 유사성 옵션을 정의합니다."
+
+#. vFwmA
+#: svx/uiconfig/ui/findreplacedialog.ui:1030
+msgctxt "findreplacedialog|notes"
+msgid "Comme_nts"
+msgstr "코멘트(_N)"
+
+#. qrgkN
+#: svx/uiconfig/ui/findreplacedialog.ui:1064
+msgctxt "findreplacedialog|extended_tip|replace_backwards"
+msgid "Search starts at the current cursor position and goes backwards to the beginning of the file."
+msgstr "현재 커서 위치에서 검색을 시작하여 파일의 처음 방향으로 거꾸로 진행합니다."
+
+#. zSUYq
+#: svx/uiconfig/ui/findreplacedialog.ui:1115
+msgctxt "findreplacedialog|calcsearchin"
+msgid "Comments"
+msgstr "코멘트"
+
+#. CPpFA
+#: svx/uiconfig/ui/findreplacedialog.ui:1232
+msgctxt "findreplacedialog|extended_tip|label3"
+msgid "Shows more or fewer search options. Click this label again to hide the extended search options."
+msgstr "검색 옵션을 더 많이 또는 더 적게 표시합니다. 확장 검색 옵션을 숨기려면 이 레이블을 다시 클릭합니다."
+
+#. YpLau
+#: svx/uiconfig/ui/findreplacedialog.ui:1265
+msgctxt "findreplacedialog|extended_tip|FindReplaceDialog"
+msgid "Finds or replaces text or formats in the current document."
+msgstr "현재 문서에서 텍스트나 서식을 찾거나 바꿉니다."
+
+#. kFDBb
+#: svx/uiconfig/ui/floatingcontour.ui:41
+msgctxt "floatingcontour|statuscolor"
+msgid "Color"
+msgstr "색상"
+
+#. jNUEr
+#: svx/uiconfig/ui/floatingcontour.ui:528
+msgctxt "floatingcontour|extended_tip|FloatingContour"
+msgid "Changes the contour of the selected object. The contour is used when determining the text wrap options for the object."
+msgstr "선택한 개체의 윤곽을 변경합니다. 윤곽은 개체의 텍스트 배치 옵션을 결정할 때 사용됩니다."
+
+#. ZJw8w
+#: svx/uiconfig/ui/floatinglineproperty.ui:58
+msgctxt "floatinglineproperty|label1"
+msgid "Custom Line Thickness:"
+msgstr "사용자 지정 선 두께:"
+
+#. WAEfM
+#: svx/uiconfig/ui/fontnamebox.ui:25
+msgctxt "fontnamebox|fontnamecombobox|accessible_name"
+msgid "Font Name"
+msgstr "글꼴 이름"
+
+#. NpezG
+#: svx/uiconfig/ui/fontsizebox.ui:24
+msgctxt "fontsizebox|fontsizecombobox|accessible_name"
+msgid "Font Size"
+msgstr "글꼴 크기"
+
+#. HYcR3
+#: svx/uiconfig/ui/fontworkalignmentcontrol.ui:40
+msgctxt "fontworkalignmentcontrol|RID_SVXSTR_ALIGN_LEFT"
+msgid "Align _Left"
+msgstr "왼쪽 맞춤(_L)"
+
+#. Dt4xu
+#: svx/uiconfig/ui/fontworkalignmentcontrol.ui:57
+msgctxt "fontworkalignmentcontrol|RID_SVXSTR_ALIGN_CENTER"
+msgid "_Center"
+msgstr "가운데(_C)"
+
+#. dBoRs
+#: svx/uiconfig/ui/fontworkalignmentcontrol.ui:74
+msgctxt "fontworkalignmentcontrol|RID_SVXSTR_ALIGN_RIGHT"
+msgid "Align _Right"
+msgstr "오른쪽 맞춤(_R)"
+
+#. 7sVND
+#: svx/uiconfig/ui/fontworkalignmentcontrol.ui:91
+msgctxt "fontworkalignmentcontrol|RID_SVXSTR_ALIGN_STRETCH"
+msgid "S_tretch Justify"
+msgstr "늘여서 양쪽 맞춤(_T)"
+
+#. bFyVo
+#: svx/uiconfig/ui/fontworkcharacterspacingcontrol.ui:20
+msgctxt "fontworkcharacterspacingcontrol|RID_SVXSTR_CHARS_SPACING_VERY_TIGHT"
+msgid "_Very Tight"
+msgstr "매우 좁게(_V)"
+
+#. DQsFf
+#: svx/uiconfig/ui/fontworkcharacterspacingcontrol.ui:35
+msgctxt "fontworkcharacterspacingcontrol|RID_SVXSTR_CHARS_SPACING_TIGHT"
+msgid "_Tight"
+msgstr "좁게(_T)"
+
+#. n9GA6
+#: svx/uiconfig/ui/fontworkcharacterspacingcontrol.ui:50
+msgctxt "fontworkcharacterspacingcontrol|RID_SVXSTR_CHARS_SPACING_NORMAL"
+msgid "_Normal"
+msgstr "보통(_N)"
+
+#. hbobL
+#: svx/uiconfig/ui/fontworkcharacterspacingcontrol.ui:65
+msgctxt "fontworkcharacterspacingcontrol|RID_SVXSTR_CHARS_SPACING_LOOSE"
+msgid "_Loose"
+msgstr "넓게(_L)"
+
+#. rtgGT
+#: svx/uiconfig/ui/fontworkcharacterspacingcontrol.ui:80
+msgctxt "fontworkcharacterspacingcontrol|RID_SVXSTR_CHARS_SPACING_VERY_LOOSE"
+msgid "Very _Loose"
+msgstr "매우 넓게(_L)"
+
+#. 8FhWG
+#: svx/uiconfig/ui/fontworkcharacterspacingcontrol.ui:95
+msgctxt "fontworkcharacterspacingcontrol|RID_SVXSTR_CHARS_SPACING_CUSTOM"
+msgid "_Custom..."
+msgstr "사용자 지정(_C)..."
+
+#. SbDEv
+#: svx/uiconfig/ui/fontworkcharacterspacingcontrol.ui:110
+msgctxt "fontworkcharacterspacingcontrol|RID_SVXSTR_CHARS_SPACING_KERN_PAIRS"
+msgid "_Kern Character Pairs"
+msgstr "문자 쌍 커닝(_K)"
+
+#. CR3rv
+#: svx/uiconfig/ui/fontworkgallerydialog.ui:123
+msgctxt "fontworkgallerydialog|extended_tip|ctlFavoriteWin"
+msgid "Select a Fontwork style and click OK to insert the Fontwork into your document. Double-click or Ctrl (Command) + double-click the Fontwork in your document to enter text edit mode and change the text."
+msgstr "폰트워크 스타일을 선택하고 확인을 클릭하면 문서에 폰트워크가 삽입됩니다. 문서의 폰트워크를 두 번 클릭하거나 Ctrl(Command) + 두 번 클릭하면 텍스트 편집 모드로 전환되어 텍스트를 변경할 수 있습니다."
+
+#. YHL6E
+#: svx/uiconfig/ui/genericcheckentry.ui:31
+msgctxt "genericcheckentry|markButton"
+msgid "Mark"
+msgstr "표시"
+
+#. wgUGR
+#: svx/uiconfig/ui/genericcheckentry.ui:44
+msgctxt "genericcheckentry|propertiesButton"
+msgid "Properties"
+msgstr "속성"
+
+#. kyPYk
+#: svx/uiconfig/ui/gotopagedialog.ui:15
+msgctxt "gotopagedialog|GotoPageDialog"
+msgid "Go to Page"
+msgstr "페이지로 이동"
+
+#. wjidN
+#: svx/uiconfig/ui/gotopagedialog.ui:82
+msgctxt "gotopagedialog|page_count"
+msgid "of $1"
+msgstr "/ $1"
+
+#. 9aib6
+#: svx/uiconfig/ui/gotopagedialog.ui:109
+msgctxt "gotopagedialog|page_label"
+msgid "Page:"
+msgstr "페이지:"
+
+#. MXxAd
+#: svx/uiconfig/ui/headfootformatpage.ui:79
+msgctxt "headfootformatpage|checkFooterOn"
+msgid "_Footer on"
+msgstr "꼬리말 삽입(_F)"
+
+#. WGp8n
+#: svx/uiconfig/ui/headfootformatpage.ui:112
+msgctxt "headfootformatpage|checkSameLR"
+msgid "Same co_ntent on left and right pages"
+msgstr "왼쪽 및 오른쪽 페이지에 같은 내용(_N)"
+
+#. cADVE
+#: svx/uiconfig/ui/headfootformatpage.ui:128
+msgctxt "headfootformatpage|checkSameFP"
+msgid "Same content on first _page"
+msgstr "첫 페이지에 같은 내용(_P)"
+
+#. 7Gasc
+#: svx/uiconfig/ui/headfootformatpage.ui:252
+msgctxt "headfootformatpage|labelHeight"
+msgid "Heigh_t:"
+msgstr "높이(_T):"
+
+#. kEnEh
+#: svx/uiconfig/ui/headfootformatpage.ui:302
+msgctxt "headfootformatpage|buttonMore"
+msgid "_More..."
+msgstr "자세히(_M)..."
+
+#. NCB9s
+#: svx/uiconfig/ui/imapdialog.ui:8
+msgctxt "imapdialog|ImapDialog"
+msgid "ImageMap Editor"
+msgstr "이미지 맵 편집기"
+
+#. BBFxi
+#: svx/uiconfig/ui/imapdialog.ui:172
+msgctxt "imapdialog|extended_tip|TBI_OPEN"
+msgid "Loads an existing image map in the MAP-CERN, MAP-NCSA or SIP StarView ImageMap file format."
+msgstr "MAP-CERN, MAP-NCSA 또는 SIP StarView ImageMap 파일 형식의 기존 이미지 맵을 불러옵니다."
+
+#. znbDS
+#: svx/uiconfig/ui/imapdialog.ui:189
+msgctxt "imapdialog|extended_tip|TBI_SAVEAS"
+msgid "Saves the image map in the MAP-CERN, MAP-NCSA or SIP StarView ImageMap file format."
+msgstr "이미지 맵을 MAP-CERN, MAP-NCSA 또는 SIP StarView ImageMap 파일 형식으로 저장합니다."
+
+#. EYDzs
+#: svx/uiconfig/ui/imapdialog.ui:234
+msgctxt "imapdialog|extended_tip|TBI_RECT"
+msgid "Draws a rectangular hotspot where you drag in the graphic. After, you can enter the Address and the Text for the hotspot, and then select the Frame where you want the URL to open."
+msgstr "그래픽에서 끌어 사각형 핫스폿을 그립니다. 그런 다음 핫스폿의 주소와 텍스트를 입력하고 URL을 열 프레임을 선택할 수 있습니다."
+
+#. UEtoB
+#: svx/uiconfig/ui/imapdialog.ui:251
+msgctxt "imapdialog|extended_tip|TBI_CIRCLE"
+msgid "Draws an elliptical hotspot where you drag in the graphic. After, you can enter the Address and the Text for the hotspot, and then select the Frame where you want the URL to open."
+msgstr "그래픽에서 끌어 타원형 핫스폿을 그립니다. 그런 다음 핫스폿의 주소와 텍스트를 입력하고 URL을 열 프레임을 선택할 수 있습니다."
+
+#. DCcTE
+#: svx/uiconfig/ui/imapdialog.ui:268
+msgctxt "imapdialog|extended_tip|TBI_POLY"
+msgid "Draws a polygonal hotspot in the graphic. Click this icon, drag in the graphic, and then click to define one side of the polygon. Move to where you want to place the end of the next side, and then click. Repeat until you have drawn all of the sides of the polygon. When you are finished, double-click to close the polygon. After, you can enter the Address and the Text for the hotspot, and then select the Frame where you want the URL to open."
+msgstr "그래픽에 다각형 핫스폿을 그립니다. 이 아이콘을 클릭하고 그래픽에서 끈 다음 클릭하여 다각형의 한 변을 정의합니다. 다음 변의 끝점을 놓을 위치로 이동한 다음 클릭합니다. 다각형의 모든 변을 그릴 때까지 반복합니다. 완료되면 두 번 클릭하여 다각형을 닫습니다. 그런 다음 핫스폿의 주소와 텍스트를 입력하고 URL을 열 프레임을 선택할 수 있습니다."
+
+#. jqx5a
+#: svx/uiconfig/ui/imapdialog.ui:285
+msgctxt "imapdialog|extended_tip|TBI_FREEPOLY"
+msgid "Draws a hotspot that is based on a freeform polygon. Click this icon and move to where you want to draw the hotspot. Drag a freeform line and release to close the shape. After, you can enter the Address and the Text for the hotspot, and then select the Frame where you want the URL to open."
+msgstr "자유형 다각형 기반의 핫스폿을 그립니다. 이 아이콘을 클릭하고 핫스폿을 그릴 위치로 이동합니다. 자유형 선을 끌어 그린 다음 놓으면 도형이 닫힙니다. 그런 다음 핫스폿의 주소와 텍스트를 입력하고 URL을 열 프레임을 선택할 수 있습니다."
+
+#. T6F5c
+#: svx/uiconfig/ui/imapdialog.ui:496
+msgctxt "imapdialog|extended_tip|text"
+msgid "Enter the text that you want to display when the mouse rests on the hotspot in a browser. This text is also used by assistive technologies"
+msgstr "브라우저에서 마우스를 핫스폿에 올렸을 때 표시할 텍스트를 입력합니다. 이 텍스트는 보조 기술에서도 사용됩니다"
+
+#. b8MfH
+#: svx/uiconfig/ui/imapdialog.ui:534
+msgctxt "imapdialog|textft"
+msgid "_Text Alternative:"
+msgstr "대체 텍스트(_T):"
+
+#. JnaCz
+#: svx/uiconfig/ui/imapdialog.ui:535
+msgctxt "imapdialog|textft"
+msgid "Enter a short description of essential features of the image map for persons who do not see the image."
+msgstr "이미지를 볼 수 없는 사람을 위해 이미지 맵의 주요 특징을 간략하게 설명하는 내용을 입력합니다."
+
+#. DoDLD
+#: svx/uiconfig/ui/imapdialog.ui:558
+msgctxt "imapdialog|extended_tip|url"
+msgid "Enter the URL for the file that you want to open when you click the selected hotspot."
+msgstr "선택한 핫스폿을 클릭할 때 열 파일의 URL을 입력합니다."
+
+#. FkpS8
+#: svx/uiconfig/ui/imapdialog.ui:626
+msgctxt "imapdialog|extended_tip|ImapDialog"
+msgid "Allows you to attach URLs to specific areas, called hotspots, on a graphic or a group of graphics. An image map is a group of one or more hotspots."
+msgstr "그래픽이나 그래픽 그룹의 특정 영역(핫스폿)에 URL을 연결할 수 있습니다. 이미지 맵은 하나 이상의 핫스폿 그룹입니다."
+
+#. HbmVD
+#: svx/uiconfig/ui/inspectortextpanel.ui:62
+msgctxt "inspectortextpanel|property"
+msgid "Properties"
+msgstr "속성"
+
+#. RyWCg
+#: svx/uiconfig/ui/inspectortextpanel.ui:78
+msgctxt "inspectortextpanel|value"
+msgid "Values"
+msgstr "값"
+
+#. A4nEg
+#: svx/uiconfig/ui/inspectortextpanel.ui:119
+msgctxt "paragraph_style_toggle_btn|tooltip_text"
+msgid "Paragraph Styles"
+msgstr "단락 스타일"
+
+#. aW6Nr
+#: svx/uiconfig/ui/inspectortextpanel.ui:130
+msgctxt "character_style_toggle_btn|tooltip_text"
+msgid "Character Styles"
+msgstr "문자 스타일"
+
+#. iGYJU
+#: svx/uiconfig/ui/inspectortextpanel.ui:141
+msgctxt "direct_formatting_toggle_btn|tooltip_text"
+msgid "Direct Formatting"
+msgstr "직접 서식"
+
+#. sXVuD
+#: svx/uiconfig/ui/inspectortextpanel.ui:159
+msgctxt "spotlightfeatures|label"
+msgid "Spotlight:"
+msgstr "집중 표시:"
+
+#. kCqGA
+#: svx/uiconfig/ui/lightingwindow.ui:59
+msgctxt "lightingwindow|RID_SVXSTR_BRIGHT"
+msgid "_Bright"
+msgstr "밝게(_B)"
+
+#. jm2hL
+#: svx/uiconfig/ui/lightingwindow.ui:77
+msgctxt "lightingwindow|RID_SVXSTR_NORMAL"
+msgid "_Normal"
+msgstr "보통(_N)"
+
+#. m4f3F
+#: svx/uiconfig/ui/lightingwindow.ui:95
+msgctxt "lightingwindow|RID_SVXSTR_DIM"
+msgid "_Dim"
+msgstr "어둡게(_D)"
+
+#. pwRzj
+#: svx/uiconfig/ui/medialine.ui:35
+msgctxt "medialine|toolbutton_open"
+msgid "Open"
+msgstr "열기"
+
+#. ACDd4
+#: svx/uiconfig/ui/medialine.ui:47
+msgctxt "medialine|toolbutton_apply"
+msgid "Apply"
+msgstr "적용"
+
+#. NpB3s
+#: svx/uiconfig/ui/medialine.ui:69
+msgctxt "medialine|toolbutton_play"
+msgid "Play"
+msgstr "재생"
+
+#. nG5y2
+#: svx/uiconfig/ui/medialine.ui:81
+msgctxt "medialine|toolbutton_pause"
+msgid "Pause"
+msgstr "일시 중지"
+
+#. Q6QEy
+#: svx/uiconfig/ui/medialine.ui:93
+msgctxt "medialine|toolbutton_stop"
+msgid "Stop"
+msgstr "정지"
+
+#. TEcHD
+#: svx/uiconfig/ui/medialine.ui:115
+msgctxt "medialine|toolbutton_loop"
+msgid "Repeat"
+msgstr "반복"
+
+#. FuWeE
+#: svx/uiconfig/ui/medialine.ui:199
+msgctxt "medialine|toolbutton_mute"
+msgid "Mute"
+msgstr "음소거"
+
+#. GEHJ4
+#: svx/uiconfig/ui/mediaplayback.ui:136
+msgctxt "mediaplayback|mute"
+msgid "Mute"
+msgstr "음소거"
+
+#. 7KUpg
+#: svx/uiconfig/ui/mediaplayback.ui:197
+msgctxt "mediaplayback|play"
+msgid "Play"
+msgstr "재생"
+
+#. pkEAx
+#: svx/uiconfig/ui/mediaplayback.ui:209
+msgctxt "mediaplayback|pause"
+msgid "Pause"
+msgstr "일시 중지"
+
+#. 5cfsa
+#: svx/uiconfig/ui/mediaplayback.ui:221
+msgctxt "mediaplayback|stop"
+msgid "Stop"
+msgstr "정지"
+
+#. 6YKEW
+#: svx/uiconfig/ui/mediaplayback.ui:243
+msgctxt "mediaplayback|repeat"
+msgid "Repeat"
+msgstr "반복"
+
+#. VVYdS
+#: svx/uiconfig/ui/mediawindow.ui:100
+msgctxt "mediawindow|toolbutton_open"
+msgid "Open"
+msgstr "열기"
+
+#. DWwdL
+#: svx/uiconfig/ui/mediawindow.ui:112
+msgctxt "mediawindow|toolbutton_apply"
+msgid "Apply"
+msgstr "적용"
+
+#. Aaaba
+#: svx/uiconfig/ui/mediawindow.ui:134
+msgctxt "mediawindow|toolbutton_play"
+msgid "Play"
+msgstr "재생"
+
+#. jscyJ
+#: svx/uiconfig/ui/mediawindow.ui:146
+msgctxt "mediawindow|toolbutton_pause"
+msgid "Pause"
+msgstr "일시 중지"
+
+#. CMZYg
+#: svx/uiconfig/ui/mediawindow.ui:158
+msgctxt "mediawindow|toolbutton_stop"
+msgid "Stop"
+msgstr "정지"
+
+#. Wu5HF
+#: svx/uiconfig/ui/mediawindow.ui:180
+msgctxt "mediawindow|toolbutton_loop"
+msgid "Repeat"
+msgstr "반복"
+
+#. zXP86
+#: svx/uiconfig/ui/mediawindow.ui:209
+msgctxt "mediawindow|toolbutton_mute"
+msgid "Mute"
+msgstr "음소거"
+
+#. HD9wB
+#: svx/uiconfig/ui/navigationbar.ui:128
+msgctxt "navigationbar|first"
+msgid "First"
+msgstr "처음"
+
+#. mX6CE
+#: svx/uiconfig/ui/navigationbar.ui:149
+msgctxt "navigationbar|prev"
+msgid "Previous"
+msgstr "이전"
+
+#. ggpok
+#: svx/uiconfig/ui/navigationbar.ui:170
+msgctxt "navigationbar|next"
+msgid "Next"
+msgstr "다음"
+
+#. E3c7E
+#: svx/uiconfig/ui/navigationbar.ui:190
+msgctxt "navigationbar|last"
+msgid "Last"
+msgstr "마지막"
+
+#. GbURX
+#: svx/uiconfig/ui/navigationbar.ui:210
+msgctxt "navigationbar|new"
+msgid "New"
+msgstr "새로 만들기"
+
+#. GBckQ
+#: svx/uiconfig/ui/numberingwindow.ui:25
+msgctxt "numberingwindow|label_default"
+msgid "Bullet Library"
+msgstr "글머리 기호 라이브러리"
+
+#. MBHzf
+#: svx/uiconfig/ui/numberingwindow.ui:74
+msgctxt "numberingwindow|label_doc"
+msgid "Document Bullets"
+msgstr "문서 글머리 기호"
+
+#. AYx6A
+#: svx/uiconfig/ui/numberingwindow.ui:121
+msgctxt "numberingwindow|more"
+msgid "Customize..."
+msgstr "사용자 지정..."
+
+#. nxP8s
+#: svx/uiconfig/ui/optgridpage.ui:97
+msgctxt "extended_tip|gridvisible"
+msgid "Specifies whether to display the grid."
+msgstr "눈금을 표시할지 여부를 지정합니다."
+
+#. GhA8G
+#: svx/uiconfig/ui/optgridpage.ui:183
+msgctxt "extended_tip|mtrflddrawx"
+msgid "Defines the unit of measure for the spacing between grid points on the X-axis."
+msgstr "X축 눈금점 사이 간격의 측정 단위를 정의합니다."
+
+#. ViHxf
+#: svx/uiconfig/ui/optgridpage.ui:202
+msgctxt "extended_tip|mtrflddrawy"
+msgid "Defines the grid points spacing in the currently selected unit of measurement on the Y-axis."
+msgstr "Y축의 눈금점 간격을 현재 선택한 측정 단위로 정의합니다."
+
+#. TFU5G
+#: svx/uiconfig/ui/optgridpage.ui:250
+msgctxt "extended_tip|synchronize"
+msgid "Specifies whether to change the current grid settings symmetrically."
+msgstr "현재 눈금 설정을 대칭으로 변경할지 여부를 지정합니다."
+
+#. R4rYx
+#: svx/uiconfig/ui/optgridpage.ui:529
+msgctxt "extended_tip|snaphelplines"
+msgid "Snaps the edge of a dragged object to the nearest snap line when you release the mouse."
+msgstr "마우스를 놓으면 끌던 개체의 가장자리를 가장 가까운 물림선에 맞춥니다."
+
+#. ifSGq
+#: svx/uiconfig/ui/optgridpage.ui:548
+msgctxt "extended_tip|snapborder"
+msgid "Specifies whether to align the contour of the graphic object to the nearest page margin."
+msgstr "그래픽 개체의 윤곽을 가장 가까운 페이지 여백에 맞출지 여부를 지정합니다."
+
+#. n3JDW
+#: svx/uiconfig/ui/optgridpage.ui:567
+msgctxt "extended_tip|snapframe"
+msgid "Specifies whether to align the contour of the graphic object to the border of the nearest graphic object."
+msgstr "그래픽 개체의 윤곽을 가장 가까운 그래픽 개체의 테두리에 맞출지 여부를 지정합니다."
+
+#. BCxLX
+#: svx/uiconfig/ui/optgridpage.ui:586
+msgctxt "extended_tip|snappoints"
+msgid "Specifies whether to align the contour of the graphic object to the points of the nearest graphic object."
+msgstr "그래픽 개체의 윤곽을 가장 가까운 그래픽 개체의 점에 맞출지 여부를 지정합니다."
+
+#. fRAFB
+#: svx/uiconfig/ui/optgridpage.ui:610
+msgctxt "extended_tip|mtrfldsnaparea"
+msgid "Defines the snap distance between the mouse pointer and the object contour. Impress snaps to a snap point if the mouse pointer is nearer than the distance selected in the Snap range control."
+msgstr "마우스 포인터와 개체 윤곽 사이의 물림 거리를 정의합니다. 마우스 포인터가 물림 범위 컨트롤에서 선택한 거리보다 가까우면 Impress가 물림점에 맞춥니다."
+
+#. sCZdK
+#: svx/uiconfig/ui/optgridpage.ui:749
+msgctxt "extended_tip|ortho"
+msgid "Specifies that graphic objects are restricted vertically, horizontally or diagonally (45°) when creating or moving them."
+msgstr "그래픽 개체를 만들거나 이동할 때 세로, 가로 또는 대각선(45°) 방향으로 제한하도록 지정합니다."
+
+#. UxXn5
+#: svx/uiconfig/ui/optgridpage.ui:768
+msgctxt "extended_tip|bigortho"
+msgid "Specifies that a square is created based on the longer side of a rectangle when the Shift key is pressed before you release the mouse button. This also applies to an ellipse (a circle will be created based on the longest diameter of the ellipse). When the Extend edges box is not marked, a square or a circle will be created based on the shorter side or diameter."
+msgstr "마우스 단추를 놓기 전에 Shift 키를 누르면 사각형의 긴 변을 기준으로 정사각형이 만들어지도록 지정합니다. 타원에도 적용됩니다(타원의 가장 긴 지름을 기준으로 원이 만들어집니다). '가장자리 확장' 상자를 선택하지 않으면 짧은 변 또는 지름을 기준으로 정사각형이나 원이 만들어집니다."
+
+#. UmDxR
+#: svx/uiconfig/ui/optgridpage.ui:796
+msgctxt "extended_tip|mtrfldangle"
+msgid "Specifies that graphic objects can only be rotated within the rotation angle that you selected in the When rotating control."
+msgstr "그래픽 개체를 '회전할 때' 컨트롤에서 선택한 회전 각도 단위로만 회전할 수 있도록 지정합니다."
+
+#. 8qf9r
+#: svx/uiconfig/ui/optgridpage.ui:818
+msgctxt "extended_tip|rotate"
+msgid "Specifies that graphic objects can only be rotated within the rotation angle that you selected in the When rotating control."
+msgstr "그래픽 개체를 '회전할 때' 컨트롤에서 선택한 회전 각도 단위로만 회전할 수 있도록 지정합니다."
+
+#. xEPJC
+#: svx/uiconfig/ui/optgridpage.ui:837
+msgctxt "extended_tip|mtrfldbezangle"
+msgid "Defines the angle for point reduction."
+msgstr "점 축소 각도를 정의합니다."
+
+#. AWmiJ
+#: svx/uiconfig/ui/optgridpage.ui:965
+msgctxt "extended_tip|OptGridPage"
+msgid "Specifies the settings for the configurable grid on your document pages. This grid helps you determine the exact position of your objects. You can also set this grid in line with the \"magnetic\" snap grid."
+msgstr "문서 페이지에서 구성할 수 있는 눈금의 설정을 지정합니다. 이 눈금은 개체의 정확한 위치를 정하는 데 도움이 됩니다. 이 눈금을 \"자석\" 물림 눈금에 맞춰 설정할 수도 있습니다."
+
+#. WcSXk
+#: svx/uiconfig/ui/redlinefilterpage.ui:45
+msgctxt "redlinefilterpage|extended_tip|date"
+msgid "Filters the list of changes according to the date and the time that you specify."
+msgstr "지정한 날짜와 시간에 따라 변경 내용 목록을 필터링합니다."
+
+#. NEMLa
+#: svx/uiconfig/ui/redlinefilterpage.ui:64
+msgctxt "redlinefilterpage|extended_tip|author"
+msgid "Filters the list of changes according to the name of the author that you select from the list."
+msgstr "목록에서 선택한 작성자 이름에 따라 변경 내용 목록을 필터링합니다."
+
+#. Rj9J4
+#: svx/uiconfig/ui/redlinefilterpage.ui:86
+msgctxt "redlinefilterpage|extended_tip|comment"
+msgid "Filters the comments of the changes according to the keyword(s) that you enter."
+msgstr "입력한 키워드에 따라 변경 내용의 코멘트를 필터링합니다."
+
+#. gPhYL
+#: svx/uiconfig/ui/redlinefilterpage.ui:106
+msgctxt "redlinefilterpage|commentedit-atkobject"
+msgid "Comment"
+msgstr "코멘트"
+
+#. QXgua
+#: svx/uiconfig/ui/redlinefilterpage.ui:107
+msgctxt "redlinefilterpage|extended_tip|commentedit"
+msgid "Filters the comments of the changes according to the keyword(s) that you enter."
+msgstr "입력한 키워드에 따라 변경 내용의 코멘트를 필터링합니다."
+
+#. HVCDF
+#: svx/uiconfig/ui/redlinefilterpage.ui:126
+msgctxt "redlinefilterpage|extended_tip|range"
+msgid "Filters the list of changes according to the range of cells that you specify. To select a range of cells in your sheet, click the Set Reference button (...)."
+msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니다. 시트에서 셀 범위를 선택하려면 참조 설정 단추(...)를 클릭합니다."
+
+#. uqMjh
+#: svx/uiconfig/ui/redlinefilterpage.ui:148
+msgctxt "redlinefilterpage|extended_tip|actionlist"
+msgid "Filters the list of changes according to the type of change that you select in the Action box."
+msgstr "동작 상자에서 선택한 변경 유형에 따라 변경 내용 목록을 필터링합니다."
+
+#. r2yHr
+#: svx/uiconfig/ui/redlinefilterpage.ui:167
+msgctxt "redlinefilterpage|extended_tip|action"
+msgid "Filters the list of changes according to the type of change that you select in the Action box."
+msgstr "동작 상자에서 선택한 변경 유형에 따라 변경 내용 목록을 필터링합니다."
+
+#. QaTuC
+#: svx/uiconfig/ui/redlinefilterpage.ui:189
+msgctxt "redlinefilterpage|extended_tip|authorlist"
+msgid "Filters the list of changes according to the name of the author that you select from the list."
+msgstr "목록에서 선택한 작성자 이름에 따라 변경 내용 목록을 필터링합니다."
+
+#. B4t2S
+#: svx/uiconfig/ui/redlinefilterpage.ui:218
+msgctxt "redlinefilterpage|extended_tip|rangeedit"
+msgid "Filters the list of changes according to the range of cells that you specify. To select a range of cells in your sheet, click the Set Reference button (...)."
+msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니다. 시트에서 셀 범위를 선택하려면 참조 설정 단추(...)를 클릭합니다."
+
+#. qf5wZ
+#: svx/uiconfig/ui/redlinefilterpage.ui:276
+msgctxt "redlinefilterpage|extended_tip|datecond"
+msgid "Filters the list of changes according to the date and the time that you specify."
+msgstr "지정한 날짜와 시간에 따라 변경 내용 목록을 필터링합니다."
+
+#. NScn6
+#: svx/uiconfig/ui/redlinefilterpage.ui:321
+msgctxt "redlinefilterpage|extended_tip|startdate"
+msgid "Filters the list of changes according to the date and the time that you specify."
+msgstr "지정한 날짜와 시간에 따라 변경 내용 목록을 필터링합니다."
+
+#. K2ohk
+#: svx/uiconfig/ui/redlinefilterpage.ui:343
+msgctxt "redlinefilterpage|extended_tip|starttime"
+msgid "Filters the list of changes according to the date and the time that you specify."
+msgstr "지정한 날짜와 시간에 따라 변경 내용 목록을 필터링합니다."
+
+#. BF8D3
+#: svx/uiconfig/ui/redlinefilterpage.ui:380
+msgctxt "redlinefilterpage|extended_tip|enddate"
+msgid "Filters the list of changes according to the date and the time that you specify."
+msgstr "지정한 날짜와 시간에 따라 변경 내용 목록을 필터링합니다."
+
+#. GnJ9o
+#: svx/uiconfig/ui/redlinefilterpage.ui:402
+msgctxt "redlinefilterpage|extended_tip|endtime"
+msgid "Filters the list of changes according to the date and the time that you specify."
+msgstr "지정한 날짜와 시간에 따라 변경 내용 목록을 필터링합니다."
+
+#. efdRD
+#: svx/uiconfig/ui/redlinefilterpage.ui:444
+msgctxt "redlinefilterpage|extended_tip|RedlineFilterPage"
+msgid "Filters the list of changes according to the date and the time that you specify."
+msgstr "지정한 날짜와 시간에 따라 변경 내용 목록을 필터링합니다."
+
+#. 8GBnZ
+#: svx/uiconfig/ui/redlineviewpage.ui:57
+msgctxt "redlineviewpage|sortbylabel"
+msgid "Sort by:"
+msgstr "정렬 기준:"
+
+#. 4zQAD
+#: svx/uiconfig/ui/redlineviewpage.ui:71
+msgctxt "redlineviewpage|sortbycombobox"
+msgid "Action"
+msgstr "동작"
+
+#. sjCaG
+#: svx/uiconfig/ui/redlineviewpage.ui:72
+msgctxt "redlineviewpage|sortbycombobox"
+msgid "Author"
+msgstr "작성자"
+
+#. 645Dp
+#: svx/uiconfig/ui/redlineviewpage.ui:73
+msgctxt "redlineviewpage|sortbycombobox"
+msgid "Date"
+msgstr "날짜"
+
+#. NBNvW
+#: svx/uiconfig/ui/redlineviewpage.ui:74
+msgctxt "redlineviewpage|sortbycombox"
+msgid "Comment"
+msgstr "코멘트"
+
+#. egGZT
+#: svx/uiconfig/ui/redlineviewpage.ui:75
+msgctxt "redlineviewpage|sortbycombobox"
+msgid "Document Position"
+msgstr "문서 위치"
+
+#. 6GH6F
+#: svx/uiconfig/ui/redlineviewpage.ui:79
+msgctxt "redlineviewpage|extended_tip|SortByComboBox"
+msgid "How to sort the changes list."
+msgstr "변경 내용 목록의 정렬 방식입니다."
+
+#. p8a2G
+#: svx/uiconfig/ui/redlineviewpage.ui:167 svx/uiconfig/ui/redlineviewpage.ui:273
+msgctxt "redlineviewpage|comment"
+msgid "Comment"
+msgstr "코멘트"
+
+#. pGEZv
+#: svx/uiconfig/ui/redlineviewpage.ui:180
+msgctxt "redlineviewpage|writerchanges-atkobject"
+msgid "Changes"
+msgstr "변경 내용"
+
+#. nUz2M
+#: svx/uiconfig/ui/redlineviewpage.ui:286
+msgctxt "redlineviewpage|calcchanges-atkobject"
+msgid "Changes"
+msgstr "변경 내용"
+
+#. vxNLK
+#: svx/uiconfig/ui/redlineviewpage.ui:314
+msgctxt "acceptrejectchangesdialog|extended_tip|accept"
+msgid "Accepts the selected change and removes the highlighting from the change in the document."
+msgstr "선택한 변경 내용을 수락하고 문서에서 해당 변경의 강조 표시를 제거합니다."
+
+#. rDjqw
+#: svx/uiconfig/ui/redlineviewpage.ui:333
+msgctxt "acceptrejectchangesdialog|extended_tip|reject"
+msgid "Rejects the selected change and removes the highlighting from the change in the document."
+msgstr "선택한 변경 내용을 거부하고 문서에서 해당 변경의 강조 표시를 제거합니다."
+
+#. tRnmX
+#: svx/uiconfig/ui/redlineviewpage.ui:383
+msgctxt "acceptrejectchangesdialog|undo"
+msgid "_Undo"
+msgstr "실행 취소(_U)"
+
+#. phEJs
+#: svx/uiconfig/ui/redlineviewpage.ui:390
+msgctxt "acceptrejectchangesdialog|extended_tip|undo"
+msgid "Reverse the last Accept or Reject command."
+msgstr "마지막 수락 또는 거부 명령을 되돌립니다."
+
+#. nJydf
+#: svx/uiconfig/ui/safemodedialog.ui:97
+msgctxt "safemodedialog|label1"
+msgid ""
+"%PRODUCTNAME is now running in safe mode which temporarily disables your user configuration and extensions.\n"
+"\n"
+"You can make one or more of the following changes to your user profile to return %PRODUCTNAME to a working state."
+msgstr ""
+"%PRODUCTNAME이(가) 지금 안전 모드로 실행 중이며, 사용자 구성과 확장 기능이 일시적으로 비활성화됩니다.\n"
+"\n"
+"다음 중 하나 이상의 방법으로 사용자 프로필을 변경하여 %PRODUCTNAME을(를) 정상 작동 상태로 되돌릴 수 있습니다."
+
+#. KSsV8
+#: svx/uiconfig/ui/safemodedialog.ui:210
+msgctxt "safemodedialog|check_disable_hw_acceleration"
+msgid "Disable hardware acceleration (OpenGL, OpenCL, Vulkan)"
+msgstr "하드웨어 가속 사용 안 함 (OpenGL, OpenCL, Vulkan)"
+
+#. AtBee
+#: svx/uiconfig/ui/sidebararea.ui:111
+msgctxt "sidebararea|fillstylearea|tooltip_text"
+msgid "Select the fill type to apply."
+msgstr "적용할 채우기 유형을 선택합니다."
+
+#. wprqq
+#: svx/uiconfig/ui/sidebararea.ui:114
+msgctxt "sidebararea|fillstylearea-atkobject"
+msgid "Fill Type"
+msgstr "채우기 유형"
+
+#. YTLeT
+#: svx/uiconfig/ui/sidebararea.ui:139
+msgctxt "sidebararea|gradientstyle"
+msgid "Square (Quadratic)"
+msgstr "정사각형 (Quadratic)"
+
+#. Pyqkt
+#: svx/uiconfig/ui/sidebararea.ui:140
+msgctxt "sidebararea|gradientstyle"
+msgid "Rectangular"
+msgstr "직사각형"
+
+#. UPF58
+#: svx/uiconfig/ui/sidebararea.ui:208
+msgctxt "sidebararea|fillattrhb|tooltip_text"
+msgid "Select the effect to apply."
+msgstr "적용할 효과를 선택합니다."
+
+#. EiCFo
+#: svx/uiconfig/ui/sidebararea.ui:224
+msgctxt "sidebararea|fillattrhb-atkobject"
+msgid "Hatching/Bitmap"
+msgstr "해칭/비트맵"
+
+#. jftpo
+#: svx/uiconfig/ui/sidebararea.ui:324
+msgctxt "sidebararea|transtype"
+msgid "Square (Quadratic)"
+msgstr "정사각형 (Quadratic)"
+
+#. Vqduy
+#: svx/uiconfig/ui/sidebararea.ui:325
+msgctxt "sidebararea|transtype"
+msgid "Rectangular"
+msgstr "직사각형"
+
+#. K7L6F
+#: svx/uiconfig/ui/sidebareffect.ui:38
+msgctxt "sidebarglow|glow"
+msgid "Glow"
+msgstr "네온"
+
+#. oWCjG
+#: svx/uiconfig/ui/sidebareffect.ui:53
+msgctxt "sidebarglow|radius"
+msgid "Radius:"
+msgstr "반지름:"
+
+#. EvWsM
+#: svx/uiconfig/ui/sidebareffect.ui:112
+msgctxt "sidebarglow|transparency"
+msgid "Transparency:"
+msgstr "투명도:"
+
+#. KRr2U
+#: svx/uiconfig/ui/sidebareffect.ui:139
+msgctxt "sidebarsoftedge|softedge"
+msgid "Soft Edge"
+msgstr "부드러운 가장자리"
+
+#. SABEF
+#: svx/uiconfig/ui/sidebareffect.ui:154
+msgctxt "sidebarsoftedge|radius"
+msgid "Radius:"
+msgstr "반지름:"
+
+#. Dbpy5
+#: svx/uiconfig/ui/sidebargallery.ui:114
+msgctxt "sidebargallery|THEMELIST"
+msgid "Click a theme to view the objects associated with the theme."
+msgstr "테마를 클릭하면 테마와 연결된 개체를 볼 수 있습니다."
+
+#. WLnG7
+#: svx/uiconfig/ui/sidebargallery.ui:167 svx/uiconfig/ui/sidebargallery.ui:219
+msgctxt "sidebargallery|extended_tip|gallery"
+msgid "To insert a Gallery object, select the object, and then drag it into the document."
+msgstr "갤러리 개체를 삽입하려면 개체를 선택한 다음 문서로 끌어다 놓습니다."
+
+#. pAkjv
+#: svx/uiconfig/ui/sidebargallery.ui:252
+msgctxt "sidebargallery|extended_tip|preview"
+msgid "Displays a large preview of the selected gallery item. Double click to close."
+msgstr "선택한 갤러리 항목을 크게 미리 봅니다. 닫으려면 두 번 클릭합니다."
+
+#. wqE5z
+#: svx/uiconfig/ui/sidebargallery.ui:283
+msgctxt "sidebargallery|RID_SVXSTR_GALLERY_ICONVIEW"
+msgid "Icon View"
+msgstr "아이콘 보기"
+
+#. sUivF
+#: svx/uiconfig/ui/sidebargallery.ui:288
+msgctxt "sidebargallery|extended_tip|icons"
+msgid "Displays the contents of the Gallery as icons."
+msgstr "갤러리의 내용을 아이콘으로 표시합니다."
+
+#. FLH5B
+#: svx/uiconfig/ui/sidebargallery.ui:302
+msgctxt "sidebargallery|RID_SVXSTR_GALLERY_LISTVIEW"
+msgid "Detailed View"
+msgstr "자세히 보기"
+
+#. GeiwY
+#: svx/uiconfig/ui/sidebargallery.ui:307
+msgctxt "sidebargallery|extended_tip|list"
+msgid "Displays the contents of the Gallery as small icons, with title and path information."
+msgstr "갤러리의 내용을 제목 및 경로 정보와 함께 작은 아이콘으로 표시합니다."
+
+#. tA8tK
+#: svx/uiconfig/ui/sidebargallery.ui:320
+msgctxt "sidebargallery|RID_SVXSTR_GALLERY_SEARCH"
+msgid "Search for icons"
+msgstr "아이콘 검색"
+
+#. JLmB8
+#: svx/uiconfig/ui/sidebargallery.ui:326
+msgctxt "sidebargallery|extended_tip|value"
+msgid "Enter search text."
+msgstr "검색할 텍스트를 입력합니다."
+
+#. YDmBa
+#: svx/uiconfig/ui/sidebargallery.ui:352
+msgctxt "sidebargallery|RID_SVXSTR_GALLERY_CREATETHEME"
+msgid "New..."
+msgstr "새로 만들기..."
+
+#. iCF8L
+#: svx/uiconfig/ui/sidebargallery.ui:362
+msgctxt "sidebargallery|extended_tip|insert"
+msgid "Adds a new theme to the Gallery and lets you choose the files to include in the theme."
+msgstr "갤러리에 새 테마를 추가하고 테마에 포함할 파일을 선택할 수 있습니다."
+
+#. RfChe
+#: svx/uiconfig/ui/sidebargallery.ui:376
+msgctxt "sidebargallery|btnMoreGalleries"
+msgid "Add more galleries via extension"
+msgstr "확장 기능으로 갤러리 더 추가"
+
+#. YNFDX
+#: svx/uiconfig/ui/sidebargraphic.ui:156
+msgctxt "sidebargraphic|setgraphtransparency|tooltip_text"
+msgid "Specify the percentage of transparency; 0% is fully opaque and 100% is fully transparent."
+msgstr "투명도 백분율을 지정합니다. 0%는 완전히 불투명하고 100%는 완전히 투명합니다."
+
+#. GAw6e
+#: svx/uiconfig/ui/sidebargraphic.ui:162
+msgctxt "sidebargraphic|setgraphtransparency-atkobject"
+msgid "Transparency"
+msgstr "투명도"
+
+#. rBdfj
+#: svx/uiconfig/ui/sidebarline.ui:29
+msgctxt "sidebarline|widthlabel"
+msgid "_Line:"
+msgstr "선(_L):"
+
+#. aBfp5
+#: svx/uiconfig/ui/sidebarline.ui:68
+msgctxt "sidebarline|widthlabel"
+msgid "T_hickness:"
+msgstr "두께(_H):"
+
+#. uek7f
+#: svx/uiconfig/ui/sidebarline.ui:185
+msgctxt "sidebarline|arrowlabel"
+msgid "Arrow styles:"
+msgstr "화살표 스타일:"
+
+#. uZRWd
+#: svx/uiconfig/ui/sidebarline.ui:206
+msgctxt "sidebarline|arrowheadstyle|tooltip_text"
+msgid "Select the style of the arrowheads."
+msgstr "화살촉 스타일을 선택합니다."
+
+#. rmxCC
+#: svx/uiconfig/ui/sidebarlists.ui:23
+msgctxt "sidebarlists|numberbullet|tooltip_text"
+msgid "Bullets and Numbering"
+msgstr "글머리 기호 및 번호 매기기"
+
+#. nskxs
+#: svx/uiconfig/ui/sidebarparagraph.ui:658
+msgctxt "sidebarparagraph|lineend_label"
+msgid "At line end:"
+msgstr "줄 끝:"
+
+#. 2LpRu
+#: svx/uiconfig/ui/sidebarparagraph.ui:672
+msgctxt "sidebarparagraph|linebegin_label"
+msgid "At line begin:"
+msgstr "줄 시작:"
+
+#. Cr2JQ
+#: svx/uiconfig/ui/sidebarparagraph.ui:686
+msgctxt "sidebarparagraph|linebegin_label"
+msgid "Compound constituent:"
+msgstr "합성어 구성 요소:"
+
+#. wkHzm
+#: svx/uiconfig/ui/sidebarparagraph.ui:700
+msgctxt "sidebarparagraph|lineend_label"
+msgid "Consecutive lines:"
+msgstr "연속 줄:"
+
+#. Rptqg
+#: svx/uiconfig/ui/sidebarparagraph.ui:714
+msgctxt "sidebarparagraph|linebegin_label"
+msgid "Word length:"
+msgstr "단어 길이:"
+
+#. 3aYDZ
+#: svx/uiconfig/ui/sidebarparagraph.ui:728
+msgctxt "sidebarparagraph|lineend_label"
+msgid "Hyphenation zone:"
+msgstr "하이픈 넣기 영역:"
+
+#. vYcrD
+#: svx/uiconfig/ui/sidebarparagraph.ui:741
+msgctxt "sidebarparagraph|lineend|tooltip_text"
+msgid "Characters at Line End"
+msgstr "줄 끝 문자 수"
+
+#. 6ttEY
+#: svx/uiconfig/ui/sidebarparagraph.ui:755
+msgctxt "sidebarparagraph|linebegin|tooltip_text"
+msgid "Characters at Line Begin"
+msgstr "줄 시작 문자 수"
+
+#. myj42
+#: svx/uiconfig/ui/sidebarparagraph.ui:769
+msgctxt "sidebarparagraph|lineend|tooltip_text"
+msgid "Compound Constituent Characters at Line End"
+msgstr "줄 끝의 합성어 구성 요소 문자 수"
+
+#. szDKJ
+#: svx/uiconfig/ui/sidebarparagraph.ui:783
+msgctxt "sidebarparagraph|linebegin|tooltip_text"
+msgid "Maximum Consecutive Hyphenated Lines"
+msgstr "하이픈 넣은 줄의 최대 연속 수"
+
+#. EHGF7
+#: svx/uiconfig/ui/sidebarparagraph.ui:797
+msgctxt "sidebarparagraph|lineend|tooltip_text"
+msgid "Minimum Word Length"
+msgstr "최소 단어 길이"
+
+#. BBLXJ
+#: svx/uiconfig/ui/sidebarparagraph.ui:811
+msgctxt "sidebarparagraph|linebegin|tooltip_text"
+msgid "Line Break Between Words"
+msgstr "단어 사이에서 줄 바꿈"
+
+#. ChAJE
+#: svx/uiconfig/ui/sidebarparagraph.ui:900
+msgctxt "sidebarparagraph|hyphenationlabel"
+msgid "_Hyphenation:"
+msgstr "하이픈 넣기(_H):"
+
+#. 5qvVv
+#: svx/uiconfig/ui/sidebarparagraph.ui:921
+msgctxt "sidebarparagraph|hyphenation|tooltip_text"
+msgid "Hyphenation"
+msgstr "하이픈 넣기"
+
+#. 3jv9y
+#: svx/uiconfig/ui/sidebarparagraph.ui:931
+msgctxt "sidebarparagraph|hyphenation|caps"
+msgid "Hyphenate CAPS"
+msgstr "대문자 단어에 하이픈 넣기"
+
+#. LkfBj
+#: svx/uiconfig/ui/sidebarparagraph.ui:945
+msgctxt "sidebarparagraph|hyphenation|lastword"
+msgid "Hyphenate Last Paragraph Word"
+msgstr "단락의 마지막 단어에 하이픈 넣기"
+
+#. FM3GE
+#: svx/uiconfig/ui/sidebarparagraph.ui:959
+msgctxt "sidebarparagraph|hyphenation|lastfullline"
+msgid "Hyphenate Last Full Paragraph Line"
+msgstr "단락의 마지막 전체 줄에 하이픈 넣기"
+
+#. 4qyfy
+#: svx/uiconfig/ui/sidebarparagraph.ui:973
+msgctxt "sidebarparagraph|hyphenation|column"
+msgid "Hyphenate Across Column"
+msgstr "단을 넘어 하이픈 넣기"
+
+#. vfK4W
+#: svx/uiconfig/ui/sidebarparagraph.ui:986
+msgctxt "sidebarparagraph|hyphenation|page"
+msgid "Hyphenate Across Page"
+msgstr "페이지를 넘어 하이픈 넣기"
+
+#. GFmAL
+#: svx/uiconfig/ui/sidebarparagraph.ui:999
+msgctxt "sidebarparagraph|hyphenation|spread"
+msgid "Hyphenate Across Spread"
+msgstr "펼침면을 넘어 하이픈 넣기"
+
+#. 9aAss
+#: svx/uiconfig/ui/sidebarparagraph.ui:1013
+msgctxt "sidebarparagraph|hyphenation|hyphenation"
+msgid "Hyphenation"
+msgstr "하이픈 넣기"
+
+#. e3DxA
+#: svx/uiconfig/ui/sidebarpossize.ui:73
+msgctxt "sidebarpossize|horizontalpos"
+msgid "Horizontal"
+msgstr "가로"
+
+#. EYEMR
+#: svx/uiconfig/ui/sidebarpossize.ui:108
+msgctxt "sidebarpossize|verticalpos"
+msgid "Vertical"
+msgstr "세로"
+
+#. 9j3cM
+#: svx/uiconfig/ui/sidebarpossize.ui:143
+msgctxt "sidebarpossize|selectwidth"
+msgid "Width"
+msgstr "너비"
+
+#. Z9wXF
+#: svx/uiconfig/ui/sidebarpossize.ui:177
+msgctxt "sidebarpossize|selectheight"
+msgid "Height"
+msgstr "높이"
+
+#. L8ALA
+#: svx/uiconfig/ui/sidebarpossize.ui:190
+msgctxt "sidebarpossize|arrangelabel"
+msgid "_Arrange:"
+msgstr "정렬(_A):"
+
+#. JViFZ
+#: svx/uiconfig/ui/sidebarpossize.ui:210 svx/uiconfig/ui/sidebarpossize.ui:265 svx/uiconfig/ui/sidebarpossize.ui:479 svx/uiconfig/ui/sidebarpossize.ui:524
+msgctxt "sidebarpossize|arrangetoolbar"
+msgid "Arrange"
+msgstr "정렬"
+
+#. G7xCD
+#: svx/uiconfig/ui/sidebarpossize.ui:347
+msgctxt "rotationtabpage|CTL_ANGLE|tooltip_text"
+msgid "Rotation Angle"
+msgstr "회전 각도"
+
+#. 5ZwVL
+#: svx/uiconfig/ui/sidebarpossize.ui:355
+msgctxt "sidebarpossize|orientationcontrol"
+msgid "Rotation"
+msgstr "회전"
+
+#. 8WT9L
+#: svx/uiconfig/ui/sidebarpossize.ui:436
+msgctxt "sidebarpossize|btnEditObject"
+msgid "Edit Object"
+msgstr "개체 편집"
+
+#. GfsLe
+#: svx/uiconfig/ui/sidebarpossize.ui:459
+msgctxt "sidebarpossize|alignlabel"
+msgid "Alig_n:"
+msgstr "맞춤(_N):"
+
+#. AzFQ8
+#: svx/uiconfig/ui/sidebarpossize.ui:585
+msgctxt "sidebarpossize|ratio_tip"
+msgid "Keep ratio"
+msgstr "비율 유지"
+
+#. 3SAJQ
+#: svx/uiconfig/ui/sidebarpossize.ui:590
+msgctxt "sidebarpossize|accessible_name|ratio"
+msgid "Keep Ratio"
+msgstr "비율 유지"
+
+#. EUi4Y
+#: svx/uiconfig/ui/sidebarpossize.ui:591
+msgctxt "sidebarpossize|extended_tip|ratio"
+msgid "Maintains proportions when you resize the selected object."
+msgstr "선택한 개체의 크기를 변경할 때 비율을 유지합니다."
+
+#. osqQf
+#: svx/uiconfig/ui/sidebarshadow.ui:57
+msgctxt "sidebarshadow|angle"
+msgid "Angle:"
+msgstr "각도:"
+
+#. n7wff
+#: svx/uiconfig/ui/sidebarshadow.ui:81
+msgctxt "sidebarshadow|distance"
+msgid "Distance:"
+msgstr "거리:"
+
+#. hVt3k
+#: svx/uiconfig/ui/sidebarshadow.ui:109
+msgctxt "sidebarshadow|blur_label"
+msgid "Blur:"
+msgstr "흐림:"
+
+#. TZptU
+#: svx/uiconfig/ui/sidebarstylespanel.ui:46
+msgctxt "fontstyletoolbox|applystyle"
+msgid "Paragraph style"
+msgstr "단락 스타일"
+
+#. psawS
+#: svx/uiconfig/ui/sidebartextcolumnspanel.ui:48
+msgctxt "sidebartextcolumns|fitWidth"
+msgid "Fit width to text"
+msgstr "텍스트에 너비 맞춤"
+
+#. UfeS3
+#: svx/uiconfig/ui/sidebartextcolumnspanel.ui:58
+msgctxt "sidebartextcolumns|fitHeight"
+msgid "Fit height to text"
+msgstr "텍스트에 높이 맞춤"
+
+#. YHCAc
+#: svx/uiconfig/ui/sidebartextcolumnspanel.ui:68
+msgctxt "sidebartextcolumns|fitFrame"
+msgid "Fit text to frame"
+msgstr "텍스트를 프레임에 맞춤"
+
+#. 5Hwg9
+#: svx/uiconfig/ui/sidebartextcolumnspanel.ui:85
+msgctxt "sidebartextcolumns|framePadding"
+msgid "Spacing to borders:"
+msgstr "테두리와의 간격:"
+
+#. BDBhB
+#: svx/uiconfig/ui/sidebartextcolumnspanel.ui:106
+msgctxt "sidebartextcolumns|paddingLeft"
+msgid "Left:"
+msgstr "왼쪽:"
+
+#. w89Q4
+#: svx/uiconfig/ui/sidebartextcolumnspanel.ui:130
+msgctxt "sidebartextcolumns|paddingRight"
+msgid "Right:"
+msgstr "오른쪽:"
+
+#. gmgJL
+#: svx/uiconfig/ui/sidebartextcolumnspanel.ui:154
+msgctxt "sidebartextcolumns|paddingTop"
+msgid "Top:"
+msgstr "위쪽:"
+
+#. MCZAS
+#: svx/uiconfig/ui/sidebartextcolumnspanel.ui:178
+msgctxt "sidebartextcolumns|paddingBottom"
+msgid "Bottom:"
+msgstr "아래쪽:"
+
+#. KfGK7
+#: svx/uiconfig/ui/sidebartextcolumnspanel.ui:215
+msgctxt "sidebartextcolumns|colNumber"
+msgid "Number of columns:"
+msgstr "단 수:"
+
+#. aXBGv
+#: svx/uiconfig/ui/sidebartextcolumnspanel.ui:238
+msgctxt "sidebartextcolumns|colSpacing"
+msgid "Spacing between columns:"
+msgstr "단 간격:"
+
+#. TnDGj
+#: svx/uiconfig/ui/sidebartexteffect.ui:33
+msgctxt "sidebartextglow|glow"
+msgid "Text Glow"
+msgstr "텍스트 네온"
+
+#. DZ9Ba
+#: svx/uiconfig/ui/sidebartexteffect.ui:48
+msgctxt "sidebartextglow|radius"
+msgid "Radius:"
+msgstr "반지름:"
+
+#. qBcGQ
+#: svx/uiconfig/ui/sidebartexteffect.ui:76
+msgctxt "sidebartextglow|transparency"
+msgid "Transparency:"
+msgstr "투명도:"
+
+#. fGDE3
+#: svx/uiconfig/ui/sidebartextpanel.ui:88
+msgctxt "font|fontsizecombobox"
+msgid "Font size"
+msgstr "글꼴 크기"
+
+#. nQGet
+#: svx/uiconfig/ui/surfacewindow.ui:43
+msgctxt "surfacewindow|RID_SVXSTR_WIREFRAME"
+msgid "_Wire Frame"
+msgstr "와이어 프레임(_W)"
+
+#. GvdiZ
+#: svx/uiconfig/ui/surfacewindow.ui:61
+msgctxt "surfacewindow|RID_SVXSTR_MATTE"
+msgid "_Matt"
+msgstr "무광(_M)"
+
+#. a8xWB
+#: svx/uiconfig/ui/surfacewindow.ui:79
+msgctxt "surfacewindow|RID_SVXSTR_PLASTIC"
+msgid "_Plastic"
+msgstr "플라스틱(_P)"
+
+#. 5KCdq
+#: svx/uiconfig/ui/surfacewindow.ui:97
+msgctxt "surfacewindow|RID_SVXSTR_METAL"
+msgid "Me_tal (ODF)"
+msgstr "금속 (ODF)(_T)"
+
+#. Ss9w6
+#: svx/uiconfig/ui/surfacewindow.ui:115
+msgctxt "surfacewindow|RID_SVXSTR_METALMSO"
+msgid "Meta_l (MS-compatible)"
+msgstr "금속 (MS 호환)(_L)"
+
+#. BsL29
+#: svx/uiconfig/ui/tablewindow.ui:40
+msgctxt "tablewindow|moreoptions|tooltip_text"
+msgid "More Options"
+msgstr "추가 옵션"
+
+#. pZZ9u
+#: svx/uiconfig/ui/textcharacterspacingcontrol.ui:178
+msgctxt "textcharacterspacingcontrol|kerning"
+msgid "0.0"
+msgstr "0.0"
+
+#. b73Ag
+#: svx/uiconfig/ui/themecoloreditdialog.ui:10
+msgctxt "themedialog|Title"
+msgid "Theme Color Edit"
+msgstr "테마 색상 편집"
+
+#. ZBvTV
+#: svx/uiconfig/ui/themecoloreditdialog.ui:107
+msgctxt "themecoloreditdialog|labelThemeColorsName"
+msgid "Name:"
+msgstr "이름:"
+
+#. bpeMo
+#: svx/uiconfig/ui/themecoloreditdialog.ui:148
+msgctxt "themecoloreditdialog|labelDark"
+msgid "Dark 1:"
+msgstr "어두운 색 1:"
+
+#. uXzhn
+#: svx/uiconfig/ui/themecoloreditdialog.ui:180
+msgctxt "themecoloreditdialog|labelLight1"
+msgid "Light 1:"
+msgstr "밝은 색 1:"
+
+#. FGBH2
+#: svx/uiconfig/ui/themecoloreditdialog.ui:212
+msgctxt "themecoloreditdialog|labelDark2"
+msgid "Dark 2:"
+msgstr "어두운 색 2:"
+
+#. u7gbn
+#: svx/uiconfig/ui/themecoloreditdialog.ui:244
+msgctxt "themecoloreditdialog|labelLight2"
+msgid "Light 2:"
+msgstr "밝은 색 2:"
+
+#. uAS9N
+#: svx/uiconfig/ui/themecoloreditdialog.ui:276
+msgctxt "themecoloreditdialog|labelHyperlink"
+msgid "Hyperlink:"
+msgstr "하이퍼링크:"
+
+#. 8jFAX
+#: svx/uiconfig/ui/themecoloreditdialog.ui:308
+msgctxt "themecoloreditdialog|labelFollowedHyperlink"
+msgid "Followed Hyperlink:"
+msgstr "방문한 하이퍼링크:"
+
+#. wgZiU
+#: svx/uiconfig/ui/themecoloreditdialog.ui:340
+msgctxt "themecoloreditdialog|labelAccent1"
+msgid "Accent 1:"
+msgstr "강조 1:"
+
+#. yKnVi
+#: svx/uiconfig/ui/themecoloreditdialog.ui:372
+msgctxt "themecoloreditdialog|labelAccent2"
+msgid "Accent 2:"
+msgstr "강조 2:"
+
+#. x4B79
+#: svx/uiconfig/ui/themecoloreditdialog.ui:404
+msgctxt "themecoloreditdialog|labelAccent3"
+msgid "Accent 3:"
+msgstr "강조 3:"
+
+#. tFUrg
+#: svx/uiconfig/ui/themecoloreditdialog.ui:436
+msgctxt "themecoloreditdialog|labelAccent4"
+msgid "Accent 4:"
+msgstr "강조 4:"
+
+#. uENPG
+#: svx/uiconfig/ui/themecoloreditdialog.ui:468
+msgctxt "themecoloreditdialog|labelAccent5"
+msgid "Accent 5:"
+msgstr "강조 5:"
+
+#. sVGF5
+#: svx/uiconfig/ui/themecoloreditdialog.ui:500
+msgctxt "themecoloreditdialog|labelAccent6"
+msgid "Accent 6:"
+msgstr "강조 6:"
+
+#. sShYV
+#: svx/uiconfig/ui/themecoloreditdialog.ui:532
+msgctxt "themecoloreditdialog|frameLabel"
+msgid "Colors"
+msgstr "색상"
+
+#. wGBX2
+#: svx/uiconfig/ui/themedialog.ui:20
+msgctxt "themedialog|Title"
+msgid "Theme"
+msgstr "테마"
+
+#. UaXFU
+#: svx/uiconfig/ui/themedialog.ui:140
+msgctxt "hatchpage|extended_tip|add"
+msgid "Adds a custom hatching pattern to the current list. Specify the properties of your hatching pattern, and then click this button."
+msgstr "현재 목록에 사용자 지정 해칭 패턴을 추가합니다. 해칭 패턴의 속성을 지정한 다음 이 단추를 클릭합니다."
+
+#. mA9bZ
+#: svx/uiconfig/ui/zoommenu.ui:16
+msgctxt "zoommenu|extended_tip|page"
+msgid "Displays the entire page on your screen."
+msgstr "페이지 전체를 화면에 표시합니다."
+
+#. U6FvZ
+#: svx/uiconfig/ui/zoommenu.ui:29
+msgctxt "zoommenu|extended_tip|width"
+msgid "Displays the complete width of the document page. The top and bottom edges of the page may not be visible."
+msgstr "문서 페이지의 전체 너비를 표시합니다. 페이지의 위쪽과 아래쪽 가장자리는 보이지 않을 수 있습니다."
+
+#. Ya8B2
+#: svx/uiconfig/ui/zoommenu.ui:42
+msgctxt "zoommenu|extended_tip|optimal"
+msgid "Resizes the display to fit the width of the text in the document at the moment the command is started."
+msgstr "명령을 실행하는 시점의 문서 텍스트 너비에 맞게 화면 크기를 조정합니다."

@@ -1,0 +1,135 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-01-27 13:39+0100\n"
+"PO-Revision-Date: 2024-10-16 01:45+0000\n"
+"Last-Translator: \"DaeHyun Sung(성대현, 成大鉉)\" <sungdh86@gmail.com>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/fpickermessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1538497712.000000\n"
+
+#. iTPzL
+#: fpicker/inc/strings.hrc:32
+msgctxt "RID_FILEOPEN_NOTEXISTENTFILE"
+msgid ""
+"The file $(ARG1) does not exist.\n"
+"Make sure you have entered the correct file name."
+msgstr ""
+"$(ARG1) 파일이 없습니다.\n"
+"올바른 파일 이름을 입력했는지 확인하십시오."
+
+#. CnQhU
+#: fpicker/uiconfig/ui/explorerfiledialog.ui:296
+msgctxt "explorerfiledialog|add"
+msgid "Add current folder to Places"
+msgstr "현재 폴더를 위치에 추가"
+
+#. 6ZCFB
+#: fpicker/uiconfig/ui/explorerfiledialog.ui:311
+msgctxt "explorerfiledialog|del"
+msgid "Remove selected folder from Places"
+msgstr "선택한 폴더를 위치에서 제거"
+
+#. raQ3e
+#: fpicker/uiconfig/ui/explorerfiledialog.ui:759
+msgctxt "explorerfiledialog|gpgencrypt"
+msgid "Sign with default certificate"
+msgstr "기본 인증서로 서명"
+
+#. uyMuc
+#: include/fpicker/strings.hrc:18
+msgctxt "STR_SVT_FILEPICKER_GPGSIGN"
+msgid "Sign with ~default certificate"
+msgstr "기본 인증서로 서명(~D)"
+
+#. t4wDh
+#: include/fpicker/strings.hrc:33
+msgctxt "STR_SVT_ALREADYEXISTOVERWRITE_SECONDARY"
+msgid "The file already exists in \"$dirname$\". Replacing it will overwrite its contents."
+msgstr "\"$dirname$\"에 파일이 이미 있습니다. 바꾸면 그 내용을 덮어씁니다."
+
+#. cBvCB
+#: include/fpicker/strings.hrc:34
+msgctxt "STR_SVT_ALLFORMATS"
+msgid "All Formats"
+msgstr "모든 형식"
+
+#. KACYH
+#: include/fpicker/strings.hrc:42
+msgctxt "STR_FILESAVE_AUTOEXTENSION"
+msgid "Automatically adds the file extension to the end of the file name that corresponds to the selected file type."
+msgstr "선택한 파일 유형에 해당하는 파일 확장자를 파일 이름 끝에 자동으로 추가합니다."
+
+#. 4qPci
+#: include/fpicker/strings.hrc:43
+msgctxt "STR_FILESAVE_SAVEWITHPASSWORD"
+msgid "Protects the file with a password that must be entered before a user can open the file."
+msgstr "사용자가 파일을 열기 전에 반드시 입력해야 하는 암호로 파일을 보호합니다."
+
+#. dFCgT
+#: include/fpicker/strings.hrc:44
+msgctxt "STR_FILESAVE_CUSTOMIZEFILTER"
+msgid "Allows you to set the spreadsheet saving options for some types of data files."
+msgstr "일부 유형의 데이터 파일에 대한 스프레드시트 저장 옵션을 설정할 수 있습니다."
+
+#. fJtCZ
+#: include/fpicker/strings.hrc:45
+msgctxt "STR_FILEOPEN_READONLY"
+msgid "Opens the file in read-only mode."
+msgstr "파일을 읽기 전용 모드로 엽니다."
+
+#. BMEgo
+#: include/fpicker/strings.hrc:46
+msgctxt "STR_FILEDLG_LINK_CB"
+msgid "Inserts the selected graphic file as a link."
+msgstr "선택한 그래픽 파일을 링크로 삽입합니다."
+
+#. jHPYN
+#: include/fpicker/strings.hrc:47
+msgctxt "STR_FILEDLG_PREVIEW_CB"
+msgid "Displays a preview of the selected graphic file."
+msgstr "선택한 그래픽 파일의 미리보기를 표시합니다."
+
+#. xWLX2
+#: include/fpicker/strings.hrc:48
+msgctxt "STR_FILESAVE_DOPLAY"
+msgid "Plays the selected sound file. Click again to stop playing the sound file."
+msgstr "선택한 소리 파일을 재생합니다. 다시 클릭하면 재생을 멈춥니다."
+
+#. 27ayC
+#: include/fpicker/strings.hrc:49
+msgctxt "STR_FILEOPEN_VERSION"
+msgid "If there are multiple versions of the selected file, select the version that you want to open."
+msgstr "선택한 파일에 여러 버전이 있으면 열려는 버전을 선택합니다."
+
+#. K6RjJ
+#: include/fpicker/strings.hrc:50
+msgctxt "STR_FILESAVE_TEMPLATE"
+msgid "Select the paragraph style or outline level that you want to use to separate the source document into sub-documents."
+msgstr "원본 문서를 하위 문서로 나누는 데 사용할 단락 스타일이나 개요 수준을 선택합니다."
+
+#. 7GLrR
+#: include/fpicker/strings.hrc:51
+msgctxt "STR_FILEOPEN_IMAGE_TEMPLATE"
+msgid "Select the frame style for the graphic."
+msgstr "그래픽의 프레임 스타일을 선택합니다."
+
+#. Lfiaj
+#: include/fpicker/strings.hrc:52
+msgctxt "STR_FILEOPEN_IMAGE_ANCHOR"
+msgid "Select the frame style for the graphic."
+msgstr "그래픽의 프레임 스타일을 선택합니다."
+
+#. d6DG8
+#: include/fpicker/strings.hrc:53
+msgctxt "STR_FILESAVE_SELECTION"
+msgid "Exports only the selected graphic objects in %PRODUCTNAME Draw and Impress to another format. If this box is not checked, the entire document is exported."
+msgstr "%PRODUCTNAME Draw 및 Impress에서 선택한 그래픽 개체만 다른 형식으로 내보냅니다. 이 확인란을 선택하지 않으면 문서 전체를 내보냅니다."

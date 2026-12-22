@@ -1,0 +1,651 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-08-22 15:42+0200\n"
+"PO-Revision-Date: 2025-03-05 00:12+0000\n"
+"Last-Translator: Sangwoo Park <tvtvgogo@naver.com>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/starmathmessages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1525786868.000000\n"
+
+#. 4UiR5
+#: starmath/inc/strings.hrc:45
+msgctxt "RID_FRACXY_HELP"
+msgid "Fraction"
+msgstr "분수"
+
+#. BBD4r
+#: starmath/inc/strings.hrc:80
+msgctxt "RID_XSETQUOTIENTY_HELP"
+msgid "Quotient Set"
+msgstr "몫집합"
+
+#. GF9zf
+#: starmath/inc/strings.hrc:89
+msgctxt "RID_FUNCX_HELP"
+msgid "General function"
+msgstr "일반 함수"
+
+#. G2RAG
+#: starmath/inc/strings.hrc:114
+msgctxt "RID_OPERX_HELP"
+msgid "General operator"
+msgstr "일반 연산자"
+
+#. EZ2X2
+#: starmath/inc/strings.hrc:115
+msgctxt "RID_OPER_FROMX_HELP"
+msgid "General operator Subscript Bottom"
+msgstr "일반 연산자 아래 첨자"
+
+#. HaUqv
+#: starmath/inc/strings.hrc:116
+msgctxt "RID_OPER_TOX_HELP"
+msgid "General operator Superscript Top"
+msgstr "일반 연산자 위 첨자"
+
+#. Pch4L
+#: starmath/inc/strings.hrc:117
+msgctxt "RID_OPER_FROMTOX_HELP"
+msgid "General operator Sup/Sub script"
+msgstr "일반 연산자 위/아래 첨자"
+
+#. seKat
+#: starmath/inc/strings.hrc:122
+msgctxt "RID_MAJX_HELP"
+msgid "Summation (Arabic)"
+msgstr "합(아랍어)"
+
+#. fpFDZ
+#: starmath/inc/strings.hrc:123
+msgctxt "RID_MAJ_FROMX_HELP"
+msgid "Summation Subscript Bottom (Arabic)"
+msgstr "합 아래 첨자(아랍어)"
+
+#. 2KLGA
+#: starmath/inc/strings.hrc:124
+msgctxt "RID_MAJ_TOX_HELP"
+msgid "Summation Superscript Top (Arabic)"
+msgstr "합 위 첨자(아랍어)"
+
+#. WHzMa
+#: starmath/inc/strings.hrc:125
+msgctxt "RID_MAJ_FROMTOX_HELP"
+msgid "Summation Sup/Sub script (Arabic)"
+msgstr "합 위/아래 첨자(아랍어)"
+
+#. MCGCe
+#: starmath/inc/strings.hrc:146
+msgctxt "RID_HADDX_HELP"
+msgid "Limits (Persian)"
+msgstr "극한(페르시아어)"
+
+#. Y2q4X
+#: starmath/inc/strings.hrc:147
+msgctxt "RID_HADD_FROMX_HELP"
+msgid "Limits Subscript Bottom (Persian)"
+msgstr "극한 아래 첨자(페르시아어)"
+
+#. XELta
+#: starmath/inc/strings.hrc:148
+msgctxt "RID_HADD_TOX_HELP"
+msgid "Limits Superscript Top (Persian)"
+msgstr "극한 위 첨자(페르시아어)"
+
+#. x4iMu
+#: starmath/inc/strings.hrc:149
+msgctxt "RID_HADD_FROMTOX_HELP"
+msgid "Limits Sup/Sub script (Persian)"
+msgstr "극한 위/아래 첨자(페르시아어)"
+
+#. AHCGh
+#: starmath/inc/strings.hrc:151
+msgctxt "RID_NOTEXISTS_HELP"
+msgid "There does not exist"
+msgstr "존재하지 않음"
+
+#. ttFJH
+#: starmath/inc/strings.hrc:189
+msgctxt "RID_HARPOONX_HELP"
+msgid "Harpoon"
+msgstr "작살"
+
+#. dDDvs
+#: starmath/inc/strings.hrc:202
+msgctxt "RID_COLORX_AQUA_HELP"
+msgid "Color Aqua"
+msgstr "아쿠아색"
+
+#. 6zGQ2
+#: starmath/inc/strings.hrc:203
+msgctxt "RID_COLORX_FUCHSIA_HELP"
+msgid "Color Fuchsia"
+msgstr "자홍색"
+
+#. 6mDX7
+#: starmath/inc/strings.hrc:213
+msgctxt "RID_COLORX_RGB_HELP"
+msgid "Color RGB"
+msgstr "RGB 색"
+
+#. FHLCx
+#: starmath/inc/strings.hrc:214
+msgctxt "RID_COLORX_RGBA_HELP"
+msgid "Color RGBA"
+msgstr "RGBA 색"
+
+#. UxFDW
+#: starmath/inc/strings.hrc:215
+msgctxt "RID_COLORX_HEX_HELP"
+msgid "Color hexadecimal"
+msgstr "16진수 색"
+
+#. MGdCv
+#: starmath/inc/strings.hrc:216
+msgctxt "RID_COLORX_CORAL_HELP"
+msgid "Color Coral"
+msgstr "산호색"
+
+#. gPCCe
+#: starmath/inc/strings.hrc:217
+msgctxt "RID_COLORX_CRIMSON_HELP"
+msgid "Color Crimson"
+msgstr "진홍색"
+
+#. oDRbR
+#: starmath/inc/strings.hrc:218
+msgctxt "RID_COLORX_MIDNIGHT_HELP"
+msgid "Color Midnight blue"
+msgstr "미드나이트 블루색"
+
+#. 4aCMu
+#: starmath/inc/strings.hrc:219
+msgctxt "RID_COLORX_VIOLET_HELP"
+msgid "Color Violet"
+msgstr "보라색"
+
+#. Qivdb
+#: starmath/inc/strings.hrc:220
+msgctxt "RID_COLORX_ORANGE_HELP"
+msgid "Color Orange"
+msgstr "주황색"
+
+#. CVygm
+#: starmath/inc/strings.hrc:221
+msgctxt "RID_COLORX_ORANGERED_HELP"
+msgid "Color Orangered"
+msgstr "주홍색"
+
+#. LbfRK
+#: starmath/inc/strings.hrc:222
+msgctxt "RID_COLORX_SEAGREEN_HELP"
+msgid "Color Seagreen"
+msgstr "바다 녹색"
+
+#. DKivY
+#: starmath/inc/strings.hrc:223
+msgctxt "RID_COLORX_INDIGO_HELP"
+msgid "Color Indigo"
+msgstr "남색"
+
+#. TZQzN
+#: starmath/inc/strings.hrc:224
+msgctxt "RID_COLORX_HOTPINK_HELP"
+msgid "Color Hot pink"
+msgstr "진분홍색"
+
+#. GHgTB
+#: starmath/inc/strings.hrc:225
+msgctxt "RID_COLORX_LAVENDER_HELP"
+msgid "Color Lavender"
+msgstr "라벤더색"
+
+#. HQmw7
+#: starmath/inc/strings.hrc:226
+msgctxt "RID_COLORX_SNOW_HELP"
+msgid "Color Snow"
+msgstr "눈색"
+
+#. Ecw64
+#: starmath/inc/strings.hrc:250
+msgctxt "RID_EVALUATEX_HELP"
+msgid "Evaluate"
+msgstr "값 계산"
+
+#. vfpuY
+#: starmath/inc/strings.hrc:251
+msgctxt "RID_EVALUATE_FROMX_HELP"
+msgid "Evaluate Subscript Bottom"
+msgstr "값 계산 아래 첨자"
+
+#. Q6G2q
+#: starmath/inc/strings.hrc:252
+msgctxt "RID_EVALUATE_TOX_HELP"
+msgid "Evaluate Superscript Top"
+msgstr "값 계산 위 첨자"
+
+#. 6NGAj
+#: starmath/inc/strings.hrc:253
+msgctxt "RID_EVALUATE_FROMTOX_HELP"
+msgid "Evaluate Sup/Sub script"
+msgstr "값 계산 위/아래 첨자"
+
+#. DzGXD
+#: starmath/inc/strings.hrc:276
+msgctxt "RID_LAPLACE_HELP"
+msgid "Laplace transform"
+msgstr "라플라스 변환"
+
+#. ajf9X
+#: starmath/inc/strings.hrc:277
+msgctxt "RID_FOURIER_HELP"
+msgid "Fourier transform"
+msgstr "푸리에 변환"
+
+#. BC9vn
+#: starmath/inc/strings.hrc:278
+msgctxt "RID_BACKEPSILON_HELP"
+msgid "Backwards epsilon"
+msgstr "거꾸로 된 엡실론"
+
+#. Ew4TJ
+#: starmath/inc/strings.hrc:301
+msgctxt "RID_WIDEHARPOONX_HELP"
+msgid "Large Harpoon"
+msgstr "큰 작살"
+
+#. 4ByDn
+#: starmath/inc/strings.hrc:315
+msgctxt "RID_XNOTPRECEDESY_HELP"
+msgid "Does not precede"
+msgstr "앞서지 않음"
+
+#. tjoye
+#: starmath/inc/strings.hrc:316
+msgctxt "RID_XNOTSUCCEEDSY_HELP"
+msgid "Does not succeed"
+msgstr "뒤따르지 않음"
+
+#. PDFGk
+#: starmath/inc/strings.hrc:327
+msgctxt "RID_CATEGORY_USERDEFINED"
+msgid "User-defined"
+msgstr "사용자 정의"
+
+#. qPycE
+#: starmath/inc/strings.hrc:329
+msgctxt "RID_EXAMPLE_CIRCUMFERENCE_HELP"
+msgid "Circumference"
+msgstr "원둘레"
+
+#. FhGWC
+#: starmath/inc/strings.hrc:330
+msgctxt "RID_EXAMPLE_MASS_ENERGY_EQUIV_HELP"
+msgid "Mass–energy equivalence"
+msgstr "질량-에너지 등가"
+
+#. nwdFs
+#: starmath/inc/strings.hrc:331
+msgctxt "RID_EXAMPLE_PYTHAGOREAN_THEO_HELP"
+msgid "Pythagorean theorem"
+msgstr "피타고라스 정리"
+
+#. b5eq8
+#: starmath/inc/strings.hrc:332
+msgctxt "RID_EXAMPLE_A_TAYLOR_SERIES_HELP"
+msgid "Taylor series"
+msgstr "테일러 급수"
+
+#. MuqjR
+#: starmath/inc/strings.hrc:333
+msgctxt "RID_EXAMPLE_GAUSS_DISTRIBUTION_HELP"
+msgid "Gauss distribution"
+msgstr "가우스 분포"
+
+#. sWaki
+#: starmath/inc/strings.hrc:334
+msgctxt "RID_EXAMPLE_EULER_LAGRANGE_HELP"
+msgid "Euler-Lagrange equation"
+msgstr "오일러-라그랑주 방정식"
+
+#. LnNNA
+#: starmath/inc/strings.hrc:335
+msgctxt "RID_EXAMPLE_FTC_HELP"
+msgid "Fundamental theorem of calculus"
+msgstr "미적분학의 기본 정리"
+
+#. jF2GD
+#: starmath/inc/strings.hrc:336
+msgctxt "RID_EXAMPLE_CHAOS_HELP"
+msgid "Chaos equation"
+msgstr "카오스 방정식"
+
+#. afEQ8
+#: starmath/inc/strings.hrc:337
+msgctxt "RID_EXAMPLE_EULER_IDENTITY_HELP"
+msgid "Euler's identity"
+msgstr "오일러 항등식"
+
+#. m3ukF
+#: starmath/inc/strings.hrc:338
+msgctxt "RID_EXAMPLE_2NEWTON"
+msgid "Newton's second law"
+msgstr "뉴턴의 제2법칙"
+
+#. ZmaUU
+#: starmath/inc/strings.hrc:339
+msgctxt "RID_EXAMPLE_GENERAL_RELATIVITY_HELP"
+msgid "General relativity"
+msgstr "일반 상대성 이론"
+
+#. ADBy9
+#: starmath/inc/strings.hrc:340
+msgctxt "RID_EXAMPLE_SPECIAL_RELATIVITY_HELP"
+msgid "Special relativity"
+msgstr "특수 상대성 이론"
+
+#. b5qhM
+#: starmath/inc/strings.hrc:349
+msgctxt "STR_AQUA"
+msgid "aqua"
+msgstr "아쿠아색"
+
+#. GLy7q
+#: starmath/inc/strings.hrc:350
+msgctxt "STR_FUCHSIA"
+msgid "fuchsia"
+msgstr "자홍색"
+
+#. AZyLo
+#: starmath/inc/strings.hrc:360
+msgctxt "STR_CORAL"
+msgid "coral"
+msgstr "산호색"
+
+#. RZSh6
+#: starmath/inc/strings.hrc:361
+msgctxt "STR_CRIMSON"
+msgid "crimson"
+msgstr "진홍색"
+
+#. QGibF
+#: starmath/inc/strings.hrc:362
+msgctxt "STR_MIDNIGHT"
+msgid "midnight"
+msgstr "짙은 남색"
+
+#. NKAkW
+#: starmath/inc/strings.hrc:363
+msgctxt "STR_VIOLET"
+msgid "violet"
+msgstr "보라색"
+
+#. sF9zc
+#: starmath/inc/strings.hrc:364
+msgctxt "STR_ORANGE"
+msgid "orange"
+msgstr "주황색"
+
+#. CXMyK
+#: starmath/inc/strings.hrc:365
+msgctxt "STR_ORANGERED"
+msgid "orangered"
+msgstr "주홍색"
+
+#. Ak3yd
+#: starmath/inc/strings.hrc:366
+msgctxt "STR_LAVENDER"
+msgid "lavender"
+msgstr "라벤더색"
+
+#. DLUaV
+#: starmath/inc/strings.hrc:367
+msgctxt "STR_SNOW"
+msgid "snow"
+msgstr "눈색"
+
+#. QDTEU
+#: starmath/inc/strings.hrc:368
+msgctxt "STR_SEAGREEN"
+msgid "seagreen"
+msgstr "바다녹색"
+
+#. PNveS
+#: starmath/inc/strings.hrc:369
+msgctxt "STR_INDIGO"
+msgid "indigo"
+msgstr "남색"
+
+#. r5S8P
+#: starmath/inc/strings.hrc:370
+msgctxt "STR_HOTPINK"
+msgid "hotpink"
+msgstr "진분홍색"
+
+#. NNmRT
+#: starmath/inc/strings.hrc:371
+msgctxt "STR_RGB"
+msgid "rgb"
+msgstr "rgb"
+
+#. nsmGb
+#: starmath/inc/strings.hrc:372
+msgctxt "STR_RGBA"
+msgid "rgba"
+msgstr "rgba"
+
+#. BRYCu
+#: starmath/inc/strings.hrc:373
+msgctxt "STR_HEX"
+msgid "hex"
+msgstr "hex"
+
+#. wu5Uu
+#: starmath/inc/strings.hrc:385
+msgctxt "RID_ERR_NONE"
+msgid "no error"
+msgstr "오류 없음"
+
+#. U6U5Z
+#: starmath/inc/strings.hrc:397
+msgctxt "RID_ERR_NUMBEREXPECTED"
+msgid "Expected number"
+msgstr "숫자가 필요합니다"
+
+#. CjBPP
+#: starmath/inc/strings.hrc:410
+msgctxt "STR_USER_DEFINED_FORMULA"
+msgid "Save formula as:"
+msgstr "수식 저장 이름:"
+
+#. YQbCn
+#: starmath/inc/strings.hrc:411
+msgctxt "STR_USER_DEFINED_FORMULA_EXISTS"
+msgid ""
+"The Formula %1 exists.\n"
+"Do you want to overwrite?"
+msgstr ""
+"수식 %1이(가) 이미 있습니다.\n"
+"덮어쓰시겠습니까?"
+
+#. znrh2
+#: starmath/uiconfig/smath/ui/catalogdialog.ui:208
+msgctxt "catalogdialog|extended_tip|preview"
+msgid "Displays a preview of the current selection."
+msgstr "현재 선택 항목의 미리 보기를 표시합니다."
+
+#. DSYgZ
+#: starmath/uiconfig/smath/ui/catalogdialog.ui:249
+msgctxt "catalogdialog|extended_tip|CatalogDialog"
+msgid "Opens the Symbols dialog, in which you can select a symbol to insert in the formula."
+msgstr "기호 대화 상자를 엽니다. 여기에서 수식에 삽입할 기호를 선택할 수 있습니다."
+
+#. 38iEb
+#: starmath/uiconfig/smath/ui/fonttypedialog.ui:12
+msgctxt "fonttypedialog|menuitem0"
+msgid "_Math"
+msgstr "수학(_M)"
+
+#. i6SEE
+#: starmath/uiconfig/smath/ui/fonttypedialog.ui:215
+msgctxt "fonttypedialog|label1"
+msgid "_Math:"
+msgstr "수학(_M):"
+
+#. znrKy
+#: starmath/uiconfig/smath/ui/fonttypedialog.ui:303
+msgctxt "fonttypedialog|extended_tip|mathCB"
+msgid "You can select the font for the math symbols in your formula."
+msgstr "수식의 수학 기호에 사용할 글꼴을 선택할 수 있습니다."
+
+#. daPBN
+#: starmath/uiconfig/smath/ui/fonttypedialog.ui:319
+msgctxt "fonttypedialog|extended_tip|variableCB"
+msgid "You can select the font for the variables in your formula."
+msgstr "수식의 변수에 사용할 글꼴을 선택할 수 있습니다."
+
+#. CUQQ5
+#: starmath/uiconfig/smath/ui/fonttypedialog.ui:335
+msgctxt "fonttypedialog|extended_tip|functionCB"
+msgid "Select the font for names and properties of functions."
+msgstr "함수의 이름과 속성에 사용할 글꼴을 선택합니다."
+
+#. Ap4gM
+#: starmath/uiconfig/smath/ui/fonttypedialog.ui:351
+msgctxt "fonttypedialog|extended_tip|numberCB"
+msgid "You can select the font for the numbers in your formula."
+msgstr "수식의 숫자에 사용할 글꼴을 선택할 수 있습니다."
+
+#. gt2wF
+#: starmath/uiconfig/smath/ui/fonttypedialog.ui:367
+msgctxt "fonttypedialog|extended_tip|textCB"
+msgid "Define the font for the text in your formula here."
+msgstr "수식의 텍스트에 사용할 글꼴을 여기에서 정의합니다."
+
+#. pJfBE
+#: starmath/uiconfig/smath/ui/fonttypedialog.ui:470
+msgctxt "fonttypedialog|extended_tip|serifCB"
+msgid "You can specify the font to be used as serif font."
+msgstr "세리프 글꼴로 사용할 글꼴을 지정할 수 있습니다."
+
+#. mD8Qp
+#: starmath/uiconfig/smath/ui/fonttypedialog.ui:486
+msgctxt "fonttypedialog|extended_tip|sansCB"
+msgid "You can specify the font to be used for sans serif font."
+msgstr "산세리프 글꼴로 사용할 글꼴을 지정할 수 있습니다."
+
+#. BUA9M
+#: starmath/uiconfig/smath/ui/fonttypedialog.ui:502
+msgctxt "fonttypedialog|extended_tip|fixedCB"
+msgid "You can specify the font to be used for fixed-width font."
+msgstr "고정폭 글꼴로 사용할 글꼴을 지정할 수 있습니다."
+
+#. kZmmC
+#: starmath/uiconfig/smath/ui/printeroptions.ui:43
+msgctxt "printeroptions|extended_tip|title"
+msgid "Specifies whether you want the name of the document to be included in the printout."
+msgstr "문서 이름을 인쇄물에 포함할지 여부를 지정합니다."
+
+#. UEoB8
+#: starmath/uiconfig/smath/ui/printeroptions.ui:63
+msgctxt "printeroptions|extended_tip|formulatext"
+msgid "Specifies whether to include the contents of the Commands window at the bottom of the printout."
+msgstr "명령 창의 내용을 인쇄물 아래쪽에 포함할지 여부를 지정합니다."
+
+#. EVENZ
+#: starmath/uiconfig/smath/ui/printeroptions.ui:83
+msgctxt "printeroptions|extended_tip|borders"
+msgid "Applies a thin border to the formula area in the printout."
+msgstr "인쇄물에서 수식 영역에 얇은 테두리를 적용합니다."
+
+#. ZFnze
+#: starmath/uiconfig/smath/ui/printeroptions.ui:137
+msgctxt "printeroptions|extended_tip|originalsize"
+msgid "Prints the formula without adjusting the current font size."
+msgstr "현재 글꼴 크기를 조정하지 않고 수식을 인쇄합니다."
+
+#. 2GMhr
+#: starmath/uiconfig/smath/ui/printeroptions.ui:158
+msgctxt "printeroptions|extended_tip|fittopage"
+msgid "Adjusts the formula to the page format used in the printout."
+msgstr "인쇄물에 사용된 페이지 형식에 맞게 수식을 조정합니다."
+
+#. c3Xuj
+#: starmath/uiconfig/smath/ui/printeroptions.ui:184
+msgctxt "printeroptions|extended_tip|scaling"
+msgid "Reduces or enlarges the size of the printed formula by a specified factor."
+msgstr "인쇄되는 수식의 크기를 지정한 비율만큼 축소하거나 확대합니다."
+
+#. cqANF
+#: starmath/uiconfig/smath/ui/printeroptions.ui:202
+msgctxt "printeroptions|extended_tip|scalingspim"
+msgid "Enter the scale factor for scaling the formula."
+msgstr "수식의 크기를 조정할 배율을 입력합니다."
+
+#. WqbCY
+#: starmath/uiconfig/smath/ui/sidebarelements_math.ui:12
+msgctxt "mathelementspanel|popupmenu|delete"
+msgid "Delete Formula"
+msgstr "수식 삭제"
+
+#. XBBFa
+#: starmath/uiconfig/smath/ui/sidebarelements_math.ui:36
+msgctxt "mathelementspanel|ElementCategories|tooltip_text"
+msgid "Element categories"
+msgstr "요소 범주"
+
+#. MkGvA
+#: starmath/uiconfig/smath/ui/smathsettings.ui:112
+msgctxt "extended_tip|text"
+msgid "Specifies whether to include the contents of the Commands window at the bottom of the printout."
+msgstr "명령 창의 내용을 인쇄물 아래쪽에 포함할지 여부를 지정합니다."
+
+#. vFT2d
+#: starmath/uiconfig/smath/ui/smathsettings.ui:285
+msgctxt "extended_tip|zoom"
+msgid "Reduces or enlarges the size of the printed formula by a specified enlargement factor."
+msgstr "인쇄되는 수식의 크기를 지정한 확대 비율만큼 축소하거나 확대합니다."
+
+#. CUrCA
+#: starmath/uiconfig/smath/ui/smathsettings.ui:374
+msgctxt "smathsettings|enableinlineedit"
+msgid "Enable visual editing"
+msgstr "시각적 편집 사용"
+
+#. VjvrA
+#: starmath/uiconfig/smath/ui/smathsettings.ui:422
+msgctxt "extended_tip|norightspaces"
+msgid "Specifies that these space wildcards will be removed if they are at the end of a line."
+msgstr "이러한 공백 대체 문자가 줄 끝에 있으면 제거하도록 지정합니다."
+
+#. BkZLa
+#: starmath/uiconfig/smath/ui/smathsettings.ui:467
+msgctxt "extended_tip|saveonlyusedsymbols"
+msgid "Saves only those symbols with each formula that are used in that formula."
+msgstr "각 수식에서 사용한 기호만 해당 수식과 함께 저장합니다."
+
+#. M4uaa
+#: starmath/uiconfig/smath/ui/smathsettings.ui:547
+msgctxt "smathsettings|smzoom"
+msgid "Scaling code input window:"
+msgstr "코드 입력 창 확대/축소:"
+
+#. sZMPm
+#: starmath/uiconfig/smath/ui/smathsettings.ui:561 starmath/uiconfig/smath/ui/smathsettings.ui:568
+msgctxt "extended_tip|smzoom"
+msgid "Reduces or enlarges the size of the formula code by a specified enlargement factor."
+msgstr "수식 코드의 크기를 지정한 확대 비율만큼 축소하거나 확대합니다."
+
+#. BZ6a3
+#: starmath/uiconfig/smath/ui/smathsettings.ui:606
+msgctxt "extended_tip|SmathSettings"
+msgid "Defines formula settings that will be valid for all documents."
+msgstr "모든 문서에 적용할 수식 설정을 정의합니다."

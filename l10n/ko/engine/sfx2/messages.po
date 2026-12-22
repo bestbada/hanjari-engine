@@ -1,0 +1,1494 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2026-01-12 12:40+0100\n"
+"PO-Revision-Date: 2025-05-11 19:55+0000\n"
+"Last-Translator: \"DaeHyun Sung(성대현, 成大鉉)\" <sungdh86@gmail.com>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/sfx2messages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1552719547.000000\n"
+
+#. NjNkC
+#: include/sfx2/strings.hrc:45
+msgctxt "STR_HIDDENINFO_CONTAINS"
+msgid "The document contains the following potentially sensitive elements:"
+msgstr "문서에 다음과 같은 민감할 수 있는 요소가 있습니다:"
+
+#. LHuxN
+#: include/sfx2/strings.hrc:50
+msgctxt "STR_QUERY_ALIENFORMAT_TITLE"
+msgid "Non-standard file format"
+msgstr "비표준 파일 형식"
+
+#. hFJuJ
+#: include/sfx2/strings.hrc:51
+msgctxt "STR_QUERY_ALIENFORMAT_TEXT"
+msgid "This document may contain formatting or content that cannot be saved in the currently selected file format “%FORMATNAME (*.%EXTENSION)”."
+msgstr "이 문서에는 현재 선택한 파일 형식 “%FORMATNAME (*.%EXTENSION)”(으)로 저장할 수 없는 서식이나 내용이 있을 수 있습니다."
+
+#. wKVfT
+#: include/sfx2/strings.hrc:52
+msgctxt "STR_QUERY_ALIENFORMAT_QUESTION"
+msgid "Use the default ODF file format (*.%EXTENSION) to be sure that the document is saved correctly."
+msgstr "문서를 올바르게 저장하려면 기본 ODF 파일 형식(*.%EXTENSION)을 사용하십시오."
+
+#. JCkAZ
+#: include/sfx2/strings.hrc:53
+msgctxt "STR_QUERY_ALIENFORMAT_YES"
+msgid "Use %FORMATNAME Format"
+msgstr "%FORMATNAME 형식 사용"
+
+#. Z3aBj
+#: include/sfx2/strings.hrc:54
+msgctxt "STR_QUERY_ALIENFORMAT_No"
+msgid "Use %DEFAULTEXTENSION Format"
+msgstr "%DEFAULTEXTENSION 형식 사용"
+
+#. iFaMb
+#: include/sfx2/strings.hrc:60
+msgctxt "STR_QRYTEMPL_MESSAGE"
+msgid "The template '$(ARG1)' on which this document is based, has been modified. Do you want to update the styles of the current document, using the modified template?"
+msgstr "이 문서의 기반인 템플릿 '$(ARG1)'이(가) 수정되었습니다. 수정된 템플릿으로 현재 문서의 스타일을 업데이트하시겠습니까?"
+
+#. buPTz
+#: include/sfx2/strings.hrc:75
+msgctxt "STR_TOOLTIP_ERROR_RENAME_TEMPLATE"
+msgid "There is another template with the name $1 in $2."
+msgstr "$2에 이름이 $1인 다른 템플릿이 있습니다."
+
+#. C9pLF
+#: include/sfx2/strings.hrc:77
+msgctxt "STR_QMSG_TEMPLATE_OVERWRITE"
+msgid "A template named $1 already exists in $2. Do you want to overwrite it?"
+msgstr "$2에 이름이 $1인 템플릿이 이미 있습니다. 덮어쓰시겠습니까?"
+
+#. bmCzY
+#: include/sfx2/strings.hrc:87
+msgctxt "STR_HELP_BUTTON_ADDBOOKMARK"
+msgid "Add to Bookmarks..."
+msgstr "즐겨찾기에 추가..."
+
+#. QEABe
+#: include/sfx2/strings.hrc:104
+msgctxt "STR_DANGEROUS_TO_OPEN"
+msgid ""
+"It might be dangerous to open \"$(ARG1)\".\n"
+"Do you really want to open it?"
+msgstr ""
+"\"$(ARG1)\"을(를) 여는 것은 위험할 수 있습니다.\n"
+"정말 여시겠습니까?"
+
+#. zxeJ7
+#: include/sfx2/strings.hrc:149
+msgctxt "RID_SVXSTR_XMLSEC_QUERY_LOSINGSCRIPTINGSIGNATURE"
+msgid ""
+"Saving with password will remove all existing scripting signatures, and (depending on macro security settings) macros in the document may no longer be runnable.\n"
+"Do you want to continue saving the document with password?"
+msgstr ""
+"암호를 지정하여 저장하면 기존의 모든 스크립트 서명이 제거되며, (매크로 보안 설정에 따라) 문서의 매크로를 더 이상 실행하지 못할 수 있습니다.\n"
+"암호를 지정하여 문서를 계속 저장하시겠습니까?"
+
+#. QeNqB
+#: include/sfx2/strings.hrc:152
+msgctxt "STR_QUERY_REMEMBERSIGNATURE"
+msgid "Do you want to remember that signature for each save?"
+msgstr "저장할 때마다 사용하도록 이 서명을 기억하시겠습니까?"
+
+#. NBpa3
+#: include/sfx2/strings.hrc:153
+msgctxt "STR_ERROR_NOMATCHINGDEFUALTCERT"
+msgid ""
+"Couldn't find a matching signing key. The document won't be signed.\n"
+"Please update the signing key in Options."
+msgstr ""
+"일치하는 서명 키를 찾을 수 없습니다. 문서에 서명하지 않습니다.\n"
+"옵션에서 서명 키를 업데이트하십시오."
+
+#. HQg4A
+#: include/sfx2/strings.hrc:185
+msgctxt "STR_WELCOME_LINE1"
+msgid "Welcome to %PRODUCTNAME!"
+msgstr "%PRODUCTNAME에 오신 것을 환영합니다!"
+
+#. DVEkR
+#: include/sfx2/strings.hrc:186
+msgctxt "STR_WELCOME_LINE2"
+msgid "Drop a document here or open an app to create one."
+msgstr "여기에 문서를 끌어다 놓거나 앱을 열어 새로 만드십시오."
+
+#. BoqhE
+#: include/sfx2/strings.hrc:192
+msgctxt "STR_REDACTION_TARGET_TYPE_IMAGE"
+msgid "Image"
+msgstr "이미지"
+
+#. 6Jog7
+#: include/sfx2/strings.hrc:210
+msgctxt "STR_REDACTION_NO_DRAW_WARNING"
+msgid "Draw module is needed for redaction. Please make sure you have %PRODUCTNAME Draw installed and working correctly."
+msgstr "가리기를 하려면 Draw 모듈이 필요합니다. %PRODUCTNAME Draw가 설치되어 있고 올바르게 작동하는지 확인하십시오."
+
+#. AjnAF
+#: include/sfx2/strings.hrc:211
+msgctxt "STR_REDACTION_MULTI_IMAGE_TARGETS"
+msgid "An 'Image' target already exists, which redacts all the images in the document."
+msgstr "문서의 모든 이미지를 가리는 '이미지' 대상이 이미 있습니다."
+
+#. HASc5
+#: include/sfx2/strings.hrc:236
+msgctxt "STR_SID_QUICKFIND"
+msgid "Quick Find"
+msgstr "빠른 찾기"
+
+#. 7baC6
+#: include/sfx2/strings.hrc:241
+msgctxt "STR_VIEWVERSIONCOMMENT"
+msgid "View Version Comment"
+msgstr "버전 코멘트 보기"
+
+#. 9Hfyw
+#: include/sfx2/strings.hrc:272
+msgctxt "STR_DONATE_TEXT"
+msgid "Support the development of %PRODUCTNAME."
+msgstr "%PRODUCTNAME 개발을 후원해 주십시오."
+
+#. CDnBA
+#: include/sfx2/strings.hrc:275
+msgctxt "STR_CREDITS_BUTTON"
+msgid "~Credits"
+msgstr "기여자(~C)"
+
+#. N4YJU
+#: include/sfx2/strings.hrc:276
+msgctxt "STR_WHATSNEW_TEXT"
+msgid ""
+"You are running version %PRODUCTVERSION of %PRODUCTNAME for the first time. \n"
+"\n"
+"Do you want to learn what's new?"
+msgstr ""
+"%PRODUCTNAME %PRODUCTVERSION 버전을 처음 실행하셨습니다. \n"
+"\n"
+"새로운 기능을 알아보시겠습니까?"
+
+#. NdSAJ
+#: include/sfx2/strings.hrc:277
+msgctxt "STR_WELCOME_TEXT"
+msgid ""
+"You are running %PRODUCTNAME for the first time.\n"
+"\n"
+"Please take a moment to personalize your settings."
+msgstr ""
+"%PRODUCTNAME을(를) 처음 실행하셨습니다.\n"
+"\n"
+"잠시 시간을 내어 설정을 원하는 대로 지정하십시오."
+
+#. wVtBB
+#: include/sfx2/strings.hrc:278
+msgctxt "STR_WHATSNEW_BUTTON"
+msgid "~Release Notes"
+msgstr "릴리스 노트(~R)"
+
+#. Fu9L3
+#: include/sfx2/strings.hrc:279
+msgctxt "STR_WELCOME_APPLY"
+msgid "~Apply"
+msgstr "적용(~A)"
+
+#. ZzmGc
+#: include/sfx2/strings.hrc:280
+msgctxt "STR_WELCOME_CLOSE"
+msgid "~Close"
+msgstr "닫기(~C)"
+
+#. ZZZhH
+#: include/sfx2/strings.hrc:281
+msgctxt "STR_WELCOME_NEXT"
+msgid "~Next"
+msgstr "다음(~N)"
+
+#. 2HNfx
+#: include/sfx2/strings.hrc:297
+msgctxt "STR_SIGNATURE_NOTVALIDATED"
+msgid "At least one signature has problems: the certificate could not be validated."
+msgstr "하나 이상의 서명에 문제가 있습니다: 인증서의 유효성을 확인할 수 없습니다."
+
+#. tjCmr
+#: include/sfx2/strings.hrc:298
+msgctxt "STR_SIGNATURE_PARTIAL_OK"
+msgid "At least one signature has problems: the document is only partially signed."
+msgstr "하나 이상의 서명에 문제가 있습니다: 문서의 일부만 서명되어 있습니다."
+
+#. vf46C
+#: include/sfx2/strings.hrc:307
+msgctxt "STR_MACROS_DISABLED_TITLE"
+msgid "Macros disabled"
+msgstr "매크로 사용 안 함"
+
+#. zkERU
+#: include/sfx2/strings.hrc:308
+msgctxt "STR_CONTAINS_MACROS"
+msgid "Macros in this document are disabled due to the Macro Security settings."
+msgstr "매크로 보안 설정에 따라 이 문서의 매크로를 사용할 수 없습니다."
+
+#. XbFQD
+#: include/sfx2/strings.hrc:309
+msgctxt "STR_MACROS_DISABLED"
+msgid "Macros are disabled due to the Macro Security settings."
+msgstr "매크로 보안 설정에 따라 매크로를 사용할 수 없습니다."
+
+#. AZRwF
+#: include/sfx2/strings.hrc:310
+msgctxt "STR_MACROS_DISABLED_SIGNATURE_INVALID"
+msgid "Macros are signed, but at least one signature has problems."
+msgstr "매크로에 서명되어 있지만 하나 이상의 서명에 문제가 있습니다."
+
+#. DRiDD
+#: include/sfx2/strings.hrc:311
+msgctxt "STR_MACROS_DISABLED_CONTENT_UNSIGNED"
+msgid "Macros are signed, but the document (containing document events) is not signed."
+msgstr "매크로에 서명되어 있지만 (문서 이벤트가 포함된) 문서에는 서명되어 있지 않습니다."
+
+#. EMwTw
+#: include/sfx2/strings.hrc:313
+msgctxt "STR_MACROS"
+msgid "Show Security Options"
+msgstr "보안 옵션 표시"
+
+#. kej8D
+#. Translators: default Impress template names
+#: include/sfx2/strings.hrc:317
+msgctxt "STR_TEMPLATE_NAME1"
+msgid "Grey Elegant"
+msgstr "우아한 회색"
+
+#. MAnPU
+#: include/sfx2/strings.hrc:321
+msgctxt "STR_TEMPLATE_NAME5"
+msgid "Candy"
+msgstr "캔디"
+
+#. jEiAn
+#: include/sfx2/strings.hrc:322
+msgctxt "STR_TEMPLATE_NAME6"
+msgid "Yellow Idea"
+msgstr "노란 아이디어"
+
+#. TT8G5
+#: include/sfx2/strings.hrc:326
+msgctxt "STR_TEMPLATE_NAME10"
+msgid "Freshes"
+msgstr "프레시"
+
+#. pcLWs
+#: include/sfx2/strings.hrc:329
+msgctxt "STR_TEMPLATE_NAME13"
+msgid "Growing Liberty"
+msgstr "자라나는 자유"
+
+#. eBJ96
+#: include/sfx2/strings.hrc:351
+msgctxt "STR_TEMPLATE_NAME34"
+msgid "Japanese Normal"
+msgstr "일본어 표준"
+
+#. EcAjb
+#: include/sfx2/strings.hrc:369
+msgctxt "STR_NORECENT"
+msgid "No recent characters"
+msgstr "최근에 사용한 문자 없음"
+
+#. tfjbD
+#: include/sfx2/strings.hrc:371
+msgctxt "STR_ACTION_RESET_ALL_DEFAULT_TEMPLATES"
+msgid "Reset All De~fault Templates"
+msgstr "모든 기본 템플릿 원래대로(~F)"
+
+#. GWuDE
+#: include/sfx2/strings.hrc:372
+msgctxt "STR_ACTION_RESET_WRITER_TEMPLATE"
+msgid "Reset De~fault Text Document"
+msgstr "기본 텍스트 문서 원래대로(~F)"
+
+#. j5eV8
+#: include/sfx2/strings.hrc:373
+msgctxt "STR_ACTION_RESET_CALC_TEMPLATE"
+msgid "Reset De~fault Spreadsheet"
+msgstr "기본 스프레드시트 원래대로(~F)"
+
+#. mWp3t
+#: include/sfx2/strings.hrc:374
+msgctxt "STR_ACTION_RESET_IMPRESS_TEMPLATE"
+msgid "Reset De~fault Presentation"
+msgstr "기본 프레젠테이션 원래대로(~F)"
+
+#. wfExB
+#: include/sfx2/strings.hrc:375
+msgctxt "STR_ACTION_RESET_DRAW_TEMPLATE"
+msgid "Reset De~fault Drawing"
+msgstr "기본 그리기 문서 원래대로(~F)"
+
+#. BFaGA
+#: include/sfx2/strings.hrc:376
+msgctxt "STR_ACTION_IMPORT"
+msgid "~Import"
+msgstr "가져오기(~I)"
+
+#. 8Cwfk
+#: include/sfx2/strings.hrc:377
+msgctxt "STR_ACTION_EXTENSIONS"
+msgid "E~xtensions"
+msgstr "확장(~X)"
+
+#. fCRA7
+#: include/sfx2/strings.hrc:382
+msgctxt "STR_OBJECT_INSPECTOR"
+msgid "UNO Object Inspector"
+msgstr "UNO 개체 검사기"
+
+#. Pt2nX
+#: include/sfx2/strings.hrc:383
+msgctxt "STR_QUERY_CLR_UNAVAILABLE_DOCS_TITLE"
+msgid "Clear Unavailable Documents"
+msgstr "사용할 수 없는 문서 지우기"
+
+#. ZXj32
+#: include/sfx2/strings.hrc:384
+msgctxt "STR_QUERY_CLR_UNAVAILABLE_DOCS_TEXT"
+msgid "This action is irreversible."
+msgstr "이 작업은 되돌릴 수 없습니다."
+
+#. V2fFQ
+#: include/sfx2/strings.hrc:385
+msgctxt "STR_QUERY_CLR_UNAVAILABLE_DOCS_QUESTION"
+msgid "Do you want to clear all unavailable Documents?"
+msgstr "사용할 수 없는 문서를 모두 지우시겠습니까?"
+
+#. Fi5fa
+#: sfx2/inc/doctempl.hrc:35
+msgctxt "TEMPLATE_LONG_NAMES_ARY"
+msgid "Drawings"
+msgstr "그리기"
+
+#. uw5RC
+#: sfx2/inc/doctempl.hrc:36
+msgctxt "TEMPLATE_LONG_NAMES_ARY"
+msgid "Localization"
+msgstr "지역화"
+
+#. Wg9Je
+#: sfx2/source/devtools/DevToolsStrings.hrc:15
+msgctxt "STR_TEXT_PORTION"
+msgid "Text Portion %1"
+msgstr "텍스트 부분 %1"
+
+#. 5ZXbE
+#: sfx2/source/devtools/DevToolsStrings.hrc:16
+msgctxt "STR_PARAGRAPH"
+msgid "Paragraph %1"
+msgstr "단락 %1"
+
+#. DJi4i
+#: sfx2/source/devtools/DevToolsStrings.hrc:17
+msgctxt "STR_SHAPE"
+msgid "Shape %1"
+msgstr "도형 %1"
+
+#. Ucjjh
+#: sfx2/source/devtools/DevToolsStrings.hrc:18
+msgctxt "STR_PAGE"
+msgid "Page %1"
+msgstr "페이지 %1"
+
+#. j9DL6
+#: sfx2/source/devtools/DevToolsStrings.hrc:19
+msgctxt "STR_SLIDE"
+msgid "Slide %1"
+msgstr "슬라이드 %1"
+
+#. YQqL8
+#: sfx2/source/devtools/DevToolsStrings.hrc:20
+msgctxt "STR_MASTER_SLIDE"
+msgid "Master Slide %1"
+msgstr "슬라이드 마스터 %1"
+
+#. CEfNy
+#: sfx2/source/devtools/DevToolsStrings.hrc:21
+msgctxt "STR_SHEET"
+msgid "Sheet %1"
+msgstr "시트 %1"
+
+#. BaABx
+#: sfx2/source/devtools/DevToolsStrings.hrc:23
+msgctxt "STR_SHAPES_NODE"
+msgid "Shapes"
+msgstr "도형"
+
+#. n4VWE
+#: sfx2/source/devtools/DevToolsStrings.hrc:24
+msgctxt "STR_CHARTS_ENTRY"
+msgid "Charts"
+msgstr "차트"
+
+#. 5GWcX
+#: sfx2/source/devtools/DevToolsStrings.hrc:25
+msgctxt "STR_PIVOT_TABLES_ENTRY"
+msgid "Pivot Tables"
+msgstr "피벗 테이블"
+
+#. BBLBQ
+#: sfx2/source/devtools/DevToolsStrings.hrc:26
+msgctxt "STR_DOCUMENT_ENTRY"
+msgid "Document"
+msgstr "문서"
+
+#. 4dNGV
+#: sfx2/source/devtools/DevToolsStrings.hrc:27
+msgctxt "STR_SHEETS_ENTRY"
+msgid "Sheets"
+msgstr "시트"
+
+#. RLwRi
+#: sfx2/source/devtools/DevToolsStrings.hrc:28
+msgctxt "STR_STYLES_ENTRY"
+msgid "Styles"
+msgstr "스타일"
+
+#. P4RF4
+#: sfx2/source/devtools/DevToolsStrings.hrc:29
+msgctxt "STR_SLIDES_ENTRY"
+msgid "Slides"
+msgstr "슬라이드"
+
+#. 4bJSH
+#: sfx2/source/devtools/DevToolsStrings.hrc:30
+msgctxt "STR_MASTER_SLIDES_ENTRY"
+msgid "Master Slides"
+msgstr "슬라이드 마스터"
+
+#. LRq2A
+#: sfx2/source/devtools/DevToolsStrings.hrc:31
+msgctxt "STR_PAGES_ENTRY"
+msgid "Pages"
+msgstr "페이지"
+
+#. 946kV
+#: sfx2/source/devtools/DevToolsStrings.hrc:32
+msgctxt "STR_PARAGRAPHS_ENTRY"
+msgid "Paragraphs"
+msgstr "단락"
+
+#. JG2qz
+#: sfx2/source/devtools/DevToolsStrings.hrc:33
+msgctxt "STR_TABLES_ENTRY"
+msgid "Tables"
+msgstr "표"
+
+#. HzFoW
+#: sfx2/source/devtools/DevToolsStrings.hrc:34
+msgctxt "STR_FRAMES_ENTRY"
+msgid "Frames"
+msgstr "프레임"
+
+#. ekGEm
+#: sfx2/source/devtools/DevToolsStrings.hrc:35
+msgctxt "STR_GRAPHIC_OBJECTS_ENTRY"
+msgid "Graphic Objects"
+msgstr "그래픽 개체"
+
+#. cVWmY
+#: sfx2/source/devtools/DevToolsStrings.hrc:36
+msgctxt "STR_EMBEDDED_OBJECTS_ENTRY"
+msgid "Embedded Objects"
+msgstr "포함된 개체"
+
+#. xfnkV
+#: sfx2/source/devtools/DevToolsStrings.hrc:38
+msgctxt "STR_ANY_VALUE_TRUE"
+msgid "True"
+msgstr "참"
+
+#. 2WxdA
+#: sfx2/source/devtools/DevToolsStrings.hrc:39
+msgctxt "STR_ANY_VALUE_FALSE"
+msgid "False"
+msgstr "거짓"
+
+#. RBC8w
+#: sfx2/source/devtools/DevToolsStrings.hrc:40
+msgctxt "STR_ANY_VALUE_NULL"
+msgid "Null"
+msgstr "Null"
+
+#. As494
+#: sfx2/source/devtools/DevToolsStrings.hrc:41
+msgctxt "STR_CLASS_UNKNOWN"
+msgid "Unknown"
+msgstr "알 수 없음"
+
+#. gAY69
+#: sfx2/source/devtools/DevToolsStrings.hrc:43
+msgctxt "STR_METHOD_TYPE_OBJECT"
+msgid "object"
+msgstr "개체"
+
+#. HFgBW
+#: sfx2/source/devtools/DevToolsStrings.hrc:44
+msgctxt "STR_METHOD_TYPE_STRUCT"
+msgid "struct"
+msgstr "구조체"
+
+#. 7DCri
+#: sfx2/source/devtools/DevToolsStrings.hrc:45
+msgctxt "STR_METHOD_TYPE_ENUM"
+msgid "enum"
+msgstr "열거형"
+
+#. aEuJR
+#: sfx2/source/devtools/DevToolsStrings.hrc:46
+msgctxt "STR_METHOD_TYPE_SEQUENCE"
+msgid "sequence"
+msgstr "시퀀스"
+
+#. xXMdD
+#: sfx2/source/devtools/DevToolsStrings.hrc:48
+msgctxt "STR_PROPERTY_TYPE_IS_NAMED_CONTAINER"
+msgid "name container"
+msgstr "이름 컨테이너"
+
+#. QLZbz
+#: sfx2/source/devtools/DevToolsStrings.hrc:49
+msgctxt "STR_PROPERTY_TYPE_IS_INDEX_CONTAINER"
+msgid "index container"
+msgstr "색인 컨테이너"
+
+#. LLsJf
+#: sfx2/source/devtools/DevToolsStrings.hrc:50
+msgctxt "STR_PROPERTY_TYPE_IS_ENUMERATION"
+msgid "enumeration"
+msgstr "열거"
+
+#. aNuA9
+#: sfx2/source/devtools/DevToolsStrings.hrc:52
+msgctxt "STR_PARMETER_MODE_IN"
+msgid "[in]"
+msgstr "[입력]"
+
+#. W3AEx
+#: sfx2/source/devtools/DevToolsStrings.hrc:53
+msgctxt "STR_PARMETER_MODE_OUT"
+msgid "[out]"
+msgstr "[출력]"
+
+#. ENF6w
+#: sfx2/source/devtools/DevToolsStrings.hrc:54
+msgctxt "STR_PARMETER_MODE_IN_AND_OUT"
+msgid "[in&out]"
+msgstr "[입력&출력]"
+
+#. rw6AB
+#: sfx2/source/devtools/DevToolsStrings.hrc:56
+msgctxt "STR_PROPERTY_ATTRIBUTE_IS_ATTRIBUTE"
+msgid "attribute"
+msgstr "속성"
+
+#. BwCGg
+#: sfx2/source/devtools/DevToolsStrings.hrc:57
+msgctxt "STR_PROPERTY_ATTRIBUTE_GET"
+msgid "get"
+msgstr "get"
+
+#. MissY
+#: sfx2/source/devtools/DevToolsStrings.hrc:58
+msgctxt "STR_PROPERTY_ATTRIBUTE_SET"
+msgid "set"
+msgstr "set"
+
+#. Nhmiv
+#: sfx2/source/devtools/DevToolsStrings.hrc:59
+msgctxt "STR_PROPERTY_ATTRIBUTE_MAYBEVOID"
+msgid "may be void"
+msgstr "void 가능"
+
+#. zECkD
+#: sfx2/source/devtools/DevToolsStrings.hrc:60
+msgctxt "STR_PROPERTY_ATTRIBUTE_READONLY"
+msgid "read-only"
+msgstr "읽기 전용"
+
+#. BtQDx
+#: sfx2/source/devtools/DevToolsStrings.hrc:61
+msgctxt "STR_PROPERTY_ATTRIBUTE_WRITEONLY"
+msgid "write-only"
+msgstr "쓰기 전용"
+
+#. dBQEu
+#: sfx2/source/devtools/DevToolsStrings.hrc:62
+msgctxt "STR_PROPERTY_ATTRIBUTE_REMOVABLE"
+msgid "removeable"
+msgstr "제거 가능"
+
+#. jRo8t
+#: sfx2/source/devtools/DevToolsStrings.hrc:63
+msgctxt "STR_PROPERTY_ATTRIBUTE_BOUND"
+msgid "bound"
+msgstr "바인딩됨"
+
+#. rBqTG
+#: sfx2/source/devtools/DevToolsStrings.hrc:64
+msgctxt "STR_PROPERTY_ATTRIBUTE_CONSTRAINED"
+msgid "constrained"
+msgstr "제약됨"
+
+#. XLnBt
+#: sfx2/source/devtools/DevToolsStrings.hrc:65
+msgctxt "STR_PROPERTY_ATTRIBUTE_TRANSIENT"
+msgid "transient"
+msgstr "임시"
+
+#. BK7Zk
+#: sfx2/source/devtools/DevToolsStrings.hrc:66
+msgctxt "STR_PROPERTY_ATTRIBUTE_MAYBEAMBIGUOUS"
+msgid "may be ambiguous"
+msgstr "모호할 수 있음"
+
+#. BDEqD
+#: sfx2/source/devtools/DevToolsStrings.hrc:67
+msgctxt "STR_PROPERTY_ATTRIBUTE_MAYBEDEFAULT"
+msgid "may be default"
+msgstr "기본값일 수 있음"
+
+#. TGQhd
+#: sfx2/source/devtools/DevToolsStrings.hrc:69
+msgctxt "STR_PROPERTY_VALUE_SEQUENCE"
+msgid "<Sequence [%1]>"
+msgstr "<Sequence [%1]>"
+
+#. KZ5M4
+#: sfx2/source/devtools/DevToolsStrings.hrc:70
+msgctxt "STR_PROPERTY_VALUE_OBJECT"
+msgid "<Object@%1>"
+msgstr "<Object@%1>"
+
+#. xKaJy
+#: sfx2/source/devtools/DevToolsStrings.hrc:71
+msgctxt "STR_PROPERTY_VALUE_STRUCT"
+msgid "<Struct>"
+msgstr "<Struct>"
+
+#. kzodF
+#: sfx2/uiconfig/ui/addtargetdialog.ui:169
+msgctxt "addtargetdialog|type"
+msgid "All Images"
+msgstr "모든 이미지"
+
+#. U6BGv
+#: sfx2/uiconfig/ui/bookmarkdialog.ui:80
+msgctxt "bookmarkdialog|alttitle"
+msgid "Rename Bookmark"
+msgstr "즐겨찾기 이름 바꾸기"
+
+#. Fq2rD
+#: sfx2/uiconfig/ui/bookmarkdialog.ui:99
+msgctxt "bookmarkdialog|label2"
+msgid "Bookmark:"
+msgstr "즐겨찾기:"
+
+#. PYDWP
+#: sfx2/uiconfig/ui/checkin.ui:103
+msgctxt "checkin|label2"
+msgid "Version comment:"
+msgstr "버전 코멘트:"
+
+#. kDKBB
+#: sfx2/uiconfig/ui/commandpopup.ui:35
+msgctxt "commandpopup|entry"
+msgid "Search command"
+msgstr "명령 검색"
+
+#. FXZzx
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:72
+msgctxt "descriptioninfopage|label31"
+msgid "Co_ntributor:"
+msgstr "기여자(_N):"
+
+#. eKsAC
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:87
+msgctxt "descriptioninfopage|label32"
+msgid "Co_verage:"
+msgstr "적용 범위(_V):"
+
+#. Wtpt7
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:102
+msgctxt "descriptioninfopage|label37"
+msgid "_Identifier:"
+msgstr "식별자(_I):"
+
+#. 73G3F
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:117
+msgctxt "descriptioninfopage|label39"
+msgid "_Publisher:"
+msgstr "게시자(_P):"
+
+#. Axu5g
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:132
+msgctxt "descriptioninfopage|label40"
+msgid "R_elation:"
+msgstr "관계(_E):"
+
+#. AGDpc
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:147
+msgctxt "descriptioninfopage|label41"
+msgid "Ri_ghts:"
+msgstr "권리(_G):"
+
+#. eK4rF
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:162
+msgctxt "descriptioninfopage|label42"
+msgid "So_urce:"
+msgstr "원본(_U):"
+
+#. RFBPC
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:177
+msgctxt "descriptioninfopage|label45"
+msgid "T_ype:"
+msgstr "유형(_Y):"
+
+#. Nayo4
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:192
+msgctxt "descriptioninfopage|label30"
+msgid "_Comments:"
+msgstr "코멘트(_C):"
+
+#. 64GNQ
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:261
+msgctxt "descriptioninfopage|extended_tip|contributor"
+msgid "Enter the names of the people, organizations, or other entities that have made contributions to the document."
+msgstr "문서에 기여한 사람, 조직 또는 기타 단체의 이름을 입력합니다."
+
+#. ECAfA
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:278
+msgctxt "descriptioninfopage|extended_tip|coverage"
+msgid "Enter the time, place, or jurisdiction that the document is relevant to."
+msgstr "문서와 관련된 시간, 장소 또는 관할 구역을 입력합니다."
+
+#. EGix4
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:295
+msgctxt "descriptioninfopage|extended_tip|identifier"
+msgid "Enter a unique and unambiguous identifier for the document."
+msgstr "문서의 고유하고 명확한 식별자를 입력합니다."
+
+#. FQphA
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:312
+msgctxt "descriptioninfopage|extended_tip|publisher"
+msgid "Enter the name of the entity that is making the document available."
+msgstr "문서를 제공하는 주체의 이름을 입력합니다."
+
+#. n8gwE
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:329
+msgctxt "descriptioninfopage|extended_tip|relation"
+msgid "Enter information about a resource related to the document."
+msgstr "문서와 관련된 자료에 대한 정보를 입력합니다."
+
+#. ZiijJ
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:346
+msgctxt "descriptioninfopage|extended_tip|rights"
+msgid "Enter information about intellectual property rights associated with the document."
+msgstr "문서와 관련된 지적 재산권에 대한 정보를 입력합니다."
+
+#. Nze95
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:363
+msgctxt "descriptioninfopage|extended_tip|source"
+msgid "Enter information about other resources from which the document is derived."
+msgstr "문서의 출처가 된 다른 자료에 대한 정보를 입력합니다."
+
+#. UEyYw
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:380
+msgctxt "descriptioninfopage|extended_tip|type"
+msgid "Enter information about the category or format of the document."
+msgstr "문서의 분류 또는 형식에 대한 정보를 입력합니다."
+
+#. bo2q7
+#: sfx2/uiconfig/ui/descriptioninfopage.ui:406
+msgctxt "descriptioninfopage|extended_tip|comments"
+msgid "Enter comments to help identify the document."
+msgstr "문서를 식별하는 데 도움이 될 코멘트를 입력합니다."
+
+#. tC2rt
+#: sfx2/uiconfig/ui/developmenttool.ui:116
+msgctxt "developmenttool|dom_current_selection_toggle-tooltip"
+msgid "Current Selection In Document"
+msgstr "문서의 현재 선택 영역"
+
+#. Po2S3
+#: sfx2/uiconfig/ui/developmenttool.ui:117
+msgctxt "developmenttool|dom_current_selection_toggle"
+msgid "Current Selection"
+msgstr "현재 선택 영역"
+
+#. eB6NR
+#: sfx2/uiconfig/ui/developmenttool.ui:128
+msgctxt "developmenttool|dom_refresh_button-tooltip"
+msgid "Refresh Document Model Tree View"
+msgstr "문서 모델 트리 보기 새로 고침"
+
+#. FD2yt
+#: sfx2/uiconfig/ui/developmenttool.ui:129
+msgctxt "developmenttool|dom_refresh_button"
+msgid "Refresh"
+msgstr "새로 고침"
+
+#. qVgcX
+#: sfx2/uiconfig/ui/developmenttool.ui:175
+msgctxt "developmenttool|object"
+msgid "Object"
+msgstr "개체"
+
+#. x6GLB
+#: sfx2/uiconfig/ui/developmenttool.ui:223
+msgctxt "developmenttool|tooltip-back"
+msgid "Back"
+msgstr "뒤로"
+
+#. SinPk
+#: sfx2/uiconfig/ui/developmenttool.ui:224
+msgctxt "developmenttool|back"
+msgid "Back"
+msgstr "뒤로"
+
+#. 4CBb3
+#: sfx2/uiconfig/ui/developmenttool.ui:236
+msgctxt "developmenttool|tooltip-inspect"
+msgid "Inspect"
+msgstr "검사"
+
+#. vCciB
+#: sfx2/uiconfig/ui/developmenttool.ui:237
+msgctxt "developmenttool|inspect"
+msgid "Inspect"
+msgstr "검사"
+
+#. nFMXe
+#: sfx2/uiconfig/ui/developmenttool.ui:249
+msgctxt "developmenttool|tooltip-refresh"
+msgid "Refresh"
+msgstr "새로 고침"
+
+#. CFuvW
+#: sfx2/uiconfig/ui/developmenttool.ui:250
+msgctxt "developmenttool|refresh"
+msgid "Refresh"
+msgstr "새로 고침"
+
+#. 6gFmn
+#: sfx2/uiconfig/ui/developmenttool.ui:273
+msgctxt "developmenttool|classname"
+msgid "Class name:"
+msgstr "클래스 이름:"
+
+#. a9j7f
+#: sfx2/uiconfig/ui/developmenttool.ui:338 sfx2/uiconfig/ui/developmenttool.ui:387 sfx2/uiconfig/ui/developmenttool.ui:445
+msgctxt "developmenttool|name"
+msgid "Name"
+msgstr "이름"
+
+#. VFqAa
+#: sfx2/uiconfig/ui/developmenttool.ui:358
+msgctxt "developmenttool|interfaces"
+msgid "Interfaces"
+msgstr "인터페이스"
+
+#. iCdWe
+#: sfx2/uiconfig/ui/developmenttool.ui:410
+msgctxt "developmenttool|services"
+msgid "Services"
+msgstr "서비스"
+
+#. H7pYE
+#: sfx2/uiconfig/ui/developmenttool.ui:460
+msgctxt "developmenttool|value"
+msgid "Value"
+msgstr "값"
+
+#. Jjkqh
+#: sfx2/uiconfig/ui/developmenttool.ui:474
+msgctxt "developmenttool|type"
+msgid "Type"
+msgstr "유형"
+
+#. zpXuY
+#: sfx2/uiconfig/ui/developmenttool.ui:488
+msgctxt "developmenttool|info"
+msgid "Info"
+msgstr "정보"
+
+#. AUktw
+#: sfx2/uiconfig/ui/developmenttool.ui:539
+msgctxt "developmenttool|properties"
+msgid "Properties"
+msgstr "속성"
+
+#. wGJtn
+#: sfx2/uiconfig/ui/developmenttool.ui:569
+msgctxt "developmenttool|method"
+msgid "Method"
+msgstr "메서드"
+
+#. EnGfg
+#: sfx2/uiconfig/ui/developmenttool.ui:584
+msgctxt "developmenttool|returntype"
+msgid "Return Type"
+msgstr "반환 유형"
+
+#. AKnSa
+#: sfx2/uiconfig/ui/developmenttool.ui:598
+msgctxt "developmenttool|parameters"
+msgid "Parameters"
+msgstr "매개 변수"
+
+#. tmttq
+#: sfx2/uiconfig/ui/developmenttool.ui:612
+msgctxt "developmenttool|implementation_class"
+msgid "Implementation Class"
+msgstr "구현 클래스"
+
+#. Q2CBK
+#: sfx2/uiconfig/ui/developmenttool.ui:634
+msgctxt "developmenttool|methods"
+msgid "Methods"
+msgstr "메서드"
+
+#. 68CBk
+#: sfx2/uiconfig/ui/devtoolsmenu.ui:12
+msgctxt "devtoolsmenu|inspect"
+msgid "Inspect"
+msgstr "검사"
+
+#. V8E5f
+#: sfx2/uiconfig/ui/documentfontspage.ui:67
+msgctxt "documentfontspage|fontEmbeddingLabel"
+msgid "Font Embedding"
+msgstr "글꼴 포함"
+
+#. 6bF5w
+#: sfx2/uiconfig/ui/documentinfopage.ui:402
+msgctxt "documentinfopage|image-preferred-dpi-checkbutton"
+msgid "Preferred resolution for images:"
+msgstr "이미지 기본 해상도:"
+
+#. pukYD
+#: sfx2/uiconfig/ui/documentinfopage.ui:452
+msgctxt "documentinfopage|image-preferred-ppi-unit"
+msgid "ppi"
+msgstr "ppi"
+
+#. FbxTB
+#: sfx2/uiconfig/ui/documentinfopage.ui:468
+msgctxt "documentinfopage|btnShowLocation"
+msgid "Open"
+msgstr "열기"
+
+#. Fa63R
+#: sfx2/uiconfig/ui/helpbookmarkpage.ui:32
+msgctxt "helpbookmarkpage|label1"
+msgid "_Bookmarks"
+msgstr "즐겨찾기(_B)"
+
+#. 7fapN
+#: sfx2/uiconfig/ui/helpcontrol.ui:130
+msgctxt "helpcontrol|bookmarks"
+msgid "Bookmarks"
+msgstr "즐겨찾기"
+
+#. XB6Mn
+#: sfx2/uiconfig/ui/licensedialog.ui:68
+msgctxt "licensedialog|label"
+msgid ""
+"%PRODUCTNAME is made available subject to the terms of the Mozilla Public License, v. 2.0. A copy of the MPL can be obtained at http://mozilla.org/MPL/2.0/.\n"
+"\n"
+"Third Party Code Additional copyright notices and license terms applicable to portions of the Software are set forth in the LICENSE.html file; choose Show License to see exact details in English.\n"
+"\n"
+"All trademarks and registered trademarks mentioned herein are the property of their respective owners.\n"
+"\n"
+"Copyright © 2000–2026 LibreOffice contributors. All rights reserved.\n"
+"\n"
+"This product was created by %OOOVENDOR, based on OpenOffice.org, which is Copyright 2000, 2011 Oracle and/or its affiliates. %OOOVENDOR acknowledges all community members, please see http://www.libreoffice.org/ for more details."
+msgstr ""
+"%PRODUCTNAME은(는) Mozilla Public License, v. 2.0의 조건에 따라 제공됩니다. MPL 사본은 http://mozilla.org/MPL/2.0/에서 받을 수 있습니다.\n"
+"\n"
+"타사 코드: 소프트웨어의 일부에 적용되는 추가 저작권 고지와 라이선스 조건은 LICENSE.html 파일에 명시되어 있습니다. 영어로 된 자세한 내용을 보려면 '라이선스 표시'를 선택하십시오.\n"
+"\n"
+"여기에 언급된 모든 상표와 등록 상표는 해당 소유자의 자산입니다.\n"
+"\n"
+"Copyright © 2000–2026 LibreOffice contributors. All rights reserved.\n"
+"\n"
+"이 제품은 %OOOVENDOR이(가) OpenOffice.org를 기반으로 만들었습니다. OpenOffice.org의 저작권은 Copyright 2000, 2011 Oracle and/or its affiliates에 있습니다. %OOOVENDOR은(는) 모든 커뮤니티 구성원에게 감사드립니다. 자세한 내용은 http://www.libreoffice.org/를 참조하십시오."
+
+#. VuM2m
+#: sfx2/uiconfig/ui/linefragment.ui:89
+msgctxt "linefragment|date"
+msgid "Date"
+msgstr "날짜"
+
+#. AzB2M
+#: sfx2/uiconfig/ui/linkeditdialog.ui:145
+msgctxt "linkeditdialog|extended_tip|app"
+msgid "Lists the application that last saved the source file. The office suite applications have the server name soffice."
+msgstr "원본 파일을 마지막으로 저장한 응용 프로그램을 표시합니다. 오피스 제품군 응용 프로그램의 서버 이름은 soffice입니다."
+
+#. cMPNq
+#: sfx2/uiconfig/ui/linkeditdialog.ui:181
+msgctxt "linkeditdialog|extended_tip|category"
+msgid "Lists the section or object that the link refers to in the source file. If you want, you can enter a new section or object here."
+msgstr "원본 파일에서 링크가 참조하는 구역이나 개체를 표시합니다. 원하면 여기에 새 구역이나 개체를 입력할 수 있습니다."
+
+#. jSrBT
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:44
+msgctxt "loadtemplatedialog|fromfile|tooltip_text"
+msgid "Copy styles from selected external document to current document."
+msgstr "선택한 외부 문서의 스타일을 현재 문서로 복사합니다."
+
+#. rFENe
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:264
+msgctxt "loadtemplatedialog|text"
+msgid "_Paragraph and Character"
+msgstr "단락 및 문자(_P)"
+
+#. jCAuA
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:268
+msgctxt "loadtemplatedialog|text|tooltip_text"
+msgid "Copy paragraph and character styles to current document."
+msgstr "단락 스타일과 문자 스타일을 현재 문서로 복사합니다."
+
+#. HSCZj
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:288
+msgctxt "loadtemplatedialog|frame|tooltip_text"
+msgid "Copy frame styles to current document."
+msgstr "프레임 스타일을 현재 문서로 복사합니다."
+
+#. hdRo6
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:308
+msgctxt "loadtemplatedialog|pages|tooltip_text"
+msgid "Copy page styles to current document."
+msgstr "페이지 스타일을 현재 문서로 복사합니다."
+
+#. VZxbf
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:328
+msgctxt "loadtemplatedialog|numbering|tooltip_text"
+msgid "Copy list styles to current document."
+msgstr "목록 스타일을 현재 문서로 복사합니다."
+
+#. PAsEB
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:333
+msgctxt "loadtemplatedialog|extended_tip|numbering"
+msgid "Loads the list styles from the selected document into the current document."
+msgstr "선택한 문서의 목록 스타일을 현재 문서로 불러옵니다."
+
+#. cr86W
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:348
+msgctxt "loadtemplatedialog|overwrite|tooltip_text"
+msgid "Overwrite styles with same name"
+msgstr "이름이 같은 스타일 덮어쓰기"
+
+#. 7ru2R
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:376
+msgctxt "loadtemplatedialog|alttitle"
+msgid "Load Styles from Template"
+msgstr "템플릿에서 스타일 불러오기"
+
+#. CRcca
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:446
+msgctxt "loadtemplatedialog|extended_tip|LoadTemplateDialog"
+msgid "Imports formatting styles from another document or template into the current document."
+msgstr "다른 문서나 템플릿의 서식 스타일을 현재 문서로 가져옵니다."
+
+#. aCzKF
+#: sfx2/uiconfig/ui/managestylepage.ui:93
+msgctxt "managestylepage|extended_tip|nextstyle"
+msgid "Select an existing style that you want to follow the current style in your document. For paragraph styles, the next style is applied to an empty paragraph that is created when you press Enter at the end of an existing paragraph. For page styles, the next style is applied when a new page is created."
+msgstr "문서에서 현재 스타일 다음에 올 기존 스타일을 선택합니다. 단락 스타일의 경우 기존 단락 끝에서 Enter 키를 누르면 만들어지는 빈 단락에 다음 스타일이 적용됩니다. 페이지 스타일의 경우 새 페이지를 만들 때 다음 스타일이 적용됩니다."
+
+#. TyuDG
+#: sfx2/uiconfig/ui/managestylepage.ui:110
+msgctxt "managestylepage|extended_tip|editstyle"
+msgid "Edit the properties of the next style."
+msgstr "다음 스타일의 속성을 편집합니다."
+
+#. FS9sk
+#: sfx2/uiconfig/ui/managestylepage.ui:127
+msgctxt "managestylepage|extended_tip|linkedwith"
+msgid "Select an existing style (or - None -) to provide its definitions to the current style. Use the other tabs to modify the inherited style."
+msgstr "현재 스타일에 정의를 제공할 기존 스타일(또는 - 없음 -)을 선택합니다. 상속받은 스타일은 다른 탭에서 수정합니다."
+
+#. aGs9D
+#: sfx2/uiconfig/ui/managestylepage.ui:144
+msgctxt "managestylepage|extended_tip|editlinkstyle"
+msgid "Edit the properties of the parent style."
+msgstr "상위 스타일의 속성을 편집합니다."
+
+#. CXjeA
+#: sfx2/uiconfig/ui/managestylepage.ui:161
+msgctxt "managestylepage|extended_tip|category"
+msgid "Displays the category for the current style. If you are creating or modifying a new style, select 'Custom Style' from the list."
+msgstr "현재 스타일의 분류를 표시합니다. 새 스타일을 만들거나 수정하는 경우 목록에서 '사용자 정의 스타일'을 선택합니다."
+
+#. TZByH
+#: sfx2/uiconfig/ui/managestylepage.ui:176
+msgctxt "managestylepage|autoupdate|tooltip_text"
+msgid "Any paragraph formatting changes in the document to a paragraph with this style are applied automatically to modify the paragraph style."
+msgstr "문서에서 이 스타일이 지정된 단락의 단락 서식을 변경하면 자동으로 적용되어 단락 스타일이 수정됩니다."
+
+#. 2AHAQ
+#: sfx2/uiconfig/ui/managestylepage.ui:181
+msgctxt "managestylepage|extended_tip|autoupdate"
+msgid "Updates the style when you apply direct formatting to a paragraph using this style in your document. The formatting of all paragraphs using this style is automatically updated."
+msgstr "문서에서 이 스타일을 사용하는 단락에 직접 서식을 적용하면 스타일이 업데이트됩니다. 이 스타일을 사용하는 모든 단락의 서식은 자동으로 업데이트됩니다."
+
+#. s49RT
+#: sfx2/uiconfig/ui/managestylepage.ui:201
+msgctxt "managestylepage|extended_tip|name"
+msgid "Enter a name for the style."
+msgstr "스타일 이름을 입력합니다."
+
+#. WJunC
+#: sfx2/uiconfig/ui/newstyle.ui:16
+msgctxt "newstyle|CreateStyleDialog"
+msgid "New Style from Selection"
+msgstr "선택 영역에서 새 스타일"
+
+#. 2XkTt
+#: sfx2/uiconfig/ui/newstyle.ui:137
+msgctxt "newstyle|styles-atkobject"
+msgid "Custom styles for selected category"
+msgstr "선택한 분류의 사용자 정의 스타일"
+
+#. bjN3T
+#: sfx2/uiconfig/ui/newstyle.ui:170
+msgctxt "newstyle|categorylabel"
+msgid "Custom styles for current document"
+msgstr "현재 문서의 사용자 정의 스타일"
+
+#. PUG9y
+#: sfx2/uiconfig/ui/optprintpage.ui:44
+msgctxt "extended_tip|printer"
+msgid "Specifies whether the print settings apply to direct printing or to printing to a file."
+msgstr "인쇄 설정을 직접 인쇄에 적용할지, 파일로 인쇄에 적용할지 지정합니다."
+
+#. TMHvE
+#: sfx2/uiconfig/ui/optprintpage.ui:64
+msgctxt "extended_tip|file"
+msgid "Specifies whether the print settings apply to direct printing or to printing to a file."
+msgstr "인쇄 설정을 직접 인쇄에 적용할지, 파일로 인쇄에 적용할지 지정합니다."
+
+#. nNjfk
+#: sfx2/uiconfig/ui/optprintpage.ui:410
+msgctxt "extended_tip|reducebitmap"
+msgid "Specifies that bitmaps are printed with reduced quality. The resolution can only be reduced and not increased."
+msgstr "비트맵을 낮은 품질로 인쇄하도록 지정합니다. 해상도는 낮출 수만 있고 높일 수는 없습니다."
+
+#. i5T3j
+#: sfx2/uiconfig/ui/optprintpage.ui:437
+msgctxt "extended_tip|reducebitmapnormal"
+msgid "High print quality corresponds to a resolution of 300dpi. Normal print quality corresponds to a resolution of 200dpi. "
+msgstr "높은 인쇄 품질은 300dpi 해상도에 해당합니다. 보통 인쇄 품질은 200dpi 해상도에 해당합니다. "
+
+#. BdCpv
+#: sfx2/uiconfig/ui/optprintpage.ui:512
+msgctxt "extended_tip|reducebitmapoptimal"
+msgid "High print quality corresponds to a resolution of 300dpi. Normal print quality corresponds to a resolution of 200dpi. "
+msgstr "높은 인쇄 품질은 300dpi 해상도에 해당합니다. 보통 인쇄 품질은 200dpi 해상도에 해당합니다. "
+
+#. ehRjn
+#: sfx2/uiconfig/ui/optprintpage.ui:622
+msgctxt "extended_tip|reducetransauto"
+msgid "Specifies that the transparency is only printed if the transparent area covers less than a quarter of the entire page."
+msgstr "투명 영역이 전체 페이지의 4분의 1 미만인 경우에만 투명도를 인쇄하도록 지정합니다."
+
+#. ZuLVY
+#: sfx2/uiconfig/ui/optprintpage.ui:642
+msgctxt "extended_tip|reducetransnone"
+msgid "With this option transparency is never printed."
+msgstr "이 옵션을 선택하면 투명도를 인쇄하지 않습니다."
+
+#. UNSqH
+#: sfx2/uiconfig/ui/optprintpage.ui:725
+msgctxt "extended_tip|converttogray"
+msgid "Specifies that all colors are printed only as grayscale."
+msgstr "모든 색상을 회색조로만 인쇄하도록 지정합니다."
+
+#. FFAFJ
+#: sfx2/uiconfig/ui/optprintpage.ui:744
+msgctxt "extended_tip|reducebitmaptrans"
+msgid "If this field is marked, the reduction in print quality for bitmaps also applies to the transparent areas of objects."
+msgstr "이 항목을 선택하면 비트맵의 인쇄 품질 감소가 개체의 투명 영역에도 적용됩니다."
+
+#. NEo7g
+#: sfx2/uiconfig/ui/panel.ui:74 sfx2/uiconfig/ui/panel.ui:79
+msgctxt "panel|SFX_STR_SIDEBAR_MORE_OPTIONS"
+msgid "More Options"
+msgstr "추가 옵션"
+
+#. Y8R6K
+#: sfx2/uiconfig/ui/password.ui:229
+msgctxt "password|togglebt1-atkobject"
+msgid "Show characters"
+msgstr "문자 표시"
+
+#. U8HV4
+#: sfx2/uiconfig/ui/password.ui:230
+msgctxt "password|extended_tip|togglebt1"
+msgid "Show or hide password characters"
+msgstr "암호 문자 표시 또는 숨기기"
+
+#. JBr3g
+#: sfx2/uiconfig/ui/password.ui:280
+msgctxt "password|extended_tip|togglebt2"
+msgid "Show or hide password characters"
+msgstr "암호 문자 표시 또는 숨기기"
+
+#. FFPUB
+#: sfx2/uiconfig/ui/password.ui:419
+msgctxt "password|extended_tip|togglebt3"
+msgid "Show or hide password characters"
+msgstr "암호 문자 표시 또는 숨기기"
+
+#. Di72F
+#: sfx2/uiconfig/ui/password.ui:469
+msgctxt "password|extended_tip|togglebt4"
+msgid "Show or hide password characters"
+msgstr "암호 문자 표시 또는 숨기기"
+
+#. WJCdh
+#: sfx2/uiconfig/ui/password.ui:535
+msgctxt "password|onlyascii|tooltip_text"
+msgid "Characters in the Unicode 'Basic Latin' block (also known as ASCII) including the letters A-Z, a-z, numbers 0-9 and the most common punctuation marks."
+msgstr "A-Z, a-z 글자, 숫자 0-9, 가장 흔한 문장 부호를 포함하는 유니코드 '기본 라틴' 블록(ASCII라고도 함)의 문자입니다."
+
+#. LKoDN
+#: sfx2/uiconfig/ui/password.ui:537
+msgctxt "password|onlyascii"
+msgid "Only Unicode 'Basic Latin' characters can be entered"
+msgstr "유니코드 '기본 라틴' 문자만 입력할 수 있습니다"
+
+#. 4ANkg
+#: sfx2/uiconfig/ui/saveastemplatedlg.ui:156
+msgctxt "saveastemplatedlg|select_label"
+msgid "Save template in selected category."
+msgstr "선택한 분류에 템플릿을 저장합니다."
+
+#. pNhop
+#: sfx2/uiconfig/ui/securityinfopage.ui:50
+msgctxt "securityinfopage|extended_tip|recordchanges"
+msgid "Select to enable recording changes. This is the same as Edit - Track Changes - Record."
+msgstr "변경 내용 기록을 사용하려면 선택합니다. 편집 - 변경 내용 추적 - 기록과 같습니다."
+
+#. 6T6ZP
+#: sfx2/uiconfig/ui/securityinfopage.ui:72
+msgctxt "securityinfopage|extended_tip|protect"
+msgid "Protects the change recording state with a password. If change recording is protected for the current document, the button is named Unprotect. Click Unprotect and type the correct password to disable the protection."
+msgstr "변경 내용 기록 상태를 암호로 보호합니다. 현재 문서의 변경 내용 기록이 보호되어 있으면 단추 이름이 '보호 해제'가 됩니다. '보호 해제'를 클릭하고 올바른 암호를 입력하면 보호가 해제됩니다."
+
+#. UEdGx
+#: sfx2/uiconfig/ui/securityinfopage.ui:91
+msgctxt "securityinfopage|extended_tip|unprotect"
+msgid "Protects the change recording state with a password. If change recording is protected for the current document, the button is named Unprotect. Click Unprotect and type the correct password to disable the protection."
+msgstr "변경 내용 기록 상태를 암호로 보호합니다. 현재 문서의 변경 내용 기록이 보호되어 있으면 단추 이름이 '보호 해제'가 됩니다. '보호 해제'를 클릭하고 올바른 암호를 입력하면 보호가 해제됩니다."
+
+#. zmWnH
+#: sfx2/uiconfig/ui/startcenter.ui:24
+msgctxt "startcenter|clear_unavailable"
+msgid "Clear Unavailable Files"
+msgstr "사용할 수 없는 파일 지우기"
+
+#. KyntM
+#: sfx2/uiconfig/ui/startcenter.ui:581
+msgctxt "startcenter|filter_none"
+msgid "All Documents"
+msgstr "모든 문서"
+
+#. 67F9T
+#: sfx2/uiconfig/ui/startcenter.ui:585
+msgctxt "startcenter|filter_draw"
+msgid "Drawings"
+msgstr "그리기"
+
+#. ZCQZB
+#: sfx2/uiconfig/ui/startcenter.ui:602
+msgctxt "startcenter|mbActions|tool_tip"
+msgid "Actions"
+msgstr "동작"
+
+#. N4BGe
+#: sfx2/uiconfig/ui/tabbarcontents.ui:24
+msgctxt "tabbar|locktaskpanel"
+msgid "Dock"
+msgstr "고정"
+
+#. GNBR3
+#: sfx2/uiconfig/ui/tabbarcontents.ui:33
+msgctxt "tabbar|unlocktaskpanel"
+msgid "Undock"
+msgstr "고정 해제"
+
+#. jXux4
+#: sfx2/uiconfig/ui/tabbarcontents.ui:42
+msgctxt "tabbar|hidesidebar"
+msgid "Close Sidebar"
+msgstr "사이드바 닫기"
+
+#. hEmHk
+#: sfx2/uiconfig/ui/tabbarcontents.ui:50
+msgctxt "tabbar|customization"
+msgid "Customization"
+msgstr "사용자 정의"
+
+#. DBWZf
+#: sfx2/uiconfig/ui/tabbarcontents.ui:84
+msgctxt "tabbar|menubutton|tool_tip"
+msgid "Sidebar Settings"
+msgstr "사이드바 설정"
+
+#. LUs2m
+#: sfx2/uiconfig/ui/templatedlg.ui:239
+msgctxt "templatedlg|extended_tip|action_menu"
+msgid "Provides commands to create, rename and delete categories, reset default templates, and refresh the template manager."
+msgstr "분류 만들기, 이름 바꾸기, 삭제, 기본 템플릿 원래대로, 템플릿 관리자 새로 고침 명령을 제공합니다."
+
+#. ewTL3
+#: sfx2/uiconfig/ui/templatedlg.ui:352
+msgctxt "templatedlg|treeviewcolumn1"
+msgid "Name"
+msgstr "이름"
+
+#. 7EJRA
+#: sfx2/uiconfig/ui/templatedlg.ui:369
+msgctxt "templatedlg|treeviewcolumn2"
+msgid "Category"
+msgstr "분류"
+
+#. AC27i
+#: sfx2/uiconfig/ui/templatedlg.ui:384
+msgctxt "templatedlg|treeviewcolumn3"
+msgid "Application"
+msgstr "응용 프로그램"
+
+#. eSaBw
+#: sfx2/uiconfig/ui/templatedlg.ui:399
+msgctxt "templatedlg|treeviewcolumn4"
+msgid "Modified"
+msgstr "수정한 날짜"
+
+#. yEhgP
+#: sfx2/uiconfig/ui/templatedlg.ui:459
+msgctxt "templatedlg|thumbnail_view_btn|tooltip_text"
+msgid "Thumbnail View"
+msgstr "미리 보기 그림 보기"
+
+#. j76ke
+#: sfx2/uiconfig/ui/templatedlg.ui:476
+msgctxt "templatedlg|list_view_btn|tooltip_text"
+msgid "List View"
+msgstr "목록 보기"
+
+#. YHTHB
+#: sfx2/uiconfig/ui/templatepanel.ui:129
+msgctxt "templatepanel|accessible_name|watercan"
+msgid "Fill Format Mode"
+msgstr "서식 채우기 모드"
+
+#. jfeoE
+#: sfx2/uiconfig/ui/templatepanel.ui:130
+msgctxt "templatepanel|extended_tip|watercan"
+msgid "Applies the selected style to the object or text that you select in the document. "
+msgstr "문서에서 선택하는 개체나 텍스트에 선택한 스타일을 적용합니다. "
+
+#. qvBEu
+#: sfx2/uiconfig/ui/templatepanel.ui:147
+msgctxt "templatepanel|accessible_name|new"
+msgid "New Style from Selection"
+msgstr "선택 영역에서 새 스타일"
+
+#. 5ZAqh
+#: sfx2/uiconfig/ui/templatepanel.ui:164
+msgctxt "templatepanel|accessible_name|newmenu"
+msgid "Styles actions"
+msgstr "스타일 동작"
+
+#. 7NfdA
+#: sfx2/uiconfig/ui/templatepanel.ui:181
+msgctxt "templatepanel|accessible_name|update"
+msgid "Update Style"
+msgstr "스타일 업데이트"
+
+#. BkCZH
+#: sfx2/uiconfig/ui/templatepanel.ui:219
+msgctxt "templatepanel|extended_tip|showpreview"
+msgid "Display the style names as examples of their formatting. "
+msgstr "스타일 이름을 해당 서식의 예시 모양으로 표시합니다. "
+
+#. gPd9u
+#: sfx2/uiconfig/ui/templatepanel.ui:231
+msgctxt "commontemplate|STR_SPOTLIGHT_CHECKBOX"
+msgid "Spotlight"
+msgstr "스포트라이트"
+
+#. Frjk2
+#: sfx2/uiconfig/ui/templatepanel.ui:238
+msgctxt "templatepanel|extended_tip|spotlightstyles"
+msgid "Displays a color and a unique number code for each applied paragraph or character style in the document. "
+msgstr "문서에 적용된 각 단락 스타일이나 문자 스타일의 색상과 고유 번호 코드를 표시합니다. "
+
+#. qu6Fz
+#: sfx2/uiconfig/ui/templatepanel.ui:261
+msgctxt "templatepanel|extended_tip|filter"
+msgid "Select a filter for the list of styles."
+msgstr "스타일 목록의 필터를 선택합니다."
+
+#. p9AWW
+#: sfx2/uiconfig/ui/versioncommentdialog.ui:8
+msgctxt "versioncommentdialog|VersionCommentDialog"
+msgid "Insert Version Comment"
+msgstr "버전 코멘트 입력"
+
+#. T5AY5
+#: sfx2/uiconfig/ui/versioncommentdialog.ui:162
+msgctxt "versioncommentdialog|extended_tip|VersionCommentDialog"
+msgid "Enter a comment here when you are saving a new version. If you clicked Show to open this dialog, you cannot edit the comment."
+msgstr "새 버전을 저장할 때 여기에 코멘트를 입력합니다. '표시'를 클릭하여 이 대화 상자를 연 경우에는 코멘트를 편집할 수 없습니다."
+
+#. FzBeT
+#: sfx2/uiconfig/ui/versionscmis.ui:199
+msgctxt "versionscmis|comments"
+msgid "Comments"
+msgstr "코멘트"
+
+#. gTR6x
+#: sfx2/uiconfig/ui/versionsofdialog.ui:191
+msgctxt "versionsofdialog|extended_tip|save"
+msgid "Saves the current state of the document as a new version. If you want, you can also enter comments in the Insert Version Comment dialog before you save the new version."
+msgstr "문서의 현재 상태를 새 버전으로 저장합니다. 원하면 새 버전을 저장하기 전에 '버전 코멘트 삽입' 대화 상자에서 코멘트를 입력할 수도 있습니다."
+
+#. JxFDN
+#: sfx2/uiconfig/ui/versionsofdialog.ui:210
+msgctxt "versionsofdialog|extended_tip|always"
+msgid "If you have made changes to your document then a new version is automatically saved when you close the document."
+msgstr "문서를 변경한 경우 문서를 닫을 때 새 버전이 자동으로 저장됩니다."
+
+#. kqEcm
+#: sfx2/uiconfig/ui/versionsofdialog.ui:304
+msgctxt "versionsofdialog|comments"
+msgid "Comments"
+msgstr "코멘트"
+
+#. 5BdCA
+#: sfx2/uiconfig/ui/versionsofdialog.ui:364
+msgctxt "versionsofdialog|extended_tip|VersionsOfDialog"
+msgid "Saves and organizes multiple versions of the current document in the same file. You can also open, delete and compare previous versions."
+msgstr "현재 문서의 여러 버전을 같은 파일에 저장하고 관리합니다. 이전 버전을 열고 삭제하고 비교할 수도 있습니다."

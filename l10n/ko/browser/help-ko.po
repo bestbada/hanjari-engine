@@ -108,7 +108,7 @@ msgstr "ESC"
 
 #: html/cool-help.html%2Bdiv.div.table.tr.td:29-38
 msgid "Focus to selected comment's menu"
-msgstr "선택한 메모의 메뉴로 포커스 이동"
+msgstr "선택한 코멘트의 메뉴로 포커스 이동"
 
 #: html/cool-help.html%2Bdiv.div.table.tr.td:29-97
 msgid "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>C</kbd>"
@@ -476,7 +476,7 @@ msgstr "PageDown"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:96-38
 msgid "Switch cursor between text and footer"
-msgstr "본문과 바닥글 편집 전환"
+msgstr "본문과 꼬리말 편집 전환"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:96-102
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>PageDown</kbd>"
@@ -624,7 +624,7 @@ msgstr "미주 삽입"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:128-71
 msgid "Insert comment"
-msgstr "주석 삽입"
+msgstr "코멘트 삽입"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:130-71
 msgid "Insert soft hyphen"
@@ -868,7 +868,7 @@ msgstr "셀 서식 지정"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:185-38
 msgid "Display comment"
-msgstr "주석 표시"
+msgstr "코멘트 표시"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:185-80
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>F1</kbd>"
@@ -1100,7 +1100,7 @@ msgstr "사용자의 이름(또는 아바타)을 클릭하면 해당 사용자�
 
 #: html/cool-help.html%2Bdiv.div.div.ul.li:390-7
 msgid "<span class=\"productname\">{productname}</span> notifies you with a small notification in the footer when a new user enters or when a user leaves."
-msgstr "<span class=\"productname\">{productname}</span>은(는) 새 사용자가 들어오거나 사용자가 나가면 바닥글에 작은 알림을 표시합니다."
+msgstr "<span class=\"productname\">{productname}</span>은(는) 새 사용자가 들어오거나 사용자가 나가면 꼬리말에 작은 알림을 표시합니다."
 
 #: html/cool-help.html%2Bdiv.div.div.p:397-7
 msgid "<span class=\"webBasedCOOLOnly\"> <span class=\"productname\">{productname}</span> uses modern browser resources to adapt the user interface to the size of the viewing area, including small screens found in mobile devices.</span> The interface is composed of:"
@@ -1352,19 +1352,19 @@ msgstr "이미지는 크기를 조절하고 회전하고 고정 위치를 지정
 
 #: html/cool-help.html%2Bdiv.div.div.h4:539-5
 msgid "Comments in documents"
-msgstr "문서의 메모"
+msgstr "문서의 코멘트"
 
 #: html/cool-help.html%2Bdiv.div.div.p:540-5
 msgid "Insert comments in <span class=\"productname\">{productname}</span> in places that need special reader attention. Comments are displayed on the right and carry the name and date of the issuer."
-msgstr "특별히 읽는 사람의 주의가 필요한 위치에 <span class=\"productname\">{productname}</span>에서 메모를 삽입합니다. 메모는 오른쪽에 표시되며 작성자의 이름과 날짜가 함께 나타납니다."
+msgstr "특별히 읽는 사람의 주의가 필요한 위치에 <span class=\"productname\">{productname}</span>에서 코멘트를 삽입합니다. 코멘트는 오른쪽에 표시되며 작성자의 이름과 날짜가 함께 나타납니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.img[alt]:541-51
 msgid "Comment box showing author name, date, and the comment text, displayed beside the document"
-msgstr "문서 옆에 작성자 이름, 날짜, 메모 내용을 표시하는 메모 상자"
+msgstr "문서 옆에 작성자 이름, 날짜, 코멘트 내용을 표시하는 코멘트 상자"
 
 #: html/cool-help.html%2Bdiv.div.div.p:542-5
 msgid "Click on the submenu (<span class=\"cool-annotation-menu icon-size\"></span>) icon to reply, move and delete comments."
-msgstr "메모에 답글을 달거나 메모를 이동·삭제하려면 하위 메뉴(<span class=\"cool-annotation-menu icon-size\"></span>) 아이콘을 클릭합니다."
+msgstr "코멘트에 답글을 달거나 코멘트를 이동·삭제하려면 하위 메뉴(<span class=\"cool-annotation-menu icon-size\"></span>) 아이콘을 클릭합니다."
 
 #: html/cool-help.html%2Bdiv.div.div.h4:545-5
 msgid "Spellchecking"
@@ -1476,11 +1476,11 @@ msgstr "셀의 유효성 검사를 제거하려면 대화 상자를 열고 <span
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:609-5
 msgid "<span class=\"def\">Comments:</span> In a spreadsheet you can insert one comment per cell. When you select <span class=\"ui\">Insert comment</span>, a popup appears that allows you to write the content for the comment. A red dot shows on the top right corner of the cell when it has a comment. Hover the mouse on the cell to display comments."
-msgstr "<span class=\"def\">메모:</span> 스프레드시트에서는 셀당 메모 하나를 삽입할 수 있습니다. <span class=\"ui\">메모 삽입</span>을 선택하면 메모 내용을 작성할 수 있는 팝업이 나타납니다. 메모가 있는 셀은 오른쪽 위 모서리에 빨간 점이 표시됩니다. 메모를 보려면 셀 위에 마우스를 올립니다."
+msgstr "<span class=\"def\">코멘트:</span> 스프레드시트에서는 셀당 코멘트 하나를 삽입할 수 있습니다. <span class=\"ui\">코멘트 삽입</span>을 선택하면 코멘트 내용을 작성할 수 있는 팝업이 나타납니다. 코멘트가 있는 셀은 오른쪽 위 모서리에 빨간 점이 표시됩니다. 코멘트를 보려면 셀 위에 마우스를 올립니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.div.img[alt]:610-52
 msgid "Spreadsheet cell with a comment popup showing the author, date, comment text, and Save/Cancel buttons"
-msgstr "작성자, 날짜, 메모 내용, 저장/취소 단추를 보여 주는 메모 팝업이 있는 스프레드시트 셀"
+msgstr "작성자, 날짜, 코멘트 내용, 저장/취소 단추를 보여 주는 코멘트 팝업이 있는 스프레드시트 셀"
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:613-5
 msgid "<span class=\"def\">Conditional formatting:</span> <span class=\"productname\">{productname}</span> adds symbols to each cell of a range based on cells conditions. Select the cell range and click <span class=\"ui\">Conditional</span> on the <span class=\"ui\">Home</span> tab. Select the symbol set to apply on the range."
@@ -1560,7 +1560,7 @@ msgstr "여러 사람이 변경한 내용은 서로 다른 색으로 표시됩�
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:658-5
 msgid "If the administrator turned it on, the changes are also shown in boxes on the right of the document, like comments, with icons to accept or reject them. You can also add a comment there."
-msgstr "관리자가 이 기능을 켠 경우에는 변경 내용이 메모처럼 문서 오른쪽의 상자에도 표시되며, 수락하거나 거부하는 아이콘이 함께 표시됩니다. 그곳에서 메모를 추가할 수도 있습니다."
+msgstr "관리자가 이 기능을 켠 경우에는 변경 내용이 코멘트처럼 문서 오른쪽의 상자에도 표시되며, 수락하거나 거부하는 아이콘이 함께 표시됩니다. 그곳에서 코멘트를 추가할 수도 있습니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.div.img[alt]:659-78
 msgid "Tracked change shown as a comment box beside the document with author name, date, and change description"
@@ -1572,7 +1572,7 @@ msgstr "기타 고급 기능"
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:663-5
 msgid "<span class=\"def\">Comments:</span> Comments are inserted in the text and displayed on the right side of the screen."
-msgstr "<span class=\"def\">메모:</span> 메모는 텍스트에 삽입되며 화면 오른쪽에 표시됩니다."
+msgstr "<span class=\"def\">코멘트:</span> 코멘트는 텍스트에 삽입되며 화면 오른쪽에 표시됩니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:664-5
 msgid "<span class=\"def\">Formatting marks:</span> Paragraph, page and unbreakable spaces are shown as marks to assist text alignment, editing and formatting."
@@ -1588,7 +1588,7 @@ msgstr "<span class=\"def\">가나다순 색인:</span> 기존 가나다순 색�
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:667-5
 msgid "<span class=\"def\">Page header and footer:</span> Headers and footers are available for the existing page style applied in the document at the cursor position."
-msgstr "<span class=\"def\">페이지 머리글 및 바닥글:</span> 커서 위치에서 문서에 적용된 기존 페이지 스타일에 머리글과 바닥글을 사용할 수 있습니다."
+msgstr "<span class=\"def\">페이지 머리글 및 꼬리말:</span> 커서 위치에서 문서에 적용된 기존 페이지 스타일에 머리글과 꼬리말을 사용할 수 있습니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:668-5
 msgid "<span class=\"def\">Footnotes and endnotes:</span> Footnotes and endnotes are supported."
@@ -1828,7 +1828,7 @@ msgstr "변경 내용은 수락하거나 거부할 수 있습니다. 변경 내�
 
 #: html/cool-help.html%2Bdiv.div.div.div.div.img[alt]:793-54
 msgid "Manage Changes dialog with a list of tracked changes showing action, author, date, and comment columns, and Accept, Reject, Accept All, Reject All buttons"
-msgstr "작업, 작성자, 날짜, 메모 열이 있는 변경 내용 목록과 수락, 거부, 모두 수락, 모두 거부 단추가 있는 변경 내용 관리 대화 상자"
+msgstr "작업, 작성자, 날짜, 코멘트 열이 있는 변경 내용 목록과 수락, 거부, 모두 수락, 모두 거부 단추가 있는 변경 내용 관리 대화 상자"
 
 #: html/cool-help.html%2Bdiv.div.div.div.h4:796-5
 msgid "How do I set the margins of the document?"

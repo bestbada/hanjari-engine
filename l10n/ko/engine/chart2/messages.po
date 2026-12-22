@@ -1,0 +1,455 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.libreoffice.org/enter_bug.cgi?product=LibreOffice&bug_status=UNCONFIRMED&component=UI\n"
+"POT-Creation-Date: 2025-11-18 17:38+0100\n"
+"PO-Revision-Date: 2025-05-30 10:50+0000\n"
+"Last-Translator: \"DaeHyun Sung(성대현, 成大鉉)\" <sungdh86@gmail.com>\n"
+"Language-Team: Korean <https://translations.documentfoundation.org/projects/libo_ui-master/chart2messages/ko/>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Accelerator-Marker: ~\n"
+"X-Generator: LibreOffice\n"
+"X-POOTLE-MTIME: 1559488541.000000\n"
+
+#. GB96x
+#: chart2/inc/strings.hrc:85
+msgctxt "STR_STATUS_OBJECT_MARKED"
+msgid "Selection: %OBJECTNAME"
+msgstr "선택: %OBJECTNAME"
+
+#. KkcWA
+#: chart2/inc/strings.hrc:143
+msgctxt "STR_TYPE_PIE"
+msgid "Of-Pie"
+msgstr "원형 대 원형/막대"
+
+#. DWGVf
+#: chart2/uiconfig/ui/chartcolorpalettepopup.ui:46
+msgctxt "chartcolorpalettepopup|colorfulwin"
+msgid "Colorful"
+msgstr "다채로운"
+
+#. xmAmH
+#: chart2/uiconfig/ui/chartcolorpalettepopup.ui:93
+msgctxt "chartcolorpalettepopup|monochromaticwin"
+msgid "Monochromatic"
+msgstr "단색"
+
+#. V7UUB
+#: chart2/uiconfig/ui/chartdatadialog.ui:172
+msgctxt "chartdatadialog|extended_tip|MoveLeftColumn"
+msgid "Switches the current column with its neighbor at the left."
+msgstr "현재 열을 왼쪽에 있는 열과 바꿉니다."
+
+#. DnZTt
+#: chart2/uiconfig/ui/chartdatadialog.ui:206
+msgctxt "chartdatadialog|extended_tip|MoveUpRow"
+msgid "Switches the current row with its neighbor above."
+msgstr "현재 행을 위에 있는 행과 바꿉니다."
+
+#. rRJDK
+#: chart2/uiconfig/ui/chartdatadialog.ui:357
+msgctxt "chartdatadialog|extended_tip|ChartDataDialog"
+msgid "Opens the Data Table dialog where you can edit the chart data."
+msgstr "차트 데이터를 편집할 수 있는 데이터 표 대화 상자를 엽니다."
+
+#. EEEgE
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:107
+msgctxt "dlg_DataLabel|CB_VALUE_AS_NUMBER"
+msgid "Value as _number"
+msgstr "값을 숫자로 표시(_N)"
+
+#. 7zFS6
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:126
+msgctxt "dlg_DataLabel|CB_VALUE_AS_PERCENTAGE"
+msgid "Value as _percentage"
+msgstr "값을 백분율로 표시(_P)"
+
+#. h3skj
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:145
+msgctxt "dlg_DataLabel|CB_CATEGORY"
+msgid "_Category"
+msgstr "범주(_C)"
+
+#. u5FBJ
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:164
+msgctxt "dlg_DataLabel|CB_SYMBOL"
+msgid "_Legend key"
+msgstr "범례 기호(_L)"
+
+#. DhnMn
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:259
+msgctxt "dlg_DataLabel|CB_DATA_SERIES_NAME"
+msgid "_Series name"
+msgstr "계열 이름(_S)"
+
+#. 8bEui
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:267
+msgctxt "dlg_DataLabel|extended_tip|CB_DATA_SERIES_NAME"
+msgid "Shows the data series name in the label."
+msgstr "레이블에 데이터 계열 이름을 표시합니다."
+
+#. oEFpN
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:406
+msgctxt "dlg_DataLabel|label1"
+msgid "Attribute Options"
+msgstr "특성 옵션"
+
+#. NpD8D
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:587
+msgctxt "dlg_DataLabel|CB_CUSTOM_LEADER_LINES"
+msgid "_Connect displaced data labels to data points"
+msgstr "위치를 옮긴 데이터 레이블을 데이터 요소에 연결(_C)"
+
+#. MJdmK
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:595
+msgctxt "dlg_DataLabel|extended_tip|CB_CUSTOM_LEADER_LINES"
+msgid "Draws a line connecting the data labels to the data points"
+msgstr "데이터 레이블을 데이터 요소에 연결하는 선을 그립니다"
+
+#. UKVF9
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:611
+msgctxt "dlg_DataLabel|label3"
+msgid "Leader Lines"
+msgstr "지시선"
+
+#. XbRRD
+#: chart2/uiconfig/ui/dlg_InsertDataTable.ui:8
+msgctxt "dlg_InsertDataTable|dlg_InsertDataTable"
+msgid "Data Table"
+msgstr "데이터 표"
+
+#. SBrCL
+#: chart2/uiconfig/ui/dlg_InsertDataTable.ui:85
+msgctxt "dlg_InsertDataTable|horizontalBorderCB"
+msgid "Show data table"
+msgstr "데이터 표 표시"
+
+#. y4rFB
+#: chart2/uiconfig/ui/dlg_InsertDataTable.ui:119
+msgctxt "dlg_InsertDataTable|horizontalBorderCB"
+msgid "Show horizontal border"
+msgstr "가로 테두리 표시"
+
+#. GstZR
+#: chart2/uiconfig/ui/dlg_InsertDataTable.ui:135
+msgctxt "dlg_InsertDataTable|verticalBorderCB"
+msgid "Show vertical border"
+msgstr "세로 테두리 표시"
+
+#. KAzDB
+#: chart2/uiconfig/ui/dlg_InsertDataTable.ui:151
+msgctxt "dlg_InsertDataTable|outlineCB"
+msgid "Show outline"
+msgstr "윤곽선 표시"
+
+#. JpXPi
+#: chart2/uiconfig/ui/dlg_InsertDataTable.ui:187
+msgctxt "dlg_InsertDataTable|dataTablePropertiesLabel"
+msgid "Data Table Properties"
+msgstr "데이터 표 속성"
+
+#. NMcqp
+#: chart2/uiconfig/ui/sidebarcolors.ui:29
+msgctxt "sidebarcellappearance|bordertype|tooltip_text"
+msgid "Allow to select a color palette to apply to current chart data series."
+msgstr "현재 차트 데이터 계열에 적용할 색 팔레트를 선택할 수 있습니다."
+
+#. FXK8B
+#: chart2/uiconfig/ui/sidebarcolors.ui:41
+msgctxt "sidebarcellappearance|cellbordertype-atkobject"
+msgid "Border Style"
+msgstr "테두리 스타일"
+
+#. dB6pP
+#: chart2/uiconfig/ui/sidebarelements.ui:121
+msgctxt "sidebarelements|checkbutton_legend"
+msgid "Show legend"
+msgstr "범례 표시"
+
+#. WxtCZ
+#: chart2/uiconfig/ui/sidebarelements.ui:154
+msgctxt "sidebarelements|checkbutton_no_overlay"
+msgid "Show the legend without overlapping the chart"
+msgstr "차트와 겹치지 않게 범례 표시"
+
+#. mZfrk
+#: chart2/uiconfig/ui/sidebartype.ui:80
+msgctxt "sidebartype|3dlook"
+msgid "_3D Look"
+msgstr "3D 모양(_3)"
+
+#. mjrkY
+#: chart2/uiconfig/ui/sidebartype.ui:96
+msgctxt "sidebartype|3dscheme"
+msgid "Simple"
+msgstr "단순"
+
+#. EB58Z
+#: chart2/uiconfig/ui/sidebartype.ui:190
+msgctxt "sidebartype|linetype"
+msgid "Smooth"
+msgstr "부드럽게"
+
+#. 6cgoa
+#: chart2/uiconfig/ui/sidebartype.ui:257
+msgctxt "sidebartype|compositesizeft"
+msgid "_Number of lines"
+msgstr "선 개수(_N)"
+
+#. iDSaa
+#: chart2/uiconfig/ui/sidebartype.ui:348
+msgctxt "sidebartype|deep"
+msgid "Deep"
+msgstr "깊게"
+
+#. ThgqD
+#: chart2/uiconfig/ui/steppedlinesdlg.ui:157
+msgctxt "steppedlinesdlg|extended_tip|step_center_x_rb"
+msgid "Start with horizontal line, step up vertically in the middle of the X values and end with horizontal line."
+msgstr "가로선으로 시작해 X 값의 중간에서 수직으로 올라간 다음 가로선으로 끝납니다."
+
+#. VmiBH
+#: chart2/uiconfig/ui/steppedlinesdlg.ui:177
+msgctxt "steppedlinesdlg|extended_tip|step_end_rb"
+msgid "Start to step up vertically and end with horizontal line."
+msgstr "수직으로 올라가며 시작하고 가로선으로 끝납니다."
+
+#. cAvJJ
+#: chart2/uiconfig/ui/tp_3D_SceneIllumination.ui:279
+msgctxt "tp_3D_SceneIllumination|BTN_LIGHTSOURCE_COLOR|tooltip_text"
+msgid "Select a color using the Pick a Color dialog"
+msgstr "색 선택 대화 상자에서 색 선택"
+
+#. D3Udo
+#: chart2/uiconfig/ui/tp_3D_SceneIllumination.ui:283
+msgctxt "tp_3D_SceneIllumination|extended_tip|BTN_LIGHTSOURCE_COLOR"
+msgid "Select a color using the Pick a Color dialog."
+msgstr "색 선택 대화 상자에서 색을 선택합니다."
+
+#. mgXyK
+#: chart2/uiconfig/ui/tp_3D_SceneIllumination.ui:306
+msgctxt "tp_3D_SceneIllumination|FT_LIGHTSOURCE"
+msgid "_Light Source"
+msgstr "광원(_L)"
+
+#. GcwLA
+#: chart2/uiconfig/ui/tp_3D_SceneIllumination.ui:363
+msgctxt "tp_3D_SceneIllumination|BTN_AMBIENT_COLOR|tooltip_text"
+msgid "Select a color using the Pick a Color dialog"
+msgstr "색 선택 대화 상자에서 색 선택"
+
+#. YbFV8
+#: chart2/uiconfig/ui/tp_3D_SceneIllumination.ui:367
+msgctxt "tp_3D_SceneIllumination|extended_tip|BTN_AMBIENT_COLOR"
+msgid "Select a color using the Pick a color dialog."
+msgstr "색 선택 대화 상자에서 색을 선택합니다."
+
+#. LFMGL
+#: chart2/uiconfig/ui/tp_3D_SceneIllumination.ui:383
+msgctxt "tp_3D_SceneIllumination|FT_AMBIENTLIGHT"
+msgid "_Ambient Light"
+msgstr "주변광(_A)"
+
+#. FaKJZ
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:186
+msgctxt "tp_AxisPositions|extended_tip|RB_ON"
+msgid "Specifies that the axis is positioned on the first/last tickmarks. This makes the data points visual representation begin/end at the value axis."
+msgstr "축이 첫 번째/마지막 눈금 표시에 놓이도록 지정합니다. 이렇게 하면 데이터 요소의 시각적 표현이 값 축에서 시작/끝납니다."
+
+#. BSx2x
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:206
+msgctxt "tp_AxisPositions|extended_tip|RB_BETWEEN"
+msgid "Specifies that the axis is positioned between the tickmarks. This makes the data points visual representation begin/end at a distance from the value axis."
+msgstr "축이 눈금 표시 사이에 놓이도록 지정합니다. 이렇게 하면 데이터 요소의 시각적 표현이 값 축에서 떨어진 위치에서 시작/끝납니다."
+
+#. ExBDm
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:221
+msgctxt "tp_AxisPositions|TXT_POSITION"
+msgid "Position Axis"
+msgstr "축 위치"
+
+#. x3adg
+#: chart2/uiconfig/ui/tp_ChartColorPalette.ui:65
+msgctxt "tp_ChartColorPalette|colorfulwin"
+msgid "Colorful"
+msgstr "다채로운"
+
+#. 8QjnP
+#: chart2/uiconfig/ui/tp_ChartColorPalette.ui:117
+msgctxt "tp_ChartColorPalette|monochromaticwin"
+msgid "Monochromatic"
+msgstr "단색"
+
+#. P6EEx
+#: chart2/uiconfig/ui/tp_ChartType.ui:463
+msgctxt "tp_ChartType|compositesizeft"
+msgid "_Size of composite wedge"
+msgstr "복합 조각 크기(_S)"
+
+#. RtkuK
+#: chart2/uiconfig/ui/tp_ChartType.ui:483
+msgctxt "tp_ChartType|extended_tip|compositesize"
+msgid "Set the number of entries in the composite wedge."
+msgstr "복합 조각의 항목 수를 설정합니다."
+
+#. UGk4x
+#: chart2/uiconfig/ui/tp_DataLabel.ui:39
+msgctxt "tp_DataLabel|CB_VALUE_AS_NUMBER"
+msgid "Value as _number"
+msgstr "값을 숫자로 표시(_N)"
+
+#. QFsau
+#: chart2/uiconfig/ui/tp_DataLabel.ui:58
+msgctxt "tp_DataLabel|CB_VALUE_AS_PERCENTAGE"
+msgid "Value as _percentage"
+msgstr "값을 백분율로 표시(_P)"
+
+#. k4iPb
+#: chart2/uiconfig/ui/tp_DataLabel.ui:77
+msgctxt "tp_DataLabel|CB_CATEGORY"
+msgid "_Category"
+msgstr "범주(_C)"
+
+#. Y6NXz
+#: chart2/uiconfig/ui/tp_DataLabel.ui:96
+msgctxt "tp_DataLabel|CB_SYMBOL"
+msgid "_Legend key"
+msgstr "범례 기호(_L)"
+
+#. hxBUr
+#: chart2/uiconfig/ui/tp_DataLabel.ui:191
+msgctxt "tp_DataLabel|CB_DATA_SERIES_NAME"
+msgid "_Series name"
+msgstr "계열 이름(_S)"
+
+#. 3tWYv
+#: chart2/uiconfig/ui/tp_DataLabel.ui:199
+msgctxt "tp_DataLabel|extended_tip|CB_DATA_SERIES_NAME"
+msgid "Shows the data series name in the label."
+msgstr "레이블에 데이터 계열 이름을 표시합니다."
+
+#. mFEKm
+#: chart2/uiconfig/ui/tp_DataLabel.ui:338
+msgctxt "tp_DataLabel|label1"
+msgid "Attribute Options"
+msgstr "특성 옵션"
+
+#. wBzcx
+#: chart2/uiconfig/ui/tp_DataLabel.ui:519
+msgctxt "tp_DataLabel|CB_CUSTOM_LEADER_LINES"
+msgid "_Connect displaced data labels to data points"
+msgstr "위치를 옮긴 데이터 레이블을 데이터 요소에 연결(_C)"
+
+#. BXobT
+#: chart2/uiconfig/ui/tp_DataLabel.ui:527
+msgctxt "tp_DataLabel|extended_tip|CB_CUSTOM_LEADER_LINES"
+msgid "Draws a line connecting the data labels to the data points"
+msgstr "데이터 레이블을 데이터 요소에 연결하는 선을 그립니다"
+
+#. MBFBB
+#: chart2/uiconfig/ui/tp_DataLabel.ui:543
+msgctxt "tp_DataLabel|label3"
+msgid "Leader Lines"
+msgstr "지시선"
+
+#. k2s9H
+#: chart2/uiconfig/ui/tp_DataPointOption.ui:45
+msgctxt "tp_DataPointOption|extended_tip|CB_LEGEND_ENTRY_HIDDEN"
+msgid "Do not show legend entry for the selected data series or data point."
+msgstr "선택한 데이터 계열이나 데이터 요소의 범례 항목을 표시하지 않습니다."
+
+#. JGgFh
+#: chart2/uiconfig/ui/tp_DataTable.ui:33
+msgctxt "tp_DataTable|horizontalBorderCB"
+msgid "Show horizontal border"
+msgstr "가로 테두리 표시"
+
+#. EzGM5
+#: chart2/uiconfig/ui/tp_DataTable.ui:49
+msgctxt "tp_DataTable|verticalBorderCB"
+msgid "Show vertical border"
+msgstr "세로 테두리 표시"
+
+#. fybMv
+#: chart2/uiconfig/ui/tp_DataTable.ui:101
+msgctxt "tp_axisLabel|textflowL"
+msgid "Data Table Properties"
+msgstr "데이터 표 속성"
+
+#. VsH8A
+#: chart2/uiconfig/ui/tp_LegendPosition.ui:203
+msgctxt "tp_LegendPosition|CB_NO_OVERLAY"
+msgid "Show the legend without overlapping the chart"
+msgstr "차트와 겹치지 않게 범례 표시"
+
+#. yi8AX
+#: chart2/uiconfig/ui/tp_LegendPosition.ui:211
+msgctxt "tp_LegendPosition|extended_tip|CB_NO_OVERLAY"
+msgid "Specifies whether the legend should overlap the chart."
+msgstr "범례를 차트와 겹쳐 표시할지 지정합니다."
+
+#. DwrAu
+#: chart2/uiconfig/ui/tp_Scale.ui:281
+msgctxt "tp_Scale|DATE-RESOLUTION"
+msgid "Days"
+msgstr "일"
+
+#. NL9uN
+#: chart2/uiconfig/ui/tp_Scale.ui:282
+msgctxt "tp_Scale|DATE-RESOLUTION"
+msgid "Months"
+msgstr "월"
+
+#. BfyLg
+#: chart2/uiconfig/ui/tp_Scale.ui:283
+msgctxt "tp_Scale|DATE-RESOLUTION"
+msgid "Years"
+msgstr "년"
+
+#. GFmDA
+#: chart2/uiconfig/ui/tp_SeriesToAxis.ui:417
+msgctxt "tp_SeriesToAxis|extended_tip|CB_LEGEND_ENTRY_HIDDEN"
+msgid "Do not show legend entry for the selected data series or data point."
+msgstr "선택한 데이터 계열이나 데이터 요소의 범례 항목을 표시하지 않습니다."
+
+#. QLnAh
+#: chart2/uiconfig/ui/tp_Trendline.ui:317
+msgctxt "tp_Trendline|label10"
+msgid "_Type"
+msgstr "유형(_T)"
+
+#. P6TjC
+#: chart2/uiconfig/ui/tp_Trendline.ui:322
+msgctxt "tp_Trendline|extended_tip|label10"
+msgid "How the trend line is calculated."
+msgstr "추세선을 계산하는 방법입니다."
+
+#. GWKEC
+#: chart2/uiconfig/ui/tp_Trendline.ui:336
+msgctxt "tp_Trendline|liststore_moving_type"
+msgid "Prior"
+msgstr "이전"
+
+#. ZxUZe
+#: chart2/uiconfig/ui/tp_Trendline.ui:337
+msgctxt "tp_Trendline|liststore_moving_type"
+msgid "Central"
+msgstr "중앙"
+
+#. 4CBxe
+#: chart2/uiconfig/ui/tp_Trendline.ui:338
+msgctxt "tp_Trendline|liststore_moving_type"
+msgid "Averaged Abscissa"
+msgstr "평균 가로 좌표"
+
+#. a6qBM
+#: chart2/uiconfig/ui/tp_axisLabel.ui:113
+msgctxt "tp_axisLabel|extended_tip|even"
+msgid "Stagger numbers on the axis, odd numbers lower than even numbers."
+msgstr "축의 숫자를 엇갈리게 배치합니다. 홀수 번째 숫자는 짝수 번째 숫자보다 아래에 놓입니다."
