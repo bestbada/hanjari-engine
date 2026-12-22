@@ -1,0 +1,285 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 6eb5972..321cc35 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -31,6 +31,7 @@ import android.os.Build;
+ import android.os.Bundle;
+ import android.os.Environment;
+ import android.os.Handler;
++import android.os.SystemClock;
+ import android.preference.PreferenceManager;
+ import android.print.PrintAttributes;
+ import android.print.PrintDocumentAdapter;
+@@ -71,6 +72,8 @@ import java.nio.ByteBuffer;
+ import java.nio.channels.Channels;
+ import java.nio.channels.FileChannel;
+ import java.nio.channels.ReadableByteChannel;
++import java.nio.file.Files;
++import java.nio.file.StandardCopyOption;
+ import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.List;
+@@ -122,6 +125,16 @@ public class LOActivity extends AppCompatActivity {
+ 
+     private File mTempFile = null;
+ 
++    // 한자리: 저장하지 않고 닫을 때 묻는다. 엔진의 자동 저장도 원본에 쓰므로, "저장 안 함"은 아래 사본으로 되돌린다
++    /** The content the user last opened or saved, or null when there is no copy to go back to. */
++    private volatile File mUserSavedFile = null;
++    /** An autosave wrote content to the document that the user has not saved. */
++    private volatile boolean mAutosavedOver = false;
++    /** uptimeMillis() of a save the user asked for that has not finished, or 0. */
++    private volatile long mUserSaveAsked = 0;
++    private volatile boolean mCloseAfterSave = false;
++    private volatile boolean mDiscarding = false;
++
+     /// The actual file path of the document, when the app can write it directly.
+     private volatile File mResolvedFile = null;
+ 
+@@ -407,7 +420,16 @@ public class LOActivity extends AppCompatActivity {
+                     return;
+                 }
+ 
+-                closeDocumentAndFinish();
++                if (mWebView == null) {
++                    closeDocumentAndFinish();
++                    return;
++                }
++                mWebView.evaluateJavascript("!!(window.app && app.map && app.map.hasUnsavedChanges())", unsaved -> {
++                    if ("true".equals(unsaved))
++                        askToSaveAndClose();
++                    else
++                        closeDocumentAndFinish();
++                });
+             }
+         });
+ 
+@@ -1017,6 +1039,7 @@ public class LOActivity extends AppCompatActivity {
+                         }
+ 
+                         Log.i(TAG, "Success copying " + bytes + " bytes from " + uri + " to " + mTempFile);
++                        keepUserSaved();
+                         result = true;
+                     } finally {
+                         if (inputStream != null)
+@@ -1045,6 +1068,81 @@ public class LOActivity extends AppCompatActivity {
+         return copyThread.result;
+     }
+ 
++    /** Remember the temp file as the content the user wants to keep. */
++    private void keepUserSaved() {
++        final File old = mUserSavedFile;
++        File copy = null;
++        try {
++            copy = File.createTempFile("saved", null, getCacheDir());
++            Files.copy(mTempFile.toPath(), copy.toPath(), StandardCopyOption.REPLACE_EXISTING);
++            mUserSavedFile = copy;
++        } catch (Exception e) {
++            Log.e(TAG, "keepUserSaved: " + e.getMessage());
++            // An older copy would throw away what the user saved since.
++            mUserSavedFile = null;
++            if (copy != null)
++                copy.delete();
++        }
++        mAutosavedOver = false;
++        if (old != null)
++            old.delete();
++    }
++
++    private void askToSaveAndClose() {
++        if (!documentLoaded || isFinishing())
++            return;
++        if (mUserSavedFile == null) { // 되돌릴 사본이 없으면 예전처럼 저장하고 닫는다
++            closeDocumentAndFinish();
++            return;
++        }
++        new AlertDialog.Builder(this)
++                .setMessage(R.string.ask_save_before_close)
++                .setPositiveButton(R.string.save_and_close, (dialog, which) -> {
++                    // Closes when the save is done, so a failed save leaves the document open.
++                    mUserSaveAsked = SystemClock.uptimeMillis();
++                    mCloseAfterSave = true;
++                    postMobileMessageNative(mDocumentId, "save dontTerminateEdit=0 dontSaveIfUnmodified=0");
++                })
++                .setNegativeButton(R.string.close_without_saving, (dialog, which) -> {
++                    mDiscarding = true;
++                    closeDocumentThen(() -> {
++                        if (mAutosavedOver && mUserSavedFile != null) {
++                            mTempFile = mUserSavedFile;
++                            copyTempBackToIntent();
++                        }
++                        finishAndRemoveTask();
++                    });
++                })
++                .setNeutralButton(android.R.string.cancel, null)
++                .show();
++    }
++
++    /** The engine wrote the temp file. */
++    private void documentSaved(String result) {
++        if (mDiscarding)
++            return;
++        copyTempBackToIntent();
++
++        final long asked = mUserSaveAsked;
++        if (asked == 0) {
++            mAutosavedOver = true;
++            return;
++        }
++        keepUserSaved();
++        // An autosave that was already running may finish first. It is not the save that was asked for.
++        long duration = 0;
++        try {
++            duration = new JSONObject(result).optLong("saveDurationMics") / 1000;
++        } catch (JSONException e) {
++            Log.w(TAG, "SAVE without a duration: " + e.getMessage());
++        }
++        if (SystemClock.uptimeMillis() - duration < asked)
++            return;
++        mUserSaveAsked = 0;
++        if (mCloseAfterSave)
++            runOnUiThread(this::closeDocumentAndFinish);
++    }
++
+     /** Check that we have created a temp file, and if yes, copy it back to the content: URI. */
+     private void copyTempBackToIntent() {
+         if (!isDocEditable || mTempFile == null || getIntent().getData() == null || !getIntent().getData().getScheme().equals(ContentResolver.SCHEME_CONTENT))
+@@ -1204,6 +1302,8 @@ public class LOActivity extends AppCompatActivity {
+ 
+         // The copies of the files the document links to go with it.
+         linkedFilesExecutor.execute(this::removeLinkedFileCopies);
++        if (mUserSavedFile != null)
++            mUserSavedFile.delete();
+         linkedFilesExecutor.execute(mFilePicker::removeCopies);
+ 
+         mProgressDialog.dismiss();
+@@ -1386,6 +1486,7 @@ public class LOActivity extends AppCompatActivity {
+                     if (requestCopy == true) {
+                         assert (_tempFile != null);
+                         mTempFile = _tempFile;
++                        keepUserSaved();
+                         getIntent().setData(intent.getData());
+                         mResolvedFile = null;
+                         /** add the document to recents */
+@@ -1988,6 +2089,13 @@ public class LOActivity extends AppCompatActivity {
+                 mDocumentId = connectDocument(mDocumentId);
+                 mWebViewClient.setDocumentId(mDocumentId);
+                 return false;
++            case "save": // 화면의 저장 단추나 Ctrl+S. 자동 저장은 여기로 오지 않는다
++                mUserSaveAsked = SystemClock.uptimeMillis();
++                mCloseAfterSave = false;
++                return true;
++            case "ASKCLOSE":
++                runOnUiThread(this::askToSaveAndClose);
++                return false;
+             case "BYE":
+                 closeDocumentAndFinish();
+                 return false;
+@@ -2003,7 +2111,7 @@ public class LOActivity extends AppCompatActivity {
+                 });
+                 return false;
+             case "SAVE":
+-                copyTempBackToIntent();
++                documentSaved(messageAndParam[1]);
+                 sendBroadcast(messageAndParam[0], messageAndParam[1]);
+                 return false;
+             case "downloadas":
+diff --git a/android/lib/src/main/res/values-ko/strings.xml b/android/lib/src/main/res/values-ko/strings.xml
+index 5570777..a9d5013 100644
+--- a/android/lib/src/main/res/values-ko/strings.xml
++++ b/android/lib/src/main/res/values-ko/strings.xml
+@@ -20,4 +20,7 @@
+     <string name="use_odf">ODF 형식 사용하기</string>
+     <string name="ask_for_convert_odf">파일 형식 확정하기</string>
+     <string name="convert_odf_message">이 문서에는 현재 선택한 \"텍스트\" 파일 형식으로 저장할 수 없는 서식 또는 콘텐츠가 포함되어 있을 수 있습니다.</string>
++    <string name="ask_save_before_close">바꾼 내용을 저장할까요?</string>
++    <string name="save_and_close">저장</string>
++    <string name="close_without_saving">저장 안 함</string>
+ </resources>
+diff --git a/android/lib/src/main/res/values/strings.xml b/android/lib/src/main/res/values/strings.xml
+index 30b4741..bfc0d5d 100644
+--- a/android/lib/src/main/res/values/strings.xml
++++ b/android/lib/src/main/res/values/strings.xml
+@@ -34,4 +34,7 @@
+     <string name="use_odf">Use ODF Format</string>
+     <string name="ask_for_convert_odf">Confirm File Format</string>
+     <string name="convert_odf_message">This document may contain formatting or content that cannot be saved in the currently selected file format \"Text\".</string>
++    <string name="ask_save_before_close">Save changes before closing?</string>
++    <string name="save_and_close">Save</string>
++    <string name="close_without_saving">Don\'t save</string>
+ </resources>
+diff --git a/browser/src/app/iface/Map.Interface.ts b/browser/src/app/iface/Map.Interface.ts
+index 0677644..4d729dd 100644
+--- a/browser/src/app/iface/Map.Interface.ts
++++ b/browser/src/app/iface/Map.Interface.ts
+@@ -266,6 +266,7 @@ interface MapInterface extends Evented {
+ 		extendedData?: string,
+ 	): void;
+ 	_everModified: boolean;
++	hasUnsavedChanges(): boolean;
+ 	_isDraft: boolean;
+ 	documentFormat?: string;
+ 	_isRecoveredDraft: boolean;
+diff --git a/browser/src/control/Toolbar.js b/browser/src/control/Toolbar.js
+index 7c3b917..b4ce815 100644
+--- a/browser/src/control/Toolbar.js
++++ b/browser/src/control/Toolbar.js
+@@ -322,6 +322,7 @@ window.L.Map.include({
+ 		}
+ 
+ 		this.fire('updatemodificationindicator', { status: 'SAVING' });
++		this._unsavedByUser = false;
+ 
+ 		// Every save sent from here was asked for by the user or the integration. A save
+ 		// the server starts on its own does not pass through this function.
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+index 3163c1e..8b0f3bc 100644
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -70,6 +70,12 @@ class Dispatcher {
+ 		};
+ 
+ 		this.actionsMap['closeapp'] = () => {
++			// 한자리: 앱이 저장할지 묻고 닫는다. 취소할 수 있으므로 문서 화면을 그대로 둔다
++			if (window.ThisIsTheAndroidApp && app.map.hasUnsavedChanges()) {
++				window.postMobileMessage('ASKCLOSE');
++				return;
++			}
++
+ 			const postUICloseToIntegrator = () => {
+ 				app.map.fire('postMessage', {
+ 					msgId: 'UI_Close',
+diff --git a/browser/src/map/Map.js b/browser/src/map/Map.js
+index 44fe905..d9e13db 100644
+--- a/browser/src/map/Map.js
++++ b/browser/src/map/Map.js
+@@ -273,6 +273,8 @@ window.L.Map = window.L.Evented.extend({
+ 			if (e.commandName === '.uno:ModifiedStatus') {
+ 				app.file.modified = (e.state === 'true');
+ 				this._everModified = this._everModified || app.file.modified;
++				if (app.file.modified)
++					this._unsavedByUser = true;
+ 
+ 				// Fire an event to let the client know whether the document needs saving or not.
+ 				this.fire('postMessage', {msgId: 'Doc_ModifiedStatus', args: { Modified: e.state === 'true' }});
+@@ -284,6 +286,8 @@ window.L.Map = window.L.Evented.extend({
+ 		}, this);
+ 
+ 		this.on('commandresult', function(e) {
++			if (e.commandName === '.uno:Save' && !e.success)
++				this._unsavedByUser = true;
+ 			if (e.commandName === '.uno:Save' && this.saveState) {
+ 				if (e.success)
+ 					this.saveState.showSavedStatus();
+@@ -922,6 +926,11 @@ window.L.Map = window.L.Evented.extend({
+ 	// bar or directly in the cell. app.file.textCursor.visible mirrors the
+ 	// core's cursorvisible: message, which is set for both; the formula-bar
+ 	// checks catch a focused-but-not-yet-typed-into formula bar as well.
++	// 한자리: 닫을 때 물을지. app.file.modified는 자동 저장으로도 꺼지므로 따로 적는다
++	hasUnsavedChanges: function () {
++		return !!this._unsavedByUser || (!!this._docLayer && app.isEditingCell());
++	},
++
+ 	acceptPendingCellEdit: function () {
+ 		if (
+ 			this.getDocType() === 'spreadsheet' &&
