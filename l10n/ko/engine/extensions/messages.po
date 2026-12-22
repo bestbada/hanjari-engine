@@ -481,3 +481,21 @@ msgstr "문자처럼"
 msgctxt "RID_STR_ANCHOR_TYPE"
 msgid "Anchor"
 msgstr "고정 위치"
+
+#. sUzBS
+#: extensions/inc/stringarrays.hrc:68
+msgctxt "RID_RSC_ENUM_BUTTONTYPE"
+msgid "Reset form"
+msgstr "양식 초기화"
+
+#. idGKb
+#: extensions/inc/strings.hrc:153
+msgctxt "RID_STR_EVT_RESETTED"
+msgid "After resetting"
+msgstr "초기화 후에"
+
+#. QfBws
+#: extensions/inc/strings.hrc:154
+msgctxt "RID_STR_EVT_APPROVERESETTED"
+msgid "Prior to reset"
+msgstr "초기화 전에"

@@ -200,3 +200,9 @@ msgstr "초기화(_R)"
 msgctxt "conditionwin|ToolBoxItem5"
 msgid "Font Color"
 msgstr "글꼴 색"
+
+#. 3ranM
+#: reportdesign/inc/strings.hrc:37
+msgctxt "RID_STR_RESETPAGENUMBER"
+msgid "Reset page number"
+msgstr "페이지 번호 초기화"

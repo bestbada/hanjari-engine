@@ -1909,7 +1909,7 @@ msgstr "%MOD1을 누른 채 마우스 휠을 돌리면 확대/축소 비율이 �
 #: cui/inc/tipoftheday.hrc:102
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "%PRODUCTNAME has great extensions to increase your productivity—check them out."
-msgstr "%PRODUCTNAME에는 생산성을 높여 주는 훌륭한 확장이 있습니다. 확인해 보십시오."
+msgstr "%PRODUCTNAME에는 생산성을 높여 주는 훌륭한 확장 기능이 있습니다. 확인해 보십시오."
 
 #. DyoMt
 #: cui/inc/tipoftheday.hrc:103
@@ -2230,7 +2230,7 @@ msgstr "Writer에 수식 개체를 빠르게 넣고 싶으십니까? 수식을 �
 #: cui/inc/tipoftheday.hrc:157
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "With %PRODUCTNAME it is very easy to install a new dictionary: they are supplied as extensions."
-msgstr "%PRODUCTNAME에서는 새 사전을 아주 쉽게 설치할 수 있습니다. 사전은 확장으로 제공됩니다."
+msgstr "%PRODUCTNAME에서는 새 사전을 아주 쉽게 설치할 수 있습니다. 사전은 확장 기능으로 제공됩니다."
 
 #. 7kaMQ
 #: cui/inc/tipoftheday.hrc:158
@@ -11846,3 +11846,39 @@ msgstr "모두 제거(_A)"
 msgctxt "paraindentspacing|labelFT_LINEDIST"
 msgid "of"
 msgstr "값"
+
+#. JgGvm
+#: cui/inc/strings.hrc:53
+msgctxt "RID_SVXSTR_CONFIRM_RESTORE_DEFAULT"
+msgid "This will delete all changes previously made to this toolbar. Do you really want to reset the toolbar?"
+msgstr "이전에 이 도구 모음에서 변경한 내용이 모두 삭제됩니다. 도구 모음을 초기화하시겠습니까?"
+
+#. 4s9MJ
+#: cui/inc/strings.hrc:54
+msgctxt "RID_SVXSTR_CONFIRM_RESTORE_DEFAULT_MENU"
+msgid "This will delete all changes previously made to this context menu. Do you really want to reset?"
+msgstr "이전에 이 보조 메뉴에서 변경한 내용이 모두 삭제됩니다. 초기화하시겠습니까?"
+
+#. bdBH4
+#: cui/inc/strings.hrc:148
+msgctxt "RID_SVXSTR_EVENT_RESETTED"
+msgid "After resetting"
+msgstr "초기화 후"
+
+#. eVsFk
+#: cui/inc/strings.hrc:149
+msgctxt "RID_SVXSTR_EVENT_APPROVERESETTED"
+msgid "Prior to reset"
+msgstr "초기화 전"
+
+#. 4phf2
+#: cui/uiconfig/ui/numberingpositionpage.ui:502
+msgctxt "numberingpositionpage|extended_tip|standard"
+msgid "Resets the indent and the spacing values to the default values."
+msgstr "들여쓰기 및 간격 값을 기본값으로 초기화합니다."
+
+#. dUASA
+#: cui/uiconfig/ui/smarttagoptionspage.ui:173
+msgctxt "smarttagoptionspage|extended_tip|SmartTagOptionsPage"
+msgid "When you have installed at least one Smart Tag extension, you see the Smart Tags page."
+msgstr "최소한 하나의 스마트 태그 확장 기능을 설치해야 스마트 태그 페이지를 볼 수 있습니다."

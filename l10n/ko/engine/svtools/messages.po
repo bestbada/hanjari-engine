@@ -1676,3 +1676,9 @@ msgstr "약간 굵은 기울임꼴"
 msgctxt "stock"
 msgid "_Reset"
 msgstr "초기화(_R)"
+
+#. T7Cuz
+#: svtools/uiconfig/ui/restartdialog.ui:192
+msgctxt "restartdialog|reason_extension_install"
+msgid "For the extension to work properly, %PRODUCTNAME must be restarted."
+msgstr "확장 기능이 제대로 작동하려면, %PRODUCTNAME를 다시 시작해야 합니다."

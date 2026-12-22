@@ -283,3 +283,15 @@ msgstr "아니요(_N)"
 msgctxt "stock"
 msgid "_Reset"
 msgstr "초기화(_R)"
+
+#. HoGJx
+#: wizards/com/sun/star/wizards/common/strings.hrc:53
+msgctxt "RID_COMMON_START_21"
+msgid ""
+"The wizard could not be run, because important files were not found.\n"
+"Under 'Tools - Options - %PRODUCTNAME - Paths' click the 'Default' button to reset the paths to the original default settings.\n"
+"Then run the wizard again."
+msgstr ""
+"중요한 파일을 찾을 수 없어 마법사를 실행할 수 없습니다.\n"
+"[도구] - [기본 설정] - [%PRODUCTNAME] - [경로] 에서 [기본값] 버튼을 클릭하여 경로를 원래 기본 설정으로 초기화하십시오.\n"
+"그런 다음 마법사를 다시 실행하십시오."

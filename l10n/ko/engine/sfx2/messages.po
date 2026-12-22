@@ -734,31 +734,31 @@ msgstr "최근에 사용한 문자 없음"
 #: include/sfx2/strings.hrc:371
 msgctxt "STR_ACTION_RESET_ALL_DEFAULT_TEMPLATES"
 msgid "Reset All De~fault Templates"
-msgstr "모든 기본 템플릿 원래대로(~F)"
+msgstr "모든 기본 템플릿 초기화(~F)"
 
 #. GWuDE
 #: include/sfx2/strings.hrc:372
 msgctxt "STR_ACTION_RESET_WRITER_TEMPLATE"
 msgid "Reset De~fault Text Document"
-msgstr "기본 텍스트 문서 원래대로(~F)"
+msgstr "기본 텍스트 문서 초기화(~F)"
 
 #. j5eV8
 #: include/sfx2/strings.hrc:373
 msgctxt "STR_ACTION_RESET_CALC_TEMPLATE"
 msgid "Reset De~fault Spreadsheet"
-msgstr "기본 스프레드시트 원래대로(~F)"
+msgstr "기본 스프레드시트 초기화(~F)"
 
 #. mWp3t
 #: include/sfx2/strings.hrc:374
 msgctxt "STR_ACTION_RESET_IMPRESS_TEMPLATE"
 msgid "Reset De~fault Presentation"
-msgstr "기본 프레젠테이션 원래대로(~F)"
+msgstr "기본 프레젠테이션 초기화(~F)"
 
 #. wfExB
 #: include/sfx2/strings.hrc:375
 msgctxt "STR_ACTION_RESET_DRAW_TEMPLATE"
 msgid "Reset De~fault Drawing"
-msgstr "기본 그리기 문서 원래대로(~F)"
+msgstr "기본 그리기 문서 초기화(~F)"
 
 #. BFaGA
 #: include/sfx2/strings.hrc:376
@@ -2119,7 +2119,7 @@ msgstr "시작 시 이 대화 상자 표시"
 #: sfx2/uiconfig/ui/templatedlg.ui:239
 msgctxt "templatedlg|extended_tip|action_menu"
 msgid "Provides commands to create, rename and delete categories, reset default templates, and refresh the template manager."
-msgstr "분류 만들기, 이름 바꾸기, 삭제, 기본 템플릿 원래대로, 템플릿 관리자 새로 고침 명령을 제공합니다."
+msgstr "분류 만들기, 이름 바꾸기, 삭제, 기본 템플릿 초기화, 템플릿 관리자 새로 고침 명령을 제공합니다."
 
 #. ewTL3
 #: sfx2/uiconfig/ui/templatedlg.ui:352
@@ -2395,3 +2395,15 @@ msgstr "범주"
 msgctxt "managestylepage|categoryft"
 msgid "_Category:"
 msgstr "범주(_C):"
+
+#. FKDbE
+#: include/sfx2/strings.hrc:300
+msgctxt "STR_SIGNATURE_OK"
+msgid "This document is digitally signed and the signature is valid."
+msgstr "이 문서는 디지털 서명되었으며, 서명이 유효합니다."
+
+#. HrN2U
+#: sfx2/uiconfig/ui/documentinfopage.ui:204
+msgctxt "documentinfopage|extended_tip|reset"
+msgid "Resets the editing time to zero, the creation date to the current date and time, and the version number to 1. The modification and printing dates are also deleted."
+msgstr "편집 시간을 0으로, 만든 날짜를 현재 날짜와 시간으로, 버전 번호를 1로 초기화합니다. 수정 날짜와 인쇄 날짜도 삭제됩니다."

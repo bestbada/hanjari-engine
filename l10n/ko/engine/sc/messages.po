@@ -9337,7 +9337,7 @@ msgstr "지수가 3의 배수가 되도록 합니다."
 #: sc/uiconfig/scalc/ui/simplerefdialog.ui:142
 msgctxt "simplerefdialog|extended_tip|SimpleRefDialog"
 msgid "Filters the list of changes according to the range of cells that you specify. To select a range of cells in your sheet, click the Set Reference button (...)."
-msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니다. 시트에서 셀 범위를 선택하려면 참조 설정 버튼(...)를 클릭합니다."
+msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니다. 시트에서 셀 범위를 선택하려면 참조 설정 버튼(...)을 클릭합니다."
 
 #. p9CbY
 #: sc/uiconfig/scalc/ui/solverdlg.ui:39
@@ -22239,3 +22239,9 @@ msgstr "대소문자 구분(_S)"
 msgctxt "RID_FUNCTION_CATEGORIES"
 msgid "Date&Time"
 msgstr "날짜 및 시간"
+
+#. qs9E5
+#: sc/inc/globstr.hrc:454
+msgctxt "STR_OPTIONS_WARN_SEPARATORS"
+msgid "Because the current formula separator settings conflict with the locale, the formula separators have been reset to their default values."
+msgstr "현재의 수식 구분자 설정이 로케일과 충돌하기 때문에 수식 구분자가 기본값으로 초기화되었습니다."

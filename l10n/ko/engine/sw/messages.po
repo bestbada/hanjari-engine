@@ -1580,7 +1580,7 @@ msgstr "대칭"
 #: sw/inc/strings.hrc:27
 msgctxt "STR_STANDARD_LABEL"
 msgid "Reset to ~Parent"
-msgstr "상위 스타일로 재설정(~P)"
+msgstr "상위 스타일로 초기화(~P)"
 
 #. FRWsF
 #: sw/inc/strings.hrc:28
@@ -1616,13 +1616,13 @@ msgstr "현재 탭에서 변경한 내용을 이 대화 상자를 열었을 때�
 #: sw/inc/strings.hrc:34
 msgctxt "STR_APPLY_TOOLTIP"
 msgid "Applies modifications on all tabs without closing dialog. Cannot be reverted with Reset."
-msgstr "대화 상자를 닫지 않고 모든 탭의 수정 사항을 적용합니다. '재설정'으로 되돌릴 수 없습니다."
+msgstr "대화 상자를 닫지 않고 모든 탭의 수정 사항을 적용합니다. '초기화'으로 되돌릴 수 없습니다."
 
 #. FbPXG
 #: sw/inc/strings.hrc:35
 msgctxt "STR_APPLY_EXTENDEDTIP"
 msgid "Applies all modifications without closing dialog. Values are saved and cannot be reverted with Reset."
-msgstr "대화 상자를 닫지 않고 모든 수정 사항을 적용합니다. 값이 저장되며 '재설정'으로 되돌릴 수 없습니다."
+msgstr "대화 상자를 닫지 않고 모든 수정 사항을 적용합니다. 값이 저장되며 '초기화'으로 되돌릴 수 없습니다."
 
 #. FezFo
 #. Format names
@@ -10327,7 +10327,7 @@ msgstr "줄 번호 매기기를 다시 시작할 번호를 입력합니다"
 #: sw/uiconfig/swriter/ui/numparapage.ui:509
 msgctxt "numparapage|extended_tip|NumParaPage"
 msgid "Adds or removes Outline Level, List Style, and line numbering from the paragraph. You can also reset the numbering in a numbered list."
-msgstr "단락에 개요 수준, 목록 스타일, 줄 번호 매기기를 추가하거나 제거합니다. 번호 매기기 목록의 번호를 재설정할 수도 있습니다."
+msgstr "단락에 개요 수준, 목록 스타일, 줄 번호 매기기를 추가하거나 제거합니다. 번호 매기기 목록의 번호를 초기화할 수도 있습니다."
 
 #. G8iDm
 #: sw/uiconfig/swriter/ui/optcaptionpage.ui:66
@@ -11001,7 +11001,7 @@ msgstr "숫자 서식 인식(_U)"
 #: sw/uiconfig/swriter/ui/opttablepage.ui:253
 msgctxt "extended_tip|numfmtformatting"
 msgid "If Number format recognition is not marked, only input in the format that has been set at the cell is accepted. Any other input resets the format to Text."
-msgstr "숫자 서식 인식을 선택하지 않으면 셀에 설정된 서식에 맞는 입력만 허용됩니다. 그 밖의 입력은 서식을 텍스트로 재설정합니다."
+msgstr "숫자 서식 인식을 선택하지 않으면 셀에 설정된 서식에 맞는 입력만 허용됩니다. 그 밖의 입력은 서식을 텍스트로 초기화합니다."
 
 #. dBHyT
 #: sw/uiconfig/swriter/ui/opttablepage.ui:273
@@ -14989,3 +14989,27 @@ msgstr "문서의 현재 커서 위치에 미주 고정 위치를 삽입하고 �
 msgctxt "navigatorpanel|anchor|tooltip_text"
 msgid "Anchor<->Text"
 msgstr "고정 위치<->텍스트"
+
+#. Z8EjG
+#: sw/inc/strings.hrc:1417
+msgctxt "STR_RESET_TO_DEFAULT_LANGUAGE"
+msgid "Reset to Default Language"
+msgstr "기본 언어로 초기화"
+
+#. 8fEFG
+#: sw/uiconfig/swriter/ui/outlinepositionpage.ui:466
+msgctxt "outlinepositionpage|extended_tip|standard"
+msgid "Resets the indent and the spacing values to the default values."
+msgstr "들여쓰기 및 간격 값을 기본값으로 초기화합니다."
+
+#. FW4Qu
+#: sw/uiconfig/swriter/ui/tocstylespage.ui:180
+msgctxt "tocstylespage|extended_tip|default"
+msgid "Resets the formatting of the selected level to the \"Default\" paragraph style."
+msgstr "선택한 수준의 서식을 \"기본값\" 단락 스타일로 초기화합니다."
+
+#. 6RQCH
+#: sw/uiconfig/swriter/ui/viewoptionspage.ui:410
+msgctxt "viewoptionspage|changestooltip"
+msgid "_Tooltips on tracked changes"
+msgstr "추적된 변경 내용에 풍선 도움말(_T)"

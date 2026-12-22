@@ -223,3 +223,9 @@ msgstr "초기화(~R)"
 msgctxt "stock"
 msgid "_Reset"
 msgstr "초기화(_R)"
+
+#. Z8EjG
+#: framework/inc/strings.hrc:55
+msgctxt "STR_RESET_TO_DEFAULT_LANGUAGE"
+msgid "Reset to Default Language"
+msgstr "기본 언어로 초기화"

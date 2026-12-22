@@ -5047,7 +5047,7 @@ msgstr "여백"
 
 #: src/control/Control.Menubar.ts:1780 src/control/Control.StatusBar.js:866
 msgid "Reset to Default Language"
-msgstr "기본 언어로 다시 설정"
+msgstr "기본 언어로 초기화"
 
 #: src/control/Control.Menubar.ts:1811 src/control/Control.Menubar.ts:1812 src/control/Control.Menubar.ts:1813 src/control/Control.Toolbar.js:257 src/control/jsdialog/Definitions.Menu.ts:2252
 msgid "More..."
@@ -7701,7 +7701,7 @@ msgstr "이 문서에는 현재 파일 형식으로 저장할 수 없는 서식�
 
 #: src/control/Signing.js:27
 msgid "This document is digitally signed and the signature is valid."
-msgstr "이 문서는 전자 서명되었으며, 서명이 유효합니다."
+msgstr "이 문서는 디지털 서명되었으며, 서명이 유효합니다."
 
 #: src/control/Signing.js:31
 msgid "This document has an invalid signature."

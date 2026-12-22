@@ -1148,7 +1148,7 @@ msgstr "검색 취소(텍스트를 검색한 경우에만 나타남)"
 
 #: html/cool-help.html%2Bdiv.div.div.p:426-5
 msgid "<span class=\"def\">The zoom bar:</span> The zoom bar includes buttons to reset zoom to 100%, zoom out and zoom in. The zoom applies to the document area, the user interface is not affected. The current level of zoom is shown in this area."
-msgstr "<span class=\"def\">확대/축소 표시줄:</span> 확대/축소 표시줄에는 배율을 100%로 재설정하는 버튼, 축소 버튼, 확대 버튼이 있습니다. 확대/축소는 문서 영역에 적용되며 사용자 인터페이스에는 영향을 주지 않습니다. 현재 배율이 이 영역에 표시됩니다."
+msgstr "<span class=\"def\">확대/축소 표시줄:</span> 확대/축소 표시줄에는 배율을 100%로 초기화하는 버튼, 축소 버튼, 확대 버튼이 있습니다. 확대/축소는 문서 영역에 적용되며 사용자 인터페이스에는 영향을 주지 않습니다. 현재 배율이 이 영역에 표시됩니다."
 
 #: html/cool-help.html%2Bdiv.div.div.p:427-5
 msgid "Text, charts, shapes and svg images will stay sharp, when zooming in, you will only see pixels appear at inserted images, such as jpg’s or png’s."

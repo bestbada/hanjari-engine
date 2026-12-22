@@ -177,3 +177,12 @@ msgctxt ""
 "property.text"
 msgid "All PowerPoint templates contained in the following directory will be imported:"
 msgstr "다음 디렉터리에 있는 모든 PowerPoint 템플릿을 가져옵니다:"
+
+#. zRGEs
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"RID_COMMON_21\n"
+"property.text"
+msgid "The wizard could not be run, because important files were not found.\\nUnder 'Tools - Options - %PRODUCTNAME - Paths' click the 'Default' button to reset the paths to the original default settings.\\nThen run the wizard again."
+msgstr "중요한 파일을 찾을 수 없어, 마법사를 실행할 수 없습니다.\\n[도구] - [기본 설정] - [%PRODUCTNAME] - [경로] 에서 [기본값] 버튼을 클릭하여 경로를 원래 기본 설정으로 초기화하십시오.\\n그런 다음 마법사를 다시 실행하십시오."

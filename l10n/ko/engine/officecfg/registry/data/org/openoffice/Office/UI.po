@@ -14957,3 +14957,33 @@ msgctxt ""
 "value.text"
 msgid "Open the Accessibility Check Deck"
 msgstr "접근성 검사 사이드바 열기"
+
+#. kBDpC
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:ResetPrintZoom\n"
+"Label\n"
+"value.text"
+msgid "Reset Scale"
+msgstr "배율 초기화"
+
+#. FzmHt
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:MasterLayoutsHandouts\n"
+"Label\n"
+"value.text"
+msgid "Master Handout Layout..."
+msgstr "유인물 마스터 레이아웃..."
+
+#. 44Fvo
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:HandoutMode\n"
+"Label\n"
+"value.text"
+msgid "Master Hando~ut"
+msgstr "유인물 마스터(~U)"

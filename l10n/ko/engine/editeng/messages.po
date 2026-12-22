@@ -422,3 +422,9 @@ msgstr "하위 항목 표시"
 msgctxt "stock"
 msgid "_Reset"
 msgstr "초기화(_R)"
+
+#. BdCYe
+#: include/editeng/editrids.hrc:84
+msgctxt "RID_SVXITEMS_UL_LONGDASH"
+msgid "Underline (long dashes)"
+msgstr "밑줄 (긴 파선)"

@@ -1960,7 +1960,7 @@ msgstr "머리글 및 꼬리말"
 #: sd/uiconfig/simpress/ui/headerfooterdialog.ui:192
 msgctxt "headerfooterdialog|notes"
 msgid "Notes and Handouts"
-msgstr "슬라이드 노트 및 인쇄물"
+msgstr "슬라이드 노트 및 유인물"
 
 #. htD4f
 #: sd/uiconfig/simpress/ui/headerfootertab.ui:315
@@ -3881,4 +3881,34 @@ msgstr "메뉴 표시줄"
 #: sd/uiconfig/simpress/ui/prntopts.ui:598
 msgctxt "prntopts|handoutcb"
 msgid "Handouts"
+msgstr "유인물"
+
+#. tGt9g
+#: sd/inc/strings.hrc:41
+msgctxt "STR_HANDOUT_MASTER_MODE"
+msgid "Master Handout"
+msgstr "유인물 마스터"
+
+#. 76dF3
+#: sd/inc/strings.hrc:253
+msgctxt "STR_RESET_LAYOUT"
+msgid "Reset Slide Layout"
+msgstr "슬라이드 레이아웃 초기화"
+
+#. qr5ov
+#: sd/inc/strings.hrc:362
+msgctxt "SID_SD_A11Y_I_HANDOUTVIEW_N"
+msgid "Handout View"
+msgstr "유인물 보기"
+
+#. X8c9Z
+#: sd/inc/strings.hrc:368
+msgctxt "SID_SD_A11Y_P_HANDOUT_N"
+msgid "Handout"
+msgstr "유인물"
+
+#. buhox
+#: sd/inc/strings.hrc:380
+msgctxt "SID_SD_A11Y_P_HANDOUT_N_STYLE"
+msgid "Handout"
 msgstr "유인물"
