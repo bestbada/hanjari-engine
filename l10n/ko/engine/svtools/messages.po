@@ -592,6 +592,18 @@ msgctxt "graphicexport|extended_tip|compressionpngnf"
 msgid "Sets the compression for the export. A high compression means a smaller, but slower to load image."
 msgstr "내보내기 압축률을 설정합니다. 압축률이 높으면 이미지가 작아지지만 불러오는 속도가 느려집니다."
 
+#. aeV52
+#: svtools/uiconfig/ui/graphicexport.ui:733
+msgctxt "graphicexport|tiffpreviewcb"
+msgid "Image preview (TIFF)"
+msgstr "그림 미리 보기(TIFF)"
+
+#. sRbZb
+#: svtools/uiconfig/ui/graphicexport.ui:776
+msgctxt "graphicexport|label17"
+msgid "Preview"
+msgstr "미리 보기"
+
 #. 9exk9
 #: svtools/uiconfig/ui/linewindow.ui:23
 msgctxt "linewindow|none_line_button"

@@ -428,6 +428,12 @@ msgctxt "RID_STR_OB_TYPE_ITEM"
 msgid "Item"
 msgstr "항목"
 
+#. G6SqW
+#: basctl/inc/strings.hrc:179
+msgctxt "RID_STR_PACKAGE_BUNDLE"
+msgid "Extension"
+msgstr "확장 기능"
+
 #. N7AFg
 #: basctl/inc/strings.hrc:180
 msgctxt "RID_STR_READONLY"

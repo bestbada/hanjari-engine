@@ -972,7 +972,7 @@ msgstr "AI 도우미"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3754 admin/src/integrator/AdminIntegratorSettings.ts:5558 admin/src/integrator/AdminIntegratorSettings.ts:6453
 msgid "Reset"
-msgstr "재설정"
+msgstr "초기화"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3758
 msgid "Use the AI provider set on the server"

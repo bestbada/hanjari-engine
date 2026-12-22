@@ -16,6 +16,18 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1536591951.000000\n"
 
+#. G6SqW
+#: desktop/inc/strings.hrc:45
+msgctxt "RID_STR_PACKAGE_BUNDLE"
+msgid "Extension"
+msgstr "확장 기능"
+
+#. dKqR8
+#: desktop/uiconfig/ui/extensionmanager.ui:8
+msgctxt "extensionmanager|ExtensionManagerDialog"
+msgid "Extensions"
+msgstr "확장 기능"
+
 #. rirpA
 #: desktop/uiconfig/ui/extensionmanager.ui:240
 msgctxt "extensionmanager|extended_tip|updatebtn"

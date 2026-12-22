@@ -212,6 +212,12 @@ msgctxt "STR_SCATTR_PAGE_SCALETO"
 msgid "Shrink print range(s) to width/height"
 msgstr "인쇄 범위를 너비/높이에 맞게 축소"
 
+#. y7JBD
+#: sc/inc/globstr.hrc:356
+msgctxt "STR_OVERVIEW"
+msgid "Overview"
+msgstr "미리 보기"
+
 #. uzETY
 #: sc/inc/globstr.hrc:362
 msgctxt "STR_TRUST_DOCUMENT_WARNING"
@@ -2176,11 +2182,29 @@ msgctxt "STR_DLG_SELECTTABLE_LBNAME"
 msgid "~Sheets"
 msgstr "시트(~S)"
 
+#. 7Ream
+#: sc/inc/strings.hrc:99
+msgctxt "STR_ACC_CSVGRID_NAME"
+msgid "Preview"
+msgstr "미리 보기"
+
+#. 56AkM
+#: sc/inc/strings.hrc:105
+msgctxt "STR_ACC_PREVIEWDOC_NAME"
+msgid "Page preview"
+msgstr "페이지 미리 보기"
+
 #. BwF8D
 #: sc/inc/strings.hrc:109
 msgctxt "STR_ACC_FOOTER_NAME"
 msgid "Footer of page %1"
 msgstr "%1 페이지의 꼬리말"
+
+#. fDxgL
+#: sc/inc/strings.hrc:117
+msgctxt "STR_ACC_DOC_PREVIEW_SUFFIX"
+msgid "(Preview mode)"
+msgstr "(미리 보기 모드)"
 
 #. z4DB6
 #: sc/inc/strings.hrc:123
@@ -2887,7 +2911,7 @@ msgstr "지정한 데이터 집합의 분산 분석(ANOVA)을 수행합니다"
 #: sc/uiconfig/scalc/ui/autoformattable.ui:131
 msgctxt "autoformattable|extended_tip|preview"
 msgid "Displays a preview of the current selection."
-msgstr "현재 선택 항목의 미리보기를 표시합니다."
+msgstr "현재 선택 항목의 미리 보기를 표시합니다."
 
 #. NFYeX
 #: sc/uiconfig/scalc/ui/autoformattable.ui:206
@@ -3721,13 +3745,13 @@ msgstr "변경 사항 적용"
 #: sc/uiconfig/scalc/ui/dataproviderdlg.ui:433
 msgctxt "dataproviderdlg|extended_tip|apply"
 msgid "Applies the transformations to the provided data and displays results in the Preview area for inspection."
-msgstr "제공된 데이터에 변환을 적용하고 확인할 수 있도록 결과를 미리보기 영역에 표시합니다."
+msgstr "제공된 데이터에 변환을 적용하고 확인할 수 있도록 결과를 미리 보기 영역에 표시합니다."
 
 #. 6pCFs
 #: sc/uiconfig/scalc/ui/dataproviderdlg.ui:452
 msgctxt "dataproviderdlg/preview"
 msgid "Preview"
-msgstr "미리보기"
+msgstr "미리 보기"
 
 #. zGb3D
 #: sc/uiconfig/scalc/ui/datastreams.ui:466
@@ -6757,7 +6781,7 @@ msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니�
 #: sc/uiconfig/scalc/ui/solverdlg.ui:39
 msgctxt "solverdlg|resetall"
 msgid "_Reset All"
-msgstr "모두 재설정(_R)"
+msgstr "모두 초기화(_R)"
 
 #. 8BGxk
 #: sc/uiconfig/scalc/ui/solverdlg.ui:60

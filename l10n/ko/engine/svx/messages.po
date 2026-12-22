@@ -40,6 +40,18 @@ msgctxt "STR_ObjNamePluralGRAFPDF"
 msgid "PDFs"
 msgstr "PDF"
 
+#. Ezpif
+#: include/svx/strings.hrc:128
+msgctxt "STR_ObjNameSingulPAGE"
+msgid "Preview object"
+msgstr "개체 미리 보기"
+
+#. UCECt
+#: include/svx/strings.hrc:129
+msgctxt "STR_ObjNamePluralPAGE"
+msgid "Preview objects"
+msgstr "개체 미리 보기"
+
 #. G3DCW
 #: include/svx/strings.hrc:206
 msgctxt "STR_DragInsertGluePoint"
@@ -2713,6 +2725,12 @@ msgctxt "addconditiondialog|extended_tip|edit"
 msgid "Opens the Namespaces for Form dialog where you can add, edit, or delete namespaces."
 msgstr "양식의 네임스페이스 대화 상자를 엽니다. 여기에서 네임스페이스를 추가, 편집, 삭제할 수 있습니다."
 
+#. At9nJ
+#: svx/uiconfig/ui/addconditiondialog.ui:191
+msgctxt "addconditiondialog|extended_tip|result"
+msgid "Displays a preview of the result."
+msgstr "결과 미리 보기를 표시합니다."
+
 #. ZmXJi
 #: svx/uiconfig/ui/adddataitemdialog.ui:266
 msgctxt "adddataitemdialog|extended_tip|requiredcond"
@@ -2748,6 +2766,12 @@ msgstr "사이드바의 스타일 영역을 엽니다. 여기에서 덧말에 �
 msgctxt "asianphoneticguidedialog|extended_tip|adjustlb"
 msgid "Select the horizontal alignment for the ruby text."
 msgstr "덧말의 가로 맞춤을 선택합니다."
+
+#. BpTFn
+#: svx/uiconfig/ui/asianphoneticguidedialog.ui:417
+msgctxt "asianphoneticguidedialog|label1"
+msgid "Preview:"
+msgstr "미리 보기:"
 
 #. QNW9g
 #: svx/uiconfig/ui/asianphoneticguidedialog.ui:511
@@ -3041,11 +3065,23 @@ msgctxt "docking3deffects|extended_tip|tolathe"
 msgid "Click here to convert a selected 2D object to a 3D rotation object."
 msgstr "클릭하면 선택한 2D 개체를 3D 회전 개체로 변환합니다."
 
+#. S27FV
+#: svx/uiconfig/ui/docking3deffects.ui:799
+msgctxt "docking3deffects|preview-atkobject"
+msgid "3D Preview"
+msgstr "3D 미리 보기"
+
 #. snUGf
 #: svx/uiconfig/ui/docking3deffects.ui:832
 msgctxt "tp_3D_SceneIllumination|CTL_LIGHT_PREVIEW|tooltip_text"
 msgid "Light Preview"
 msgstr "빛 미리 보기"
+
+#. c86Xg
+#: svx/uiconfig/ui/docking3deffects.ui:837
+msgctxt "docking3deffects|lightpreview-atkobject"
+msgid "Color Light Preview"
+msgstr "색상 밝기 미리 보기"
 
 #. oq9Aj
 #: svx/uiconfig/ui/docking3deffects.ui:945
@@ -4151,6 +4187,12 @@ msgctxt "fontworkgallerydialog|extended_tip|ctlFavoriteWin"
 msgid "Select a Fontwork style and click OK to insert the Fontwork into your document. Double-click or Ctrl (Command) + double-click the Fontwork in your document to enter text edit mode and change the text."
 msgstr "폰트워크 스타일을 선택하고 확인을 클릭하면 문서에 폰트워크가 삽입됩니다. 문서의 폰트워크를 두 번 클릭하거나 Ctrl(Command) + 두 번 클릭하면 텍스트 편집 모드로 전환되어 텍스트를 변경할 수 있습니다."
 
+#. 5kjGH
+#: svx/uiconfig/ui/gallerymenu2.ui:40
+msgctxt "gallerymenu2|preview"
+msgid "_Preview"
+msgstr "미리 보기(_P)"
+
 #. YHL6E
 #: svx/uiconfig/ui/genericcheckentry.ui:31
 msgctxt "genericcheckentry|markButton"
@@ -4786,6 +4828,12 @@ msgstr ""
 msgctxt "safemodedialog|check_disable_hw_acceleration"
 msgid "Disable hardware acceleration (OpenGL, OpenCL, Vulkan)"
 msgstr "하드웨어 가속 사용 안 함 (OpenGL, OpenCL, Vulkan)"
+
+#. qwxrp
+#: svx/uiconfig/ui/safemodedialog.ui:231
+msgctxt "safemodedialog|radio_extensions"
+msgid "Extensions"
+msgstr "확장 기능명"
 
 #. AtBee
 #: svx/uiconfig/ui/sidebararea.ui:111

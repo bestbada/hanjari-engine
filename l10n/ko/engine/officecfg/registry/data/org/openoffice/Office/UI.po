@@ -36,6 +36,16 @@ msgctxt ""
 msgid "Current Sheet View"
 msgstr "현재 시트 보기"
 
+#. pimpB
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:ClosePreview\n"
+"Label\n"
+"value.text"
+msgid "Close Preview"
+msgstr "미리 보기 닫기"
+
 #. faHCB
 #: CalcCommands.xcu
 msgctxt ""
@@ -456,6 +466,26 @@ msgctxt ""
 msgid "Neutral Cell Style"
 msgstr "중립 셀 스타일"
 
+#. HyD7e
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/popupmenu/preview\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
+
+#. bFPQ6
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/toolbar/previewbar\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
+
 #. XSV9f
 #: CalcWindowState.xcu
 msgctxt ""
@@ -575,6 +605,26 @@ msgctxt ""
 "value.text"
 msgid "Clear Direct Formatting"
 msgstr "직접 서식 지우기"
+
+#. EopjQ
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Commands..uno:DBQueryPreview\n"
+"Label\n"
+"value.text"
+msgid "Preview"
+msgstr "미리 보기"
+
+#. aQUCJ
+#: DbuCommands.xcu
+msgctxt ""
+"DbuCommands.xcu\n"
+"..DbuCommands.UserInterface.Popups..uno:DBPreview\n"
+"Label\n"
+"value.text"
+msgid "Preview"
+msgstr "미리 보기"
 
 #. scDCh
 #: DrawImpressCommands.xcu
@@ -826,6 +876,16 @@ msgctxt ""
 msgid "Center object vertically and horizontally"
 msgstr "개체를 세로 및 가로 가운데에 맞춤"
 
+#. g3Fx6
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:PreviewDisplayQualityMenu\n"
+"Label\n"
+"value.text"
+msgid "Pre~view Mode"
+msgstr "미리 보기 모드(~V)"
+
 #. n3pZ9
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -1036,6 +1096,16 @@ msgctxt ""
 msgid "Export Redacted PDF (White)"
 msgstr "가린 PDF 내보내기 (흰색)"
 
+#. NErRC
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:RedactionPreviewExport\n"
+"Label\n"
+"value.text"
+msgid "Export Preview PDF"
+msgstr "미리 보기 PDF 내보내기"
+
 #. 8ZAuc
 #: DrawWindowState.xcu
 msgctxt ""
@@ -1155,6 +1225,16 @@ msgctxt ""
 "value.text"
 msgid "Comments"
 msgstr "코멘트"
+
+#. zVUag
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:WebHtml\n"
+"Label\n"
+"value.text"
+msgid "Preview in Web Browser"
+msgstr "웹 브라우저에서 미리 보기"
 
 #. xPy4W
 #: GenericCommands.xcu
@@ -2426,6 +2506,16 @@ msgctxt ""
 msgid "Menu for editing or saving OLE objects"
 msgstr "OLE 개체 편집 및 저장 메뉴"
 
+#. iED4L
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:TestMode\n"
+"Label\n"
+"value.text"
+msgid "Preview Dialog"
+msgstr "미리 보기 대화상자"
+
 #. VuDSH
 #: GenericCommands.xcu
 msgctxt ""
@@ -2815,6 +2905,26 @@ msgctxt ""
 "value.text"
 msgid "Find and Rep~lace..."
 msgstr "찾기 및 바꾸기(~L)..."
+
+#. WqHv4
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:PrintPreview\n"
+"Label\n"
+"value.text"
+msgid "Print Pr~eview"
+msgstr "인쇄 미리 보기(~E)"
+
+#. GM8zL
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:PrintPreview\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Toggle Print Preview"
+msgstr "인쇄 미리 보기 전환"
 
 #. n4m38
 #: GenericCommands.xcu
@@ -4006,6 +4116,16 @@ msgctxt ""
 msgid "He~ader and Footer"
 msgstr "머리글/꼬리말(~A)"
 
+#. ADFB6
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:PreviewZoom\n"
+"Label\n"
+"value.text"
+msgid "Preview Zoom"
+msgstr "확대/축소 미리 보기"
+
 #. UEm4k
 #: WriterCommands.xcu
 msgctxt ""
@@ -5126,6 +5246,26 @@ msgctxt ""
 msgid "~Parallel"
 msgstr "평행(~P)"
 
+#. YFEFD
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ShowTwoPages\n"
+"Label\n"
+"value.text"
+msgid "Two Pages Preview"
+msgstr "두 페이지씩 미리 보기"
+
+#. G7JBA
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ShowSinglePage\n"
+"Label\n"
+"value.text"
+msgid "Single Page Preview"
+msgstr "한 페이지씩 미리 보기"
+
 #. APPcq
 #: WriterCommands.xcu
 msgctxt ""
@@ -5135,6 +5275,26 @@ msgctxt ""
 "value.text"
 msgid "~Through"
 msgstr "관통(~T)"
+
+#. SocUA
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ShowMultiplePages\n"
+"Label\n"
+"value.text"
+msgid "Multiple Pages Preview"
+msgstr "여러 페이지씩 미리 보기"
+
+#. JnWLR
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ClosePreview\n"
+"Label\n"
+"value.text"
+msgid "Close Preview"
+msgstr "미리 보기 닫기"
 
 #. JrCr9
 #: WriterCommands.xcu
@@ -5696,6 +5856,16 @@ msgctxt ""
 msgid "Show boundaries for all types depending on settings at formatting aids."
 msgstr "서식 도우미 설정에 따라 모든 유형의 경계선을 표시합니다."
 
+#. cGGKB
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ShowBookview\n"
+"Label\n"
+"value.text"
+msgid "Book Preview"
+msgstr "책 미리 보기"
+
 #. VToen
 #: WriterCommands.xcu
 msgctxt ""
@@ -6066,6 +6236,16 @@ msgctxt ""
 msgid "Comment"
 msgstr "코멘트(~E)"
 
+#. GrvFm
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/popupmenu/preview\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
+
 #. qbQpG
 #: WriterFormWindowState.xcu
 msgctxt ""
@@ -6075,6 +6255,16 @@ msgctxt ""
 "value.text"
 msgid "OLE Object"
 msgstr "OLE 개체"
+
+#. zE3JE
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/toolbar/previewobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
 
 #. LeAwq
 #: WriterGlobalWindowState.xcu
@@ -6086,6 +6276,16 @@ msgctxt ""
 msgid "Comment"
 msgstr "코멘트(~E)"
 
+#. JbpFk
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/popupmenu/preview\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
+
 #. srEpH
 #: WriterGlobalWindowState.xcu
 msgctxt ""
@@ -6095,6 +6295,16 @@ msgctxt ""
 "value.text"
 msgid "OLE Object"
 msgstr "OLE 개체"
+
+#. khHQz
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/toolbar/previewobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
 
 #. ogQzM
 #: WriterReportWindowState.xcu
@@ -6106,6 +6316,16 @@ msgctxt ""
 msgid "Comment"
 msgstr "코멘트(~E)"
 
+#. ztD3A
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/popupmenu/preview\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
+
 #. Tdjte
 #: WriterReportWindowState.xcu
 msgctxt ""
@@ -6115,6 +6335,16 @@ msgctxt ""
 "value.text"
 msgid "OLE Object"
 msgstr "OLE 개체"
+
+#. xBTW7
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/toolbar/previewobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
 
 #. TnUEj
 #: WriterWebWindowState.xcu
@@ -6126,6 +6356,16 @@ msgctxt ""
 msgid "Comment"
 msgstr "코멘트(~E)"
 
+#. WVqNh
+#: WriterWebWindowState.xcu
+msgctxt ""
+"WriterWebWindowState.xcu\n"
+"..WriterWebWindowState.UIElements.States.private:resource/popupmenu/preview\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
+
 #. 6kFWB
 #: WriterWebWindowState.xcu
 msgctxt ""
@@ -6136,6 +6376,16 @@ msgctxt ""
 msgid "OLE Object"
 msgstr "OLE 개체"
 
+#. q6GNi
+#: WriterWebWindowState.xcu
+msgctxt ""
+"WriterWebWindowState.xcu\n"
+"..WriterWebWindowState.UIElements.States.private:resource/toolbar/previewobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
+
 #. 3E3k8
 #: WriterWindowState.xcu
 msgctxt ""
@@ -6145,6 +6395,16 @@ msgctxt ""
 "value.text"
 msgid "Comment"
 msgstr "코멘트(~E)"
+
+#. s4qQE
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/popupmenu/preview\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
 
 #. KDYnt
 #: WriterWindowState.xcu
@@ -6175,6 +6435,16 @@ msgctxt ""
 "value.text"
 msgid "Lines and Arrows"
 msgstr "선과 화살표"
+
+#. tqq5K
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/toolbar/previewobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
 
 #. S4dvi
 #: WriterWindowState.xcu
@@ -6226,6 +6496,16 @@ msgctxt ""
 msgid "Standard (Single Mode) - Frame"
 msgstr "표준(단일 모드) - 프레임"
 
+#. BEJMZ
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/toolbar/singlemode-printpreview\n"
+"UIName\n"
+"value.text"
+msgid "Standard (Single Mode) - Print Preview"
+msgstr "표준(단일 모드) - 인쇄 미리 보기"
+
 #. GqBDG
 #: XFormsWindowState.xcu
 msgctxt ""
@@ -6235,3 +6515,23 @@ msgctxt ""
 "value.text"
 msgid "Comment"
 msgstr "코멘트(~E)"
+
+#. LRwDA
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/popupmenu/preview\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"
+
+#. vqCaG
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/toolbar/previewobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Print Preview"
+msgstr "인쇄 미리 보기"

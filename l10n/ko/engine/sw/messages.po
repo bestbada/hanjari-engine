@@ -1517,7 +1517,7 @@ msgstr "이 탭의 값이 '구성' 탭의 '상속 원본'에 지정된 스타일
 #: sw/inc/strings.hrc:30
 msgctxt "STR_RESET_LABEL"
 msgid "Reset"
-msgstr "재설정"
+msgstr "초기화"
 
 #. o3BC2
 #: sw/inc/strings.hrc:31
@@ -2366,6 +2366,12 @@ msgctxt "STR_ACCESS_ANNOTATION_BUTTON_DESC"
 msgid "Activate this button to open a list of actions which can be performed on this comment and other comments"
 msgstr "이 코멘트 및 다른 코멘트에 대해 수행 가능한 동작 목록을 열려면 이 버튼을 활성화하십시오."
 
+#. eYFFo
+#: sw/inc/strings.hrc:636
+msgctxt "STR_ACCESS_PREVIEW_DOC_SUFFIX"
+msgid "(Preview mode)"
+msgstr "(미리 보기 모드)"
+
 #. FFZEr
 #: sw/inc/strings.hrc:651
 msgctxt "STR_STYLE_FAMILY_NUMBERING"
@@ -2737,6 +2743,18 @@ msgstr "모든 코멘트"
 msgctxt "STR_DELETE_AUTHOR_NOTES"
 msgid "Comments by "
 msgstr "코멘트 작성자 : "
+
+#. zrUsN
+#: sw/inc/strings.hrc:912
+msgctxt "ST_SALUTATIONPREVIEW"
+msgid "Salutation preview"
+msgstr "인사말 미리 보기"
+
+#. oahCQ
+#: sw/inc/strings.hrc:916
+msgctxt "ST_PREVIEW"
+msgid "Preview"
+msgstr "미리 보기"
 
 #. ijdxe
 #: sw/inc/strings.hrc:917
@@ -3827,6 +3845,18 @@ msgctxt "abstractdialog|extended_tip|AbstractDialog"
 msgid "Copies the headings and a number of subsequent paragraphs in the active document to a new AutoAbstract text document. An AutoAbstract is useful for obtaining an overview of long documents."
 msgstr "현재 문서의 제목과 그 뒤에 이어지는 몇 개의 단락을 새 자동 요약 텍스트 문서로 복사합니다. 자동 요약은 긴 문서의 개요를 파악할 때 유용합니다."
 
+#. VeEDs
+#: sw/uiconfig/swriter/ui/addressblockdialog.ui:309
+msgctxt "addressblockdialog|label3"
+msgid "Preview"
+msgstr "미리 보기"
+
+#. ZJVnT
+#: sw/uiconfig/swriter/ui/addressblockdialog.ui:411
+msgctxt "addressblockdialog|extended_tip|addrpreview"
+msgid "Displays a preview of the first database record with the current salutation layout."
+msgstr "현재 인사말 레이아웃을 사용하여 첫 번째 데이터베이스 레코드의 미리 보기를 표시합니다."
+
 #. YRAJH
 #: sw/uiconfig/swriter/ui/annotation.ui:32
 msgctxt "annotationmenu|resolve"
@@ -3929,11 +3959,29 @@ msgctxt "assignfieldsdialog|extended_tip|FIELDS"
 msgid "Select a field name in your database for each logical address element."
 msgstr "각 논리 주소 요소에 대해 데이터베이스의 필드 이름을 선택합니다."
 
+#. xLK6U
+#: sw/uiconfig/swriter/ui/assignfieldsdialog.ui:203
+msgctxt "assignfieldsdialog|ST_PREVIEW"
+msgid "Preview"
+msgstr "미리 보기"
+
 #. iGH2C
 #: sw/uiconfig/swriter/ui/assignfieldsdialog.ui:216
 msgctxt "assignfieldsdialog|ST_MATCHESTO"
 msgid "Matches to field"
 msgstr "필드와 일치"
+
+#. maVoT
+#: sw/uiconfig/swriter/ui/assignfieldsdialog.ui:242
+msgctxt "assignfieldsdialog|PREVIEW_LABEL"
+msgid "Address block preview"
+msgstr "주소 블럭 미리 보기"
+
+#. vHo84
+#: sw/uiconfig/swriter/ui/assignfieldsdialog.ui:269
+msgctxt "assignfieldsdialog|extended_tip|PREVIEW"
+msgid "Displays a preview of the values of the first data record."
+msgstr "첫 번째 데이터 레코드의 값을 미리 보기로 표시합니다."
 
 #. VHDRJ
 #: sw/uiconfig/swriter/ui/assignfieldsdialog.ui:302
@@ -4024,6 +4072,12 @@ msgstr "글꼴, 음영, 테두리를 포함한 서식을 현재 표에 자동으
 msgctxt "autotext|extended_tip|newtext"
 msgid "Creates a new AutoText entry only from the text in the selection that you made in the current document. Graphics, tables and other objects are not included. You must first enter a name before you see this command."
 msgstr "현재 문서에서 선택한 영역의 텍스트만으로 새 상용구 항목을 만듭니다. 그래픽, 표 및 기타 개체는 포함되지 않습니다. 이 명령이 표시되게 하려면 먼저 이름을 입력해야 합니다."
+
+#. gxCjR
+#: sw/uiconfig/swriter/ui/autotext.ui:542
+msgctxt "autotext|example-atkobject"
+msgid "Preview"
+msgstr "미리 보기"
 
 #. XKQvW
 #: sw/uiconfig/swriter/ui/bibliofragment.ui:45
@@ -5111,11 +5165,23 @@ msgctxt "envaddresspage|extended_tip|senderedit"
 msgid "Includes a return address on the envelope. Select the Sender check box, and then enter the return address."
 msgstr "봉투에 반송 주소를 포함합니다. 보낸 사람 확인란을 선택한 다음 반송 주소를 입력합니다."
 
+#. 82EGX
+#: sw/uiconfig/swriter/ui/envaddresspage.ui:341
+msgctxt "envaddresspage|preview-atkobject"
+msgid "Preview"
+msgstr "미리 보기"
+
 #. oi8DL
 #: sw/uiconfig/swriter/ui/envformatpage.ui:608
 msgctxt "envformatpage|extended_tip|format"
 msgid "Select the envelope size that you want, or select \"User Defined\", and then enter the width and the height of the custom size."
 msgstr "원하는 봉투 크기를 선택하거나, \"사용자 정의\"를 선택한 다음 사용자 정의 크기의 너비와 높이를 입력합니다."
+
+#. 6nRvd
+#: sw/uiconfig/swriter/ui/envformatpage.ui:629
+msgctxt "envformatpage|preview-atkobject"
+msgid "Preview"
+msgstr "미리 보기"
 
 #. weMQ2
 #: sw/uiconfig/swriter/ui/envprinterpage.ui:223
@@ -5885,6 +5951,12 @@ msgctxt "frmtypepage|extended_tip|aschar"
 msgid "Anchors the selection as character. The height of the current line is resized to match the height of the selection."
 msgstr "선택 항목을 문자처럼 고정합니다. 현재 줄의 높이가 선택 항목의 높이에 맞게 조정됩니다."
 
+#. d4jxE
+#: sw/uiconfig/swriter/ui/frmtypepage.ui:585
+msgctxt "frmtypepage|lbPreview"
+msgid "Preview"
+msgstr "미리 보기"
+
 #. BkYsx
 #: sw/uiconfig/swriter/ui/frmtypepage.ui:614
 msgctxt "frmtypepage|protectcontent"
@@ -6027,7 +6099,7 @@ msgstr "적용하지 않은 변경 내용을 저장하지 않고 대화 상자�
 #: sw/uiconfig/swriter/ui/indexentry.ui:93
 msgctxt "indexentry"
 msgid "Reset"
-msgstr "재설정"
+msgstr "초기화"
 
 #. CMKGH
 #: sw/uiconfig/swriter/ui/indexentry.ui:158
@@ -6431,6 +6503,12 @@ msgctxt "insertcaption|extended_tip|num_separator_edit"
 msgid "Enter optional text to appear after the caption number. Only available when “Numbering first” is selected for “Caption order” in Options."
 msgstr "캡션 번호 뒤에 표시할 텍스트를 입력합니다(선택 사항). 옵션의 “캡션 순서”에서 “번호 먼저”를 선택한 경우에만 사용할 수 있습니다."
 
+#. Pg34D
+#: sw/uiconfig/swriter/ui/insertcaption.ui:379
+msgctxt "insertcaption|label3"
+msgid "Preview"
+msgstr "미리 보기"
+
 #. oeQRS
 #: sw/uiconfig/swriter/ui/insertcaption.ui:413
 msgctxt "insertcaption|extended_tip|InsertCaptionDialog"
@@ -6827,11 +6905,35 @@ msgctxt "mmaddressblockpage|extended_tip|addresspreview"
 msgid "Shows a preview of the address block template filled with data."
 msgstr "데이터를 채운 주소 블록 템플릿의 미리 보기를 표시합니다."
 
+#. de4LB
+#: sw/uiconfig/swriter/ui/mmaddressblockpage.ui:439
+msgctxt "mmaddressblockpage|prev|tooltip_text"
+msgid "Preview Previous Address Block"
+msgstr "이전 주소 블록 미리 보기"
+
+#. VJLVC
+#: sw/uiconfig/swriter/ui/mmaddressblockpage.ui:458
+msgctxt "mmaddressblockpage|next|tooltip_text"
+msgid "Preview Next Address Block"
+msgstr "다음 주소 블록 미리 보기"
+
 #. 6vUFE
 #: sw/uiconfig/swriter/ui/mmaddressblockpage.ui:566
 msgctxt "mmaddressblockpage|extended_tip|MMAddressBlockPage"
 msgid "Specify the recipients for the mail merge document as well as the layout of the address block."
 msgstr "편지 병합 문서의 받는 사람과 주소 블록의 레이아웃을 지정합니다."
+
+#. qaDqV
+#: sw/uiconfig/swriter/ui/mmlayoutpage.ui:359
+msgctxt "mmlayoutpage|extended_tip|zoom"
+msgid "Select a magnification for the print preview."
+msgstr "페이지 미리 보기의 배율을 선택합니다."
+
+#. WB6v3
+#: sw/uiconfig/swriter/ui/mmlayoutpage.ui:397
+msgctxt "mmlayoutpage|example-atkobject"
+msgid "Preview"
+msgstr "미리 보기"
 
 #. bh5DE
 #: sw/uiconfig/swriter/ui/mmlayoutpage.ui:398
@@ -7084,6 +7186,30 @@ msgstr "편지 병합에 포함할 마지막 레코드의 번호를 입력합니
 msgctxt "mmresultsavedialog|extended_tip|MMResultSaveDialog"
 msgid "Save the mail merge output to file."
 msgstr "편지 병합 결과를 파일로 저장합니다."
+
+#. Vd4X6
+#: sw/uiconfig/swriter/ui/mmsalutationpage.ui:55
+msgctxt "mmsalutationpage|previewft"
+msgid "Preview"
+msgstr "미리 보기"
+
+#. CDmVL
+#: sw/uiconfig/swriter/ui/mmsalutationpage.ui:114
+msgctxt "mmsalutationpage|extended_tip|preview"
+msgid "Displays a preview of the salutation."
+msgstr "인사말 행의 미리 보기를 표시합니다."
+
+#. NUC5G
+#: sw/uiconfig/swriter/ui/mmsalutationpage.ui:138
+msgctxt "mmsalutationpage|prev|tooltip_text"
+msgid "Preview Previous Address Block"
+msgstr "이전 주소 블록 미리 보기"
+
+#. 5CDnR
+#: sw/uiconfig/swriter/ui/mmsalutationpage.ui:157
+msgctxt "mmsalutationpage|next|tooltip_text"
+msgid "Preview Next Address Block"
+msgstr "다음 주소 블록 미리 보기"
 
 #. wMLEZ
 #: sw/uiconfig/swriter/ui/mmsalutationpage.ui:542
@@ -7911,13 +8037,13 @@ msgstr "양식(~R)"
 #: sw/uiconfig/swriter/ui/notebookbar.ui:17014
 msgctxt "WriterNotebookbar|FormMenuButton"
 msgid "E_xtension"
-msgstr "확장(_X)"
+msgstr "확장 기능(_X)"
 
 #. Gtj2Y
 #: sw/uiconfig/swriter/ui/notebookbar.ui:17088
 msgctxt "WriterNotebookbar|ExtensionLabel"
 msgid "E~xtension"
-msgstr "확장(~X)"
+msgstr "확장 기능(~X)"
 
 #. FzYUk
 #: sw/uiconfig/swriter/ui/notebookbar.ui:18035
@@ -8037,13 +8163,13 @@ msgstr "양식(~R)"
 #: sw/uiconfig/swriter/ui/notebookbar_compact.ui:17352
 msgctxt "notebookbar_compact|ExtensionMenuButton"
 msgid "E_xtension"
-msgstr "확장(_X)"
+msgstr "확장 기능(_X)"
 
 #. WH5NR
 #: sw/uiconfig/swriter/ui/notebookbar_compact.ui:17410
 msgctxt "notebookbar_compact|ExtensionLabel"
 msgid "E~xtension"
-msgstr "확장(~X)"
+msgstr "확장 기능(~X)"
 
 #. kpc43
 #: sw/uiconfig/swriter/ui/notebookbar_compact.ui:18463
@@ -8061,7 +8187,7 @@ msgstr "양식(_R)"
 #: sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:5130
 msgctxt "notebookbar_groupedbar_compact|ExtensionMenuButton"
 msgid "E_xtension"
-msgstr "확장(_X)"
+msgstr "확장 기능(_X)"
 
 #. Tgwxy
 #: sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:5834
@@ -9351,6 +9477,12 @@ msgctxt "pagenumberdlg|extended_tip|numfmtlb"
 msgid "Select a numbering scheme for the page numbering."
 msgstr "쪽 번호 매기기 방식을 선택합니다."
 
+#. LUsGq
+#: sw/uiconfig/swriter/ui/pagenumberdlg.ui:318
+msgctxt "pagenumberdlg|previewLabel"
+msgid "Preview"
+msgstr "미리 보기"
+
 #. wtJ3h
 #: sw/uiconfig/swriter/ui/pagestylespanel.ui:88
 msgctxt "pagestylespanel|numberbox|extended_tip"
@@ -9909,6 +10041,12 @@ msgctxt "selecttabledialog|column2"
 msgid "Type"
 msgstr "유형"
 
+#. uRHDQ
+#: sw/uiconfig/swriter/ui/selecttabledialog.ui:181
+msgctxt "selecttabledialog|preview"
+msgid "_Preview"
+msgstr "미리 보기(_P)"
+
 #. RWLE7
 #: sw/uiconfig/swriter/ui/sidebarquickfind.ui:40
 msgctxt "sidebarquickfind|find"
@@ -10375,7 +10513,7 @@ msgstr "%PRODUCTNAME이(가) 전자 메일 계정 설정을 테스트하는 중�
 #: sw/uiconfig/swriter/ui/textgridpage.ui:155
 msgctxt "textgridpage|drawingareaWN_EXAMPLE-atkobject"
 msgid "Preview"
-msgstr "미리보기"
+msgstr "미리 보기"
 
 #. hHaUA
 #: sw/uiconfig/swriter/ui/textgridpage.ui:368
@@ -10460,6 +10598,18 @@ msgstr "클릭하여 페이지 스타일을 편집합니다."
 msgctxt "titlepage|extended_tip|DLG_TITLEPAGE"
 msgid "Insert title pages in your document."
 msgstr "문서에 제목 페이지를 삽입합니다."
+
+#. 49G83
+#: sw/uiconfig/swriter/ui/tocdialog.ui:83
+msgctxt "tocdialog|showexample"
+msgid "Preview"
+msgstr "미리 보기"
+
+#. BhG9K
+#: sw/uiconfig/swriter/ui/tocdialog.ui:136
+msgctxt "tocdialog|example-atkobject"
+msgid "Preview"
+msgstr "미리 보기"
 
 #. BYrBV
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:182

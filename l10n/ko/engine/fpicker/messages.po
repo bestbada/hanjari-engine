@@ -16,6 +16,12 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1538497712.000000\n"
 
+#. zBr7H
+#: fpicker/inc/strings.hrc:30
+msgctxt "STR_PREVIEW"
+msgid "File Preview"
+msgstr "파일 미리 보기"
+
 #. iTPzL
 #: fpicker/inc/strings.hrc:32
 msgctxt "RID_FILEOPEN_NOTEXISTENTFILE"
@@ -49,6 +55,12 @@ msgstr "기본 인증서로 서명"
 msgctxt "STR_SVT_FILEPICKER_GPGSIGN"
 msgid "Sign with ~default certificate"
 msgstr "기본 인증서로 서명(~D)"
+
+#. dFf6y
+#: include/fpicker/strings.hrc:22
+msgctxt "STR_SVT_FILEPICKER_SHOW_PREVIEW"
+msgid "Pr~eview"
+msgstr "미리 보기(~E)"
 
 #. t4wDh
 #: include/fpicker/strings.hrc:33
@@ -96,7 +108,7 @@ msgstr "선택한 그래픽 파일을 링크로 삽입합니다."
 #: include/fpicker/strings.hrc:47
 msgctxt "STR_FILEDLG_PREVIEW_CB"
 msgid "Displays a preview of the selected graphic file."
-msgstr "선택한 그래픽 파일의 미리보기를 표시합니다."
+msgstr "선택한 그래픽 파일의 미리 보기를 표시합니다."
 
 #. xWLX2
 #: include/fpicker/strings.hrc:48

@@ -220,6 +220,24 @@ msgctxt "steppedlinesdlg|extended_tip|step_end_rb"
 msgid "Start to step up vertically and end with horizontal line."
 msgstr "수직으로 올라가며 시작하고 가로선으로 끝납니다."
 
+#. PP8jT
+#: chart2/uiconfig/ui/tp_3D_SceneGeometry.ui:150
+msgctxt "tp_3D_SceneGeometry|extended_tip|MTR_FLD_Z_ROTATION"
+msgid "Sets the rotation of the chart on the z axis. The preview responds to the new settings."
+msgstr "Z 축 기준의 차트 회전을 설정합니다. 새 설정 내용은 미리 보기에 바로 적용됩니다."
+
+#. AyMWn
+#: chart2/uiconfig/ui/tp_3D_SceneGeometry.ui:168
+msgctxt "tp_3D_SceneGeometry|extended_tip|MTR_FLD_Y_ROTATION"
+msgid "Sets the rotation of the chart on the y axis. The preview responds to the new settings."
+msgstr "Y 축 기준의 차트 회전을 설정합니다. 새 설정 내용은 미리 보기에 바로 적용됩니다."
+
+#. EGS4B
+#: chart2/uiconfig/ui/tp_3D_SceneGeometry.ui:186
+msgctxt "tp_3D_SceneGeometry|extended_tip|MTR_FLD_X_ROTATION"
+msgid "Sets the rotation of the chart on the x axis. The preview responds to the new settings."
+msgstr "X 축 기준의 차트 회전을 설정합니다. 새 설정 내용은 미리 보기에 바로 적용됩니다."
+
 #. cAvJJ
 #: chart2/uiconfig/ui/tp_3D_SceneIllumination.ui:279
 msgctxt "tp_3D_SceneIllumination|BTN_LIGHTSOURCE_COLOR|tooltip_text"
@@ -255,6 +273,12 @@ msgstr "색 선택 대화 상자에서 색을 선택합니다."
 msgctxt "tp_3D_SceneIllumination|FT_AMBIENTLIGHT"
 msgid "_Ambient Light"
 msgstr "주변광(_A)"
+
+#. snUGf
+#: chart2/uiconfig/ui/tp_3D_SceneIllumination.ui:427
+msgctxt "tp_3D_SceneIllumination|CTL_LIGHT_PREVIEW|tooltip_text"
+msgid "Light Preview"
+msgstr "빛효과 미리 보기"
 
 #. FaKJZ
 #: chart2/uiconfig/ui/tp_AxisPositions.ui:186

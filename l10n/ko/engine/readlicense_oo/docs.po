@@ -43,6 +43,15 @@ msgctxt ""
 msgid "Microsoft Windows 10 or higher"
 msgstr "Microsoft Windows 10 이상"
 
+#. 7qBGn
+#: readme.xrm
+msgctxt ""
+"readme.xrm\n"
+"s2we11\n"
+"readmeitem.text"
+msgid "This \"stand-alone\" ${PRODUCTNAME} installer is provided for users in need of previews, having special needs, and for out-of-the-ordinary cases."
+msgstr "이 \"독립 실행형\" ${PRODUCTNAME} 설치 프로그램은 미리 보기, 특별한 요구 사항, 일반적이지 않은 경우 등 특수한 목적을 가진 사용자를 위해 제공됩니다."
+
 #. jj3UM
 #: readme.xrm
 msgctxt ""

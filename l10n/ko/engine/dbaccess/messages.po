@@ -22,6 +22,12 @@ msgctxt "RID_STR_NO_REFRESH_AFTERLAST"
 msgid "A row cannot be refreshed when the ResultSet is positioned after the last row."
 msgstr "ResultSet이 마지막 행 뒤에 위치해 있으면 행을 새로 고칠 수 없습니다."
 
+#. i4BHJ
+#: dbaccess/inc/strings.hrc:186
+msgctxt "STR_PREVIEW"
+msgid "Preview"
+msgstr "미리 보기"
+
 #. hnyJF
 #: dbaccess/inc/strings.hrc:301
 msgctxt "STR_UNEXPECTED_ERROR"
