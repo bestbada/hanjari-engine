@@ -123,6 +123,16 @@ msgctxt "RID_SW_ERRHDL"
 msgid "Format error discovered in the file in sub-document $(ARG1) at $(ARG2)(row,col)."
 msgstr "파일의 하위 문서 $(ARG1)의 $(ARG2)(행, 열) 위치에서 서식 오류가 발견되었습니다."
 
+#. ioXGn
+#: sw/inc/error.hrc:57
+msgctxt "RID_SW_ERRHDL"
+msgid ""
+"This HTML document contains Basic macros.\n"
+"They were not saved with the current export settings."
+msgstr ""
+"이 HTML 문서에는 기본 매크로가 들어 있습니다.\n"
+"현재 내보내기 설정으로는 저장되지 않았습니다."
+
 #. FzXBo
 #: sw/inc/fldref.hrc:29
 msgctxt "fldrefpage|liststore1"
@@ -1526,6 +1536,18 @@ msgctxt "RID_ATTRIBUTE_NAMES_MAP"
 msgid "Para Auto Writing Mode"
 msgstr "단락 자동 쓰기 모드"
 
+#. C2njC
+#: sw/inc/optload.hrc:39
+msgctxt "STR_ARR_METRIC"
+msgid "Point"
+msgstr "포인트"
+
+#. ZZCxd
+#: sw/inc/optload.hrc:41
+msgctxt "STR_ARR_METRIC"
+msgid "Line"
+msgstr "줄"
+
 #. JDMQe
 #: sw/inc/pageformatpanel.hrc:35
 msgctxt "RID_PAGEFORMATPANEL_MARGINS_INCH"
@@ -1983,6 +2005,12 @@ msgstr "아니요"
 msgctxt "STR_BOOKMARK_FORBIDDENCHARS"
 msgid "Forbidden characters:"
 msgstr "사용할 수 없는 문자:"
+
+#. QRU4j
+#: sw/inc/strings.hrc:266
+msgctxt "STR_READONLY_PATH"
+msgid "The 'AutoText' directories are read-only. Do you want to call the path settings dialog?"
+msgstr "'AutoText' 디렉터리는 읽기 전용입니다. 경로 설정 대화 상자를 여시겠습니까?"
 
 #. ZCaDo
 #: sw/inc/strings.hrc:267
@@ -3491,7 +3519,13 @@ msgstr "낱말 및 글자 수입니다. 클릭하면 낱말 수 세기 대화 �
 #: sw/inc/strings.hrc:1146
 msgctxt "STR_BOOKCTRL_HINT"
 msgid "Page number in document. Click to open Go to Page dialog or right-click for bookmark list."
-msgstr "문서 내 페이지 번호. 클릭하여 페이지 이동창을 열거나, 마우스 오른쪽 버튼을 클릭하여 즐겨찾기 목록을 엽니다."
+msgstr "문서 내 페이지 번호. 클릭하여 페이지 이동 창을 열거나, 마우스 오른쪽 버튼을 클릭하여 즐겨찾기 목록을 엽니다."
+
+#. XaF3v
+#: sw/inc/strings.hrc:1147
+msgctxt "STR_BOOKCTRL_HINT_EXTENDED"
+msgid "Page number in document (Page number on printed document). Click to open Go to Page dialog."
+msgstr "문서 내 페이지 번호 (인쇄된 문서의 페이지 번호). 클릭하여 페이지 이동 창을 엽니다."
 
 #. ng6cd
 #: sw/inc/strings.hrc:1149
@@ -4034,11 +4068,23 @@ msgctxt "ST_CLOSE_DIALOG"
 msgid "~Close"
 msgstr "닫기(~C)"
 
+#. yAAPM
+#: sw/inc/strings.hrc:1448
+msgctxt "STR_SENDER_TOKENS"
+msgid "COMPANY;CR;FIRSTNAME; ;LASTNAME;CR;ADDRESS;CR;CITY; ;STATEPROV; ;POSTALCODE;CR;COUNTRY;CR;"
+msgstr "COMPANY;CR;FIRSTNAME; ;LASTNAME;CR;ADDRESS;CR;CITY; ;STATEPROV; ;POSTALCODE;CR;COUNTRY;CR;"
+
 #. RmBFW
 #: sw/inc/strings.hrc:1452
 msgctxt "STR_DROP_DOWN_EMPTY_LIST"
 msgid "No Item specified"
 msgstr "지정한 항목 없음"
+
+#. kZKCf
+#: sw/inc/strings.hrc:1469
+msgctxt "labeldialog|cards"
+msgid "Business Cards"
+msgstr "명함"
 
 #. ECFij
 #: sw/inc/strings.hrc:1471
@@ -4046,11 +4092,29 @@ msgctxt "STR_MAILCONFIG_DLG_TITLE"
 msgid "Email settings"
 msgstr "전자 메일 설정"
 
+#. gD4D3
+#: sw/inc/strings.hrc:1479
+msgctxt "createautomarkdialog|key1"
+msgid "1st key"
+msgstr "첫 번째 키"
+
+#. BFszo
+#: sw/inc/strings.hrc:1480
+msgctxt "createautomarkdialog|key2"
+msgid "2nd key"
+msgstr "두 번째 키"
+
 #. EoAB8
 #: sw/inc/strings.hrc:1481
 msgctxt "createautomarkdialog|comment"
 msgid "Comment"
 msgstr "코멘트"
+
+#. Shstx
+#: sw/inc/strings.hrc:1482
+msgctxt "createautomarkdialog|casesensitive"
+msgid "Match case"
+msgstr "대/소문자 구분"
 
 #. aHi89
 #: sw/inc/strings.hrc:1488
@@ -4523,6 +4587,12 @@ msgctxt "abstractdialog|extended_tip|AbstractDialog"
 msgid "Copies the headings and a number of subsequent paragraphs in the active document to a new AutoAbstract text document. An AutoAbstract is useful for obtaining an overview of long documents."
 msgstr "현재 문서의 제목과 그 뒤에 이어지는 몇 개의 단락을 새 자동 요약 텍스트 문서로 복사합니다. 자동 요약은 긴 문서의 개요를 파악할 때 유용합니다."
 
+#. mER6A
+#: sw/uiconfig/swriter/ui/addressblockdialog.ui:47
+msgctxt "addressblockdialog|AddressBlockDialog"
+msgid "New Address Block"
+msgstr "새 주소 블록"
+
 #. VeEDs
 #: sw/uiconfig/swriter/ui/addressblockdialog.ui:309
 msgctxt "addressblockdialog|label3"
@@ -4540,6 +4610,24 @@ msgstr "2. 인사말 사용자 지정(_Z)"
 msgctxt "addressblockdialog|extended_tip|addrpreview"
 msgid "Displays a preview of the first database record with the current salutation layout."
 msgstr "현재 인사말 레이아웃을 사용하여 첫 번째 데이터베이스 레코드의 미리 보기를 표시합니다."
+
+#. F4LSk
+#: sw/uiconfig/swriter/ui/alreadyexistsdialog.ui:12
+msgctxt "alreadyexistsdialog|textbuffer1"
+msgid "A document with the name '%1' already exists."
+msgstr "이름이 '%1'인 문서가 이미 존재합니다."
+
+#. rstcF
+#: sw/uiconfig/swriter/ui/alreadyexistsdialog.ui:13
+msgctxt "alreadyexistsdialog|textbuffer2"
+msgid "Please save this document under a different name."
+msgstr "다른 이름으로 이 문서를 저장하십시오."
+
+#. 2FnkB
+#: sw/uiconfig/swriter/ui/annotation.ui:18
+msgctxt "annotationmenu|reply"
+msgid "Reply"
+msgstr "답글"
 
 #. YRAJH
 #: sw/uiconfig/swriter/ui/annotation.ui:32
@@ -4601,6 +4689,12 @@ msgctxt "annotationmenu|formatall"
 msgid "Format All Comments..."
 msgstr "모든 코멘트의 서식..."
 
+#. NPgr3
+#: sw/uiconfig/swriter/ui/asciifilterdialog.ui:8
+msgctxt "asciifilterdialog|AsciiFilterDialog"
+msgid "ASCII Filter Options"
+msgstr "아스키 필터 옵션"
+
 #. qa99e
 #: sw/uiconfig/swriter/ui/asciifilterdialog.ui:98
 msgctxt "asciifilterdialog|label2"
@@ -4625,6 +4719,12 @@ msgctxt "asciifilterdialog|label5"
 msgid "_Paragraph break:"
 msgstr "단락 나누기(_P):"
 
+#. 9ckGF
+#: sw/uiconfig/swriter/ui/asciifilterdialog.ui:231
+msgctxt "asciifilterdialog|lf"
+msgid "_LF"
+msgstr "LF(_L)"
+
 #. BMvpA
 #: sw/uiconfig/swriter/ui/asciifilterdialog.ui:283
 msgctxt "asciifilterdialog|includebom"
@@ -4636,6 +4736,12 @@ msgstr "바이트 순서 표식 포함"
 msgctxt "asciifilterdialog|extended_tip|includebom"
 msgid "For Unicode character set only, a byte order mark (BOM) is a sequence of bytes used to indicate Unicode encoding of a text file."
 msgstr "유니코드 문자 집합에만 해당하며, 바이트 순서 표식(BOM)은 텍스트 파일의 유니코드 인코딩을 나타내는 데 사용하는 바이트 시퀀스입니다."
+
+#. S6E7s
+#: sw/uiconfig/swriter/ui/asksearchdialog.ui:12
+msgctxt "asksearchdialog|AskSearchDialog"
+msgid "To proceed with this action, you must first turn off the \"undo\" function. Do you want to turn off the \"undo\" function?"
+msgstr "이 작업을 하려면 먼저 \"실행 취소\" 기능을 해제해야 합니다. \"실행 취소\" 기능을 해제하시겠습니까?"
 
 #. 5V34F
 #: sw/uiconfig/swriter/ui/assignfieldsdialog.ui:160
@@ -4697,11 +4803,35 @@ msgctxt "extended_tip|authentication"
 msgid "Enables the authentication that is required to send email by SMTP."
 msgstr "SMTP로 전자 메일을 보낼 때 필요한 인증을 사용합니다."
 
+#. ALCGF
+#: sw/uiconfig/swriter/ui/authenticationsettingsdialog.ui:218
+msgctxt "authenticationsettingsdialog|smtpafterpop"
+msgid "The outgoing mail server uses the same authentication as the _incoming mail server"
+msgstr "보내는 메일 서버가 받는 메일 서버와 동일한 인증 사용(_I)"
+
 #. ZEBYd
 #: sw/uiconfig/swriter/ui/authenticationsettingsdialog.ui:228
 msgctxt "extended_tip|smtpafterpop"
 msgid "Select if you are required to first read your email before you can send email."
 msgstr "전자 메일을 보내기 전에 먼저 전자 메일을 읽어야 하는 경우 선택합니다."
+
+#. o6FWC
+#: sw/uiconfig/swriter/ui/authenticationsettingsdialog.ui:323
+msgctxt "authenticationsettingsdialog|pop3"
+msgid "_POP3"
+msgstr "POP3(_P)"
+
+#. b9FGk
+#: sw/uiconfig/swriter/ui/authenticationsettingsdialog.ui:343
+msgctxt "authenticationsettingsdialog|imap"
+msgid "_IMAP"
+msgstr "IMAP(_I)"
+
+#. DVAwX
+#: sw/uiconfig/swriter/ui/authenticationsettingsdialog.ui:436
+msgctxt "authenticationsettingsdialog|port_label"
+msgid "P_ort:"
+msgstr "포트(_O):"
 
 #. NTY8D
 #: sw/uiconfig/swriter/ui/autoformattable.ui:131
@@ -4714,6 +4844,18 @@ msgstr "현재 선택 사항의 미리 보기를 표시합니다."
 msgctxt "autoformattable|extended_tip|add"
 msgid "Adds a new table style to the list."
 msgstr "목록에 새 표 스타일을 추가합니다."
+
+#. SEACv
+#: sw/uiconfig/swriter/ui/autoformattable.ui:260
+msgctxt "autoformattable|label1"
+msgid "Format"
+msgstr "서식"
+
+#. ZVWaV
+#: sw/uiconfig/swriter/ui/autoformattable.ui:290
+msgctxt "autoformattable|numformatcb"
+msgid "Number format"
+msgstr "숫자 서식"
 
 #. BXsZr
 #: sw/uiconfig/swriter/ui/autoformattable.ui:298
@@ -4799,6 +4941,12 @@ msgctxt "autotext|extended_tip|import"
 msgid "Opens a dialog where you can select the 97/2000/XP Word document or template, containing the AutoText entries that you want to import."
 msgstr "가져오려는 상용구 항목이 포함된 마이크로소프트 워드 97/2000/XP 문서나 템플릿을 선택할 수 있는 대화 상자 열기."
 
+#. VuRG2
+#: sw/uiconfig/swriter/ui/autotext.ui:174
+msgctxt "autotext|autotext"
+msgid "AutoTe_xt"
+msgstr "상용구(_X)"
+
 #. kDwAj
 #: sw/uiconfig/swriter/ui/autotext.ui:186
 msgctxt "autotext|extended_tip|autotext"
@@ -4822,6 +4970,18 @@ msgstr "경로 편집 대화 상자를 엽니다. 여기서는 상용구를 저�
 msgctxt "autotext|extended_tip|relfile"
 msgid "Links to AutoText directories on your computer are relative."
 msgstr "컴퓨터의 상용구 디렉터리에 대한 링크는 컴퓨터에 따라 다를 수 있습니다."
+
+#. 95dBG
+#: sw/uiconfig/swriter/ui/autotext.ui:379
+msgctxt "autotext|inserttip"
+msgid "_Display remainder of name as suggestion while typing"
+msgstr "입력할 때 나머지 이름을 제안으로 표시(_D)"
+
+#. Ji8CJ
+#: sw/uiconfig/swriter/ui/autotext.ui:417
+msgctxt "autotext|shortnameft"
+msgid "Shortcut:"
+msgstr "바로 가기:"
 
 #. ZrcM8
 #: sw/uiconfig/swriter/ui/autotext.ui:436
@@ -4991,6 +5151,12 @@ msgctxt "extended tip | email"
 msgid "Type your company email address."
 msgstr "회사 전자 메일 주소를 입력합니다."
 
+#. CCKWa
+#: sw/uiconfig/swriter/ui/businessdatapage.ui:256
+msgctxt "businessdatapage|eastnameft"
+msgid "Company 2nd line:"
+msgstr "회사 두 번째 줄:"
+
 #. dKBDV
 #: sw/uiconfig/swriter/ui/businessdatapage.ui:281
 msgctxt "businessdatapage|company2-atkobject"
@@ -5081,6 +5247,30 @@ msgctxt "extended tip | street"
 msgid "Type the name of company street in this field."
 msgstr "이 필드에 회사의 거리 이름을 입력합니다."
 
+#. ojwcT
+#: sw/uiconfig/swriter/ui/cannotsavelabeldialog.ui:15
+msgctxt "cannotsavelabeldialog|CannotSaveLabelDialog"
+msgid "Predefined labels cannot be overwritten, use another name."
+msgstr "미리 정의된 레이블을 덮어쓸 수 없습니다. 다른 이름을 사용하십시오."
+
+#. Dn8bA
+#: sw/uiconfig/swriter/ui/captionoptions.ui:8
+msgctxt "captionoptions|CaptionOptionsDialog"
+msgid "Caption Options"
+msgstr "캡션 옵션"
+
+#. CKCuY
+#: sw/uiconfig/swriter/ui/captionoptions.ui:120
+msgctxt "captionoptions|liststore1"
+msgid "Category first"
+msgstr "범주 먼저"
+
+#. gETja
+#: sw/uiconfig/swriter/ui/captionoptions.ui:121
+msgctxt "captionoptions|liststore1"
+msgid "Numbering first"
+msgstr "번호 매기기 먼저"
+
 #. ougFj
 #: sw/uiconfig/swriter/ui/captionoptions.ui:125
 msgctxt "captionoptions|extended_tip|caption_order"
@@ -5153,11 +5343,35 @@ msgctxt "cardmediumpage|extended_tip|database"
 msgid "Select the database that you want to use as the data source for your label."
 msgstr "라벨의 데이터 원본으로 사용할 데이터베이스를 선택합니다."
 
+#. Y9YPN
+#: sw/uiconfig/swriter/ui/cardmediumpage.ui:301
+msgctxt "cardmediumpage|label6"
+msgid "Inscription"
+msgstr "문구"
+
+#. iFCWn
+#: sw/uiconfig/swriter/ui/cardmediumpage.ui:347
+msgctxt "cardmediumpage|continuous"
+msgid "_Continuous"
+msgstr "연속(_C)"
+
+#. iqG7v
+#: sw/uiconfig/swriter/ui/cardmediumpage.ui:367
+msgctxt "cardmediumpage|sheet"
+msgid "_Sheet"
+msgstr "낱장(_S)"
+
 #. 3frsE
 #: sw/uiconfig/swriter/ui/cardmediumpage.ui:448
 msgctxt "cardmediumpage|extended_tip|type"
 msgid "Select the size format that you want to use. The available formats depend on the brand you selected in the Brand list. If you want to use a custom label format, select [User], and then click the Format tab to define the format."
 msgstr "사용할 크기 형식을 선택합니다. 사용할 수 있는 형식은 브랜드 목록에서 선택한 브랜드에 따라 다릅니다. 사용자 정의 라벨 형식을 사용하려면 [사용자]를 선택한 다음 서식 탭을 클릭하여 형식을 정의합니다."
+
+#. J96RD
+#: sw/uiconfig/swriter/ui/ccdialog.ui:8
+msgctxt "ccdialog|CCDialog"
+msgid "Copy To"
+msgstr "참조"
 
 #. VBFED
 #: sw/uiconfig/swriter/ui/ccdialog.ui:126
@@ -5188,6 +5402,18 @@ msgstr "이 탭에서 저장하지 않은 수정 사항을 되돌립니다."
 msgctxt "characterproperties|extended_tip|reset"
 msgid "Revert any changes made on the tab shown here to the settings that were present when this dialog was opened."
 msgstr "여기 표시된 탭에서 변경한 내용을 이 대화 상자를 열었을 때의 설정으로 되돌립니다."
+
+#. ujQMD
+#: sw/uiconfig/swriter/ui/charurlpage.ui:72
+msgctxt "charurlpage|label39"
+msgid "Target frame:"
+msgstr "대상 프레임:"
+
+#. 87jG4
+#: sw/uiconfig/swriter/ui/charurlpage.ui:84
+msgctxt "charurlpage|eventpb"
+msgid "Events..."
+msgstr "이벤트..."
 
 #. QKCzL
 #: sw/uiconfig/swriter/ui/charurlpage.ui:91
@@ -5513,11 +5739,29 @@ msgctxt "conditionpage|extended_tip|apply"
 msgid "Click Apply to apply the selected Paragraph Style to the defined context."
 msgstr "선택한 단락 스타일을 정의된 문맥에 적용하려면 적용을 클릭합니다."
 
+#. xExAz
+#: sw/uiconfig/swriter/ui/conditionpage.ui:225
+msgctxt "conditionpage|filter"
+msgid "Table Header"
+msgstr "표 머리글"
+
+#. pwWnz
+#: sw/uiconfig/swriter/ui/conditionpage.ui:227
+msgctxt "conditionpage|filter"
+msgid "Frame"
+msgstr "프레임"
+
 #. EbBvm
 #: sw/uiconfig/swriter/ui/conditionpage.ui:232
 msgctxt "conditionpage|filter"
 msgid "Footer"
 msgstr "꼬리말"
+
+#. dXE2C
+#: sw/uiconfig/swriter/ui/conditionpage.ui:237
+msgctxt "conditionpage|filter"
+msgid " 5th Outline Level"
+msgstr "5번째 개요 수준"
 
 #. tFzDD
 #: sw/uiconfig/swriter/ui/conditionpage.ui:243
@@ -5735,6 +5979,12 @@ msgctxt "converttexttable|extended_tip|tabs"
 msgid "Converts the text to a table using tabs as column markers."
 msgstr "탭을 열 구분 기호로 사용하여 텍스트를 표로 변환합니다."
 
+#. uPkEG
+#: sw/uiconfig/swriter/ui/converttexttable.ui:153
+msgctxt "converttexttable|semicolons"
+msgid "Semicolons"
+msgstr "세미콜론"
+
 #. GqN6W
 #: sw/uiconfig/swriter/ui/converttexttable.ui:162
 msgctxt "converttexttable|extended_tip|semicolons"
@@ -5794,6 +6044,12 @@ msgstr "옵션"
 msgctxt "converttexttable|label5"
 msgid "Format"
 msgstr "서식"
+
+#. EMrtD
+#: sw/uiconfig/swriter/ui/converttexttable.ui:552
+msgctxt "converttexttable|numformatcb"
+msgid "Number format"
+msgstr "숫자 서식"
 
 #. RjBhY
 #: sw/uiconfig/swriter/ui/converttexttable.ui:566
@@ -5855,6 +6111,12 @@ msgctxt "copyfielddialog|label1"
 msgid "Field content"
 msgstr "필드 내용"
 
+#. FxaLn
+#: sw/uiconfig/swriter/ui/createaddresslist.ui:13
+msgctxt "createaddresslist|CreateAddressList"
+msgid "New Address List"
+msgstr "새 주소 목록"
+
 #. rTdBt
 #: sw/uiconfig/swriter/ui/createaddresslist.ui:406
 msgctxt "createaddresslist|CUSTOMIZE"
@@ -5873,11 +6135,29 @@ msgctxt "createaddresslist|extended_tip|CreateAddressList"
 msgid "Enter new addresses or edit the addresses for mail merge documents."
 msgstr "편지 병합 문서에 사용할 새 주소를 입력하거나 주소를 편집합니다."
 
+#. iuN5j
+#: sw/uiconfig/swriter/ui/createautomarkdialog.ui:8
+msgctxt "createautomarkdialog|CreateAutomarkDialog"
+msgid "Edit Concordance File"
+msgstr "용어 색인 파일 편집"
+
 #. 7dr3i
 #: sw/uiconfig/swriter/ui/customizeaddrlistdialog.ui:26
 msgctxt "customizeaddrlistdialog|CustomizeAddrListDialog"
 msgid "Customize Address List"
 msgstr "주소록 사용자 지정"
+
+#. Bmbc2
+#: sw/uiconfig/swriter/ui/datasourcesunavailabledialog.ui:7
+msgctxt "datasourcesunavailabledialog|DataSourcesUnavailableDialog"
+msgid "Create a New Data Source?"
+msgstr "새 데이터 원본을 만드시겠습니까?"
+
+#. FBnGD
+#: sw/uiconfig/swriter/ui/datasourcesunavailabledialog.ui:15
+msgctxt "datasourcesunavailabledialog|DataSourcesUnavailableDialog"
+msgid "No data source has been set up yet. You need a data source, such as a database, to supply data (for example, names and addresses) for the fields."
+msgstr "데이터 원본이 아직 설정되지 않았습니다. 예를 들어 이름이나 주소와 같은 필드용 데이터를 제공하려면, 데이터베이스와 같은 데이터 원본이 필요합니다."
 
 #. sFaqU
 #: sw/uiconfig/swriter/ui/dateformfielddialog.ui:16
@@ -5999,6 +6279,12 @@ msgctxt "editfielddialog|extended_tip|EditFieldDialog"
 msgid "Edit field contents."
 msgstr "필드 내용을 편집합니다."
 
+#. JhRAC
+#: sw/uiconfig/swriter/ui/editsectiondialog.ui:65
+msgctxt "editsectiondialog|options"
+msgid "_Options..."
+msgstr "옵션(_O)..."
+
 #. aqo5i
 #: sw/uiconfig/swriter/ui/editsectiondialog.ui:154
 msgctxt "editsectiondialog|extended_tip|curname"
@@ -6010,6 +6296,12 @@ msgstr "새 구역의 이름을 입력합니다."
 msgctxt "editsectiondialog|extended_tip|link"
 msgid "Inserts the contents of another document or section from another document in the current section."
 msgstr "다른 문서의 내용 또는 다른 문서의 구역을 현재 구역에 삽입합니다."
+
+#. AtCiy
+#: sw/uiconfig/swriter/ui/editsectiondialog.ui:279
+msgctxt "editsectiondialog|dde"
+msgid "DD_E"
+msgstr "DDE(_E)"
 
 #. Mpbee
 #: sw/uiconfig/swriter/ui/editsectiondialog.ui:289
@@ -6077,11 +6369,23 @@ msgctxt "endnotepage|extended_tip|pagestylelb"
 msgid "Select the page style that you want to use for endnotes."
 msgstr "미주에 사용할 페이지 스타일을 선택합니다."
 
+#. taDmw
+#: sw/uiconfig/swriter/ui/endnotepage.ui:253
+msgctxt "endnotepage|label27"
+msgid "Text area"
+msgstr "텍스트 영역"
+
 #. DdZed
 #: sw/uiconfig/swriter/ui/endnotepage.ui:270
 msgctxt "endnotepage|extended_tip|charanchorstylelb"
 msgid "Select the character style that you want to use for endnote anchors in the text area of your document."
 msgstr "문서 본문의 미주 고정 위치에 사용할 문자 스타일을 선택합니다."
+
+#. GwJMG
+#: sw/uiconfig/swriter/ui/endnotepage.ui:283
+msgctxt "endnotepage|label28"
+msgid "Endnote area"
+msgstr "미주 영역"
 
 #. p8rDB
 #: sw/uiconfig/swriter/ui/endnotepage.ui:300
@@ -6106,6 +6410,18 @@ msgstr "봉투에 반송 주소를 포함합니다. 보낸 사람 확인란을 �
 msgctxt "envaddresspage|preview-atkobject"
 msgid "Preview"
 msgstr "미리 보기"
+
+#. uXzTX
+#: sw/uiconfig/swriter/ui/envformatpage.ui:268
+msgctxt "envformatpage|label4"
+msgid "Position"
+msgstr "위치"
+
+#. 7uAao
+#: sw/uiconfig/swriter/ui/envformatpage.ui:474
+msgctxt "envformatpage|label11"
+msgid "Position"
+msgstr "위치"
 
 #. oi8DL
 #: sw/uiconfig/swriter/ui/envformatpage.ui:608
@@ -6191,11 +6507,23 @@ msgctxt "envprinterpage|vertrightu|accessible_name"
 msgid "Vertical Right"
 msgstr "세로 오른쪽"
 
+#. 7F8Pv
+#: sw/uiconfig/swriter/ui/envprinterpage.ui:520
+msgctxt "envprinterpage|setup"
+msgid "Setup..."
+msgstr "설정..."
+
 #. 4GuQN
 #: sw/uiconfig/swriter/ui/envprinterpage.ui:527
 msgctxt "envprinterpage|extended_tip|setup"
 msgid "Opens the Printer Setup dialog where you can define additional printer settings, such as paper format and orientation."
 msgstr "용지 형식 및 방향 같은 추가 프린터 설정을 정의할 수 있는 프린터 설정 대화 상자를 엽니다."
+
+#. eKsEF
+#: sw/uiconfig/swriter/ui/exchangedatabases.ui:122
+msgctxt "exchangedatabases|label5"
+msgid "Databases in Use"
+msgstr "사용 중인 데이터베이스"
 
 #. HNXV3
 #: sw/uiconfig/swriter/ui/exchangedatabases.ui:156
@@ -6208,6 +6536,12 @@ msgstr "데이터베이스 파일(*.odb)을 선택하는 열기 대화 상자를
 msgctxt "exchangedatabases|extended_tip|availablelb"
 msgid "Lists the databases that are registered in Writer."
 msgstr "Writer에 등록된 데이터베이스를 나열합니다."
+
+#. VmBvL
+#: sw/uiconfig/swriter/ui/exchangedatabases.ui:322
+msgctxt "exchangedatabases|label2"
+msgid "Database applied to document:"
+msgstr "문서에 적용된 데이터베이스:"
 
 #. mKEgr
 #: sw/uiconfig/swriter/ui/findentrydialog.ui:8
@@ -6250,6 +6584,12 @@ msgstr "사용 가능한 사용자 정의 형식을 나열합니다."
 msgctxt "flddbpage|extended_tip|numformat"
 msgid "Lists the available user-defined formats."
 msgstr "사용 가능한 사용자 정의 형식을 나열합니다."
+
+#. 5B97z
+#: sw/uiconfig/swriter/ui/flddocinfopage.ui:150
+msgctxt "flddocinfopage|label1"
+msgid "_Type"
+msgstr "유형(_T)"
 
 #. xAe8o
 #: sw/uiconfig/swriter/ui/flddocinfopage.ui:217
@@ -6305,6 +6645,12 @@ msgctxt "flddocumentpage|extended_tip|level"
 msgid "Use this option to specify which heading before the field to display. The selected heading is the first one whose outline level is less than or equal to the specified value. For example, specifying “2” will display the first heading before the field with outline level 1 or outline level 2. Heading numbers can be enabled by using “Tools - Heading Numbering“."
 msgstr "이 옵션을 사용하여 필드 앞의 어느 제목을 표시할지 지정합니다. 개요 수준이 지정한 값 이하인 첫 번째 제목이 선택됩니다. 예를 들어 “2”를 지정하면 필드 앞에서 개요 수준 1 또는 2인 첫 번째 제목을 표시합니다. 제목 번호는 “도구 - 제목 번호 매기기“에서 사용하도록 설정할 수 있습니다."
 
+#. QRcQF
+#: sw/uiconfig/swriter/ui/flddocumentpage.ui:402
+msgctxt "flddocumentpage|minutesft"
+msgid "Offs_et in minutes"
+msgstr "분 단위 보정(_E)"
+
 #. vSCUW
 #: sw/uiconfig/swriter/ui/fldfuncpage.ui:161
 msgctxt "fldfuncpage|label4"
@@ -6329,11 +6675,23 @@ msgctxt "fldfuncpage|extended_tip|value"
 msgid "Sets additional function parameters for fields. The type of parameter depends on the field type that you select."
 msgstr "필드의 추가 함수 매개 변수를 설정합니다. 매개 변수 유형은 선택한 필드 유형에 따라 다릅니다."
 
+#. KyA2D
+#: sw/uiconfig/swriter/ui/fldfuncpage.ui:367
+msgctxt "fldfuncpage|cond1ft"
+msgid "Then"
+msgstr "참일 때"
+
 #. bByDc
 #: sw/uiconfig/swriter/ui/fldfuncpage.ui:386
 msgctxt "fldfuncpage|extended_tip|cond1"
 msgid "Enter the text to display when the condition is met in the Then box, and the text to display when the condition is not met in the Else box."
 msgstr "조건이 충족될 때 표시할 텍스트는 Then 상자에, 조건이 충족되지 않을 때 표시할 텍스트는 Else 상자에 입력합니다."
+
+#. VjhuY
+#: sw/uiconfig/swriter/ui/fldfuncpage.ui:411
+msgctxt "fldfuncpage|cond2ft"
+msgid "Else"
+msgstr "거짓일 때"
 
 #. EACKA
 #: sw/uiconfig/swriter/ui/fldfuncpage.ui:430
@@ -6430,6 +6788,12 @@ msgstr "선택한 필드에 적용할 형식을 클릭하거나, \"추가 형식
 msgctxt "fldvarpage|extended_tip|format"
 msgid "In the Format list, define if the value is inserted as text or as number."
 msgstr "형식 목록에서 값을 텍스트로 삽입할지 숫자로 삽입할지 정의합니다."
+
+#. qPpKb
+#: sw/uiconfig/swriter/ui/fldvarpage.ui:454
+msgctxt "fldvarpage|invisible"
+msgid "Invisi_ble"
+msgstr "안 보임(_B)"
 
 #. 4SBL9
 #: sw/uiconfig/swriter/ui/fldvarpage.ui:462
@@ -6623,11 +6987,23 @@ msgctxt "footnotepage|pos"
 msgid "Position:"
 msgstr "위치:"
 
+#. iA9We
+#: sw/uiconfig/swriter/ui/footnotepage.ui:215
+msgctxt "footnotepage|pospagecb"
+msgid "End of page"
+msgstr "페이지 끝"
+
 #. zqfGN
 #: sw/uiconfig/swriter/ui/footnotepage.ui:227
 msgctxt "footnotepage|extended_tip|pospagecb"
 msgid "Displays footnotes at the bottom of the page."
 msgstr "페이지 아래쪽에 각주를 표시합니다."
+
+#. 8zwoB
+#: sw/uiconfig/swriter/ui/footnotepage.ui:238
+msgctxt "footnotepage|posdoccb"
+msgid "End of document"
+msgstr "문서의 끝"
 
 #. xvD3V
 #: sw/uiconfig/swriter/ui/footnotepage.ui:250
@@ -6707,11 +7083,23 @@ msgctxt "footnotepage|extended_tip|contfromed"
 msgid "Enter the text that you want to display on the page where the footnotes are continued, for example, \"Continued from Page \". Writer automatically inserts the number of the previous page."
 msgstr "각주가 이어지는 페이지에 표시할 텍스트를 입력합니다. 예: \"이전 페이지에서 계속 \". Writer가 이전 페이지 번호를 자동으로 삽입합니다."
 
+#. ZEhG2
+#: sw/uiconfig/swriter/ui/footnotepage.ui:555
+msgctxt "footnotepage|label5"
+msgid "Continuation Notice"
+msgstr "이어짐 안내"
+
 #. soD9k
 #: sw/uiconfig/swriter/ui/footnotepage.ui:569
 msgctxt "footnotepage|extended_tip|FootnotePage"
 msgid "Specifies the formatting for footnotes."
 msgstr "각주의 서식을 지정합니다."
+
+#. JzjqC
+#: sw/uiconfig/swriter/ui/footnotesendnotestabpage.ui:163
+msgctxt "footnotesendnotestabpage|ftnsuffix_label"
+msgid "Aft_er:"
+msgstr "뒤(_E):"
 
 #. ZBerg
 #: sw/uiconfig/swriter/ui/footnotesendnotestabpage.ui:179
@@ -6719,11 +7107,29 @@ msgctxt "footnotesendnotestabpage|extended_tip|ftnnumviewbox"
 msgid "Select the numbering scheme for the footnotes."
 msgstr "각주의 번호 매기기 방식을 선택합니다."
 
+#. MFBgR
+#: sw/uiconfig/swriter/ui/footnotesendnotestabpage.ui:212
+msgctxt "footnotesendnotestabpage|ftnprefix_label"
+msgid "Be_fore:"
+msgstr "앞(_F):"
+
+#. GmatM
+#: sw/uiconfig/swriter/ui/footnotesendnotestabpage.ui:438
+msgctxt "footnotesendnotestabpage|endsuffix_label"
+msgid "Aft_er:"
+msgstr "뒤(_E):"
+
 #. FEZM9
 #: sw/uiconfig/swriter/ui/footnotesendnotestabpage.ui:454
 msgctxt "footnotesendnotestabpage|extended_tip|endnumviewbox"
 msgid "Select the numbering scheme for the endnotes."
 msgstr "미주의 번호 매기기 방식을 선택합니다."
+
+#. iFELv
+#: sw/uiconfig/swriter/ui/footnotesendnotestabpage.ui:487
+msgctxt "footnotesendnotestabpage|endprefix_label"
+msgid "Be_fore:"
+msgstr "앞(_F):"
 
 #. NNwDC
 #: sw/uiconfig/swriter/ui/footnotesendnotestabpage.ui:530
@@ -6742,6 +7148,12 @@ msgstr "옵션"
 msgctxt "formattablepage|extended_tip|name"
 msgid "Enter an internal name for the table. You can use this name to quickly locate the table in the Navigator."
 msgstr "표의 내부 이름을 입력합니다. 이 이름을 사용하여 탐색기에서 표를 빠르게 찾을 수 있습니다."
+
+#. y8Bai
+#: sw/uiconfig/swriter/ui/framedialog.ui:8
+msgctxt "framedialog|FrameDialog"
+msgid "Frame"
+msgstr "프레임"
 
 #. DV6qH
 #: sw/uiconfig/swriter/ui/frmaddpage.ui:85
@@ -7079,11 +7491,35 @@ msgctxt "frmtypepage|extended_tip|FrameTypePage"
 msgid "Specifies the size and the position of the selected object or frame on a page."
 msgstr "페이지에서 선택한 개체 또는 프레임의 크기와 위치를 지정합니다."
 
+#. rJNqX
+#: sw/uiconfig/swriter/ui/frmurlpage.ui:72
+msgctxt "frmurlpage|url_label"
+msgid "_URL:"
+msgstr "URL(_U):"
+
+#. F3UJE
+#: sw/uiconfig/swriter/ui/frmurlpage.ui:100
+msgctxt "frmurlpage|frame_label"
+msgid "_Frame:"
+msgstr "프레임(_F):"
+
 #. N7zSV
 #: sw/uiconfig/swriter/ui/frmurlpage.ui:156
 msgctxt "frmurlpage|extended_tip|frame"
 msgid "Specify the name of the frame where you want to open the targeted file."
 msgstr "대상 파일을 열 프레임의 이름을 지정합니다."
+
+#. MWxs6
+#: sw/uiconfig/swriter/ui/frmurlpage.ui:225
+msgctxt "frmurlpage|client"
+msgid "_Client-side image map"
+msgstr "클라이언트쪽 이미지 맵(_C)"
+
+#. Y49PK
+#: sw/uiconfig/swriter/ui/frmurlpage.ui:249
+msgctxt "frmurlpage|label2"
+msgid "Image Map"
+msgstr "이미지 맵"
 
 #. SB3EF
 #: sw/uiconfig/swriter/ui/frmurlpage.ui:264
@@ -7091,17 +7527,23 @@ msgctxt "frmurlpage|extended_tip|FrameURLPage"
 msgid "Specify the properties of the hyperlink for the selected graphic, frame or OLE object."
 msgstr "선택한 그래픽, 프레임 또는 OLE 개체의 하이퍼링크 속성을 지정합니다."
 
+#. gi42L
+#: sw/uiconfig/swriter/ui/hfmenubutton.ui:47
+msgctxt "headerfootermenu|insert_pagecount"
+msgid "Insert Page Count"
+msgstr "페이지 수 삽입"
+
 #. zHbfS
 #: sw/uiconfig/swriter/ui/hfmenubutton.ui:55
 msgctxt "headerfootermenu|insert_pagecount_in_range"
 msgid "Insert Page Count In Page Numbering Range"
-msgstr "쪽 번호 범위의 페이지 수 삽입"
+msgstr "페이지 번호 범위의 페이지 수 삽입"
 
 #. MNBep
 #: sw/uiconfig/swriter/ui/hfmenubutton.ui:59
 msgctxt "headerfootermenu|insert_pagecount_in_range|tooltip_text"
 msgid "Insert number of pages in the range of pages until the page numbering is modified."
-msgstr "쪽 번호 매기기가 변경되기 전까지의 페이지 범위에 있는 페이지 수를 삽입합니다."
+msgstr "페이지 번호 매기기가 변경되기 전까지의 페이지 범위에 있는 페이지 수를 삽입합니다."
 
 #. bjWdX
 #: sw/uiconfig/swriter/ui/indexentry.ui:63
@@ -7325,6 +7767,18 @@ msgctxt "inputfielddialog|extended_tip|text"
 msgid "This box displays the name that you entered in the Reference box on the Functions or Variables tab of the Fields dialog. The box underneath displays the contents of the field."
 msgstr "이 상자에는 필드 대화 상자의 함수 탭이나 변수 탭에 있는 참조 상자에 입력한 이름이 표시됩니다. 아래 상자에는 필드의 내용이 표시됩니다."
 
+#. gscMt
+#: sw/uiconfig/swriter/ui/inputwinmenu.ui:25
+msgctxt "inputwinmenu|round"
+msgid "Round"
+msgstr "반올림"
+
+#. cfE6B
+#: sw/uiconfig/swriter/ui/inputwinmenu.ui:51
+msgctxt "inputwinmenu|pow"
+msgid "Power"
+msgstr "거듭제곱"
+
 #. 8EE7z
 #: sw/uiconfig/swriter/ui/inputwinmenu.ui:223
 msgctxt "inputwinmenu|extended_tip|operators"
@@ -7378,6 +7832,12 @@ msgstr "정수"
 msgctxt "inputwinmenu|extended_tip|functions"
 msgid "You can choose from the following trigonometric functions:"
 msgstr "다음 삼각 함수 중에서 선택할 수 있습니다."
+
+#. FBi9x
+#: sw/uiconfig/swriter/ui/insertautotextdialog.ui:136
+msgctxt "insertautotextdialog|label1"
+msgid "Autotexts for Shortcut "
+msgstr "바로 가기의 상용구 "
 
 #. dpXKq
 #: sw/uiconfig/swriter/ui/insertbookmark.ui:24
@@ -7625,6 +8085,12 @@ msgctxt "insertdbcolumnsdialog|extended_tip|tabletxtcols"
 msgid "Select the database columns that you want to insert in the document."
 msgstr "문서에 삽입할 데이터베이스 열을 선택합니다."
 
+#. DJStE
+#: sw/uiconfig/swriter/ui/insertdbcolumnsdialog.ui:623
+msgctxt "insertdbcolumnsdialog|tableheading"
+msgid "Insert table heading"
+msgstr "표 머리글 삽입"
+
 #. CEFVA
 #: sw/uiconfig/swriter/ui/insertdbcolumnsdialog.ui:673
 msgctxt "insertdbcolumnsdialog|extended_tip|rowonly"
@@ -7787,6 +8253,12 @@ msgctxt "labeldialog|extended_tip|LabelDialog"
 msgid "Allows you to create labels. Labels are created in a text document."
 msgstr "레이블을 만들 수 있습니다. 레이블은 텍스트 문서로 만들어집니다."
 
+#. ZNbvM
+#: sw/uiconfig/swriter/ui/labelformatpage.ui:36
+msgctxt "labelformatpage|label1"
+msgid "Hori_zontal pitch:"
+msgstr "가로 간격(_Z):"
+
 #. tEZv9
 #: sw/uiconfig/swriter/ui/labeloptionspage.ui:119
 msgctxt "labeloptionspage|extended_tip|cols"
@@ -7805,11 +8277,35 @@ msgctxt "labeloptionspage|extended_tip|synchronize"
 msgid "Allows you to edit a single label or business card and updates the contents of the remaining labels or business cards on the page when you click the Synchronize Labels button."
 msgstr "레이블 하나 또는 명함을 편집할 수 있으며, 레이블 동기화 단추를 클릭하면 페이지의 나머지 레이블 또는 명함 내용이 업데이트됩니다."
 
+#. 97jZe
+#: sw/uiconfig/swriter/ui/labeloptionspage.ui:210
+msgctxt "labeloptionspage|label1"
+msgid "Distribute"
+msgstr "배분"
+
+#. f57xo
+#: sw/uiconfig/swriter/ui/labeloptionspage.ui:241
+msgctxt "labeloptionspage|setup"
+msgid "Setup..."
+msgstr "설정..."
+
 #. eBLwT
 #: sw/uiconfig/swriter/ui/labeloptionspage.ui:248
 msgctxt "labeloptionspage|extended_tip|setup"
 msgid "Opens the Printer Setup dialog."
 msgstr "프린터 설정 대화 상자를 엽니다."
+
+#. PQHNf
+#: sw/uiconfig/swriter/ui/linenumbering.ui:27
+msgctxt "linenumbering|LineNumberingDialog"
+msgid "Line Numbering"
+msgstr "줄 번호 매기기"
+
+#. fUTMR
+#: sw/uiconfig/swriter/ui/linenumbering.ui:102
+msgctxt "linenumbering|shownumbering"
+msgid "Show numbering"
+msgstr "번호 매기기 표시"
 
 #. brVav
 #: sw/uiconfig/swriter/ui/linenumbering.ui:111
@@ -7847,6 +8343,18 @@ msgctxt "linenumbering|extended_tip|intervalspin"
 msgid "Enter the counting interval for the line numbers."
 msgstr "줄 번호의 매김 간격을 입력합니다."
 
+#. YatD8
+#: sw/uiconfig/swriter/ui/linenumbering.ui:313
+msgctxt "linenumbering|intervallines"
+msgid "lines"
+msgstr "줄"
+
+#. Lsj2A
+#: sw/uiconfig/swriter/ui/linenumbering.ui:380
+msgctxt "linenumbering|every"
+msgid "Every:"
+msgstr "간격:"
+
 #. fwXBB
 #: sw/uiconfig/swriter/ui/linenumbering.ui:400
 msgctxt "linenumbering|extended_tip|textentry"
@@ -7865,6 +8373,12 @@ msgctxt "linenumbering|extended_tip|blanklines"
 msgid "Includes empty paragraphs in the line count."
 msgstr "줄 수를 셀 때 빈 단락을 포함합니다."
 
+#. qnnhG
+#: sw/uiconfig/swriter/ui/linenumbering.ui:508
+msgctxt "linenumbering|linesintextframes"
+msgid "Lines in text frames"
+msgstr "텍스트 프레임의 줄"
+
 #. ShHR5
 #: sw/uiconfig/swriter/ui/linenumbering.ui:516
 msgctxt "linenumbering|extended_tip|linesintextframes"
@@ -7876,6 +8390,12 @@ msgstr "프레임 안의 텍스트에 줄 번호를 추가합니다. 번호 매�
 msgctxt "linenumbering|showfooterheadernumbering"
 msgid "Include header and footer"
 msgstr "머리글 및 꼬리말 포함"
+
+#. FPgbW
+#: sw/uiconfig/swriter/ui/linenumbering.ui:543
+msgctxt "linenumbering|restarteverynewpage"
+msgid "Restart every new page"
+msgstr "새 페이지에서 다시 시작"
 
 #. khfKF
 #: sw/uiconfig/swriter/ui/linenumbering.ui:551
@@ -7913,6 +8433,12 @@ msgctxt "extended_tip|serverauthentication"
 msgid "Opens the Server Authentication dialog where you can specify the server authentication settings for secure email."
 msgstr "보안 전자 메일의 서버 인증 설정을 지정할 수 있는 서버 인증 대화 상자를 엽니다."
 
+#. BNGrw
+#: sw/uiconfig/swriter/ui/mailconfigpage.ui:334
+msgctxt "mailconfigpage|port_label"
+msgid "_Port:"
+msgstr "포트(_P):"
+
 #. cTjiC
 #: sw/uiconfig/swriter/ui/mailconfigpage.ui:346
 msgctxt "mailconfigpage|secure"
@@ -7924,6 +8450,12 @@ msgstr "보안 연결(TLS/SSL) 사용(_U)"
 msgctxt "extended_tip|secure"
 msgid "When available, uses a secure connection to send emails."
 msgstr "가능한 경우 보안 연결을 사용하여 전자 메일을 보냅니다."
+
+#. U82eq
+#: sw/uiconfig/swriter/ui/mailconfigpage.ui:374
+msgctxt "mailconfigpage|test"
+msgid "_Test Settings"
+msgstr "설정 테스트(_T)"
 
 #. TTCNG
 #: sw/uiconfig/swriter/ui/mailconfigpage.ui:451
@@ -7937,6 +8469,24 @@ msgctxt "extended_tip|MailConfigPage"
 msgid "Specifies the user information and server settings for when you send form letters as email messages."
 msgstr "서식 편지를 전자 메일 메시지로 보낼 때 사용할 사용자 정보와 서버 설정을 지정합니다."
 
+#. VCERP
+#: sw/uiconfig/swriter/ui/mailmerge.ui:178
+msgctxt "mailmerge|rbfrom"
+msgid "_From:"
+msgstr "시작(_F):"
+
+#. kSjcA
+#: sw/uiconfig/swriter/ui/mailmerge.ui:221
+msgctxt "mailmerge|label3"
+msgid "_To:"
+msgstr "끝(_T):"
+
+#. UeS6C
+#: sw/uiconfig/swriter/ui/mailmerge.ui:321
+msgctxt "mailmerge|electronic"
+msgid "_Electronic"
+msgstr "전자 메일(_E)"
+
 #. BFG5Y
 #: sw/uiconfig/swriter/ui/mailmerge.ui:416
 msgctxt "mailmerge|extended_tip|individualdocuments"
@@ -7948,6 +8498,30 @@ msgstr "데이터 레코드마다 문서를 하나씩 만듭니다."
 msgctxt "mailmerge|extended_tip|generate"
 msgid "Generate each file name from data contained in a database."
 msgstr "데이터베이스에 있는 데이터로 각 파일 이름을 생성합니다."
+
+#. Bjh2Z
+#: sw/uiconfig/swriter/ui/mailmerge.ui:578
+msgctxt "mailmerge|subjectlabel"
+msgid "_Subject:"
+msgstr "제목(_S):"
+
+#. bqGD8
+#: sw/uiconfig/swriter/ui/mailmerge.ui:607
+msgctxt "mailmerge|attachmentslabel"
+msgid "Attachments:"
+msgstr "첨부 파일:"
+
+#. f5arv
+#: sw/uiconfig/swriter/ui/mailmerge.ui:670
+msgctxt "mailmerge|html"
+msgid "HTM_L"
+msgstr "HTML(_L)"
+
+#. aqcBi
+#: sw/uiconfig/swriter/ui/mailmerge.ui:685
+msgctxt "mailmerge|rtf"
+msgid "RT_F"
+msgstr "RTF(_F)"
 
 #. Ew2Bo
 #: sw/uiconfig/swriter/ui/mailmergedialog.ui:108
@@ -8051,6 +8625,18 @@ msgctxt "mergetabledialog|extended_tip|MergeTableDialog"
 msgid "Combines two consecutive tables into a single table. The tables must be directly next to each other and not separated by an empty paragraph."
 msgstr "연속된 두 표를 하나의 표로 합칩니다. 표는 빈 단락 없이 서로 바로 붙어 있어야 합니다."
 
+#. XGCEE
+#: sw/uiconfig/swriter/ui/mmaddressblockpage.ui:291
+msgctxt "mmaddressblockpage|settings"
+msgid "_More..."
+msgstr "자세히(_M)..."
+
+#. 6UxZF
+#: sw/uiconfig/swriter/ui/mmaddressblockpage.ui:349
+msgctxt "mmaddressblockpage|hideempty"
+msgid "_Suppress lines with just empty fields"
+msgstr "빈 필드만 있는 줄 숨기기(_S)"
+
 #. K73zi
 #: sw/uiconfig/swriter/ui/mmaddressblockpage.ui:415
 msgctxt "mmaddressblockpage|extended_tip|addresspreview"
@@ -8074,6 +8660,12 @@ msgstr "다음 주소 블록 미리 보기"
 msgctxt "mmaddressblockpage|extended_tip|MMAddressBlockPage"
 msgid "Specify the recipients for the mail merge document as well as the layout of the address block."
 msgstr "편지 병합 문서의 받는 사람과 주소 블록의 레이아웃을 지정합니다."
+
+#. VGzPa
+#: sw/uiconfig/swriter/ui/mmcreatingdialog.ui:96
+msgctxt "mmcreatingdialog|progress"
+msgid "%X of %Y"
+msgstr "%X/%Y"
 
 #. qaDqV
 #: sw/uiconfig/swriter/ui/mmlayoutpage.ui:359
@@ -8165,6 +8757,12 @@ msgctxt "mmresultemaildialog|extended_tip|mailto"
 msgid "Select the database field that contains the email address of the recipient."
 msgstr "받는 사람의 전자 메일 주소가 들어 있는 데이터베이스 필드를 선택합니다."
 
+#. H6VrM
+#: sw/uiconfig/swriter/ui/mmresultemaildialog.ui:147
+msgctxt "mmresultemaildialog|copyto"
+msgid "_Copy to..."
+msgstr "참조(_C)..."
+
 #. RsFBa
 #: sw/uiconfig/swriter/ui/mmresultemaildialog.ui:154
 msgctxt "mmresultemaildialog|extended_tip|copyto"
@@ -8176,6 +8774,12 @@ msgstr "참조 또는 숨은 참조 주소를 하나 이상 지정할 수 있는
 msgctxt "mmresultemaildialog|extended_tip|subject"
 msgid "Enter the subject line for the email messages."
 msgstr "전자 메일 메시지의 제목을 입력합니다."
+
+#. DRHXR
+#: sw/uiconfig/swriter/ui/mmresultemaildialog.ui:199
+msgctxt "mmresultemaildialog|sendasft"
+msgid "Sen_d as"
+msgstr "보내기 형식(_D)"
 
 #. kEPGB
 #: sw/uiconfig/swriter/ui/mmresultemaildialog.ui:216
@@ -8201,17 +8805,35 @@ msgctxt "mmresultemaildialog|extended_tip|attach"
 msgid "Shows the name of the attachment."
 msgstr "첨부 파일의 이름을 표시합니다."
 
+#. 3JkpG
+#: sw/uiconfig/swriter/ui/mmresultemaildialog.ui:348
+msgctxt "mmresultemaildialog|label2"
+msgid "Email Options"
+msgstr "이메일 옵션"
+
 #. FxrTt
 #: sw/uiconfig/swriter/ui/mmresultemaildialog.ui:385
 msgctxt "mmresultemaildialog|extended_tip|sendallrb"
 msgid "Select to send emails to all recipients."
 msgstr "모든 받는 사람에게 전자 메일을 보내려면 선택합니다."
 
+#. EN8Jh
+#: sw/uiconfig/swriter/ui/mmresultemaildialog.ui:403
+msgctxt "mmresultemaildialog|fromrb"
+msgid "_From"
+msgstr "시작(_F)"
+
 #. kdkiA
 #: sw/uiconfig/swriter/ui/mmresultemaildialog.ui:415
 msgctxt "mmresultemaildialog|extended_tip|fromrb"
 msgid "Selects a range of records starting at the record number in the From box and ending at the record number in the To box."
 msgstr "시작 상자의 레코드 번호부터 끝 상자의 레코드 번호까지의 레코드 범위를 선택합니다."
+
+#. S2Qdz
+#: sw/uiconfig/swriter/ui/mmresultemaildialog.ui:428
+msgctxt "mmresultemaildialog|toft"
+msgid "_To"
+msgstr "끝(_T)"
 
 #. mDfQb
 #: sw/uiconfig/swriter/ui/mmresultemaildialog.ui:450
@@ -8261,11 +8883,23 @@ msgctxt "mmresultprintdialog|extended_tip|printallrb"
 msgid "Prints documents for all recipients."
 msgstr "모든 받는 사람의 문서를 인쇄합니다."
 
+#. 4fHrU
+#: sw/uiconfig/swriter/ui/mmresultprintdialog.ui:218
+msgctxt "mmresultprintdialog|fromrb"
+msgid "_From"
+msgstr "시작(_F)"
+
 #. tKUPY
 #: sw/uiconfig/swriter/ui/mmresultprintdialog.ui:230
 msgctxt "mmresultprintdialog|extended_tip|fromrb"
 msgid "Selects a range of records starting at the record number in the From box and ending at the record number in the To box."
 msgstr "시작 상자의 레코드 번호부터 끝 상자의 레코드 번호까지의 레코드 범위를 선택합니다."
+
+#. 9nnCK
+#: sw/uiconfig/swriter/ui/mmresultprintdialog.ui:243
+msgctxt "mmresultprintdialog|toft"
+msgid "_To"
+msgstr "끝(_T)"
 
 #. pVf6R
 #: sw/uiconfig/swriter/ui/mmresultprintdialog.ui:265
@@ -8291,6 +8925,12 @@ msgctxt "mmresultprintdialog|extended_tip|MMResultPrintDialog"
 msgid "Prints the mail merge output for all or some recipients."
 msgstr "편지 병합 결과를 전체 또는 일부 받는 사람용으로 인쇄합니다."
 
+#. htZAM
+#: sw/uiconfig/swriter/ui/mmresultsavedialog.ui:38
+msgctxt "mmresultsavedialog|ok"
+msgid "Save Documents"
+msgstr "문서 저장"
+
 #. H5YKR
 #: sw/uiconfig/swriter/ui/mmresultsavedialog.ui:46
 msgctxt "mmresultsavedialog|extended_tip|ok"
@@ -8315,11 +8955,23 @@ msgctxt "mmresultsavedialog|label2"
 msgid "Save As Options"
 msgstr "다른 이름으로 저장 옵션"
 
+#. xRGbs
+#: sw/uiconfig/swriter/ui/mmresultsavedialog.ui:191
+msgctxt "mmresultsavedialog|fromrb"
+msgid "_From"
+msgstr "시작(_F)"
+
 #. gvAQf
 #: sw/uiconfig/swriter/ui/mmresultsavedialog.ui:202
 msgctxt "mmresultsavedialog|extended_tip|fromrb"
 msgid "Selects a range of records starting at the record number in the From box and ending at the record number in the To box."
 msgstr "시작 상자의 레코드 번호부터 끝 상자의 레코드 번호까지의 레코드 범위를 선택합니다."
+
+#. LGEwR
+#: sw/uiconfig/swriter/ui/mmresultsavedialog.ui:215
+msgctxt "mmresultsavedialog|toft"
+msgid "_To"
+msgstr "끝(_T)"
 
 #. XML8V
 #: sw/uiconfig/swriter/ui/mmresultsavedialog.ui:238
@@ -8362,6 +9014,12 @@ msgstr "이전 주소 블록 미리 보기"
 msgctxt "mmsalutationpage|next|tooltip_text"
 msgid "Preview Next Address Block"
 msgstr "다음 주소 블록 미리 보기"
+
+#. rWpBq
+#: sw/uiconfig/swriter/ui/mmsalutationpage.ui:211
+msgctxt "mmsalutationpage|greeting"
+msgid "This document should contain a salutation"
+msgstr "이 문서에 인사말 넣기"
 
 #. wMLEZ
 #: sw/uiconfig/swriter/ui/mmsalutationpage.ui:542
@@ -8428,6 +9086,12 @@ msgstr "연결 상태"
 msgctxt "mmsendmails|transferstatus"
 msgid "%1 of %2 emails processed"
 msgstr "전자 메일 %2개 중 %1개 처리됨"
+
+#. 7xjc3
+#: sw/uiconfig/swriter/ui/mmsendmails.ui:198
+msgctxt "mmsendmails|errorstatus"
+msgid "Emails not sent: %1"
+msgstr "보내지 못한 이메일: %1"
 
 #. 2CxFG
 #: sw/uiconfig/swriter/ui/mmsendmails.ui:245
@@ -9155,6 +9819,18 @@ msgctxt "newuserindexdialog|label2"
 msgid "_Name:"
 msgstr "이름(_N):"
 
+#. fDqyq
+#: sw/uiconfig/swriter/ui/notebookbar.ui:8666
+msgctxt "WriterNotebookbar|ReviewMenuButton"
+msgid "_Review"
+msgstr "검토(_R)"
+
+#. rsvWQ
+#: sw/uiconfig/swriter/ui/notebookbar.ui:8751
+msgctxt "WriterNotebookbar|ReviewLabel"
+msgid "~Review"
+msgstr "검토(~R)"
+
 #. CAFm3
 #: sw/uiconfig/swriter/ui/notebookbar.ui:13610
 msgctxt "WriterNotebookbar|DrawMenuButton"
@@ -9359,6 +10035,12 @@ msgctxt "notebookbar_compact|DevLabel"
 msgid "~Tools"
 msgstr "도구(~T)"
 
+#. wUssG
+#: sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:4321 sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:5661
+msgctxt "notebookbar_groupedbar_compact|ParagraphButton"
+msgid "_Paragraph"
+msgstr "단락(_P)"
+
 #. bgPuY
 #: sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:5038 sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:12162
 msgctxt "notebookbar_groupedbar_compact|FormButton"
@@ -9388,6 +10070,12 @@ msgstr "그리기(_R)"
 msgctxt "notebookbar_groupedbar_compact|draw"
 msgid "_Shape"
 msgstr "도형(_S)"
+
+#. cbMTW
+#: sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:7722
+msgctxt "notebookbar_groupedbar_compact|3Db"
+msgid "3_D"
+msgstr "3D(_D)"
 
 #. BTzDn
 #: sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:7949
@@ -9431,6 +10119,12 @@ msgctxt "notebookbar_groupedbar_compact|CommentsButton"
 msgid "_Comments"
 msgstr "코멘트(_C)"
 
+#. RFMpm
+#: sw/uiconfig/swriter/ui/notebookbar_groupedbar_full.ui:5135 sw/uiconfig/swriter/ui/notebookbar_groupedbar_full.ui:6885 sw/uiconfig/swriter/ui/notebookbar_groupedbar_full.ui:9619
+msgctxt "notebookbar_groupedbar_full|ParagraphButton"
+msgid "_Paragraph"
+msgstr "단락(_P)"
+
 #. q6NwY
 #: sw/uiconfig/swriter/ui/notebookbar_groupedbar_full.ui:6107 sw/uiconfig/swriter/ui/notebookbar_groupedbar_full.ui:15967
 msgctxt "notebookbar_groupedbar_full|FormButton"
@@ -9443,11 +10137,23 @@ msgctxt "notebookbar_groupedbar_full|CommentsButton"
 msgid "_Comments"
 msgstr "코멘트(_C)"
 
+#. rDBLq
+#: sw/uiconfig/swriter/ui/notebookbar_groupedbar_full.ui:11819
+msgctxt "notebookbar_groupedbar_full|3DButton"
+msgid "3_D"
+msgstr "3D(_D)"
+
 #. DzzAv
 #: sw/uiconfig/swriter/ui/notebookbar_groupedbar_full.ui:13581
 msgctxt "notebookbar_groupedbar_full|FrameButton"
 msgid "_Object"
 msgstr "개체(_O)"
+
+#. W7NR4
+#: sw/uiconfig/swriter/ui/notebookbar_groupedbar_full.ui:14436
+msgctxt "notebookbar_groupedbar_full|FrameButton"
+msgid "F_rame"
+msgstr "프레임(_R)"
 
 #. 4uDNR
 #: sw/uiconfig/swriter/ui/notebookbar_groups.ui:224
@@ -9455,11 +10161,35 @@ msgctxt "notebookbar_groups|bookmark"
 msgid "Bookmark"
 msgstr "즐겨찾기"
 
+#. JE3bf
+#: sw/uiconfig/swriter/ui/notebookbar_groups.ui:233
+msgctxt "notebookbar_groups|crossreference"
+msgid "Cross-Reference"
+msgstr "상호 참조"
+
+#. w6XXT
+#: sw/uiconfig/swriter/ui/notebookbar_groups.ui:2137
+msgctxt "notebookbar_groups|wrapb"
+msgid "Wrap"
+msgstr "텍스트 배치"
+
+#. QdS8h
+#: sw/uiconfig/swriter/ui/notebookbar_groups.ui:2156
+msgctxt "notebookbar_groups|lockb"
+msgid "Lock"
+msgstr "잠금"
+
 #. H7zCN
 #: sw/uiconfig/swriter/ui/notebookbar_groups.ui:2298
 msgctxt "notebookbar_groups|wrapright"
 msgid "After"
 msgstr "뒤"
+
+#. PGXfq
+#: sw/uiconfig/swriter/ui/notebookbar_groups.ui:2307
+msgctxt "notebookbar_groups|wrapthrough"
+msgid "Through"
+msgstr "관통"
 
 #. 62pRF
 #: sw/uiconfig/swriter/ui/numberingnamedialog.ui:138
@@ -9713,11 +10443,45 @@ msgctxt "optcaptionpage|extended_tip|applyborder"
 msgid "Applies the border and shadow of the object to the caption frame."
 msgstr "개체의 테두리와 그림자를 캡션 프레임에 적용합니다."
 
+#. Xxb3U
+#: sw/uiconfig/swriter/ui/optcaptionpage.ui:552
+msgctxt "optcaptionpage|label10"
+msgid "Category and Frame Format"
+msgstr "범주 및 프레임 형식"
+
+#. RBGFT
+#: sw/uiconfig/swriter/ui/optcaptionpage.ui:650
+msgctxt "optcaptionpage|label1"
+msgid ""
+"Add captions automatically\n"
+"when inserting:"
+msgstr ""
+"삽입할 때 자동으로\n"
+"캡션 추가:"
+
+#. kUskc
+#: sw/uiconfig/swriter/ui/optcaptionpage.ui:727
+msgctxt "optcaptionpage|captionorder"
+msgid "Category first"
+msgstr "범주 먼저"
+
+#. AiEA9
+#: sw/uiconfig/swriter/ui/optcaptionpage.ui:728
+msgctxt "optcaptionpage|captionorder"
+msgid "Numbering first"
+msgstr "번호 먼저"
+
 #. jiB5c
 #: sw/uiconfig/swriter/ui/optcaptionpage.ui:732
 msgctxt "optcaptionpage|extended_tip|captionorder"
 msgid "Place the caption number before or after the caption category."
 msgstr "캡션 번호를 캡션 범주의 앞 또는 뒤에 배치합니다."
+
+#. cCUqS
+#: sw/uiconfig/swriter/ui/optcomparison.ui:125
+msgctxt "optcomparison|useRSID"
+msgid "Take it into account when comparing"
+msgstr "비교할 때 반영"
 
 #. ZVuBe
 #: sw/uiconfig/swriter/ui/optcompatpage.ui:116
@@ -9867,6 +10631,12 @@ msgctxt "extended_tip|cursorinprot"
 msgid "Specifies that you can set the cursor in a protected area, but cannot make any changes."
 msgstr "보호된 영역에 커서를 둘 수는 있지만 변경은 할 수 없도록 지정합니다."
 
+#. s9cDX
+#: sw/uiconfig/swriter/ui/optformataidspage.ui:573
+msgctxt "optformataidspage|cursoronoff"
+msgid "_Direct cursor"
+msgstr "직접 커서(_D)"
+
 #. AoLf5
 #: sw/uiconfig/swriter/ui/optformataidspage.ui:581
 msgctxt "extended_tip|cursoronoff"
@@ -9908,6 +10678,12 @@ msgstr "왼쪽 단락 여백"
 msgctxt "optformataidspage|fillmargin"
 msgid "Paragraph alignment"
 msgstr "단락 맞춤"
+
+#. zGjgi
+#: sw/uiconfig/swriter/ui/optformataidspage.ui:672
+msgctxt "optformataidspage|cursorlabel"
+msgid "Direct Cursor"
+msgstr "직접 커서"
 
 #. rJxta
 #: sw/uiconfig/swriter/ui/optformataidspage.ui:717
@@ -10111,7 +10887,7 @@ msgstr "이 설정을 활성화하면 서식 - 단락 - 들여쓰기 및 간격 
 #: sw/uiconfig/swriter/ui/optgeneralpage.ui:399
 msgctxt "extended_tip|squaremode"
 msgid "When this setting is enabled, the text grid will look like square page."
-msgstr "이 설정을 활성화하면 텍스트 눈금이 원고지 모양으로 표시됩니다."
+msgstr "이 설정을 활성화하면 텍스트 격자가 원고지 모양으로 표시됩니다."
 
 #. dgznZ
 #: sw/uiconfig/swriter/ui/optgeneralpage.ui:629
@@ -10215,6 +10991,12 @@ msgctxt "extended_tip|numformatting"
 msgid "Specifies that numbers in a text table are recognized and formatted as numbers."
 msgstr "텍스트 표의 숫자를 인식하여 숫자로 서식을 지정하도록 합니다."
 
+#. U6v8M
+#: sw/uiconfig/swriter/ui/opttablepage.ui:244
+msgctxt "opttablepage|numfmtformatting"
+msgid "N_umber format recognition"
+msgstr "숫자 서식 인식(_U)"
+
 #. 7CocC
 #: sw/uiconfig/swriter/ui/opttablepage.ui:253
 msgctxt "extended_tip|numfmtformatting"
@@ -10268,6 +11050,12 @@ msgstr "행을 삽입할 때의 기본값을 지정합니다."
 msgctxt "extended_tip|colinsert"
 msgid "Specifies the default value for inserting columns."
 msgstr "열을 삽입할 때의 기본값을 지정합니다."
+
+#. WG9hA
+#: sw/uiconfig/swriter/ui/opttablepage.ui:808
+msgctxt "opttablepage|label3"
+msgid "Keyboard Handling"
+msgstr "키보드 조작"
 
 #. XKdEA
 #: sw/uiconfig/swriter/ui/opttablepage.ui:823
@@ -10455,6 +11243,16 @@ msgctxt "outlinepositionpage|numalign"
 msgid "Alignment:"
 msgstr "맞춤:"
 
+#. DCbYC
+#: sw/uiconfig/swriter/ui/outlinepositionpage.ui:171
+msgctxt "outlinepositionpage|numdist"
+msgid ""
+"Minimum space between\n"
+"numbering and text:"
+msgstr ""
+"번호와 텍스트 사이의\n"
+"최소 간격:"
+
 #. qNaWE
 #: sw/uiconfig/swriter/ui/outlinepositionpage.ui:193
 msgctxt "outlinepositionpage|extended_tip|numdistmf"
@@ -10466,6 +11264,12 @@ msgstr "원하는 최소 간격을 확보하도록 번호 매기기 기호의 �
 msgctxt "outlinepositionpage|extended_tip|numberingwidthmf"
 msgid "Enter the width of the numbering area. The numbering symbol can be left, center or right in this area."
 msgstr "번호 매기기 영역의 너비를 입력합니다. 번호 매기기 기호는 이 영역에서 왼쪽, 가운데 또는 오른쪽에 놓을 수 있습니다."
+
+#. aZwtj
+#: sw/uiconfig/swriter/ui/outlinepositionpage.ui:238
+msgctxt "outlinepositionpage|relative"
+msgid "Relative"
+msgstr "상대"
 
 #. vqn5C
 #: sw/uiconfig/swriter/ui/outlinepositionpage.ui:246
@@ -10484,6 +11288,24 @@ msgstr "왼쪽 페이지 여백(또는 텍스트 개체의 왼쪽 가장자리)�
 msgctxt "outlinepositionpage|num2align"
 msgid "Alignment:"
 msgstr "맞춤:"
+
+#. 3EGPa
+#: sw/uiconfig/swriter/ui/outlinepositionpage.ui:391
+msgctxt "outlinepositionpage|at"
+msgid "Tab stop at:"
+msgstr "탭 위치:"
+
+#. AtJnm
+#: sw/uiconfig/swriter/ui/outlinepositionpage.ui:427
+msgctxt "outlinepositionpage|liststore2"
+msgid "Tab stop"
+msgstr "탭"
+
+#. w6UaR
+#: sw/uiconfig/swriter/ui/outlinepositionpage.ui:428
+msgctxt "outlinepositionpage|liststore2"
+msgid "Space"
+msgstr "공백"
 
 #. PAkF5
 #: sw/uiconfig/swriter/ui/outlinepositionpage.ui:447
@@ -10610,6 +11432,18 @@ msgstr "문서 또는 구역에서 같은 머리글 내용을 표시할 페이�
 msgctxt "pageheaderpanel|headertoggle|extended_tip"
 msgid "Check the box to enable headers."
 msgstr "머리글을 사용하려면 상자를 선택합니다."
+
+#. bRaFE
+#: sw/uiconfig/swriter/ui/pagemargincontrol.ui:313
+msgctxt "pagemargincontrol|leftLabel"
+msgid "_Left"
+msgstr "왼쪽(_L)"
+
+#. Vh532
+#: sw/uiconfig/swriter/ui/pagemargincontrol.ui:447
+msgctxt "pagemargincontrol|label1"
+msgid "Custom"
+msgstr "사용자 지정"
 
 #. DVeaU
 #: sw/uiconfig/swriter/ui/pagenumberdlg.ui:8
@@ -10887,6 +11721,12 @@ msgctxt "picturepage|extended_tip|PicturePage"
 msgid "Specify the flip and the link options for the selected image."
 msgstr "선택한 이미지의 뒤집기 및 링크 옵션을 지정합니다."
 
+#. 2UCY8
+#: sw/uiconfig/swriter/ui/printeroptions.ui:26
+msgctxt "printeroptions|pagebackground"
+msgid "Page background"
+msgstr "페이지 배경"
+
 #. v2Vzp
 #: sw/uiconfig/swriter/ui/printeroptions.ui:34
 msgctxt "printeroptions|extended_tip|pagebackground"
@@ -10905,6 +11745,12 @@ msgctxt "printeroptions|extended_tip|hiddentext"
 msgid "Enable this option to print text that is marked as hidden."
 msgstr "이 옵션을 활성화하면 숨김으로 표시된 텍스트를 인쇄합니다."
 
+#. boJH4
+#: sw/uiconfig/swriter/ui/printeroptions.ui:86
+msgctxt "printeroptions|placeholders"
+msgid "Text placeholders"
+msgstr "텍스트 자리 표시자"
+
 #. DJVwz
 #: sw/uiconfig/swriter/ui/printeroptions.ui:94
 msgctxt "printeroptions|extended_tip|placeholders"
@@ -10915,7 +11761,7 @@ msgstr "이 옵션을 활성화하면 텍스트 자리 표시자를 인쇄합니
 #: sw/uiconfig/swriter/ui/printeroptions.ui:106
 msgctxt "printeroptions|formcontrols"
 msgid "Form controls"
-msgstr "양식 컨트롤(~S)"
+msgstr "양식 컨트롤"
 
 #. y7HG4
 #: sw/uiconfig/swriter/ui/printeroptions.ui:114
@@ -10935,17 +11781,35 @@ msgctxt "printeroptions|extended_tip|writercomments"
 msgid "Specify where to print comments (if any)."
 msgstr "코멘트가 있는 경우 인쇄할 위치를 지정합니다."
 
+#. FADdm
+#: sw/uiconfig/swriter/ui/printeroptions.ui:194
+msgctxt "printeroptions|textinblack"
+msgid "Print text in black"
+msgstr "검은색으로 텍스트 인쇄"
+
 #. ELGpG
 #: sw/uiconfig/swriter/ui/printeroptions.ui:204
 msgctxt "printeroptions|extended_tip|textinblack"
 msgid "Specifies whether to always print text in black."
 msgstr "텍스트를 항상 검은색으로 인쇄할지 지정합니다."
 
+#. kCb92
+#: sw/uiconfig/swriter/ui/printeroptions.ui:234
+msgctxt "printeroptions|autoblankpages"
+msgid "Print automatically inserted blank pages"
+msgstr "자동으로 삽입된 빈 페이지 인쇄"
+
 #. cnT2C
 #: sw/uiconfig/swriter/ui/printeroptions.ui:244
 msgctxt "printeroptions|extended_tip|autoblankpages"
 msgid "If this option is enabled automatically inserted blank pages are printed. This is best if you are printing double-sided. For example, in a book, a \"chapter\" paragraph style has been set to always start with an odd numbered page. If the previous chapter ends on an odd page, Writer inserts an even numbered blank page. This option controls whether to print that even numbered page."
 msgstr "이 옵션을 활성화하면 자동으로 삽입된 빈 페이지를 인쇄합니다. 양면 인쇄할 때 가장 적합합니다. 예를 들어 책에서 \"chapter\" 단락 스타일이 항상 홀수 쪽 번호의 페이지에서 시작하도록 설정되었다고 가정합니다. 이전 장이 홀수 페이지에서 끝나면 Writer는 짝수 번호의 빈 페이지를 삽입합니다. 이 옵션은 그 짝수 번호 페이지를 인쇄할지 결정합니다."
+
+#. G3EK7
+#: sw/uiconfig/swriter/ui/printmonitordialog.ui:67
+msgctxt "printmonitordialog|printing"
+msgid "is being prepared for printing on"
+msgstr "인쇄 준비 중입니다."
 
 #. AXuCG
 #: sw/uiconfig/swriter/ui/printoptionspage.ui:42
@@ -10971,11 +11835,41 @@ msgctxt "printoptionspage|extended_tip|background"
 msgid "Specifies whether to include colors and objects that are inserted to the background of the page style (Format - Page Style - Area) in the printed document."
 msgstr "페이지 스타일의 배경(서식 - 페이지 스타일 - 영역)에 삽입된 색상과 개체를 인쇄 문서에 포함할지 지정합니다."
 
+#. W6rPX
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:99
+msgctxt "extended_tip|inblack"
+msgid "Specifies whether to always print text in black."
+msgstr "텍스트를 항상 검은색으로 인쇄할지 지정합니다."
+
+#. 5eAqy
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:118
+msgctxt "extended_tip|hiddentext"
+msgid "Enable this option to print text that is marked as hidden."
+msgstr "숨김으로 표시된 텍스트를 인쇄하려면 이 옵션을 활성화하세요."
+
+#. AkeAw
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:129
+msgctxt "printoptionspage|textplaceholder"
+msgid "Text _placeholder"
+msgstr "텍스트 자리 표시자(_P)"
+
+#. UdKAr
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:258
+msgctxt "printoptionspage|leftpages"
+msgid "_Left pages"
+msgstr "왼쪽 페이지(_L)"
+
 #. AQNdC
 #: sw/uiconfig/swriter/ui/printoptionspage.ui:266
 msgctxt "extended_tip|leftpages"
 msgid "Specifies whether to print all left (even numbered) pages of the document."
 msgstr "문서의 모든 왼쪽(짝수 번호) 페이지를 인쇄할지 지정합니다."
+
+#. UpodC
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:277
+msgctxt "printoptionspage|rightpages"
+msgid "_Right pages"
+msgstr "오른쪽 페이지(_R)"
 
 #. YNAik
 #: sw/uiconfig/swriter/ui/printoptionspage.ui:285
@@ -10987,7 +11881,13 @@ msgstr "문서의 모든 오른쪽(홀수 번호) 페이지를 인쇄할지 지�
 #: sw/uiconfig/swriter/ui/printoptionspage.ui:304
 msgctxt "extended_tip|brochure"
 msgid "Select the Brochure option to print your document in brochure format."
-msgstr "문서를 소책자 형식으로 인쇄하려면 소책자 옵션을 선택합니다."
+msgstr "문서를 소책자 형식으로 인쇄하려면 브로슈어 옵션을 선택합니다."
+
+#. bjysC
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:324
+msgctxt "extended_tip|rtl"
+msgid "Check to print the pages of the brochure in the correct order for a right-to-left script."
+msgstr "오른쪽에서 왼쪽으로 쓰는 문자의 경우 브로슈어 페이지를 올바른 순서로 인쇄하려면 선택합니다."
 
 #. d4YMs
 #: sw/uiconfig/swriter/ui/printoptionspage.ui:433
@@ -11019,6 +11919,12 @@ msgctxt "extended_tip|endpage"
 msgid "Print comments on a new page after the current page."
 msgstr "현재 페이지 다음의 새 페이지에 코멘트를 인쇄합니다."
 
+#. oBR83
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:504
+msgctxt "printoptionspage|inmargins"
+msgid "In margins"
+msgstr "여백에"
+
 #. HTtDH
 #: sw/uiconfig/swriter/ui/printoptionspage.ui:513
 msgctxt "printoptionspage|extended_tip|inmargins"
@@ -11042,6 +11948,12 @@ msgstr "이 옵션을 활성화하면 자동으로 삽입된 빈 페이지를 �
 msgctxt "extended_tip|papertray"
 msgid "For printers with multiple trays, the \"Paper tray from printer settings\" option specifies whether the paper tray used is specified by the system settings of the printer."
 msgstr "용지함이 여러 개인 프린터의 경우, \"프린터 설정의 용지함\" 옵션은 프린터의 시스템 설정에 지정된 용지함을 사용할지 지정합니다."
+
+#. 3R8uD
+#: sw/uiconfig/swriter/ui/privateuserpage.ui:68
+msgctxt "privateuserpage|titleft"
+msgid "_Title/profession:"
+msgstr "직함/직업(_T):"
 
 #. B4DZy
 #: sw/uiconfig/swriter/ui/privateuserpage.ui:96
@@ -11102,6 +12014,12 @@ msgstr "홈페이지를 입력합니다"
 msgctxt "extended tip | email"
 msgid "Type your email address."
 msgstr "전자 메일 주소를 입력합니다."
+
+#. Qxb4Q
+#: sw/uiconfig/swriter/ui/privateuserpage.ui:313
+msgctxt "privateuserpage|eastnameft"
+msgid "First/last _name/initials 2:"
+msgstr "이름/성/이니셜 2(_N):"
 
 #. TYauL
 #: sw/uiconfig/swriter/ui/privateuserpage.ui:338
@@ -11211,11 +12129,59 @@ msgctxt "privateuserpage|privateuserpage-atkobject"
 msgid "Private data"
 msgstr "개인 데이터"
 
+#. 4e8PD
+#: sw/uiconfig/swriter/ui/querycontinuebegindialog.ui:14
+msgctxt "querycontinuebegindialog|QueryContinueBeginDialog"
+msgid "Do you want to continue at the beginning?"
+msgstr "시작 부분부터 계속하시겠습니까?"
+
+#. 7pDvP
+#: sw/uiconfig/swriter/ui/querycontinuebegindialog.ui:15
+msgctxt "querycontinuebegindialog|QueryContinueBeginDialog"
+msgid "%PRODUCTNAME Writer has searched to the end of the document."
+msgstr "%PRODUCTNAME Writer에서 문서의 끝까지 검색했습니다."
+
+#. fuaTy
+#: sw/uiconfig/swriter/ui/querycontinueenddialog.ui:7
+msgctxt "querycontinueenddialog|QueryContinueEndDialog"
+msgid "Continue at the end?"
+msgstr "끝부분에서 이어서 진행?"
+
+#. Taxpw
+#: sw/uiconfig/swriter/ui/querycontinueenddialog.ui:14
+msgctxt "querycontinueenddialog|QueryContinueEndDialog"
+msgid "Do you want to continue at the end?"
+msgstr "끝부분에서 계속하시겠습니까?"
+
+#. wsV5N
+#: sw/uiconfig/swriter/ui/querycontinueenddialog.ui:15
+msgctxt "querycontinueenddialog|QueryContinueEndDialog"
+msgid "%PRODUCTNAME Writer has searched to the beginning of the document."
+msgstr "%PRODUCTNAME Writer에서 문서의 시작 부분까지 검색했습니다."
+
+#. hrgKv
+#: sw/uiconfig/swriter/ui/querydefaultcompatdialog.ui:14
+msgctxt "querydefaultcompatdialog|QueryDefaultCompatDialog"
+msgid "Do you want to change the compatibility options of the default template?"
+msgstr "기본 템플릿의 호환성 선택 사항을 변경하시겠습니까?"
+
 #. HUwVH
 #: sw/uiconfig/swriter/ui/querydefaultcompatdialog.ui:15
 msgctxt "querydefaultcompatdialog|QueryDefaultCompatDialog"
 msgid "This will affect all new documents based on the default template."
 msgstr "이것은 기본 템플릿을 사용하는 새 문서에 영향을 미칩니다."
+
+#. tFZH6
+#: sw/uiconfig/swriter/ui/readonlymenu.ui:52
+msgctxt "readonlymenu|reloadframe"
+msgid "Reload Frame"
+msgstr "프레임 다시 불러오기"
+
+#. DcGxr
+#: sw/uiconfig/swriter/ui/readonlymenu.ui:60
+msgctxt "readonlymenu|html"
+msgid "HT_ML Source"
+msgstr "HTML 원본(_M)"
 
 #. mZvzh
 #: sw/uiconfig/swriter/ui/readonlymenu.ui:156
@@ -11241,6 +12207,12 @@ msgctxt "readonlymenu|copyfield"
 msgid "Copy _Field Contents..."
 msgstr "필드 내용 복사(_F)..."
 
+#. FPBan
+#: sw/uiconfig/swriter/ui/renameautotextdialog.ui:94
+msgctxt "renameautotextdialog|label3"
+msgid "_New"
+msgstr "새 이름(_N)"
+
 #. j3LTU
 #: sw/uiconfig/swriter/ui/renameautotextdialog.ui:115
 msgctxt "renameautotextdialog|extended_tip|oldname"
@@ -11252,6 +12224,18 @@ msgstr "선택한 상용구 항목의 현재 이름을 표시합니다."
 msgctxt "renameautotextdialog|extended_tip|newname"
 msgid "Type the new name for the selected AutoText component."
 msgstr "선택한 상용구 구성 요소의 새 이름을 입력합니다."
+
+#. 58DNf
+#: sw/uiconfig/swriter/ui/renameautotextdialog.ui:161
+msgctxt "renameautotextdialog|label4"
+msgid "Short_cut"
+msgstr "바로 가기(_C)"
+
+#. h2ovi
+#: sw/uiconfig/swriter/ui/renameautotextdialog.ui:175
+msgctxt "renameautotextdialog|label5"
+msgid "_Shortcut"
+msgstr "바로 가기(_S)"
 
 #. hCUBD
 #: sw/uiconfig/swriter/ui/renameautotextdialog.ui:195
@@ -11271,11 +12255,29 @@ msgctxt "renameobjectdialog|label2"
 msgid "New name:"
 msgstr "새 이름:"
 
+#. nNUFB
+#: sw/uiconfig/swriter/ui/saveashtmldialog.ui:7
+msgctxt "saveashtmldialog|SaveAsHTMLDialog"
+msgid "Save as HTML?"
+msgstr "HTML로 저장하시겠습니까?"
+
+#. NFQBW
+#: sw/uiconfig/swriter/ui/saveashtmldialog.ui:15
+msgctxt "saveashtmldialog|SaveAsHTMLDialog"
+msgid "The source code can only be displayed if the document is saved in HTML format."
+msgstr "문서를 HTML 형식으로 저장해야만 소스 코드를 표시할 수 있습니다."
+
 #. vtbE3
 #: sw/uiconfig/swriter/ui/savelabeldialog.ui:166
 msgctxt "savelabeldialog|label1"
 msgid "Options"
 msgstr "옵션"
+
+#. J9Lnz
+#: sw/uiconfig/swriter/ui/savemonitordialog.ui:8
+msgctxt "printmonitordialog|PrintMonitorDialog"
+msgid "Save monitor"
+msgstr "저장 모니터"
 
 #. Z9GeF
 #: sw/uiconfig/swriter/ui/sectionpage.ui:105
@@ -11288,6 +12290,12 @@ msgstr "링크로 삽입할 파일의 구역을 선택합니다."
 msgctxt "sectionpage|extended_tip|link"
 msgid "Inserts the contents of another document or section from another document in the current section."
 msgstr "다른 문서의 내용 또는 다른 문서의 구역을 현재 구역에 삽입합니다."
+
+#. 7JfBV
+#: sw/uiconfig/swriter/ui/sectionpage.ui:159
+msgctxt "sectionpage|dde"
+msgid "DD_E"
+msgstr "DDE(_E)"
 
 #. nGnxp
 #: sw/uiconfig/swriter/ui/sectionpage.ui:168
@@ -11337,11 +12345,29 @@ msgctxt "sectionpage|extended_tip|SectionPage"
 msgid "Sets the properties of the section."
 msgstr "구역의 속성을 설정합니다."
 
+#. uEB4J
+#: sw/uiconfig/swriter/ui/selectaddressdialog.ui:96
+msgctxt "selectaddressdialog|desc"
+msgid "Select an address list. Click '%1' to select recipients from a different list. If you do not have an address list you can create one by clicking '%2'."
+msgstr "주소록을 선택하십시오. 다른 목록에서 수신인을 선택하려면 %1을(를) 클릭하십시오. 주소록이 없으면 %2을(를) 클릭하여 만들 수 있습니다."
+
 #. Xh7Pc
 #: sw/uiconfig/swriter/ui/selectaddressdialog.ui:156
 msgctxt "selectaddressdialog|remove"
 msgid "_Remove"
 msgstr "제거(_R)"
+
+#. taJUf
+#: sw/uiconfig/swriter/ui/selectaddressdialog.ui:227
+msgctxt "selectaddressdialog|changetable"
+msgid "Change _Table..."
+msgstr "테이블 변경(_T)..."
+
+#. sT5C5
+#: sw/uiconfig/swriter/ui/selectaddressdialog.ui:298
+msgctxt "selectaddressdialog|table"
+msgid "Table"
+msgstr "테이블"
 
 #. aKnGF
 #: sw/uiconfig/swriter/ui/selectaddressdialog.ui:340
@@ -11355,11 +12381,23 @@ msgctxt "selectblockdialog|extended_tip|edit"
 msgid "Opens the Edit Address Block dialog where you can edit the selected address block layout."
 msgstr "선택한 주소 블록 레이아웃을 편집할 수 있는 주소 블록 편집 대화 상자를 엽니다."
 
+#. masP6
+#: sw/uiconfig/swriter/ui/selectblockdialog.ui:275
+msgctxt "selectblockdialog|label2"
+msgid "Address Block Settings"
+msgstr "주소 블록 설정"
+
 #. JzmqG
 #: sw/uiconfig/swriter/ui/selectblockdialog.ui:340
 msgctxt "selectblockdialog|extended_tip|SelectBlockDialog"
 msgid "Select, edit, or delete an address block layout for mail merge."
 msgstr "편지 병합의 주소 블록 레이아웃을 선택, 편집 또는 삭제합니다."
+
+#. aGPFr
+#: sw/uiconfig/swriter/ui/selecttabledialog.ui:18
+msgctxt "selecttabledialog|SelectTableDialog"
+msgid "Select Table"
+msgstr "테이블 선택"
 
 #. Fmgdg
 #: sw/uiconfig/swriter/ui/selecttabledialog.ui:136
@@ -11763,11 +12801,23 @@ msgctxt "spellmenu|accept"
 msgid "Accept Change"
 msgstr "변경 사항 수락"
 
+#. EqUx2
+#: sw/uiconfig/swriter/ui/splittable.ui:92
+msgctxt "splittable|copyheading"
+msgid "Copy heading"
+msgstr "제목 복사"
+
 #. ajD2B
 #: sw/uiconfig/swriter/ui/splittable.ui:101
 msgctxt "splittable|extended_tip|copyheading"
 msgid "Includes the first row of the original table as the first row of the second table."
 msgstr "원본 표의 첫 번째 행을 두 번째 표의 첫 번째 행으로 포함합니다."
+
+#. 5qZGL
+#: sw/uiconfig/swriter/ui/splittable.ui:112
+msgctxt "splittable|customheadingapplystyle"
+msgid "Custom heading (apply Style)"
+msgstr "사용자 지정 제목(스타일 적용)"
 
 #. eq5fU
 #: sw/uiconfig/swriter/ui/splittable.ui:121
@@ -11775,11 +12825,23 @@ msgctxt "splittable|extended_tip|customheadingapplystyle"
 msgid "Inserts a blank header row in the second table that is formatted with the style of the first row in the original table."
 msgstr "원본 표 첫 번째 행의 스타일로 서식이 지정된 빈 머리글 행을 두 번째 표에 삽입합니다."
 
+#. DKd7P
+#: sw/uiconfig/swriter/ui/splittable.ui:132
+msgctxt "splittable|customheading"
+msgid "Custom heading"
+msgstr "사용자 지정 제목"
+
 #. muzaG
 #: sw/uiconfig/swriter/ui/splittable.ui:141
 msgctxt "splittable|extended_tip|customheading"
 msgid "Inserts an additional header row in the second table."
 msgstr "두 번째 표에 머리글 행을 추가로 삽입합니다."
+
+#. hiwak
+#: sw/uiconfig/swriter/ui/splittable.ui:152
+msgctxt "splittable|noheading"
+msgid "No heading"
+msgstr "제목 없음"
 
 #. hhmK9
 #: sw/uiconfig/swriter/ui/splittable.ui:161
@@ -11792,6 +12854,24 @@ msgstr "머리글 행을 복사하지 않고 표를 분할합니다."
 msgctxt "stringinput|extended_tip|edit"
 msgid "Enter a name for the new AutoFormat, and then click OK."
 msgstr "새 자동 서식의 이름을 입력한 다음 확인을 클릭합니다."
+
+#. oaeDs
+#: sw/uiconfig/swriter/ui/subjectdialog.ui:7
+msgctxt "subjectdialog|SubjectDialog"
+msgid "No Subject"
+msgstr "제목 없음"
+
+#. FD2EC
+#: sw/uiconfig/swriter/ui/subjectdialog.ui:13
+msgctxt "subjectdialog|textbuffer2"
+msgid "If you would like to provide one, please type it now."
+msgstr "제목을 지정하려면 지금 입력하십시오."
+
+#. xgJtV
+#: sw/uiconfig/swriter/ui/subjectdialog.ui:84
+msgctxt "subjectdialog|label1"
+msgid "Subject:"
+msgstr "제목:"
 
 #. fR9FX
 #: sw/uiconfig/swriter/ui/tablecolumnpage.ui:83
@@ -11858,6 +12938,12 @@ msgstr "1열 너비"
 msgctxt "tablecolumnpage|frmTitle"
 msgid "Columns"
 msgstr "열"
+
+#. VCi4N
+#: sw/uiconfig/swriter/ui/tablepreviewdialog.ui:58
+msgctxt "tablepreviewdialog|description"
+msgid "The list below shows the contents of: %1"
+msgstr "아래 목록에는 다음 항목의 내용이 표시됩니다: %1"
 
 #. YVWhW
 #: sw/uiconfig/swriter/ui/tabletextflowpage.ui:51
@@ -11973,6 +13059,12 @@ msgctxt "templatedialog16|TemplateDialog16"
 msgid "List Style"
 msgstr "목록 스타일"
 
+#. q8oC5
+#: sw/uiconfig/swriter/ui/templatedialog4.ui:8
+msgctxt "templatedialog4|TemplateDialog4"
+msgid "Frame Style"
+msgstr "프레임 스타일"
+
 #. 9Pn59
 #: sw/uiconfig/swriter/ui/templatedialog8.ui:69
 msgctxt "templatedialog8|standard"
@@ -11985,11 +13077,23 @@ msgctxt "testmailsettings|stop"
 msgid "_Stop"
 msgstr "중지(_S)"
 
+#. pBore
+#: sw/uiconfig/swriter/ui/testmailsettings.ui:34
+msgctxt "extended_tip|stop"
+msgid "Click the Stop button to stop a test session manually."
+msgstr "테스트 세션을 수동으로 중지하려면 중지 단추를 클릭합니다."
+
 #. BU6es
 #: sw/uiconfig/swriter/ui/testmailsettings.ui:222
 msgctxt "testmailsettings|label8"
 msgid "%PRODUCTNAME is testing the email account settings..."
 msgstr "%PRODUCTNAME가 전자 메일 계정 설정을 테스트하는 중입니다..."
+
+#. YcrB9
+#: sw/uiconfig/swriter/ui/textgridpage.ui:86
+msgctxt "textgridpage|radioRB_LINESGRID"
+msgid "Grid (lines only)"
+msgstr "격자선(줄만)"
 
 #. Ngg9E
 #: sw/uiconfig/swriter/ui/textgridpage.ui:155
@@ -11997,11 +13101,35 @@ msgctxt "textgridpage|drawingareaWN_EXAMPLE-atkobject"
 msgid "Preview"
 msgstr "미리 보기"
 
+#. orVSu
+#: sw/uiconfig/swriter/ui/textgridpage.ui:219
+msgctxt "textgridpage|labelFT_CHARSPERLINE"
+msgid "Characters per line:"
+msgstr "줄당 문자 수:"
+
+#. YoUGQ
+#: sw/uiconfig/swriter/ui/textgridpage.ui:263
+msgctxt "textgridpage|labelFT_LINESPERPAGE"
+msgid "Lines per page:"
+msgstr "페이지당 줄 수:"
+
 #. hHaUA
 #: sw/uiconfig/swriter/ui/textgridpage.ui:368
 msgctxt "textgridpage|extended_tip|spinMF_RUBYSIZE"
 msgid "Enter the maximum font size for the Ruby text."
 msgstr "덧말 텍스트의 최대 글꼴 크기를 입력합니다."
+
+#. xFWMV
+#: sw/uiconfig/swriter/ui/textgridpage.ui:425
+msgctxt "textgridpage|checkCB_RUBYBELOW"
+msgid "Ruby text below/left from base text"
+msgstr "덧말을 기본 텍스트 아래/왼쪽에 배치"
+
+#. qBUXt
+#: sw/uiconfig/swriter/ui/textgridpage.ui:525
+msgctxt "textgridpage|labelFT_COLOR"
+msgid "Grid color:"
+msgstr "격자 색상:"
 
 #. 2qCjE
 #: sw/uiconfig/swriter/ui/textgridpage.ui:585
@@ -12050,6 +13178,12 @@ msgstr "선택하면 현재 페이지 번호 매기기를 중단하고, 마지�
 msgctxt "titlepage|extended_tip|NF_RESTART_NUMBERING"
 msgid "Set the page number of the page following the last title page."
 msgstr "마지막 제목 페이지 다음에 오는 페이지의 페이지 번호를 설정합니다."
+
+#. JdY9e
+#: sw/uiconfig/swriter/ui/titlepage.ui:395
+msgctxt "titlepage|CB_SET_PAGE_NUMBER"
+msgid "Set page number for first title page"
+msgstr "첫 번째 제목 페이지의 페이지 번호 설정"
 
 #. ATkRE
 #: sw/uiconfig/swriter/ui/titlepage.ui:403
@@ -12111,6 +13245,12 @@ msgctxt "tocentriespage|extended_tip|charstyle"
 msgid "Specify the character style for the selected part on the Structure line."
 msgstr "구조 줄에서 선택한 부분의 문자 스타일을 지정합니다."
 
+#. 5nWPi
+#: sw/uiconfig/swriter/ui/tocentriespage.ui:275
+msgctxt "tocentriespage|fillcharft"
+msgid "Fill character:"
+msgstr "채울 문자:"
+
 #. U49eN
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:314
 msgctxt "tocentriespage|chapterentryft"
@@ -12127,7 +13267,7 @@ msgstr "색인 항목에 포함할 제목 정보를 선택합니다."
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:332
 msgctxt "tocentriespage|chapterentry"
 msgid "Number"
-msgstr "숫자"
+msgstr "번호"
 
 #. fhFJe
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:333
@@ -12165,11 +13305,29 @@ msgctxt "tocentriespage|extended_tip|entryoutlinelevel"
 msgid "Enter the number of levels of the heading number or list number to show in the index. For example, select “2” to show the first two levels of the number. To enable numbers for headings, choose “Tools - Heading Numbering”."
 msgstr "색인에 표시할 제목 번호 또는 목록 번호의 수준 수를 입력합니다. 예를 들어 번호의 처음 두 수준을 표시하려면 “2”를 선택합니다. 제목에 번호를 사용하려면 “도구 - 제목 번호 매기기”를 선택합니다."
 
+#. 24FSt
+#: sw/uiconfig/swriter/ui/tocentriespage.ui:403
+msgctxt "tocentriespage|numberformat"
+msgid "Number"
+msgstr "번호"
+
+#. pCUfB
+#: sw/uiconfig/swriter/ui/tocentriespage.ui:404
+msgctxt "tocentriespage|numberformat"
+msgid "Number without separator"
+msgstr "구분 기호 없는 번호"
+
 #. BkVZe
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:408
 msgctxt "tocentriespage|extended_tip|numberformat"
 msgid "Select to show number with or without separator."
 msgstr "구분 기호를 포함하거나 제외하고 번호를 표시하도록 선택합니다."
+
+#. FfEDW
+#: sw/uiconfig/swriter/ui/tocentriespage.ui:421
+msgctxt "tocentriespage|tabstopposft"
+msgid "Tab stop position:"
+msgstr "탭 위치:"
 
 #. yUpeE
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:543
@@ -12207,6 +13365,12 @@ msgctxt "tocentriespage|extended_tip|entrytext"
 msgid "Insert in the “Structure” to include the text of the index entries generated from the settings in the “Type“ tab."
 msgstr "“구조”에 삽입하면 “유형“ 탭의 설정에 따라 생성한 색인 항목의 텍스트가 포함됩니다."
 
+#. BQH4d
+#: sw/uiconfig/swriter/ui/tocentriespage.ui:613
+msgctxt "tocentriespage|tabstop"
+msgid "Tab Stop"
+msgstr "탭 위치"
+
 #. iDvAY
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:632
 msgctxt "tocentriespage|chapterinfo"
@@ -12225,6 +13389,12 @@ msgctxt "tocentriespage|extended_tip|chapterinfo"
 msgid "Insert to include heading number or contents. The heading information comes from the heading immediately prior to the entry. Select the inserted icon to choose what information to display."
 msgstr "삽입하면 제목 번호 또는 내용이 포함됩니다. 제목 정보는 항목 바로 앞의 제목에서 가져옵니다. 삽입한 아이콘을 선택하여 표시할 정보를 고릅니다."
 
+#. 6jUXn
+#: sw/uiconfig/swriter/ui/tocentriespage.ui:739
+msgctxt "tocentriespage|reltostyle"
+msgid "Tab position relati_ve to paragraph style indent"
+msgstr "단락 스타일 들여쓰기 기준의 탭 위치(_V)"
+
 #. KYGMo
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:747
 msgctxt "tocentriespage|extended_tip|reltostyle"
@@ -12236,6 +13406,12 @@ msgstr "스타일 탭에서 선택한 단락 스타일에 정의된 \"텍스트 
 msgctxt "tocentriespage|extended_tip|mainstyle"
 msgid "Specify the character style for the main entries in the alphabetical index. To convert an index entry into a main entry, click in front of the index field in the document and then choose Edit - Index Entry."
 msgstr "가나다순 색인의 주 항목에 사용할 문자 스타일을 지정합니다. 색인 항목을 주 항목으로 바꾸려면 문서에서 색인 필드 앞을 클릭한 다음 편집 - 색인 항목을 선택합니다."
+
+#. KGCpX
+#: sw/uiconfig/swriter/ui/tocentriespage.ui:864
+msgctxt "tocentriespage|sortpos"
+msgid "Document _position"
+msgstr "문서 위치(_P)"
 
 #. rLZHF
 #: sw/uiconfig/swriter/ui/tocentriespage.ui:873
@@ -12723,6 +13899,18 @@ msgctxt "viewoptionspage|outlinelabel"
 msgid "Outline Folding"
 msgstr "개요 접기"
 
+#. YD6TK
+#: sw/uiconfig/swriter/ui/viewoptionspage.ui:595
+msgctxt "viewoptionspage|smoothscroll"
+msgid "S_mooth scroll"
+msgstr "부드러운 스크롤(_M)"
+
+#. nzZcx
+#: sw/uiconfig/swriter/ui/viewoptionspage.ui:603
+msgctxt "extended_tip|smoothscroll"
+msgid "Activates the smooth page scrolling function. "
+msgstr "부드러운 페이지 스크롤 기능을 활성화합니다. "
+
 #. ThYRV
 #: sw/uiconfig/swriter/ui/viewoptionspage.ui:622
 msgctxt "viewoptionspage|vruler"
@@ -12830,6 +14018,12 @@ msgstr "확대/축소"
 msgctxt "warnemaildialog|WarnEmailDialog"
 msgid "Emails could not be sent"
 msgstr "전자 메일을 보낼 수 없습니다"
+
+#. pgwcZ
+#: sw/uiconfig/swriter/ui/warnemaildialog.ui:17
+msgctxt "warnemaildialog|WarnEmailDialog"
+msgid "The following error occurred:"
+msgstr "다음 오류가 발생했습니다:"
 
 #. p2vgN
 #: sw/uiconfig/swriter/ui/warnhiddensectiondialog.ui:7
@@ -12956,6 +14150,12 @@ msgstr "아시아 문자 및 한글 단어"
 msgctxt "wordcount|lbComments"
 msgid "Comments"
 msgstr "코멘트"
+
+#. A2jUj
+#: sw/uiconfig/swriter/ui/wrapdialog.ui:8
+msgctxt "wrapdialog|WrapDialog"
+msgid "Wrap"
+msgstr "텍스트 배치"
 
 #. wfdEu
 #: sw/uiconfig/swriter/ui/wrapdialog.ui:88
@@ -13475,7 +14675,7 @@ msgstr "기준 텍스트의 반대쪽에 루비 텍스트를 표시합니다."
 
 msgctxt "inputfielddialog|text"
 msgid "Field value"
-msgstr "필드값"
+msgstr "필드 값"
 
 msgctxt "bulletsandnumbering|setdefault"
 msgid "Set as My _Default"

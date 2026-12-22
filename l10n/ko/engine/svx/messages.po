@@ -2014,6 +2014,12 @@ msgctxt "RID_STR_NOCONTROLS_FOR_EXTERNALDISPLAY"
 msgid "Valid bound controls which can be used in the table view do not exist in the current form."
 msgstr "현재의 양식에는 표 보기에 사용될 수 있는 유효한 연결된 컨트롤이 없습니다."
 
+#. tzFv5
+#: include/svx/strings.hrc:1263
+msgctxt "RID_STR_SVT_SQL_SYNTAX_ACCESS_DAT_NO_VALID"
+msgid "The value entered is not a valid date. Please enter a date in a valid format, for example, MM/DD/YY."
+msgstr "입력한 값은 잘못된 날짜입니다. 유효한 형식으로 날짜를 입력하십시오(예: MM/DD/YY)."
+
 #. F8FgA
 #: include/svx/strings.hrc:1265
 msgctxt "RID_STR_SVT_SQL_SYNTAX_TABLE"
@@ -2326,6 +2332,12 @@ msgstr "대문자, 대문자 로마 숫자, 소문자, 소문자 로마 숫자, 
 msgctxt "RID_SVXSTR_OUTLINENUM_DESCRIPTION_5"
 msgid "Numeric, lowercase letters, numeric, uppercase letters, solid small circular bullet"
 msgstr "숫자, 소문자, 숫자, 대문자, 작은 원형 글머리 기호"
+
+#. tiXu5
+#: include/svx/strings.hrc:1405
+msgctxt "RID_SVXSTR_OUTLINENUM_DESCRIPTION_7"
+msgid "Right pointing bullet, right pointing arrow bullet, solid diamond bullet, solid small circular bullet"
+msgstr "오른쪽 방향 글머리 기호, 오른쪽 화살표 글머리 기호, 단색 다이아몬드 글머리 기호, 단색 작은 원형 글머리 기호"
 
 #. PqEay
 #: include/svx/strings.hrc:1408
@@ -4045,6 +4057,18 @@ msgctxt "addconditiondialog|extended_tip|result"
 msgid "Displays a preview of the result."
 msgstr "결과 미리 보기를 표시합니다."
 
+#. C2HJB
+#: svx/uiconfig/ui/adddataitemdialog.ui:128
+msgctxt "adddataitemdialog|valueft"
+msgid "_Default value:"
+msgstr "기본값(_D):"
+
+#. CDawq
+#: svx/uiconfig/ui/adddataitemdialog.ui:239
+msgctxt "adddataitemdialog|required"
+msgid "_Required"
+msgstr "필수(_R)"
+
 #. ZmXJi
 #: svx/uiconfig/ui/adddataitemdialog.ui:266
 msgctxt "adddataitemdialog|extended_tip|requiredcond"
@@ -4069,11 +4093,29 @@ msgctxt "addmodeldialog|extended_tip|modify"
 msgid "When enabled, the document status will be set to \"modified\" when you change any form control that is bound to any data in the model. When not enabled, such a change does not set the document status to \"modified\"."
 msgstr "활성화되면, 모델의 어떤 데이터에 연관된 양식 컨트롤을 변경할 때, 문서 상태는 \"수정됨\" 이 됩니다. 비활성화되면, 이런 변경은 문서 상태를 \"수정됨\" 이 되지 않습니다."
 
+#. BCjAN
+#: svx/uiconfig/ui/addmodeldialog.ui:139
+msgctxt "addmodeldialog|alttitle"
+msgid "Edit Model"
+msgstr "모델 편집"
+
+#. uHEpR
+#: svx/uiconfig/ui/addsubmissiondialog.ui:116
+msgctxt "addsubmissiondialog|urlft"
+msgid "Binding e_xpression:"
+msgstr "바인딩 표현식(_X):"
+
 #. SgNio
 #: svx/uiconfig/ui/applystylebox.ui:25
 msgctxt "applystylebox|applystyle|accessible_name"
 msgid "Paragraph style"
 msgstr "단락 스타일"
+
+#. U8p5i
+#: svx/uiconfig/ui/asianphoneticguidedialog.ui:316
+msgctxt "asianphoneticguidedialog|styleft"
+msgid "Character style for ruby text:"
+msgstr "덧말 텍스트의 문자 스타일:"
 
 #. v8dzx
 #: svx/uiconfig/ui/asianphoneticguidedialog.ui:351
@@ -4159,6 +4201,12 @@ msgctxt "classificationdialog|extended_tip|classiticationEditWindow"
 msgid "Displays the current classification terms of the document or paragraph."
 msgstr "문서 또는 단락의 현재 분류 용어를 표시합니다."
 
+#. cDs9q
+#: svx/uiconfig/ui/classificationdialog.ui:418
+msgctxt "classificationdialog|label-PartNumber"
+msgid "License:"
+msgstr "라이선스:"
+
 #. AEUjh
 #: svx/uiconfig/ui/classificationdialog.ui:449
 msgctxt "classificationdialog|label-PartNumber"
@@ -4189,6 +4237,12 @@ msgctxt "classificationdialog|extended_tip|intelectualPropertyPartAddButton"
 msgid "Click to add the part text to the intellectual property classification content."
 msgstr "클릭하면 부분 텍스트를 지식 재산권 분류 내용에 추가합니다."
 
+#. WmdqY
+#: svx/uiconfig/ui/colsmenu.ui:26
+msgctxt "colsmenu|change"
+msgid "_Replace with"
+msgstr "다음으로 바꾸기(_R)"
+
 #. Dmqbu
 #: svx/uiconfig/ui/compressgraphicdialog.ui:50
 msgctxt "compressgraphicdialog|CompressGraphicDialog"
@@ -4200,6 +4254,12 @@ msgstr "이미지 압축"
 msgctxt "compressgraphicdialog|checkbox-change-resolution"
 msgid "Change image resolution to:"
 msgstr "이미지 해상도 변경:"
+
+#. 34DCX
+#: svx/uiconfig/ui/compressgraphicdialog.ui:572
+msgctxt "compressgraphicdialog|label7"
+msgid "Actual dimensions:"
+msgstr "실제 크기:"
 
 #. Qg8UC
 #: svx/uiconfig/ui/crashreportdlg.ui:40
@@ -4295,6 +4355,12 @@ msgctxt "deletefooterdialog|DeleteFooterDialog"
 msgid "All contents of the footer will be deleted and can not be restored."
 msgstr "꼬리말에 있는 모든 내용은 삭제되며, 복구할 수 없습니다."
 
+#. 2ftNf
+#: svx/uiconfig/ui/deleteheaderdialog.ui:7
+msgctxt "deleteheaderdialog|DeleteHeaderDialog"
+msgid "Delete header?"
+msgstr "머리글을 삭제하겠습니까?"
+
 #. MAb2C
 #: svx/uiconfig/ui/depthwindow.ui:133
 msgctxt "depthwindow|RID_SVXSTR_INFINITY"
@@ -4373,11 +4439,23 @@ msgctxt "docking3deffects|extended_tip|spherical"
 msgid "Renders a smooth 3D surface."
 msgstr "매끄러운 3D 표면을 렌더링합니다."
 
+#. a9hYr
+#: svx/uiconfig/ui/docking3deffects.ui:627
+msgctxt "docking3deffects|invertnormals|tooltip_text"
+msgid "Invert Normals"
+msgstr "법선 반전"
+
 #. mbsm2
 #: svx/uiconfig/ui/docking3deffects.ui:632
 msgctxt "docking3deffects|extended_tip|invertnormals"
 msgid "Inverts the light source."
 msgstr "광원을 반전합니다."
+
+#. kBScz
+#: svx/uiconfig/ui/docking3deffects.ui:646
+msgctxt "docking3deffects|doublesidedillum|tooltip_text"
+msgid "Double-Sided Illumination"
+msgstr "양면 조명"
 
 #. Du7J2
 #: svx/uiconfig/ui/docking3deffects.ui:651
@@ -4385,11 +4463,23 @@ msgctxt "docking3deffects|extended_tip|doublesidedillum"
 msgid "Lights the object from the outside and the inside. To use an ambient light source, click this button, and then click the Invert Normals button."
 msgstr "개체를 바깥쪽과 안쪽에서 비춥니다. 주변광을 사용하려면 이 단추를 클릭한 다음 법선 반전 단추를 클릭합니다."
 
+#. Jq33F
+#: svx/uiconfig/ui/docking3deffects.ui:665
+msgctxt "docking3deffects|doublesided|tooltip_text"
+msgid "Double-Sided"
+msgstr "양면"
+
 #. KhQUE
 #: svx/uiconfig/ui/docking3deffects.ui:670
 msgctxt "docking3deffects|extended_tip|doublesided"
 msgid "Closes the shape of a 3D object that was created by extruding a freeform line (Convert - To 3D)."
 msgstr "자유형 선을 돌출하여 만든 3D 개체의 모양을 닫습니다(변환 - 3D로)."
+
+#. 2xzfy
+#: svx/uiconfig/ui/docking3deffects.ui:694
+msgctxt "docking3deffects|label11"
+msgid "Normals"
+msgstr "법선"
 
 #. jGHSC
 #: svx/uiconfig/ui/docking3deffects.ui:728
@@ -4419,13 +4509,19 @@ msgstr "빛 미리 보기"
 #: svx/uiconfig/ui/docking3deffects.ui:837
 msgctxt "docking3deffects|lightpreview-atkobject"
 msgid "Color Light Preview"
-msgstr "색상 밝기 미리 보기"
+msgstr "색상 조명 미리 보기"
 
 #. oq9Aj
 #: svx/uiconfig/ui/docking3deffects.ui:945
 msgctxt "docking3deffects|extended_tip|mode"
 msgid "Select the shading method that you want to use. Flat shading assigns a single color to a single polygon on the surface of the object. Gouraud shading blends colors across the polygons. Phong shading averages the color of each pixel based on the pixels that surround it, and requires the most processing power."
 msgstr "사용할 음영 처리 방법을 선택합니다. 플랫 음영은 개체 표면의 다각형 하나에 단일 색을 지정합니다. 구로(Gouraud) 음영은 다각형 전체에 걸쳐 색을 혼합합니다. 퐁(Phong) 음영은 각 픽셀의 색을 주변 픽셀을 바탕으로 평균하며, 처리 성능이 가장 많이 필요합니다."
+
+#. fEdS2
+#: svx/uiconfig/ui/docking3deffects.ui:960
+msgctxt "docking3deffects|label12"
+msgid "Shading"
+msgstr "음영"
 
 #. iTSnF
 #: svx/uiconfig/ui/docking3deffects.ui:996
@@ -4649,6 +4745,12 @@ msgctxt "docking3deffects|extended_tip|colorbutton3"
 msgid "Select the color to illuminate the object."
 msgstr "개체를 비출 색상을 선택합니다."
 
+#. RWxeM
+#: svx/uiconfig/ui/docking3deffects.ui:2199
+msgctxt "docking3deffects|label28"
+msgid "Material"
+msgstr "재질"
+
 #. TAoRf
 #: svx/uiconfig/ui/docking3deffects.ui:2269
 msgctxt "docking3deffects|extended_tip|speccolor"
@@ -4684,6 +4786,12 @@ msgstr "선택한 3D 개체의 표면 텍스처 속성을 설정합니다. 이 �
 msgctxt "docking3deffects|extended_tip|light"
 msgid "Define the light source for the selected 3D object."
 msgstr "선택한 3D 개체의 광원을 정의합니다."
+
+#. ctHgb
+#: svx/uiconfig/ui/docking3deffects.ui:2427
+msgctxt "docking3deffects|representation|tooltip_text"
+msgid "Shading"
+msgstr "음영"
 
 #. HF3KP
 #: svx/uiconfig/ui/docking3deffects.ui:2431
@@ -4757,11 +4865,23 @@ msgctxt "dockingcolorreplace|extended_tip|tol4"
 msgid "Set the tolerance for replacing a source color in the source image. To replace colors that are similar to the color that you selected, enter a low value. To replace a wider range of colors, enter a higher value."
 msgstr "원본 이미지에서 원본 색상을 바꿀 때의 허용 오차를 설정합니다. 선택한 색상과 비슷한 색상만 바꾸려면 낮은 값을 입력합니다. 더 넓은 범위의 색상을 바꾸려면 높은 값을 입력합니다."
 
+#. CTGcU
+#: svx/uiconfig/ui/dockingcolorreplace.ui:282
+msgctxt "dockingcolorreplace|color1-atkobject"
+msgid "Replace with 1"
+msgstr "바꿀 색상 1"
+
 #. HHM3q
 #: svx/uiconfig/ui/dockingcolorreplace.ui:283
 msgctxt "dockingcolorreplace|extended_tip|color1"
 msgid "Lists the available replacement colors. To modify the current list of colors, deselect the image, choose Format - Area, and then click the Colors tab."
 msgstr "사용 가능한 대체 색상 목록입니다. 현재 색상 목록을 수정하려면 이미지 선택을 해제하고 서식 - 영역을 선택한 다음 색상 탭을 클릭합니다."
+
+#. AiWPA
+#: svx/uiconfig/ui/dockingcolorreplace.ui:306
+msgctxt "dockingcolorreplace|color2-atkobject"
+msgid "Replace with 2"
+msgstr "바꿀 색상 2"
 
 #. Xov5N
 #: svx/uiconfig/ui/dockingcolorreplace.ui:307
@@ -4769,11 +4889,23 @@ msgctxt "dockingcolorreplace|extended_tip|color2"
 msgid "Lists the available replacement colors. To modify the current list of colors, deselect the image, choose Format - Area, and then click the Colors tab."
 msgstr "사용 가능한 대체 색상 목록입니다. 현재 색상 목록을 수정하려면 이미지 선택을 해제하고 서식 - 영역을 선택한 다음 색상 탭을 클릭합니다."
 
+#. 99EMs
+#: svx/uiconfig/ui/dockingcolorreplace.ui:330
+msgctxt "dockingcolorreplace|color3-atkobject"
+msgid "Replace with 3"
+msgstr "바꿀 색상 3"
+
 #. n4BEe
 #: svx/uiconfig/ui/dockingcolorreplace.ui:331
 msgctxt "dockingcolorreplace|extended_tip|color3"
 msgid "Lists the available replacement colors. To modify the current list of colors, deselect the image, choose Format - Area, and then click the Colors tab."
 msgstr "사용 가능한 대체 색상 목록입니다. 현재 색상 목록을 수정하려면 이미지 선택을 해제하고 서식 - 영역을 선택한 다음 색상 탭을 클릭합니다."
+
+#. ECDky
+#: svx/uiconfig/ui/dockingcolorreplace.ui:354
+msgctxt "dockingcolorreplace|color4-atkobject"
+msgid "Replace with 4"
+msgstr "바꿀 색상 4"
 
 #. 2jmAc
 #: svx/uiconfig/ui/dockingcolorreplace.ui:355
@@ -5032,6 +5164,12 @@ msgstr "문서 복구"
 msgctxt "docrecoverysavedialog|label1"
 msgid "Due to an error, %PRODUCTNAME crashed. All the files you were working on will now be saved. The next time %PRODUCTNAME is launched, your files will be recovered automatically."
 msgstr "오류로 인해 %PRODUCTNAME가 비정상 종료되었습니다. 작업하던 모든 파일을 지금 저장합니다. 다음에 %PRODUCTNAME를 실행하면 파일이 자동으로 복구됩니다."
+
+#. JEJdG
+#: svx/uiconfig/ui/docrecoverysavedialog.ui:98
+msgctxt "docrecoverysavedialog|label2"
+msgid "The following files will be recovered:"
+msgstr "다음 파일이 복구됩니다:"
 
 #. aNZNw
 #: svx/uiconfig/ui/dropdownfielddialog.ui:31
@@ -5451,13 +5589,13 @@ msgstr "그라데이션 음영 스타일의 회전 각도를 지정하십시오.
 #: svx/uiconfig/ui/floatingareastyle.ui:199
 msgctxt "floatingareastyle|start|tooltip_text"
 msgid "Enter a transparency value for the beginning point of the gradient, where 0% is fully opaque and 100% is fully transparent."
-msgstr "그라데이션 시작 부분에 적용한 투명도를 입력하십시오. 0%면 완전 불투명이고, 100%면 완전 투명입니다."
+msgstr "그라데이션 시작 부분에 적용할 투명도를 입력하십시오. 0%면 완전 불투명이고, 100%면 완전 투명입니다."
 
 #. fPaB7
 #: svx/uiconfig/ui/floatingareastyle.ui:212
 msgctxt "floatingareastyle|end|tooltip_text"
 msgid "Enter a transparency value for the endpoint of the gradient, where 0% is fully opaque and 100% is fully transparent."
-msgstr "그라데이션 끝 부분에 적용한 투명도를 입력하십시오. 0%면 완전 불투명이고, 100%면 완전 투명입니다."
+msgstr "그라데이션 끝부분에 적용할 투명도를 입력하십시오. 0%면 완전 불투명이고, 100%면 완전 투명입니다."
 
 #. EmbBS
 #: svx/uiconfig/ui/floatingareastyle.ui:251
@@ -5494,6 +5632,12 @@ msgstr "그라데이션 음영 스타일의 가운데에서 수직 오프셋 백
 msgctxt "floatingcontour|statuscolor"
 msgid "Color"
 msgstr "색상"
+
+#. qmc4k
+#: svx/uiconfig/ui/floatingcontour.ui:412
+msgctxt "floatingcontour|TBI_REDO"
+msgid "Redo"
+msgstr "다시 실행"
 
 #. jNUEr
 #: svx/uiconfig/ui/floatingcontour.ui:528
@@ -5596,6 +5740,12 @@ msgstr "폰트워크 스타일을 선택하고 확인을 클릭하면 문서에 
 msgctxt "formnavimenu|controlfocus"
 msgid "Automatic Control Focus"
 msgstr "자동 컨트롤 포커스"
+
+#. pHv9k
+#: svx/uiconfig/ui/functionmenu.ui:60
+msgctxt "functionmenu|selection"
+msgid "Selection count"
+msgstr "선택 개수"
 
 #. 5kjGH
 #: svx/uiconfig/ui/gallerymenu2.ui:40
@@ -5710,6 +5860,18 @@ msgstr "그래픽에 다각형 핫스폿을 그립니다. 이 아이콘을 클�
 msgctxt "imapdialog|extended_tip|TBI_FREEPOLY"
 msgid "Draws a hotspot that is based on a freeform polygon. Click this icon and move to where you want to draw the hotspot. Drag a freeform line and release to close the shape. After, you can enter the Address and the Text for the hotspot, and then select the Frame where you want the URL to open."
 msgstr "자유형 다각형 기반의 핫스폿을 그립니다. 이 아이콘을 클릭하고 핫스폿을 그릴 위치로 이동합니다. 자유형 선을 끌어 그린 다음 놓으면 도형이 닫힙니다. 그런 다음 핫스폿의 주소와 텍스트를 입력하고 URL을 열 프레임을 선택할 수 있습니다."
+
+#. UnkbT
+#: svx/uiconfig/ui/imapdialog.ui:378
+msgctxt "imapdialog|TBI_REDO"
+msgid "Redo"
+msgstr "다시 실행"
+
+#. KFcWk
+#: svx/uiconfig/ui/imapdialog.ui:478
+msgctxt "imapdialog|targetft"
+msgid "Frame:"
+msgstr "프레임:"
 
 #. T6F5c
 #: svx/uiconfig/ui/imapdialog.ui:496
@@ -5836,6 +5998,12 @@ msgstr "반복"
 msgctxt "medialine|toolbutton_mute"
 msgid "Mute"
 msgstr "음소거"
+
+#. cjncQ
+#: svx/uiconfig/ui/mediaplayback.ui:38
+msgctxt "mediaplayback|label2"
+msgid "Seek:"
+msgstr "재생 위치:"
 
 #. GEHJ4
 #: svx/uiconfig/ui/mediaplayback.ui:136
@@ -5967,31 +6135,37 @@ msgstr "프레임, 그리기 요소, 컨트롤을 격자 점 사이에서만 이
 #: svx/uiconfig/ui/optgridpage.ui:97
 msgctxt "extended_tip|gridvisible"
 msgid "Specifies whether to display the grid."
-msgstr "눈금을 표시할지 여부를 지정합니다."
+msgstr "격자를 표시할지 여부를 지정합니다."
 
 #. GhA8G
 #: svx/uiconfig/ui/optgridpage.ui:183
 msgctxt "extended_tip|mtrflddrawx"
 msgid "Defines the unit of measure for the spacing between grid points on the X-axis."
-msgstr "X축 눈금점 사이 간격의 측정 단위를 정의합니다."
+msgstr "X축 격자 점 사이 간격의 측정 단위를 정의합니다."
 
 #. ViHxf
 #: svx/uiconfig/ui/optgridpage.ui:202
 msgctxt "extended_tip|mtrflddrawy"
 msgid "Defines the grid points spacing in the currently selected unit of measurement on the Y-axis."
-msgstr "Y축의 눈금점 간격을 현재 선택한 측정 단위로 정의합니다."
+msgstr "Y축의 격자 점 간격을 현재 선택한 측정 단위로 정의합니다."
+
+#. BE8cX
+#: svx/uiconfig/ui/optgridpage.ui:241
+msgctxt "optgridpage|synchronize"
+msgid "Synchronize a_xes"
+msgstr "축 동기화(_X)"
 
 #. TFU5G
 #: svx/uiconfig/ui/optgridpage.ui:250
 msgctxt "extended_tip|synchronize"
 msgid "Specifies whether to change the current grid settings symmetrically."
-msgstr "현재 눈금 설정을 대칭으로 변경할지 여부를 지정합니다."
+msgstr "현재 격자 설정을 대칭으로 변경할지 여부를 지정합니다."
 
 #. R4rYx
 #: svx/uiconfig/ui/optgridpage.ui:529
 msgctxt "extended_tip|snaphelplines"
 msgid "Snaps the edge of a dragged object to the nearest snap line when you release the mouse."
-msgstr "마우스를 놓으면 끌던 개체의 가장자리를 가장 가까운 물림선에 맞춥니다."
+msgstr "마우스를 놓으면 끌던 개체의 가장자리를 가장 가까운 맞춤선에 맞춥니다."
 
 #. ifSGq
 #: svx/uiconfig/ui/optgridpage.ui:548
@@ -6035,6 +6209,12 @@ msgctxt "extended_tip|mtrfldangle"
 msgid "Specifies that graphic objects can only be rotated within the rotation angle that you selected in the When rotating control."
 msgstr "그래픽 개체를 '회전할 때' 컨트롤에서 선택한 회전 각도 단위로만 회전할 수 있도록 지정합니다."
 
+#. a6oQ8
+#: svx/uiconfig/ui/optgridpage.ui:807
+msgctxt "optgridpage|rotate"
+msgid "When ro_tating:"
+msgstr "회전 시(_T):"
+
 #. 8qf9r
 #: svx/uiconfig/ui/optgridpage.ui:818
 msgctxt "extended_tip|rotate"
@@ -6052,6 +6232,18 @@ msgstr "점 축소 각도를 정의합니다."
 msgctxt "extended_tip|OptGridPage"
 msgid "Specifies the settings for the configurable grid on your document pages. This grid helps you determine the exact position of your objects. You can also set this grid in line with the \"magnetic\" snap grid."
 msgstr "문서 페이지에서 구성할 수 있는 눈금의 설정을 지정합니다. 이 눈금은 개체의 정확한 위치를 정하는 데 도움이 됩니다. 이 눈금을 \"자석\" 물림 눈금에 맞춰 설정할 수도 있습니다."
+
+#. 5jgLT
+#: svx/uiconfig/ui/paralinespacingcontrol.ui:126
+msgctxt "paralinespacingcontrol|line_dist"
+msgid "Double"
+msgstr "2줄"
+
+#. EDbdT
+#: svx/uiconfig/ui/paralinespacingcontrol.ui:129
+msgctxt "paralinespacingcontrol|line_dist"
+msgid "Leading"
+msgstr "행간"
 
 #. wr59G
 #: svx/uiconfig/ui/paralrspacing.ui:56
@@ -6076,6 +6268,12 @@ msgstr "단락 위 간격"
 msgctxt "paraulspacing|belowparaspacing|tooltip_text"
 msgid "Below Paragraph Spacing"
 msgstr "단락 아래 간격"
+
+#. vfE23
+#: svx/uiconfig/ui/querydeletecontourdialog.ui:16
+msgctxt "querydeletecontourdialog|QueryDeleteContourDialog"
+msgid "Are you sure you want to continue?"
+msgstr "정말로 계속하겠습니까?"
 
 #. WcSXk
 #: svx/uiconfig/ui/redlinefilterpage.ui:45
@@ -6125,6 +6323,12 @@ msgctxt "redlinefilterpage|extended_tip|actionlist"
 msgid "Filters the list of changes according to the type of change that you select in the Action box."
 msgstr "동작 상자에서 선택한 변경 유형에 따라 변경 내용 목록을 필터링합니다."
 
+#. c4doe
+#: svx/uiconfig/ui/redlinefilterpage.ui:159
+msgctxt "redlinefilterpage|action"
+msgid "A_ction:"
+msgstr "동작(_C):"
+
 #. r2yHr
 #: svx/uiconfig/ui/redlinefilterpage.ui:167
 msgctxt "redlinefilterpage|extended_tip|action"
@@ -6142,6 +6346,24 @@ msgstr "목록에서 선택한 작성자 이름에 따라 변경 내용 목록�
 msgctxt "redlinefilterpage|extended_tip|rangeedit"
 msgid "Filters the list of changes according to the range of cells that you specify. To select a range of cells in your sheet, click the Set Reference button (...)."
 msgstr "지정한 셀 범위에 따라 변경 내용 목록을 필터링합니다. 시트에서 셀 범위를 선택하려면 참조 설정 단추(...)를 클릭합니다."
+
+#. XsdmM
+#: svx/uiconfig/ui/redlinefilterpage.ui:264
+msgctxt "redlinefilterpage|datecond"
+msgid "since"
+msgstr "다음 이후"
+
+#. BAiQ7
+#: svx/uiconfig/ui/redlinefilterpage.ui:265
+msgctxt "redlinefilterpage|datecond"
+msgid "equal to"
+msgstr "다음과 같음"
+
+#. dxxQ9
+#: svx/uiconfig/ui/redlinefilterpage.ui:266
+msgctxt "redlinefilterpage|datecond"
+msgid "not equal to"
+msgstr "다음과 다름"
 
 #. qf5wZ
 #: svx/uiconfig/ui/redlinefilterpage.ui:276
@@ -6239,6 +6461,12 @@ msgctxt "redlineviewpage|calcchanges-atkobject"
 msgid "Changes"
 msgstr "변경 내용"
 
+#. RMm2g
+#: svx/uiconfig/ui/redlineviewpage.ui:307
+msgctxt "acceptrejectchangesdialog|accept"
+msgid "_Accept"
+msgstr "수락(_A)"
+
 #. vxNLK
 #: svx/uiconfig/ui/redlineviewpage.ui:314
 msgctxt "acceptrejectchangesdialog|extended_tip|accept"
@@ -6263,6 +6491,18 @@ msgctxt "acceptrejectchangesdialog|extended_tip|undo"
 msgid "Reverse the last Accept or Reject command."
 msgstr "마지막 수락 또는 거부 명령을 되돌립니다."
 
+#. vYbmG
+#: svx/uiconfig/ui/rulermenu.ui:93
+msgctxt "rulermenu|ch"
+msgid "Char"
+msgstr "문자"
+
+#. TSJTi
+#: svx/uiconfig/ui/rulermenu.ui:102
+msgctxt "rulermenu|line"
+msgid "Line"
+msgstr "줄"
+
 #. nJydf
 #: svx/uiconfig/ui/safemodedialog.ui:97
 msgctxt "safemodedialog|label1"
@@ -6275,6 +6515,18 @@ msgstr ""
 "\n"
 "다음 중 하나 이상의 방법으로 사용자 프로필을 변경하여 %PRODUCTNAME를 정상 작동 상태로 되돌릴 수 있습니다."
 
+#. VKzik
+#: svx/uiconfig/ui/safemodedialog.ui:139
+msgctxt "safemodedialog|check_profilesafe_config"
+msgid "Restore user configuration to the last known working state"
+msgstr "사용자 설정을 마지막으로 정상 작동한 상태로 복구"
+
+#. fMJCJ
+#: svx/uiconfig/ui/safemodedialog.ui:153
+msgctxt "safemodedialog|check_profilesafe_extensions"
+msgid "Restore state of installed user extensions to the last known working state"
+msgstr "설치된 사용자 확장을 마지막으로 정상 작동한 상태로 복구"
+
 #. KSsV8
 #: svx/uiconfig/ui/safemodedialog.ui:210
 msgctxt "safemodedialog|check_disable_hw_acceleration"
@@ -6285,7 +6537,7 @@ msgstr "하드웨어 가속 사용 안 함 (OpenGL, OpenCL, Vulkan)"
 #: svx/uiconfig/ui/safemodedialog.ui:231
 msgctxt "safemodedialog|radio_extensions"
 msgid "Extensions"
-msgstr "확장 기능명"
+msgstr "확장 기능"
 
 #. AtBee
 #: svx/uiconfig/ui/sidebararea.ui:111
@@ -6911,6 +7163,12 @@ msgctxt "font|fontsizecombobox"
 msgid "Font size"
 msgstr "글꼴 크기"
 
+#. dZf2D
+#: svx/uiconfig/ui/stylemenu.ui:12
+msgctxt "stylemenu|update"
+msgid "Update to Match Selection"
+msgstr "선택 영역에 맞춰 업데이트"
+
 #. nQGet
 #: svx/uiconfig/ui/surfacewindow.ui:43
 msgctxt "surfacewindow|RID_SVXSTR_WIREFRAME"
@@ -7078,6 +7336,12 @@ msgstr "문서 페이지의 전체 너비를 표시합니다. 페이지의 위�
 msgctxt "zoommenu|extended_tip|optimal"
 msgid "Resizes the display to fit the width of the text in the document at the moment the command is started."
 msgstr "명령을 실행하는 시점의 문서 텍스트 너비에 맞게 화면 크기를 조정합니다."
+
+#. DjAKP
+#: svx/uiconfig/ui/zoommenu.ui:80
+msgctxt "zoommenu|150"
+msgid "150%"
+msgstr "150%"
 
 msgctxt "seclabeldialog|SecurityLabelDialog"
 msgid "Security Label"
