@@ -285,3 +285,13 @@ msgctxt ""
 "value.text"
 msgid "HTML Document Template"
 msgstr "HTML 문서 템플릿"
+
+#. CSy82
+#: Rich_Text_Format.xcu
+msgctxt ""
+"Rich_Text_Format.xcu\n"
+"Rich Text Format\n"
+"UIName\n"
+"value.text"
+msgid "Rich Text"
+msgstr "서식 있는 텍스트"

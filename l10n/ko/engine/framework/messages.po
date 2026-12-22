@@ -206,3 +206,20 @@ msgstr "최근 문서를 모두 지우시겠습니까?"
 msgctxt "stock"
 msgid "_No"
 msgstr "아니요(_N)"
+
+#. JGEgE
+#: framework/inc/strings.hrc:34
+msgctxt "STR_SAVECOPYDOC"
+msgid "Save Copy ~as..."
+msgstr "다른 이름으로 사본 저장(~A)..."
+
+#. oPFZY
+#: framework/inc/strings.hrc:46
+msgctxt "STR_RESTORE_TOOLBARS"
+msgid "~Reset"
+msgstr "초기화(~R)"
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"

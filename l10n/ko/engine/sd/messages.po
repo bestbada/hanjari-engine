@@ -469,7 +469,7 @@ msgstr "슬라이드 마스터"
 #: sd/inc/strings.hrc:243
 msgctxt "STR_LEFT_PANE_DRAW_TITLE_MASTER"
 msgid "Master Pages"
-msgstr "마스터 페이지"
+msgstr "슬라이드 마스터"
 
 #. C7hf2
 #: sd/inc/strings.hrc:244
@@ -3787,3 +3787,98 @@ msgstr "기울임꼴"
 msgctxt "fontstylemenu|italic"
 msgid "Italic"
 msgstr "기울임꼴"
+
+#. wFuXP
+#: sd/inc/DocumentRenderer.hrc:29
+msgctxt "STR_IMPRESS_PRINT_UI_CONTENT_CHOICES"
+msgid "Handouts"
+msgstr "유인물"
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"
+
+#. EzUVJ
+#: sd/inc/strings.hrc:211
+msgctxt "STR_PRES_PAUSE"
+msgid "Pause..."
+msgstr "일시 중지..."
+
+#. hBB6T
+#: sd/inc/strings.hrc:276
+msgctxt "STR_HANDOUT"
+msgid "Handouts"
+msgstr "유인물"
+
+#. Fdsks
+#: sd/inc/strings.hrc:399
+msgctxt "STR_CUSTOMANIMATION_FONT_COLOR_PROPERTY"
+msgid "Font color:"
+msgstr "글꼴 색:"
+
+#. 6SADm
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:13597
+msgctxt "drawnotebookbar|DrawMenuButton"
+msgid "_Draw"
+msgstr "그리기(_D)"
+
+#. 6S8qN
+#: sd/uiconfig/sdraw/ui/notebookbar.ui:13703
+msgctxt "drawnotebookbar|DrawLabel"
+msgid "~Draw"
+msgstr "그리기(~D)"
+
+#. BN8VW
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:2334
+msgctxt "draw_notebookbar_groupedbar_compact|MenubarAction"
+msgid "Menubar"
+msgstr "메뉴 표시줄"
+
+#. gf8PA
+#: sd/uiconfig/sdraw/ui/notebookbar_groupedbar_compact.ui:2466
+msgctxt "draw_notebookbar_groupedbar_compact|MenubarView"
+msgid "Menubar"
+msgstr "메뉴 표시줄"
+
+#. icBD4
+#: sd/uiconfig/simpress/ui/customanimationproperties.ui:8
+msgctxt "customanimationproperties|CustomAnimationProperties"
+msgid "Effect Options"
+msgstr "효과 옵션"
+
+#. HmAnf
+#: sd/uiconfig/simpress/ui/headerfooterdialog.ui:24
+msgctxt "headerfooterdialog|apply_all"
+msgid "Appl_y to All"
+msgstr "모두 적용(_Y)"
+
+#. CvneF
+#: sd/uiconfig/simpress/ui/interactiondialog.ui:8
+msgctxt "interactiondialog|InteractionDialog"
+msgid "Interaction"
+msgstr "상호 작용"
+
+#. MZvua
+#: sd/uiconfig/simpress/ui/interactionpage.ui:268
+msgctxt "interactionpage|label1"
+msgid "Interaction"
+msgstr "상호 작용"
+
+#. JC7Dd
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:2320
+msgctxt "impress_notebookbar_groupedbar_compact|MenubarAction"
+msgid "Menubar"
+msgstr "메뉴 표시줄"
+
+#. aEHCg
+#: sd/uiconfig/simpress/ui/notebookbar_groupedbar_compact.ui:2493
+msgctxt "impress_notebookbar_groupedbar_compact|MenubarView"
+msgid "Menubar"
+msgstr "메뉴 표시줄"
+
+#. CvxXM
+#: sd/uiconfig/simpress/ui/prntopts.ui:598
+msgctxt "prntopts|handoutcb"
+msgid "Handouts"
+msgstr "유인물"

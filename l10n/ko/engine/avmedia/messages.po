@@ -32,3 +32,14 @@ msgstr "음향 또는 영상 파일 열기"
 msgctxt "stock"
 msgid "_No"
 msgstr "아니요(_N)"
+
+#. BFybF
+#: avmedia/inc/strings.hrc:33
+msgctxt "AVMEDIA_STR_INSERTMEDIA_DLG"
+msgid "Insert Audio or Video"
+msgstr "오디오 또는 비디오 삽입"
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"

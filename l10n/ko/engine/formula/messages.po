@@ -252,7 +252,7 @@ msgstr "유사도로 함수 검색 및 정렬"
 #: formula/uiconfig/ui/functionpage.ui:80
 msgctxt "functionpage|label1"
 msgid "_Category:"
-msgstr "카테고리(_C):"
+msgstr "범주(_C):"
 
 #. FzVbs
 #: formula/uiconfig/ui/functionpage.ui:96
@@ -414,7 +414,7 @@ msgstr "MSVD"
 
 msgctxt "functionpage|label_category"
 msgid "_Category:"
-msgstr "카테고리(_C):"
+msgstr "범주(_C):"
 
 msgctxt "functionpage|label_function"
 msgid "_Function:"
@@ -427,3 +427,8 @@ msgstr "내용:"
 msgctxt "formuladialog|ED_REF-atkobject"
 msgid "Reference"
 msgstr "참조"
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"

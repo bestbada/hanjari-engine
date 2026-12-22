@@ -1586,3 +1586,38 @@ msgstr "어두운 변형"
 msgctxt "insertgriddlg|extended_tip|secondaryZ"
 msgid "Adds gridlines that subdivide the Z axis into smaller sections."
 msgstr "Z 축을 더 작은 섹션으로 세분화하는 눈금선을 추가합니다."
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"
+
+#. bFd8g
+#: chart2/uiconfig/ui/dlg_DataLabel.ui:197
+msgctxt "dlg_DataLabel|PB_NUMBERFORMAT"
+msgid "Number _format..."
+msgstr "숫자 서식(_F)..."
+
+#. 69LSe
+#: chart2/uiconfig/ui/sidebaraxis.ui:90
+msgctxt "sidebaraxis|label2"
+msgid "_Text orientation:"
+msgstr "텍스트 방향(_T):"
+
+#. KaS7Z
+#: chart2/uiconfig/ui/sidebartype.ui:176
+msgctxt "sidebartype|linetypeft"
+msgid "_Line type"
+msgstr "선 유형(_L)"
+
+#. vmRbz
+#: chart2/uiconfig/ui/smoothlinesdlg.ui:114
+msgctxt "smoothlinesdlg|TypeLabel"
+msgid "Line _Type:"
+msgstr "선 유형(_T):"
+
+#. tgNDD
+#: chart2/uiconfig/ui/tp_DataLabel.ui:129
+msgctxt "tp_DataLabel|PB_NUMBERFORMAT"
+msgid "Number _format..."
+msgstr "숫자 서식(_F)..."

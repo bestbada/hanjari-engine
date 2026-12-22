@@ -189,3 +189,14 @@ msgstr "페이지 아래(꼬리말)(_B)"
 msgctxt "conditionwin|ToolBoxItem2"
 msgid "Italic"
 msgstr "기울임꼴"
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"
+
+#. bF2Nt
+#: reportdesign/uiconfig/dbreport/ui/conditionwin.ui:272
+msgctxt "conditionwin|ToolBoxItem5"
+msgid "Font Color"
+msgstr "글꼴 색"

@@ -4114,7 +4114,7 @@ msgstr "코멘트"
 #: sw/inc/strings.hrc:1482
 msgctxt "createautomarkdialog|casesensitive"
 msgid "Match case"
-msgstr "대/소문자 구분"
+msgstr "대소문자 구분"
 
 #. aHi89
 #: sw/inc/strings.hrc:1488
@@ -9061,7 +9061,7 @@ msgstr "현재 문서의 데이터 원본이 등록되어 있지 않습니다. �
 #: sw/uiconfig/swriter/ui/mmselectpage.ui:200
 msgctxt "mmselectpage|exchangedatabase"
 msgid "Exchange Databases..."
-msgstr "데이터베이스 교체..."
+msgstr "데이터베이스 교환..."
 
 #. YjZmM
 #: sw/uiconfig/swriter/ui/mmselectpage.ui:208
@@ -12535,7 +12535,7 @@ msgstr "유사 검색의 옵션을 설정합니다."
 #: sw/uiconfig/swriter/ui/sidebarquickfindoptionsdialog.ui:123
 msgctxt "sidebarquickfindoptionsdialog|matchcase"
 msgid "Match case"
-msgstr "대/소문자 구분"
+msgstr "대소문자 구분"
 
 #. KFnXE
 #: sw/uiconfig/swriter/ui/sidebarquickfindoptionsdialog.ui:132
@@ -12685,7 +12685,7 @@ msgstr "뒤"
 #: sw/uiconfig/swriter/ui/sidebarwrap.ui:134
 msgctxt "sidebarwrap|wrapthrough|tooltip_text"
 msgid "Through"
-msgstr "통과"
+msgstr "관통"
 
 #. Ceifw
 #: sw/uiconfig/swriter/ui/sortdialog.ui:123
@@ -12835,7 +12835,7 @@ msgstr "항상 다음으로 자동 고침(_T)"
 #: sw/uiconfig/swriter/ui/spellmenu.ui:118
 msgctxt "spellmenu|accept"
 msgid "Accept Change"
-msgstr "변경 사항 수락"
+msgstr "변경 내용 수락"
 
 #. EqUx2
 #: sw/uiconfig/swriter/ui/splittable.ui:92
@@ -14797,3 +14797,129 @@ msgctxt "STR_WORDCOUNT_WORDARG_NO_SELECTION"
 msgid "$1 word"
 msgid_plural "$1 words"
 msgstr[0] "$1 단어"
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"
+
+#. YUbUQ
+#. Format names
+#: sw/inc/inspectorproperties.hrc:35
+msgctxt "RID_ATTRIBUTE_NAMES_MAP"
+msgid "Color"
+msgstr "색상"
+
+#. kFMbA
+#: sw/inc/inspectorproperties.hrc:45
+msgctxt "RID_ATTRIBUTE_NAMES_MAP"
+msgid "Category"
+msgstr "범주"
+
+#. 5ctSF
+#: sw/inc/strings.hrc:50
+msgctxt "STR_POOLCHR_LINENUM"
+msgid "Line Numbering"
+msgstr "줄 번호 매기기"
+
+#. GokWu
+#: sw/inc/strings.hrc:442
+msgctxt "STR_RESET_ATTR_UNDO"
+msgid "Reset attributes"
+msgstr "속성 초기화"
+
+#. imDMU
+#: sw/inc/strings.hrc:1138
+msgctxt "STR_UPPER"
+msgid "Top margin"
+msgstr "위쪽 여백"
+
+#. eEGih
+#: sw/uiconfig/swriter/ui/authenticationsettingsdialog.ui:406
+msgctxt "authenticationsettingsdialog|inusername_label"
+msgid "Us_er name:"
+msgstr "사용자 이름(_E):"
+
+#. hXXv3
+#: sw/uiconfig/swriter/ui/autotext.ui:198
+msgctxt "autotext|categories"
+msgid "Cat_egories..."
+msgstr "범주(_E)..."
+
+#. NBAos
+#: sw/uiconfig/swriter/ui/autotext.ui:508
+msgctxt "autotext|category-atkobject"
+msgid "Category"
+msgstr "범주"
+
+#. ZdMSz
+#: sw/uiconfig/swriter/ui/indexentry.ui:565
+msgctxt "indexentry|searchcasesensitivecb"
+msgid "Match case"
+msgstr "대소문자 구분"
+
+#. 2AFu6
+#: sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:2886
+msgctxt "notebookbar_groupedbar_compact|MenubarAction"
+msgid "Menubar"
+msgstr "메뉴 표시줄"
+
+#. ENEdU
+#: sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:3378
+msgctxt "notebookbar_groupedbar_compact|MenubarView"
+msgid "Menubar"
+msgstr "메뉴 표시줄"
+
+#. CSzSh
+#: sw/uiconfig/swriter/ui/notebookbar_groupedbar_full.ui:3074
+msgctxt "notebookbar_groupedbar_full|MenubarAction"
+msgid "Menubar"
+msgstr "메뉴 표시줄"
+
+#. weCyB
+#: sw/uiconfig/swriter/ui/notebookbar_groups.ui:50
+msgctxt "notebookbar_groups|imagestylebw"
+msgid "Black and White"
+msgstr "흑백"
+
+#. zBZCW
+#: sw/uiconfig/swriter/ui/pagenumberdlg.ui:272
+msgctxt "pagenumberdlg|alignmentLabel-atkobject"
+msgid "Number format"
+msgstr "숫자 서식"
+
+#. QnviQ
+#: sw/uiconfig/swriter/ui/sortdialog.ui:872
+msgctxt "sortdialog|matchcase"
+msgid "Match case"
+msgstr "대소문자 구분"
+
+#. xuAu5
+#: sw/uiconfig/swriter/ui/spellmenu.ui:127
+msgctxt "spellmenu|reject"
+msgid "Reject Change"
+msgstr "변경 내용 거부"
+
+#. okgoX
+#: sw/uiconfig/swriter/ui/tocentriespage.ui:460
+msgctxt "tocentriespage|alignright"
+msgid "Align right"
+msgstr "오른쪽 맞춤"
+
+#. GfaT4
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:910
+msgctxt "tocindexpage|casesens"
+msgid "Case sensitive"
+msgstr "대소문자 구분"
+
+#. zFzDK
+#: sw/uiconfig/swriter/ui/viewoptionspage.ui:484
+msgctxt "viewoptionspage|outlinecontentvisibilitybutton"
+msgid "_Show outline-folding buttons"
+msgstr "개요 접기 단추 표시(_S)"
+
+#. cES6o
+#: sw/uiconfig/swriter/ui/wrappage.ui:241
+msgctxt "wrappage|through"
+msgid "Thro_ugh"
+msgstr "관통(_U)"

@@ -3644,7 +3644,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Show Comme~nts"
-msgstr "코멘트 보이기(~N)"
+msgstr "코멘트 표시(~N)"
 
 #. 2xzCY
 #: GenericCommands.xcu
@@ -5454,7 +5454,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Ignore All"
-msgstr "모두 무시"
+msgstr "모두 건너뛰기"
 
 #. ucq4M
 #: GenericCommands.xcu
@@ -8874,7 +8874,7 @@ msgctxt ""
 "PopupLabel\n"
 "value.text"
 msgid "Accept Change"
-msgstr "변경 사항 수락"
+msgstr "변경 내용 수락"
 
 #. BMTLL
 #: WriterCommands.xcu
@@ -13204,7 +13204,7 @@ msgctxt ""
 "PopupLabel\n"
 "value.text"
 msgid "Accept Change"
-msgstr "변경 사항 수락"
+msgstr "변경 내용 수락"
 
 #: CalcCommands.xcu
 msgctxt ""
@@ -13240,7 +13240,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Accept All Tracked Changes"
-msgstr "모든 추적된 변경 내용 수락"
+msgstr "추적된 변경 내용 모두 수락"
 
 #: CalcCommands.xcu
 msgctxt ""
@@ -13276,7 +13276,7 @@ msgctxt ""
 "PopupLabel\n"
 "value.text"
 msgid "Reject Change"
-msgstr "변경 사항 거부"
+msgstr "변경 내용 거부"
 
 #: CalcCommands.xcu
 msgctxt ""
@@ -13312,7 +13312,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Reject All Tracked Changes"
-msgstr "모든 추적된 변경 내용 거부"
+msgstr "추적된 변경 내용 모두 거부"
 
 #: CalcCommands.xcu
 msgctxt ""
@@ -14577,3 +14577,203 @@ msgctxt ""
 "value.text"
 msgid "~Word Count..."
 msgstr "단어 수(~W)..."
+
+#. 6gdsG
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:SamplingDialog\n"
+"Label\n"
+"value.text"
+msgid "~Sampling..."
+msgstr "표본 추출(~S)..."
+
+#. GybeN
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:DescriptiveStatisticsDialog\n"
+"Label\n"
+"value.text"
+msgid "~Descriptive Statistics..."
+msgstr "기술 통계(~D)..."
+
+#. 2FcyM
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/toolbar/fontworkshapetype\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork Shape"
+msgstr "폰트워크 도형"
+
+#. 7TcBY
+#: DbReportWindowState.xcu
+msgctxt ""
+"DbReportWindowState.xcu\n"
+".DbReportWindowState.UIElements.States.private:resource/toolbar/resizebar\n"
+"UIName\n"
+"value.text"
+msgid "Object Resizing"
+msgstr "개체 크기 조정"
+
+#. LoYyf
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:MasterSlidesPanel\n"
+"Label\n"
+"value.text"
+msgid "Master Slides"
+msgstr "슬라이드 마스터"
+
+#. yFsEC
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:ConnectorAttributes\n"
+"Label\n"
+"value.text"
+msgid "~Connector..."
+msgstr "연결선(~C)..."
+
+#. 5KSTq
+#: DrawWindowState.xcu
+msgctxt ""
+"DrawWindowState.xcu\n"
+"..DrawWindowState.UIElements.States.private:resource/toolbar/fontworkshapetype\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork Shape"
+msgstr "폰트워크 도형"
+
+#. ek6Fb
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-exit-collapse\n"
+"Label\n"
+"value.text"
+msgid "Collapse"
+msgstr "접기"
+
+#. Cz4wr
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Properties.special\n"
+"Label\n"
+"value.text"
+msgid "Special"
+msgstr "특수 효과"
+
+#. 8kGdi
+#: GenericCategories.xcu
+msgctxt ""
+"GenericCategories.xcu\n"
+"..GenericCategories.Commands.Categories.22\n"
+"Name\n"
+"value.text"
+msgid "Connector"
+msgstr "연결선"
+
+#. xaHfX
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkShapeType\n"
+"Label\n"
+"value.text"
+msgid "Fontwork Shape"
+msgstr "폰트워크 도형"
+
+#. eF3sV
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:HScrollbar\n"
+"Label\n"
+"value.text"
+msgid "Horizontal Scroll Bar"
+msgstr "가로 스크롤 막대"
+
+#. ag3Lj
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:VScrollbar\n"
+"Label\n"
+"value.text"
+msgid "Vertical Scroll Bar"
+msgstr "세로 스크롤 막대"
+
+#. pvbBN
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/toolbar/gluepointsobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Gluepoints"
+msgstr "접착점"
+
+#. fEcBG
+#: Sidebar.xcu
+msgctxt ""
+"Sidebar.xcu\n"
+"..Sidebar.Content.PanelList.ChartTypePanel\n"
+"Title\n"
+"value.text"
+msgid "Chart Type"
+msgstr "차트 유형"
+
+#. ABbj4
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:RejectTrackedChange\n"
+"PopupLabel\n"
+"value.text"
+msgid "Reject Change"
+msgstr "변경 내용 거부"
+
+#. DjViC
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ViewTrackChanges\n"
+"Label\n"
+"value.text"
+msgid "Show Tracked ~Changes"
+msgstr "추적된 변경 내용 표시(~C)"
+
+#. FEAFx
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:VRuler\n"
+"Label\n"
+"value.text"
+msgid "Vertical Ruler"
+msgstr "세로 눈금자"
+
+#. ngTBv
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:VScroll\n"
+"Label\n"
+"value.text"
+msgid "Vertical Scroll Bar"
+msgstr "세로 스크롤 막대"
+
+#. sHcA6
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:HScroll\n"
+"Label\n"
+"value.text"
+msgid "Horizontal Scroll Bar"
+msgstr "가로 스크롤 막대"

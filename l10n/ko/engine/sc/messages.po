@@ -11235,7 +11235,7 @@ msgstr "요약 행"
 
 msgctxt "STR_TABLESTYLE_ELEM_FIRSTCOLUMN"
 msgid "First Column"
-msgstr "첫째 열"
+msgstr "첫 번째 열"
 
 msgctxt "STR_TABLESTYLE_ELEM_LASTCOLUMN"
 msgid "Last Column"
@@ -21569,7 +21569,7 @@ msgstr "셀 보호는 현재 시트를 보호한 후에만 적용됩니다. 기�
 
 msgctxt "sidebarnumberformat|numberformatcomboboxlabel"
 msgid "_Category"
-msgstr "분류(_C)"
+msgstr "범주(_C)"
 
 msgctxt "pivottablelayoutentry-mobile|remove"
 msgid "Remove field"
@@ -21693,7 +21693,7 @@ msgstr "줄무늬 열"
 
 msgctxt "sidebardatabase|chk_first_column"
 msgid "First Column"
-msgstr "첫째 열"
+msgstr "첫 번째 열"
 
 msgctxt "sidebardatabase|chk_last_column"
 msgid "Last Column"
@@ -22056,3 +22056,180 @@ msgstr "범주(_C)"
 msgctxt "tpviewpage|grid_label"
 msgid "_Grid lines:"
 msgstr "눈금선(_G):"
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"
+
+#. gkBcL
+#: sc/inc/globstr.hrc:442
+msgctxt "STR_FORM_CHECKBOX"
+msgid "Check Box"
+msgstr "확인란"
+
+#. f3X3Z
+#: sc/inc/scfuncs.hrc:3618
+msgctxt "SC_OPCODE_TEXTJOIN_MS"
+msgid "Delimiter"
+msgstr "구분 기호"
+
+#. PWtxn
+#. This must match the translation of the same strings of standardfilterdialog|cond
+#: sc/inc/strings.hrc:42
+msgctxt "STANDARDFILTERDIALOG_COND"
+msgid "Font color"
+msgstr "글꼴 색"
+
+#. 8gmqu
+#. DescriptiveStatisticsDialog
+#: sc/inc/strings.hrc:248
+msgctxt "STR_DESCRIPTIVE_STATISTICS_UNDO_NAME"
+msgid "Descriptive Statistics"
+msgstr "기술 통계"
+
+#. 2sHVR
+#: sc/inc/strings.hrc:250
+msgctxt "STRID_CALC_STD_ERROR"
+msgid "Standard Error"
+msgstr "표준 오차"
+
+#. gygpC
+#. SamplingDialog
+#: sc/inc/strings.hrc:286
+msgctxt "STR_SAMPLING_UNDO_NAME"
+msgid "Sampling"
+msgstr "표본 추출"
+
+#. zLuBp
+#. Names of dialogs
+#: sc/inc/strings.hrc:288
+msgctxt "STR_FTEST"
+msgid "F-test"
+msgstr "F-검정"
+
+#. bQEfv
+#: sc/inc/strings.hrc:289
+msgctxt "STR_FTEST_UNDO_NAME"
+msgid "F-test"
+msgstr "F-검정"
+
+#. UdsVZ
+#: sc/inc/strings.hrc:290
+msgctxt "STR_TTEST"
+msgid "Paired t-test"
+msgstr "대응 t-검정"
+
+#. A7xTa
+#: sc/inc/strings.hrc:291
+msgctxt "STR_TTEST_UNDO_NAME"
+msgid "Paired t-test"
+msgstr "대응 t-검정"
+
+#. dWPSe
+#: sc/inc/strings.hrc:292
+msgctxt "STR_ZTEST"
+msgid "z-test"
+msgstr "z-검정"
+
+#. QvZ7V
+#: sc/inc/strings.hrc:293
+msgctxt "STR_ZTEST_UNDO_NAME"
+msgid "z-test"
+msgstr "z-검정"
+
+#. AM5WV
+#: sc/inc/strings.hrc:297
+msgctxt "STR_FOURIER_ANALYSIS_UNDO_NAME"
+msgid "Fourier Analysis"
+msgstr "푸리에 분석"
+
+#. hd6yJ
+#: sc/inc/strings.hrc:298
+msgctxt "STR_FOURIER_ANALYSIS"
+msgid "Fourier Analysis"
+msgstr "푸리에 분석"
+
+#. HBUJA
+#: sc/uiconfig/scalc/ui/advancedfilterdialog.ui:210
+msgctxt "advancedfilterdialog|case"
+msgid "_Case sensitive"
+msgstr "대소문자 구분(_C)"
+
+#. ZVWaV
+#: sc/uiconfig/scalc/ui/autoformattable.ui:295
+msgctxt "autoformattable|numformatcb"
+msgid "Number format"
+msgstr "숫자 서식"
+
+#. nXoxa
+#: sc/uiconfig/scalc/ui/colwidthdialog.ui:90
+msgctxt "colwidthdialog|label1"
+msgid "Width"
+msgstr "너비"
+
+#. jYD7j
+#: sc/uiconfig/scalc/ui/notebookbar_compact.ui:8019
+msgctxt "notebookbar_compact|ReviewMenuButton"
+msgid "_Review"
+msgstr "검토(_R)"
+
+#. 4uDNR
+#: sc/uiconfig/scalc/ui/notebookbar_groups.ui:78
+msgctxt "notebookbar_groups|bookmark"
+msgid "Bookmark"
+msgstr "즐겨찾기"
+
+#. PGXfq
+#: sc/uiconfig/scalc/ui/notebookbar_groups.ui:2129
+msgctxt "notebookbar_groups|wrapthrough"
+msgid "Through"
+msgstr "관통"
+
+#. XyA9j
+#: sc/uiconfig/scalc/ui/optcalculatepage.ui:106
+msgctxt "optcalculatepage|case"
+msgid "Case se_nsitive"
+msgstr "대소문자 구분(_N)"
+
+#. ckB2T
+#: sc/uiconfig/scalc/ui/pivotfilterdialog.ui:443
+msgctxt "pivotfilterdialog|case"
+msgid "_Case sensitive"
+msgstr "대소문자 구분(_C)"
+
+#. 5tvJA
+#: sc/uiconfig/scalc/ui/sidebarnumberformat.ui:163
+msgctxt "sidebarnumberformat|decimalplaces-atkobject"
+msgid "Decimal Places"
+msgstr "소수점 이하 자릿수"
+
+#. UFTBa
+#: sc/uiconfig/scalc/ui/sidebarnumberformat.ui:221
+msgctxt "sidebarnumberformat|leadingzeroes-atkobject"
+msgid "Leading Zeroes"
+msgstr "앞에 0 채우기"
+
+#. 9FBK2
+#: sc/uiconfig/scalc/ui/sortoptionspage.ui:29
+msgctxt "sortoptionspage|case"
+msgid "Case _sensitive"
+msgstr "대소문자 구분(_S)"
+
+#. L6LRF
+#: sc/uiconfig/scalc/ui/standardfilterdialog.ui:954
+msgctxt "standardfilterdialog|case"
+msgid "_Case sensitive"
+msgstr "대소문자 구분(_C)"
+
+#. vAGGF
+#: sc/uiconfig/scalc/ui/subtotaloptionspage.ui:50
+msgctxt "subtotaloptionspage|case"
+msgid "_Case sensitive"
+msgstr "대소문자 구분(_C)"
+
+#. Boou9
+#: sc/uiconfig/scalc/ui/validationcriteriapage.ui:300
+msgctxt "validationcriteriapage|allowempty"
+msgid "Case _sensitive"
+msgstr "대소문자 구분(_S)"

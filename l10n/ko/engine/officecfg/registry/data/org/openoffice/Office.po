@@ -1725,3 +1725,13 @@ msgctxt ""
 "value.text"
 msgid "To whom it may concern,;Dear Friends,;Dear Sir or Madam,;Hello,"
 msgstr "담당자 귀하,;친애하는 여러분,;관계자 귀하,;안녕하세요,"
+
+#. YLviZ
+#: PresenterScreen.xcu
+msgctxt ""
+"PresenterScreen.xcu\n"
+"..PresenterScreen.PresenterScreenSettings.HelpView.HelpStrings.d\n"
+"Right\n"
+"value.text"
+msgid "First slide"
+msgstr "첫 번째 슬라이드"

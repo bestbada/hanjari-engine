@@ -2131,7 +2131,7 @@ msgstr "이름"
 #: sfx2/uiconfig/ui/templatedlg.ui:369
 msgctxt "templatedlg|treeviewcolumn2"
 msgid "Category"
-msgstr "분류"
+msgstr "범주"
 
 #. AC27i
 #: sfx2/uiconfig/ui/templatedlg.ui:384
@@ -2336,3 +2336,62 @@ msgstr "문자 표시"
 msgctxt "autoredactdialog|target"
 msgid "Whole words"
 msgstr "전체 단어"
+
+#. yBawD
+#: include/sfx2/strings.hrc:128
+msgctxt "STR_GID_CONNECTOR"
+msgid "Connector"
+msgstr "연결선"
+
+#. f627N
+#: include/sfx2/strings.hrc:228
+msgctxt "STR_RESET"
+msgid "~Reset"
+msgstr "초기화(~R)"
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"
+
+#. kdZJN
+#: sfx2/uiconfig/ui/addtargetdialog.ui:232
+msgctxt "addtargetdialog|checkboxCaseSensitive"
+msgid "Match case"
+msgstr "대소문자 구분"
+
+#. BBuAc
+#: sfx2/uiconfig/ui/autoredactdialog.ui:161
+msgctxt "autoredactdialog|target"
+msgid "Match case"
+msgstr "대소문자 구분"
+
+#. drz3P
+#: sfx2/uiconfig/ui/documentinfopage.ui:75
+msgctxt "documentinfopage|label17"
+msgid "Total _editing time:"
+msgstr "총 편집 시간(_E):"
+
+#. CZn3G
+#: sfx2/uiconfig/ui/linkeditdialog.ui:99
+msgctxt "linkeditdialog|label2"
+msgid "_Application:"
+msgstr "응용 프로그램(_A):"
+
+#. 6Fx6h
+#: sfx2/uiconfig/ui/linkeditdialog.ui:127
+msgctxt "linkeditdialog|label4"
+msgid "_Category:"
+msgstr "범주(_C):"
+
+#. PZS7L
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:176
+msgctxt "loadtemplatedialog|label1"
+msgid "Categories"
+msgstr "범주"
+
+#. 9pGL9
+#: sfx2/uiconfig/ui/managestylepage.ui:75
+msgctxt "managestylepage|categoryft"
+msgid "_Category:"
+msgstr "범주(_C):"

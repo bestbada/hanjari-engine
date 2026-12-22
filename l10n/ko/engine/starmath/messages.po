@@ -1386,3 +1386,8 @@ msgstr "기울임꼴(_I)"
 msgctxt "fontdialog|extended_tip|italic"
 msgid "Check this box to assign the italic attribute to the font."
 msgstr "이 확인란을 활성화시키면, 글꼴이 기울임꼴로 표시됩니다."
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"

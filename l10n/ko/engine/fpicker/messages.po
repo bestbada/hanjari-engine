@@ -191,3 +191,14 @@ msgstr "그래픽의 프레임 스타일을 선택합니다."
 msgctxt "STR_FILESAVE_SELECTION"
 msgid "Exports only the selected graphic objects in %PRODUCTNAME Draw and Impress to another format. If this box is not checked, the entire document is exported."
 msgstr "%PRODUCTNAME Draw 및 Impress에서 선택한 그래픽 개체만 다른 형식으로 내보냅니다. 이 확인란을 선택하지 않으면 문서 전체를 내보냅니다."
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"
+
+#. pVchs
+#: fpicker/uiconfig/ui/remotefilesdialog.ui:85
+msgctxt "remotefilesdialog|change_password"
+msgid "_Change password"
+msgstr "암호 바꾸기(_C)"

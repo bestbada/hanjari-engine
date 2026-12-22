@@ -452,3 +452,20 @@ msgstr "굵은 기울임꼴"
 msgctxt "RID_STR_FONTSTYLE_ITALIC"
 msgid "Italic"
 msgstr "기울임꼴"
+
+#. C69Fy
+msgctxt "stock"
+msgid "_Reset"
+msgstr "초기화(_R)"
+
+#. 9uqXs
+#: extensions/inc/strings.hrc:64
+msgctxt "RID_STR_HSCROLL"
+msgid "Horizontal scroll bar"
+msgstr "가로 스크롤 막대"
+
+#. E4RcH
+#: extensions/inc/strings.hrc:65
+msgctxt "RID_STR_VSCROLL"
+msgid "Vertical scroll bar"
+msgstr "세로 스크롤 막대"
