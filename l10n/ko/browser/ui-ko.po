@@ -68,7 +68,7 @@ msgstr "대시보드"
 
 #: admin/admin.strings.js:27
 msgid "Users online"
-msgstr "사용자 연결됨"
+msgstr "접속 중인 사용자"
 
 #: admin/admin.strings.js:28
 msgid "User Name"
@@ -76,23 +76,23 @@ msgstr "사용자 이름"
 
 #: admin/admin.strings.js:29
 msgid "Documents open"
-msgstr "문서열기"
+msgstr "열린 문서"
 
 #: admin/admin.strings.js:30 admin/src/AdminSocketOverview.js:82 admin/src/AdminSocketOverview.js:131 admin/src/AdminSocketOverview.js:360
 msgid " user(s)."
-msgstr " 사용자."
+msgstr " 명의 사용자."
 
 #: admin/admin.strings.js:31 admin/src/AdminSocketOverview.js:216 admin/src/AdminSocketOverview.js:377
 msgid " document(s) open."
-msgstr " 문서열기."
+msgstr " 개의 문서가 열려 있습니다."
 
 #: admin/admin.strings.js:32
 msgid "Number of Documents"
-msgstr "문서수"
+msgstr "문서 수"
 
 #: admin/admin.strings.js:33
 msgid "Memory consumed"
-msgstr "메모리가 사용됨"
+msgstr "메모리 사용량"
 
 #: admin/admin.strings.js:34
 msgid "Bytes sent"
@@ -120,7 +120,7 @@ msgstr "경과 시간"
 
 #: admin/admin.strings.js:40
 msgid "Idle time"
-msgstr "대기 시간"
+msgstr "유휴 시간"
 
 #: admin/admin.strings.js:41
 msgid "Modified"
@@ -136,7 +136,7 @@ msgstr "WOPI 호스트"
 
 #: admin/admin.strings.js:44
 msgid "Kill"
-msgstr "죽이기"
+msgstr "강제 종료"
 
 #: admin/admin.strings.js:45
 msgid "Graphs"
@@ -176,7 +176,7 @@ msgstr "CPU 통계의 시간 간격(ms)"
 
 #: admin/admin.strings.js:54 admin/src/AdminSocketOverview.js:100
 msgid "Kill session."
-msgstr "강제종료."
+msgstr "세션을 강제 종료합니다."
 
 #: admin/admin.strings.js:55
 msgid "Maximum Document process virtual memory (in MB) - reduce only"
@@ -204,7 +204,7 @@ msgstr "새로 고침"
 
 #: admin/admin.strings.js:61
 msgid "Shutdown Server"
-msgstr "서버 내리기"
+msgstr "서버 종료"
 
 #: admin/admin.strings.js:62
 msgid "Server uptime"
@@ -216,7 +216,7 @@ msgstr "로그 새로 고침"
 
 #: admin/admin.strings.js:64
 msgid "Channel Filter:"
-msgstr "필터:"
+msgstr "채널 필터:"
 
 #: admin/admin.strings.js:65 admin/src/integrator/AdminIntegratorSettings.ts:5160 admin/src/integrator/AdminIntegratorSettings.ts:5191 src/app/HandleGroups.ts:2224 src/app/TableStylesService.ts:286 src/app/TableStylesService.ts:519 src/control/VideoBackgroundDialog.ts:87 src/control/Control.CleanupSidebar.ts:1158 src/control/Control.JSDialogBuilder.js:435 src/control/Control.StatusBar.js:250 src/control/Control.StatusBar.js:255
 msgid "None"
@@ -244,7 +244,7 @@ msgstr "버전 정보"
 
 #: admin/admin.strings.js:71
 msgid "License"
-msgstr "라이센스"
+msgstr "라이선스"
 
 #: admin/admin.strings.js:72 src/control/Control.BackstageView.ts:325 src/control/Control.Menubar.ts:496 src/control/Control.Menubar.ts:717 src/control/Control.Menubar.ts:891 src/control/Control.Menubar.ts:1218 src/control/Control.Menubar.ts:1276 src/control/Control.Menubar.ts:1334 src/control/Control.Menubar.ts:1385 src/control/Control.Menubar.ts:1463 src/control/Control.NotebookbarWriter.js:679
 msgid "About"
@@ -268,7 +268,7 @@ msgstr "Kubernetes 클러스터를 확장하는 중입니다. 잠시 기다려 �
 
 #: admin/src/AdminClusterOverview.js:550 admin/src/AdminSocketOverview.js:423
 msgid "Failed to set jwt authentication cookie over insecure connection"
-msgstr "안전하지 않은 연결을 통한 JWT 인증을 할 수 없습니다."
+msgstr "안전하지 않은 연결에서는 JWT 인증 쿠키를 설정할 수 없습니다."
 
 #: admin/src/AdminClusterOverview.js:553 admin/src/AdminSocketOverview.js:427
 msgid "Failed to authenticate this session over protocol {0}"
@@ -300,7 +300,7 @@ msgstr "연결"
 
 #: admin/src/AdminSocketBase.js:62
 msgid "Server has been shut down; please reload the page."
-msgstr "서비스가 종료되었습니다: 페이지를 새로고침하세요."
+msgstr "서버가 종료되었습니다. 페이지를 새로 고치십시오."
 
 #: admin/src/AdminSocketBase.js:72 admin/src/AdminSocketBase.js:73
 msgid "Connection error"
@@ -312,7 +312,7 @@ msgstr "확인"
 
 #: admin/src/AdminSocketOverview.js:107
 msgid "Are you sure you want to terminate this session?"
-msgstr "이 세션을 정말 종료하겠습니까?"
+msgstr "이 세션을 정말 종료하시겠습니까?"
 
 #: admin/src/AdminSocketServerAudit.js:35 src/control/Control.ServerAuditDialog.ts:58
 msgid "Your WOPI server is not secure: SSL verification failed"
@@ -368,7 +368,7 @@ msgstr "자세히 알아보기"
 
 #: admin/src/AdminSocketSettings.js:46
 msgid "Are you sure you want to shut down the server?"
-msgstr "이 서버를 정말 종료하겠습니까?"
+msgstr "서버를 정말 종료하시겠습니까?"
 
 #: admin/src/AdminSocketSettings.js:112
 msgid "Warning: the installed packages don't match"
@@ -624,7 +624,7 @@ msgstr "프린터 설정에 따름"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:888 src/control/Control.BackstageView.ts:1497 src/control/backstage/TemplatesView.tsx:182
 msgid "Presentation"
-msgstr "프리젠테이션"
+msgstr "프레젠테이션"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:889 src/control/Control.StatusBar.js:317 src/control/Control.StatusBar.js:318 src/control/Control.Zotero.js:1342 src/slideshow/PresenterConsole.js:36
 msgid "Notes"
@@ -852,7 +852,7 @@ msgstr "탭 메뉴 보기"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3016 src/control/Control.NotebookbarCalc.js:1699 src/control/Control.NotebookbarDraw.js:514 src/control/Control.NotebookbarImpress.js:786 src/control/Control.NotebookbarWriter.js:1862
 msgid "Compact View"
-msgstr "컴팩트 뷰"
+msgstr "컴팩트 보기"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3131
 msgid "Something went wrong while uploading the file. Please try again."
@@ -868,7 +868,7 @@ msgstr "파일을 삭제하는 중 문제가 발생했습니다. 페이지를 �
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3233 src/control/Control.BackstageView.ts:1514 src/control/Permission.js:329
 msgid "Edit"
-msgstr "수정"
+msgstr "편집"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:3266 admin/src/integrator/AdminIntegratorSettings.ts:5814
 msgid "Accessibility"
@@ -1412,7 +1412,7 @@ msgstr "문서를 새 서버로 이전하는 중입니다. 곧 다시 시도합�
 
 #: js/global.js:1398
 msgid "Failed to get RouteToken from controller"
-msgstr "컨트롤러로부터 RouteToken을 가져오는데 실패했습니다."
+msgstr "컨트롤러에서 RouteToken을 가져오지 못했습니다."
 
 #: src/app/Debug.ts:283
 msgid "Debug Tools"
@@ -1752,7 +1752,7 @@ msgstr "메뉴 열기"
 
 #: src/canvas/sections/CommentSection.ts:216 src/canvas/sections/CommentSection.ts:787 src/canvas/sections/CommentSection.ts:1384 src/canvas/sections/CommentSection.ts:1964
 msgid "Reply"
-msgstr "답변"
+msgstr "답글"
 
 #: src/canvas/sections/CommentSection.ts:351
 msgid "comment"
@@ -1768,11 +1768,11 @@ msgstr "{0}에게 답글"
 
 #: src/canvas/sections/CommentSection.ts:676 src/canvas/sections/CommentSection.ts:677
 msgid "Accept change"
-msgstr "변경 사항 적용"
+msgstr "변경 내용 수락"
 
 #: src/canvas/sections/CommentSection.ts:683 src/canvas/sections/CommentSection.ts:684
 msgid "Reject change"
-msgstr "변경 사항 거부"
+msgstr "변경 내용 거부"
 
 #: src/canvas/sections/CommentSection.ts:708
 msgid "Resolved"
@@ -1994,7 +1994,7 @@ msgstr "버전:"
 
 #: src/control/Control.AddressInputField.ts:67
 msgid "cell address"
-msgstr "셀주소"
+msgstr "셀 주소"
 
 #: src/control/Control.AddressInputField.ts:72 src/control/Control.AddressInputField.ts:124
 msgid "Name Box"
@@ -3368,11 +3368,11 @@ msgstr "복사된 외부 소스는 허용되지 않습니다."
 
 #: src/control/Control.AlertDialog.js:81
 msgid "It seems you have copied a selection that includes external images."
-msgstr "복사한 선택영역에 외부 이미지가 포함되어 있습니다."
+msgstr "복사한 선택 영역에 외부 이미지가 포함되어 있습니다."
 
 #: src/control/Control.AlertDialog.js:82
 msgid "Downloading external resources is forbidden but pasting images is still possible. Please right click in the image, choose \"Copy Image\" and paste it into the document instead."
-msgstr "외부 자료 다운로드는 금지되어 있으며, 이미지 붙여넣기는 가능합니다. 이미지를 마우스 오른쪽 버튼으로 클릭하고 '이미지 복사'를 누른 후 문서에 붙여넣으세요."
+msgstr "외부 자료 다운로드는 금지되어 있지만 이미지 붙여넣기는 가능합니다. 이미지를 마우스 오른쪽 버튼으로 클릭하고 '이미지 복사'를 선택한 후 문서에 붙여넣으십시오."
 
 #: src/control/Control.AlertDialog.js:86
 msgid "External data source not allowed"
@@ -3380,11 +3380,11 @@ msgstr "외부 데이터 소스는 허용되지 않습니다"
 
 #: src/control/Control.AlertDialog.js:87
 msgid "It seems you have tried to insert external data."
-msgstr "외부 자료를 입력하려고 하는 것 같습니다."
+msgstr "외부 데이터를 삽입하려고 한 것 같습니다."
 
 #: src/control/Control.AlertDialog.js:88
 msgid "Selected external data source is forbidden. Please contact the system administrator."
-msgstr "선택한 외부 자료는 금지되어있습니다. 시스템 관리자에게 문의하세요."
+msgstr "선택한 외부 데이터 소스는 금지되어 있습니다. 시스템 관리자에게 문의하십시오."
 
 #: src/control/Control.AlertDialog.js:100 src/map/Clipboard.js:1715
 msgid "Don’t show this again"
@@ -3584,7 +3584,7 @@ msgstr "템플릿 검색"
 
 #: src/control/backstage/TemplatesView.tsx:180 src/control/Control.NotebookbarCalc.js:867 src/control/Control.NotebookbarCalc.js:2075 src/control/Control.NotebookbarCalc.js:2250 src/control/Control.NotebookbarDraw.js:1810 src/control/Control.NotebookbarImpress.js:1971 src/control/Control.NotebookbarWriter.js:1606
 msgid "Text"
-msgstr "문자"
+msgstr "텍스트"
 
 #: src/control/backstage/TemplatesView.tsx:193 src/control/Control.Menubar.ts:261 src/control/Control.Menubar.ts:263 src/control/Control.Menubar.ts:1486 src/control/Control.Menubar.ts:1488
 msgid "All"
@@ -4113,7 +4113,7 @@ msgstr "할 수 있는 작업을 자세히 안내합니다"
 
 #: src/control/Control.Command.js:73
 msgid "Unlock"
-msgstr "잠금해제"
+msgstr "잠금 해제"
 
 #: src/control/Control.DocumentNameInput.js:37
 msgid "Document name"
@@ -4153,7 +4153,7 @@ msgstr "언제?"
 
 #: src/control/Control.DocumentRepair.js:160
 msgid "You have not done anything to rollback yet..."
-msgstr "아직 롤백 작업을 수행하지 않았습니다."
+msgstr "아직 롤백할 작업이 없습니다..."
 
 #: src/control/Control.DocumentRepair.js:170
 msgid "Redo"
@@ -4165,7 +4165,7 @@ msgstr "실행 취소"
 
 #: src/control/Control.DownloadProgress.js:43
 msgid "Download Selection"
-msgstr "선택 다운로드"
+msgstr "선택 항목 다운로드"
 
 #: src/control/Control.DownloadProgress.js:48
 msgid "If you want to share large elements outside of {productname} it's necessary to first download them."
@@ -4177,7 +4177,7 @@ msgstr "다운로드"
 
 #: src/control/Control.DownloadProgress.js:80
 msgid "Downloading clipboard content"
-msgstr "클립보드 내용 다운로드중"
+msgstr "클립보드 내용 다운로드 중"
 
 #: src/control/Control.DownloadProgress.js:87 src/control/Control.DownloadProgress.js:112 src/control/Control.PartsPreview.js:773 src/control/Control.PartsPreview.js:1171 src/control/jsdialog/Widget.FormulabarEdit.js:508 src/map/Clipboard.js:1768
 msgid "Copy"
@@ -4569,7 +4569,7 @@ msgstr "수식 표시줄 축소"
 
 #: src/control/Control.IdleHandler.ts:45
 msgid "Idle document - please click to reload and resume editing"
-msgstr "대기중인 문서 - 편집을 계속하려면 클릭하십시오.(새로 고침됨)"
+msgstr "유휴 상태의 문서 - 클릭하여 다시 불러온 후 편집을 계속하십시오"
 
 #: src/control/Control.IdleHandler.ts:47
 msgid "Idle document - please tap to reload and resume editing"
@@ -4581,15 +4581,15 @@ msgstr "대화 상자 닫기"
 
 #: src/control/Control.JSDialogBuilder.js:438
 msgid "Solid"
-msgstr "고정"
+msgstr "단색"
 
 #: src/control/Control.JSDialogBuilder.js:441
 msgid "Linear"
-msgstr "선"
+msgstr "선형"
 
 #: src/control/Control.JSDialogBuilder.js:444
 msgid "Axial"
-msgstr "축"
+msgstr "축형"
 
 #: src/control/Control.JSDialogBuilder.js:447
 msgid "Radial"
@@ -4601,11 +4601,11 @@ msgstr "타원체"
 
 #: src/control/Control.JSDialogBuilder.js:454
 msgid "Quadratic"
-msgstr "입방형"
+msgstr "사각형"
 
 #: src/control/Control.JSDialogBuilder.js:457
 msgid "Square"
-msgstr "정방형"
+msgstr "정사각형"
 
 #: src/control/Control.JSDialogBuilder.js:460
 msgid "Fixed size"
@@ -4613,11 +4613,11 @@ msgstr "고정 크기"
 
 #: src/control/Control.JSDialogBuilder.js:1264
 msgid "From"
-msgstr "발신"
+msgstr "시작"
 
 #: src/control/Control.JSDialogBuilder.js:1267
 msgid "To"
-msgstr "수신"
+msgstr "끝"
 
 #: src/control/Control.JSDialogBuilder.js:1270 src/control/jsdialog/Widget.ColorPicker.ts:265
 msgid "Color"
@@ -4659,11 +4659,11 @@ msgstr "{name} 열기"
 
 #: src/control/Control.JSDialogBuilder.js:2158 src/control/Control.Menubar.ts:1096
 msgid "Rows"
-msgstr "열"
+msgstr "행"
 
 #: src/control/Control.JSDialogBuilder.js:2159 src/control/Control.Menubar.ts:1099
 msgid "Columns"
-msgstr "행"
+msgstr "열"
 
 #: src/control/Control.JSDialogBuilder.js:2179
 msgid "Insert Table"
@@ -4703,15 +4703,15 @@ msgstr "문서 이름 바꾸기"
 
 #: src/control/Control.Menubar.ts:160 src/control/Control.Menubar.ts:508 src/control/Control.Menubar.ts:729 src/control/Control.Menubar.ts:902 src/control/Control.Menubar.ts:1230 src/control/Control.Menubar.ts:1286 src/control/Control.Menubar.ts:1344 src/control/Control.Menubar.ts:1395
 msgid "Share..."
-msgstr "공유"
+msgstr "공유..."
 
 #: src/control/Control.Menubar.ts:161 src/control/Control.Menubar.ts:509 src/control/Control.Menubar.ts:731 src/control/Control.Menubar.ts:903 src/control/Control.Menubar.ts:1231 src/control/Control.Menubar.ts:1287 src/control/Control.Menubar.ts:1346 src/control/Control.Menubar.ts:1396
 msgid "See Revision History"
-msgstr "개정 내역 확인"
+msgstr "개정 내역 보기"
 
 #: src/control/Control.Menubar.ts:162 src/control/Control.Menubar.ts:510 src/control/Control.Menubar.ts:732 src/control/Control.Menubar.ts:904 src/control/Control.Menubar.ts:1235 src/control/Control.Menubar.ts:1291 src/control/Control.Menubar.ts:1348 src/control/Control.Menubar.ts:1402
 msgid "Download as"
-msgstr "다음 형식으로 내려 받기"
+msgstr "다음 형식으로 다운로드"
 
 #: src/control/Control.Menubar.ts:169 src/control/Control.Menubar.ts:520 src/control/Control.Menubar.ts:737 src/control/Control.Menubar.ts:914 src/control/Control.Toolbar.js:1366
 msgid "Close Document"
@@ -4747,7 +4747,7 @@ msgstr "숨김"
 
 #: src/control/Control.Menubar.ts:210 src/control/Control.Menubar.ts:539 src/control/Control.Menubar.ts:545 src/control/Control.Menubar.ts:756 src/control/Control.Menubar.ts:762 src/control/Control.Menubar.ts:950 src/control/Control.Menubar.ts:956 src/control/Control.NotebookbarCalc.js:1659 src/control/Control.NotebookbarDraw.js:474 src/control/Control.NotebookbarImpress.js:746 src/control/Control.StatusBar.js:323
 msgid "Reset Zoom"
-msgstr "배율 초기화"
+msgstr "확대/축소 초기화"
 
 #: src/control/Control.Menubar.ts:216
 msgid "Fit to Screen"
@@ -4755,7 +4755,7 @@ msgstr "화면에 맞추기"
 
 #: src/control/Control.Menubar.ts:219 src/control/Control.Menubar.ts:551 src/control/Control.Menubar.ts:768 src/control/Control.Menubar.ts:959
 msgid "Toggle UI Mode"
-msgstr "토글 모드"
+msgstr "UI 모드 전환"
 
 #: src/control/Control.Menubar.ts:220 src/control/Control.NotebookbarWriter.js:1869 src/control/Control.StatusBar.js:308 src/control/Control.StatusBar.js:309
 msgid "Multi Page View"
@@ -4807,7 +4807,7 @@ msgstr "인용 노트 추가"
 
 #: src/control/Control.Menubar.ts:400 src/control/Notebookbar.WriterReferencesTab.ts:203
 msgid "Add Bibliography"
-msgstr "참고문헌 추가"
+msgstr "참고 문헌 추가"
 
 #: src/control/Control.Menubar.ts:402 src/control/Notebookbar.WriterReferencesTab.ts:262
 msgid "Refresh Citations"
@@ -4819,7 +4819,7 @@ msgstr "인용 연결 끊기"
 
 #: src/control/Control.Menubar.ts:404 src/control/Notebookbar.WriterReferencesTab.ts:296
 msgid "Citation Preferences"
-msgstr "인용 환경설정"
+msgstr "인용 기본 설정"
 
 #: src/control/Control.Menubar.ts:437 src/control/Control.Menubar.ts:665 src/control/Control.Menubar.ts:1152
 msgid "Table Styles..."
@@ -4827,7 +4827,7 @@ msgstr "표 스타일..."
 
 #: src/control/Control.Menubar.ts:441 src/control/Control.Menubar.ts:1508
 msgid "Insert Rich Text"
-msgstr "Rich 텍스트 삽입"
+msgstr "리치 텍스트 삽입"
 
 #: src/control/Control.Menubar.ts:442 src/control/Control.Menubar.ts:1509
 msgid "Insert Checkbox"
@@ -4867,7 +4867,7 @@ msgstr "포럼"
 
 #: src/control/Control.Menubar.ts:490 src/control/Control.Menubar.ts:711 src/control/Control.Menubar.ts:885 src/control/Control.Menubar.ts:1212 src/control/Control.NotebookbarWriter.js:581
 msgid "Report an Issue"
-msgstr "문제 보고하기"
+msgstr "문제 신고"
 
 #: src/control/Control.Menubar.ts:492 src/control/Control.Menubar.ts:713 src/control/Control.Menubar.ts:887 src/control/Control.Menubar.ts:1214 src/control/Control.Menubar.ts:1275 src/control/Control.Menubar.ts:1333 src/control/Control.Menubar.ts:1384 src/control/Control.Menubar.ts:1462 src/control/Control.NotebookbarWriter.js:608
 msgid "Send Feedback"
@@ -5039,7 +5039,7 @@ msgstr "인쇄 영역 설정"
 
 #: src/control/Control.Menubar.ts:1400
 msgid "Remove Print Area"
-msgstr "인쇄 영역 삭제"
+msgstr "인쇄 영역 제거"
 
 #: src/control/Control.Menubar.ts:1457 src/control/Control.NotebookbarCalc.js:1192 src/control/Control.NotebookbarWriter.js:1964
 msgid "Margin"
@@ -5051,7 +5051,7 @@ msgstr "기본 언어로 다시 설정"
 
 #: src/control/Control.Menubar.ts:1811 src/control/Control.Menubar.ts:1812 src/control/Control.Menubar.ts:1813 src/control/Control.Toolbar.js:257 src/control/jsdialog/Definitions.Menu.ts:2252
 msgid "More..."
-msgstr "더보기..."
+msgstr "더 보기..."
 
 #: src/control/Control.Menubar.ts:2153
 msgid "Menu"
@@ -5059,11 +5059,11 @@ msgstr "메뉴"
 
 #: src/control/Control.Menubar.ts:2381
 msgid "Use Compact View"
-msgstr "컴팩트 뷰 사용"
+msgstr "컴팩트 보기 사용"
 
 #: src/control/Control.Menubar.ts:2383
 msgid "Use Tabbed View"
-msgstr "탭 뷰 사용"
+msgstr "탭 보기 사용"
 
 #: src/control/Control.Menubar.ts:2687
 msgid "Insert Shape"
@@ -5079,7 +5079,7 @@ msgstr "전자 서명 완료"
 
 #: src/control/Control.MobileBottomBar.js:28 src/control/Control.MobileBottomBar.js:130 src/control/Control.MobileBottomBar.js:198
 msgid "Show the search bar"
-msgstr "검색바를 보기"
+msgstr "검색 바 표시"
 
 #: src/control/Control.MobileBottomBar.js:37 src/control/Notebookbar.ImpressTableDesignTab.ts:49 src/control/Notebookbar.WriterTableDesignTab.ts:52 src/control/Control.TopToolbar.js:228
 msgid "Borders"
@@ -5091,7 +5091,7 @@ msgstr "검색 바 숨기기"
 
 #: src/control/Control.MobileSearchBar.ts:34
 msgid "Clear the search field"
-msgstr "검색 영역 삭제"
+msgstr "검색 입력란 지우기"
 
 #: src/control/Control.MobileWizardBuilder.js:621
 msgid "Background Color"
@@ -5447,7 +5447,7 @@ msgstr "클릭하여 펼치기"
 
 #: src/control/Control.NotebookbarBuilder.js:246
 msgid "Tap to expand"
-msgstr "눌러서 확장"
+msgstr "눌러서 펼치기"
 
 #: src/control/Control.NotebookbarBuilder.js:247
 msgid "Click to collapse"
@@ -5455,7 +5455,7 @@ msgstr "클릭하여 접기"
 
 #: src/control/Control.NotebookbarBuilder.js:247 src/control/Control.NotebookbarBuilder.js:342
 msgid "Tap to collapse"
-msgstr "눌러서 축소"
+msgstr "눌러서 접기"
 
 #: src/control/Control.NotebookbarBuilder.js:396
 msgid "PDF Document (.pdf) with options"
@@ -5563,7 +5563,7 @@ msgstr "통화"
 
 #: src/control/Control.NotebookbarCalc.js:864
 msgid "Scientific"
-msgstr "과학"
+msgstr "지수"
 
 #: src/control/Control.NotebookbarCalc.js:865
 msgid "Fraction"
@@ -5591,7 +5591,7 @@ msgstr "제목 2"
 
 #: src/control/Control.NotebookbarCalc.js:1082
 msgid "Neutral"
-msgstr "보통"
+msgstr "중립"
 
 #: src/control/Control.NotebookbarCalc.js:1089
 msgid "Bad"
@@ -5679,7 +5679,7 @@ msgstr "읽기 모드"
 
 #: src/control/Control.NotebookbarCalc.js:1712 src/control/Control.NotebookbarDraw.js:553 src/control/Control.NotebookbarImpress.js:825 src/control/Control.NotebookbarWriter.js:1876
 msgid "Collapse Tabs"
-msgstr "탭 축소"
+msgstr "탭 접기"
 
 #: src/control/Control.NotebookbarCalc.js:1725 src/control/Control.NotebookbarDraw.js:541 src/control/Control.NotebookbarImpress.js:813 src/control/Control.NotebookbarWriter.js:1911
 msgid "Status Bar"
@@ -5979,11 +5979,11 @@ msgstr "효과"
 
 #: src/control/Control.NotebookbarWriter.js:485
 msgid "Go Online"
-msgstr "온라인"
+msgstr "온라인으로 전환"
 
 #: src/control/Control.NotebookbarWriter.js:485
 msgid "Go Offline"
-msgstr "오프라인"
+msgstr "오프라인으로 전환"
 
 #: src/control/Control.NotebookbarWriter.js:518
 msgid "Lets a screen reader follow the cursor and read the document"
@@ -6951,11 +6951,11 @@ msgstr "패널 크기 조정"
 
 #: src/control/Control.Scroll.Annotation.js:19
 msgid "Scroll up annotations"
-msgstr "주석 스크롤 올리기"
+msgstr "코멘트 위로 스크롤"
 
 #: src/control/Control.Scroll.Annotation.js:21
 msgid "Scroll down annotations"
-msgstr "주석 스크롤 내리기"
+msgstr "코멘트 아래로 스크롤"
 
 #: src/control/Control.ServerAuditDialog.ts:63
 msgid "No problems with SSL verification detected"
@@ -7079,7 +7079,7 @@ msgstr "CountA"
 
 #: src/control/Control.StatusBar.js:245 src/control/jsdialog/Definitions.Menu.ts:193
 msgid "Count"
-msgstr "수"
+msgstr "개수"
 
 #: src/control/Control.StatusBar.js:246
 msgid "Maximum"
@@ -7095,7 +7095,7 @@ msgstr "합계"
 
 #: src/control/Control.StatusBar.js:249
 msgid "Selection count"
-msgstr "선택 수"
+msgstr "선택 개수"
 
 #: src/control/Control.StatusBar.js:321
 msgid "Zoom to Fit Slide"
@@ -7223,7 +7223,7 @@ msgstr "메뉴 모음 표시"
 
 #: src/control/Control.TopToolbar.js:206 templates/templates.js:46 templates/templates.js:50
 msgid "Default Style"
-msgstr "기본양식"
+msgstr "기본 스타일"
 
 #: src/control/Control.TopToolbar.js:281
 msgid "Insert table"
@@ -7247,7 +7247,7 @@ msgstr "현재 보기 모드입니다. 편집하려면 {0}을(를) 누르십시�
 
 #: src/control/Control.UIManager.ts:695
 msgid "Enter new name"
-msgstr "새로운 이름 넣기"
+msgstr "새 이름 입력"
 
 #: src/control/Control.UIManager.ts:1570
 msgid "The AI Assistant is turned off."
@@ -7263,7 +7263,7 @@ msgstr "메뉴 숨기기"
 
 #: src/control/Control.UIManager.ts:2330
 msgid "Show Menu"
-msgstr "메뉴 보기"
+msgstr "메뉴 표시"
 
 #: src/control/Control.UIManager.ts:2975
 msgid "An embedded script uses the legacy com.sun.star UNO API, which may be removed in future releases."
@@ -7331,7 +7331,7 @@ msgstr "팔로잉"
 
 #: src/control/Control.UserList.ts:810 src/control/Control.UserList.ts:845
 msgid "Always follow the editor"
-msgstr "항상 편집자를 따라감"
+msgstr "항상 편집자 따라가기"
 
 #: src/control/Control.Zotero.js:143
 msgid "Zotero API key is not configured"
@@ -7363,7 +7363,7 @@ msgstr "언어:"
 
 #: src/control/Control.Zotero.js:307
 msgid "Store as:"
-msgstr "다음으로 저장:"
+msgstr "저장 방식:"
 
 #: src/control/Control.Zotero.js:314 src/control/Control.Zotero.js:436
 msgid "Bookmarks"
@@ -7371,7 +7371,7 @@ msgstr "즐겨찾기"
 
 #: src/control/Control.Zotero.js:434
 msgid "Footnotes"
-msgstr "풋노트"
+msgstr "각주"
 
 #: src/control/Control.Zotero.js:434
 msgid "Endnotes"
@@ -7565,7 +7565,7 @@ msgstr "이제 로컬 사본을 편집하는 사람이 없습니다"
 
 #: src/control/Permission.js:397 src/app/Socket.ts:3047
 msgid "Wrong password provided. Please try again."
-msgstr "암호가 틀렸습니다. 다시 시도하십시오"
+msgstr "암호가 틀렸습니다. 다시 시도하십시오."
 
 #: src/control/Permission.js:398
 msgid "Document requires a password to edit."
@@ -7701,7 +7701,7 @@ msgstr "이 문서에는 현재 파일 형식으로 저장할 수 없는 서식�
 
 #: src/control/Signing.js:27
 msgid "This document is digitally signed and the signature is valid."
-msgstr "이 문서는 전자 서명 되었으며, 서명이 유효합니다."
+msgstr "이 문서는 전자 서명되었으며, 서명이 유효합니다."
 
 #: src/control/Signing.js:31
 msgid "This document has an invalid signature."
@@ -7713,7 +7713,7 @@ msgstr "서명은 유효했지만 문서가 수정되었습니다."
 
 #: src/control/Signing.js:39
 msgid "The signature is OK, but the certificate could not be validated."
-msgstr "서명은 문제 없으나, 인증서를 검증할 수 없습니다."
+msgstr "서명은 문제없으나, 인증서를 검증할 수 없습니다."
 
 #: src/control/Signing.js:43
 msgid "The signature is OK, but the document is only partially signed."
@@ -7809,7 +7809,7 @@ msgstr "현재 글꼴을 사용할 수 없어 다른 글꼴로 대체됩니다."
 
 #: src/control/Toolbar.js:205 src/control/Toolbar.js:222
 msgid "Downloading..."
-msgstr "내려 받는 중..."
+msgstr "다운로드 중..."
 
 #: src/control/Toolbar.js:238 src/control/jsdialog/Widget.HTMLContent.ts:265 src/main.js:308
 msgid "Saving..."
@@ -7817,7 +7817,7 @@ msgstr "저장 중..."
 
 #: src/control/Toolbar.js:257
 msgid "Renaming..."
-msgstr "이름 바꾸기..."
+msgstr "이름 바꾸는 중..."
 
 #: src/control/Toolbar.js:339
 msgid "Document signing is disabled for remote documents."
@@ -7879,7 +7879,7 @@ msgstr "슬라이드를 화면에 맞춤"
 
 #: src/control/jsdialog/Control.ContextMenu.ts:723
 msgid "Paste Special"
-msgstr "선택적으로 붙여넣기"
+msgstr "선택하여 붙여넣기"
 
 #: src/control/jsdialog/Control.ContextMenu.ts:734
 msgid "Copy Cells"
@@ -7903,11 +7903,11 @@ msgstr "좁게"
 
 #: src/control/jsdialog/Definitions.Menu.ts:191
 msgid "Min"
-msgstr "최소값"
+msgstr "최솟값"
 
 #: src/control/jsdialog/Definitions.Menu.ts:192
 msgid "Max"
-msgstr "최대값"
+msgstr "최댓값"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1474
 msgid "Edit Single Sparkline"
@@ -7919,11 +7919,11 @@ msgstr "단일 스파크라인 삭제"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1523
 msgid "Portrait"
-msgstr "세로방향"
+msgstr "세로 방향"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1531
 msgid "Landscape"
-msgstr "가로방향"
+msgstr "가로 방향"
 
 #: src/control/jsdialog/Definitions.Menu.ts:1539
 msgid "A6"
@@ -8340,7 +8340,7 @@ msgstr "알 수 없는 색"
 
 #: src/control/jsdialog/Widget.ColorPicker.ts:272
 msgid "No fill"
-msgstr "채우지 않음"
+msgstr "채우기 없음"
 
 #: src/control/jsdialog/Widget.ColorPicker.ts:272
 msgid "Automatic"
@@ -8476,7 +8476,7 @@ msgstr "셀 선택"
 
 #: src/control/jsdialog/Widget.HTMLContent.ts:48
 msgid "Entering text mode"
-msgstr "텍스트 모드로 들어가기"
+msgstr "텍스트 모드로 전환"
 
 #: src/control/jsdialog/Widget.HTMLContent.ts:49
 msgid "Insert Mode"
@@ -8580,11 +8580,11 @@ msgstr "%2단계 중 %1단계"
 
 #: src/control/jsdialog/Widget.Comment.ts:151
 msgid "reply"
-msgstr "회신"
+msgstr "답글"
 
 #: src/control/jsdialog/Widget.Comment.ts:152
 msgid "replies"
-msgstr "회신"
+msgstr "답글"
 
 #: src/control/jsdialog/Widget.SpinField.ts:279
 msgid "Increment value"
@@ -8680,7 +8680,7 @@ msgstr "지원되지 않는 버전입니다."
 
 #: src/app/Socket.ts:2397
 msgid "Unsupported server version."
-msgstr "지원하지 않는 서버 버전"
+msgstr "지원하지 않는 서버 버전입니다."
 
 #: src/app/Socket.ts:2496
 msgid "This file cannot be written, so the document opened read-only. Use Save As to keep your changes in a new file."
@@ -8744,7 +8744,7 @@ msgstr "문서가 오프라인 모드로 전환 중이며 곧 다시 불러옵�
 
 #: src/app/Socket.ts:3496
 msgid "Connecting..."
-msgstr "연결하는 중.."
+msgstr "연결 중..."
 
 #: src/app/Socket.ts:3512
 msgid "Server is shutting down"
@@ -8818,7 +8818,7 @@ msgstr "더 많은 정보와 지원"
 
 #: src/errormessages.ts:27
 msgid "This service is limited to {0} documents, and {1} connections total by the admin. This limit has been reached. Please try again later."
-msgstr "이 서비스는 관리자에 의해 {0} 문서, 총 {1} 개의 연결로 제한되었습니다. 이 한도에 도달했습니다. 나중에 다시 시도 해주십시오."
+msgstr "이 서비스는 관리자에 의해 문서 {0}개, 총 연결 {1}개로 제한되어 있습니다. 이 한도에 도달했습니다. 나중에 다시 시도해 주십시오."
 
 #: src/errormessages.ts:30
 msgid "Service is unavailable. Please try again later and report to your administrator if the issue persists."
@@ -8826,7 +8826,7 @@ msgstr "서비스를 사용할 수 없습니다. 나중에 다시 시도하거�
 
 #: src/errormessages.ts:33
 msgid "Unauthorized WOPI host. Please try again later and report to your administrator if the issue persists."
-msgstr "인증되지 않은 WOPI 호스트입니다. 나중에 다시 시도하거나 이 문제가 지속되면 경우 관리자에게 문의하십시오."
+msgstr "인증되지 않은 WOPI 호스트입니다. 나중에 다시 시도하거나 이 문제가 지속되면 관리자에게 문의하십시오."
 
 #: src/errormessages.ts:35
 msgid "You do not have access to this document."
@@ -8866,11 +8866,11 @@ msgstr "세션이 종료되었습니다. 이후의 문서 변경 내용은 저�
 
 #: src/errormessages.ts:59
 msgid "Failed to load the document. Please ensure the file type is supported and not corrupted, and try again."
-msgstr "문서를 불러오지 못했습니다. 지원되는 파일 형식인지, 망가진 파일이 아닌지 확인하고 재시도하십시오."
+msgstr "문서를 불러오지 못했습니다. 지원되는 파일 형식인지, 손상된 파일이 아닌지 확인한 후 다시 시도하십시오."
 
 #: src/errormessages.ts:61
 msgid "Invalid link: '{url}'"
-msgstr "잘못된 바로가기: '{url}'"
+msgstr "잘못된 링크: '{url}'"
 
 #: src/errormessages.ts:63
 msgid "You are leaving the document. The following web page will open in a new tab: "
@@ -8878,7 +8878,7 @@ msgstr "문서를 벗어나려고 합니다. 다음 웹 페이지가 새 탭에�
 
 #: src/errormessages.ts:66
 msgid "Failed to load the document. This document is either malformed or is taking more resources than allowed. Please contact the administrator."
-msgstr "문서 열기 실패하였습니다. 이 문서는 유효하지 않거나, 허용된 자원보다 많이 사용하려고 합니다. 관리자에게 연락하시기 바랍니다."
+msgstr "문서를 불러오지 못했습니다. 이 문서는 형식이 잘못되었거나 허용된 것보다 많은 자원을 사용합니다. 관리자에게 문의하십시오."
 
 #: src/errormessages.ts:68
 msgid "Cleaning up the document from the last session."
@@ -8902,15 +8902,15 @@ msgstr "소켓 연결을 설정하지 못했거나 소켓 연결이 예기치 �
 
 #: src/errormessages.ts:82
 msgid "Uploading file to server failed, file not found."
-msgstr "서버로 파일 업로드가 실패하였습니다. 파일을 찾을 수 없습니다."
+msgstr "서버에 파일을 업로드하지 못했습니다. 파일을 찾을 수 없습니다."
 
 #: src/errormessages.ts:83
 msgid "Uploading file to server failed, the file is too large."
-msgstr "서버로 파일 업로드가 실패하였습니다. 파일이 너무 큽니다."
+msgstr "서버에 파일을 업로드하지 못했습니다. 파일이 너무 큽니다."
 
 #: src/errormessages.ts:88
 msgid "Failed to load document."
-msgstr "문서 열기 실패하였음."
+msgstr "문서를 불러오지 못했습니다."
 
 #: src/errormessages.ts:90
 msgid "Save failed due to no disk space left. Document will now be read-only."
@@ -9172,7 +9172,7 @@ msgstr "경고! 사용 중인 브라우저는 지원되지 않습니다."
 
 #: src/map/Clipboard.js:216
 msgid "To paste outside {productname}, please first click the 'download' button"
-msgstr "{productname} 밖으로 붙이려면, '다운로드' 버큰을 먼저 클릭하세요"
+msgstr "{productname} 외부에 붙여넣으려면 먼저 '다운로드' 버튼을 클릭하십시오"
 
 #: src/map/Clipboard.js:224
 msgid "Copying from the document has been disabled by your administrator"
@@ -9188,7 +9188,7 @@ msgstr "경고: 복사/붙여넣기 요청 시간이 초과되었습니다"
 
 #: src/map/Clipboard.js:379
 msgid "Failed to download clipboard, please re-copy"
-msgstr "클립보드 다운로드 실패하였습니다, 다시 복사하세요"
+msgstr "클립보드를 다운로드하지 못했습니다. 다시 복사하십시오"
 
 #: src/map/Clipboard.js:444
 msgid "Failed to upload the clipboard"
@@ -9261,7 +9261,7 @@ msgstr "파일에 이름이 없어 {0} 유형의 파일을 삽입할 수 없습�
 #: src/map/handler/Map.FileInserter.js:349
 #, javascript-format
 msgid "The file of type: {0} cannot be uploaded to server since the file has no name"
-msgstr "파일 이름이 없으므로, 파일 유형:  {0}를 서버에 업로드할 수 없습니다"
+msgstr "파일 이름이 없으므로 파일 유형:  {0}를 서버에 업로드할 수 없습니다"
 
 #: src/map/handler/Map.FileInserter.js:352
 msgid "The file of type: {0} cannot be inserted since the file is empty"
@@ -9270,7 +9270,7 @@ msgstr "파일이 비어 있어 {0} 유형의 파일을 삽입할 수 없습니�
 #: src/map/handler/Map.FileInserter.js:353
 #, javascript-format
 msgid "The file of type: {0} cannot be uploaded to server since the file is empty"
-msgstr "파일이 비었기때문에, 파일 유형:  {0}를 서버에 업로드할 수 없습니다"
+msgstr "파일이 비어 있으므로 파일 유형:  {0}를 서버에 업로드할 수 없습니다"
 
 #: src/map/handler/Map.FileInserter.js:405 src/map/handler/Map.FileInserter.js:499
 msgid "Uploading..."
@@ -9278,7 +9278,7 @@ msgstr "업로드 중..."
 
 #: src/map/handler/Map.FileInserter.js:438
 msgid "Uploading file to server failed with status: {0}"
-msgstr "서버로 파일 업로드가 실패되었음, 상태: {0}"
+msgstr "서버에 파일을 업로드하지 못했습니다. 상태: {0}"
 
 #: src/map/handler/Map.FileInserter.js:470
 msgid "Failed to read the selected file."
@@ -9350,7 +9350,7 @@ msgstr "{productname} 서버를 업데이트해야 합니다. {0} 버전을 사�
 
 #: src/map/handler/Map.WOPI.js:251
 msgid "Creating new file from template..."
-msgstr "템플릿으로 새로운 파일 만들기..."
+msgstr "템플릿으로 새 파일 만드는 중..."
 
 #: src/map/handler/Map.WOPI.js:357
 msgid "Compare Document..."
