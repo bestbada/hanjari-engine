@@ -1,0 +1,13 @@
+diff -ru a/browser/src/initialization/featureflags.ts b/browser/src/initialization/featureflags.ts
+--- a/browser/src/initialization/featureflags.ts	2026-12-22 20:48:55.300209351 +0900
++++ b/browser/src/initialization/featureflags.ts	2026-12-22 20:48:55.312209227 +0900
+@@ -158,7 +158,8 @@
+ 	 * An environment which supports phone view is not required to support tablet view
+ 	 */
+ 	get phoneView() {
+-		return this.android | this.ios;
++		// 한자리: 폰에서도 모바일 마법사 대신 탭 메뉴(태블릿 보기)를 쓴다(사용자 결정 2026-12-22)
++		return 0;
+ 	},
+ 	/**
+ 	 * Environments which, when they are not in phone view, will open in tablet view
