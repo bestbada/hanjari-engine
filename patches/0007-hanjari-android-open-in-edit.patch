@@ -1,0 +1,14 @@
+diff --git a/browser/src/control/Permission.js b/browser/src/control/Permission.js
+index e15fb72a6..8b453a892 100644
+--- a/browser/src/control/Permission.js
++++ b/browser/src/control/Permission.js
+@@ -68,7 +68,8 @@ window.L.Map.include({
+ 				// This is a success response to an attempt to lock using mobile-edit-button
+ 				this._switchToEditMode();
+ 			}
+-			else if ((firstOpen && (this._shouldStartReadOnly() || mobileLayout))
++			// 한자리: 안드로이드 앱은 무료판처럼 처음부터 편집으로 연다(보기로 바꾸기는 윗줄 모드 단추)
++			else if ((firstOpen && (this._shouldStartReadOnly() || (mobileLayout && !window.ThisIsTheAndroidApp)))
+ 				|| stayReadOnly || editedLocally)
+ 			{
+ 				button.on('click', function () {
