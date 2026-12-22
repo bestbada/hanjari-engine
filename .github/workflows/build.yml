@@ -79,6 +79,9 @@ jobs:
         if: steps.engine.outputs.done == 'true'
         run: |
           cd /mnt/w/co
+          # 맞춤법 사전은 en·ko만 넣는다(상류는 de·en·es·fr·pt-BR이고 ko가 없다). 바뀌지 않으면 멈춘다.
+          sed -i "s|includes = \['dictionaries/dict-de/\*\*'.*\]|includes = ['dictionaries/dict-en/**', 'dictionaries/dict-ko/**']|" android/lib/build.gradle
+          grep -n "dictionaries/dict-ko/" android/lib/build.gradle
           ./autogen.sh 2>&1 | tail -20
           ./configure --enable-androidapp --disable-branding \
             --with-app-name=한자리 --with-vendor=Hanjari \
