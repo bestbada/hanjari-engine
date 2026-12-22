@@ -95,6 +95,9 @@ jobs:
             --with-app-name=한자리 --with-vendor=Hanjari \
             --with-app-package-name=kr.hanjari.engine 2>&1 | tail -40
           make -j4 2>&1 | tail -80
+          # 앱은 이 값이 바뀔 때만 번역·글꼴을 폰에 다시 푼다. 엔진 커밋이 고정이라 우리 커밋을 붙이지 않으면 업데이트해도 옛 번역이 남는다
+          sed -i "s|^\( *coVersionHash *= '[^']*\)'|\1-${GITHUB_SHA::7}'|" android/lib/libSettings.gradle
+          grep -n "coVersionHash.*-${GITHUB_SHA::7}'" android/lib/libSettings.gradle
           cd android && ./gradlew assembleRelease assembleDebug :lib:assembleRelease 2>&1 | tail -60
           find . -name '*.apk' -exec ls -la {} \;
           find . -name '*.aar' -exec ls -la {} \;
