@@ -9,9 +9,9 @@ index c653ab0..fa9d0fc 100644
 +
 +	/* 한자리: 폰은 화면이 460px보다 좁아 확인·닫기 단추가 밖으로 나간다. 넓은 내용은 창 안에서 민다 */
 +	html.hanjari-phone
-+		body:not(.jsdialog-popout-body)
-+		.jsdialog-window:not(.modalpopup)
-+		.jsdialog-container:not(.snackbar) {
++	body:not(.jsdialog-popout-body)
++	.jsdialog-window:not(.modalpopup)
++	.jsdialog-container:not(.snackbar) {
 +		width: 100vw;
 +		max-width: 460px;
 +		box-sizing: border-box;
