@@ -4778,6 +4778,12 @@ msgctxt "fmsearchdialog|extended_tip|pbApproxSettings"
 msgid "Find terms that are similar to the Find text. Select this checkbox, and then click the Similarities button to define the similarity options."
 msgstr "찾을 텍스트와 비슷한 용어를 찾습니다. 이 확인란을 선택한 다음 유사성 단추를 클릭하여 유사성 옵션을 정의합니다."
 
+#. 6BpAF
+#: cui/uiconfig/ui/fmsearchdialog.ui:648
+msgctxt "fmsearchdialog|cbCase"
+msgid "_Match case"
+msgstr "대/소문자 구분(_M)"
+
 #. 4uneg
 #: cui/uiconfig/ui/fmsearchdialog.ui:694
 msgctxt "fmsearchdialog|extended_tip|cbRegular"

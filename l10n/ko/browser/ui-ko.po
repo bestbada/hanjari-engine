@@ -4157,7 +4157,7 @@ msgstr "아직 롤백 작업을 수행하지 않았습니다."
 
 #: src/control/Control.DocumentRepair.js:170
 msgid "Redo"
-msgstr "다시하기"
+msgstr "다시 실행"
 
 #: src/control/Control.DocumentRepair.js:171
 msgid "Undo"
@@ -6055,7 +6055,7 @@ msgstr "모두에게 이 슬라이드 표시"
 
 #: src/control/Control.PartsPreview.js:703 src/control/Control.PartsPreview.js:782 src/control/Control.PartsPreview.js:1182 src/control/jsdialog/Widget.FormulabarEdit.js:509 src/map/Clipboard.js:1768
 msgid "Paste"
-msgstr "불여넣기"
+msgstr "붙여넣기"
 
 #: src/control/Control.PartsPreview.js:869
 msgid "Unlink Slide"
