@@ -16,6 +16,30 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1552719108.000000\n"
 
+#. BbnPT
+#: sc/inc/compiler.hrc:30
+msgctxt "RID_FUNCTION_CATEGORIES"
+msgid "Financial"
+msgstr "재무"
+
+#. 7bP4A
+#: sc/inc/compiler.hrc:32
+msgctxt "RID_FUNCTION_CATEGORIES"
+msgid "Logical"
+msgstr "논리"
+
+#. XBcXD
+#: sc/inc/compiler.hrc:33
+msgctxt "RID_FUNCTION_CATEGORIES"
+msgid "Mathematical"
+msgstr "수학"
+
+#. vwFjH
+#: sc/inc/compiler.hrc:38
+msgctxt "RID_FUNCTION_CATEGORIES"
+msgid "Add-in"
+msgstr "추가 기능"
+
 #. CUCCD
 #: sc/inc/globstr.hrc:103
 msgctxt "STR_UNDO_INSERTNOTE"
@@ -57,6 +81,18 @@ msgstr "모든 코멘트 숨기기"
 msgctxt "STR_UNDO_EDITNOTE"
 msgid "Edit Comment"
 msgstr "코멘트 편집"
+
+#. DoizQ
+#: sc/inc/globstr.hrc:110
+msgctxt "STR_UNDO_DEC_INDENT"
+msgid "Decrease Indent"
+msgstr "들여쓰기 줄이기"
+
+#. 4kqvD
+#: sc/inc/globstr.hrc:111
+msgctxt "STR_UNDO_INC_INDENT"
+msgid "Increase Indent"
+msgstr "들여쓰기 늘리기"
 
 #. t6sGQ
 #: sc/inc/globstr.hrc:203
@@ -2865,6 +2901,30 @@ msgctxt "advancedfilterdialog|extended_tip|rbfilterarea"
 msgid "Click the Shrink icon to reduce the dialog to the size of the input field. It is then easier to mark the required reference in the sheet. The icons then automatically convert to the Maximize icon. Click it to restore the dialog to its original size."
 msgstr "축소 아이콘을 클릭하면 대화 상자가 입력 필드 크기로 줄어듭니다. 그러면 시트에서 필요한 참조를 표시하기가 더 쉽습니다. 이때 아이콘은 자동으로 최대화 아이콘으로 바뀝니다. 최대화 아이콘을 클릭하면 대화 상자가 원래 크기로 복원됩니다."
 
+#. FHGUG
+#: sc/uiconfig/scalc/ui/advancedfilterdialog.ui:230
+msgctxt "advancedfilterdialog|header"
+msgid "Range c_ontains column labels"
+msgstr "범위에 열 레이블 포함(_O)"
+
+#. BzTmz
+#: sc/uiconfig/scalc/ui/advancedfilterdialog.ui:239
+msgctxt "advancedfilterdialog|extended_tip|header"
+msgid "Includes the column labels in the first row of a cell range."
+msgstr "열 레이블을 셀 범위의 첫 번째 행에 포함합니다."
+
+#. DN78o
+#: sc/uiconfig/scalc/ui/advancedfilterdialog.ui:259
+msgctxt "advancedfilterdialog|extended_tip|regexp"
+msgid "Allows you to use regular expressions in the filter definition."
+msgstr "필터 지정에 정규 표현식을 사용할 수 있습니다."
+
+#. tDDfr
+#: sc/uiconfig/scalc/ui/advancedfilterdialog.ui:270
+msgctxt "advancedfilterdialog|unique"
+msgid "_No duplications"
+msgstr "중복 허용 안 함(_N)"
+
 #. YCsyS
 #: sc/uiconfig/scalc/ui/advancedfilterdialog.ui:398
 msgctxt "advancedfilterdialog|extended_tip|rbcopyarea"
@@ -3860,6 +3920,12 @@ msgstr "데이터베이스에 새 레코드가 추가되면 문서의 데이터�
 msgctxt "definename|extended_tip|add"
 msgid "Click the Add button to add a new defined name."
 msgstr "추가 단추를 클릭하여 새 정의된 이름을 추가합니다."
+
+#. EPtbZ
+#: sc/uiconfig/scalc/ui/definename.ui:110
+msgctxt "definename|label3"
+msgid "Range or formula expression:"
+msgstr "범위 또는 수식 표현식:"
 
 #. SeYrM
 #: sc/uiconfig/scalc/ui/definename.ui:142
@@ -5547,6 +5613,12 @@ msgctxt "extended_tip|generalprec"
 msgid "You can specify the maximum number of decimal places that are shown by default for cells with General number format. If not enabled, cells with General number format show as many decimal places as the column width allows."
 msgstr "일반 숫자 서식을 사용하는 셀에 기본으로 표시할 최대 소수 자릿수를 지정할 수 있습니다. 사용하지 않으면 일반 숫자 서식 셀은 열 너비가 허용하는 만큼 소수 자릿수를 표시합니다."
 
+#. buc6F
+#: sc/uiconfig/scalc/ui/optcalculatepage.ui:211
+msgctxt "optcalculatepage|precft"
+msgid "_Decimal places:"
+msgstr "소수점 이하 자릿수(_D):"
+
 #. riZoc
 #: sc/uiconfig/scalc/ui/optcalculatepage.ui:230
 msgctxt "extended_tip|prec"
@@ -6218,6 +6290,18 @@ msgstr "선택한 필드와 비교할 값을 선택합니다."
 msgctxt "pivotfilterdialog|extended_tip|case"
 msgid "Distinguishes between uppercase and lowercase letters."
 msgstr "대문자와 소문자를 구분합니다."
+
+#. MB4Ab
+#: sc/uiconfig/scalc/ui/pivotfilterdialog.ui:472
+msgctxt "pivotfilterdialog|extended_tip|regexp"
+msgid "Allows you to use regular expressions in the filter definition."
+msgstr "필터 지정에 정규 표현식을 사용할 수 있습니다."
+
+#. cirEo
+#: sc/uiconfig/scalc/ui/pivotfilterdialog.ui:483
+msgctxt "pivotfilterdialog|unique"
+msgid "_No duplications"
+msgstr "중복 허용 안 함(_N)"
 
 #. fFAgZ
 #: sc/uiconfig/scalc/ui/pivotfilterdialog.ui:537
@@ -18735,7 +18819,7 @@ msgstr "빈 행 무시"
 
 msgctxt "pivottablelayoutdialog-mobile|check-identify-categories"
 msgid "Identify categories"
-msgstr "범주 표시"
+msgstr "범주 식별"
 
 msgctxt "pivottablelayoutdialog-mobile|check-total-rows"
 msgid "Total rows"
@@ -18751,7 +18835,7 @@ msgstr "필터 추가"
 
 msgctxt "pivottablelayoutdialog-mobile|check-drill-to-details"
 msgid "Enable drill to details"
-msgstr "세부 정보에 드릴 활성화"
+msgstr "세부 정보 드릴다운 사용"
 
 msgctxt "pivottablelayoutdialog-mobile|check-show-expand-collapse"
 msgid "Show expand/collapse buttons"
@@ -18791,7 +18875,7 @@ msgstr "선택"
 
 msgctxt "pivottablelayoutdialog-mobile|extended_tip|source-button"
 msgid "Select the area that contains the data for the current pivot table."
-msgstr "현재 데이터 플롯에 사용할 데이터가 포함된 영역을 선택합니다."
+msgstr "현재 피벗 테이블의 데이터가 포함된 영역을 선택합니다."
 
 msgctxt "pivottablelayoutdialog-mobile|label9"
 msgid "Source"

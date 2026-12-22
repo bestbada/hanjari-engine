@@ -52,6 +52,12 @@ msgctxt "STR_ObjNamePluralUno"
 msgid "Controls"
 msgstr "컨트롤"
 
+#. BdAJu
+#: include/svx/strings.hrc:127
+msgctxt "STR_ObjNamePluralCAPTION"
+msgid "Callouts"
+msgstr "설명선"
+
 #. Ezpif
 #: include/svx/strings.hrc:128
 msgctxt "STR_ObjNameSingulPAGE"
@@ -403,6 +409,12 @@ msgctxt "RID_SVXSTR_COLOR_MATERIAL_BLUE_GRAY"
 msgid "Blue Gray"
 msgstr "청회색"
 
+#. Q9rDT
+#: include/svx/strings.hrc:702
+msgctxt "RID_SVXSTR_TBLAFMT_LO6_FINANCIAL"
+msgid "Financial"
+msgstr "재무"
+
 #. vVBTx
 #: include/svx/strings.hrc:798
 msgctxt "RID_SVXSTR_GRDT74"
@@ -649,6 +661,12 @@ msgstr "판지"
 msgctxt "RID_SVXSTR_BMP92"
 msgid "Studio"
 msgstr "스튜디오"
+
+#. mC3BE
+#: include/svx/strings.hrc:893
+msgctxt "RID_SVXSTR_BMP53"
+msgid "Wave"
+msgstr "물결선"
 
 #. J4CJa
 #: include/svx/strings.hrc:916
@@ -4243,6 +4261,18 @@ msgctxt "findreplacedialog|extended_tip|FindReplaceDialog"
 msgid "Finds or replaces text or formats in the current document."
 msgstr "현재 문서에서 텍스트나 서식을 찾거나 바꿉니다."
 
+#. hrDvA
+#: svx/uiconfig/ui/floatingareastyle.ui:278
+msgctxt "floatingareastyle|label2"
+msgid "Center _X:"
+msgstr "X 중앙(_X):"
+
+#. 2edDC
+#: svx/uiconfig/ui/floatingareastyle.ui:292
+msgctxt "floatingareastyle|label3"
+msgid "Center _Y:"
+msgstr "Y 중앙(_Y):"
+
 #. kFDBb
 #: svx/uiconfig/ui/floatingcontour.ui:41
 msgctxt "floatingcontour|statuscolor"
@@ -4806,6 +4836,30 @@ msgstr "점 축소 각도를 정의합니다."
 msgctxt "extended_tip|OptGridPage"
 msgid "Specifies the settings for the configurable grid on your document pages. This grid helps you determine the exact position of your objects. You can also set this grid in line with the \"magnetic\" snap grid."
 msgstr "문서 페이지에서 구성할 수 있는 눈금의 설정을 지정합니다. 이 눈금은 개체의 정확한 위치를 정하는 데 도움이 됩니다. 이 눈금을 \"자석\" 물림 눈금에 맞춰 설정할 수도 있습니다."
+
+#. wr59G
+#: svx/uiconfig/ui/paralrspacing.ui:56
+msgctxt "paralrspacing|beforetextindent|tooltip_text"
+msgid "Before Text Indent"
+msgstr "텍스트 앞 들여쓰기"
+
+#. FB5CE
+#: svx/uiconfig/ui/paralrspacing.ui:99
+msgctxt "paralrspacing|aftertextindent|tooltip_text"
+msgid "After Text Indent"
+msgstr "텍스트 뒤 들여쓰기"
+
+#. BHVFx
+#: svx/uiconfig/ui/paraulspacing.ui:53
+msgctxt "paraulspacing|aboveparaspacing|tooltip_text"
+msgid "Above Paragraph Spacing"
+msgstr "단락 위 간격"
+
+#. atiQ5
+#: svx/uiconfig/ui/paraulspacing.ui:96
+msgctxt "paraulspacing|belowparaspacing|tooltip_text"
+msgid "Below Paragraph Spacing"
+msgstr "단락 아래 간격"
 
 #. WcSXk
 #: svx/uiconfig/ui/redlinefilterpage.ui:45
@@ -5653,6 +5707,12 @@ msgctxt "textcharacterspacingcontrol|kerning"
 msgid "0.0"
 msgstr "0.0"
 
+#. dusMw
+#: svx/uiconfig/ui/textunderlinecontrol.ui:237
+msgctxt "textunderlinecontrol|wave|tooltip_text"
+msgid "Wave"
+msgstr "물결선"
+
 #. b73Ag
 #: svx/uiconfig/ui/themecoloreditdialog.ui:10
 msgctxt "themedialog|Title"
@@ -5819,7 +5879,7 @@ msgstr "끝 그라데이션 색"
 
 msgctxt "sidebararea|fillgrad2label"
 msgid "_To:"
-msgstr "받는 사람(_T):"
+msgstr "끝(_T):"
 
 msgctxt "sidebararea|transparencylabel|tooltip_text"
 msgid "Transparency type"

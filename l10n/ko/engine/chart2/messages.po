@@ -352,6 +352,12 @@ msgctxt "tp_AxisPositions|TXT_POSITION"
 msgid "Position Axis"
 msgstr "축 위치"
 
+#. j3GGm
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:276
+msgctxt "tp_AxisPositions|LB_PLACE_LABELS"
+msgid "Outside start"
+msgstr "바깥쪽 시작"
+
 #. x3adg
 #: chart2/uiconfig/ui/tp_ChartColorPalette.ui:65
 msgctxt "tp_ChartColorPalette|colorfulwin"
@@ -363,6 +369,12 @@ msgstr "다채로운"
 msgctxt "tp_ChartColorPalette|monochromaticwin"
 msgid "Monochromatic"
 msgstr "단색"
+
+#. CmGat
+#: chart2/uiconfig/ui/tp_ChartType.ui:418
+msgctxt "tp_ChartType|nolinesft"
+msgid "_Number of lines"
+msgstr "선 개수(_N)"
 
 #. P6EEx
 #: chart2/uiconfig/ui/tp_ChartType.ui:463
@@ -870,7 +882,7 @@ msgstr "XY 분산형 다이어그램에서 값의 순서가 달라도 X 값을 �
 
 msgctxt "tp_ChartType-mobile|nolinesft"
 msgid "_Number of lines"
-msgstr "줄 수(_N)"
+msgstr "선 개수(_N)"
 
 msgctxt "tp_ChartType-mobile|extended_tip|nolines"
 msgid "Set the number of lines for the Column and Line chart type."

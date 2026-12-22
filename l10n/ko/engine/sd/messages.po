@@ -1317,6 +1317,12 @@ msgctxt "customanimationspanel|extended_tip|play"
 msgid "Plays the selected animation effect in the preview."
 msgstr "선택한 애니메이션 효과를 미리 보기에서 재생합니다."
 
+#. jYfdE
+#: sd/uiconfig/simpress/ui/customanimationtimingtab.ui:103
+msgctxt "customanimationtimingtab|start_list"
+msgid "On click"
+msgstr "클릭 시"
+
 #. jkPKA
 #: sd/uiconfig/simpress/ui/customanimationtimingtab.ui:179
 msgctxt "customanimationtimingtab|label11"
@@ -2813,7 +2819,7 @@ msgstr "슬라이드 속성"
 
 msgctxt "STR_CUSTOMANIMATION_ON_CLICK"
 msgid "On click"
-msgstr "클릭시"
+msgstr "클릭 시"
 
 msgctxt "STR_CUSTOMANIMATION_WITH_PREVIOUS"
 msgid "With previous"

@@ -2213,6 +2213,12 @@ msgctxt "STR_NUMDOWN"
 msgid "Promote list level"
 msgstr "목록 수준 올리기"
 
+#. rEZvN
+#: sw/inc/strings.hrc:490
+msgctxt "STR_INC_LEFTMARGIN"
+msgid "Increase Indent"
+msgstr "들여쓰기 늘리기"
+
 #. YpxYq
 #: sw/inc/strings.hrc:497
 msgctxt "STR_REINSTATE_REDLINE"
@@ -2401,6 +2407,12 @@ msgstr "코멘트만"
 msgctxt "STR_PRINTOPTUI_COMMENTS"
 msgid "~Comments"
 msgstr "코멘트(~C)"
+
+#. aeeRP
+#: sw/inc/strings.hrc:691
+msgctxt "STR_ACCESS_TL_CONTENT"
+msgid "Content Navigation View"
+msgstr "내용 탐색 보기"
 
 #. PAB4k
 #: sw/inc/strings.hrc:694
@@ -2689,6 +2701,12 @@ msgstr "해결됨"
 msgctxt "STR_TOU"
 msgid "User-Defined Index"
 msgstr "사용자 정의 색인"
+
+#. NFzTx
+#: sw/inc/strings.hrc:795
+msgctxt "STR_TOX_OBJ"
+msgid "Table of Objects"
+msgstr "개체 목차"
 
 #. kHC7q
 #: sw/inc/strings.hrc:801
@@ -3065,6 +3083,18 @@ msgstr "문자처럼"
 msgctxt "STR_FLY_AT_CHAR"
 msgid "to character"
 msgstr "문자에"
+
+#. 37hos
+#: sw/inc/strings.hrc:1186
+msgctxt "STR_LINE_TOP"
+msgid "Top of line"
+msgstr "줄 위"
+
+#. ZvEq7
+#: sw/inc/strings.hrc:1188
+msgctxt "STR_LINE_BOTTOM"
+msgid "Bottom of line"
+msgstr "줄 아래"
 
 #. jypsG
 #: sw/inc/strings.hrc:1189
@@ -4503,7 +4533,7 @@ msgstr "같은 너비의 단을 만듭니다."
 #: sw/uiconfig/swriter/ui/columnpage.ui:122
 msgctxt "columnpage|columnft"
 msgid "Column"
-msgstr "단"
+msgstr "열"
 
 #. 4jPyG
 #: sw/uiconfig/swriter/ui/columnpage.ui:220
@@ -4853,6 +4883,12 @@ msgctxt "conditionpage|filter"
 msgid "10th List Level"
 msgstr "10단계 목록 수준"
 
+#. AniaD
+#: sw/uiconfig/swriter/ui/conditionpage.ui:273
+msgctxt "conditionpage|label11"
+msgid "Options"
+msgstr "옵션"
+
 #. DCF97
 #: sw/uiconfig/swriter/ui/contentcontroldlg.ui:26
 msgctxt "contentcontroldlg|ContentControlDialog"
@@ -5050,6 +5086,12 @@ msgstr "표가 걸쳐 있는 각 페이지에 표 머리글을 반복합니다."
 msgctxt "converttexttable|extended_tip|dontsplitcb"
 msgid "Does not divide the table across pages."
 msgstr "표를 여러 페이지에 걸쳐 나누지 않습니다."
+
+#. Jsmkz
+#: sw/uiconfig/swriter/ui/converttexttable.ui:409
+msgctxt "converttexttable|label2"
+msgid "Options"
+msgstr "옵션"
 
 #. bFYNd
 #: sw/uiconfig/swriter/ui/converttexttable.ui:516
@@ -5938,6 +5980,12 @@ msgstr "미주의 번호 매기기 방식을 선택합니다."
 msgctxt "footnotesendnotestabpage|extended_tip|FootnotesEndnotesTabPage"
 msgid "Specifies where footnotes and endnotes are displayed as well as their numbering formats."
 msgstr "각주와 미주를 표시할 위치와 번호 형식을 지정합니다."
+
+#. GzLJU
+#: sw/uiconfig/swriter/ui/formatsectiondialog.ui:8
+msgctxt "formatsectiondialog|FormatSectionDialog"
+msgid "Options"
+msgstr "옵션"
 
 #. wKDPo
 #: sw/uiconfig/swriter/ui/formattablepage.ui:109
@@ -8771,6 +8819,12 @@ msgctxt "numparapage|extended_tip|NumParaPage"
 msgid "Adds or removes Outline Level, List Style, and line numbering from the paragraph. You can also reset the numbering in a numbered list."
 msgstr "단락에 개요 수준, 목록 스타일, 줄 번호 매기기를 추가하거나 제거합니다. 번호 매기기 목록의 번호를 재설정할 수도 있습니다."
 
+#. G8iDm
+#: sw/uiconfig/swriter/ui/optcaptionpage.ui:66
+msgctxt "optcaptionpage|label7"
+msgid "Category:"
+msgstr "범주:"
+
 #. PE5G2
 #: sw/uiconfig/swriter/ui/optcaptionpage.ui:94
 msgctxt "optcaptionpage|numseparatorft"
@@ -9273,6 +9327,12 @@ msgctxt "extended_tip|squaremode"
 msgid "When this setting is enabled, the text grid will look like square page."
 msgstr "이 설정을 활성화하면 텍스트 눈금이 원고지 모양으로 표시됩니다."
 
+#. dgznZ
+#: sw/uiconfig/swriter/ui/optgeneralpage.ui:629
+msgctxt "optgeneralpage|label4"
+msgid "Word Count"
+msgstr "낱말 개수"
+
 #. qfBtq
 #: sw/uiconfig/swriter/ui/optgeneralpage.ui:644
 msgctxt "extended_tip|OptGeneralPage"
@@ -9543,6 +9603,12 @@ msgctxt "outlinenumberingpage|extended_tip|style"
 msgid "Select the paragraph style to assign to the selected outline level. Select [None] to skip the outline level."
 msgstr "선택한 개요 수준에 지정할 단락 스타일을 선택합니다. 개요 수준을 건너뛰려면 [없음]을 선택합니다."
 
+#. nrfyA
+#: sw/uiconfig/swriter/ui/outlinenumberingpage.ui:204
+msgctxt "outlinenumberingpage|label4"
+msgid "Number:"
+msgstr "번호:"
+
 #. Ee4ms
 #: sw/uiconfig/swriter/ui/outlinenumberingpage.ui:249
 msgctxt "outlinenumberingpage|extended_tip|numbering"
@@ -9578,6 +9644,18 @@ msgstr "제목 번호 앞에 표시할 텍스트를 입력합니다."
 msgctxt "outlinenumberingpage|extended_tip|suffix"
 msgid "Enter the text that you want to display after the heading number."
 msgstr "제목 번호 뒤에 표시할 텍스트를 입력합니다."
+
+#. zoAuC
+#: sw/uiconfig/swriter/ui/outlinenumberingpage.ui:401
+msgctxt "outlinenumberingpage|label8"
+msgid "Before:"
+msgstr "앞:"
+
+#. 3KmsV
+#: sw/uiconfig/swriter/ui/outlinenumberingpage.ui:415
+msgctxt "outlinenumberingpage|label9"
+msgid "After:"
+msgstr "뒤:"
 
 #. DC268
 #: sw/uiconfig/swriter/ui/outlinepositionpage.ui:89
@@ -10370,6 +10448,12 @@ msgstr "필드 내용 복사(_F)..."
 msgctxt "renameobjectdialog|label2"
 msgid "New name:"
 msgstr "새 이름:"
+
+#. vtbE3
+#: sw/uiconfig/swriter/ui/savelabeldialog.ui:166
+msgctxt "savelabeldialog|label1"
+msgid "Options"
+msgstr "옵션"
 
 #. Z9GeF
 #: sw/uiconfig/swriter/ui/sectionpage.ui:105
@@ -11973,6 +12057,30 @@ msgctxt "watermarkdialog|extended_tip|WatermarkDialog"
 msgid "Insert a watermark text in the current page style background."
 msgstr "현재 페이지 스타일의 배경에 워터마크 텍스트를 삽입합니다."
 
+#. ekn6L
+#: sw/uiconfig/swriter/ui/wordcount-mobile.ui:8
+msgctxt "wordcount-mobile|WordCountDialog"
+msgid "Word Count"
+msgstr "낱말 개수"
+
+#. RBG3u
+#: sw/uiconfig/swriter/ui/wordcount-mobile.ui:133 sw/uiconfig/swriter/ui/wordcount-mobile.ui:325
+msgctxt "wordcount-mobile|label1"
+msgid "Words"
+msgstr "낱말 개수"
+
+#. sTP2G
+#: sw/uiconfig/swriter/ui/wordcount-mobile.ui:157 sw/uiconfig/swriter/ui/wordcount-mobile.ui:619
+msgctxt "wordcount-mobile|label2"
+msgid "Characters including spaces"
+msgstr "공백을 포함한 글자 수"
+
+#. 9Wbgf
+#: sw/uiconfig/swriter/ui/wordcount-mobile.ui:181 sw/uiconfig/swriter/ui/wordcount-mobile.ui:301
+msgctxt "wordcount-mobile|label3"
+msgid "Characters excluding spaces"
+msgstr "공백을 제외한 글자 수"
+
 #. aWzKF
 #: sw/uiconfig/swriter/ui/wordcount-mobile.ui:205 sw/uiconfig/swriter/ui/wordcount-mobile.ui:277
 msgctxt "wordcount-mobile|cjkcharsft"
@@ -12367,11 +12475,11 @@ msgstr "스타일 지정 대화 상자에서 지정한 단락 스타일을 색�
 
 msgctxt "columnpage|back-atkobject"
 msgid "Previous Column"
-msgstr "이전 열"
+msgstr "이전 단"
 
 msgctxt "columnpage|next-atkobject"
 msgid "Next Column"
-msgstr "다음 열"
+msgstr "다음 단"
 
 msgctxt "columnpage|columnlinecolorft"
 msgid "_Color:"
@@ -12379,7 +12487,7 @@ msgstr "색상(_C):"
 
 msgctxt "columnpage|extended_tip|column-iconview"
 msgid "Enter the number of columns that you want in the page, frame, or section."
-msgstr "페이지, 프레임 또는 구역에 원하는 열 수를 입력합니다."
+msgstr "페이지, 프레임 또는 구역에 원하는 단 수를 입력합니다."
 
 msgctxt "tocentriespage|typeft"
 msgid "_Type"

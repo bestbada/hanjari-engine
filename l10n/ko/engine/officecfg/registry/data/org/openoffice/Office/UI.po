@@ -876,6 +876,16 @@ msgctxt ""
 msgid "Notes ~Pane"
 msgstr "슬라이드 노트 창(~P)"
 
+#. Vk5pz
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:Objects3DToolbox\n"
+"Label\n"
+"value.text"
+msgid "3D Objects"
+msgstr "3D 개체"
+
 #. NAt32
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -1446,6 +1456,16 @@ msgctxt ""
 msgid "Distribute Selection"
 msgstr "선택 항목 분배"
 
+#. aR3eg
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-emphasis-wave\n"
+"Label\n"
+"value.text"
+msgid "Wave"
+msgstr "물결선"
+
 #. XSqUp
 #: Effects.xcu
 msgctxt ""
@@ -1455,6 +1475,16 @@ msgctxt ""
 "value.text"
 msgid "Regular Triangle"
 msgstr "정삼각형"
+
+#. SUuzn
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.Effects.ooo-motionpath-wave\n"
+"Label\n"
+"value.text"
+msgid "Wave"
+msgstr "물결선"
 
 #. aXJ67
 #: Effects.xcu
@@ -1955,6 +1985,16 @@ msgctxt ""
 "value.text"
 msgid "Display"
 msgstr "화면 표시"
+
+#. rCAZo
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkShapeType.fontwork-wave\n"
+"Label\n"
+"value.text"
+msgid "Wave"
+msgstr "물결선"
 
 #. ciuuh
 #: GenericCommands.xcu
@@ -3105,6 +3145,46 @@ msgctxt ""
 "value.text"
 msgid "Clear Direct Formatting"
 msgstr "직접 서식 지우기"
+
+#. LmbC7
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:DecrementIndent\n"
+"ContextLabel\n"
+"value.text"
+msgid "Decrease Indent"
+msgstr "들여쓰기 줄이기"
+
+#. gW55H
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:DecrementIndent\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Decrease Indent"
+msgstr "들여쓰기 줄이기"
+
+#. gtfBq
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:IncrementIndent\n"
+"ContextLabel\n"
+"value.text"
+msgid "Increase Indent"
+msgstr "들여쓰기 늘리기"
+
+#. Lfz6Y
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:IncrementIndent\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Increase Indent"
+msgstr "들여쓰기 늘리기"
 
 #. HmVua
 #: GenericCommands.xcu
@@ -5354,7 +5434,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Set Reminder"
-msgstr "알림 설정"
+msgstr "미리 알림 설정"
 
 #. n2p7v
 #: WriterCommands.xcu
@@ -5364,7 +5444,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Set Reminder"
-msgstr "알림 설정"
+msgstr "미리 알림 설정"
 
 #. X9pbt
 #: WriterCommands.xcu

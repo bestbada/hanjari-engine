@@ -3908,6 +3908,12 @@ msgctxt "cellalignment|extended_tip|comboboxVertAlign"
 msgid "Select the vertical alignment option that you want to apply to the cell contents."
 msgstr "셀 내용에 적용할 세로 맞춤 옵션을 선택합니다."
 
+#. 7MTSt
+#: cui/uiconfig/ui/cellalignment.ui:505
+msgctxt "cellalignment|labelSTR_TOPLOCK"
+msgid "Text Extension From Upper Cell Border"
+msgstr "셀 위 테두리에서부터 텍스트 확장"
+
 #. U4vgj
 #: cui/uiconfig/ui/cellalignment.ui:543
 msgctxt "cellalignment|extended_tip|CellAlignPage"
@@ -4202,6 +4208,12 @@ msgctxt "cuiimapdlg|extended_tip|urlentry"
 msgid "Enter the URL for the file that you want to open when you click the selected hotspot."
 msgstr "선택한 핫스폿을 클릭할 때 열 파일의 URL을 입력합니다."
 
+#. FLKr9
+#: cui/uiconfig/ui/cuiimapdlg.ui:143
+msgctxt "cuiimapdlg|label2"
+msgid "F_rame:"
+msgstr "프레임(_R):"
+
 #. AsAek
 #: cui/uiconfig/ui/cuiimapdlg.ui:245
 msgctxt "cuiimapdlg|label4"
@@ -4369,6 +4381,12 @@ msgstr "목록 상자의 현재 변경 내용을 실행 취소하려면 여기�
 msgctxt "lingudicts"
 msgid "Specifies the language and the available spelling, hyphenation and Thesaurus sub-modules for the selected module."
 msgstr "선택한 모듈의 언어와 사용할 수 있는 맞춤법, 하이픈 넣기, 동의어 사전 하위 모듈을 지정합니다."
+
+#. ZF8AG
+#: cui/uiconfig/ui/editmodulesdialog.ui:336
+msgctxt "editmodulesdialog|label1"
+msgid "Options"
+msgstr "옵션"
 
 #. j6j4Y
 #: cui/uiconfig/ui/effectspage.ui:42
@@ -4711,6 +4729,12 @@ msgstr "확인(_O)"
 msgctxt "fmsearchdialog|extended_tip|close"
 msgid "Closes the dialog. The settings of the last search will be saved until you quit the office suite."
 msgstr "대화 상자를 닫습니다. 마지막 검색 설정은 오피스 제품을 종료할 때까지 저장됩니다."
+
+#. m2QkD
+#: cui/uiconfig/ui/fmsearchdialog.ui:562
+msgctxt "fmsearchdialog|extended_tip|SoundsLikeCJK"
+msgid "Lets you specify the search options for similar notation used in Japanese text. Select this checkbox, and then click the Sounds button to specify the search options."
+msgstr "일본어 텍스트에서 사용되는 유사 표기 검색 옵션을 지정할 수 있습니다. 이 확인란을 선택한 다음 소리 단추를 클릭하여 검색 옵션을 지정합니다."
 
 #. zDTS6
 #: cui/uiconfig/ui/fmsearchdialog.ui:612
@@ -5295,6 +5319,12 @@ msgctxt "hyperlinkmailpage|extended_tip|receiver"
 msgid "Assigns the specified email address to the hyperlink."
 msgstr "지정한 전자 메일 주소를 하이퍼링크에 할당합니다."
 
+#. Rx7bX
+#: cui/uiconfig/ui/hyperlinkmailpage.ui:180
+msgctxt "hyperlinkmailpage|frame_label"
+msgid "F_rame:"
+msgstr "프레임(_R):"
+
 #. PJMVD
 #: cui/uiconfig/ui/hyperlinkmailpage.ui:228
 msgctxt "hyperlinkmailpage|extended_tip|indication"
@@ -5342,6 +5372,12 @@ msgstr "경로를 선택할 수 있는 경로 선택 대화 상자를 엽니다.
 msgctxt "hyperlinknewdocpage|extended_tip|types"
 msgid "Specifies the file type for the new document."
 msgstr "새 문서의 파일 형식을 지정합니다."
+
+#. uChAF
+#: cui/uiconfig/ui/hyperlinknewdocpage.ui:265
+msgctxt "hyperlinknewdocpage|frame_label"
+msgid "F_rame:"
+msgstr "프레임(_R):"
 
 #. J9DQE
 #: cui/uiconfig/ui/hyperlinknewdocpage.ui:313
@@ -7193,6 +7229,12 @@ msgstr "HTML 형식으로 내보낼 때 BASIC 명령을 포함하려면 이 확�
 msgctxt "extended_tip|OptHtmlPage"
 msgid "Defines settings for HTML pages."
 msgstr "HTML 페이지의 설정을 정의합니다."
+
+#. ecN5A
+#: cui/uiconfig/ui/optionsdialog.ui:18
+msgctxt "optionsdialog|OptionsDialog"
+msgid "Options"
+msgstr "옵션"
 
 #. LDcDG
 #: cui/uiconfig/ui/optionsdialog.ui:53
@@ -9206,6 +9248,12 @@ msgctxt "spellingdialog|extended_tip|SpellingDialog"
 msgid "Checks the document or the current selection for spelling errors. If a grammar checking extension is installed, the dialog also checks for grammar errors."
 msgstr "문서 또는 현재 선택 영역의 맞춤법 오류를 검사합니다. 문법 검사 확장 기능이 설치되어 있으면 문법 오류도 검사합니다."
 
+#. fM6Vt
+#: cui/uiconfig/ui/spelloptionsdialog.ui:8
+msgctxt "spelloptionsdialog|SpellOptionsDialog"
+msgid "Options"
+msgstr "옵션"
+
 #. PaQvp
 #: cui/uiconfig/ui/splitcellsdialog.ui:107
 msgctxt "splitcellsdialog|label3"
@@ -9272,11 +9320,23 @@ msgctxt "swpossizepage|extended_tip|tochar"
 msgid "Anchors the selection to a character."
 msgstr "선택 항목을 문자에 고정합니다."
 
+#. GNmu5
+#: cui/uiconfig/ui/swpossizepage.ui:299
+msgctxt "swpossizepage|aschar"
+msgid "_As character"
+msgstr "문자처럼(_A)"
+
 #. F5EmK
 #: cui/uiconfig/ui/swpossizepage.ui:308
 msgctxt "swpossizepage|extended_tip|aschar"
 msgid "Anchors the selection as character. The height of the current line is resized to match the height of the selection."
 msgstr "선택 항목을 문자처럼 고정합니다. 현재 줄의 높이가 선택 항목의 높이에 맞게 조정됩니다."
+
+#. e4F9d
+#: cui/uiconfig/ui/swpossizepage.ui:319
+msgctxt "swpossizepage|toframe"
+msgid "To _frame"
+msgstr "프레임에(_F)"
 
 #. mWjuy
 #: cui/uiconfig/ui/swpossizepage.ui:433
@@ -9325,6 +9385,12 @@ msgstr "선택한 개체의 위쪽 가장자리와 기준 상자에서 선택한
 msgctxt "swpossizepage|extended_tip|vertanchor"
 msgid "Select the reference point for the selected vertical alignment option."
 msgstr "선택한 세로 맞춤 옵션의 기준점을 선택합니다."
+
+#. ZFE5p
+#: cui/uiconfig/ui/swpossizepage.ui:667
+msgctxt "swpossizepage|mirror"
+msgid "_Mirror on even pages"
+msgstr "짝수 페이지에서 좌우 반전(_M)"
 
 #. rubDV
 #: cui/uiconfig/ui/swpossizepage.ui:676
@@ -9474,7 +9540,7 @@ msgstr "단락, 단, 페이지, 펼침면의 마지막 꽉 찬 줄에 걸쳐 하
 #: cui/uiconfig/ui/textflowpage.ui:428
 msgctxt "textflowpage|checkAcrossColumn"
 msgid "Column"
-msgstr "단"
+msgstr "열"
 
 #. p4B6d
 #: cui/uiconfig/ui/textflowpage.ui:437
@@ -9560,11 +9626,23 @@ msgctxt "insertbreak|pagenumcb-atkobject"
 msgid "Assigns the page number that you specify to the page that follows the manual page break. This option is only available if you assign an arbitrary page style to the page that follows manual page break."
 msgstr "지정한 페이지 번호를 수동 페이지 나누기 뒤의 페이지에 지정합니다. 이 옵션은 수동 페이지 나누기 뒤의 페이지에 임의의 페이지 스타일을 지정한 경우에만 사용할 수 있습니다."
 
+#. MeAgB
+#: cui/uiconfig/ui/textflowpage.ui:789
+msgctxt "textflowpage|comboBreakType"
+msgid "Column"
+msgstr "열"
+
 #. XLpSD
 #: cui/uiconfig/ui/textflowpage.ui:868
 msgctxt "textflowpage|extended_tip|checkSplitPara"
 msgid "Shifts the entire paragraph to the next page or column after a break is inserted."
 msgstr "나누기가 삽입되면 전체 단락을 다음 페이지나 단으로 이동합니다."
+
+#. vWpZR
+#: cui/uiconfig/ui/textflowpage.ui:880
+msgctxt "textflowpage|checkKeepPara"
+msgid "_Keep with next paragraph"
+msgstr "다음 단락과 함께 유지(_K)"
 
 #. i6pDE
 #: cui/uiconfig/ui/textflowpage.ui:889
@@ -9835,6 +9913,12 @@ msgstr "문서를 표시할 확대/축소 비율을 입력합니다. 상자에 �
 msgctxt "zoomdialog|singlepage"
 msgid "Single page"
 msgstr "단일 페이지"
+
+#. FdNqb
+#: cui/uiconfig/ui/zoomdialog.ui:331
+msgctxt "zoomdialog|columns"
+msgid "Columns:"
+msgstr "단:"
 
 #. oXVAa
 #: cui/uiconfig/ui/zoomdialog.ui:344
@@ -10196,7 +10280,7 @@ msgstr "자동"
 
 msgctxt "positionpage|opticalsizing"
 msgid "Enable optical font sizing based on font's point size for fonts that support it"
-msgstr "광학적 글꼴 크기 조정을 지원하는 글꼴에서 글꼴의 포인트 크기에 따라 조정합니다"
+msgstr "지원하는 글꼴에서 글꼴의 포인트 크기에 따른 광학적 크기 조정을 사용합니다"
 
 msgctxt "positionpage|label25"
 msgid "Optical Font Sizing"

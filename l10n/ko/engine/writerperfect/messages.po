@@ -21,3 +21,9 @@ msgstr ""
 msgctxt "STR_ENCODING_DIALOG_TITLE"
 msgid "Exporting pages"
 msgstr "페이지 내보내기"
+
+#. yVSHE
+#: writerperfect/uiconfig/ui/exportepub.ui:143
+msgctxt "exportepub|splitpage"
+msgid "Page break"
+msgstr "페이지 나누기"

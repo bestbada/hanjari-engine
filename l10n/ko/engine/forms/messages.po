@@ -21,3 +21,9 @@ msgstr ""
 msgctxt "RID_STR_INVALID_VALIDATOR"
 msgid "The control is connected to an external value binding, which at the same time acts as validator. You need to revoke the value binding, before you can set a new validator."
 msgstr "이 컨트롤은 외부 값 바인딩에 연결되어 있으며 동시에 검증자 역할을 합니다. 새 검증자를 설정하기 전에 값 바인딩을 폐기해야 합니다."
+
+#. o7BXD
+#: forms/inc/strings.hrc:72
+msgctxt "RID_STR_DATATYPE_DECIMAL"
+msgid "Decimal"
+msgstr "소수"
