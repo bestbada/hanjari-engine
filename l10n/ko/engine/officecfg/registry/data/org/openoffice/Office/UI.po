@@ -4066,6 +4066,16 @@ msgctxt ""
 msgid "Quick Find"
 msgstr "빠른 찾기"
 
+#. sbj8Q
+#: ToolbarMode.xcu
+msgctxt ""
+"ToolbarMode.xcu\n"
+"..ToolbarMode.Applications.Writer.Modes.ContextualGroups\n"
+"Label\n"
+"value.text"
+msgid "Contextual groups"
+msgstr "상황별 그룹"
+
 #. 5bBrj
 #: ToolbarMode.xcu
 msgctxt ""
@@ -4075,6 +4085,16 @@ msgctxt ""
 "value.text"
 msgid "Tabbed Compact"
 msgstr "간략 탭"
+
+#. GPGPB
+#: ToolbarMode.xcu
+msgctxt ""
+"ToolbarMode.xcu\n"
+"..ToolbarMode.Applications.Calc.Modes.ContextualGroups\n"
+"Label\n"
+"value.text"
+msgid "Contextual groups"
+msgstr "상황별 그룹"
 
 #. DnZxB
 #: ToolbarMode.xcu
@@ -4095,6 +4115,16 @@ msgctxt ""
 "value.text"
 msgid "Contextual Single"
 msgstr "문맥 단일 도구 모음"
+
+#. ekpVE
+#: ToolbarMode.xcu
+msgctxt ""
+"ToolbarMode.xcu\n"
+"..ToolbarMode.Applications.Impress.Modes.ContextualGroups\n"
+"Label\n"
+"value.text"
+msgid "Contextual groups"
+msgstr "상황별 그룹"
 
 #. mGCMC
 #: ToolbarMode.xcu
