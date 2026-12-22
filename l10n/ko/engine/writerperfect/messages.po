@@ -32,3 +32,21 @@ msgstr "아니요(_N)"
 msgctxt "exportepub|splitpage"
 msgid "Page break"
 msgstr "페이지 나누기"
+
+#. Jxiwx
+#: writerperfect/uiconfig/ui/exportepub.ui:188
+msgctxt "exportepub|layoutreflowable"
+msgid "Reflowable"
+msgstr "리플로(가변형)"
+
+#. swAre
+#: writerperfect/uiconfig/ui/exportepub.ui:241
+msgctxt "exportepub|coverimageft"
+msgid "Cover image:"
+msgstr "표지 이미지:"
+
+#. MRBgx
+#: writerperfect/uiconfig/ui/exportepub.ui:493
+msgctxt "exportepub|metadataft"
+msgid "Metadata"
+msgstr "메타데이터"

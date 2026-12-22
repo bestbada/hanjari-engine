@@ -15,6 +15,22 @@ msgstr ""
 "X-Accelerator-Marker: ~\n"
 "X-Generator: Weblate 5.4.3\n"
 
+#. MZs32
+#: shell/inc/spsupp/spsuppStrings.hrc:16
+msgctxt "RID_STR_SP_VIEW_OR_EDIT_MESSAGE"
+msgid ""
+"You are opening document\n"
+"\n"
+"  %DOCNAME\n"
+"\n"
+"Do you want to open it to view or to edit?"
+msgstr ""
+"문서를 열고 있습니다\n"
+"\n"
+"  %DOCNAME\n"
+"\n"
+"보기용으로 열겠습니까, 편집용으로 열겠습니까?"
+
 #. dx2yy
 msgctxt "stock"
 msgid "_No"

@@ -16,23 +16,113 @@ msgstr ""
 "X-Generator: Weblate 5.10.1\n"
 "X-POOTLE-MTIME: 1552631761.000000\n"
 
+#. i8Y7Z
+#: scaddins/inc/analysis.hrc:28
+msgctxt "ANALYSIS_Workday"
+msgid "Returns the serial number of the date before or after a specified number of workdays"
+msgstr "지정한 근무일 수만큼 이전 또는 이후인 날짜의 일련 번호를 구합니다."
+
+#. yAENf
+#: scaddins/inc/analysis.hrc:31
+msgctxt "ANALYSIS_Workday"
+msgid "Days"
+msgstr "일수"
+
+#. EPJV2
+#: scaddins/inc/analysis.hrc:32
+msgctxt "ANALYSIS_Workday"
+msgid "The number of workdays before or after the start date"
+msgstr "시작 날짜 이전 또는 이후의 근무일 수입니다."
+
+#. BeUFA
+#: scaddins/inc/analysis.hrc:34
+msgctxt "ANALYSIS_Workday"
+msgid "List of date values of days off (vacation, holidays, etc.)"
+msgstr "쉬는 날(휴가, 공휴일 등)의 날짜 값 목록입니다."
+
+#. BMD2C
+#: scaddins/inc/analysis.hrc:39
+msgctxt "ANALYSIS_Yearfrac"
+msgid "Returns the number of years (including fractional part) between two dates"
+msgstr "두 날짜 사이의 연수(소수 부분 포함)를 반환합니다."
+
+#. FYuwA
+#: scaddins/inc/analysis.hrc:45
+msgctxt "ANALYSIS_Yearfrac"
+msgid "Basis indicates the day-count convention to use in the calculation"
+msgstr "기준은 계산에 사용하는 날짜 계산 규칙을 나타냅니다."
+
+#. HzGC3
+#: scaddins/inc/analysis.hrc:50
+msgctxt "ANALYSIS_Edate"
+msgid "Returns the serial number of the date that is a specified number of months before or after the start date"
+msgstr "시작 날짜에서 지정한 개월 수만큼 이전 또는 이후인 날짜의 일련 번호를 구합니다."
+
+#. TALPy
+#: scaddins/inc/analysis.hrc:68
+msgctxt "ANALYSIS_Eomonth"
+msgid "Returns the serial number of the last day of the month that comes a certain number of months before or after the start date"
+msgstr "시작 날짜에서 지정한 개월 수만큼 이전 또는 이후인 달의 마지막 날의 일련 번호를 구합니다."
+
+#. DGoVo
+#: scaddins/inc/analysis.hrc:83
+msgctxt "ANALYSIS_Networkdays"
+msgid "List of date values representing days off (vacation, holidays, etc.)"
+msgstr "쉬는 날(휴가, 공휴일 등)을 나타내는 날짜 값 목록입니다."
+
 #. Y3Tor
 #: scaddins/inc/analysis.hrc:88
 msgctxt "ANALYSIS_Iseven"
 msgid "Returns the value 'true' if the number truncated to integer is even"
-msgstr "정수로 버린 숫자가 짝수이면 'true' 값을 반환합니다"
+msgstr "숫자의 소수 부분을 버린 값이 짝수이면 'true' 값을 반환합니다."
 
 #. CuWEq
 #: scaddins/inc/analysis.hrc:95
 msgctxt "ANALYSIS_Isodd"
 msgid "Returns the value 'true' if the number truncated to integer is odd"
-msgstr "정수로 버린 숫자가 홀수이면 'true' 값을 반환합니다"
+msgstr "숫자의 소수 부분을 버린 값이 홀수이면 'true' 값을 반환합니다."
+
+#. URANx
+#: scaddins/inc/analysis.hrc:113
+msgctxt "ANALYSIS_Seriessum"
+msgid "The initial power to which x is to be raised"
+msgstr "x의 첫 번째 지수입니다."
+
+#. P549Z
+#: scaddins/inc/analysis.hrc:115
+msgctxt "ANALYSIS_Seriessum"
+msgid "The increment by which to increase n for each term in the series"
+msgstr "급수의 각 항에서 n을 증가시키는 증분입니다."
+
+#. QdPXG
+#: scaddins/inc/analysis.hrc:117
+msgctxt "ANALYSIS_Seriessum"
+msgid "Set of coefficients by which each successive power of the variable x is multiplied"
+msgstr "변수 x의 각 거듭제곱에 곱하는 계수 집합입니다."
+
+#. vzdob
+#: scaddins/inc/analysis.hrc:131
+msgctxt "ANALYSIS_Mround"
+msgid "Returns a number rounded to a specified multiple"
+msgstr "지정한 배수로 반올림한 숫자를 구합니다."
+
+#. ZEA49
+#: scaddins/inc/analysis.hrc:135
+msgctxt "ANALYSIS_Mround"
+msgid "The multiple to which you want to round number"
+msgstr "숫자를 반올림할 때 기준이 되는 배수입니다."
 
 #. PxcZV
 #: scaddins/inc/analysis.hrc:147
 msgctxt "ANALYSIS_Randbetween"
 msgid "Returns a random integer between the specified Bottom and Top values (both inclusive)"
-msgstr "지정한 Bottom 값과 Top 값 사이의 임의의 정수를 반환합니다(두 값 포함)"
+msgstr "지정한 하한과 상한 사이의 임의의 정수를 반환합니다(두 값 포함)."
+
+#. F9bnf
+#: scaddins/inc/analysis.hrc:148
+msgctxt "ANALYSIS_Randbetween"
+msgid "Bottom"
+msgstr "하한"
 
 #. DvQA5
 #: scaddins/inc/analysis.hrc:149
@@ -40,16 +130,1770 @@ msgctxt "ANALYSIS_Randbetween"
 msgid "The smallest integer that can be returned"
 msgstr "반환할 수 있는 가장 작은 정수"
 
+#. WaokD
+#: scaddins/inc/analysis.hrc:150
+msgctxt "ANALYSIS_Randbetween"
+msgid "Top"
+msgstr "상한"
+
 #. uEjk5
 #: scaddins/inc/analysis.hrc:151
 msgctxt "ANALYSIS_Randbetween"
 msgid "The largest integer that can be returned"
 msgstr "반환할 수 있는 가장 큰 정수"
 
+#. 8CDCk
+#: scaddins/inc/analysis.hrc:156
+msgctxt "ANALYSIS_Gcd"
+msgid ""
+"Returns the greatest common divisor.\n"
+"This function exists for interoperability with older Microsoft Excel documents, for new documents use GCD instead."
+msgstr ""
+"최대 공약수를 반환합니다.\n"
+"이 함수는 이전 Microsoft Excel 문서와의 상호 운용성을 위해 존재합니다. 새 문서에서는 GCD를 사용하십시오."
+
+#. Tj85e
+#: scaddins/inc/analysis.hrc:163
+msgctxt "ANALYSIS_Lcm"
+msgid ""
+"Returns the least common multiple.\n"
+"This function exists for interoperability with older Microsoft Excel documents, for new documents use LCM instead."
+msgstr ""
+"최소 공배수를 반환합니다.\n"
+"이 함수는 이전 Microsoft Excel 문서와의 상호 운용성을 위해 존재합니다. 새 문서에서는 LCM을 사용하십시오."
+
+#. aiZYA
+#: scaddins/inc/analysis.hrc:209
+msgctxt "ANALYSIS_Bin2Oct"
+msgid "Places"
+msgstr "자릿수"
+
+#. nFANG
+#: scaddins/inc/analysis.hrc:225
+msgctxt "ANALYSIS_Bin2Hex"
+msgid "Places"
+msgstr "자릿수"
+
+#. 6eEgp
+#: scaddins/inc/analysis.hrc:234
+msgctxt "ANALYSIS_Oct2Bin"
+msgid "Places"
+msgstr "자릿수"
+
+#. E2jxw
+#: scaddins/inc/analysis.hrc:250
+msgctxt "ANALYSIS_Oct2Hex"
+msgid "Places"
+msgstr "자릿수"
+
+#. 7fcK2
+#: scaddins/inc/analysis.hrc:259
+msgctxt "ANALYSIS_Dec2Bin"
+msgid "Places"
+msgstr "자릿수"
+
+#. HzGAB
+#: scaddins/inc/analysis.hrc:268
+msgctxt "ANALYSIS_Dec2Hex"
+msgid "Places"
+msgstr "자릿수"
+
+#. CxrmD
+#: scaddins/inc/analysis.hrc:277
+msgctxt "ANALYSIS_Dec2Oct"
+msgid "Places"
+msgstr "자릿수"
+
+#. sFqYp
+#: scaddins/inc/analysis.hrc:286
+msgctxt "ANALYSIS_Hex2Bin"
+msgid "Places"
+msgstr "자릿수"
+
+#. nPXDu
+#: scaddins/inc/analysis.hrc:302
+msgctxt "ANALYSIS_Hex2Oct"
+msgid "Places"
+msgstr "자릿수"
+
+#. o2jAx
+#: scaddins/inc/analysis.hrc:310
+msgctxt "ANALYSIS_Delta"
+msgid "The first number"
+msgstr "첫 번째 숫자입니다."
+
+#. JgDaH
+#: scaddins/inc/analysis.hrc:317
+msgctxt "ANALYSIS_Erf"
+msgid "Returns the error function"
+msgstr "오차 함수를 구합니다."
+
+#. 7ZXpf
+#: scaddins/inc/analysis.hrc:319
+msgctxt "ANALYSIS_Erf"
+msgid "The lower limit for integration"
+msgstr "적분의 하한입니다."
+
+#. kJDCG
+#: scaddins/inc/analysis.hrc:321
+msgctxt "ANALYSIS_Erf"
+msgid "The upper limit for integration"
+msgstr "적분의 상한입니다."
+
+#. Hm6dS
+#: scaddins/inc/analysis.hrc:326
+msgctxt "ANALYSIS_Erfc"
+msgid "Returns the complementary error function"
+msgstr "여오차 함수를 구합니다."
+
+#. anWFy
+#: scaddins/inc/analysis.hrc:328
+msgctxt "ANALYSIS_Erfc"
+msgid "The lower limit for integration"
+msgstr "적분의 하한입니다."
+
+#. TDJRQ
+#: scaddins/inc/analysis.hrc:335
+msgctxt "ANALYSIS_Gestep"
+msgid "The value to test against step"
+msgstr "단계 값과 비교할 값입니다."
+
+#. 5GCGm
+#: scaddins/inc/analysis.hrc:349
+msgctxt "ANALYSIS_Imabs"
+msgid "Returns the absolute value (modulus) of a complex number"
+msgstr "복소수의 절댓값(크기)을 구합니다."
+
+#. FoFmC
+#: scaddins/inc/analysis.hrc:356
+msgctxt "ANALYSIS_Imaginary"
+msgid "Returns the imaginary coefficient of a complex number"
+msgstr "복소수의 허수부 계수를 구합니다."
+
+#. vUGR8
+#: scaddins/inc/analysis.hrc:372
+msgctxt "ANALYSIS_Imargument"
+msgid "Returns the argument theta, an angle expressed in radians"
+msgstr "복소수의 편각 세타를 라디안으로 구합니다."
+
+#. c8BXn
+#: scaddins/inc/analysis.hrc:395
+msgctxt "ANALYSIS_Imexp"
+msgid "Returns the algebraic form of the exponential of a complex number"
+msgstr "복소수 지수 함수의 대수 형식을 구합니다."
+
+#. CCnei
+#: scaddins/inc/analysis.hrc:416
+msgctxt "ANALYSIS_Imlog10"
+msgid "Returns the base-10 logarithm of a complex number"
+msgstr "복소수의 상용로그(밑 10)를 구합니다."
+
+#. y7ZvT
+#: scaddins/inc/analysis.hrc:423
+msgctxt "ANALYSIS_Imlog2"
+msgid "Returns the base-2 logarithm of a complex number"
+msgstr "복소수의 밑이 2인 로그를 구합니다."
+
+#. HtXJg
+#: scaddins/inc/analysis.hrc:430
+msgctxt "ANALYSIS_Improduct"
+msgid "Returns the product of several complex numbers"
+msgstr "여러 복소수의 곱을 구합니다."
+
+#. Mz6JE
+#: scaddins/inc/analysis.hrc:432
+msgctxt "ANALYSIS_Improduct"
+msgid "The first complex number"
+msgstr "첫 번째 복소수입니다."
+
+#. EcuuE
+#: scaddins/inc/analysis.hrc:525
+msgctxt "ANALYSIS_Imcsch"
+msgid "Returns the hyperbolic cosecant of a complex number"
+msgstr "복소수의 쌍곡코시컨트를 구합니다."
+
+#. JeHgP
+#: scaddins/inc/analysis.hrc:532
+msgctxt "ANALYSIS_Complex"
+msgid "Converts real and imaginary coefficients into a complex number"
+msgstr "실수부 계수와 허수부 계수를 복소수로 변환합니다."
+
+#. sorkj
+#: scaddins/inc/analysis.hrc:533
+msgctxt "ANALYSIS_Complex"
+msgid "Real num"
+msgstr "실수부"
+
+#. DQTvR
+#: scaddins/inc/analysis.hrc:534
+msgctxt "ANALYSIS_Complex"
+msgid "The real coefficient"
+msgstr "실수부 계수입니다."
+
+#. EbZiq
+#: scaddins/inc/analysis.hrc:535
+msgctxt "ANALYSIS_Complex"
+msgid "I num"
+msgstr "허수부"
+
+#. inbAf
+#: scaddins/inc/analysis.hrc:536
+msgctxt "ANALYSIS_Complex"
+msgid "The imaginary coefficient"
+msgstr "허수부 계수입니다."
+
+#. nwrei
+#: scaddins/inc/analysis.hrc:554
+msgctxt "ANALYSIS_Amordegrc"
+msgid "Returns the prorated linear depreciation of an asset for each accounting period"
+msgstr "각 회계 기간에 대한 자산의 일할 계산 선형 감가 상각액을 구합니다."
+
+#. KMGE5
+#: scaddins/inc/analysis.hrc:555
+msgctxt "ANALYSIS_Amordegrc"
+msgid "Cost"
+msgstr "취득가"
+
+#. TSz5q
+#: scaddins/inc/analysis.hrc:556
+msgctxt "ANALYSIS_Amordegrc"
+msgid "Cost of the asset"
+msgstr "자산의 취득가입니다."
+
+#. NnX74
+#: scaddins/inc/analysis.hrc:565
+msgctxt "ANALYSIS_Amordegrc"
+msgid "Rate"
+msgstr "상각률"
+
+#. oBich
+#: scaddins/inc/analysis.hrc:566
+msgctxt "ANALYSIS_Amordegrc"
+msgid "The rate of depreciation"
+msgstr "감가 상각률입니다."
+
+#. xrJmg
+#: scaddins/inc/analysis.hrc:568
+msgctxt "ANALYSIS_Amordegrc"
+msgid "The year basis to be used"
+msgstr "사용할 연간 일수 계산 기준입니다."
+
+#. RPk6n
+#: scaddins/inc/analysis.hrc:573
+msgctxt "ANALYSIS_Amorlinc"
+msgid "Returns the prorated linear depreciation of an asset for each accounting period"
+msgstr "각 회계 기간에 대한 자산의 일할 계산 선형 감가 상각액을 구합니다."
+
+#. LM4Go
+#: scaddins/inc/analysis.hrc:574
+msgctxt "ANALYSIS_Amorlinc"
+msgid "Cost"
+msgstr "취득가"
+
+#. AwpGy
+#: scaddins/inc/analysis.hrc:575
+msgctxt "ANALYSIS_Amorlinc"
+msgid "Cost of the asset"
+msgstr "자산의 취득가입니다."
+
+#. RnbPk
+#: scaddins/inc/analysis.hrc:584
+msgctxt "ANALYSIS_Amorlinc"
+msgid "Rate"
+msgstr "상각률"
+
+#. 3MHfk
+#: scaddins/inc/analysis.hrc:585
+msgctxt "ANALYSIS_Amorlinc"
+msgid "The rate of depreciation"
+msgstr "감가 상각률입니다."
+
+#. FAoRu
+#: scaddins/inc/analysis.hrc:587
+msgctxt "ANALYSIS_Amorlinc"
+msgid "The year basis to be used"
+msgstr "사용할 연간 일수 계산 기준입니다."
+
+#. GZ5N8
+#: scaddins/inc/analysis.hrc:592
+msgctxt "ANALYSIS_Accrint"
+msgid "Returns the accrued interest for a security that pays periodic interest"
+msgstr "정기적으로 이자를 지급하는 유가 증권의 경과 이자를 구합니다."
+
+#. DBFoH
+#: scaddins/inc/analysis.hrc:593
+msgctxt "ANALYSIS_Accrint"
+msgid "Issue"
+msgstr "발행일"
+
+#. NTS7t
+#: scaddins/inc/analysis.hrc:594
+msgctxt "ANALYSIS_Accrint"
+msgid "Issue date of the security"
+msgstr "유가 증권의 발행일입니다."
+
+#. BGxp9
+#: scaddins/inc/analysis.hrc:595
+msgctxt "ANALYSIS_Accrint"
+msgid "First interest"
+msgstr "첫 이자 지급일"
+
+#. ra6A6
+#: scaddins/inc/analysis.hrc:596
+msgctxt "ANALYSIS_Accrint"
+msgid "First interest date of the security"
+msgstr "유가 증권의 첫 이자 지급일입니다."
+
+#. kCCar
+#: scaddins/inc/analysis.hrc:597
+msgctxt "ANALYSIS_Accrint"
+msgid "Settlement"
+msgstr "결산일"
+
+#. CCpX2
+#: scaddins/inc/analysis.hrc:598
+msgctxt "ANALYSIS_Accrint"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. rbCba
+#: scaddins/inc/analysis.hrc:602
+msgctxt "ANALYSIS_Accrint"
+msgid "The par value"
+msgstr "액면가입니다."
+
+#. ThEA4
+#: scaddins/inc/analysis.hrc:603
+msgctxt "ANALYSIS_Accrint"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. 9JTGV
+#: scaddins/inc/analysis.hrc:604
+msgctxt "ANALYSIS_Accrint"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. odtHJ
+#: scaddins/inc/analysis.hrc:606
+msgctxt "ANALYSIS_Accrint"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. D9wUf
+#: scaddins/inc/analysis.hrc:612
+msgctxt "ANALYSIS_Accrintm"
+msgid "Issue"
+msgstr "발행일"
+
+#. 7R8Fd
+#: scaddins/inc/analysis.hrc:614
+msgctxt "ANALYSIS_Accrintm"
+msgid "Settlement"
+msgstr "결산일"
+
+#. Secv3
+#: scaddins/inc/analysis.hrc:615
+msgctxt "ANALYSIS_Accrintm"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. GsfKv
+#: scaddins/inc/analysis.hrc:619
+msgctxt "ANALYSIS_Accrintm"
+msgid "The par value"
+msgstr "액면가입니다."
+
+#. kF8Ym
+#: scaddins/inc/analysis.hrc:621
+msgctxt "ANALYSIS_Accrintm"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. SBxKB
+#: scaddins/inc/analysis.hrc:626
+msgctxt "ANALYSIS_Received"
+msgid "Returns the amount paid out at maturity for a fully invested security"
+msgstr "전액 투자 유가 증권의 만기일에 지급하는 금액을 구합니다."
+
+#. yQweh
+#: scaddins/inc/analysis.hrc:627
+msgctxt "ANALYSIS_Received"
+msgid "Settlement"
+msgstr "결산일"
+
+#. mGFLC
+#: scaddins/inc/analysis.hrc:628
+msgctxt "ANALYSIS_Received"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. Ejgs9
+#: scaddins/inc/analysis.hrc:629
+msgctxt "ANALYSIS_Received"
+msgid "Maturity"
+msgstr "만기일"
+
+#. V8hKG
+#: scaddins/inc/analysis.hrc:630
+msgctxt "ANALYSIS_Received"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. rJDKB
+#: scaddins/inc/analysis.hrc:631
+msgctxt "ANALYSIS_Received"
+msgid "Investment"
+msgstr "투자액"
+
+#. nAyhe
+#: scaddins/inc/analysis.hrc:632
+msgctxt "ANALYSIS_Received"
+msgid "The investment"
+msgstr "투자액입니다."
+
+#. d3Ceh
+#: scaddins/inc/analysis.hrc:633
+msgctxt "ANALYSIS_Received"
+msgid "Discount"
+msgstr "할인율"
+
+#. 6nBDa
+#: scaddins/inc/analysis.hrc:634
+msgctxt "ANALYSIS_Received"
+msgid "The discount"
+msgstr "할인율입니다."
+
+#. n8V8f
+#: scaddins/inc/analysis.hrc:636
+msgctxt "ANALYSIS_Received"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. JrFCf
+#: scaddins/inc/analysis.hrc:641
+msgctxt "ANALYSIS_Disc"
+msgid "Returns the discount rate for a security"
+msgstr "유가 증권의 할인율을 구합니다."
+
+#. 26fuA
+#: scaddins/inc/analysis.hrc:642
+msgctxt "ANALYSIS_Disc"
+msgid "Settlement"
+msgstr "결산일"
+
+#. 7gsU4
+#: scaddins/inc/analysis.hrc:643
+msgctxt "ANALYSIS_Disc"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. YEz3g
+#: scaddins/inc/analysis.hrc:644
+msgctxt "ANALYSIS_Disc"
+msgid "Maturity"
+msgstr "만기일"
+
+#. cgpKH
+#: scaddins/inc/analysis.hrc:645
+msgctxt "ANALYSIS_Disc"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. DJGW2
+#: scaddins/inc/analysis.hrc:648
+msgctxt "ANALYSIS_Disc"
+msgid "Redemption"
+msgstr "상환가"
+
+#. rUAFp
+#: scaddins/inc/analysis.hrc:649
+msgctxt "ANALYSIS_Disc"
+msgid "The redemption value"
+msgstr "상환가입니다."
+
+#. fyFYH
+#: scaddins/inc/analysis.hrc:651
+msgctxt "ANALYSIS_Disc"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. qPWFW
+#: scaddins/inc/analysis.hrc:656
+msgctxt "ANALYSIS_Duration"
+msgid "Returns the annual Macaulay duration of a security with periodic interest payments"
+msgstr "정기적으로 이자를 지급하는 유가 증권의 연간 Macaulay 듀레이션을 구합니다."
+
+#. Kt5tm
+#: scaddins/inc/analysis.hrc:657
+msgctxt "ANALYSIS_Duration"
+msgid "Settlement"
+msgstr "결산일"
+
+#. RRTqq
+#: scaddins/inc/analysis.hrc:658
+msgctxt "ANALYSIS_Duration"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. QEEF3
+#: scaddins/inc/analysis.hrc:659
+msgctxt "ANALYSIS_Duration"
+msgid "Maturity"
+msgstr "만기일"
+
+#. QqQL6
+#: scaddins/inc/analysis.hrc:660
+msgctxt "ANALYSIS_Duration"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. jBqRb
+#: scaddins/inc/analysis.hrc:665
+msgctxt "ANALYSIS_Duration"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. qRUS5
+#: scaddins/inc/analysis.hrc:666
+msgctxt "ANALYSIS_Duration"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. XFz2k
+#: scaddins/inc/analysis.hrc:668
+msgctxt "ANALYSIS_Duration"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. Lygto
+#: scaddins/inc/analysis.hrc:674
+msgctxt "ANALYSIS_Effect"
+msgid "Nominal rate"
+msgstr "명목 이자율"
+
+#. hfb8Z
+#: scaddins/inc/analysis.hrc:675
+msgctxt "ANALYSIS_Effect"
+msgid "The nominal rate"
+msgstr "명목 이자율입니다."
+
+#. VADwy
+#: scaddins/inc/analysis.hrc:676
+msgctxt "ANALYSIS_Effect"
+msgid "Npery"
+msgstr "연간 복리 횟수"
+
+#. 3Fa93
+#: scaddins/inc/analysis.hrc:677
+msgctxt "ANALYSIS_Effect"
+msgid "The periods"
+msgstr "연간 복리 횟수입니다."
+
+#. FwHAA
+#: scaddins/inc/analysis.hrc:682
+msgctxt "ANALYSIS_Cumprinc"
+msgid "Returns the cumulative principal on a loan to be paid between two periods"
+msgstr "두 회차 사이에 상환하는 대출 원금의 누계를 구합니다."
+
+#. xDD2q
+#: scaddins/inc/analysis.hrc:685
+msgctxt "ANALYSIS_Cumprinc"
+msgid "Nper"
+msgstr "납입 기간 수"
+
+#. xBgxt
+#: scaddins/inc/analysis.hrc:686
+msgctxt "ANALYSIS_Cumprinc"
+msgid "Number of payment periods"
+msgstr "납입 기간 수입니다."
+
+#. vFVKh
+#: scaddins/inc/analysis.hrc:687
+msgctxt "ANALYSIS_Cumprinc"
+msgid "Pv"
+msgstr "현재 가치"
+
+#. DSGKT
+#: scaddins/inc/analysis.hrc:689
+msgctxt "ANALYSIS_Cumprinc"
+msgid "Start period"
+msgstr "시작 회차"
+
+#. ip82j
+#: scaddins/inc/analysis.hrc:690
+msgctxt "ANALYSIS_Cumprinc"
+msgid "The start period"
+msgstr "시작 회차입니다."
+
+#. sbi6m
+#: scaddins/inc/analysis.hrc:691
+msgctxt "ANALYSIS_Cumprinc"
+msgid "End period"
+msgstr "종료 회차"
+
+#. esNY3
+#: scaddins/inc/analysis.hrc:692
+msgctxt "ANALYSIS_Cumprinc"
+msgid "The end period"
+msgstr "종료 회차입니다."
+
+#. VVyzG
+#: scaddins/inc/analysis.hrc:702
+msgctxt "ANALYSIS_Cumipmt"
+msgid "Nper"
+msgstr "납입 기간 수"
+
+#. W3kbJ
+#: scaddins/inc/analysis.hrc:703
+msgctxt "ANALYSIS_Cumipmt"
+msgid "Number of payment periods"
+msgstr "납입 기간 수입니다."
+
+#. R4qXD
+#: scaddins/inc/analysis.hrc:704
+msgctxt "ANALYSIS_Cumipmt"
+msgid "Pv"
+msgstr "현재 가치"
+
+#. CTrUQ
+#: scaddins/inc/analysis.hrc:706
+msgctxt "ANALYSIS_Cumipmt"
+msgid "Start period"
+msgstr "시작 회차"
+
+#. GvCBp
+#: scaddins/inc/analysis.hrc:707
+msgctxt "ANALYSIS_Cumipmt"
+msgid "The start period"
+msgstr "시작 회차입니다."
+
+#. AvDEi
+#: scaddins/inc/analysis.hrc:708
+msgctxt "ANALYSIS_Cumipmt"
+msgid "End period"
+msgstr "종료 회차"
+
+#. 5UJw6
+#: scaddins/inc/analysis.hrc:709
+msgctxt "ANALYSIS_Cumipmt"
+msgid "The end period"
+msgstr "종료 회차입니다."
+
+#. fRjMA
+#: scaddins/inc/analysis.hrc:716
+msgctxt "ANALYSIS_Price"
+msgid "Returns the price per 100 currency units face value of a security that pays periodic interest"
+msgstr "정기적으로 이자를 지급하는 유가 증권의 액면가 100 통화 단위당 가격을 구합니다."
+
+#. EdQCg
+#: scaddins/inc/analysis.hrc:717
+msgctxt "ANALYSIS_Price"
+msgid "Settlement"
+msgstr "결산일"
+
+#. aHUcW
+#: scaddins/inc/analysis.hrc:718
+msgctxt "ANALYSIS_Price"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. S2Pom
+#: scaddins/inc/analysis.hrc:719
+msgctxt "ANALYSIS_Price"
+msgid "Maturity"
+msgstr "만기일"
+
+#. Cr9qy
+#: scaddins/inc/analysis.hrc:720
+msgctxt "ANALYSIS_Price"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. 7pvEy
+#: scaddins/inc/analysis.hrc:725
+msgctxt "ANALYSIS_Price"
+msgid "Redemption"
+msgstr "상환가"
+
+#. Dsfq5
+#: scaddins/inc/analysis.hrc:726
+msgctxt "ANALYSIS_Price"
+msgid "The redemption value"
+msgstr "상환가입니다."
+
+#. TGCam
+#: scaddins/inc/analysis.hrc:727
+msgctxt "ANALYSIS_Price"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. hrTCp
+#: scaddins/inc/analysis.hrc:728
+msgctxt "ANALYSIS_Price"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. oCXpa
+#: scaddins/inc/analysis.hrc:730
+msgctxt "ANALYSIS_Price"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. 9r4fb
+#: scaddins/inc/analysis.hrc:735
+msgctxt "ANALYSIS_Pricedisc"
+msgid "Returns the price per 100 currency units face value of a discounted security"
+msgstr "할인 유가 증권의 액면가 100 통화 단위당 가격을 구합니다."
+
+#. XbMsC
+#: scaddins/inc/analysis.hrc:736
+msgctxt "ANALYSIS_Pricedisc"
+msgid "Settlement"
+msgstr "결산일"
+
+#. uDBkT
+#: scaddins/inc/analysis.hrc:737
+msgctxt "ANALYSIS_Pricedisc"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. mxC2p
+#: scaddins/inc/analysis.hrc:738
+msgctxt "ANALYSIS_Pricedisc"
+msgid "Maturity"
+msgstr "만기일"
+
+#. o4quv
+#: scaddins/inc/analysis.hrc:739
+msgctxt "ANALYSIS_Pricedisc"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. FEqEB
+#: scaddins/inc/analysis.hrc:740
+msgctxt "ANALYSIS_Pricedisc"
+msgid "Discount"
+msgstr "할인율"
+
+#. DiCgM
+#: scaddins/inc/analysis.hrc:741
+msgctxt "ANALYSIS_Pricedisc"
+msgid "The discount"
+msgstr "할인율입니다."
+
+#. qnsY4
+#: scaddins/inc/analysis.hrc:742
+msgctxt "ANALYSIS_Pricedisc"
+msgid "Redemption"
+msgstr "상환가"
+
+#. AeFr3
+#: scaddins/inc/analysis.hrc:743
+msgctxt "ANALYSIS_Pricedisc"
+msgid "The redemption value"
+msgstr "상환가입니다."
+
+#. 5RLtD
+#: scaddins/inc/analysis.hrc:745
+msgctxt "ANALYSIS_Pricedisc"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. pChTS
+#: scaddins/inc/analysis.hrc:750
+msgctxt "ANALYSIS_Pricemat"
+msgid "Returns the price per 100 currency units face value of a security that pays interest at maturity"
+msgstr "만기일에 이자를 지급하는 유가 증권의 액면가 100 통화 단위당 가격을 구합니다."
+
+#. S3BLo
+#: scaddins/inc/analysis.hrc:751
+msgctxt "ANALYSIS_Pricemat"
+msgid "Settlement"
+msgstr "결산일"
+
+#. XZRFA
+#: scaddins/inc/analysis.hrc:752
+msgctxt "ANALYSIS_Pricemat"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. Uta4a
+#: scaddins/inc/analysis.hrc:753
+msgctxt "ANALYSIS_Pricemat"
+msgid "Maturity"
+msgstr "만기일"
+
+#. WLHJv
+#: scaddins/inc/analysis.hrc:754
+msgctxt "ANALYSIS_Pricemat"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. 6Wdjy
+#: scaddins/inc/analysis.hrc:755
+msgctxt "ANALYSIS_Pricemat"
+msgid "Issue"
+msgstr "발행일"
+
+#. ysLUw
+#: scaddins/inc/analysis.hrc:762
+msgctxt "ANALYSIS_Pricemat"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. A64aD
+#: scaddins/inc/analysis.hrc:767
+msgctxt "ANALYSIS_Mduration"
+msgid "Returns the Macaulay modified duration for a security with an assumed par value of 100 currency units"
+msgstr "액면가를 100 통화 단위로 가정한 유가 증권의 Macaulay 수정 듀레이션을 구합니다."
+
+#. yHbSa
+#: scaddins/inc/analysis.hrc:768
+msgctxt "ANALYSIS_Mduration"
+msgid "Settlement"
+msgstr "결산일"
+
+#. 4EoD7
+#: scaddins/inc/analysis.hrc:769
+msgctxt "ANALYSIS_Mduration"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. sxNmM
+#: scaddins/inc/analysis.hrc:770
+msgctxt "ANALYSIS_Mduration"
+msgid "Maturity"
+msgstr "만기일"
+
+#. bXwmZ
+#: scaddins/inc/analysis.hrc:771
+msgctxt "ANALYSIS_Mduration"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. FNZtq
+#: scaddins/inc/analysis.hrc:776
+msgctxt "ANALYSIS_Mduration"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. DNJCc
+#: scaddins/inc/analysis.hrc:777
+msgctxt "ANALYSIS_Mduration"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. LJAWe
+#: scaddins/inc/analysis.hrc:779
+msgctxt "ANALYSIS_Mduration"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. s2F7k
+#: scaddins/inc/analysis.hrc:787
+msgctxt "ANALYSIS_Nominal"
+msgid "Npery"
+msgstr "연간 복리 횟수"
+
+#. RZBYZ
+#: scaddins/inc/analysis.hrc:788
+msgctxt "ANALYSIS_Nominal"
+msgid "The periods"
+msgstr "연간 복리 횟수입니다."
+
+#. 8zZCF
+#: scaddins/inc/analysis.hrc:793
+msgctxt "ANALYSIS_Dollarfr"
+msgid "Converts a price expressed as a decimal into a price expressed as a fraction"
+msgstr "소수로 표시한 가격을 분수 표시로 변환합니다."
+
+#. dkRns
+#: scaddins/inc/analysis.hrc:794
+msgctxt "ANALYSIS_Dollarfr"
+msgid "Decimal dollar"
+msgstr "소수 달러"
+
+#. EPxfe
+#: scaddins/inc/analysis.hrc:795
+msgctxt "ANALYSIS_Dollarfr"
+msgid "The decimal number"
+msgstr "소수입니다."
+
+#. 3coz6
+#: scaddins/inc/analysis.hrc:802
+msgctxt "ANALYSIS_Dollarde"
+msgid "Converts a price expressed as a fraction into a price expressed as a decimal"
+msgstr "분수로 표시한 가격을 소수 표시로 변환합니다."
+
+#. eqfJR
+#: scaddins/inc/analysis.hrc:812
+msgctxt "ANALYSIS_Yield"
+msgid "Settlement"
+msgstr "결산일"
+
+#. EfCej
+#: scaddins/inc/analysis.hrc:813
+msgctxt "ANALYSIS_Yield"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. SiQRq
+#: scaddins/inc/analysis.hrc:814
+msgctxt "ANALYSIS_Yield"
+msgid "Maturity"
+msgstr "만기일"
+
+#. uBx9d
+#: scaddins/inc/analysis.hrc:815
+msgctxt "ANALYSIS_Yield"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. xcG8F
+#: scaddins/inc/analysis.hrc:820
+msgctxt "ANALYSIS_Yield"
+msgid "Redemption"
+msgstr "상환가"
+
+#. MA5gf
+#: scaddins/inc/analysis.hrc:821
+msgctxt "ANALYSIS_Yield"
+msgid "The redemption value"
+msgstr "상환가입니다."
+
+#. 6iNQX
+#: scaddins/inc/analysis.hrc:822
+msgctxt "ANALYSIS_Yield"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. 8z8PK
+#: scaddins/inc/analysis.hrc:823
+msgctxt "ANALYSIS_Yield"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. Bndzx
+#: scaddins/inc/analysis.hrc:825
+msgctxt "ANALYSIS_Yield"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. KDky8
+#: scaddins/inc/analysis.hrc:831
+msgctxt "ANALYSIS_Yielddisc"
+msgid "Settlement"
+msgstr "결산일"
+
+#. PTuHA
+#: scaddins/inc/analysis.hrc:832
+msgctxt "ANALYSIS_Yielddisc"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. LDWxU
+#: scaddins/inc/analysis.hrc:833
+msgctxt "ANALYSIS_Yielddisc"
+msgid "Maturity"
+msgstr "만기일"
+
+#. atuPr
+#: scaddins/inc/analysis.hrc:834
+msgctxt "ANALYSIS_Yielddisc"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. CFASG
+#: scaddins/inc/analysis.hrc:837
+msgctxt "ANALYSIS_Yielddisc"
+msgid "Redemption"
+msgstr "상환가"
+
+#. FRLpH
+#: scaddins/inc/analysis.hrc:838
+msgctxt "ANALYSIS_Yielddisc"
+msgid "The redemption value"
+msgstr "상환가입니다."
+
+#. eZvoV
+#: scaddins/inc/analysis.hrc:840
+msgctxt "ANALYSIS_Yielddisc"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. 9tqFL
+#: scaddins/inc/analysis.hrc:846
+msgctxt "ANALYSIS_Yieldmat"
+msgid "Settlement"
+msgstr "결산일"
+
+#. UCGbx
+#: scaddins/inc/analysis.hrc:847
+msgctxt "ANALYSIS_Yieldmat"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. CGPeM
+#: scaddins/inc/analysis.hrc:848
+msgctxt "ANALYSIS_Yieldmat"
+msgid "Maturity"
+msgstr "만기일"
+
+#. wfMuX
+#: scaddins/inc/analysis.hrc:849
+msgctxt "ANALYSIS_Yieldmat"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. 6FaMu
+#: scaddins/inc/analysis.hrc:850
+msgctxt "ANALYSIS_Yieldmat"
+msgid "Issue"
+msgstr "발행일"
+
+#. GCePb
+#: scaddins/inc/analysis.hrc:857
+msgctxt "ANALYSIS_Yieldmat"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. AYWCF
+#: scaddins/inc/analysis.hrc:862
+msgctxt "ANALYSIS_Tbilleq"
+msgid "Returns the bond-equivalent yield for a treasury bill"
+msgstr "국채의 채권 환산 수익률을 구합니다."
+
+#. Y8EED
+#: scaddins/inc/analysis.hrc:863
+msgctxt "ANALYSIS_Tbilleq"
+msgid "Settlement"
+msgstr "결산일"
+
+#. wyZD8
+#: scaddins/inc/analysis.hrc:864
+msgctxt "ANALYSIS_Tbilleq"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. jQEBF
+#: scaddins/inc/analysis.hrc:865
+msgctxt "ANALYSIS_Tbilleq"
+msgid "Maturity"
+msgstr "만기일"
+
+#. s72dY
+#: scaddins/inc/analysis.hrc:866
+msgctxt "ANALYSIS_Tbilleq"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. HfaRk
+#: scaddins/inc/analysis.hrc:867
+msgctxt "ANALYSIS_Tbilleq"
+msgid "Discount"
+msgstr "할인율"
+
+#. F62mg
+#: scaddins/inc/analysis.hrc:873
+msgctxt "ANALYSIS_Tbillprice"
+msgid "Returns the price of 100 currency units face value for a treasury bill"
+msgstr "국채의 액면가 100 통화 단위당 가격을 구합니다."
+
+#. XT9YH
+#: scaddins/inc/analysis.hrc:874
+msgctxt "ANALYSIS_Tbillprice"
+msgid "Settlement"
+msgstr "결산일"
+
+#. 9oYEm
+#: scaddins/inc/analysis.hrc:875
+msgctxt "ANALYSIS_Tbillprice"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. YZMPq
+#: scaddins/inc/analysis.hrc:876
+msgctxt "ANALYSIS_Tbillprice"
+msgid "Maturity"
+msgstr "만기일"
+
+#. ckYgn
+#: scaddins/inc/analysis.hrc:877
+msgctxt "ANALYSIS_Tbillprice"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. zEx9A
+#: scaddins/inc/analysis.hrc:878
+msgctxt "ANALYSIS_Tbillprice"
+msgid "Discount"
+msgstr "할인율"
+
+#. PwuoY
+#: scaddins/inc/analysis.hrc:885
+msgctxt "ANALYSIS_Tbillyield"
+msgid "Settlement"
+msgstr "결산일"
+
+#. nGGCY
+#: scaddins/inc/analysis.hrc:886
+msgctxt "ANALYSIS_Tbillyield"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. YGJqm
+#: scaddins/inc/analysis.hrc:887
+msgctxt "ANALYSIS_Tbillyield"
+msgid "Maturity"
+msgstr "만기일"
+
+#. 4zABS
+#: scaddins/inc/analysis.hrc:888
+msgctxt "ANALYSIS_Tbillyield"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. iWwx7
+#: scaddins/inc/analysis.hrc:896
+msgctxt "ANALYSIS_Oddfprice"
+msgid "Settlement"
+msgstr "결산일"
+
+#. 76Zwh
+#: scaddins/inc/analysis.hrc:897
+msgctxt "ANALYSIS_Oddfprice"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. FCAtj
+#: scaddins/inc/analysis.hrc:898
+msgctxt "ANALYSIS_Oddfprice"
+msgid "Maturity"
+msgstr "만기일"
+
+#. tYZZt
+#: scaddins/inc/analysis.hrc:899
+msgctxt "ANALYSIS_Oddfprice"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. uBtHy
+#: scaddins/inc/analysis.hrc:900
+msgctxt "ANALYSIS_Oddfprice"
+msgid "Issue"
+msgstr "발행일"
+
+#. qPv58
+#: scaddins/inc/analysis.hrc:903
+msgctxt "ANALYSIS_Oddfprice"
+msgid "The first coupon date"
+msgstr "첫 번째 이자 지급일입니다."
+
+#. UsRTH
+#: scaddins/inc/analysis.hrc:908
+msgctxt "ANALYSIS_Oddfprice"
+msgid "Redemption"
+msgstr "상환가"
+
+#. ZzgKB
+#: scaddins/inc/analysis.hrc:909
+msgctxt "ANALYSIS_Oddfprice"
+msgid "The redemption value"
+msgstr "상환가입니다."
+
+#. DAKmU
+#: scaddins/inc/analysis.hrc:910
+msgctxt "ANALYSIS_Oddfprice"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. BNhiF
+#: scaddins/inc/analysis.hrc:911
+msgctxt "ANALYSIS_Oddfprice"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. JEgfs
+#: scaddins/inc/analysis.hrc:913
+msgctxt "ANALYSIS_Oddfprice"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. z5Eww
+#: scaddins/inc/analysis.hrc:918
+msgctxt "ANALYSIS_Oddfyield"
+msgid "Returns the yield of a security with an odd first period"
+msgstr "첫 이표 기간이 불규칙한 유가 증권의 수익률을 구합니다."
+
+#. 9rFfq
+#: scaddins/inc/analysis.hrc:919
+msgctxt "ANALYSIS_Oddfyield"
+msgid "Settlement"
+msgstr "결산일"
+
+#. tyFut
+#: scaddins/inc/analysis.hrc:920
+msgctxt "ANALYSIS_Oddfyield"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. FtBAo
+#: scaddins/inc/analysis.hrc:921
+msgctxt "ANALYSIS_Oddfyield"
+msgid "Maturity"
+msgstr "만기일"
+
+#. DEBJg
+#: scaddins/inc/analysis.hrc:922
+msgctxt "ANALYSIS_Oddfyield"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. EAihU
+#: scaddins/inc/analysis.hrc:923
+msgctxt "ANALYSIS_Oddfyield"
+msgid "Issue"
+msgstr "발행일"
+
+#. B8LJA
+#: scaddins/inc/analysis.hrc:926
+msgctxt "ANALYSIS_Oddfyield"
+msgid "The first coupon date"
+msgstr "첫 번째 이자 지급일입니다."
+
+#. LXekY
+#: scaddins/inc/analysis.hrc:931
+msgctxt "ANALYSIS_Oddfyield"
+msgid "Redemption"
+msgstr "상환가"
+
+#. hi8zV
+#: scaddins/inc/analysis.hrc:932
+msgctxt "ANALYSIS_Oddfyield"
+msgid "The redemption value"
+msgstr "상환가입니다."
+
+#. apH6n
+#: scaddins/inc/analysis.hrc:933
+msgctxt "ANALYSIS_Oddfyield"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. UWAyT
+#: scaddins/inc/analysis.hrc:934
+msgctxt "ANALYSIS_Oddfyield"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. vkSMh
+#: scaddins/inc/analysis.hrc:936
+msgctxt "ANALYSIS_Oddfyield"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. AsioE
+#: scaddins/inc/analysis.hrc:942
+msgctxt "ANALYSIS_Oddlprice"
+msgid "Settlement"
+msgstr "결산일"
+
+#. EX8ig
+#: scaddins/inc/analysis.hrc:943
+msgctxt "ANALYSIS_Oddlprice"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. rRQsG
+#: scaddins/inc/analysis.hrc:944
+msgctxt "ANALYSIS_Oddlprice"
+msgid "Maturity"
+msgstr "만기일"
+
+#. gCGUZ
+#: scaddins/inc/analysis.hrc:945
+msgctxt "ANALYSIS_Oddlprice"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. MWCc6
+#: scaddins/inc/analysis.hrc:952
+msgctxt "ANALYSIS_Oddlprice"
+msgid "Redemption"
+msgstr "상환가"
+
+#. hzzyo
+#: scaddins/inc/analysis.hrc:953
+msgctxt "ANALYSIS_Oddlprice"
+msgid "The redemption value"
+msgstr "상환가입니다."
+
+#. Sr3Rp
+#: scaddins/inc/analysis.hrc:954
+msgctxt "ANALYSIS_Oddlprice"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. ENFos
+#: scaddins/inc/analysis.hrc:955
+msgctxt "ANALYSIS_Oddlprice"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. nvo2f
+#: scaddins/inc/analysis.hrc:957
+msgctxt "ANALYSIS_Oddlprice"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. DZoFd
+#: scaddins/inc/analysis.hrc:962
+msgctxt "ANALYSIS_Oddlyield"
+msgid "Returns the yield of a security with an odd last period"
+msgstr "마지막 이표 기간이 불규칙한 유가 증권의 수익률을 구합니다."
+
+#. jX4YX
+#: scaddins/inc/analysis.hrc:963
+msgctxt "ANALYSIS_Oddlyield"
+msgid "Settlement"
+msgstr "결산일"
+
+#. jRgpu
+#: scaddins/inc/analysis.hrc:964
+msgctxt "ANALYSIS_Oddlyield"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. rgPDC
+#: scaddins/inc/analysis.hrc:965
+msgctxt "ANALYSIS_Oddlyield"
+msgid "Maturity"
+msgstr "만기일"
+
+#. 8sSPm
+#: scaddins/inc/analysis.hrc:966
+msgctxt "ANALYSIS_Oddlyield"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. VrTsn
+#: scaddins/inc/analysis.hrc:973
+msgctxt "ANALYSIS_Oddlyield"
+msgid "Redemption"
+msgstr "상환가"
+
+#. ZibYN
+#: scaddins/inc/analysis.hrc:974
+msgctxt "ANALYSIS_Oddlyield"
+msgid "The redemption value"
+msgstr "상환가입니다."
+
+#. 5QDbS
+#: scaddins/inc/analysis.hrc:975
+msgctxt "ANALYSIS_Oddlyield"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. vWmtG
+#: scaddins/inc/analysis.hrc:976
+msgctxt "ANALYSIS_Oddlyield"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. ALuqu
+#: scaddins/inc/analysis.hrc:978
+msgctxt "ANALYSIS_Oddlyield"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. QSbCe
+#: scaddins/inc/analysis.hrc:1006
+msgctxt "ANALYSIS_Intrate"
+msgid "Settlement"
+msgstr "결산일"
+
+#. AKaKd
+#: scaddins/inc/analysis.hrc:1007
+msgctxt "ANALYSIS_Intrate"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. rxPUy
+#: scaddins/inc/analysis.hrc:1008
+msgctxt "ANALYSIS_Intrate"
+msgid "Maturity"
+msgstr "만기일"
+
+#. Zhgii
+#: scaddins/inc/analysis.hrc:1009
+msgctxt "ANALYSIS_Intrate"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. KYJxC
+#: scaddins/inc/analysis.hrc:1010
+msgctxt "ANALYSIS_Intrate"
+msgid "Investment"
+msgstr "투자액"
+
+#. FRKeF
+#: scaddins/inc/analysis.hrc:1011
+msgctxt "ANALYSIS_Intrate"
+msgid "The investment"
+msgstr "투자액입니다."
+
+#. DwCEw
+#: scaddins/inc/analysis.hrc:1012
+msgctxt "ANALYSIS_Intrate"
+msgid "Redemption"
+msgstr "상환가"
+
+#. 7xDcc
+#: scaddins/inc/analysis.hrc:1013
+msgctxt "ANALYSIS_Intrate"
+msgid "The redemption value"
+msgstr "상환가입니다."
+
+#. NcGeu
+#: scaddins/inc/analysis.hrc:1015
+msgctxt "ANALYSIS_Intrate"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. aqna7
+#: scaddins/inc/analysis.hrc:1020
+msgctxt "ANALYSIS_Coupncd"
+msgid "Returns the first coupon date after the settlement date"
+msgstr "결산일 다음의 첫 번째 이자 지급일을 구합니다."
+
+#. bMgbM
+#: scaddins/inc/analysis.hrc:1021
+msgctxt "ANALYSIS_Coupncd"
+msgid "Settlement"
+msgstr "결산일"
+
+#. hNzBw
+#: scaddins/inc/analysis.hrc:1022
+msgctxt "ANALYSIS_Coupncd"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. YwN3F
+#: scaddins/inc/analysis.hrc:1023
+msgctxt "ANALYSIS_Coupncd"
+msgid "Maturity"
+msgstr "만기일"
+
+#. QgyqZ
+#: scaddins/inc/analysis.hrc:1024
+msgctxt "ANALYSIS_Coupncd"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. 4kfKL
+#: scaddins/inc/analysis.hrc:1025
+msgctxt "ANALYSIS_Coupncd"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. sTEGC
+#: scaddins/inc/analysis.hrc:1026
+msgctxt "ANALYSIS_Coupncd"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. HpL82
+#: scaddins/inc/analysis.hrc:1028
+msgctxt "ANALYSIS_Coupncd"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. xUc5u
+#: scaddins/inc/analysis.hrc:1033
+msgctxt "ANALYSIS_Coupdays"
+msgid "Returns the number of days in the coupon period containing the settlement date"
+msgstr "결산일이 포함된 이자 지급 기간의 일수를 구합니다."
+
+#. EEKAN
+#: scaddins/inc/analysis.hrc:1034
+msgctxt "ANALYSIS_Coupdays"
+msgid "Settlement"
+msgstr "결산일"
+
+#. yDhqa
+#: scaddins/inc/analysis.hrc:1035
+msgctxt "ANALYSIS_Coupdays"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. DFuYG
+#: scaddins/inc/analysis.hrc:1036
+msgctxt "ANALYSIS_Coupdays"
+msgid "Maturity"
+msgstr "만기일"
+
+#. HUSS4
+#: scaddins/inc/analysis.hrc:1037
+msgctxt "ANALYSIS_Coupdays"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. k9BFq
+#: scaddins/inc/analysis.hrc:1038
+msgctxt "ANALYSIS_Coupdays"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. FNC2C
+#: scaddins/inc/analysis.hrc:1039
+msgctxt "ANALYSIS_Coupdays"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. YDwAe
+#: scaddins/inc/analysis.hrc:1041
+msgctxt "ANALYSIS_Coupdays"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. MVE6E
+#: scaddins/inc/analysis.hrc:1046
+msgctxt "ANALYSIS_Coupdaysnc"
+msgid "Returns the number of days from the settlement date to the next coupon date"
+msgstr "결산일부터 다음 이자 지급일까지의 일수를 구합니다."
+
+#. 658AF
+#: scaddins/inc/analysis.hrc:1047
+msgctxt "ANALYSIS_Coupdaysnc"
+msgid "Settlement"
+msgstr "결산일"
+
+#. aFCv6
+#: scaddins/inc/analysis.hrc:1048
+msgctxt "ANALYSIS_Coupdaysnc"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. oD5EE
+#: scaddins/inc/analysis.hrc:1049
+msgctxt "ANALYSIS_Coupdaysnc"
+msgid "Maturity"
+msgstr "만기일"
+
+#. AAZAF
+#: scaddins/inc/analysis.hrc:1050
+msgctxt "ANALYSIS_Coupdaysnc"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. QWSfa
+#: scaddins/inc/analysis.hrc:1051
+msgctxt "ANALYSIS_Coupdaysnc"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. BqJcZ
+#: scaddins/inc/analysis.hrc:1052
+msgctxt "ANALYSIS_Coupdaysnc"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. BSHmm
+#: scaddins/inc/analysis.hrc:1054
+msgctxt "ANALYSIS_Coupdaysnc"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. qYaB6
+#: scaddins/inc/analysis.hrc:1059
+msgctxt "ANALYSIS_Coupdaybs"
+msgid "Returns the number of days from the beginning of the coupon period to the settlement date"
+msgstr "이자 지급 기간의 시작일부터 결산일까지의 일수를 구합니다."
+
+#. 27AAB
+#: scaddins/inc/analysis.hrc:1060
+msgctxt "ANALYSIS_Coupdaybs"
+msgid "Settlement"
+msgstr "결산일"
+
+#. bHLcV
+#: scaddins/inc/analysis.hrc:1061
+msgctxt "ANALYSIS_Coupdaybs"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. v7tF8
+#: scaddins/inc/analysis.hrc:1062
+msgctxt "ANALYSIS_Coupdaybs"
+msgid "Maturity"
+msgstr "만기일"
+
+#. QADAB
+#: scaddins/inc/analysis.hrc:1063
+msgctxt "ANALYSIS_Coupdaybs"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. ZHGGZ
+#: scaddins/inc/analysis.hrc:1064
+msgctxt "ANALYSIS_Coupdaybs"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. QpvLy
+#: scaddins/inc/analysis.hrc:1065
+msgctxt "ANALYSIS_Coupdaybs"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. mDrBv
+#: scaddins/inc/analysis.hrc:1067
+msgctxt "ANALYSIS_Coupdaybs"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. 6vJVp
+#: scaddins/inc/analysis.hrc:1073
+msgctxt "ANALYSIS_Couppcd"
+msgid "Settlement"
+msgstr "결산일"
+
+#. Q7Wbc
+#: scaddins/inc/analysis.hrc:1074
+msgctxt "ANALYSIS_Couppcd"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. 5Yh9i
+#: scaddins/inc/analysis.hrc:1075
+msgctxt "ANALYSIS_Couppcd"
+msgid "Maturity"
+msgstr "만기일"
+
+#. CF4QT
+#: scaddins/inc/analysis.hrc:1076
+msgctxt "ANALYSIS_Couppcd"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. bMH2E
+#: scaddins/inc/analysis.hrc:1077
+msgctxt "ANALYSIS_Couppcd"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. CYukW
+#: scaddins/inc/analysis.hrc:1078
+msgctxt "ANALYSIS_Couppcd"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. wRSRG
+#: scaddins/inc/analysis.hrc:1080
+msgctxt "ANALYSIS_Couppcd"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
+#. RVPya
+#: scaddins/inc/analysis.hrc:1085
+msgctxt "ANALYSIS_Coupnum"
+msgid "Returns the number of coupons payable between the settlement and maturity dates"
+msgstr "결산일과 만기일 사이의 이자 지급 횟수를 구합니다."
+
+#. RFtMC
+#: scaddins/inc/analysis.hrc:1086
+msgctxt "ANALYSIS_Coupnum"
+msgid "Settlement"
+msgstr "결산일"
+
+#. 5QUEA
+#: scaddins/inc/analysis.hrc:1087
+msgctxt "ANALYSIS_Coupnum"
+msgid "The settlement"
+msgstr "결산일입니다."
+
+#. W9xqG
+#: scaddins/inc/analysis.hrc:1088
+msgctxt "ANALYSIS_Coupnum"
+msgid "Maturity"
+msgstr "만기일"
+
+#. 4PEWh
+#: scaddins/inc/analysis.hrc:1089
+msgctxt "ANALYSIS_Coupnum"
+msgid "The maturity"
+msgstr "만기일입니다."
+
+#. t9cVU
+#: scaddins/inc/analysis.hrc:1090
+msgctxt "ANALYSIS_Coupnum"
+msgid "Frequency"
+msgstr "연간 지급 횟수"
+
+#. DTAQB
+#: scaddins/inc/analysis.hrc:1091
+msgctxt "ANALYSIS_Coupnum"
+msgid "The frequency"
+msgstr "연간 지급 횟수입니다."
+
+#. gDPws
+#: scaddins/inc/analysis.hrc:1093
+msgctxt "ANALYSIS_Coupnum"
+msgid "The basis"
+msgstr "날짜 계산 기준입니다."
+
 #. dx2yy
 msgctxt "stock"
 msgid "_No"
 msgstr "아니요(_N)"
+
+#. TaWZM
+#: scaddins/inc/datefunc.hrc:34
+msgctxt "DATE_FUNCDESC_DiffWeeks"
+msgid "Type of calculation: Type=0 means the time interval, Type=1 means calendar weeks."
+msgstr "계산 유형: 유형=0은 시간 간격, 유형=1은 달력상의 주를 의미합니다."
+
+#. MhuHk
+#: scaddins/inc/datefunc.hrc:39
+msgctxt "DATE_FUNCDESC_DiffMonths"
+msgid "Determines the number of months in a specific period."
+msgstr "특정 기간의 개월 수를 계산합니다."
+
+#. Rui9R
+#: scaddins/inc/datefunc.hrc:45
+msgctxt "DATE_FUNCDESC_DiffMonths"
+msgid "Type of calculation: Type=0 means the time interval, Type=1 means calendar months."
+msgstr "계산 유형: 유형=0은 시간 간격, 유형=1은 달력상의 월을 의미합니다."
+
+#. 3MCbg
+#: scaddins/inc/datefunc.hrc:63
+msgctxt "DATE_FUNCDESC_IsLeapYear"
+msgid "Any day in the desired year"
+msgstr "원하는 해에 속한 임의의 날짜입니다."
+
+#. BdBqM
+#: scaddins/inc/datefunc.hrc:70
+msgctxt "DATE_FUNCDESC_DaysInMonth"
+msgid "Any day in the desired month"
+msgstr "원하는 달에 속한 임의의 날짜입니다."
+
+#. pKgJp
+#: scaddins/inc/datefunc.hrc:77
+msgctxt "DATE_FUNCDESC_DaysInYear"
+msgid "Any day in the desired year"
+msgstr "원하는 해에 속한 임의의 날짜입니다."
+
+#. i22CF
+#: scaddins/inc/datefunc.hrc:82
+msgctxt "DATE_FUNCDESC_WeeksInYear"
+msgid "Returns the number of weeks of the year in which the date entered occurs"
+msgstr "입력된 날짜와 관련된 해의 주 수를 반환합니다."
+
+#. hULbr
+#: scaddins/inc/datefunc.hrc:84
+msgctxt "DATE_FUNCDESC_WeeksInYear"
+msgid "Any day in the desired year"
+msgstr "원하는 해에 속한 임의의 날짜입니다."
 
 #. 9ETui
 #: scaddins/inc/pricing.hrc:30
@@ -57,11 +1901,23 @@ msgctxt "PRICING_FUNCDESC_OptBarrier"
 msgid "Spot"
 msgstr "현물 가격"
 
+#. griJk
+#: scaddins/inc/pricing.hrc:31
+msgctxt "PRICING_FUNCDESC_OptBarrier"
+msgid "Price/value of the underlying asset"
+msgstr "기초 자산의 가격/가치"
+
 #. UXhcP
 #: scaddins/inc/pricing.hrc:32
 msgctxt "PRICING_FUNCDESC_OptBarrier"
 msgid "Volatility"
 msgstr "변동성"
+
+#. mkRVX
+#: scaddins/inc/pricing.hrc:33
+msgctxt "PRICING_FUNCDESC_OptBarrier"
+msgid "Annual volatility of the underlying asset"
+msgstr "기초 자산의 연간 변동성"
 
 #. 3T6eG
 #: scaddins/inc/pricing.hrc:34
@@ -69,11 +1925,23 @@ msgctxt "PRICING_FUNCDESC_OptBarrier"
 msgid "Rate"
 msgstr "이자율"
 
+#. 5ycmU
+#: scaddins/inc/pricing.hrc:35
+msgctxt "PRICING_FUNCDESC_OptBarrier"
+msgid "Interest rate (continuously compounded)"
+msgstr "이자율(연속 복리)"
+
 #. fyFdC
 #: scaddins/inc/pricing.hrc:36
 msgctxt "PRICING_FUNCDESC_OptBarrier"
 msgid "Foreign rate"
 msgstr "외국 이자율"
+
+#. PKubC
+#: scaddins/inc/pricing.hrc:37
+msgctxt "PRICING_FUNCDESC_OptBarrier"
+msgid "Foreign interest rate (continuously compounded)"
+msgstr "외국 이자율(연속 복리)"
 
 #. zgFfH
 #: scaddins/inc/pricing.hrc:38
@@ -81,11 +1949,23 @@ msgctxt "PRICING_FUNCDESC_OptBarrier"
 msgid "Maturity"
 msgstr "만기"
 
+#. EDrkw
+#: scaddins/inc/pricing.hrc:39
+msgctxt "PRICING_FUNCDESC_OptBarrier"
+msgid "Time to maturity of the option in years"
+msgstr "옵션 만기까지의 기간(연 단위)"
+
 #. BBwLE
 #: scaddins/inc/pricing.hrc:40
 msgctxt "PRICING_FUNCDESC_OptBarrier"
 msgid "Strike"
 msgstr "행사가"
+
+#. M2EPW
+#: scaddins/inc/pricing.hrc:41
+msgctxt "PRICING_FUNCDESC_OptBarrier"
+msgid "Strike level of the option"
+msgstr "옵션의 행사가 수준"
 
 #. Nms7H
 #: scaddins/inc/pricing.hrc:42
@@ -105,6 +1985,12 @@ msgctxt "PRICING_FUNCDESC_OptBarrier"
 msgid "Rebate"
 msgstr "리베이트"
 
+#. vUB3C
+#: scaddins/inc/pricing.hrc:47
+msgctxt "PRICING_FUNCDESC_OptBarrier"
+msgid "Amount of money paid at maturity if barrier was hit"
+msgstr "장벽에 도달한 경우 만기일에 지급하는 금액"
+
 #. 49Txr
 #: scaddins/inc/pricing.hrc:48
 msgctxt "PRICING_FUNCDESC_OptBarrier"
@@ -123,6 +2009,12 @@ msgctxt "PRICING_FUNCDESC_OptBarrier"
 msgid "Barrier type"
 msgstr "장벽 유형"
 
+#. adNji
+#: scaddins/inc/pricing.hrc:53
+msgctxt "PRICING_FUNCDESC_OptBarrier"
+msgid "String to define whether the barrier is observed (c)ontinuously or only at the (e)nd/maturity"
+msgstr "장벽을 (c)연속으로 관찰할지 (e)만기일에만 관찰할지 지정하는 문자열"
+
 #. f82KB
 #: scaddins/inc/pricing.hrc:54
 msgctxt "PRICING_FUNCDESC_OptBarrier"
@@ -135,11 +2027,35 @@ msgctxt "PRICING_FUNCDESC_OptTouch"
 msgid "Spot"
 msgstr "현물 가격"
 
+#. k45Ku
+#: scaddins/inc/pricing.hrc:62
+msgctxt "PRICING_FUNCDESC_OptTouch"
+msgid "Price/value of the underlying asset"
+msgstr "기초 자산의 가격/가치"
+
+#. 9CUAx
+#: scaddins/inc/pricing.hrc:63
+msgctxt "PRICING_FUNCDESC_OptTouch"
+msgid "Volatility"
+msgstr "변동성"
+
+#. XzXoA
+#: scaddins/inc/pricing.hrc:64
+msgctxt "PRICING_FUNCDESC_OptTouch"
+msgid "Annual volatility of the underlying asset"
+msgstr "기초 자산의 연간 변동성"
+
 #. McMgB
 #: scaddins/inc/pricing.hrc:65
 msgctxt "PRICING_FUNCDESC_OptTouch"
 msgid "Rate"
 msgstr "이자율"
+
+#. a2VQD
+#: scaddins/inc/pricing.hrc:66
+msgctxt "PRICING_FUNCDESC_OptTouch"
+msgid "Interest rate (continuously compounded)"
+msgstr "이자율(연속 복리)"
 
 #. LgsjH
 #: scaddins/inc/pricing.hrc:67
@@ -147,11 +2063,23 @@ msgctxt "PRICING_FUNCDESC_OptTouch"
 msgid "Foreign rate"
 msgstr "외국 이자율"
 
+#. nDCzr
+#: scaddins/inc/pricing.hrc:68
+msgctxt "PRICING_FUNCDESC_OptTouch"
+msgid "Foreign interest rate (continuously compounded)"
+msgstr "외국 이자율(연속 복리)"
+
 #. MU4kz
 #: scaddins/inc/pricing.hrc:69
 msgctxt "PRICING_FUNCDESC_OptTouch"
 msgid "Maturity"
 msgstr "만기"
+
+#. rfjRD
+#: scaddins/inc/pricing.hrc:70
+msgctxt "PRICING_FUNCDESC_OptTouch"
+msgid "Time to maturity of the option in years"
+msgstr "옵션 만기까지의 기간(연 단위)"
 
 #. qZMn3
 #: scaddins/inc/pricing.hrc:71
@@ -171,6 +2099,12 @@ msgctxt "PRICING_FUNCDESC_OptTouch"
 msgid "Foreign/Domestic"
 msgstr "외국/국내"
 
+#. 7R46A
+#: scaddins/inc/pricing.hrc:76
+msgctxt "PRICING_FUNCDESC_OptTouch"
+msgid "String to define if the option pays one unit of (d)omestic currency (cash or nothing) or (f)oreign currency (asset or nothing)"
+msgstr "옵션이 자국 (d) 통화 한 단위(현금 또는 없음)를 지급하는지, (f) 외화 한 단위(자산 또는 없음)를 지급하는지 지정하는 문자열"
+
 #. Dpp2g
 #: scaddins/inc/pricing.hrc:77
 msgctxt "PRICING_FUNCDESC_OptTouch"
@@ -183,11 +2117,23 @@ msgctxt "PRICING_FUNCDESC_OptTouch"
 msgid "Barrier type"
 msgstr "장벽 유형"
 
+#. mAcT6
+#: scaddins/inc/pricing.hrc:80
+msgctxt "PRICING_FUNCDESC_OptTouch"
+msgid "String to define whether the barrier is observed (c)ontinuously or only at the (e)nd/maturity"
+msgstr "장벽을 (c)연속으로 관찰할지 (e)만기일에만 관찰할지 지정하는 문자열"
+
 #. H3XiF
 #: scaddins/inc/pricing.hrc:81
 msgctxt "PRICING_FUNCDESC_OptTouch"
 msgid "Greek"
 msgstr "그릭"
+
+#. sPkFe
+#: scaddins/inc/pricing.hrc:87
+msgctxt "PRICING_FUNCDESC_OptProbHit"
+msgid "Probability that an asset hits a barrier assuming it follows dS/S = mu dt + vol dW"
+msgstr "자산이 dS/S = mu dt + vol dW를 따른다고 가정할 때 장벽에 도달할 확률"
 
 #. bN7Mw
 #: scaddins/inc/pricing.hrc:88
@@ -195,11 +2141,23 @@ msgctxt "PRICING_FUNCDESC_OptProbHit"
 msgid "Spot"
 msgstr "현물 가격"
 
+#. hBkLM
+#: scaddins/inc/pricing.hrc:89
+msgctxt "PRICING_FUNCDESC_OptProbHit"
+msgid "Price/value S of the underlying asset"
+msgstr "기초 자산의 가격/가치 S"
+
 #. PapPv
 #: scaddins/inc/pricing.hrc:90
 msgctxt "PRICING_FUNCDESC_OptProbHit"
 msgid "Volatility"
 msgstr "변동성"
+
+#. 74JKC
+#: scaddins/inc/pricing.hrc:91
+msgctxt "PRICING_FUNCDESC_OptProbHit"
+msgid "Annual volatility of the underlying asset"
+msgstr "기초 자산의 연간 변동성"
 
 #. 4KFZo
 #: scaddins/inc/pricing.hrc:92
@@ -255,6 +2213,12 @@ msgctxt "PRICING_FUNCDESC_OptProbInMoney"
 msgid "Maturity"
 msgstr "만기"
 
+#. EbYRY
+#: scaddins/inc/pricing.hrc:112
+msgctxt "PRICING_FUNCDESC_OptProbInMoney"
+msgid "Time to maturity in years"
+msgstr "만기까지의 기간(연 단위)"
+
 #. EzKxB
 #: scaddins/inc/pricing.hrc:113
 msgctxt "PRICING_FUNCDESC_OptProbInMoney"
@@ -273,8 +2237,44 @@ msgctxt "PRICING_FUNCDESC_OptProbInMoney"
 msgid "Strike"
 msgstr "행사가"
 
+#. DyhDw
+#: scaddins/inc/pricing.hrc:118
+msgctxt "PRICING_FUNCDESC_OptProbInMoney"
+msgid "Optional strike level"
+msgstr "행사가 수준(선택 사항)"
+
 #. 8BXDU
 #: scaddins/inc/pricing.hrc:119
 msgctxt "PRICING_FUNCDESC_OptProbInMoney"
 msgid "Put/Call"
 msgstr "풋/콜"
+
+#. 25asq
+#: scaddins/inc/pricing.hrc:120
+msgctxt "PRICING_FUNCDESC_OptProbInMoney"
+msgid "Optional (p)ut/(c)all indicator"
+msgstr "(p)ut/(c)all 지시자(선택 사항)"
+
+#. Hb9ck
+#: scaddins/inc/strings.hrc:30
+msgctxt "DATE_FUNCNAME_DiffWeeks"
+msgid "WEEKS"
+msgstr "WEEKS"
+
+#. jCkdR
+#: scaddins/inc/strings.hrc:31
+msgctxt "DATE_FUNCNAME_DiffMonths"
+msgid "MONTHS"
+msgstr "MONTHS"
+
+#. rqGRw
+#: scaddins/inc/strings.hrc:32
+msgctxt "DATE_FUNCNAME_DiffYears"
+msgid "YEARS"
+msgstr "YEARS"
+
+#. JdMvF
+#: scaddins/inc/strings.hrc:136
+msgctxt "ANALYSIS_FUNCNAME_Oct2Dec"
+msgid "OCT2DEC"
+msgstr "OCT2DEC"

@@ -16,11 +16,35 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1520564914.000000\n"
 
+#. whDxm
+#: sccomp/inc/strings.hrc:24
+msgctxt "RID_SOLVER_COMPONENT"
+msgid "%PRODUCTNAME Linear Solver"
+msgstr "%PRODUCTNAME 선형 해 찾기"
+
+#. PD5QV
+#: sccomp/inc/strings.hrc:25
+msgctxt "RID_COINMP_SOLVER_COMPONENT"
+msgid "%PRODUCTNAME CoinMP Linear Solver"
+msgstr "%PRODUCTNAME CoinMP 선형 해 찾기"
+
+#. 22ZBP
+#: sccomp/inc/strings.hrc:26
+msgctxt "RID_SWARM_SOLVER_COMPONENT"
+msgid "%PRODUCTNAME Swarm Non-Linear Solver (experimental)"
+msgstr "%PRODUCTNAME Swarm 비선형 해 찾기(실험)"
+
 #. RSNyM
 #: sccomp/inc/strings.hrc:33
 msgctxt "RID_PROPERTY_SENSITIVITY"
 msgid "Generate sensitivity report"
 msgstr "민감도 보고서 생성"
+
+#. ZoHHM
+#: sccomp/inc/strings.hrc:36
+msgctxt "RID_ERROR_INFEASIBLE"
+msgid "The model is infeasible. Check limiting conditions."
+msgstr "모델의 실행 가능한 해가 없습니다. 제한 조건을 확인하십시오."
 
 #. dx2yy
 msgctxt "stock"

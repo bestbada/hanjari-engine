@@ -90,7 +90,7 @@ msgstr "이미지 %IMAGES개를 %RESOLUTION DPI, JPEG 품질 %QUALITY%로 최적
 #: sdext/inc/strings.hrc:25
 msgctxt "STR_CREATE_REPLACEMENT"
 msgid "Create replacement images for %OLE objects."
-msgstr "%OLE개 개체의 대체 이미지를 만듭니다."
+msgstr "OLE 개체 %OLE개의 대체 이미지를 만듭니다."
 
 #. eMsjH
 #: sdext/inc/strings.hrc:26

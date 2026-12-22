@@ -16,6 +16,18 @@ msgstr ""
 "X-Generator: Weblate 5.4.3\n"
 "X-POOTLE-MTIME: 1520564471.000000\n"
 
+#. dBMvq
+#: avmedia/inc/strings.hrc:27
+msgctxt "AVMEDIA_STR_ZOOM_FIT"
+msgid "Scaled"
+msgstr "화면에 맞춤"
+
+#. AvVZ8
+#: avmedia/inc/strings.hrc:34
+msgctxt "AVMEDIA_STR_OPENMEDIA_DLG"
+msgid "Open Audio or Video"
+msgstr "음향 또는 영상 파일 열기"
+
 #. dx2yy
 msgctxt "stock"
 msgid "_No"
