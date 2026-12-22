@@ -76,6 +76,12 @@ msgctxt "RID_SVXSTR_DESC_LINEEND"
 msgid "Please enter a name for the new arrow style:"
 msgstr "새 화살표 스타일의 이름을 입력하십시오:"
 
+#. GVkFG
+#: cui/inc/strings.hrc:311
+msgctxt "RID_SVXSTR_CHARNAME_FAMILY"
+msgid "Family:"
+msgstr "글꼴:"
+
 #. ErZiP
 #: cui/inc/strings.hrc:321
 msgctxt "RID_SVXSTR_DETECT_DOI"

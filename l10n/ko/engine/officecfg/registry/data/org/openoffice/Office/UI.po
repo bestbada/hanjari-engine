@@ -1896,6 +1896,16 @@ msgctxt ""
 msgid "Shoot left and return"
 msgstr "왼쪽으로 발사 후 돌아오기"
 
+#. FCcuN
+#: Effects.xcu
+msgctxt ""
+"Effects.xcu\n"
+"..Effects.UserInterface.TransitionSets.venetian-blinds\n"
+"Label\n"
+"value.text"
+msgid "Venetian"
+msgstr "블라인드"
+
 #. TKERq
 #: Effects.xcu
 msgctxt ""
@@ -8346,6 +8356,7 @@ msgctxt ""
 msgid "Print Preview"
 msgstr "인쇄 미리 보기"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:InsertAnnotation\n"
@@ -8354,6 +8365,7 @@ msgctxt ""
 msgid "~Note"
 msgstr "코멘트(~N)"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:InsertAnnotation\n"
@@ -8362,6 +8374,7 @@ msgctxt ""
 msgid "Insert Note"
 msgstr "코멘트 삽입"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:InsertAnnotation\n"
@@ -8370,6 +8383,7 @@ msgctxt ""
 msgid "Insert Note"
 msgstr "코멘트 삽입"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:InsertThreadedComment\n"
@@ -8378,6 +8392,7 @@ msgctxt ""
 msgid "Comme~nt"
 msgstr "코멘트(~N)"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:InsertThreadedComment\n"
@@ -8386,6 +8401,7 @@ msgctxt ""
 msgid "Insert Comment"
 msgstr "코멘트 삽입"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:InsertThreadedComment\n"
@@ -8394,6 +8410,7 @@ msgctxt ""
 msgid "Insert Comment"
 msgstr "코멘트 삽입"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:SecurityLabel\n"
@@ -8402,6 +8419,7 @@ msgctxt ""
 msgid "Security ~Label..."
 msgstr "보안 레이블(~L)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:CalculatedFieldRun\n"
@@ -8410,6 +8428,7 @@ msgctxt ""
 msgid "Calculated Field"
 msgstr "계산 필드"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:CalculatedFieldRun\n"
@@ -8418,6 +8437,7 @@ msgctxt ""
 msgid "Pi~vot Calculated Field..."
 msgstr "피벗 계산 필드(~V)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:CalculatedFieldRun\n"
@@ -8426,6 +8446,7 @@ msgctxt ""
 msgid "Insert or Edit Calculated Field"
 msgstr "계산 필드 삽입 또는 편집"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:CalculatedFieldRun\n"
@@ -8434,6 +8455,7 @@ msgctxt ""
 msgid "~Calculated Field..."
 msgstr "계산 필드(~C)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:InsertCalculation\n"
@@ -8442,6 +8464,7 @@ msgctxt ""
 msgid "~Calculated Field..."
 msgstr "계산 필드(~C)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:InsertCalculationNBLabel\n"
@@ -8450,6 +8473,7 @@ msgctxt ""
 msgid "~Pivot Calculated Field..."
 msgstr "피벗 계산 필드(~P)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:PrincipalComponentAnalysisDialog\n"
@@ -8458,6 +8482,7 @@ msgctxt ""
 msgid "~Principal Component Analysis..."
 msgstr "주성분 분석(~P)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:DatabaseSettings\n"
@@ -8466,6 +8491,7 @@ msgctxt ""
 msgid "Table Style Options"
 msgstr "표 스타일 옵션"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:NewTableStyle\n"
@@ -8474,6 +8500,7 @@ msgctxt ""
 msgid "New Table Style..."
 msgstr "새 표 스타일..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:ClearTableStyle\n"
@@ -8482,6 +8509,7 @@ msgctxt ""
 msgid "Clear Style"
 msgstr "스타일 지우기"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:DuplicateTableStyle\n"
@@ -8490,6 +8518,7 @@ msgctxt ""
 msgid "Duplicate Style"
 msgstr "스타일 복제"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:DataTableMenu\n"
@@ -8498,6 +8527,7 @@ msgctxt ""
 msgid "~Table"
 msgstr "표(~T)"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:InsertCalcTable\n"
@@ -8506,6 +8536,7 @@ msgctxt ""
 msgid "Table..."
 msgstr "표..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:InsertCalcTable\n"
@@ -8514,6 +8545,7 @@ msgctxt ""
 msgid "Insert Table"
 msgstr "표 삽입"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RemoveCalcTable\n"
@@ -8522,6 +8554,7 @@ msgctxt ""
 msgid "~Remove Table..."
 msgstr "표 제거(~R)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RemoveCalcTable\n"
@@ -8530,6 +8563,7 @@ msgctxt ""
 msgid "Delete Table"
 msgstr "표 삭제"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:TableTotalRow\n"
@@ -8538,6 +8572,7 @@ msgctxt ""
 msgid "~Totals Row"
 msgstr "요약 행(~T)"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:TableTotalRow\n"
@@ -8546,6 +8581,7 @@ msgctxt ""
 msgid "Turn on/off the total row of the table"
 msgstr "표의 요약 행 켜기/끄기"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:ResizeCalcTable\n"
@@ -8554,6 +8590,7 @@ msgctxt ""
 msgid "~Resize Table..."
 msgstr "표 크기 조정(~R)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:ResizeCalcTable\n"
@@ -8562,6 +8599,7 @@ msgctxt ""
 msgid "Resize Table"
 msgstr "표 크기 조정"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RenameCalcTable\n"
@@ -8570,6 +8608,7 @@ msgctxt ""
 msgid "~Rename Table..."
 msgstr "표 이름 바꾸기(~R)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RenameCalcTable\n"
@@ -8578,6 +8617,7 @@ msgctxt ""
 msgid "Rename Table"
 msgstr "표 이름 바꾸기"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:SummarizeWithPivot\n"
@@ -8586,6 +8626,7 @@ msgctxt ""
 msgid "~Pivot Table..."
 msgstr "피벗 테이블(~P)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:SummarizeWithPivot\n"
@@ -8594,6 +8635,7 @@ msgctxt ""
 msgid "Summarize with Pivot Table"
 msgstr "피벗 테이블로 요약"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:SummarizeWithPivot\n"
@@ -8602,6 +8644,7 @@ msgctxt ""
 msgid "~Pivot Table..."
 msgstr "피벗 테이블(~P)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RemoveDuplicates\n"
@@ -8610,6 +8653,7 @@ msgctxt ""
 msgid "Remove ~Duplicates..."
 msgstr "중복 항목 제거(~D)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RemoveDuplicates\n"
@@ -8618,6 +8662,7 @@ msgctxt ""
 msgid "Remove or select duplicate records in the table"
 msgstr "표에서 중복 레코드 제거 또는 선택"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RemoveDuplicates\n"
@@ -8626,6 +8671,7 @@ msgctxt ""
 msgid "Remove ~Duplicates..."
 msgstr "중복 항목 제거(~D)..."
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:ConvertCalcTableToRange\n"
@@ -8634,6 +8680,7 @@ msgctxt ""
 msgid "Convert to ~Range"
 msgstr "범위로 변환(~R)"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:ConvertCalcTableToRange\n"
@@ -8642,6 +8689,7 @@ msgctxt ""
 msgid "Convert Table to Range"
 msgstr "표를 범위로 변환"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:AcceptTrackedChange\n"
@@ -8650,6 +8698,7 @@ msgctxt ""
 msgid "Accept"
 msgstr "수락"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:AcceptTrackedChange\n"
@@ -8658,6 +8707,7 @@ msgctxt ""
 msgid "Accept Tracked Change"
 msgstr "추적된 변경 내용 수락"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:AcceptTrackedChange\n"
@@ -8666,6 +8716,7 @@ msgctxt ""
 msgid "Accept Change"
 msgstr "변경 사항 수락"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:AcceptTrackedChangeToNext\n"
@@ -8674,6 +8725,7 @@ msgctxt ""
 msgid "Accept and Move to Next"
 msgstr "수락 후 다음으로 이동"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:AcceptTrackedChangeToNext\n"
@@ -8682,6 +8734,7 @@ msgctxt ""
 msgid "Accept Tracked Change and select the next one"
 msgstr "추적된 변경 내용을 수락하고 다음 항목 선택"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:AcceptAllTrackedChanges\n"
@@ -8690,6 +8743,7 @@ msgctxt ""
 msgid "Accept All"
 msgstr "모두 적용"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:AcceptAllTrackedChanges\n"
@@ -8698,6 +8752,7 @@ msgctxt ""
 msgid "Accept All Tracked Changes"
 msgstr "모든 추적된 변경 사항 적용"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:AcceptAllTrackedChanges\n"
@@ -8706,6 +8761,7 @@ msgctxt ""
 msgid "Accept All Changes"
 msgstr "모든 변경 사항 적용"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RejectTrackedChange\n"
@@ -8714,6 +8770,7 @@ msgctxt ""
 msgid "Reject"
 msgstr "거부"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RejectTrackedChange\n"
@@ -8722,6 +8779,7 @@ msgctxt ""
 msgid "Reject Tracked Change"
 msgstr "추적된 변경 내용 거부"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RejectTrackedChange\n"
@@ -8730,6 +8788,7 @@ msgctxt ""
 msgid "Reject Change"
 msgstr "변경 사항 거부"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RejectTrackedChangeToNext\n"
@@ -8738,6 +8797,7 @@ msgctxt ""
 msgid "Reject and Move to Next"
 msgstr "거부 후 다음으로 이동"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RejectTrackedChangeToNext\n"
@@ -8746,6 +8806,7 @@ msgctxt ""
 msgid "Reject Tracked Change and select the next one"
 msgstr "추적된 변경 내용을 거부하고 다음 항목 선택"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RejectAllTrackedChanges\n"
@@ -8754,6 +8815,7 @@ msgctxt ""
 msgid "Reject All"
 msgstr "모두 거부"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RejectAllTrackedChanges\n"
@@ -8762,6 +8824,7 @@ msgctxt ""
 msgid "Reject All Tracked Changes"
 msgstr "모든 추적된 변경 사항 거부"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:RejectAllTrackedChanges\n"
@@ -8770,6 +8833,7 @@ msgctxt ""
 msgid "Reject All Changes"
 msgstr "모든 변경 사항 되돌리기"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:NextTrackedChange\n"
@@ -8778,6 +8842,7 @@ msgctxt ""
 msgid "Next"
 msgstr "다음"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:NextTrackedChange\n"
@@ -8786,6 +8851,7 @@ msgctxt ""
 msgid "Next Tracked Change"
 msgstr "다음 추적된 변경 내용"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:PreviousTrackedChange\n"
@@ -8794,6 +8860,7 @@ msgctxt ""
 msgid "Pr~evious"
 msgstr "이전(~E)"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:PreviousTrackedChange\n"
@@ -8802,6 +8869,7 @@ msgctxt ""
 msgid "Previous Tracked Change"
 msgstr "이전 추적된 변경 내용"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:CalculateSheet\n"
@@ -8810,6 +8878,7 @@ msgctxt ""
 msgid "Recalculate ~Sheet"
 msgstr "시트 다시 계산(~S)"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:Shuffle\n"
@@ -8818,6 +8887,7 @@ msgctxt ""
 msgid "Shuffle"
 msgstr "무작위 섞기"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Commands..uno:TogglePrintGrid\n"
@@ -8826,6 +8896,7 @@ msgctxt ""
 msgid "Print Grid Lines"
 msgstr "눈금선 인쇄"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Default&FamilyName:string=CellStyles\n"
@@ -8834,6 +8905,7 @@ msgctxt ""
 msgid "Default"
 msgstr "기본"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Accent 1&FamilyName:string=CellStyles\n"
@@ -8842,6 +8914,7 @@ msgctxt ""
 msgid "Accent 1"
 msgstr "강조 1"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Accent 2&FamilyName:string=CellStyles\n"
@@ -8850,6 +8923,7 @@ msgctxt ""
 msgid "Accent 2"
 msgstr "강조 2"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Accent 3&FamilyName:string=CellStyles\n"
@@ -8858,6 +8932,7 @@ msgctxt ""
 msgid "Accent 3"
 msgstr "강조 3"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 1&FamilyName:string=CellStyles\n"
@@ -8866,6 +8941,7 @@ msgctxt ""
 msgid "Heading 1"
 msgstr "제목 1"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 2&FamilyName:string=CellStyles\n"
@@ -8874,6 +8950,7 @@ msgctxt ""
 msgid "Heading 2"
 msgstr "제목 2"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Bad&FamilyName:string=CellStyles\n"
@@ -8882,6 +8959,7 @@ msgctxt ""
 msgid "Bad"
 msgstr "나쁨"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Error&FamilyName:string=CellStyles\n"
@@ -8890,6 +8968,7 @@ msgctxt ""
 msgid "Error"
 msgstr "오류"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Good&FamilyName:string=CellStyles\n"
@@ -8898,6 +8977,7 @@ msgctxt ""
 msgid "Good"
 msgstr "좋음"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Neutral&FamilyName:string=CellStyles\n"
@@ -8906,6 +8986,7 @@ msgctxt ""
 msgid "Neutral"
 msgstr "중립"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Warning&FamilyName:string=CellStyles\n"
@@ -8914,6 +8995,7 @@ msgctxt ""
 msgid "Warning"
 msgstr "경고"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Footnote&FamilyName:string=CellStyles\n"
@@ -8922,6 +9004,7 @@ msgctxt ""
 msgid "Footnote"
 msgstr "각주"
 
+#: CalcCommands.xcu
 msgctxt ""
 "CalcCommands.xcu\n"
 "..CalcCommands.UserInterface.Popups..uno:StyleApply?Style:string=Note&FamilyName:string=CellStyles\n"
@@ -8930,6 +9013,7 @@ msgctxt ""
 msgid "Note"
 msgstr "참고"
 
+#: ChartCommands.xcu
 msgctxt ""
 "ChartCommands.xcu\n"
 "..ChartCommands.UserInterface.Commands..uno:ManageThemes\n"
@@ -8938,6 +9022,7 @@ msgctxt ""
 msgid "Manage Themes..."
 msgstr "테마 관리..."
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:InsertDateFieldVar\n"
@@ -8946,6 +9031,7 @@ msgctxt ""
 msgid "Dat~e (Variable)"
 msgstr "날짜(변동)(~E)"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:InsertDateFieldFix\n"
@@ -8954,6 +9040,7 @@ msgctxt ""
 msgid "~Date (Fixed)"
 msgstr "날짜(고정)(~D)"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:InsertTimeFieldVar\n"
@@ -8962,6 +9049,7 @@ msgctxt ""
 msgid "T~ime (Variable)"
 msgstr "시간(변동)(~I)"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:InsertTimeFieldFix\n"
@@ -8970,6 +9058,7 @@ msgctxt ""
 msgid "~Time (Fixed)"
 msgstr "시간(고정)(~T)"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:convert_to_contour\n"
@@ -8978,6 +9067,7 @@ msgctxt ""
 msgid "To ~Areas"
 msgstr "영역으로(~A)"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:InsertCanvasSlide\n"
@@ -8986,6 +9076,7 @@ msgctxt ""
 msgid "New Canvas Slide"
 msgstr "새 캔버스 슬라이드"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:DeleteCanvasSlide\n"
@@ -8994,6 +9085,7 @@ msgctxt ""
 msgid "Delete Canvas Slide"
 msgstr "캔버스 슬라이드 삭제"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:ChangeBezier\n"
@@ -9002,6 +9094,7 @@ msgctxt ""
 msgid "To Only ~Curves"
 msgstr "곡선으로만(~C)"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:ConvertToEditableShape\n"
@@ -9010,6 +9103,7 @@ msgctxt ""
 msgid "Convert to Polygon"
 msgstr "다각형으로 변환"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:ConvertToEditableShape\n"
@@ -9018,6 +9112,7 @@ msgctxt ""
 msgid "To ~Lines and Curves"
 msgstr "선과 곡선으로(~L)"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:ChangePolygon\n"
@@ -9026,6 +9121,7 @@ msgctxt ""
 msgid "To ~Only Lines"
 msgstr "선으로만(~O)"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:AddSlideSection\n"
@@ -9034,6 +9130,7 @@ msgctxt ""
 msgid "Add Section"
 msgstr "구역 추가"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:RemoveSlideSection\n"
@@ -9042,6 +9139,7 @@ msgctxt ""
 msgid "Remove Section"
 msgstr "구역 제거"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:RemoveSlideSectionAndSlides\n"
@@ -9050,6 +9148,7 @@ msgctxt ""
 msgid "Remove Section & Slides"
 msgstr "구역 및 슬라이드 제거"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:RenameSlideSection\n"
@@ -9058,6 +9157,7 @@ msgctxt ""
 msgid "Rename Section..."
 msgstr "구역 이름 바꾸기..."
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:MoveSlideSectionUp\n"
@@ -9066,6 +9166,7 @@ msgctxt ""
 msgid "Move Section Up"
 msgstr "구역을 위로 이동"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:MoveSlideSectionDown\n"
@@ -9074,6 +9175,7 @@ msgctxt ""
 msgid "Move Section Down"
 msgstr "구역을 아래로 이동"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:InsertVideoBackground\n"
@@ -9082,6 +9184,7 @@ msgctxt ""
 msgid "Set Background Video..."
 msgstr "배경 동영상 설정..."
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:GenerateVideoPoster\n"
@@ -9090,6 +9193,7 @@ msgctxt ""
 msgid "Generate Preview Image"
 msgstr "미리 보기 이미지 생성"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Commands..uno:RemoveVideoBackground\n"
@@ -9098,6 +9202,7 @@ msgctxt ""
 msgid "Remove Background Video"
 msgstr "배경 동영상 제거"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Popups..uno:SecurityLabel\n"
@@ -9106,6 +9211,7 @@ msgctxt ""
 msgid "Security ~Label..."
 msgstr "보안 레이블(~L)..."
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Popups..uno:DeleteColumns\n"
@@ -9114,6 +9220,7 @@ msgctxt ""
 msgid "Delete Column"
 msgstr "열 삭제"
 
+#: DrawImpressCommands.xcu
 msgctxt ""
 "DrawImpressCommands.xcu\n"
 "..DrawImpressCommands.UserInterface.Popups..uno:SelectTable\n"
@@ -9122,6 +9229,7 @@ msgctxt ""
 msgid "~Select Table"
 msgstr "표 선택(~S)"
 
+#: Effects.xcu
 msgctxt ""
 "Effects.xcu\n"
 "..Effects.UserInterface.TransitionSets.morph\n"
@@ -9130,6 +9238,7 @@ msgctxt ""
 msgid "Morph"
 msgstr "모핑"
 
+#: Effects.xcu
 msgctxt ""
 "Effects.xcu\n"
 "..Effects.UserInterface.TransitionVariants.objects\n"
@@ -9138,6 +9247,7 @@ msgctxt ""
 msgid "Objects"
 msgstr "개체"
 
+#: Effects.xcu
 msgctxt ""
 "Effects.xcu\n"
 "..Effects.UserInterface.TransitionVariants.words\n"
@@ -9146,6 +9256,7 @@ msgctxt ""
 msgid "Words"
 msgstr "단어"
 
+#: Effects.xcu
 msgctxt ""
 "Effects.xcu\n"
 "..Effects.UserInterface.TransitionVariants.characters\n"
@@ -9154,6 +9265,7 @@ msgctxt ""
 msgid "Characters"
 msgstr "문자"
 
+#: Effects.xcu
 msgctxt ""
 "Effects.xcu\n"
 "..Effects.UserInterface.TransitionVariants.airplane\n"
@@ -9162,6 +9274,7 @@ msgctxt ""
 msgid "Airplane"
 msgstr "비행기"
 
+#: Effects.xcu
 msgctxt ""
 "Effects.xcu\n"
 "..Effects.UserInterface.TransitionVariants.drape\n"
@@ -9170,6 +9283,7 @@ msgctxt ""
 msgid "Drape"
 msgstr "드레이프"
 
+#: Effects.xcu
 msgctxt ""
 "Effects.xcu\n"
 "..Effects.UserInterface.TransitionVariants.curtains\n"
@@ -9178,6 +9292,7 @@ msgctxt ""
 msgid "Curtains"
 msgstr "커튼"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Commands..uno:DownSearch\n"
@@ -9186,6 +9301,7 @@ msgctxt ""
 msgid "Find Next  (F3)"
 msgstr "다음 찾기  (F3)"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Commands..uno:UpSearch\n"
@@ -9194,6 +9310,7 @@ msgctxt ""
 msgid "Find Previous  (Shift+F3)"
 msgstr "이전 찾기  (Shift+F3)"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Commands..uno:Rect?FillTransparence:short=50&FillColor:string=COL_GRAY7&LineStyle:short=0&IsSticky:bool=true&ShapeName:string=RectangleRedactionShape\n"
@@ -9202,6 +9319,7 @@ msgctxt ""
 msgid "Rectangle"
 msgstr "사각형"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Commands..uno:Rect?FillTransparence:short=50&FillColor:string=COL_GRAY7&LineStyle:short=0&IsSticky:bool=true&ShapeName:string=RectangleRedactionShape\n"
@@ -9210,6 +9328,7 @@ msgctxt ""
 msgid "Rectangle Redaction"
 msgstr "사각형 가리기"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Commands..uno:SlideMasterPagesAll\n"
@@ -9218,6 +9337,7 @@ msgctxt ""
 msgid "Master Pages"
 msgstr "슬라이드 마스터"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Commands..uno:ThemeSelectorPanel\n"
@@ -9226,6 +9346,7 @@ msgctxt ""
 msgid "Theme..."
 msgstr "테마..."
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Commands..uno:SetBorderStyle\n"
@@ -9234,6 +9355,7 @@ msgctxt ""
 msgid "Borders (Shift to Overwrite)"
 msgstr "테두리(Shift를 누르면 덮어쓰기)"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Commands..uno:HangingIndent\n"
@@ -9242,6 +9364,7 @@ msgctxt ""
 msgid "Hanging Indent"
 msgstr "끌어 맞춤"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Commands..uno:Freeline_Unfilled?Transparence:short=50&Color:string=COL_GRAY7&Width:short=500&IsSticky:bool=true&ShapeName:string=FreeformRedactionShape\n"
@@ -9250,6 +9373,7 @@ msgctxt ""
 msgid "Freeform"
 msgstr "자유형"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Commands..uno:Freeline_Unfilled?Transparence:short=50&Color:string=COL_GRAY7&Width:short=500&IsSticky:bool=true&ShapeName:string=FreeformRedactionShape\n"
@@ -9258,6 +9382,7 @@ msgctxt ""
 msgid "Freeform Redaction"
 msgstr "자유형 가리기"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Popups..uno:DeleteColumns\n"
@@ -9266,6 +9391,7 @@ msgctxt ""
 msgid "Delete Selected Columns"
 msgstr "선택한 열 삭제"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Popups..uno:DiagramToGroup\n"
@@ -9274,6 +9400,7 @@ msgctxt ""
 msgid "Convert Diagram to Group Object"
 msgstr "다이어그램을 그룹 개체로 변환"
 
+#: GenericCommands.xcu
 msgctxt ""
 "GenericCommands.xcu\n"
 "..GenericCommands.UserInterface.Popups..uno:AddTheme\n"
@@ -9282,6 +9409,7 @@ msgctxt ""
 msgid "Add Theme..."
 msgstr "테마 추가..."
 
+#: ImpressWindowState.xcu
 msgctxt ""
 "ImpressWindowState.xcu\n"
 "..ImpressWindowState.UIElements.States.private:resource/popupmenu/pageobject\n"
@@ -9290,6 +9418,7 @@ msgctxt ""
 msgid "Slide Preview"
 msgstr "슬라이드 미리 보기"
 
+#: ImpressWindowState.xcu
 msgctxt ""
 "ImpressWindowState.xcu\n"
 "..ImpressWindowState.UIElements.States.private:resource/popupmenu/pagepanecanvas\n"
@@ -9298,6 +9427,7 @@ msgctxt ""
 msgid "Slide Sorter/Pane (Canvas)"
 msgstr "슬라이드 정렬/창(캔버스)"
 
+#: ImpressWindowState.xcu
 msgctxt ""
 "ImpressWindowState.xcu\n"
 "..ImpressWindowState.UIElements.States.private:resource/popupmenu/pagepanecanvasmaster\n"
@@ -9306,6 +9436,7 @@ msgctxt ""
 msgid "Master Slide Sorter/Pane (Canvas)"
 msgstr "슬라이드 마스터 정렬/창(캔버스)"
 
+#: Sidebar.xcu
 msgctxt ""
 "Sidebar.xcu\n"
 "..Sidebar.Content.PanelList.DefaultShapesPanel\n"
@@ -9314,6 +9445,7 @@ msgctxt ""
 msgid "Shapes"
 msgstr "도형"
 
+#: Sidebar.xcu
 msgctxt ""
 "Sidebar.xcu\n"
 "..Sidebar.Content.PanelList.ScDatabasePropertyPanel\n"
@@ -9322,6 +9454,7 @@ msgctxt ""
 msgid "Table Style Options"
 msgstr "표 스타일 옵션"
 
+#: Sidebar.xcu
 msgctxt ""
 "Sidebar.xcu\n"
 "..Sidebar.Content.PanelList.ChartThemePanel\n"
@@ -9330,6 +9463,7 @@ msgctxt ""
 msgid "Theme"
 msgstr "테마"
 
+#: Sidebar.xcu
 msgctxt ""
 "Sidebar.xcu\n"
 "..Sidebar.Content.PanelList.ChartGradientsPanel\n"
@@ -9338,6 +9472,7 @@ msgctxt ""
 msgid "Gradients"
 msgstr "그라데이션"
 
+#: Sidebar.xcu
 msgctxt ""
 "Sidebar.xcu\n"
 "..Sidebar.Content.PanelList.ChartEffectPanel\n"
@@ -9346,6 +9481,7 @@ msgctxt ""
 msgid "Effects"
 msgstr "효과"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:NextAnnotation\n"
@@ -9354,6 +9490,7 @@ msgctxt ""
 msgid "Next Comment"
 msgstr "다음 코멘트"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:PreviousAnnotation\n"
@@ -9362,6 +9499,7 @@ msgctxt ""
 msgid "Previous Comment"
 msgstr "이전 코멘트"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:SecurityLabel\n"
@@ -9370,6 +9508,7 @@ msgctxt ""
 msgid "Security ~Label..."
 msgstr "보안 레이블(~L)..."
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:ClearEmbeddedDatabase\n"
@@ -9378,6 +9517,7 @@ msgctxt ""
 msgid "Remove Embedded Database"
 msgstr "포함된 데이터베이스 제거"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:InsertDateField\n"
@@ -9386,6 +9526,7 @@ msgctxt ""
 msgid "~Date (Fixed)"
 msgstr "날짜(고정)(~D)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:InsertDateFieldVar\n"
@@ -9394,6 +9535,7 @@ msgctxt ""
 msgid "Dat~e (Variable)"
 msgstr "날짜(변동)(~E)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:InsertTimeField\n"
@@ -9402,6 +9544,7 @@ msgctxt ""
 msgid "~Time (Fixed)"
 msgstr "시간(고정)(~T)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:InsertTimeFieldVar\n"
@@ -9410,6 +9553,7 @@ msgctxt ""
 msgid "Time (~Variable)"
 msgstr "시간(변동)(~V)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:InsertRowsBefore\n"
@@ -9418,6 +9562,7 @@ msgctxt ""
 msgid "Insert Rows Above"
 msgstr "위에 행 삽입"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:InsertRowsAfter\n"
@@ -9426,6 +9571,7 @@ msgctxt ""
 msgid "Insert Rows Below"
 msgstr "아래에 행 삽입"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:InsertColumnsBefore\n"
@@ -9434,6 +9580,7 @@ msgctxt ""
 msgid "Insert Columns Before"
 msgstr "왼쪽에 열 삽입"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:InsertColumnsAfter\n"
@@ -9442,6 +9589,7 @@ msgctxt ""
 msgid "Insert Columns After"
 msgstr "오른쪽에 열 삽입"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:DeleteRows\n"
@@ -9450,6 +9598,7 @@ msgctxt ""
 msgid "Delete Selected Rows"
 msgstr "선택한 행 삭제"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:DeleteColumns\n"
@@ -9458,6 +9607,7 @@ msgctxt ""
 msgid "Delete Selected Columns"
 msgstr "선택한 열 삭제"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:DeleteTable\n"
@@ -9466,6 +9616,7 @@ msgctxt ""
 msgid "Delete Table"
 msgstr "표 삭제"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:UpdateFields?UnlockSoftFixed:bool=1\n"
@@ -9474,6 +9625,7 @@ msgctxt ""
 msgid "~Fields"
 msgstr "필드(~F)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:UpdateFields?UnlockSoftFixed:bool=1\n"
@@ -9482,6 +9634,7 @@ msgctxt ""
 msgid "Update ~Fields"
 msgstr "필드 업데이트(~F)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Commands..uno:CompareDocumentsOptions\n"
@@ -9490,6 +9643,7 @@ msgctxt ""
 msgid "Comparison Options..."
 msgstr "비교 옵션..."
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:OpenComment\n"
@@ -9498,6 +9652,7 @@ msgctxt ""
 msgid "Open Comment"
 msgstr "코멘트 열기"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Horizontal Line&FamilyName:string=ParagraphStyles\n"
@@ -9506,6 +9661,7 @@ msgctxt ""
 msgid "Horizontal ~Line"
 msgstr "가로줄(~L)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Standard&FamilyName:string=ParagraphStyles\n"
@@ -9514,6 +9670,7 @@ msgctxt ""
 msgid "Default ~Paragraph"
 msgstr "기본 단락(~P)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Title&FamilyName:string=ParagraphStyles\n"
@@ -9522,6 +9679,7 @@ msgctxt ""
 msgid "~Title"
 msgstr "제목(~T)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Subtitle&FamilyName:string=ParagraphStyles\n"
@@ -9530,6 +9688,7 @@ msgctxt ""
 msgid "Su~btitle"
 msgstr "부제(~B)..."
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 1&FamilyName:string=ParagraphStyles\n"
@@ -9538,6 +9697,7 @@ msgctxt ""
 msgid "Heading ~1"
 msgstr "제목 1(~1)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 2&FamilyName:string=ParagraphStyles\n"
@@ -9546,6 +9706,7 @@ msgctxt ""
 msgid "Heading ~2"
 msgstr "제목 2(~2)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 3&FamilyName:string=ParagraphStyles\n"
@@ -9554,6 +9715,7 @@ msgctxt ""
 msgid "Heading ~3"
 msgstr "제목 3(~3)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 4&FamilyName:string=ParagraphStyles\n"
@@ -9562,6 +9724,7 @@ msgctxt ""
 msgid "Heading ~4"
 msgstr "제목 ~4"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 5&FamilyName:string=ParagraphStyles\n"
@@ -9570,6 +9733,7 @@ msgctxt ""
 msgid "Heading ~5"
 msgstr "제목 ~5"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 6&FamilyName:string=ParagraphStyles\n"
@@ -9578,6 +9742,7 @@ msgctxt ""
 msgid "Heading ~6"
 msgstr "제목 ~6"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Quotations&FamilyName:string=ParagraphStyles\n"
@@ -9586,6 +9751,7 @@ msgctxt ""
 msgid "~Block Quotation"
 msgstr "블록 인용문(~B)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Preformatted Text&FamilyName:string=ParagraphStyles\n"
@@ -9594,6 +9760,7 @@ msgctxt ""
 msgid "Pre~formatted Text"
 msgstr "형식이 미리 정의된 텍스트(~F)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Text body&FamilyName:string=ParagraphStyles\n"
@@ -9602,6 +9769,7 @@ msgctxt ""
 msgid "Body Text"
 msgstr "본문"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Standard&FamilyName:string=CharacterStyles\n"
@@ -9610,6 +9778,7 @@ msgctxt ""
 msgid "Default ~Character"
 msgstr "기본 문자(~C)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Emphasis&FamilyName:string=CharacterStyles\n"
@@ -9618,6 +9787,7 @@ msgctxt ""
 msgid "E~mphasis"
 msgstr "강조(~M)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Strong Emphasis&FamilyName:string=CharacterStyles\n"
@@ -9626,6 +9796,7 @@ msgctxt ""
 msgid "~Strong Emphasis"
 msgstr "강한 강조(~S)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Strong Emphasis&FamilyName:string=CharacterStyles\n"
@@ -9634,6 +9805,7 @@ msgctxt ""
 msgid "Strong Emphasis Character Style"
 msgstr "문자 스타일 강한 강조"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Citation&FamilyName:string=CharacterStyles\n"
@@ -9642,6 +9814,7 @@ msgctxt ""
 msgid "Qu~otation"
 msgstr "인용(~O)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Citation&FamilyName:string=CharacterStyles\n"
@@ -9650,6 +9823,7 @@ msgctxt ""
 msgid "Quotation Character Style"
 msgstr "인용 문자 스타일"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Source Text&FamilyName:string=CharacterStyles\n"
@@ -9658,6 +9832,7 @@ msgctxt ""
 msgid "Sou~rce Text"
 msgstr "원본 텍스트(~R)"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=List 1&FamilyName:string=NumberingStyles\n"
@@ -9666,6 +9841,7 @@ msgctxt ""
 msgid "Bullet • List Style"
 msgstr "글머리 기호 • 목록 스타일"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Numbering 123&FamilyName:string=NumberingStyles\n"
@@ -9674,6 +9850,7 @@ msgctxt ""
 msgid "Numbering 123 List Style"
 msgstr "번호 매기기 123 목록 스타일"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Numbering ABC&FamilyName:string=NumberingStyles\n"
@@ -9682,6 +9859,7 @@ msgctxt ""
 msgid "Numbering ABC List Style"
 msgstr "번호 매기기 ABC 목록 스타일"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Numbering abc&FamilyName:string=NumberingStyles\n"
@@ -9690,6 +9868,7 @@ msgctxt ""
 msgid "Numbering abc List Style"
 msgstr "번호 매기기 abc 목록 스타일"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Numbering IVX&FamilyName:string=NumberingStyles\n"
@@ -9698,6 +9877,7 @@ msgctxt ""
 msgid "Numbering IVX List Style"
 msgstr "번호 매기기 IVX 목록 스타일"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Numbering ivx&FamilyName:string=NumberingStyles\n"
@@ -9706,6 +9886,7 @@ msgctxt ""
 msgid "Numbering ivx List Style"
 msgstr "번호 매기기 ivx 목록 스타일"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Default Style&FamilyName:string=TableStyles\n"
@@ -9714,6 +9895,7 @@ msgctxt ""
 msgid "Default Table Style"
 msgstr "기본 표 스타일"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Academic&FamilyName:string=TableStyles\n"
@@ -9722,6 +9904,7 @@ msgctxt ""
 msgid "Academic"
 msgstr "학술"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Elegant&FamilyName:string=TableStyles\n"
@@ -9730,6 +9913,7 @@ msgctxt ""
 msgid "Elegant"
 msgstr "우아하게"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Financial&FamilyName:string=TableStyles\n"
@@ -9738,6 +9922,7 @@ msgctxt ""
 msgid "Financial"
 msgstr "재무"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Box List Blue&FamilyName:string=TableStyles\n"
@@ -9746,6 +9931,7 @@ msgctxt ""
 msgid "Box List Blue"
 msgstr "파란 상자 목록"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Box List Green&FamilyName:string=TableStyles\n"
@@ -9754,6 +9940,7 @@ msgctxt ""
 msgid "Box List Green"
 msgstr "녹색 상자 목록"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Box List Red&FamilyName:string=TableStyles\n"
@@ -9762,6 +9949,7 @@ msgctxt ""
 msgid "Box List Red"
 msgstr "빨간 상자 목록"
 
+#: WriterCommands.xcu
 msgctxt ""
 "WriterCommands.xcu\n"
 "..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Box List Yellow&FamilyName:string=TableStyles\n"
