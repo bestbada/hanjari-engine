@@ -88,7 +88,7 @@ index 0000000..05ecd17
 +			const button = document.getElementById('insert-recommended-chart');
 +			JSDialog.OpenDropdown(
 +				'recommended-chart',
-+				button.closest('#insert-illustrations-content') ? button : (
++				button?.closest('#insert-illustrations-content') ? button : (
 +					document.getElementById('insert-illustrations')
 +				),
 +				types.map((type) => ({
@@ -140,7 +140,7 @@ index 0000000..05ecd17
 +			series === 1 &&
 +			body.length >= 2 &&
 +			body.length <= 8 &&
-+			!body.some((row) => row.some((td) => +td.getAttribute('sdval') < 0));
++			!body.some((row) => row.some((td) => Number(td.getAttribute('sdval')) < 0));
 +		return isShare ? ['column', 'pie', 'bar'] : ['column', 'bar', 'pointline'];
 +	}
 +

@@ -62,8 +62,8 @@ jobs:
           --with-distro=CPAndroidAarch64
           --with-external-tar=/mnt/tarballs
           --with-parallelism=4
-          --with-vendor=Hanjari
-          --with-product-name=한자리
+          --with-vendor=Geulmeori
+          --with-product-name=글머리
           IN
           ./autogen.sh 2>&1 | tail -40
           set +e
@@ -121,11 +121,11 @@ jobs:
           sed -i "s|includes = \['dictionaries/dict-de/\*\*'.*\]|includes = ['dictionaries/dict-en/en_US.*', 'dictionaries/dict-en/hyph_en_US.dic', 'dictionaries/dict-ko/**']|" android/lib/build.gradle
           grep -n "dictionaries/dict-ko/" android/lib/build.gradle
           # 엔진이 멈추는 오류 창의 제목에 쓰인다
-          sed -i 's/ProductKey=Collabora Office /ProductKey=한자리 /' android/lib/build.gradle
-          grep -n 'ProductKey=한자리' android/lib/build.gradle
+          sed -i 's/ProductKey=Collabora Office /ProductKey=글머리 /' android/lib/build.gradle
+          grep -n 'ProductKey=글머리' android/lib/build.gradle
           ./autogen.sh 2>&1 | tail -20
           ./configure --enable-androidapp --disable-branding \
-            --with-app-name=한자리 --with-vendor=Hanjari \
+            --with-app-name=글머리 --with-vendor=Geulmeori \
             --with-app-package-name=kr.hanjari.engine 2>&1 | tail -40
           make -j4 2>&1 | tail -80
           # 앱은 이 값이 바뀔 때만 번역·글꼴을 폰에 다시 푼다. 엔진 커밋이 고정이라 우리 커밋을 붙이지 않으면 업데이트해도 옛 번역이 남는다

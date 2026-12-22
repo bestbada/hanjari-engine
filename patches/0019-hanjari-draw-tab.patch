@@ -238,7 +238,7 @@ index 0000000..22c17b7
 +			((one.clientY + other.clientY) / 2) * app.dpiScale,
 +		];
 +		if (this.fingers)
-+			app.activeDocument.activeLayout.scroll(
++			app.activeDocument?.activeLayout.scroll(
 +				this.fingers[0] - middle[0],
 +				this.fingers[1] - middle[1],
 +				true,

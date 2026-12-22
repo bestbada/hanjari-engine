@@ -4,7 +4,7 @@ index 0000000..8d8c5e5
 --- /dev/null
 +++ b/browser/images/LICENSE-hanjari-icons.md
 @@ -0,0 +1,93 @@
-+# 한자리가 바꿔 넣은 아이콘의 출처와 라이선스
++# 글머리가 바꿔 넣은 아이콘의 출처와 라이선스
 +
 +아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 66종 132개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
 +
@@ -12,7 +12,7 @@ index 0000000..8d8c5e5
 +- 라이선스: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), http://creativecommons.org/licenses/by-sa/4.0/legalcode
 +- 원본: 문서 편집기 web-apps 9.3.2의 SVG 스프라이트. 라이선스 근거는 `web-apps/apps/common/main/lib/util/fix-ie-compat.js` 머리말
 +- 바꾼 파일도 CC BY-SA 4.0으로 둔다. 이 라이선스는 아래 아이콘 파일에만 걸리고, 이 폴더의 다른 아이콘은 상류 라이선스 그대로다.
-+- 보증 없음. 원저작자가 한자리를 보증하거나 추천한다는 뜻이 아니다.
++- 보증 없음. 원저작자가 글머리를 보증하거나 추천한다는 뜻이 아니다.
 +
 +## 바꾼 내용
 +1. 스프라이트의 `<symbol>` 하나를 독립된 `<svg>` 파일로 풀고, 이름을 이 폴더의 규칙(`lc_*.svg`)에 맞췄다. 선 모양은 바꾸지 않았다.
