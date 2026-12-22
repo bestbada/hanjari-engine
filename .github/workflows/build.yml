@@ -63,6 +63,7 @@ jobs:
           --with-external-tar=/mnt/tarballs
           --with-parallelism=4
           --with-vendor=Hanjari
+          --with-product-name=한자리
           IN
           ./autogen.sh 2>&1 | tail -40
           set +e
@@ -87,8 +88,8 @@ jobs:
         if: steps.engine.outputs.done == 'true'
         run: |
           cd /mnt/w/co
-          # 맞춤법 사전은 en·ko만 넣는다(상류는 de·en·es·fr·pt-BR이고 ko가 없다). 바뀌지 않으면 멈춘다.
-          sed -i "s|includes = \['dictionaries/dict-de/\*\*'.*\]|includes = ['dictionaries/dict-en/**', 'dictionaries/dict-ko/**']|" android/lib/build.gradle
+          # 맞춤법 사전은 en-US·ko만 넣는다(상류는 de·en·es·fr·pt-BR이고 ko가 없다). en_GB·en_ZA는 LGPL이라 뺀다. 바뀌지 않으면 멈춘다.
+          sed -i "s|includes = \['dictionaries/dict-de/\*\*'.*\]|includes = ['dictionaries/dict-en/en_US.*', 'dictionaries/dict-en/hyph_en_US.dic', 'dictionaries/dict-ko/**']|" android/lib/build.gradle
           grep -n "dictionaries/dict-ko/" android/lib/build.gradle
           ./autogen.sh 2>&1 | tail -20
           ./configure --enable-androidapp --disable-branding \
