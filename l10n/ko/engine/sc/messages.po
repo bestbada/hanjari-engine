@@ -10897,7 +10897,7 @@ msgstr "셀이나 셀 범위를 선택할 때 표시할 메시지를 입력합�
 #: sc/uiconfig/scalc/ui/warnautocorrect.ui:13
 msgctxt "warnautocorrect|WarnAutoCorrect"
 msgid "%PRODUCTNAME Calc found an error in the formula entered."
-msgstr "%PRODUCTNAME Calc가 입력한 수식에서 오류를 발견했습니다."
+msgstr "%PRODUCTNAME가 입력한 수식에서 오류를 발견했습니다."
 
 #. 7BDGp
 #: sc/uiconfig/scalc/ui/warnautocorrect.ui:14
@@ -22245,3 +22245,9 @@ msgstr "날짜 및 시간"
 msgctxt "STR_OPTIONS_WARN_SEPARATORS"
 msgid "Because the current formula separator settings conflict with the locale, the formula separators have been reset to their default values."
 msgstr "현재의 수식 구분자 설정이 로케일과 충돌하기 때문에 수식 구분자가 기본값으로 초기화되었습니다."
+
+#. rmKDS
+#: sc/inc/globstr.hrc:123
+msgctxt "STR_MSSG_DOSUBTOTALS_0"
+msgid "%PRODUCTNAME Calc"
+msgstr "%PRODUCTNAME 스프레드시트"

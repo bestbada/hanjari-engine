@@ -873,13 +873,13 @@ msgstr "페이지:"
 #: sd/inc/strings.hrc:458
 msgctxt "STR_SAR_WRAP_FORWARD_DRAW"
 msgid "%PRODUCTNAME Draw has searched to the end of the document. Do you want to continue at the beginning?"
-msgstr "%PRODUCTNAME 드로우가 문서의 끝까지 검색했습니다. 시작에서 검색을 계속하시겠습니까?"
+msgstr "%PRODUCTNAME에서 문서의 끝까지 검색했습니다. 시작에서 검색을 계속하시겠습니까?"
 
 #. RAhiP
 #: sd/inc/strings.hrc:459
 msgctxt "STR_SAR_WRAP_BACKWARD_DRAW"
 msgid "%PRODUCTNAME Draw has searched to the beginning of the document. Do you want to continue at the end?"
-msgstr "%PRODUCTNAME 드로우가 문서의 시작까지 검색했습니다. 끝에서 검색을 계속하시겠습니까?"
+msgstr "%PRODUCTNAME에서 문서의 시작까지 검색했습니다. 끝에서 검색을 계속하시겠습니까?"
 
 #. 6GhtE
 #: sd/inc/strings.hrc:461
@@ -3912,3 +3912,39 @@ msgstr "유인물"
 msgctxt "SID_SD_A11Y_P_HANDOUT_N_STYLE"
 msgid "Handout"
 msgstr "유인물"
+
+#. AvNV8
+#: sd/inc/strings.hrc:423
+msgctxt "STR_ANNOTATION_WRAP_FORWARD"
+msgid "%PRODUCTNAME Impress reached the end of the presentation. Do you want to continue at the beginning?"
+msgstr "%PRODUCTNAME에서 프레젠테이션의 끝에 도달했습니다. 시작에서 계속 진행할까요?"
+
+#. P5gKe
+#: sd/inc/strings.hrc:424
+msgctxt "STR_ANNOTATION_WRAP_BACKWARD"
+msgid "%PRODUCTNAME Impress reached the beginning of the presentation. Do you want to continue at the end?"
+msgstr "%PRODUCTNAME에서 프레젠테이션의 시작에 도달했습니다. 끝에서 계속 진행할까요?"
+
+#. KGmdL
+#: sd/inc/strings.hrc:425
+msgctxt "STR_ANNOTATION_WRAP_FORWARD_DRAW"
+msgid "%PRODUCTNAME Draw reached the end of the document. Do you want to continue at the beginning?"
+msgstr "%PRODUCTNAME에서 문서의 끝에 도달했습니다. 시작에서 계속 진행할까요?"
+
+#. oEn6r
+#: sd/inc/strings.hrc:426
+msgctxt "STR_ANNOTATION_WRAP_BACKWARD_DRAW"
+msgid "%PRODUCTNAME Draw reached the beginning of the document. Do you want to continue at the end?"
+msgstr "%PRODUCTNAME에서 문서의 시작에 도달했습니다. 끝에서 계속 진행할까요?"
+
+#. pPiWM
+#: sd/inc/strings.hrc:456
+msgctxt "STR_SAR_WRAP_FORWARD"
+msgid "%PRODUCTNAME Impress has searched to the end of the presentation. Do you want to continue at the beginning?"
+msgstr "%PRODUCTNAME에서 프레젠테이션의 끝까지 검색했습니다. 시작에서 검색을 계속하시겠습니까?"
+
+#. buKAC
+#: sd/inc/strings.hrc:457
+msgctxt "STR_SAR_WRAP_BACKWARD"
+msgid "%PRODUCTNAME Impress has searched to the beginning of the presentation. Do you want to continue at the end?"
+msgstr "%PRODUCTNAME에서 프레젠테이션의 시작까지 검색했습니다. 끝에서 검색을 계속하시겠습니까?"

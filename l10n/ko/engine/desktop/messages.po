@@ -546,4 +546,4 @@ msgstr "확장 기능 업데이트 필요"
 #: desktop/uiconfig/ui/updaterequireddialog.ui:102
 msgctxt "updaterequireddialog|updatelabel"
 msgid "%PRODUCTNAME has been updated to a new version. Some installed %PRODUCTNAME extensions are not compatible with this version and need to be updated before they can be used."
-msgstr "%PRODUCTNAME 이(가) 새 버전으로 업데이트되었습니다. 일부 설치된 %PRODUCTNAME 확장 기능이 이 버전과 호환되지 않으므로 사용하려면 먼저 업데이트해 주세요."
+msgstr "%PRODUCTNAME가 새 버전으로 업데이트되었습니다. 일부 설치된 %PRODUCTNAME 확장 기능이 이 버전과 호환되지 않으므로 사용하려면 먼저 업데이트해 주세요."

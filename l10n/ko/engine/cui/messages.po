@@ -11882,3 +11882,33 @@ msgstr "들여쓰기 및 간격 값을 기본값으로 초기화합니다."
 msgctxt "smarttagoptionspage|extended_tip|SmartTagOptionsPage"
 msgid "When you have installed at least one Smart Tag extension, you see the Smart Tags page."
 msgstr "최소한 하나의 스마트 태그 확장 기능을 설치해야 스마트 태그 페이지를 볼 수 있습니다."
+
+#. 4Cajf
+#: cui/inc/treeopt.hrc:70
+msgctxt "SID_SW_EDITOPTIONS_RES"
+msgid "%PRODUCTNAME Writer"
+msgstr "%PRODUCTNAME 문서"
+
+#. trEVm
+#: cui/inc/treeopt.hrc:89
+msgctxt "SID_SW_ONLINEOPTIONS_RES"
+msgid "%PRODUCTNAME Writer/Web"
+msgstr "%PRODUCTNAME 문서/웹"
+
+#. vk6jX
+#: cui/inc/treeopt.hrc:105
+msgctxt "SID_SC_EDITOPTIONS_RES"
+msgid "%PRODUCTNAME Calc"
+msgstr "%PRODUCTNAME 스프레드시트"
+
+#. EeKzo
+#: cui/inc/treeopt.hrc:120
+msgctxt "SID_SD_EDITOPTIONS_RES"
+msgid "%PRODUCTNAME Impress"
+msgstr "%PRODUCTNAME 프레젠테이션"
+
+#. wZWAL
+#: cui/inc/treeopt.hrc:129
+msgctxt "SID_SD_GRAPHIC_OPTIONS_RES"
+msgid "%PRODUCTNAME Draw"
+msgstr "%PRODUCTNAME 그리기"

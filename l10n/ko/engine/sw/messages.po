@@ -2076,7 +2076,7 @@ msgstr "인용 삽입"
 #: sw/inc/strings.hrc:344
 msgctxt "STR_CAPTION_FRAME"
 msgid "%PRODUCTNAME Writer Frame"
-msgstr "%PRODUCTNAME 라이터 프레임"
+msgstr "%PRODUCTNAME 프레임"
 
 #. HmK3X
 #: sw/inc/strings.hrc:353
@@ -12175,7 +12175,7 @@ msgstr "시작 부분부터 계속하시겠습니까?"
 #: sw/uiconfig/swriter/ui/querycontinuebegindialog.ui:15
 msgctxt "querycontinuebegindialog|QueryContinueBeginDialog"
 msgid "%PRODUCTNAME Writer has searched to the end of the document."
-msgstr "%PRODUCTNAME Writer에서 문서의 끝까지 검색했습니다."
+msgstr "%PRODUCTNAME에서 문서의 끝까지 검색했습니다."
 
 #. fuaTy
 #: sw/uiconfig/swriter/ui/querycontinueenddialog.ui:7
@@ -12193,7 +12193,7 @@ msgstr "끝부분에서 계속하시겠습니까?"
 #: sw/uiconfig/swriter/ui/querycontinueenddialog.ui:15
 msgctxt "querycontinueenddialog|QueryContinueEndDialog"
 msgid "%PRODUCTNAME Writer has searched to the beginning of the document."
-msgstr "%PRODUCTNAME Writer에서 문서의 시작 부분까지 검색했습니다."
+msgstr "%PRODUCTNAME에서 문서의 시작 부분까지 검색했습니다."
 
 #. hrgKv
 #: sw/uiconfig/swriter/ui/querydefaultcompatdialog.ui:14
@@ -15013,3 +15013,28 @@ msgstr "선택한 수준의 서식을 \"기본값\" 단락 스타일로 초기�
 msgctxt "viewoptionspage|changestooltip"
 msgid "_Tooltips on tracked changes"
 msgstr "추적된 변경 내용에 풍선 도움말(_T)"
+
+#. Cosns
+#. Import-/Export-Errors
+#: sw/inc/error.hrc:46 sw/inc/error.hrc:47
+msgctxt "RID_SW_ERRHDL"
+msgid "Internal error in %PRODUCTNAME Writer file format."
+msgstr "%PRODUCTNAME 문서 파일 형식의 내부 오류"
+
+#. ZLVNB
+#: sw/inc/strings.hrc:343
+msgctxt "STR_CAPTION_TABLE"
+msgid "%PRODUCTNAME Writer Table"
+msgstr "%PRODUCTNAME 표"
+
+#. gEGv8
+#: sw/inc/strings.hrc:345
+msgctxt "STR_CAPTION_GRAPHIC"
+msgid "%PRODUCTNAME Writer Image"
+msgstr "%PRODUCTNAME 이미지"
+
+#. aDQVK
+#: sw/uiconfig/swriter/ui/mailmerge.ui:700
+msgctxt "mailmerge|swriter"
+msgid "%PRODUCTNAME Writer"
+msgstr "%PRODUCTNAME 문서"
