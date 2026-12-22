@@ -1483,7 +1483,7 @@ msgstr "직선"
 
 msgctxt "tp_ChartType-mobile|linetype"
 msgid "Smooth"
-msgstr "부드럽게"
+msgstr "곡선"
 
 msgctxt "tp_ChartType-mobile|linetype"
 msgid "Stepped"
@@ -1515,7 +1515,7 @@ msgstr "선 개수(_N)"
 
 msgctxt "tp_ChartType-mobile|extended_tip|nolines"
 msgid "Set the number of lines for the Column and Line chart type."
-msgstr "열 및 선 차트 유형에서 선의 개수를 설정합니다."
+msgstr "세로 막대와 선 차트 유형에서 선의 개수를 설정합니다."
 
 msgctxt "tp_ChartType-mobile|compositesizeft"
 msgid "_Size of composite wedge"
@@ -1621,3 +1621,9 @@ msgstr "선 유형(_T):"
 msgctxt "tp_DataLabel|PB_NUMBERFORMAT"
 msgid "Number _format..."
 msgstr "숫자 서식(_F)..."
+
+#. bBgDJ
+#: chart2/uiconfig/ui/tp_ChartType.ui:438
+msgctxt "tp_ChartType|extended_tip|nolines"
+msgid "Set the number of lines for the Column and Line chart type."
+msgstr "세로 막대와 선 차트 유형에서 선의 개수를 설정합니다."

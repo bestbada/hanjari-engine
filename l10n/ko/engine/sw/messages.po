@@ -1456,7 +1456,7 @@ msgstr "루비 텍스트"
 #: sw/inc/inspectorproperties.hrc:265
 msgctxt "RID_ATTRIBUTE_NAMES_MAP"
 msgid "Snap to Grid"
-msgstr "눈금에 맞춤"
+msgstr "격자에 맞춤"
 
 #. oDk6s
 #: sw/inc/inspectorproperties.hrc:266
@@ -14923,3 +14923,9 @@ msgstr "개요 접기 단추 표시(_S)"
 msgctxt "wrappage|through"
 msgid "Thro_ugh"
 msgstr "관통(_U)"
+
+#. hYcCM
+#: sw/uiconfig/swriter/ui/formattablepage.ui:394
+msgctxt "formattablepage|left"
+msgid "_Left"
+msgstr "왼쪽(_L)"

@@ -9281,13 +9281,13 @@ msgstr "양쪽 맞춤 단락이 단어 하나로 끝나면 그 단어를 줄 너
 #: cui/uiconfig/ui/paragalignpage.ui:218
 msgctxt "paragalignpage|checkCB_SNAP"
 msgid "_Snap to text grid (if active)"
-msgstr "텍스트 격자선에 붙이기(활성 시)(_S)"
+msgstr "텍스트 격자에 맞춤(활성 시)(_S)"
 
 #. eJ2zq
 #: cui/uiconfig/ui/paragalignpage.ui:227
 msgctxt "paragalignpage| extended_tip|checkCB_SNAP"
 msgid "Aligns the paragraph to a text grid."
-msgstr "단락을 텍스트 눈금에 맞춥니다."
+msgstr "단락을 텍스트 격자에 맞춥니다."
 
 #. fgUGJ
 #: cui/uiconfig/ui/paragalignpage.ui:244
@@ -11840,3 +11840,9 @@ msgstr "사용자 이름"
 msgctxt "storedwebconnectiondialog|removeall"
 msgid "Remove _All"
 msgstr "모두 제거(_A)"
+
+#. 9fdqy
+#: cui/uiconfig/ui/paraindentspacing.ui:408
+msgctxt "paraindentspacing|labelFT_LINEDIST"
+msgid "of"
+msgstr "값"
