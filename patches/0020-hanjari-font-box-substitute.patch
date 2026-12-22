@@ -1,0 +1,47 @@
+diff --git a/browser/src/control/Toolbar.js b/browser/src/control/Toolbar.js
+index b0c0fc4..7c3b917 100644
+--- a/browser/src/control/Toolbar.js
++++ b/browser/src/control/Toolbar.js
+@@ -41,12 +41,41 @@ window.L.Map.include({
+ 		return this['stateChangeHandler'].getItemValue('.uno:CharFontName');
+ 	},
+ 
++	// 한자리: android/lib/fonts.conf의 한글 글꼴 짝과 같게 둔다
++	_hanjariFontSubstitutes: {
++		'Nanum Gothic': 'NanumGothic',
++		'나눔고딕': 'NanumGothic',
++		'맑은 고딕': 'NanumGothic',
++		'Malgun Gothic': 'NanumGothic',
++		'굴림': 'NanumGothic',
++		'Gulim': 'NanumGothic',
++		'돋움': 'NanumGothic',
++		'Dotum': 'NanumGothic',
++		'함초롬돋움': 'NanumGothic',
++		'HCR Dotum': 'NanumGothic',
++		'Nanum Myeongjo': 'NanumMyeongjo',
++		'나눔명조': 'NanumMyeongjo',
++		'바탕': 'NanumMyeongjo',
++		'Batang': 'NanumMyeongjo',
++		'궁서': 'NanumMyeongjo',
++		'Gungsuh': 'NanumMyeongjo',
++		'함초롬바탕': 'NanumMyeongjo',
++		'HCR Batang': 'NanumMyeongjo',
++		'휴먼명조': 'NanumMyeongjo',
++		'본고딕': 'Noto Sans KR',
++		'Source Han Sans KR': 'Noto Sans KR',
++		'Pretendard': 'Noto Sans KR',
++	},
++
+ 	// The server font list holds the fonts that are available. Text in any other font is drawn
+ 	// with a substitute, so the font name boxes show that font with a warning background.
+ 	_updateMissingFontMark: function(fontName) {
+ 		const fonts = this.getToolbarCommandValues('.uno:CharFontName');
++		// 한자리: fonts.conf가 이어 주는 글꼴이 있으면 표시하지 않는다. 목록에는 그 글꼴이
++		// 한글 이름(나눔고딕)으로 올 수도 있어서 양쪽 이름을 모두 짝으로 바꿔 견준다.
++		const target = (name) => this._hanjariFontSubstitutes[name] || name;
+ 		const isMissing = !!fontName && typeof fonts === 'object' &&
+-			!Object.prototype.hasOwnProperty.call(fonts, fontName);
++			!Object.keys(fonts).some((name) => target(name) === target(fontName));
+ 		document.body.classList.toggle('current-font-missing', isMissing);
+ 		document.querySelectorAll('.ui-combobox#fontnamecombobox')
+ 			.forEach((box) => this.markFontNameBox(box));

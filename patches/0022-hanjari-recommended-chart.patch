@@ -1,0 +1,203 @@
+diff --git a/browser/Makefile.am b/browser/Makefile.am
+index 3fa4c3c..f2315ab 100644
+--- a/browser/Makefile.am
++++ b/browser/Makefile.am
+@@ -1096,6 +1096,7 @@ COOL_JS_LST =\
+ 	src/control/Notebookbar.ImpressFormTab.ts \
+ 	src/control/Notebookbar.ImpressTableDesignTab.ts \
+ 	src/control/Notebookbar.ImpressTransitionTab.ts \
++	src/control/RecommendedChart.ts \
+ 	src/control/Sidebar.FromNotebookbarPanel.ts \
+ 	src/control/Control.CleanupSidebar.ts \
+ 	src/control/Control.NavigatorPanel.ts \
+@@ -2137,6 +2138,7 @@ pot:
+ 		src/control/Notebookbar.ImpressFormTab.ts \
+ 		src/control/Notebookbar.ImpressTableDesignTab.ts \
+ 		src/control/Notebookbar.ImpressTransitionTab.ts \
++		src/control/RecommendedChart.ts \
+ 		src/control/Notebookbar.TableDesignTabBase.ts \
+ 		src/control/Notebookbar.WriterReferencesTab.ts \
+ 		src/control/Notebookbar.WriterTableTab.ts \
+diff --git a/browser/src/control/Control.NotebookbarCalc.js b/browser/src/control/Control.NotebookbarCalc.js
+index 6513c00..6331ede 100644
+--- a/browser/src/control/Control.NotebookbarCalc.js
++++ b/browser/src/control/Control.NotebookbarCalc.js
+@@ -1929,6 +1929,14 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
+ 						'command': '.uno:InsertObjectChart',
+ 						'accessibility': { focusBack: true,	combination: 'IC', de: null }
+ 					},
++					{
++						'id': 'insert-recommended-chart',
++						'type': 'bigcustomtoolitem',
++						'text': _('Recommended Charts'),
++						'command': 'hanjari-recommended-chart',
++						'icon': 'lc_diagramtype.svg',
++						'accessibility': { focusBack: true,	combination: 'RC', de: null }
++					},
+ 					{
+ 						'id': 'insert-insert-sparkline',
+ 						'type': 'bigtoolitem',
+diff --git a/browser/src/control/RecommendedChart.ts b/browser/src/control/RecommendedChart.ts
+new file mode 100644
+index 0000000..05ecd17
+--- /dev/null
++++ b/browser/src/control/RecommendedChart.ts
+@@ -0,0 +1,143 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * SPDX-License-Identifier: MPL-2.0
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++/*
++ * 한자리: 추천 차트. 고른 표의 모양으로 차트 종류를 권하고, 고르면 엔진의 차트 창에서
++ * 그 종류를 골라 마침까지 눌러 준다. 창에서 종류를 못 찾으면 창을 열어 둔 채 멈추므로
++ * 사용자가 이어서 고를 수 있다.
++ */
++class RecommendedChart {
++	/** 삽입 탭 단추: 고른 표를 읽고 권하는 종류를 메뉴로 보여 준다. */
++	public static open(): void {
++		if (!app.map.isEditMode()) return;
++		// 셀 하나만 골랐으면 차트 창처럼 둘레의 표 전체를 쓴다
++		const area = app.map._docLayer._cellSelectionArea;
++		const cursor = app.calc.cellCursor.rectangle;
++		if (!area || (cursor && area.equals(cursor.toArray())))
++			app.map.sendUnoCommand('.uno:SelectData');
++
++		const show = (e?: any) => {
++			clearTimeout(timer);
++			app.map.off('textselectioncontent', show);
++			app.map.off('complexselection', show);
++			const types = RecommendedChart.recommend((e && e.html) || '');
++			if (!types.length) {
++				app.map.uiManager.showSnackbar(_('Select data with numbers first'));
++				return;
++			}
++			const names: { [type: string]: string } = {
++				column: _('Column chart'),
++				bar: _('Bar chart'),
++				pointline: _('Line chart'),
++				pie: _('Pie chart'),
++				area: _('Area chart'),
++				xy: _('Scatter chart'),
++			};
++			// 창이 좁아 묶음이 접혔으면 단추가 곧 숨으므로 묶음 아래에 연다
++			const button = document.getElementById('insert-recommended-chart');
++			JSDialog.OpenDropdown(
++				'recommended-chart',
++				button.closest('#insert-illustrations-content') ? button : (
++					document.getElementById('insert-illustrations')
++				),
++				types.map((type) => ({
++					id: 'recommended-chart-' + type,
++					type: 'comboboxentry',
++					text: names[type],
++					img: 'lc_chart2restype' + type + '_16.svg',
++				})),
++				(objectType: string, eventType: string, object: any, data: any) => {
++					if (eventType === 'selected')
++						RecommendedChart.insert(types[parseInt(data)]);
++					return false;
++				},
++			);
++		};
++		const timer = setTimeout(show, 5000);
++		app.map.on('textselectioncontent', show);
++		app.map.on('complexselection', show);
++		app.socket.sendMessage('gettextselection mimetype=text/html');
++	}
++
++	/** 표의 모양에 맞는 종류를 먼저 권할 것부터 준다. 숫자가 없으면 빈 배열이다. */
++	private static recommend(html: string): string[] {
++		const rows = Array.from(
++			new DOMParser().parseFromString(html, 'text/html').querySelectorAll('tr'),
++		).map((tr) => Array.from(tr.querySelectorAll('td')));
++		// 날짜도 sdval이 있으므로 표시 형식에서 따옴표와 대괄호를 뺀 뒤 y, m, d를 찾는다
++		const isDate = (td: Element) =>
++			td.hasAttribute('sdval') &&
++			/[ymd]/i.test(
++				(td.getAttribute('sdnum') || '')
++					.replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')
++					.replace(/standard/i, ''),
++			);
++		const isNumber = (td: Element) => td.hasAttribute('sdval') && !isDate(td);
++
++		if (!rows.some((row) => row.some(isNumber))) return [];
++		// 첫 줄에 숫자가 없으면 제목 줄이다
++		const body = rows[0].some(isNumber) ? rows : rows.slice(1);
++		const first = body.map((row) => row[0]).filter((td) => !!td);
++		const series = body[0].filter(isNumber).length;
++
++		if (first.some(isDate)) return ['pointline', 'column', 'area'];
++		if (first.every(isNumber))
++			return series === 2 ?
++					['xy', 'pointline', 'column']
++				:	['column', 'pointline', 'bar'];
++		const isShare =
++			series === 1 &&
++			body.length >= 2 &&
++			body.length <= 8 &&
++			!body.some((row) => row.some((td) => +td.getAttribute('sdval') < 0));
++		return isShare ? ['column', 'pie', 'bar'] : ['column', 'bar', 'pointline'];
++	}
++
++	private static insert(type: string): void {
++		const onDialog = (e: any) => {
++			if (e.data.dialogid !== 'CHART2_HID_SCH_WIZARD_ROADMAP') return;
++			stop();
++			const list = RecommendedChart.find(e.data, 'charttype');
++			// 이름은 언어마다, 순서는 판마다 달라서 그림 파일 이름으로 찾는다
++			const row = ((list && list.entries) || []).findIndex((entry: any) =>
++				JSON.stringify(entry).includes('/type' + type + '_16.'),
++			);
++			if (row < 0) return;
++			const send = (id: string, cmd: string, data: string, widget: string) =>
++				app.socket.sendMessage(
++					'dialogevent ' +
++						e.data.id +
++						' ' +
++						JSON.stringify({ id, cmd, data, type: widget }),
++				);
++			send('charttype', 'select', String(row), 'treeview');
++			// 꺾은선의 첫 모양은 점만 찍으므로 둘째(점과 선)를 고른다
++			if (type === 'pointline')
++				send('subtype_iconview', 'select', '1', 'iconview');
++			send('finish', 'click', '', 'pushbutton');
++		};
++		const stop = () => {
++			clearTimeout(timer);
++			app.map.off('jsdialog', onDialog);
++		};
++		// 창이 안 열렸으면 나중에 사용자가 직접 연 창을 건드리지 않게 그만 기다린다
++		const timer = setTimeout(stop, 10000);
++		app.map.on('jsdialog', onDialog);
++		app.map.sendUnoCommand('.uno:InsertObjectChart');
++	}
++
++	private static find(widget: any, id: string): any {
++		if (widget.id === id) return widget;
++		for (const child of widget.children || []) {
++			const found = RecommendedChart.find(child, id);
++			if (found) return found;
++		}
++		return null;
++	}
++}
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+index 78f343d..25f2389 100644
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -943,6 +943,10 @@ class Dispatcher {
+ 				section.openContextMenuForCurrentSelection();
+ 		};
+ 
++		this.actionsMap['hanjari-recommended-chart'] = function () {
++			RecommendedChart.open();
++		};
++
+ 		// Save the cell edit. On a small screen the edit is saved with an Enter key
+ 		// press, so the cell cursor also moves on to the next cell.
+ 		this.actionsMap['acceptformula'] = function () {

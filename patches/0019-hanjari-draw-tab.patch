@@ -1,0 +1,750 @@
+diff --git a/browser/Makefile.am b/browser/Makefile.am
+index dc36445..3c77a17 100644
+--- a/browser/Makefile.am
++++ b/browser/Makefile.am
+@@ -550,6 +550,7 @@ COOL_JS_LST =\
+ 	src/app/ClassicInteraction.ts \
+ 	src/app/TableContext.ts \
+ 	src/app/CreateContext.ts \
++	src/app/HanjariPenMode.ts \
+ 	src/app/InteractionModeBar.tsx \
+ 	src/app/DragSelect.ts \
+ 	src/app/HandleTravel.ts \
+@@ -1054,6 +1055,7 @@ COOL_JS_LST =\
+ 	src/control/Notebookbar.WriterTableTab.ts \
+ 	src/control/Notebookbar.TableDesignTabBase.ts \
+ 	src/control/Notebookbar.WriterTableDesignTab.ts \
++	src/control/Notebookbar.HanjariDrawTab.ts \
+ 	src/control/NotebookbarLayoutSection.tsx \
+ 	src/control/Control.Notebookbar.js \
+ 	src/control/Control.NotebookbarWriter.js \
+@@ -2139,6 +2141,7 @@ pot:
+ 		src/control/Notebookbar.WriterReferencesTab.ts \
+ 		src/control/Notebookbar.WriterTableTab.ts \
+ 		src/control/Notebookbar.WriterTableDesignTab.ts \
++		src/control/Notebookbar.HanjariDrawTab.ts \
+ 		src/control/Sidebar.FromNotebookbarPanel.ts \
+ 		src/control/Control.Notebookbar.js \
+ 		src/control/Control.NotebookbarBase.ts \
+diff --git a/browser/images/dark/lc_hanjarieraser.svg b/browser/images/dark/lc_hanjarieraser.svg
+new file mode 100644
+index 0000000..8d7525c
+--- /dev/null
++++ b/browser/images/dark/lc_hanjarieraser.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m2 19v1h7.3359375c-.1090838-.322737-.1233304-.670405-.0410156-1z" fill="#1e8bcd"/><g fill="#ed3d3b"><path d="m16.518661 20.388672 4.995399-4.642082-3.51406-3.74659-5.090273 4.561871z" fill="#ff9198"/><path d="m13.579208 23c.189562 0 .378184-.07172.523438-.216797l2.416015-2.394531-3.620653-3.844379-2.453125 2.363281c-.290506.290127-.290506.756747 0 1.046875l2.608935 2.828754c.145254.145064.335828.216797.52539.216797z" fill="#ff9198"/><path d="m17.982422 13.048828-4.052734 3.529297 2.599609 2.755859 3.972656-3.597656z" fill="#d42314"/></g><path d="m9.5996094 5-6.5996094 13h1.3554688c.145104 0 .2745929-.03999.3867187-.119141.1121258-.08574.1933287-.184749.2460937-.296875l1.7695313-3.583984h5.2597655l.398438 1.634766 1.384765-1.378907-2.43164-9.255859zm.6914066 1.6328125c.03298.2374429.0698.4608146.109375.671875.04617.2044647.08616.3866266.11914.5449219l1.253907 5.1503906h-4.523438l2.5371094-5.140625c.072552-.1582953.1505838-.3436271.2363286-.5546875.08574-.2110604.175239-.4344321.267578-.671875z" fill="#fafafa" transform="translate(1 -1)"/></svg>
+\ No newline at end of file
+diff --git a/browser/images/dark/lc_hanjarihighlighter.svg b/browser/images/dark/lc_hanjarihighlighter.svg
+new file mode 100644
+index 0000000..b47115a
+--- /dev/null
++++ b/browser/images/dark/lc_hanjarihighlighter.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m2 1c-.554 0-1 .446-1 1v10c0 .554.446 1 1 1h8.378906l1.083985-1.082031c-.274466-.035804-.527511-.096366-.734375-.210938-.29584-.171032-.559891-.406569-.791016-.707031l-.0683594.603516c-.018488.171032-.1185482.255859-.2988281.255859h-.7910156v-9.859375h1.2207031v4.0429688c.27735-.3281975.593287-.5878215.949219-.7773438.355932-.1941448.766265-.2910156 1.228515-.2910156.392912 0 .746218.0759733 1.060547.2285156.31433.1525423.582808.3716084.804688.6582031.22188.2865948.390296.635473.505859 1.046875.120185.4067797.179688.8689992.179688 1.3867188 0 .1344608-.017373.2563488-.025391.3847656l1.222656-1.2207031c.155441-.1558722.357966-.2561053.576172-.2851563.032665-.2084602.130426-.4012479.279297-.5507812l.21875-.21875v-4.4042969c0-.554-.446-1-1-1zm2.5507812 3.9609375c.3790447 0 .715879.0626926 1.0117188.1875.2958397.1201849.5434202.2930289.7421875.5195313.1987673.2265021.3494769.4962171.4511719.8105468.1063174.3143298.1582031.6632078.1582031 1.046875v4.3339844h-.5410156c-.1201849 0-.2126288-.017709-.2773438-.054687-.0647146-.03698-.1077466-.112953-.1308593-.228516l-.1523438-.63086c-.1756548.161789-.350452.306117-.5214844.435547-.1664098.124808-.3404908.232486-.5253906.320313s-.3850214.151757-.5976562.193359c-.2126348.046227-.4449814.06836-.6992188.06836-.2634822 0-.5110627-.034178-.7421875-.103516-.2265023-.07396-.4278608-.184111-.6035156-.332031-.1710324-.152543-.3065082-.340621-.4082031-.5625-.0970725-.226503-.1464844-.491791-.1464844-.796875 0-.268105.0715463-.5245391.2148437-.7695315.1479198-.2496147.3866465-.4718708.7148438-.6660156.3281972-.1941448.7562386-.3505183 1.2832031-.4707031.5269646-.1248074 1.174072-.1963538 1.9414062-.2148438v-.5214844c.0000002-.5269646-.1133414-.9220646-.3398437-1.1855468-.2218797-.2681048-.5486234-.4023438-.9785156-.4023438-.2865948 0-.5297483.0373683-.7285157.1113281-.1941448.07396-.362562.1543601-.5058593.2421875-.1432974.0878274-.2686826.1701807-.375.2441406-.101695.0739601-.2042295.1113282-.3105469.1113282-.0832049 0-.1547512-.0208974-.2148438-.0625-.0600923-.0416024-.1095044-.0954413-.1464843-.1601563l-.2207031-.3886719c.3744221-.3605547.775186-.6290326 1.2050781-.8046874.4345146-.1802774.9163948-.2695313 1.4433593-.2695313zm7.2167968.9765625c-.374423 0-.70364.0880171-.990234.2636719-.281973.1756548-.541597.4264252-.777344.75v3.2714841c.212635.291217.446935.497003.701172.617188.254238.115563.532807.173828.83789.173828.624038 0 1.102727-.223493 1.435547-.671875.33282-.4483832.5-1.1163874.5-2.0039064 0-.8228042-.149472-1.4281165-.445312-1.8164062-.295839-.3882896-.716264-.5839844-1.261719-.5839844zm-6.0449218 2.8710938c-.5408319.0231123-1.0018146.0693344-1.3808593.1386718-.3790446.064715-.6893177.1527322-.9296875.2636719-.2357473.1109402-.4054014.2419892-.5117188.3945313-.1063174.14792-.1601562.3150997-.1601562.5000002 0 .175654.0285143.327602.0839844.457031.0600925.124808.1373028.229295.234375.3125.0970724.078583.2136038.138084.3476562.179688.1340521.036978.2771452.05664.4296875.05664.2033898 0 .3914676-.020893.5625-.0625.1710323-.041607.3318326-.099872.484375-.173828.1525423-.078583.295635-.172264.4296875-.283203.1386748-.115563.2761038-.244139.4101562-.382813z" fill="#fb983b"/><g fill="#fafafa" transform="matrix(1.1539234 0 0 1.1539234 -4.693158 -8.844162)"><path d="m13.280817 19.81098-.329645.323786-1.951172 3.233878 1 .631356 3.806641-1.011719.310113-.34527z"/><path d="m20.023438 5.0019531c-.218741 0-.435904.0845454-.603516.2519531l-7.931641 7.9257818 3.285157 3.289062 7.974609-7.890625c.335222-.3347843.335222-.8741989 0-1.2089844l-2.117188-2.1152344c-.167612-.1673927-.388681-.2519531-.607421-.2519531zm.001953 1 1.972656 1.9707031-7.21875 7.1445318-1.935547-1.9375z" stroke-width="1.153923" transform="matrix(.86660865 0 0 .86660865 4.067131 7.664427)"/></g></svg>
+\ No newline at end of file
+diff --git a/browser/images/lc_hanjarieraser.svg b/browser/images/lc_hanjarieraser.svg
+new file mode 100644
+index 0000000..275c117
+--- /dev/null
++++ b/browser/images/lc_hanjarieraser.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="m14.613281 7-7.613281 15h1.5644531c.1674277 0 .3159366-.04539.4453125-.136719.129376-.09893.2242735-.21242.2851563-.341797l1.7363281-3.521484h6.525391l.146484.599609 1.583984-1.580078-2.628906-10.019531zm.800781 1.8828125c.03805.2739726.07934.5338125.125.7773437.05327.2359212.09867.4443048.136719.6269528l1.392578 5.712891h-5.050781l2.8125-5.701172c.08371-.182648.176456-.3951403.275391-.6386718.09893-.2435312.202049-.5033711.308593-.7773437z" fill="#3a3a38"/><g fill="#d42314" transform="matrix(1.1653014 0 0 1.1661584 2.181684 1.178357)"><path d="m16.518661 20.388672 4.777842-4.936064-3.634029-3.606159-4.872716 4.855853z" fill="#d42314"/><path d="m13.579208 23c.189562 0 .378184-.07172.523438-.216797l2.416015-2.394531-3.740622-3.703948-2.453125 2.363281c-.290506.290127-.290506.756747 0 1.046875l2.728904 2.688323c.145254.145064.335828.216797.52539.216797z" fill="#d42314"/><path d="m17.663302 13.161096-3.550021 3.538123 2.396485 2.367187 3.471896-3.604529z" fill="#ff9198"/></g><path d="m5 24v1h2.3066406 5.9238284c-.187466-.303224-.285156-.651352-.285157-1h-6.6074214z" fill="#3a3a38"/></svg>
+\ No newline at end of file
+diff --git a/browser/images/lc_hanjarihighlighter.svg b/browser/images/lc_hanjarihighlighter.svg
+new file mode 100644
+index 0000000..7633cbe
+--- /dev/null
++++ b/browser/images/lc_hanjarihighlighter.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="m4.1818182 2.9999999c-.6547273 0-1.1818182.5203333-1.1818182 1.1666667v11.6666674c0 .646333.5270909 1.166666 1.1818182 1.166666h9.9023438l6.555398-6.464518 1.269531-1.2304689v-5.1383465c0-.6463334-.527091-1.1666667-1.181818-1.1666667z" fill="#fb983b"/><g fill="#3a3a38" transform="translate(0 .153)"><path d="m15.47405 17.360557-1.540456 1.435895-2.660867 4.353589 1.363728.849959 5.191221-1.362021 1.51382-1.464818z"/><path d="m25.482422 7.9980469c-.258511 0-.514804.0957069-.712891.2910156l-8.283203 8.2480465 3.882813 3.837891 8.333984-8.207031c.396171-.390582.396171-1.01762 0-1.408203l-2.503906-2.4707035c-.198087-.1952916-.458286-.2910156-.716797-.2910156zm0 .9941406c.012913 0 .013924.0022566.017578.0058594l2.5 2.4648441-7.628906 7.513671-2.472656-2.441406 7.572265-7.5410154-.001953.0039063c.008288-.0081715.000715-.0058594.013672-.0058594z" transform="translate(0 -.153)"/></g><g fill="#fafafa" transform="matrix(.4275574 0 0 .4275574 6.361796 8.824426)"><path d="m9.1757813 17q-.5078125 0-.78125-.15625-.2734375-.15625-.3710938-.644531l-.4296875-1.777344q-.7421875.683594-1.4648438 1.230469-.703125.527343-1.484375.898437-.7812499.371094-1.6796874.546875-.8984375.195313-1.9726563.195313-1.11328125 0-2.0898437-.292969-.9570313-.3125-1.6992188-.9375-.7226563-.644531-1.1523438-1.582031-.4101562-.957031-.4101562-2.246094 0-1.132812.6054687-2.167969.625-1.0546872 2.0117188-1.8749997 1.38671875-.8203126 3.6132812-1.3281251 2.2265625-.5273437 5.46875-.6054687v-1.4648438q0-2.2265624-.9570312-3.3398437-.9375-1.1328125-2.7539062-1.1328125-1.2109375 0-2.0507813.3125-.8203125.3125-1.42578125.6835937-.60546875.3710938-1.0546875.6835938-.42968745.3125-.87890625.3125-.3515625 0-.6054688-.1757812-.2539062-.1757813-.4101562-.4492188l-.625-1.09375q1.5820313-1.5234375 3.3984375-2.265625 1.8359375-.7617188 4.0625-.7617188 1.6015625 0 2.8515625.5273438 1.25.5078125 2.0898438 1.46484375.8398437.95703125 1.2695312 2.28515625.449219 1.328125.449219 2.9492187v12.2070313zm-7.1484375-2.109375q.859375 0 1.5820312-.175781.7226562-.175781 1.3671875-.488281.6445312-.332032 1.2109375-.800782.5859375-.488281 1.1523437-1.074218v-3.945313q-2.2851562.0976563-3.8867187.390625-1.6015625.2734375-2.6171875.7421875-.99609375.4687505-1.4453125 1.1132815-.4492187.625-.4492187 1.40625 0 .742187.23437495 1.289062.25390625.527344.6640625.878907.41015625.332031.9765625.507812.56640625.15625 1.21093755.15625z"/><path d="m12.529297 4v11.875h.953125c.213298-.040553.337108-.102609.359375-.308594l.083984-.726562c.278358.361865.594874.645577.951172.851562.115852.064164.255131.10091.388672.144532l1.037109-1.023438c-.143205.024133-.290339.042969-.449218.042969-.367433 0-.703572-.069806-1.009766-.208985-.306193-.144745-.587661-.391456-.84375-.742187v-3.9414064c.283925-.3897007.595951-.6907919.935547-.9023437.345164-.2115519.74242-.3164063 1.193359-.3164063.656924 0 1.163234.233531 1.519532.7011719s.535156 1.1965465.535156 2.1874995c0 .583496-.066101 1.079967-.185547 1.50586l1.691406-1.666016c-.00839-.577256-.075133-1.100903-.210937-1.5605466-.139179-.4954767-.342152-.9165553-.609375-1.2617188-.267224-.3451635-.590184-.6092526-.96875-.7929687-.378567-.1837161-.804136-.2753907-1.277344-.2753907-.556715.0000001-1.049845.1177421-1.478516.3515626-.428671.2282533-.810502.5402789-1.144531.9355468v-4.8691406z" stroke-width=".427557" transform="matrix(2.3388672 0 0 2.3388672 -14.879395 -20.639161)"/></g></svg>
+\ No newline at end of file
+diff --git a/browser/mocha_tests/sources.ts b/browser/mocha_tests/sources.ts
+index c823c5d..069b1a4 100644
+--- a/browser/mocha_tests/sources.ts
++++ b/browser/mocha_tests/sources.ts
+@@ -67,6 +67,7 @@
+ /// <reference path="../src/app/ClassicInteraction.ts" />
+ /// <reference path="../src/app/TableContext.ts" />
+ /// <reference path="../src/app/CreateContext.ts" />
++/// <reference path="../src/app/HanjariPenMode.ts" />
+ /// <reference path="../src/app/InteractionModeBar.tsx" />
+ /// <reference path="../src/app/DragSelect.ts" />
+ /// <reference path="../src/app/HandleTravel.ts" />
+@@ -462,6 +463,7 @@
+ /// <reference path="../src/control/Control.SidebarBase.ts" />
+ /// <reference path="../src/control/Control.Sidebar.ts" />
+ /// <reference path="../src/control/Notebookbar.CalcTableTab.ts" />
++/// <reference path="../src/control/Notebookbar.HanjariDrawTab.ts" />
+ /// <reference path="../src/control/Notebookbar.ImpressAnimationTab.ts" />
+ /// <reference path="../src/control/Notebookbar.ImpressTableDesignTab.ts" />
+ /// <reference path="../src/control/Notebookbar.ImpressTransitionTab.ts" />
+diff --git a/browser/src/app/HanjariPenMode.ts b/browser/src/app/HanjariPenMode.ts
+new file mode 100644
+index 0000000..22c17b7
+--- /dev/null
++++ b/browser/src/app/HanjariPenMode.ts
+@@ -0,0 +1,372 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++/*
++	한자리: 그리기 탭의 펜, 형광펜, 지우개. 상류의 상호작용 모드 틀에 얹는다.
++	한 손가락(또는 마우스)으로 그리고 두 손가락으로 화면을 옮긴다.
++	획은 손을 떼면 엔진의 자유 곡선 도형 하나가 된다. 엔진이 새 도형을 골랐다고 알린 뒤에만
++	색과 굵기를 보내므로, 만들기가 실패해도 다른 개체의 모양이 바뀌지 않는다.
++*/
++
++type HanjariPenTool = 'pen' | 'highlighter' | 'eraser';
++
++/// 그린 획 하나. 자리는 문서의 twip이다. id는 엔진이 만든 뒤에 안다.
++interface HanjariStroke {
++	points: cool.Point[];
++	tool: HanjariPenTool;
++	part: number;
++	id?: number;
++}
++
++class HanjariPenMode extends ClassicCreateContext {
++	/// 색, 굵기(twip), 투명도(%)
++	private static readonly looks = {
++		pen: { color: 0x000000, width: 30, transparency: 0 },
++		highlighter: { color: 0xffe000, width: 240, transparency: 50 },
++	};
++
++	/// 지우개가 획에 닿았다고 보는 거리(CSS 픽셀)
++	private static readonly eraserReach: number = 10;
++
++	/// 이 문서를 연 뒤 그린 획. 지우개는 여기 있는 것만 지운다.
++	private static strokes: HanjariStroke[] = [];
++	/// 엔진에 넣을 차례를 기다리는 획. 엔진이 그려 줄 때까지 화면에 우리가 그린다.
++	private static pending: HanjariStroke[] = [];
++	/// 엔진에 할 일은 하나씩 차례로 한다.
++	private static work: Promise<void> = Promise.resolve();
++
++	private tool: HanjariPenTool;
++	private stroke: HanjariStroke | null = null;
++	private erasing: boolean = false;
++	private fingers: number[] | null = null;
++
++	constructor(tool: HanjariPenTool) {
++		super('Freeline_Unfilled');
++		this.tool = tool;
++	}
++
++	public static enter(tool: HanjariPenTool): void {
++		if (!app.map.isEditMode()) return;
++		Interaction.enterMode(new HanjariPenMode(tool));
++	}
++
++	/// 펜이 켜져 있거나 획을 아직 엔진에 넣는 중인지
++	public static busy(): boolean {
++		return (
++			Interaction.modeOn() instanceof HanjariPenMode ||
++			HanjariPenMode.pending.length > 0
++		);
++	}
++
++	public pointer(): string {
++		return 'crosshair';
++	}
++
++	step(): InteractionModeStep {
++		return {
++			text:
++				this.tool === 'eraser' ?
++					_('Touch a stroke to erase it. Move the view with two fingers.')
++				:	_('Draw with one finger. Move the view with two fingers.'),
++			canFinish: true,
++		};
++	}
++
++	/// 길게 누르기 메뉴가 획 중간에 뜨지 않게 한다.
++	takesTheRightButton(): boolean {
++		return true;
++	}
++
++	mouseDown(at: cool.Point, _modifier: number): void {
++		if (this.tool === 'eraser') {
++			this.erasing = true;
++			this.eraseAt(at);
++			return;
++		}
++		this.stroke = {
++			points: [at],
++			tool: this.tool,
++			part: app.map._docLayer._selectedPart,
++		};
++	}
++
++	mouseAt(at: cool.Point, _modifier: number, pressed: boolean): void {
++		if (!pressed) return;
++		if (this.erasing) this.eraseAt(at);
++		if (!this.stroke) return;
++		const points = this.stroke.points;
++		const step = at.subtract(points[points.length - 1]).length();
++		if (step >= ClassicCreateContext.twips(1.5)) points.push(at);
++	}
++
++	mouseUp(_at: cool.Point, _modifier: number, _dragged: boolean): void {
++		this.erasing = false;
++		const stroke = this.stroke;
++		this.stroke = null;
++		if (!stroke) return;
++		// 톡 찍은 점은 아주 짧은 선으로 넣는다
++		if (stroke.points.length === 1)
++			stroke.points.push(
++				stroke.points[0].add(
++					new cool.Point(ClassicCreateContext.twips(5), 0),
++				),
++			);
++		HanjariPenMode.pending.push(stroke);
++		HanjariPenMode.next(() => HanjariPenMode.putIn(stroke));
++	}
++
++	/// 둘째 손가락이 닿으면 그리던 획을 버린다. 펜은 켜진 채로 둔다.
++	dragCancelled(): void {
++		this.stroke = null;
++		this.erasing = false;
++	}
++
++	mouseLeft(): void {
++		// 그리던 획은 그대로 둔다
++	}
++
++	ended(): void {
++		super.ended();
++		this.dragCancelled();
++	}
++
++	stillDraws(): boolean {
++		return HanjariPenMode.pending.length > 0;
++	}
++
++	public fingersDown(): void {
++		this.dragCancelled();
++		this.fingers = null;
++	}
++
++	/// 두 손가락의 가운데가 움직인 만큼 화면을 옮긴다.
++	public fingersMove(e: TouchEvent): void {
++		if (e.touches.length !== 2) return;
++		const [one, other] = [e.touches[0], e.touches[1]];
++		const middle = [
++			((one.clientX + other.clientX) / 2) * app.dpiScale,
++			((one.clientY + other.clientY) / 2) * app.dpiScale,
++		];
++		if (this.fingers)
++			app.activeDocument.activeLayout.scroll(
++				this.fingers[0] - middle[0],
++				this.fingers[1] - middle[1],
++				true,
++			);
++		this.fingers = middle;
++	}
++
++	draw(section: CanvasSectionObject): void {
++		const context = section.context;
++		context.save();
++		context.setTransform(1, 0, 0, 1, 0, 0);
++		context.lineJoin = 'round';
++		const part = app.map._docLayer._selectedPart;
++		for (const stroke of HanjariPenMode.pending.concat(this.stroke ?? [])) {
++			if (stroke.part !== part || stroke.tool === 'eraser') continue;
++			const look = HanjariPenMode.looks[stroke.tool];
++			context.strokeStyle = '#' + look.color.toString(16).padStart(6, '0');
++			context.globalAlpha = 1 - look.transparency / 100;
++			context.lineWidth = Math.max(1, look.width * app.twipsToPixels);
++			context.beginPath();
++			for (const point of stroke.points) {
++				const at = new cool.SimplePoint(point.x, point.y);
++				context.lineTo(at.vX, at.vY);
++			}
++			context.stroke();
++		}
++		context.restore();
++	}
++
++	private static next(job: () => Promise<void>): void {
++		HanjariPenMode.work = HanjariPenMode.work.then(job).catch((error) => {
++			window.app.console.error('그리기: ' + error);
++		});
++	}
++
++	/// 엔진의 답으로 조건이 맞을 때까지 기다린다. 시간 안에 맞았는지 답한다.
++	private static async until(
++		met: () => boolean,
++		longest: number,
++	): Promise<boolean> {
++		const end = Date.now() + longest;
++		while (!met()) {
++			if (Date.now() > end) return false;
++			await new Promise((resolve) => setTimeout(resolve, 15));
++		}
++		return true;
++	}
++
++	private static key(code: number): void {
++		app.map._docLayer.postKeyboardEvent('input', 0, code);
++		app.map._docLayer.postKeyboardEvent('up', 0, code);
++	}
++
++	private static mouse(type: string, at: cool.Point): void {
++		app.map._docLayer._postMouseEvent(
++			type,
++			Math.round(at.x),
++			Math.round(at.y),
++			1,
++			app.LOButtons.left,
++			0,
++		);
++	}
++
++	/// 고른 개체를 놓는다. 고른 채로 다음 획을 시작하면 그 개체가 끌려간다.
++	private static async letGo(): Promise<boolean> {
++		const free = () => GraphicSelection.selectedObjectIDs.length === 0;
++		// 도형의 글을 고치던 중이면 Esc가 두 번 필요하다
++		for (let tries = 0; tries < 3 && !free(); ++tries) {
++			HanjariPenMode.key(UNOKey.ESCAPE);
++			await HanjariPenMode.until(free, 1000);
++		}
++		return free();
++	}
++
++	/// 명령은 소켓으로 바로 보낸다. sendUnoCommand는 켜진 모드를 끝낸다.
++	private static send(command: string, type?: string, value?: any): void {
++		app.socket.sendMessage(
++			'uno .uno:' +
++				command +
++				(type ? ' ' + JSON.stringify({ [command]: { type, value } }) : ''),
++		);
++	}
++
++	/// 획 하나를 엔진의 자유 곡선으로 만들고 모양을 준다.
++	private static async putIn(stroke: HanjariStroke): Promise<void> {
++		try {
++			const docLayer = app.map._docLayer;
++			// 그 사이 다른 슬라이드·시트로 갔으면 엉뚱한 곳에 넣지 않는다
++			if (stroke.part !== docLayer._selectedPart) return;
++			if (!(await HanjariPenMode.letGo())) return;
++
++			const points = stroke.points;
++			if (['presentation', 'drawing'].includes(docLayer._docType)) {
++				const path = points.map((point) => ({
++					x: Math.round(point.x),
++					y: Math.round(point.y),
++				}));
++				app.socket.sendMessage(
++					'uno .uno:Freeline_Unfilled ' +
++						JSON.stringify({
++							Path: {
++								type: 'string',
++								value: JSON.stringify({ path: [{ points: path }] }),
++							},
++						}),
++				);
++			} else {
++				HanjariPenMode.send('Freeline_Unfilled');
++				HanjariPenMode.mouse('buttondown', points[0]);
++				for (const point of points.slice(1)) HanjariPenMode.mouse('move', point);
++				HanjariPenMode.mouse('buttonup', points[points.length - 1]);
++			}
++
++			const box = cool.Range2D.fromPoints(points);
++			const made = () => HanjariPenMode.isSelectedAt(box);
++			if (!(await HanjariPenMode.until(made, 3000))) {
++				// 켜져 있을 수 있는 엔진의 그리기 상태를 끈다
++				HanjariPenMode.key(UNOKey.ESCAPE);
++				return;
++			}
++			stroke.id = GraphicSelection.selectedObjectIDs[0];
++
++			const look = HanjariPenMode.looks[stroke.tool as 'pen' | 'highlighter'];
++			// 선 굵기의 단위는 Word가 twip, 나머지가 1/100 mm다
++			const width =
++				docLayer._docType === 'text' ?
++					look.width
++				:	Math.round((look.width * 2540) / 1440);
++			HanjariPenMode.send('XLineColor', 'long', look.color);
++			HanjariPenMode.send('LineWidth', 'long', width);
++			if (look.transparency)
++				HanjariPenMode.send('LineTransparence', 'short', look.transparency);
++			HanjariPenMode.strokes.push(stroke);
++			await HanjariPenMode.letGo();
++		} finally {
++			// shortcut: 엔진이 그 자리를 다시 그린 때를 몰라 잠깐 겹쳐 둔다, 깜박이면 타일 알림을 듣는다
++			setTimeout(() => {
++				HanjariPenMode.pending = HanjariPenMode.pending.filter(
++					(one) => one !== stroke,
++				);
++				InteractionModeSection.follow();
++			}, 400);
++		}
++	}
++
++	/// 고른 것이 그 자리의 선 하나인지. 그리기가 실패해 다른 개체가 골라진 때를 가려낸다.
++	private static isSelectedAt(box: cool.Range2D): boolean {
++		const chosen = GraphicSelection.rectangle;
++		const kind = GraphicSelection.extraInfo?.typeString;
++		const near = 300;
++		return (
++			GraphicSelection.selectedObjectIDs.length === 1 &&
++			!!chosen &&
++			['pathLine', 'polyLine', 'freehandLine', 'line'].includes(kind) &&
++			Math.abs(chosen.x1 - box.minX) < near &&
++			Math.abs(chosen.y1 - box.minY) < near &&
++			Math.abs(chosen.x2 - box.maxX) < near &&
++			Math.abs(chosen.y2 - box.maxY) < near
++		);
++	}
++
++	private eraseAt(at: cool.Point): void {
++		const part = app.map._docLayer._selectedPart;
++		const reach = ClassicCreateContext.twips(HanjariPenMode.eraserReach);
++		for (const stroke of HanjariPenMode.strokes.slice()) {
++			if (stroke.part !== part) continue;
++			const half = HanjariPenMode.looks[stroke.tool as 'pen'].width / 2;
++			const touched = HanjariPenMode.nearestOn(stroke.points, at);
++			if (touched.subtract(at).length() > reach + half) continue;
++			HanjariPenMode.strokes = HanjariPenMode.strokes.filter(
++				(one) => one !== stroke,
++			);
++			HanjariPenMode.next(() => HanjariPenMode.erase(stroke, touched));
++		}
++	}
++
++	/// 꺾은선 위에서 그 자리에 가장 가까운 점
++	public static nearestOn(points: cool.Point[], at: cool.Point): cool.Point {
++		let nearest = points[0];
++		for (let i = 1; i < points.length; ++i) {
++			const from = points[i - 1];
++			const along = points[i].subtract(from);
++			const square = along.x * along.x + along.y * along.y;
++			const to = at.subtract(from);
++			const share =
++				square ? (to.x * along.x + to.y * along.y) / square : 0;
++			const found = from.add(
++				along.multiplyBy(Math.min(1, Math.max(0, share))),
++			);
++			if (found.subtract(at).length() < nearest.subtract(at).length())
++				nearest = found;
++		}
++		return nearest;
++	}
++
++	/// 획 위를 눌러 고른 뒤, 골라진 것이 바로 그 획일 때만 지운다.
++	private static async erase(
++		stroke: HanjariStroke,
++		at: cool.Point,
++	): Promise<void> {
++		if (stroke.part !== app.map._docLayer._selectedPart) return;
++		if (!(await HanjariPenMode.letGo())) return;
++		HanjariPenMode.mouse('buttondown', at);
++		HanjariPenMode.mouse('buttonup', at);
++		const ids = () => GraphicSelection.selectedObjectIDs;
++		await HanjariPenMode.until(() => ids().length > 0, 1000);
++		if (ids().length === 1 && ids()[0] === stroke.id) {
++			HanjariPenMode.key(UNOKey.DELETE);
++			await HanjariPenMode.until(() => ids().length === 0, 1000);
++		} else {
++			// 다른 것이 위에 있거나 획이 옮겨졌다. 지우지 않고 다시 지울 수 있게 돌려놓는다
++			HanjariPenMode.strokes.push(stroke);
++			await HanjariPenMode.letGo();
++		}
++	}
++}
+diff --git a/browser/src/app/InteractionModeBar.tsx b/browser/src/app/InteractionModeBar.tsx
+index 438f3d2..10eb7ce 100644
+--- a/browser/src/app/InteractionModeBar.tsx
++++ b/browser/src/app/InteractionModeBar.tsx
+@@ -25,6 +25,7 @@ class InteractionModeBar {
+     bar: HTMLElement;
+     text: HTMLElement;
+     finish: HTMLButtonElement;
++    cancel: HTMLButtonElement;
+   } | null = null;
+ 
+   /// The step the bar is to show; null while no mode is on.
+@@ -57,6 +58,8 @@ class InteractionModeBar {
+     const parts = (InteractionModeBar.parts ??= InteractionModeBar.make());
+     parts.text.textContent = step.text;
+     parts.finish.hidden = !step.canFinish;
++    // 한자리: 펜으로 그린 획은 이미 문서에 들어가 있어 취소할 것이 없다
++    parts.cancel.hidden = Interaction.modeOn() instanceof HanjariPenMode;
+     if (parts.bar.parentElement !== container) container.appendChild(parts.bar);
+   }
+ 
+@@ -64,6 +67,7 @@ class InteractionModeBar {
+     bar: HTMLElement;
+     text: HTMLElement;
+     finish: HTMLButtonElement;
++    cancel: HTMLButtonElement;
+   } {
+     const text = (
+       <span class="interaction-mode-step" role="status" aria-live="polite" />
+@@ -77,23 +81,22 @@ class InteractionModeBar {
+         {_('Finish')}
+       </button>
+     ) as HTMLButtonElement;
++    const cancel = (
++      <button type="button" class="button" onClick={() => Interaction.leaveMode()}>
++        {_('Cancel')}
++      </button>
++    ) as HTMLButtonElement;
+     const bar = (
+       <div id={InteractionModeBar.id}>
+         {text}
+         {finish}
+-        <button
+-          type="button"
+-          class="button"
+-          onClick={() => Interaction.leaveMode()}
+-        >
+-          {_('Cancel')}
+-        </button>
++        {cancel}
+       </div>
+     ) as HTMLElement;
+     // a press leaves the keyboard focus on the document
+     bar.addEventListener('mousedown', (event: MouseEvent) =>
+       event.preventDefault(),
+     );
+-    return { bar: bar, text: text, finish: finish };
++    return { bar: bar, text: text, finish: finish, cancel: cancel };
+   }
+ }
+diff --git a/browser/src/canvas/sections/InteractionModeSection.ts b/browser/src/canvas/sections/InteractionModeSection.ts
+index 2b3e26e..6d54cb4 100644
+--- a/browser/src/canvas/sections/InteractionModeSection.ts
++++ b/browser/src/canvas/sections/InteractionModeSection.ts
+@@ -245,7 +245,8 @@ class InteractionModeSection extends CanvasSectionObject {
+ 		this.containerObject.requestReDraw();
+ 
+ 		// the view scrolls on by itself while a drag stands near an edge of it, or outside
+-		if (!pressed) return;
++		// 한자리: 펜으로 가장자리에 그릴 때는 화면이 저절로 밀리지 않게 한다
++		if (!pressed || mode instanceof HanjariPenMode) return;
+ 		const onCanvas = point.clone();
+ 		onCanvas.pX += this.myTopLeft[0];
+ 		onCanvas.pY += this.myTopLeft[1];
+@@ -297,11 +298,20 @@ class InteractionModeSection extends CanvasSectionObject {
+ 	onMouseWheel(): void {
+ 		this.stopPropagating();
+ 	}
++	// 한자리: 펜 모드에서는 두 손가락으로 화면을 옮긴다
+ 	onMultiTouchStart(): void {
+ 		this.stopPropagating();
++		const mode = Interaction.modeOn();
++		if (mode instanceof HanjariPenMode) mode.fingersDown();
+ 	}
+-	onMultiTouchMove(): void {
++	onMultiTouchMove(
++		_point: cool.SimplePoint,
++		_distance: number,
++		e: TouchEvent,
++	): void {
+ 		this.stopPropagating();
++		const mode = Interaction.modeOn();
++		if (mode instanceof HanjariPenMode) mode.fingersMove(e);
+ 	}
+ 	onMultiTouchEnd(): void {
+ 		this.stopPropagating();
+diff --git a/browser/src/canvas/sections/ZoomControl.ts b/browser/src/canvas/sections/ZoomControl.ts
+index 6b4e9f3..b046044 100644
+--- a/browser/src/canvas/sections/ZoomControl.ts
++++ b/browser/src/canvas/sections/ZoomControl.ts
+@@ -275,6 +275,8 @@ class ZoomControl extends CanvasSectionObject {
+ 		distance: number,
+ 		e: TouchEvent,
+ 	): void {
++		// 한자리: 펜 모드에서는 두 손가락이 화면만 옮긴다. 조금만 벌어져도 배율이 바뀌기 때문이다
++		if (Interaction.modeOn() instanceof HanjariPenMode) return;
+ 		if (!this.layout) return;
+ 		if (!this.inDocumentArea(point)) return;
+ 
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+index e59972e..dd6566e 100644
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -312,6 +312,12 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 		return [];
+ 	},
+ 
++	// 한자리: 세 앱이 함께 쓰는 그리기 탭
++	getHanjariDrawTab: function() {
++		const tab = JSDialog.HanjariDrawTab;
++		return this.getTabPage(tab.getName(), tab.getContent());
++	},
++
+ 	// Shared filter used by each doc-type notebookbar's getTabs/getTabsJSON
+ 	// to drop the Extensions entries.  The tab strip (getTabs labels) and the
+ 	// True when some extension has anything for the Extensions tab: a sidebar panel to toggle,
+diff --git a/browser/src/control/Control.NotebookbarCalc.js b/browser/src/control/Control.NotebookbarCalc.js
+index 5376f38..82973ed 100644
+--- a/browser/src/control/Control.NotebookbarCalc.js
++++ b/browser/src/control/Control.NotebookbarCalc.js
+@@ -43,6 +43,7 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
+ 				'name': 'Insert',
+ 				'accessibility': { focusBack: true,	combination: 'N', de: null }
+ 			},
++			JSDialog.HanjariDrawTab.getEntry(),
+ 			{
+ 				'id': 'Layout-tab-label',
+ 				'text': _('Page Layout'),
+@@ -138,6 +139,7 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
+ 			this.getFileTab(),
+ 			this.getHomeTab(),
+ 			this.getInsertTab(),
++			this.getHanjariDrawTab(),
+ 			this.getLayoutTab(),
+ 			this.getFormulaTab(),
+ 			this.getDataTab(),
+diff --git a/browser/src/control/Control.NotebookbarImpress.js b/browser/src/control/Control.NotebookbarImpress.js
+index 5727dc5..2e9393a 100644
+--- a/browser/src/control/Control.NotebookbarImpress.js
++++ b/browser/src/control/Control.NotebookbarImpress.js
+@@ -119,6 +119,7 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 				'name': 'Insert',
+ 				'accessibility': { focusBack: false, combination: 'N', de: null }
+ 			},
++			JSDialog.HanjariDrawTab.getEntry(),
+ 			{
+ 				'id': 'Design-tab-label',
+ 				'text': _('Design'),
+@@ -220,6 +221,7 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 			this.getFileTab(),
+ 			this.getHomeTab(),
+ 			this.getInsertTab(),
++			this.getHanjariDrawTab(),
+ 			this.getDesignTab(),
+ 			this.getTransitionTab(),
+ 			this.getAnimationTab(),
+diff --git a/browser/src/control/Control.NotebookbarWriter.js b/browser/src/control/Control.NotebookbarWriter.js
+index e15353a..82d0883 100644
+--- a/browser/src/control/Control.NotebookbarWriter.js
++++ b/browser/src/control/Control.NotebookbarWriter.js
+@@ -83,6 +83,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
+ 				'name': insertTabName,
+ 				'accessibility': { focusBack: true, combination: 'N', de: 'I' }
+ 			},
++			JSDialog.HanjariDrawTab.getEntry(),
+ 			{
+ 				'text': _('Layout'),
+ 				'id': layoutTabName + '-tab-label',
+@@ -174,6 +175,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
+ 			this.getFileTab(),
+ 			this.getHomeTab(),
+ 			this.getInsertTab(),
++			this.getHanjariDrawTab(),
+ 			this.getLayoutTab(),
+ 			this.getReferencesTab(),
+ 			this.getReviewTab(),
+diff --git a/browser/src/control/Notebookbar.HanjariDrawTab.ts b/browser/src/control/Notebookbar.HanjariDrawTab.ts
+new file mode 100644
+index 0000000..a64bbee
+--- /dev/null
++++ b/browser/src/control/Notebookbar.HanjariDrawTab.ts
+@@ -0,0 +1,62 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++/*
++ * 한자리: Word·Excel·PPT가 함께 쓰는 그리기 탭. 단추는 HanjariPenMode를 켠다.
++ */
++
++class HanjariDrawTab implements NotebookbarTab {
++	public getName(): string {
++		return 'HanjariDraw';
++	}
++
++	public getEntry(): NotebookbarTabEntry {
++		return {
++			id: this.getName() + '-tab-label',
++			text: _('Draw'),
++			name: this.getName(),
++			// 획을 넣을 때마다 도형이 잠깐 골라진다. 그때 도형 탭으로 넘어가지 않게 한다
++			keepSelected: true,
++			accessibility: {
++				focusBack: true,
++				combination: 'B',
++				de: null,
++			} as NotebookbarAccessibilityDescriptor,
++		} as NotebookbarTabEntry;
++	}
++
++	public getContent(): NotebookbarTabContent {
++		return [
++			this.button('pen', _('Pen'), 'lc_freeline_unfilled.svg', 'P'),
++			this.button(
++				'highlighter',
++				_('Highlighter'),
++				'lc_hanjarihighlighter.svg',
++				'H',
++			),
++			this.button('eraser', _('Eraser'), 'lc_hanjarieraser.svg', 'E'),
++		] as NotebookbarTabContent;
++	}
++
++	private button(
++		tool: HanjariPenTool,
++		text: string,
++		icon: string,
++		combination: string,
++	): any {
++		return {
++			id: 'hanjari-draw-' + tool,
++			type: 'bigcustomtoolitem',
++			text: text,
++			command: 'hanjaridraw' + tool,
++			icon: icon,
++			accessibility: { focusBack: true, combination: combination, de: null },
++		};
++	}
++}
++
++JSDialog.HanjariDrawTab = new HanjariDrawTab();
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+index 409e9cf..8e3f0ce 100644
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -32,6 +32,10 @@ class Dispatcher {
+ 	}
+ 
+ 	private addGeneralCommands() {
++		// 한자리: 그리기 탭
++		for (const tool of ['pen', 'highlighter', 'eraser'] as HanjariPenTool[])
++			this.actionsMap['hanjaridraw' + tool] = () => HanjariPenMode.enter(tool);
++
+ 		// Page the view by one screenful. Used by PageUp/PageDown in read-only
+ 		// mode, where the keys must scroll the view rather than move the
+ 		// (hidden) cursor in core.
+diff --git a/browser/src/layer/tile/CanvasTileLayer.js b/browser/src/layer/tile/CanvasTileLayer.js
+index 70664a2..6ff7d4c 100644
+--- a/browser/src/layer/tile/CanvasTileLayer.js
++++ b/browser/src/layer/tile/CanvasTileLayer.js
+@@ -12,7 +12,7 @@
+ /* global LocalCaret LocalCellCursor */
+ /* global CPolyUtil CPolygon CStyleData CalcValidityDropDown FormFieldButton */
+ /* global ShapeLockLabelSection ShapeLockCalloutSection DropCaretSection PageGridSettings */
+-/* global ClassicTableContext InPlaceCellCursorSection */
++/* global ClassicTableContext InPlaceCellCursorSection HanjariPenMode */
+ 
+ function clamp(num, min, max)
+ {
+@@ -3654,7 +3654,8 @@ window.L.CanvasTileLayer = window.L.Layer.extend({
+ 	},
+ 
+ 	_allowViewJump: function() {
+-		return (!this._map._clip || this._map._clip._selectionType !== 'complex');
++		// 한자리: 펜으로 그리는 동안에는 엔진이 커서를 옮겨도 화면이 튀지 않게 한다
++		return !HanjariPenMode.busy() && (!this._map._clip || this._map._clip._selectionType !== 'complex');
+ 	},
+ 
+ 	// The followed view id may arrive as a string from the integrator, so compare numbers.

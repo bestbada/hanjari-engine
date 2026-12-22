@@ -1,0 +1,13 @@
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+index 65b32cc..95c3196 100644
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1591,7 +1591,7 @@ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='home-da
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='home-data-filter-auto-filter'] > button:first-child::after {content: '필터';}
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='home-create-slide'] > button:first-child::after {content: '새 슬라이드';}
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='home-change-layout'] > button:first-child::after {content: '레이아웃';}
+-html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='home-assign-layout'] > button:first-child::after {content: '다시 설정';}
++html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='home-assign-layout'] > button:first-child::after {content: '초기화';}
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='home-cell-vertical-top'] > button:first-child::after {content: '위쪽 맞춤';}
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='home-cell-vertical-center'] > button:first-child::after {content: '가운데 맞춤';}
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid='home-cell-vertical-bottom'] > button:first-child::after {content: '아래쪽 맞춤';}
