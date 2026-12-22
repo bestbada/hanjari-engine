@@ -9692,3 +9692,102 @@ msgstr "기여하고 싶은데 어디서부터 시작해야 할지 모르시겠�
 #: welcome/welcome.html%2Bhtml.body.div.div.div:41-5
 msgid "<a id=\"slide-1-indicator\" class=\"active\" href=\"#slide-1\" data-translate=\"true\">1</a> <a id=\"slide-2-indicator\" href=\"#slide-2\" data-translate=\"true\">2</a> <a id=\"slide-3-indicator\" href=\"#slide-3\" data-translate=\"true\">3</a>"
 msgstr "<a id=\"slide-1-indicator\" class=\"active\" href=\"#slide-1\" data-translate=\"true\">1</a> <a id=\"slide-2-indicator\" href=\"#slide-2\" data-translate=\"true\">2</a> <a id=\"slide-3-indicator\" href=\"#slide-3\" data-translate=\"true\">3</a>"
+
+msgid "Drag to draw the shape."
+msgstr "끌어서 도형을 그립니다."
+
+msgid "Tap, click or drag where the text goes."
+msgstr "텍스트를 넣을 곳을 누르거나 클릭하거나 끕니다."
+
+msgid "Tap or click where the line starts."
+msgstr "선이 시작할 곳을 누르거나 클릭합니다."
+
+msgid "Tap or click where the line ends."
+msgstr "선이 끝날 곳을 누르거나 클릭합니다."
+
+msgid "Tap or click where the connector starts."
+msgstr "연결선이 시작할 곳을 누르거나 클릭합니다."
+
+msgid "Tap or click where the connector ends."
+msgstr "연결선이 끝날 곳을 누르거나 클릭합니다."
+
+msgid "Drag to draw another part."
+msgstr "끌어서 다른 부분을 그립니다."
+
+msgid "Drag to draw the line."
+msgstr "끌어서 선을 그립니다."
+
+msgid "Tap or click where another part starts."
+msgstr "다른 부분이 시작할 곳을 누르거나 클릭합니다."
+
+msgid "Tap or click where the first point goes."
+msgstr "첫 점을 놓을 곳을 누르거나 클릭합니다."
+
+msgid "Tap or click where the next point goes, or drag to bend the curve."
+msgstr "다음 점을 놓을 곳을 누르거나 클릭하고, 곡선을 휘려면 끕니다."
+
+msgid "Tap or click where the next point goes."
+msgstr "다음 점을 놓을 곳을 누르거나 클릭합니다."
+
+msgid "Drag to draw the control."
+msgstr "끌어서 컨트롤을 그립니다."
+
+msgid "The preview image could not be made from this video."
+msgstr "이 동영상으로 미리 보기 이미지를 만들 수 없습니다."
+
+msgid "Choose a date"
+msgstr "날짜 선택"
+
+msgid "Toolbar Layout"
+msgstr "도구 모음 배치"
+
+msgid "One Row"
+msgstr "한 줄"
+
+msgid "Command"
+msgstr "Command"
+
+msgid "Option"
+msgstr "Option"
+
+msgid "Compare"
+msgstr "비교"
+
+msgid "Updating the slides of {0}..."
+msgstr "{0}의 슬라이드를 업데이트하는 중..."
+
+msgid "Checking the slides again..."
+msgstr "슬라이드를 다시 확인하는 중..."
+
+msgid "The other links were updated."
+msgstr "나머지 링크는 업데이트했습니다."
+
+msgid "Nothing is left to compare."
+msgstr "더 비교할 것이 없습니다."
+
+msgid "Links updated"
+msgstr "링크 업데이트함"
+
+msgid "1 slide was removed."
+msgstr "슬라이드 1장을 제거했습니다."
+
+msgid "{0} slides were removed."
+msgstr "슬라이드 {0}장을 제거했습니다."
+
+msgid "Slide {0} was kept as it is here."
+msgstr "슬라이드 {0}은(는) 여기 있는 그대로 두었습니다."
+
+msgid "1 slide was kept as it is here."
+msgstr "슬라이드 1장을 여기 있는 그대로 두었습니다."
+
+msgid "Slides {0} were kept as they are here."
+msgstr "슬라이드 {0}은(는) 여기 있는 그대로 두었습니다."
+
+msgid "{0} slides were kept as they are here."
+msgstr "슬라이드 {0}장을 여기 있는 그대로 두었습니다."
+
+msgid "Update slides"
+msgstr "슬라이드 업데이트"
+
+msgid "Checking {0} for changes made in this presentation."
+msgstr "이 프레젠테이션에서 바꾼 내용이 {0}에 있는지 확인하는 중입니다."
