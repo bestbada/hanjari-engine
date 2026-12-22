@@ -5327,6 +5327,12 @@ msgctxt "editsectiondialog|extended_tip|EditSectionDialog"
 msgid "Sets the properties of the section."
 msgstr "구역의 속성을 설정합니다."
 
+#. FKtHY
+#: sw/uiconfig/swriter/ui/endnotepage.ui:129
+msgctxt "endnotepage|label25"
+msgid "After"
+msgstr "뒤"
+
 #. zHbGd
 #: sw/uiconfig/swriter/ui/endnotepage.ui:210
 msgctxt "endnotepage|extended_tip|parastylelb"
@@ -8693,6 +8699,12 @@ msgctxt "notebookbar_groups|bookmark"
 msgid "Bookmark"
 msgstr "즐겨찾기"
 
+#. H7zCN
+#: sw/uiconfig/swriter/ui/notebookbar_groups.ui:2298
+msgctxt "notebookbar_groups|wrapright"
+msgid "After"
+msgstr "뒤"
+
 #. 62pRF
 #: sw/uiconfig/swriter/ui/numberingnamedialog.ui:138
 msgctxt "numberingnamedialog|extended_tip|form"
@@ -10958,6 +10970,12 @@ msgstr "선택한 수정 내용을 자동 고침 바꾸기 표에 잘못된 단�
 msgctxt "spellmenu|correctmenu"
 msgid "Always AutoCorrect _to"
 msgstr "항상 다음으로 자동 고침(_T)"
+
+#. Ys6Ab
+#: sw/uiconfig/swriter/ui/spellmenu.ui:118
+msgctxt "spellmenu|accept"
+msgid "Accept Change"
+msgstr "변경 사항 수락"
 
 #. ajD2B
 #: sw/uiconfig/swriter/ui/splittable.ui:101

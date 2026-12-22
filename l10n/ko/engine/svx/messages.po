@@ -3100,6 +3100,12 @@ msgctxt "classificationdialog|extended_tip|intelectualPropertyPartAddButton"
 msgid "Click to add the part text to the intellectual property classification content."
 msgstr "클릭하면 부분 텍스트를 지식 재산권 분류 내용에 추가합니다."
 
+#. Dmqbu
+#: svx/uiconfig/ui/compressgraphicdialog.ui:50
+msgctxt "compressgraphicdialog|CompressGraphicDialog"
+msgid "Compress Image"
+msgstr "이미지 압축"
+
 #. DNcAG
 #: svx/uiconfig/ui/compressgraphicdialog.ui:317
 msgctxt "compressgraphicdialog|checkbox-change-resolution"
