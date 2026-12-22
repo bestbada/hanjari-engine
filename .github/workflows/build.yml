@@ -25,10 +25,15 @@ jobs:
           key: lo-${{ github.run_id }}
           restore-keys: lo-
       - name: 빌드 도구 설치
-        timeout-minutes: 12 # 51110680385가 여기서 24분 넘게 멈췄다
+        timeout-minutes: 25
         run: |
           sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
           sudo apt-get update -q
+          # 평소 11초인 내려받기(336MB)가 azure 서버가 느리면 12분 넘게 걸린다(51110680385, 51123101868). 2분 안에 못 받으면 서버를 바꿔 이어받는다
+          if ! sudo timeout 120 apt-get build-dep -y -q --download-only libreoffice; then
+            sudo grep -rl azure.archive.ubuntu.com /etc/apt | xargs -r sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g'
+            sudo apt-get update -q
+          fi
           sudo apt-get build-dep -y -q libreoffice
           sudo apt-get install -y -q ccache python3-polib python3-lxml libpam0g-dev libcap-dev gettext
           yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VER" > /dev/null
