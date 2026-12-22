@@ -942,6 +942,12 @@ msgctxt "STR_A11Y_PRESENTER_NOTES"
 msgid "Presenter Notes"
 msgstr "발표자 노트"
 
+#. nFfDs
+#: sd/uiconfig/sdraw/ui/bulletsandnumbering.ui:136
+msgctxt "bulletsandnumbering|customize"
+msgid "Customize"
+msgstr "사용자 지정"
+
 #. BCDCG
 #: sd/uiconfig/sdraw/ui/copydlg.ui:49
 msgctxt "copydlg|extended_tip|default"

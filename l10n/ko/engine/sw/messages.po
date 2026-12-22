@@ -4529,6 +4529,12 @@ msgctxt "addressblockdialog|label3"
 msgid "Preview"
 msgstr "미리 보기"
 
+#. pAsvT
+#: sw/uiconfig/swriter/ui/addressblockdialog.ui:323
+msgctxt "addressblockdialog|customft"
+msgid "2. Customi_ze salutation"
+msgstr "2. 인사말 사용자 지정(_Z)"
+
 #. ZJVnT
 #: sw/uiconfig/swriter/ui/addressblockdialog.ui:411
 msgctxt "addressblockdialog|extended_tip|addrpreview"
@@ -4745,11 +4751,47 @@ msgctxt "autoformattable|extended_tip|AutoFormatTableDialog"
 msgid "Automatically applies formats to the current table, including fonts, shading, and borders."
 msgstr "글꼴, 음영, 테두리를 포함한 서식을 현재 표에 자동으로 적용합니다."
 
+#. 58pFi
+#: sw/uiconfig/swriter/ui/autotext.ui:16
+msgctxt "autotext|extended_tip|new"
+msgid "Creates a new AutoText category using the name that you entered in the Name box."
+msgstr "이름 상자에 입력한 이름을 사용하여 새 상용구 범주를 만듭니다."
+
 #. s5n2E
 #: sw/uiconfig/swriter/ui/autotext.ui:29
 msgctxt "autotext|extended_tip|newtext"
 msgid "Creates a new AutoText entry only from the text in the selection that you made in the current document. Graphics, tables and other objects are not included. You must first enter a name before you see this command."
 msgstr "현재 문서에서 선택한 영역의 텍스트만으로 새 상용구 항목을 만듭니다. 그래픽, 표 및 기타 개체는 포함되지 않습니다. 이 명령이 표시되게 하려면 먼저 이름을 입력해야 합니다."
+
+#. sCRvE
+#: sw/uiconfig/swriter/ui/autotext.ui:42
+msgctxt "autotext|extended_tip|copy"
+msgid "Copies the selected AutoText to the clipboard."
+msgstr "선택한 상용구를 클립보드로 복사합니다."
+
+#. DDAC8
+#: sw/uiconfig/swriter/ui/autotext.ui:55
+msgctxt "autotext|extended_tip|replace"
+msgid "Replaces the contents of the selected AutoText entry with the selection that was made in the current document."
+msgstr "선택한 상용구 항목의 내용을 현재 문서에서 선택한 내용으로 바꿉니다."
+
+#. Bd2zf
+#: sw/uiconfig/swriter/ui/autotext.ui:76
+msgctxt "autotext|extended_tip|rename"
+msgid "Changes the name of the selected AutoText category to the name that you enter in the Name box."
+msgstr "선택한 상용구 범주의 이름을 이름 상자에 입력한 이름으로 변경합니다."
+
+#. iakGZ
+#: sw/uiconfig/swriter/ui/autotext.ui:103
+msgctxt "autotext|extended_tip|edit"
+msgid "Opens the selected AutoText entry for editing in a separate document. Make the changes that you want, choose File - Save AutoText, and then choose File - Close."
+msgstr "편집을 위해 선택한 상용구 항목을 별도의 문서에서 엽니다. 원하는 변경 작업을 수행하고 파일 - 상용구 저장을 선택한 다음, 파일 - 닫기를 선택합니다."
+
+#. Eum5k
+#: sw/uiconfig/swriter/ui/autotext.ui:122
+msgctxt "autotext|extended_tip|macro"
+msgid "Opens the Assign Macro dialog, where you attach a macro to the selected AutoText entry."
+msgstr "매크로 할당 대화 상자를 엽니다. 여기서는 선택한 상용구 항목에 매크로를 첨부합니다."
 
 #. 9KgvM
 #: sw/uiconfig/swriter/ui/autotext.ui:141
@@ -4757,11 +4799,53 @@ msgctxt "autotext|extended_tip|import"
 msgid "Opens a dialog where you can select the 97/2000/XP Word document or template, containing the AutoText entries that you want to import."
 msgstr "가져오려는 상용구 항목이 포함된 마이크로소프트 워드 97/2000/XP 문서나 템플릿을 선택할 수 있는 대화 상자 열기."
 
+#. kDwAj
+#: sw/uiconfig/swriter/ui/autotext.ui:186
+msgctxt "autotext|extended_tip|autotext"
+msgid "Click to display additional AutoText commands, for example, to create a new AutoText entry from a text selection in the current document."
+msgstr "이 버튼을 눌러 추가 상용구 명령을 표시합니다. 즉 현재 문서의 텍스트 선택에서 새 상용구 항목을 만들 수 있습니다."
+
+#. t3kjh
+#: sw/uiconfig/swriter/ui/autotext.ui:205
+msgctxt "autotext|extended_tip|categories"
+msgid "Adds, renames, or deletes AutoText categories."
+msgstr "상용구 범주를 추가하거나 이름을 바꾸거나 삭제합니다."
+
+#. JzGXV
+#: sw/uiconfig/swriter/ui/autotext.ui:224
+msgctxt "autotext|extended_tip|path"
+msgid "Opens the Edit Paths dialog, where you can select the directory to store AutoText."
+msgstr "경로 편집 대화 상자를 엽니다. 여기서는 상용구를 저장할 디렉토리를 선택할 수 있습니다."
+
+#. UXSeo
+#: sw/uiconfig/swriter/ui/autotext.ui:320
+msgctxt "autotext|extended_tip|relfile"
+msgid "Links to AutoText directories on your computer are relative."
+msgstr "컴퓨터의 상용구 디렉토리에 대한 링크는 컴퓨터에 따라 다를 수 있습니다."
+
+#. ZrcM8
+#: sw/uiconfig/swriter/ui/autotext.ui:436
+msgctxt "autotext|extended_tip|name"
+msgid "Displays the name of the selected AutoText category. To change the name of the category, type a new name, and then click Rename. To create a new category, type a name, and then click New."
+msgstr "선택한 상용구 범주의 이름을 표시합니다. 범주의 이름을 변경하려면 새 이름을 입력한 다음 이름 바꾸기를 클릭합니다. 새 범주를 만들려면 이름을 입력한 다음 새로 만들기를 클릭합니다."
+
+#. Ye7DD
+#: sw/uiconfig/swriter/ui/autotext.ui:456
+msgctxt "autotext|extended_tip|shortname"
+msgid "Displays the shortcut for the selected AutoText entry. If you are creating a new AutoText entry, type the shortcut that you want to use for the entry."
+msgstr "선택한 상용구 항목의 바로 가기를 표시합니다. 새 상용구 항목을 만든 경우 항목에 사용할 바로 가기를 입력합니다."
+
 #. gxCjR
 #: sw/uiconfig/swriter/ui/autotext.ui:542
 msgctxt "autotext|example-atkobject"
 msgid "Preview"
 msgstr "미리 보기"
+
+#. 2FEex
+#: sw/uiconfig/swriter/ui/autotext.ui:575
+msgctxt "autotext|extended_tip|AutoTextDialog"
+msgid "Creates, edits, or inserts AutoText. You can store formatted text, text with graphics, tables, and fields as AutoText. To quickly insert AutoText, type the shortcut for the AutoText in your document, and then press F3."
+msgstr "상용구를 만들거나 편집하거나 삽입합니다. 서식 있는 텍스트, 그림이 있는 텍스트, 표 및 필드를 상용구로 저장할 수 있습니다. 상용구를 빠르게 삽입하려면 문서에서 상용구의 바로 가기를 입력한 다음 F3 키를 누릅니다."
 
 #. XKQvW
 #: sw/uiconfig/swriter/ui/bibliofragment.ui:45
@@ -5771,11 +5855,29 @@ msgctxt "copyfielddialog|label1"
 msgid "Field content"
 msgstr "필드 내용"
 
+#. rTdBt
+#: sw/uiconfig/swriter/ui/createaddresslist.ui:406
+msgctxt "createaddresslist|CUSTOMIZE"
+msgid "C_ustomize..."
+msgstr "사용자 지정(_U)..."
+
+#. Y965L
+#: sw/uiconfig/swriter/ui/createaddresslist.ui:413
+msgctxt "createaddresslist|extended_tip|CUSTOMIZE"
+msgid "Opens the Customize Address List dialog where you can rearrange, rename, add, and delete fields."
+msgstr "필드를 다시 배치, 이름 바꾸기, 추가 및 삭제할 수 있는 주소록 사용자 지정 대화 상자를 엽니다."
+
 #. DG4y3
 #: sw/uiconfig/swriter/ui/createaddresslist.ui:448
 msgctxt "createaddresslist|extended_tip|CreateAddressList"
 msgid "Enter new addresses or edit the addresses for mail merge documents."
 msgstr "편지 병합 문서에 사용할 새 주소를 입력하거나 주소를 편집합니다."
+
+#. 7dr3i
+#: sw/uiconfig/swriter/ui/customizeaddrlistdialog.ui:26
+msgctxt "customizeaddrlistdialog|CustomizeAddrListDialog"
+msgid "Customize Address List"
+msgstr "주소록 사용자 지정"
 
 #. sFaqU
 #: sw/uiconfig/swriter/ui/dateformfielddialog.ui:16
@@ -5842,6 +5944,36 @@ msgstr "위로 이동"
 msgctxt "dropdownformfielddialog|down"
 msgid "Move Down"
 msgstr "아래로 이동"
+
+#. 2CmpG
+#: sw/uiconfig/swriter/ui/editcategories.ui:42
+msgctxt "editcategories|extended_tip|new"
+msgid "Creates a new AutoText category using the name that you entered in the Name box."
+msgstr "이름 상자에 입력한 이름을 사용하여 새 상용구 범주를 만듭니다."
+
+#. HmC7z
+#: sw/uiconfig/swriter/ui/editcategories.ui:77
+msgctxt "editcategories|extended_tip|rename"
+msgid "Changes the name of the selected AutoText category to the name that you enter in the Name box."
+msgstr "선택한 상용구 범주의 이름을 이름 상자에 입력한 이름으로 변경합니다."
+
+#. k4DHd
+#: sw/uiconfig/swriter/ui/editcategories.ui:187
+msgctxt "editcategories|extended_tip|name"
+msgid "Displays the name of the selected AutoText category. To change the name of the category, type a new name, and then click Rename. To create a new category, type a name, and then click New."
+msgstr "선택한 상용구 범주의 이름을 표시합니다. 범주의 이름을 변경하려면 새 이름을 입력한 다음 이름 바꾸기를 클릭합니다. 새 범주를 만들려면 이름을 입력한 다음 새로 만들기를 클릭합니다."
+
+#. XgP6M
+#: sw/uiconfig/swriter/ui/editcategories.ui:203
+msgctxt "editcategories|extended_tip|pathlb"
+msgid "Displays the current path to the directory where the selected AutoText category files are stored. If you are creating an AutoText category, select where you want to store the category files."
+msgstr "선택한 상용구 범주 파일이 저장되어 있는 디렉토리에 대한 현재 경로를 표시합니다. 상용구 범주를 만드는 경우 범주 파일을 저장할 위치를 선택합니다."
+
+#. saGoB
+#: sw/uiconfig/swriter/ui/editcategories.ui:305
+msgctxt "editcategories|extended_tip|EditCategoriesDialog"
+msgid "Adds, renames, or deletes AutoText categories."
+msgstr "상용구 범주를 추가하거나 이름을 바꾸거나 삭제합니다."
 
 #. rnvem
 #: sw/uiconfig/swriter/ui/editfielddialog.ui:105
@@ -11109,6 +11241,30 @@ msgctxt "readonlymenu|copyfield"
 msgid "Copy _Field Contents..."
 msgstr "필드 내용 복사(_F)..."
 
+#. j3LTU
+#: sw/uiconfig/swriter/ui/renameautotextdialog.ui:115
+msgctxt "renameautotextdialog|extended_tip|oldname"
+msgid "Displays the current name of the selected AutoText item."
+msgstr "선택한 상용구 항목의 현재 이름을 표시합니다."
+
+#. qMN6w
+#: sw/uiconfig/swriter/ui/renameautotextdialog.ui:135
+msgctxt "renameautotextdialog|extended_tip|newname"
+msgid "Type the new name for the selected AutoText component."
+msgstr "선택한 상용구 구성 요소의 새 이름을 입력합니다."
+
+#. hCUBD
+#: sw/uiconfig/swriter/ui/renameautotextdialog.ui:195
+msgctxt "renameautotextdialog|extended_tip|oldsc"
+msgid "Assigns a shortcut to the selected AutoText entry."
+msgstr "선택한 상용구 항목에 바로 가기를 할당합니다."
+
+#. mF8sy
+#: sw/uiconfig/swriter/ui/renameautotextdialog.ui:213
+msgctxt "renameautotextdialog|extended_tip|newsc"
+msgid "Assigns a shortcut to the selected AutoText entry."
+msgstr "선택한 상용구 항목에 바로 가기를 할당합니다."
+
 #. kWc8q
 #: sw/uiconfig/swriter/ui/renameobjectdialog.ui:98
 msgctxt "renameobjectdialog|label2"
@@ -12265,7 +12421,7 @@ msgstr "개체 바로 앞 제목의 개요 수준에 따라 색인 수준을 지
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:484
 msgctxt "tocindexpage|extended_tip|uselevel"
 msgid "Assign index level to table, graphic, frame, and OLE objects according to the outline level of the heading immediately prior to the object. For example, if “Tables” is selected, then each table in the document is assigned an index level that corresponds to the outline level of the first heading before the table (i.e., a table is assigned index level 3 if it follows a heading with outline level 3). With default settings, larger index levels are indented more in the Table of Contents. Use the “Entries” tab to customize the formatting and indentation for each index level."
-msgstr "표, 그림, 프레임, OLE 개체에 바로 앞 제목의 개요 수준에 따라 색인 수준을 지정합니다. 예를 들어 “표”를 선택하면 문서의 각 표에는 표 앞의 첫 번째 제목의 개요 수준에 해당하는 색인 수준이 지정됩니다(즉, 개요 수준이 3인 제목 다음에 오는 표에는 색인 수준 3이 지정됩니다). 기본 설정에서는 색인 수준이 클수록 목차에서 더 많이 들여 씁니다. 각 색인 수준의 서식과 들여쓰기를 사용자 정의하려면 “항목” 탭을 사용합니다."
+msgstr "표, 그림, 프레임, OLE 개체에 바로 앞 제목의 개요 수준에 따라 색인 수준을 지정합니다. 예를 들어 “표”를 선택하면 문서의 각 표에는 표 앞의 첫 번째 제목의 개요 수준에 해당하는 색인 수준이 지정됩니다(즉, 개요 수준이 3인 제목 다음에 오는 표에는 색인 수준 3이 지정됩니다). 기본 설정에서는 색인 수준이 클수록 목차에서 더 많이 들여 씁니다. 각 색인 수준의 서식과 들여쓰기를 사용자 지정하려면 “항목” 탭을 사용합니다."
 
 #. Aw7P8
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:512

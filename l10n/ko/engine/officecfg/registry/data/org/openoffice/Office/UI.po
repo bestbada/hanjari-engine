@@ -3866,6 +3866,26 @@ msgctxt ""
 msgid "Auto-Redact Document"
 msgstr "문서 자동 가리기"
 
+#. zvurM
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ConfigureDialog\n"
+"Label\n"
+"value.text"
+msgid "~Customize..."
+msgstr "사용자 지정(~C)..."
+
+#. ycsFJ
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ConfigureToolboxVisible\n"
+"Label\n"
+"value.text"
+msgid "Customi~ze..."
+msgstr "사용자 지정(~Z)..."
+
 #. EoTCn
 #: GenericCommands.xcu
 msgctxt ""

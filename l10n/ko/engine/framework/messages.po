@@ -16,6 +16,12 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1523198869.000000\n"
 
+#. 342Pc
+#: framework/inc/strings.hrc:28
+msgctxt "STR_TOOLBAR_CUSTOMIZE_TOOLBAR"
+msgid "~Customize Toolbar..."
+msgstr "사용자 지정 도구 모음(~C)..."
+
 #. DhTM2
 #: framework/inc/strings.hrc:29
 msgctxt "STR_TOOLBAR_UNDOCK_TOOLBAR"
