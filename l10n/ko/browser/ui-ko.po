@@ -1784,7 +1784,7 @@ msgstr "제거됨"
 
 #: src/canvas/sections/CommentSection.ts:1371 src/control/jsdialog/Widget.Comment.ts:177 src/layer/marker/TextInput.js:613 src/layer/marker/TextInput.js:629 src/layer/tile/CanvasTileLayer.js:4320 src/layer/tile/CanvasTileLayer.js:4331
 msgid "Comment"
-msgstr "추가 설명"
+msgstr "코멘트"
 
 #: src/canvas/sections/CommentSection.ts:1381
 msgid "Modify"
@@ -8272,7 +8272,7 @@ msgstr "코멘트 목록"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2587 src/control/jsdialog/Widget.Comment.ts:58 src/layer/tile/CanvasTileLayer.js:4323
 msgid "Insert Comment"
-msgstr "코멘트삽입"
+msgstr "코멘트 삽입"
 
 #: src/control/jsdialog/Definitions.Menu.ts:2591
 msgid "Insert Note"

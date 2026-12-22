@@ -2246,6 +2246,16 @@ msgctxt ""
 msgid "Toggle Point Edit Mode"
 msgstr "점 편집 모드 전환"
 
+#. nxNfp
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:InsertAnnotation\n"
+"Label\n"
+"value.text"
+msgid "Comme~nt"
+msgstr "코멘트(~N)"
+
 #. DS3DK
 #: GenericCommands.xcu
 msgctxt ""
@@ -3155,6 +3165,16 @@ msgctxt ""
 "value.text"
 msgid "Character Font Position..."
 msgstr "문자 글꼴 위치..."
+
+#. CGExU
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:EditCommentsMenu\n"
+"Label\n"
+"value.text"
+msgid "Comme~nt"
+msgstr "코멘트(~N)"
 
 #. A2e43
 #: GenericCommands.xcu
@@ -5795,6 +5815,36 @@ msgctxt ""
 "value.text"
 msgid "Insert Soft Hyphen..."
 msgstr "조건 하이픈 삽입..."
+
+#. YNpFG
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ControlCodes\n"
+"Label\n"
+"value.text"
+msgid "Formatting Marks"
+msgstr "서식 기호"
+
+#. FFNXc
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ControlCodes\n"
+"ContextLabel\n"
+"value.text"
+msgid "For~matting Marks"
+msgstr "서식 기호(~M)"
+
+#. 9EFfF
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:ControlCodes\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Toggle Formatting Marks"
+msgstr "서식 기호 표시/숨기기"
 
 #. bgx2K
 #: WriterCommands.xcu

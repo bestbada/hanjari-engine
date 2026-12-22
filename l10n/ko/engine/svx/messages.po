@@ -4643,6 +4643,12 @@ msgctxt "redlinefilterpage|extended_tip|author"
 msgid "Filters the list of changes according to the name of the author that you select from the list."
 msgstr "목록에서 선택한 작성자 이름에 따라 변경 내용 목록을 필터링합니다."
 
+#. G36HS
+#: svx/uiconfig/ui/redlinefilterpage.ui:75
+msgctxt "redlinefilterpage|comment"
+msgid "C_omment:"
+msgstr "코멘트(_O):"
+
 #. Rj9J4
 #: svx/uiconfig/ui/redlinefilterpage.ui:86
 msgctxt "redlinefilterpage|extended_tip|comment"

@@ -3228,6 +3228,12 @@ msgctxt "STR_PAGE_BREAK_BUTTON"
 msgid "Edit page break"
 msgstr "페이지 나누기 편집"
 
+#. GWzLN
+#: sw/inc/strings.hrc:1327
+msgctxt "STR_REDLINE_COMMENT"
+msgid "Comment: "
+msgstr "코멘트: "
+
 #. WghdP
 #: sw/inc/strings.hrc:1334
 msgctxt "STR_REDLINE_COMMENT_ADDED"
