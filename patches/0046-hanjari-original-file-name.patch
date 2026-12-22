@@ -1,0 +1,30 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index f39c987..2be38aa 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -1704,6 +1704,10 @@ public class LOActivity extends AppCompatActivity {
+         String finalUrlToLoad = "file:///android_asset/dist/cool.html?file_path=" +
+                 urlToLoad + "&closebutton=1";
+ 
++        final String fileName = mTempFile == null ? null : getFileName(true);
++        if (fileName != null)
++            finalUrlToLoad += "&file_name=" + Uri.encode(fileName);
++
+         // set the language
+         String language = getResources().getConfiguration().locale.toLanguageTag();
+ 
+diff --git a/browser/src/control/Control.BackstageView.ts b/browser/src/control/Control.BackstageView.ts
+index 3318168..a6cda83 100644
+--- a/browser/src/control/Control.BackstageView.ts
++++ b/browser/src/control/Control.BackstageView.ts
+@@ -1469,6 +1469,10 @@ class BackstageView extends window.L.Class {
+ 	}
+ 
+ 	private getFileName = (wopi: any): string => {
++		// 한자리: 폰 앱은 임시 파일을 열므로 원래 이름을 따로 받는다
++		const original = window.coolParams.get('file_name');
++		if (original) return original;
++
+ 		if (wopi?.BreadcrumbDocName) return wopi.BreadcrumbDocName;
+ 		if (wopi?.BaseFileName) return wopi.BaseFileName;
+ 

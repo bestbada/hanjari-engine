@@ -1,0 +1,14 @@
+diff --git a/browser/css/override-smartmenus.css b/browser/css/override-smartmenus.css
+index f736f7e..76f38f7 100644
+--- a/browser/css/override-smartmenus.css
++++ b/browser/css/override-smartmenus.css
+@@ -2,7 +2,8 @@
+ 	position: static !important;
+ }
+ 
+-@media (min-width: 500px) {
++/* 한자리: 폰(약 360~430px)에서 읽기 전용으로 열면 뜨는 메뉴도 가로로 놓이게 기준을 500px에서 낮춘다 */
++@media (min-width: 200px) {
+ 	/* Switch to desktop layout */
+ 	.sm-simple ul {
+ 		position: absolute;
