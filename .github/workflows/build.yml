@@ -44,6 +44,10 @@ jobs:
           cd /mnt/w/co/engine
           # 판매판: 언어는 ko·en만. 엔진과 gradle(localeFilters)이 모두 이 파일을 읽는다.
           echo '--with-lang=ko en-US' > distro-configs/Langs.conf
+          # 상류 빠뜨림: 번역을 넣으면 pocheck가 필요한데 교차 빌드의 PC용 도구 목록에 없다
+          grep -q '^\s*pocheck \\' solenv/gbuild/extensions/pre_BuildTools.mk || \
+            sed -i 's/^\(\s*\)propex \\$/\1pocheck \\\n\1propex \\/' solenv/gbuild/extensions/pre_BuildTools.mk
+          grep -n pocheck solenv/gbuild/extensions/pre_BuildTools.mk
           cat > autogen.input <<IN
           --with-android-ndk=$ANDROID_SDK_ROOT/ndk/$NDK_VER
           --with-android-sdk=$ANDROID_SDK_ROOT
@@ -60,14 +64,17 @@ jobs:
           ccache -s || true
           df -h /mnt
           if [ $rc -eq 0 ]; then echo "done=true" >> $GITHUB_OUTPUT; fi
-      - name: 캐시 저장
-        if: always()
+      - name: 캐시 저장 (취소한 빌드는 저장하지 않는다: 저장소 한도 10GB에서 좋은 캐시가 밀려난다)
+        if: success() || failure()
         uses: actions/cache/save@v4
         with:
           path: |
             /mnt/ccache
             /mnt/tarballs
           key: lo-${{ github.run_id }}
+      - name: 엔진이 끝나지 않았으면 실패로 표시 (캐시는 위에서 저장됨, 다시 돌리면 이어감)
+        if: steps.engine.outputs.done != 'true'
+        run: exit 1
       - name: 앱 빌드
         if: steps.engine.outputs.done == 'true'
         run: |
