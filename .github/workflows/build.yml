@@ -89,10 +89,18 @@ jobs:
           make -j4 2>&1 | tail -80
           cd android && ./gradlew assembleRelease 2>&1 | tail -60
           find . -name '*.apk' -exec ls -la {} \;
+          find . -name '*.aar' -exec ls -la {} \;
       - name: 결과 올리기
         if: steps.engine.outputs.done == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: apk
           path: /mnt/w/co/android/**/*.apk
+          if-no-files-found: warn
+      - name: 편집기 부품(AAR) 올리기 (2단계에서 한자리 앱에 붙일 때 엔진을 다시 빌드하지 않으려고)
+        if: steps.engine.outputs.done == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: aar
+          path: /mnt/w/co/android/lib/build/outputs/aar/*.aar
           if-no-files-found: warn
