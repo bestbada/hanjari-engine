@@ -406,6 +406,16 @@ msgctxt ""
 msgid "Rows ~Above"
 msgstr "위에 행 삽입(~A)"
 
+#. o7QNj
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:InsertColumnsBefore\n"
+"Label\n"
+"value.text"
+msgid "Insert Co~lumns Before"
+msgstr "왼쪽에 열 삽입(~L)"
+
 #. 7fDfk
 #: CalcCommands.xcu
 msgctxt ""
@@ -414,6 +424,16 @@ msgctxt ""
 "ContextLabel\n"
 "value.text"
 msgid "Columns ~Before"
+msgstr "왼쪽에 열 삽입(~B)"
+
+#. AhNfD
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:InsertColumnsBefore\n"
+"PopupLabel\n"
+"value.text"
+msgid "Insert Columns ~Before"
 msgstr "왼쪽에 열 삽입(~B)"
 
 #. 9EbFk
@@ -426,6 +446,16 @@ msgctxt ""
 msgid "Rows ~Below"
 msgstr "아래에 행 삽입(~B)"
 
+#. BzzEU
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:InsertColumnsAfter\n"
+"Label\n"
+"value.text"
+msgid "Insert Co~lumns After"
+msgstr "오른쪽에 열 삽입(~L)"
+
 #. DQE4i
 #: CalcCommands.xcu
 msgctxt ""
@@ -434,6 +464,16 @@ msgctxt ""
 "ContextLabel\n"
 "value.text"
 msgid "Columns ~After"
+msgstr "오른쪽에 열 삽입(~A)"
+
+#. Q6qKb
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:InsertColumnsAfter\n"
+"PopupLabel\n"
+"value.text"
+msgid "Insert Columns ~After"
 msgstr "오른쪽에 열 삽입(~A)"
 
 #. APBqu
@@ -4606,6 +4646,16 @@ msgctxt ""
 msgid "Update Indexes and ~Tables"
 msgstr "색인 및 목차 업데이트(~T)"
 
+#. XPn5o
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:UpdateCurIndex\n"
+"Label\n"
+"value.text"
+msgid "Update Index"
+msgstr "색인 업데이트"
+
 #. 4nqPU
 #: WriterCommands.xcu
 msgctxt ""
@@ -5866,6 +5916,16 @@ msgctxt ""
 msgid "Rows ~Below"
 msgstr "아래에 행 삽입(~B)"
 
+#. sVEB6
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:InsertColumnsBefore\n"
+"Label\n"
+"value.text"
+msgid "Insert Columns Before"
+msgstr "왼쪽에 열 삽입"
+
 #. FSTZ9
 #: WriterCommands.xcu
 msgctxt ""
@@ -5884,7 +5944,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Insert columns before"
-msgstr "앞에 열 삽입"
+msgstr "왼쪽에 열 삽입"
 
 #. oY3As
 #: WriterCommands.xcu
@@ -5894,7 +5954,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Insert Columns After"
-msgstr "뒤에 열 삽입"
+msgstr "오른쪽에 열 삽입"
 
 #. 9TFB2
 #: WriterCommands.xcu
@@ -5914,7 +5974,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Insert columns after"
-msgstr "뒤에 열 삽입"
+msgstr "오른쪽에 열 삽입"
 
 #. eG4dp
 #: WriterCommands.xcu
@@ -6695,6 +6755,46 @@ msgctxt ""
 "value.text"
 msgid "“Add to List” adds selected paragraphs to an immediately preceding list."
 msgstr "“목록에 추가”는 선택한 단락을 바로 앞의 목록에 추가합니다."
+
+#. b8Nqa
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 1&amp;FamilyName:string=ParagraphStyles\n"
+"Label\n"
+"value.text"
+msgid "Heading ~1"
+msgstr "제목 1"
+
+#. eRnxM
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:Heading1ParaStyle\n"
+"Label\n"
+"value.text"
+msgid "Heading ~1"
+msgstr "제목 1"
+
+#. zKbSB
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:StyleApply?Style:string=Heading 2&amp;FamilyName:string=ParagraphStyles\n"
+"Label\n"
+"value.text"
+msgid "Heading ~2"
+msgstr "제목 2"
+
+#. FfmEY
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Popups..uno:Heading2ParaStyle\n"
+"Label\n"
+"value.text"
+msgid "Heading ~2"
+msgstr "제목 2"
 
 #. NRz9K
 #: WriterCommands.xcu
@@ -8242,7 +8342,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Insert Columns Before"
-msgstr "앞쪽에 열 삽입"
+msgstr "왼쪽에 열 삽입"
 
 msgctxt ""
 "WriterCommands.xcu\n"
@@ -8250,7 +8350,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Insert Columns After"
-msgstr "뒤에 열 삽입"
+msgstr "오른쪽에 열 삽입"
 
 msgctxt ""
 "WriterCommands.xcu\n"
@@ -8346,7 +8446,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Heading ~1"
-msgstr "제목 ~1"
+msgstr "제목 1"
 
 msgctxt ""
 "WriterCommands.xcu\n"
@@ -8354,7 +8454,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Heading ~2"
-msgstr "제목 ~2"
+msgstr "제목 2"
 
 msgctxt ""
 "WriterCommands.xcu\n"
