@@ -8,6 +8,8 @@ jobs:
       CCACHE_DIR: /mnt/ccache
       CCACHE_MAXSIZE: 6G
       NDK_VER: 29.0.14206865
+      # online.mirror main 2026-12-22 11:41 UTC. 패치 0001~0006을 이 커밋에서 확인했다. 바꾸면 patches와 번역을 다시 맞춘다.
+      CO_COMMIT: 1bc7f100cc7a92417f8ee2bac27bf3518348f438
     steps:
       - name: 디스크 확보
         run: |
@@ -32,8 +34,11 @@ jobs:
           ls "$ANDROID_SDK_ROOT/ndk"
       - name: 소스 받기
         run: |
-          git clone --depth 1 https://github.com/CollaboraOnline/online.mirror /mnt/w/co
-          cd /mnt/w/co && git log -1 --format='%H %cd'
+          # 엔진 커밋을 고정한다: MPL 소스 대응, 패치·번역이 같은 소스를 보게(main은 자주 바뀐다)
+          git init -q /mnt/w/co && cd /mnt/w/co
+          git fetch -q --depth 1 https://github.com/CollaboraOnline/online.mirror "$CO_COMMIT"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='%H %cd' | tee /mnt/w/engine-commit.txt
       - uses: actions/checkout@v4
         with: { path: hanjari }
       - name: 한국어 번역 넣기 (번역 저장소가 없으면 엔진이 ko를 버리고 en-US로 빌드한다)
@@ -98,12 +103,16 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: /mnt/w/co/android/**/*.apk
+          path: |
+            /mnt/w/co/android/**/*.apk
+            /mnt/w/engine-commit.txt
           if-no-files-found: warn
       - name: 편집기 부품(AAR) 올리기 (2단계에서 한자리 앱에 붙일 때 엔진을 다시 빌드하지 않으려고)
         if: steps.engine.outputs.done == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: aar
-          path: /mnt/w/co/android/lib/build/outputs/aar/*.aar
+          path: |
+            /mnt/w/co/android/lib/build/outputs/aar/*.aar
+            /mnt/w/engine-commit.txt
           if-no-files-found: warn
