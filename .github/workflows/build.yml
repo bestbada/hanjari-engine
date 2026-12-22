@@ -95,7 +95,7 @@ jobs:
             --with-app-name=한자리 --with-vendor=Hanjari \
             --with-app-package-name=kr.hanjari.engine 2>&1 | tail -40
           make -j4 2>&1 | tail -80
-          cd android && ./gradlew assembleRelease assembleDebug 2>&1 | tail -60
+          cd android && ./gradlew assembleRelease assembleDebug :lib:assembleRelease 2>&1 | tail -60
           find . -name '*.apk' -exec ls -la {} \;
           find . -name '*.aar' -exec ls -la {} \;
       - name: 결과 올리기
