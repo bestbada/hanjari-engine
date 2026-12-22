@@ -165,6 +165,16 @@ msgctxt "STR_MSSG_DOSUBTOTALS_2"
 msgid "Unable to insert rows"
 msgstr "행을 삽입할 수 없습니다"
 
+#. BC4uB
+#: sc/inc/globstr.hrc:127
+msgctxt "STR_MSSG_MAKEAUTOFILTER_0"
+msgid ""
+"The range does not contain column headers.\n"
+"Do you want the first line to be used as column header?"
+msgstr ""
+"이 영역에는 열 머리글이 없습니다.\n"
+"첫 번째 행을 열 머리글로 사용하시겠습니까?"
+
 #. W8DjC
 #: sc/inc/globstr.hrc:128
 msgctxt "STR_MSSG_IMPORTDATA_0"
@@ -228,6 +238,26 @@ msgstr "대상 영역이 비어 있지 않습니다. 기존 내용을 덮어쓰�
 msgctxt "STR_INVALID_QUERYAREA"
 msgid "This range does not contain a valid query."
 msgstr "이 범위에는 유효한 쿼리가 없습니다."
+
+#. YGuxL
+#: sc/inc/globstr.hrc:187
+msgctxt "STR_INVALIDTABNAME"
+msgid ""
+"Invalid sheet name.\n"
+"\n"
+"The sheet name must not:\n"
+"• be empty\n"
+"• already exist\n"
+"• contain [ ] * ? : / \\ \n"
+"• use ' (apostrophe) as first or last character."
+msgstr ""
+"유효하지 않은 시트 이름.\n"
+"\n"
+"시트 이름은 다음과 같이 쓰면 안 됩니다:\n"
+"• 비어 있음\n"
+"• 이미 있음\n"
+"• [ ] * ? : / \\ 문자 포함\n"
+"• ' (아포스트로피)를 첫 문자 또는 마지막 문자로 사용"
 
 #. AtSHE
 #: sc/inc/globstr.hrc:192
@@ -450,6 +480,18 @@ msgctxt "STR_SPELLING_BEGIN_TAB"
 msgid "Should the spellcheck be continued at the beginning of the current sheet?"
 msgstr "현재 시트의 시작 부분에서 맞춤법 검사를 계속하시겠습니까?"
 
+#. Qekpw
+#: sc/inc/globstr.hrc:311
+msgctxt "STR_SPELLING_NO_LANG"
+msgid ""
+"is not available for the thesaurus.\n"
+"Please check your installation and install \n"
+"the desired language if necessary"
+msgstr ""
+" 언어는 동의어 사전에서 사용할 수 없습니다.\n"
+"설치를 확인하고 \n"
+"필요하면 원하는 언어를 설치하십시오."
+
 #. 8soVt
 #: sc/inc/globstr.hrc:316
 msgctxt "STR_UNDO_SET_TAB_BG_COLOR"
@@ -528,6 +570,16 @@ msgctxt "STR_WEBSERVICE_WITH_LINKS_WARNING"
 msgid "Links to remote locations can be constructed that transmit local data to the remote server."
 msgstr "로컬 데이터를 원격 서버로 전송하는 원격 위치 링크가 만들어질 수 있습니다."
 
+#. qkto7
+#: sc/inc/globstr.hrc:364
+msgctxt "STR_REIMPORT_AFTER_LOAD"
+msgid ""
+"This file contains queries. The results of these queries were not saved.\n"
+"Do you want these queries to be repeated?"
+msgstr ""
+"이 파일에는 쿼리가 포함되어 있습니다. 이 쿼리의 결과는 저장되지 않았습니다.\n"
+"이 쿼리를 반복하시겠습니까?"
+
 #. HrjKf
 #: sc/inc/globstr.hrc:365
 msgctxt "STR_INSERT_FULL"
@@ -549,6 +601,16 @@ msgstr "시트를 삭제하지 못했습니다."
 msgctxt "STR_PASTE_FULL"
 msgid "There is not enough space on the sheet to insert here."
 msgstr "시트에 삽입할 공간이 부족합니다."
+
+#. inbya
+#: sc/inc/globstr.hrc:370
+msgctxt "STR_PASTE_BIGGER"
+msgid ""
+"The content of the clipboard is bigger than the range selected.\n"
+"Do you want to insert it anyway?"
+msgstr ""
+"클립보드의 내용이 선택한 범위보다 큽니다.\n"
+"그래도 삽입하시겠습니까?"
 
 #. 2Afxk
 #: sc/inc/globstr.hrc:371
@@ -573,6 +635,16 @@ msgstr "정렬 중"
 msgctxt "STR_PROGRESS_HEIGHTING"
 msgid "Adapt row height"
 msgstr "행 높이 조정"
+
+#. dU3Gk
+#: sc/inc/globstr.hrc:380
+msgctxt "STR_DETINVALID_OVERFLOW"
+msgid ""
+"The maximum number of invalid cells has been exceeded.\n"
+"Not all invalid cells have been marked."
+msgstr ""
+"유효하지 않은 셀의 최대 개수를 초과하였습니다. \n"
+"유효하지 않은 셀이 모두 표시되지는 않았습니다."
 
 #. FGhFi
 #: sc/inc/globstr.hrc:382
@@ -627,6 +699,30 @@ msgstr "배열 수식  %1 R × %2 C"
 msgctxt "STR_ERR_LONG_NESTED_ARRAY"
 msgid "Nested arrays are not supported."
 msgstr "중첩 배열은 지원되지 않습니다."
+
+#. Acijp
+#: sc/inc/globstr.hrc:434
+msgctxt "STR_FILE_LOCKED_TRY_LATER"
+msgid ""
+"The shared spreadsheet file is locked due to a merge in progress by user: '%1'\n"
+"\n"
+"Sharing mode of a locked file cannot be disabled. Try again later."
+msgstr ""
+"'%1' 사용자가 병합을 진행 중이므로 공유 스프레드시트 파일이 잠겨 있습니다.\n"
+"\n"
+"잠긴 파일의 공유 모드는 비활성화할 수 없습니다. 나중에 다시 시도하십시오."
+
+#. tiq8b
+#: sc/inc/globstr.hrc:435
+msgctxt "STR_FILE_LOCKED_SAVE_LATER"
+msgid ""
+"The shared spreadsheet file is locked due to a merge in progress by user: '%1'\n"
+"\n"
+"Try again later to save your changes."
+msgstr ""
+"'%1' 사용자가 병합을 진행 중이므로 공유 스프레드시트 파일이 잠겨 있습니다.\n"
+"\n"
+"변경 내용을 저장하려면 나중에 다시 시도하십시오."
 
 #. iSqdH
 #: sc/inc/globstr.hrc:447
@@ -1126,6 +1222,26 @@ msgstr "임시 보기 %1"
 msgctxt "RID_ERRHDLSC"
 msgid "Format error discovered in the file in sub-document $(ARG1) at $(ARG2)(row,col)."
 msgstr "파일 내 하위 문서 $(ARG1)의 $(ARG2)(행, 열) 위치에서 형식 오류가 발견되었습니다."
+
+#. 9r2od
+#: sc/inc/scerrors.hrc:68
+msgctxt "RID_ERRHDLSC"
+msgid "Cell $(ARG1) contains a string that is longer in the selected target character set \"$(ARG2)\" than the given field width."
+msgstr "$(ARG1) 셀의 문자열이 선택한 대상 문자 집합 \"$(ARG2)\"에서는 지정한 필드 너비보다 깁니다."
+
+#. BzPnQ
+#: sc/inc/scerrors.hrc:100
+msgctxt "RID_ERRHDLSC"
+msgid ""
+"The following characters could not be converted to the selected character set\n"
+"and were written as &#1234; surrogates:\n"
+"\n"
+"$(ARG1)"
+msgstr ""
+"다음 문자를 선택한 문자 집합으로 변환할 수 없어\n"
+"&#1234;로 대체하여 기록하였습니다:\n"
+"\n"
+"$(ARG1)"
 
 #. GTs4S
 #: sc/inc/scfuncs.hrc:74
@@ -3523,6 +3639,12 @@ msgctxt "SCSTR_PRINTOPT_PRINTALLPAGES"
 msgid "All ~Pages"
 msgstr "모든 페이지(~P)"
 
+#. 4BEKq
+#: sc/inc/strings.hrc:127
+msgctxt "SCSTR_DDEDOC_NOT_LOADED"
+msgid "The following DDE source could not be updated possibly because the source document was not open. Please launch the source document and try again."
+msgstr "원본 문서가 열려 있지 않아 다음 DDE 원본을 업데이트할 수 없는 것 같습니다. 원본 문서를 실행한 후 다시 시도하십시오."
+
 #. CXRGC
 #: sc/inc/strings.hrc:135
 msgctxt "SCSTR_INCLUDE_NOTES_COL_LABEL"
@@ -4381,6 +4503,18 @@ msgctxt "aggregatefunctionentry|name"
 msgid "Aggregate Functions"
 msgstr "집계 함수"
 
+#. K4a9A
+#: sc/uiconfig/scalc/ui/aggregatefunctionentry.ui:50
+msgctxt "aggregatefunctionentry|min"
+msgid "Minimum Value"
+msgstr "최솟값"
+
+#. PBUKX
+#: sc/uiconfig/scalc/ui/aggregatefunctionentry.ui:51
+msgctxt "aggregatefunctionentry|max"
+msgid "Maximum Value"
+msgstr "최댓값"
+
 #. RLCG5
 #: sc/uiconfig/scalc/ui/aggregatefunctionentry.ui:69
 msgctxt "aggregatefunctionentry|extended_tip|ed_columns"
@@ -4399,11 +4533,29 @@ msgctxt "allheaderfooterdialog|AllHeaderFooterDialog"
 msgid "Headers/Footers"
 msgstr "머리글/꼬리말"
 
+#. xA3Mm
+#: sc/uiconfig/scalc/ui/analysisofvariancedialog.ui:218
+msgctxt "analysisofvariancedialog|radio-single-factor"
+msgid "Single factor"
+msgstr "일원 배치"
+
+#. JMMJa
+#: sc/uiconfig/scalc/ui/analysisofvariancedialog.ui:233
+msgctxt "analysisofvariancedialog|radio-two-factor"
+msgid "Two factor"
+msgstr "이원 배치"
+
 #. QMyEG
 #: sc/uiconfig/scalc/ui/analysisofvariancedialog.ui:367
 msgctxt "analysisofvariancedialog|alpha-spin"
 msgid "0.05"
 msgstr "0.05"
+
+#. UQDCP
+#: sc/uiconfig/scalc/ui/analysisofvariancedialog.ui:382
+msgctxt "analysisofvariancedialog|rows-per-sample-label"
+msgid "Rows per sample:"
+msgstr "표본당 행 수:"
 
 #. nG25U
 #: sc/uiconfig/scalc/ui/analysisofvariancedialog.ui:437
@@ -4507,11 +4659,41 @@ msgctxt "autosum|varp"
 msgid "VarP"
 msgstr "VarP"
 
+#. fBWyS
+#: sc/uiconfig/scalc/ui/cellprotectionpage.ui:99
+msgctxt "cellprotectionpage|label1"
+msgid ""
+"Cell protection is only effective after the current sheet has been protected.\n"
+"\n"
+"Select 'Protect Sheet' from the 'Tools' menu."
+msgstr ""
+"셀 보호는 현재 시트가 보호된 상태에서만 적용이 됩니다.\n"
+"\n"
+"[도구] 메뉴에서 [시트 보호]를 선택하십시오."
+
+#. CCjUa
+#: sc/uiconfig/scalc/ui/checkwarningdialog.ui:11
+msgctxt "checkwarningdialog|CheckWarningDialog"
+msgid "You are pasting data into cells that already contain data."
+msgstr "이미 데이터가 있는 셀에 붙여넣기를 하고 있습니다."
+
+#. SE9uJ
+#: sc/uiconfig/scalc/ui/chisquaretestdialog.ui:8
+msgctxt "chisquaretestdialog|ChiSquareTestDialog"
+msgid "Chi Square Test"
+msgstr "카이 제곱 검정"
+
 #. tAdCX
 #: sc/uiconfig/scalc/ui/chisquaretestdialog.ui:270
 msgctxt "chisquaretestdialog|extended_tip|ChiSquareTestDialog"
 msgid "Calculates the Chi-square test of a data sample."
 msgstr "데이터 표본의 카이제곱 검정을 계산합니다."
+
+#. qUvgX
+#: sc/uiconfig/scalc/ui/colwidthdialog.ui:121
+msgctxt "colwidthdialog|default"
+msgid "_Default value"
+msgstr "기본값(_D)"
 
 #. FZLBr
 #: sc/uiconfig/scalc/ui/condformatmanager.ui:129
@@ -4831,6 +5013,24 @@ msgctxt "conditionalformatdialog|extended_tip|ConditionalFormatDialog"
 msgid "Choose Conditional Formatting to define format styles depending on certain conditions."
 msgstr "특정 조건에 따라 서식 스타일을 정의하려면 조건부 서식을 선택합니다."
 
+#. oCjL7
+#: sc/uiconfig/scalc/ui/conflictsdialog.ui:34
+msgctxt "conflictsdialog|keepallmine"
+msgid "_Keep All Mine"
+msgstr "내 변경 내용 모두 유지(_K)"
+
+#. czHPv
+#: sc/uiconfig/scalc/ui/conflictsdialog.ui:48
+msgctxt "conflictsdialog|keepallothers"
+msgid "Keep _All Others"
+msgstr "다른 사용자의 변경 내용 모두 유지(_A)"
+
+#. VvYCZ
+#: sc/uiconfig/scalc/ui/conflictsdialog.ui:109
+msgctxt "conflictsdialog|label1"
+msgid "There are conflicting changes in this shared spreadsheet. Conflicts must be resolved before saving the spreadsheet. Keep either own or other changes."
+msgstr "공유된 스프레드시트에 충돌하는 변경 사항이 있습니다. 스프레드시트를 저장하기 전에 충돌 내용을 해결해야 합니다. 자신이 변경한 사항이나 다른 사람이 변경한 사항 중 하나만 남기십시오."
+
 #. 2NJDD
 #: sc/uiconfig/scalc/ui/conflictsdialog.ui:143
 msgctxt "conflictsdialog|conflict"
@@ -4854,6 +5054,24 @@ msgstr "날짜"
 msgctxt "conflictsdialog|changes-atkobject"
 msgid "Changes"
 msgstr "변경 사항"
+
+#. joDoc
+#: sc/uiconfig/scalc/ui/conflictsdialog.ui:203
+msgctxt "conflictsdialog|keepmine"
+msgid "Keep _Mine"
+msgstr "내 변경 내용 유지(_M)"
+
+#. KRAHP
+#: sc/uiconfig/scalc/ui/conflictsdialog.ui:217
+msgctxt "conflictsdialog|keepother"
+msgid "Keep _Other"
+msgstr "다른 사용자의 변경 내용 유지(_O)"
+
+#. EffQC
+#: sc/uiconfig/scalc/ui/consolidatedialog.ui:144
+msgctxt "consolidatedialog|func"
+msgid "Max"
+msgstr "최대"
 
 #. Nw7XJ
 #: sc/uiconfig/scalc/ui/consolidatedialog.ui:238
@@ -4879,6 +5097,18 @@ msgctxt "consolidatedialog|extended_tip|rbdestarea"
 msgid "Click the Shrink icon to reduce the dialog to the size of the input field. It is then easier to mark the required reference in the sheet. The icons then automatically convert to the Maximize icon. Click it to restore the dialog to its original size."
 msgstr "축소 아이콘을 클릭하면 대화 상자가 입력 필드 크기로 줄어듭니다. 그러면 시트에서 필요한 참조를 표시하기가 더 쉽습니다. 이때 아이콘은 자동으로 최대화 아이콘으로 바뀝니다. 최대화 아이콘을 클릭하면 대화 상자가 원래 크기로 복원됩니다."
 
+#. Zhibj
+#: sc/uiconfig/scalc/ui/consolidatedialog.ui:482
+msgctxt "consolidatedialog|byrow"
+msgid "_Row labels"
+msgstr "행 레이블(_R)"
+
+#. SCoPe
+#: sc/uiconfig/scalc/ui/consolidatedialog.ui:502
+msgctxt "consolidatedialog|bycol"
+msgid "C_olumn labels"
+msgstr "열 레이블(_O)"
+
 #. eC2za
 #: sc/uiconfig/scalc/ui/correlationdialog.ui:269
 msgctxt "correlationdialog|extended_tip|CorrelationDialog"
@@ -4890,6 +5120,12 @@ msgstr "두 숫자 데이터 집합의 상관관계를 계산합니다."
 msgctxt "covariancedialog|extended_tip|CovarianceDialog"
 msgid "Calculates the covariance of two sets of numeric data."
 msgstr "두 숫자 데이터 집합의 공분산을 계산합니다."
+
+#. hJ9LB
+#: sc/uiconfig/scalc/ui/createnamesdialog.ui:113
+msgctxt "createnamesdialog|left"
+msgid "_Left column"
+msgstr "왼쪽 열(_L)"
 
 #. 7b5oQ
 #: sc/uiconfig/scalc/ui/databaroptions.ui:142
@@ -4915,6 +5151,12 @@ msgctxt "datbaroptions|extended_tip|max_value"
 msgid "Enter the value for the maximum"
 msgstr "최댓값을 입력합니다"
 
+#. TKfBV
+#: sc/uiconfig/scalc/ui/databaroptions.ui:216
+msgctxt "databaroptions|label1"
+msgid "Entry Values"
+msgstr "항목 값"
+
 #. E95Qc
 #: sc/uiconfig/scalc/ui/databaroptions.ui:287
 msgctxt "databaroptions|extended_tip|positive_colour"
@@ -4938,6 +5180,12 @@ msgstr "그라데이션"
 msgctxt "databaroptions|extended_tip|fill_type"
 msgid "Select if the fill in color is solid or gradient."
 msgstr "채우기 색을 단색으로 할지 그라데이션으로 할지 선택합니다."
+
+#. 4oGae
+#: sc/uiconfig/scalc/ui/databaroptions.ui:406
+msgctxt "databaroptions|label9"
+msgid "Color of vertical axis:"
+msgstr "세로 축 색상:"
 
 #. f95PC
 #: sc/uiconfig/scalc/ui/databaroptions.ui:427
@@ -4968,6 +5216,12 @@ msgstr "셀을 기준으로 한 백분율로 막대의 최대 길이를 설정�
 msgctxt "datbaroptions|extended_tip|only_bar"
 msgid "Select to have only the bar visible and have value invisible"
 msgstr "막대만 표시하고 값은 숨기려면 선택합니다"
+
+#. 2VgJW
+#: sc/uiconfig/scalc/ui/databaroptions.ui:598
+msgctxt "databaroptions|str_same_value"
+msgid "The minimum value must be less than the maximum value."
+msgstr "최솟값은 최댓값보다 작아야 합니다."
 
 #. ANVo4
 #: sc/uiconfig/scalc/ui/datafielddialog.ui:145
@@ -5059,6 +5313,12 @@ msgctxt "datafieldoptionsdialog|extended_tip|show"
 msgid "Turns on the automatic show feature."
 msgstr "자동 표시 기능을 켭니다."
 
+#. n8bpz
+#: sc/uiconfig/scalc/ui/datafieldoptionsdialog.ui:366
+msgctxt "datafieldoptionsdialog|showfromft"
+msgid "_From:"
+msgstr "위치(_F):"
+
 #. CKCMD
 #: sc/uiconfig/scalc/ui/datafieldoptionsdialog.ui:421
 msgctxt "datafieldoptionsdialog|extended_tip|items"
@@ -5088,6 +5348,12 @@ msgstr "계산에서 숨길 항목을 선택합니다."
 msgctxt "datafieldoptionsdialog|extended_tip|hierarchy"
 msgid "Select the hierarchy that you want to use. The pivot table must be based on an external source data that contains data hierarchies."
 msgstr "사용할 계층 구조를 선택합니다. 피벗 테이블은 데이터 계층 구조가 포함된 외부 원본 데이터를 기반으로 해야 합니다."
+
+#. SCweE
+#: sc/uiconfig/scalc/ui/dataform.ui:183
+msgctxt "dataform|restore"
+msgid "_Restore"
+msgstr "복원(_R)"
 
 #. Gqqaq
 #: sc/uiconfig/scalc/ui/dataform.ui:246
@@ -5281,6 +5547,12 @@ msgctxt "dataproviderdlg/preview"
 msgid "Preview"
 msgstr "미리 보기"
 
+#. GLYms
+#: sc/uiconfig/scalc/ui/datastreams.ui:404
+msgctxt "datastreams|unlimited"
+msgid "_Unlimited"
+msgstr "제한 없음(_U)"
+
 #. zGb3D
 #: sc/uiconfig/scalc/ui/datastreams.ui:466
 msgctxt "datastreams|extended_tip|DataStreamDialog"
@@ -5293,6 +5565,12 @@ msgctxt "datetimetransformationentry|name"
 msgid "Date and Time"
 msgstr "날짜 및 시간"
 
+#. P4zeS
+#: sc/uiconfig/scalc/ui/datetimetransformationentry.ui:48
+msgctxt "datetimetransformationentry|datestring"
+msgid "Date String"
+msgstr "날짜 문자열"
+
 #. BAjUz
 #: sc/uiconfig/scalc/ui/datetimetransformationentry.ui:57
 msgctxt "datetimetransformationentry|dayofweek"
@@ -5303,7 +5581,7 @@ msgstr "요일"
 #: sc/uiconfig/scalc/ui/datetimetransformationentry.ui:58
 msgctxt "datetimetransformationentry|dayofyear"
 msgid "Day of Year"
-msgstr "연중 일수"
+msgstr "연중 일자"
 
 #. FwYxx
 #: sc/uiconfig/scalc/ui/datetimetransformationentry.ui:59
@@ -5353,6 +5631,12 @@ msgctxt "definedatabaserangedialog|extended_tip|ContainsColumnLabels"
 msgid "Selected cell ranges contain labels."
 msgstr "선택한 셀 범위에 레이블이 있습니다."
 
+#. QBs5X
+#: sc/uiconfig/scalc/ui/definedatabaserangedialog.ui:375
+msgctxt "definedatabaserangedialog|ContainsTotalsRow"
+msgid "Contains _totals row"
+msgstr "합계 행 포함(_T)"
+
 #. XUDCV
 #: sc/uiconfig/scalc/ui/definedatabaserangedialog.ui:383
 msgctxt "definedatabaserangedialog|extended_tip|ContainsTotalsRow"
@@ -5364,6 +5648,12 @@ msgstr "데이터베이스 범위에 합계 행이 있습니다."
 msgctxt "definedatabaserangedialog|extended_tip|InsertOrDeleteCells"
 msgid "Automatically inserts new rows and columns into the database range in your document when new records are added to the database."
 msgstr "데이터베이스에 새 레코드가 추가되면 문서의 데이터베이스 범위에 새 행과 열을 자동으로 삽입합니다."
+
+#. q2F5V
+#: sc/uiconfig/scalc/ui/definedatabaserangedialog.ui:470
+msgctxt "definedatabaserangedialog|Operations"
+msgid "Operations:"
+msgstr "작업:"
 
 #. HREbq
 #: sc/uiconfig/scalc/ui/definename.ui:48
@@ -5467,6 +5757,12 @@ msgctxt "deletecolumnentry|extended_tip|ed_delete"
 msgid "Removes this entry from the transformation list."
 msgstr "변환 목록에서 이 항목을 제거합니다."
 
+#. pNGEC
+#: sc/uiconfig/scalc/ui/deletecontents.ui:139
+msgctxt "deletecontents|numbers"
+msgid "_Numbers"
+msgstr "숫자(_N)"
+
 #. qhUoD
 #: sc/uiconfig/scalc/ui/deletecontents.ui:196
 msgctxt "deletecontents|comments"
@@ -5503,6 +5799,12 @@ msgctxt "deleterowentry| extended_tip|ed_columns"
 msgid "Column index in the database range."
 msgstr "데이터베이스 범위의 열 색인입니다."
 
+#. gB36A
+#: sc/uiconfig/scalc/ui/descriptivestatisticsdialog.ui:8
+msgctxt "descriptivestatisticsdialog|DescriptiveStatisticsDialog"
+msgid "Descriptive Statistics"
+msgstr "기술 통계"
+
 #. 8UDQc
 #: sc/uiconfig/scalc/ui/descriptivestatisticsdialog.ui:270
 msgctxt "descriptivestatisticsdialog|extended_tip|DescriptiveStatisticsDialog"
@@ -5538,6 +5840,12 @@ msgstr "끌기 모드"
 msgctxt "dropmenu|extended_tip|hyperlink"
 msgid "Inserts a hyperlink when you drag-and-drop an object from the Navigator into a document."
 msgstr "탐색기에서 문서로 개체를 끌어다 놓으면 하이퍼링크를 삽입합니다."
+
+#. sRq6E
+#: sc/uiconfig/scalc/ui/dropmenu.ui:37
+msgctxt "dropmenu|link"
+msgid "Insert as Link"
+msgstr "링크로 삽입"
 
 #. sUfUu
 #: sc/uiconfig/scalc/ui/dropmenu.ui:43
@@ -5683,6 +5991,18 @@ msgctxt "erroralerttabpage|tsbshow"
 msgid "Show error _message when invalid values are entered"
 msgstr "잘못된 값을 입력하면 오류 메시지 표시(_M)"
 
+#. nWmSN
+#: sc/uiconfig/scalc/ui/exponentialsmoothingdialog.ui:14
+msgctxt "exponentialsmoothingdialog|ExponentialSmoothingDialog"
+msgid "Exponential Smoothing"
+msgstr "지수 평활법"
+
+#. w4UYJ
+#: sc/uiconfig/scalc/ui/exponentialsmoothingdialog.ui:285
+msgctxt "exponentialsmoothingdialog|smoothing-factor-label"
+msgid "Smoothing factor:"
+msgstr "평활 계수:"
+
 #. kcYtb
 #: sc/uiconfig/scalc/ui/exponentialsmoothingdialog.ui:342
 msgctxt "exponentialsmoothingdialog|extended_tip|ExponentialSmoothingDialog"
@@ -5707,6 +6027,12 @@ msgctxt "externaldata|extended_tip|ranges"
 msgid "Select the table or the data range that you want to insert."
 msgstr "삽입할 표 또는 데이터 범위를 선택합니다."
 
+#. EhEDC
+#: sc/uiconfig/scalc/ui/externaldata.ui:261
+msgctxt "externaldata|reload"
+msgid "_Update every:"
+msgstr "업데이트 간격(_U):"
+
 #. iBSZx
 #: sc/uiconfig/scalc/ui/externaldata.ui:342
 msgctxt "externaldata|label2"
@@ -5724,6 +6050,12 @@ msgstr "HTML, Calc, CSV 또는 Excel 파일의 데이터를 현재 시트에 링
 msgctxt "filldlg|extended_tip|autofill"
 msgid "Forms a series directly in the sheet."
 msgstr "시트에 직접 연속 데이터를 만듭니다."
+
+#. 3Mtj5
+#: sc/uiconfig/scalc/ui/filldlg.ui:338
+msgctxt "filldlg|day"
+msgid "Da_y"
+msgstr "일(_Y)"
 
 #. HF9aC
 #: sc/uiconfig/scalc/ui/filldlg.ui:347
@@ -5881,11 +6213,23 @@ msgctxt "sc|crisscross"
 msgid "Criss-cross Border"
 msgstr "십자 교차 테두리"
 
+#. 5pFcG
+#: sc/uiconfig/scalc/ui/floatinglinestyle.ui:72
+msgctxt "floatinglinestyle|more"
+msgid "_More Options..."
+msgstr "추가 옵션(_M)..."
+
 #. 6jM6K
 #: sc/uiconfig/scalc/ui/footerdialog.ui:8
 msgctxt "footerdialog|FooterDialog"
 msgid "Footers"
 msgstr "꼬리말"
+
+#. MskRi
+#: sc/uiconfig/scalc/ui/formulacalculationoptions.ui:138
+msgctxt "formulacalculationoptions|comboSyntaxRef"
+msgid "Use formula syntax"
+msgstr "수식 문법 사용"
 
 #. nGnBz
 #: sc/uiconfig/scalc/ui/formulacalculationoptions.ui:139
@@ -5910,6 +6254,12 @@ msgstr "Excel R1C1"
 msgctxt "formulacalculationoptions|comboSyntaxRef"
 msgid "Calc A1 | Excel A1"
 msgstr "Calc A1 | Excel A1"
+
+#. F7tji
+#: sc/uiconfig/scalc/ui/formulacalculationoptions.ui:168
+msgctxt "formulacalculationoptions|current_doc"
+msgid "Apply those settings to current document only"
+msgstr "이 설정을 현재 문서에만 적용"
 
 #. FY66D
 #: sc/uiconfig/scalc/ui/formulacalculationoptions.ui:212
@@ -6109,6 +6459,12 @@ msgctxt "gotosheetdialog|GoToSheetDialog"
 msgid "Displays a list of all visible sheets in your spreadsheet document."
 msgstr "스프레드시트 문서에서 표시되는 모든 시트의 목록을 보여 줍니다."
 
+#. PbDbU
+#: sc/uiconfig/scalc/ui/groupbydate.ui:303
+msgctxt "groupbydate|days"
+msgid "Number of _days:"
+msgstr "일수(_D):"
+
 #. skPBa
 #: sc/uiconfig/scalc/ui/headerfootercontent.ui:141
 msgctxt "headerfootercontent|extended_tip|textviewWND_LEFT"
@@ -6204,6 +6560,18 @@ msgstr "페이지 스타일에 대해 머리글 또는 꼬리말을 지정하거
 msgctxt "headerfooterdialog|HeaderFooterDialog"
 msgid "Headers/Footers"
 msgstr "머리글/꼬리말"
+
+#. Ed9o4
+#: sc/uiconfig/scalc/ui/imoptdialog.ui:144
+msgctxt "imoptdialog|asshown"
+msgid "Save cell content as _shown"
+msgstr "표시되는 대로 셀 내용 저장(_S)"
+
+#. DAEFJ
+#: sc/uiconfig/scalc/ui/imoptdialog.ui:179
+msgctxt "imoptdialog|quoteall"
+msgid "_Quote all text cells"
+msgstr "모든 텍스트 셀을 따옴표로 묶기(_Q)"
 
 #. vboDu
 #: sc/uiconfig/scalc/ui/imoptdialog.ui:187
@@ -6396,6 +6764,12 @@ msgstr "추가 단추를 클릭하여 새 정의된 이름을 추가합니다."
 msgctxt "managenamesdialog|extended_tip|ManageNamesDialog"
 msgid "Opens a dialog where you can specify a name for a selected area or a name for a formula expression."
 msgstr "선택한 영역의 이름 또는 수식 표현식의 이름을 지정할 수 있는 대화 상자를 엽니다."
+
+#. MfjB6
+#: sc/uiconfig/scalc/ui/mergecellsdialog.ui:80
+msgctxt "mergecellsdialog|label"
+msgid "Some cells are not empty."
+msgstr "일부 셀이 비어 있지 않습니다."
 
 #. ufnGZ
 #: sc/uiconfig/scalc/ui/mergecellsdialog.ui:202
@@ -6613,6 +6987,12 @@ msgctxt "navigatorpanel|extended_tip|NavigatorPanel"
 msgid "Activates and deactivates the Navigator."
 msgstr "탐색기를 활성화 및 비활성화합니다."
 
+#. iQSEv
+#: sc/uiconfig/scalc/ui/notebookbar.ui:2885
+msgctxt "CalcNotebookbar|FileMenuButton"
+msgid "_File"
+msgstr "파일(_F)"
+
 #. 5kZRD
 #: sc/uiconfig/scalc/ui/notebookbar.ui:4740
 msgctxt "CalcNotebookbar|HomeLabel"
@@ -6631,11 +7011,35 @@ msgctxt "CalcNotebookbar|StatisticsMenuButton"
 msgid "_Statistics"
 msgstr "통계(_S)"
 
+#. CBEHA
+#: sc/uiconfig/scalc/ui/notebookbar.ui:9287
+msgctxt "CalcNotebookbar|ReviewMenuButton"
+msgid "_Review"
+msgstr "검토(_R)"
+
+#. 7FXbr
+#: sc/uiconfig/scalc/ui/notebookbar.ui:9372
+msgctxt "CalcNotebookbar|ReviewLabel"
+msgid "~Review"
+msgstr "검토(~R)"
+
 #. SAv6Z
 #: sc/uiconfig/scalc/ui/notebookbar.ui:11431
 msgctxt "CalcNotebookbar|ImageMenuButton"
 msgid "Ima_ge"
 msgstr "이미지(_G)"
+
+#. EjbzV
+#: sc/uiconfig/scalc/ui/notebookbar.ui:12734
+msgctxt "CalcNotebookbar|DrawMenuButton"
+msgid "_Draw"
+msgstr "그리기(_D)"
+
+#. iagRv
+#: sc/uiconfig/scalc/ui/notebookbar.ui:12841
+msgctxt "CalcNotebookbar|DrawLabel"
+msgid "~Draw"
+msgstr "그리기(~D)"
 
 #. EgeGL
 #: sc/uiconfig/scalc/ui/notebookbar.ui:13299
@@ -6648,6 +7052,12 @@ msgstr "변환"
 msgctxt "CalcNotebookbar|ObjectMenuButton"
 msgid "_Object"
 msgstr "개체(_O)"
+
+#. xTKVv
+#: sc/uiconfig/scalc/ui/notebookbar.ui:13697
+msgctxt "CalcNotebookbar|FrameLabel"
+msgid "~Object"
+msgstr "개체(~O)"
 
 #. 5JVAt
 #: sc/uiconfig/scalc/ui/notebookbar.ui:15635
@@ -6919,11 +7329,29 @@ msgctxt "notebookbar_groupedbar_full|graphicB"
 msgid "Im_age"
 msgstr "이미지(_A)"
 
+#. punQr
+#: sc/uiconfig/scalc/ui/notebookbar_groupedbar_full.ui:5923
+msgctxt "notebookbar_groupedbar_full|arrange"
+msgid "_Arrange"
+msgstr "정렬(_A)"
+
 #. y4Sg3
 #: sc/uiconfig/scalc/ui/notebookbar_groupedbar_full.ui:6881
 msgctxt "notebookbar_groupedbar_full|commentsb"
 msgid "_Comments"
 msgstr "코멘트(_C)"
+
+#. dzADL
+#: sc/uiconfig/scalc/ui/notebookbar_groupedbar_full.ui:10183
+msgctxt "notebookbar_groupedbar_full|oleB"
+msgid "F_rame"
+msgstr "프레임(_R)"
+
+#. GjFnB
+#: sc/uiconfig/scalc/ui/notebookbar_groupedbar_full.ui:10597
+msgctxt "notebookbar_groupedbar_full|arrageOLE"
+msgid "_Arrange"
+msgstr "정렬(_A)"
 
 #. UCkYw
 #: sc/uiconfig/scalc/ui/numbertransformationentry.ui:29
@@ -6996,6 +7424,18 @@ msgstr "제곱근"
 msgctxt "numbertransformationentry|exponent"
 msgid "Exponent"
 msgstr "지수"
+
+#. BnauG
+#: sc/uiconfig/scalc/ui/numbertransformationentry.ui:59
+msgctxt "numbertransformationentry|iseven"
+msgid "Is Even"
+msgstr "짝수 여부"
+
+#. dy4uu
+#: sc/uiconfig/scalc/ui/numbertransformationentry.ui:60
+msgctxt "numbertransformationentry|isodd"
+msgid "Is Odd"
+msgstr "홀수 여부"
 
 #. ehRbw
 #: sc/uiconfig/scalc/ui/numbertransformationentry.ui:75
@@ -7207,6 +7647,12 @@ msgctxt "extended_tip|OptChangesPage"
 msgid "The Changes dialog specifies various options for highlighting recorded changes in documents."
 msgstr "변경 내용 대화 상자에서는 문서에 기록된 변경 내용을 강조하는 여러 옵션을 지정합니다."
 
+#. CrAWh
+#: sc/uiconfig/scalc/ui/optcompatibilitypage.ui:33
+msgctxt "optcompatibilitypage|label2"
+msgid "Select desired _key binding type. Changing the key binding type may overwrite some of the existing key bindings."
+msgstr "원하는 키 바인딩 유형(_K)을 선택합니다. 키 바인딩 유형을 변경하면 기존 키 바인딩의 일부를 덮어쓸 수 있습니다."
+
 #. S4zkN
 #: sc/uiconfig/scalc/ui/optcompatibilitypage.ui:114
 msgctxt "optcompatibilitypage|cellLinkCB"
@@ -7236,6 +7682,12 @@ msgstr "하이퍼링크"
 msgctxt "extended_tip|OptCompatibilityPage"
 msgid "Defines compatibility options for Calc."
 msgstr "Calc의 호환성 옵션을 정의합니다."
+
+#. Jcvih
+#: sc/uiconfig/scalc/ui/optdefaultpage.ui:36
+msgctxt "optdefaultpage|textsheetsnumber"
+msgid "_Number of worksheets in new document:"
+msgstr "새 문서 워크시트의 개수(_N):"
 
 #. jPutK
 #: sc/uiconfig/scalc/ui/optdefaultpage.ui:89
@@ -7279,17 +7731,47 @@ msgctxt "optformula|extended_tip|rowheightrecalc"
 msgid "Define either we want to calculate the optimal row heights or we do not want at load time."
 msgstr "불러올 때 최적 행 높이를 계산할지 여부를 정의합니다."
 
+#. xoCdo
+#: sc/uiconfig/scalc/ui/optformula.ui:211
+msgctxt "optformula|label4"
+msgid "Recalculation on File Load"
+msgstr "파일을 불러올 때 다시 계산"
+
+#. RwEz8
+#: sc/uiconfig/scalc/ui/optformula.ui:262
+msgctxt "optformula|calccustom"
+msgid "Custom (conversion of text to numbers and more):"
+msgstr "사용자 지정(텍스트를 숫자로 변환 등):"
+
+#. GQdGa
+#: sc/uiconfig/scalc/ui/optformula.ui:418
+msgctxt "optformula|reset"
+msgid "Rese_t Separators Settings"
+msgstr "구분 기호 설정 초기화(_T)"
+
 #. J6mTS
 #: sc/uiconfig/scalc/ui/optformula.ui:456
 msgctxt "extended_tip|OptFormula"
 msgid "Defines formula syntax options and loading options for Calc."
 msgstr "Calc의 수식 구문 옵션과 불러오기 옵션을 정의합니다."
 
+#. r7hJD
+#: sc/uiconfig/scalc/ui/optimalcolwidthdialog.ui:122
+msgctxt "optimalcolwidthdialog|default"
+msgid "_Default value"
+msgstr "기본값(_D)"
+
 #. RMGd4
 #: sc/uiconfig/scalc/ui/optimalcolwidthdialog.ui:130
 msgctxt "optimalcolwidthdialog|extended_tip|default"
 msgid "Defines the optimal column width in order to display the entire contents of the column."
 msgstr "열의 전체 내용이 표시되도록 최적 열 너비를 정의합니다."
+
+#. CFWSU
+#: sc/uiconfig/scalc/ui/optimalrowheightdialog.ui:121
+msgctxt "optimalrowheightdialog|default"
+msgid "_Default value"
+msgstr "기본값(_D)"
 
 #. FprUE
 #: sc/uiconfig/scalc/ui/optsortlists.ui:38
@@ -7981,11 +8463,53 @@ msgctxt "protectsheetdlg|extended_tip|ProtectSheetDialog"
 msgid "Protects the cells in the current sheet from being modified."
 msgstr "현재 시트의 셀이 수정되지 않도록 보호합니다."
 
+#. 3n2mh
+#: sc/uiconfig/scalc/ui/queryrunstreamscriptdialog.ui:13
+msgctxt "queryrunstreamscriptdialog|QueryRunStreamScriptDialog"
+msgid "This data stream is generated by a script. Do you want to execute %URL?"
+msgstr "이 데이터 스트림은 스크립트에 의해 생성됩니다. %URL을 실행하시겠습니까?"
+
 #. L25fm
 #: sc/uiconfig/scalc/ui/randomnumbergenerator.ui:155
 msgctxt "randomnumbergenerator|extended_tip|cell-range-edit"
 msgid "Define the range of cells to fill with random numbers. If you have previously selected a range, it will be displayed here."
 msgstr "난수로 채울 셀 범위를 정의합니다. 이전에 범위를 선택했다면 여기에 표시됩니다."
+
+#. fHkms
+#: sc/uiconfig/scalc/ui/randomnumbergenerator.ui:217
+msgctxt "randomnumbergenerator|distribution-label"
+msgid "Distribution:"
+msgstr "분포:"
+
+#. A75xG
+#: sc/uiconfig/scalc/ui/randomnumbergenerator.ui:234
+msgctxt "randomnumbergenerator|distribution-liststore"
+msgid "Uniform"
+msgstr "균등"
+
+#. 6GmrH
+#: sc/uiconfig/scalc/ui/randomnumbergenerator.ui:235
+msgctxt "randomnumbergenerator|distribution-liststore"
+msgid "Uniform Integer"
+msgstr "균등 정수"
+
+#. 5KkJA
+#: sc/uiconfig/scalc/ui/randomnumbergenerator.ui:236
+msgctxt "randomnumbergenerator|distribution-liststore"
+msgid "Normal"
+msgstr "정규"
+
+#. cZv7T
+#: sc/uiconfig/scalc/ui/randomnumbergenerator.ui:237
+msgctxt "randomnumbergenerator|distribution-liststore"
+msgid "Cauchy"
+msgstr "코시"
+
+#. D4e83
+#: sc/uiconfig/scalc/ui/randomnumbergenerator.ui:241
+msgctxt "randomnumbergenerator|distribution-liststore"
+msgid "Geometric"
+msgstr "기하"
 
 #. sAgsR
 #: sc/uiconfig/scalc/ui/randomnumbergenerator.ui:247
@@ -8010,6 +8534,12 @@ msgstr "난수 생성기 알고리즘을 시작하기 위해 설정하는 값입
 msgctxt "randomnumbergenerator|extended_tip|enable-rounding-check"
 msgid "Round the number to a given number of Decimal Places."
 msgstr "숫자를 지정한 소수 자릿수로 반올림합니다."
+
+#. nRvWV
+#: sc/uiconfig/scalc/ui/randomnumbergenerator.ui:435
+msgctxt "randomnumbergenerator|decimal-places-label"
+msgid "Decimal places:"
+msgstr "소수점 이하 자릿수:"
 
 #. Pdt9C
 #: sc/uiconfig/scalc/ui/randomnumbergenerator.ui:457
@@ -8155,17 +8685,41 @@ msgctxt "retypepassdialog|label2"
 msgid "Document Protection"
 msgstr "문서 보호"
 
+#. DrKUe
+#: sc/uiconfig/scalc/ui/retypepassworddialog.ui:168
+msgctxt "retypepassworddialog|mustmatch"
+msgid "New password must match the original password"
+msgstr "새로운 암호는 원래의 암호와 일치해야 합니다."
+
 #. bFRyx
 #: sc/uiconfig/scalc/ui/rightfooterdialog.ui:8
 msgctxt "rightfooterdialog|RightFooterDialog"
 msgid "Footer (right)"
 msgstr "꼬리말(오른쪽)"
 
+#. thALC
+#: sc/uiconfig/scalc/ui/rowheightdialog.ui:121
+msgctxt "rowheightdialog|default"
+msgid "_Default value"
+msgstr "기본값(_D)"
+
 #. stFFG
 #: sc/uiconfig/scalc/ui/rowheightdialog.ui:129
 msgctxt "rowheightdialog|extended_tip|default"
 msgid "Adjusts the row height to the size based on the default template. Existing contents may be shown vertically cropped. The height no longer increases automatically when you enter larger contents."
 msgstr "행 높이를 기본 템플릿에 기반한 크기로 조정합니다. 기존 내용이 세로로 잘려서 표시될 수 있습니다. 더 많은 내용을 입력해도 더 이상 높이가 자동으로 증가하지 않습니다."
+
+#. z864t
+#: sc/uiconfig/scalc/ui/samplingdialog.ui:20
+msgctxt "samplingdialog|SamplingDialog"
+msgid "Sampling"
+msgstr "표본 추출"
+
+#. xNEnn
+#: sc/uiconfig/scalc/ui/samplingdialog.ui:308
+msgctxt "samplingdialog|label3"
+msgid "Period:"
+msgstr "주기:"
 
 #. FkbDr
 #: sc/uiconfig/scalc/ui/samplingdialog.ui:320
@@ -8203,6 +8757,12 @@ msgctxt "scenariodialog|label2"
 msgid "Comment"
 msgstr "코멘트"
 
+#. RZHB9
+#: sc/uiconfig/scalc/ui/scenariodialog.ui:219
+msgctxt "scenariodialog|copysheet"
+msgid "Copy _entire sheet"
+msgstr "전체 시트 복사(_E)"
+
 #. NuN3J
 #: sc/uiconfig/scalc/ui/scenariodialog.ui:274
 msgctxt "scenariodialog|extended_tip|showframe"
@@ -8214,6 +8774,12 @@ msgstr "표에서 시나리오를 테두리로 강조합니다. 테두리 색은
 msgctxt "scenariodialog|extended_tip|bordercolor"
 msgid "Highlights the scenario in your table with a border. The color for the border is specified in the field to the right of this option."
 msgstr "표에서 시나리오를 테두리로 강조합니다. 테두리 색은 이 옵션 오른쪽의 필드에서 지정합니다."
+
+#. 6uiPw
+#: sc/uiconfig/scalc/ui/scenariodialog.ui:364
+msgctxt "scenariodialog|onft"
+msgid "on"
+msgstr "날짜"
 
 #. RrSE3
 #: sc/uiconfig/scalc/ui/scenariodialog.ui:396
@@ -8245,11 +8811,35 @@ msgctxt "extended_tip|unitlb"
 msgid "Defines the unit of measure in spreadsheets."
 msgstr "스프레드시트의 측정 단위를 정의합니다."
 
+#. zzQpA
+#: sc/uiconfig/scalc/ui/scgeneralpage.ui:126
+msgctxt "scgeneralpage|label1"
+msgid "Metrics"
+msgstr "단위"
+
+#. AESok
+#: sc/uiconfig/scalc/ui/scgeneralpage.ui:192
+msgctxt "scgeneralpage|neverrb"
+msgid "_Never"
+msgstr "안 함(_N)"
+
+#. GGhDQ
+#: sc/uiconfig/scalc/ui/scgeneralpage.ui:276
+msgctxt "scgeneralpage|editmodecb"
+msgid "Press Enter to switch to _edit mode"
+msgstr "Enter 키를 누르면 편집 모드로 전환(_E)"
+
 #. qVJpA
 #: sc/uiconfig/scalc/ui/scgeneralpage.ui:284
 msgctxt "extended_tip|editmodecb"
 msgid "Allows you to immediately edit the selected cell after pressing the Enter key."
 msgstr "Enter 키를 누른 후 선택한 셀을 바로 편집할 수 있습니다."
+
+#. zzFGH
+#: sc/uiconfig/scalc/ui/scgeneralpage.ui:296
+msgctxt "scgeneralpage|formatcb"
+msgid "Expand _formatting"
+msgstr "서식 확장(_F)"
 
 #. 8fqgH
 #: sc/uiconfig/scalc/ui/scgeneralpage.ui:304
@@ -8268,6 +8858,12 @@ msgstr "참조 범위에 인접하여 열이나 행을 삽입할 때 참조를 �
 msgctxt "extended_tip|alignlb"
 msgid "Determines the direction that the cursor in the spreadsheet will move after you press the Enter key."
 msgstr "Enter 키를 누른 후 스프레드시트에서 커서가 이동할 방향을 정합니다."
+
+#. dnDdz
+#: sc/uiconfig/scalc/ui/scgeneralpage.ui:359
+msgctxt "scgeneralpage|aligncb"
+msgid "Press Enter to _move selection"
+msgstr "Enter 키를 누르면 선택 영역 이동(_M)"
 
 #. UStnu
 #: sc/uiconfig/scalc/ui/scgeneralpage.ui:373
@@ -8293,6 +8889,12 @@ msgctxt "scgeneralpage|enter_paste_mode_cb"
 msgid "Press Enter to paste and clear clipboard"
 msgstr "Enter를 눌러 붙여넣고 클립보드 비우기"
 
+#. zW9SZ
+#: sc/uiconfig/scalc/ui/scgeneralpage.ui:428
+msgctxt "scgeneralpage|markhdrcb"
+msgid "Highlight sele_ction in column/row headers"
+msgstr "열/행 머리글에서 선택 영역 강조(_C)"
+
 #. payBv
 #: sc/uiconfig/scalc/ui/scgeneralpage.ui:436
 msgctxt "extended_tip|markhdrcb"
@@ -8316,6 +8918,12 @@ msgstr "활성 시트에만 저장이 적용되었을 때 경고 상자로 알�
 msgctxt "searchresults|ShowBox_Tooltip"
 msgid "Enable the dialog again at Tools - Options - %PRODUCTNAME Calc - View"
 msgstr "도구 - 옵션 - %PRODUCTNAME Calc - 보기에서 이 대화 상자를 다시 사용할 수 있습니다"
+
+#. BYmD6
+#: sc/uiconfig/scalc/ui/selectdatasource.ui:142
+msgctxt "selectdatasource|type"
+msgid "Table"
+msgstr "테이블"
 
 #. Q4fA3
 #: sc/uiconfig/scalc/ui/selectsheetviewdialog.ui:18
@@ -8389,6 +8997,54 @@ msgctxt "sharedleftheaderdialog|SharedLeftHeaderDialog"
 msgid "Headers"
 msgstr "머리글"
 
+#. MW6An
+#: sc/uiconfig/scalc/ui/sharedocumentdlg.ui:103
+msgctxt "sharedocumentdlg|share"
+msgid "_Share this spreadsheet with other users"
+msgstr "다른 사용자와 이 스프레드시트 공유(_S)"
+
+#. EC8AA
+#: sc/uiconfig/scalc/ui/sharedocumentdlg.ui:199
+msgctxt "sharedocumentdlg|accessed"
+msgid "Accessed"
+msgstr "액세스 시간"
+
+#. hHHJG
+#: sc/uiconfig/scalc/ui/sharedocumentdlg.ui:223
+msgctxt "sharedocumentdlg|label1"
+msgid "Users Currently Accessing This Spreadsheet"
+msgstr "현재 이 스프레드시트를 사용 중인 사용자"
+
+#. GvR5p
+#: sc/uiconfig/scalc/ui/sharedwarningdialog.ui:12
+msgctxt "sharedwarningdialog|SharedWarningDialog"
+msgid "The spreadsheet is in shared mode. This allows multiple users to access and edit the spreadsheet at the same time."
+msgstr "스프레드시트가 공유 모드로 되어 있습니다. 이렇게 하면 여러 사용자가 스프레드시트에 동시에 접근하고 편집할 수 있습니다."
+
+#. cPFdV
+#: sc/uiconfig/scalc/ui/sheetprintpage.ui:73
+msgctxt "sheetprintpage|radioBTN_TOPDOWN"
+msgid "_Top to bottom, then right"
+msgstr "위에서 아래, 그다음 오른쪽으로(_T)"
+
+#. a2f9m
+#: sc/uiconfig/scalc/ui/sheetprintpage.ui:94
+msgctxt "sheetprintpage|radioBTN_LEFTRIGHT"
+msgid "_Left to right, then down"
+msgstr "왼쪽에서 오른쪽, 그다음 아래로(_L)"
+
+#. Zmz6D
+#: sc/uiconfig/scalc/ui/sheetprintpage.ui:116
+msgctxt "sheetprintpage|checkBTN_PAGENO"
+msgid "First _page number:"
+msgstr "첫 페이지 번호(_P):"
+
+#. 6acF6
+#: sc/uiconfig/scalc/ui/sheetprintpage.ui:236
+msgctxt "sheetprintpage|checkBTN_HEADER"
+msgid "_Column and row headers"
+msgstr "열 및 행 머리글(_C)"
+
 #. gwu4K
 #: sc/uiconfig/scalc/ui/sheetprintpage.ui:274
 msgctxt "sheetprintpage|checkBTN_NOTES"
@@ -8401,11 +9057,29 @@ msgctxt "sheetprintpage|extended_tip|checkBTN_NOTES"
 msgid "Prints the comments defined in your spreadsheet."
 msgstr "스프레드시트에 지정된 코멘트를 인쇄합니다."
 
+#. 4B48Q
+#: sc/uiconfig/scalc/ui/sheetprintpage.ui:459
+msgctxt "sheetprintpage|labelSF"
+msgid "_Scaling factor:"
+msgstr "크기 조정 비율(_S):"
+
 #. LDbqC
 #: sc/uiconfig/scalc/ui/sheetprintpage.ui:479
 msgctxt "sheetprintpage|extended_tip|spinED_SCALEALL"
 msgid "Enter a scaling factor. Factors less than 100 reduce the pages, higher factors enlarge the pages."
 msgstr "배율을 입력합니다. 100보다 작으면 페이지가 축소되고, 크면 확대됩니다."
+
+#. SeMBt
+#: sc/uiconfig/scalc/ui/sheetprintpage.ui:596
+msgctxt "sheetprintpage|labelNP"
+msgid "N_umber of pages:"
+msgstr "페이지 수(_U):"
+
+#. CvyP8
+#: sc/uiconfig/scalc/ui/sheetprintpage.ui:644
+msgctxt "sheetprintpage|comboLB_SCALEMODE"
+msgid "Reduce/enlarge printout"
+msgstr "인쇄물 축소/확대"
 
 #. i7BEB
 #: sc/uiconfig/scalc/ui/sheetprintpage.ui:645
@@ -8437,6 +9111,12 @@ msgctxt "showchangesdialog|extended_tip|showchanges"
 msgid "Shows or hides recorded changes."
 msgstr "기록된 변경 내용을 표시하거나 숨깁니다."
 
+#. au2jE
+#: sc/uiconfig/scalc/ui/showchangesdialog.ui:122
+msgctxt "showchangesdialog|showaccepted"
+msgid "Show _accepted changes"
+msgstr "수락한 변경 사항 표시(_A)"
+
 #. f7GQr
 #: sc/uiconfig/scalc/ui/showchangesdialog.ui:130
 msgctxt "showchangesdialog|extended_tip|showaccepted"
@@ -8454,6 +9134,12 @@ msgstr "거부한 변경 내용을 표시하거나 숨깁니다."
 msgctxt "showchangesdialog|extended_tip|ShowChangesDialog"
 msgid "Shows or hides recorded changes."
 msgstr "기록된 변경 내용을 표시하거나 숨깁니다."
+
+#. qmxGg
+#: sc/uiconfig/scalc/ui/showdetaildialog.ui:18
+msgctxt "showdetaildialog|ShowDetail"
+msgid "Show Detail"
+msgstr "세부 정보 표시"
 
 #. 2NR97
 #: sc/uiconfig/scalc/ui/showsheetdialog.ui:154
@@ -8676,6 +9362,18 @@ msgstr "해 찾기 엔진을 선택합니다. 해 찾기 엔진이 하나만 설
 msgctxt "solveroptionsdialog|extended_tip|edit"
 msgid "If the current entry in the Settings listbox allows you to edit a value, you can click the Edit button. A dialog opens where you can change the value."
 msgstr "설정 목록 상자의 현재 항목이 값 편집을 허용하면 편집 단추를 클릭할 수 있습니다. 값을 바꿀 수 있는 대화 상자가 열립니다."
+
+#. EAFt4
+#: sc/uiconfig/scalc/ui/solversuccessdialog.ui:41
+msgctxt "solversuccessdialog|cancel"
+msgid "Restore Previous"
+msgstr "이전 값 복원"
+
+#. mUYPN
+#: sc/uiconfig/scalc/ui/solversuccessdialog.ui:71
+msgctxt "solversuccessdialog|label1"
+msgid "Do you want to keep the result or do you want to restore previous values?"
+msgstr "결과를 유지하시겠습니까, 아니면 이전 값을 복원하시겠습니까?"
 
 #. jEfR4
 #: sc/uiconfig/scalc/ui/sortcriteriapage.ui:79
@@ -9547,11 +10245,23 @@ msgctxt "subtotaloptionspage|extended_tip|ascending"
 msgid "Sorts beginning with the lowest value. You can define the sort rules on Data - Sort - Options."
 msgstr "가장 작은 값부터 정렬합니다. 데이터 - 정렬 - 옵션에서 정렬 규칙을 정의할 수 있습니다."
 
+#. maa6m
+#: sc/uiconfig/scalc/ui/subtotaloptionspage.ui:168
+msgctxt "subtotaloptionspage|descending"
+msgid "D_escending"
+msgstr "내림차순(_E)"
+
 #. 8iUpi
 #: sc/uiconfig/scalc/ui/subtotaloptionspage.ui:178
 msgctxt "subtotaloptionspage|extended_tip|descending"
 msgid "Sorts beginning with the highest value. You can define the sort rules on Data - Sort - Options."
 msgstr "가장 큰 값부터 정렬합니다. 데이터 - 정렬 - 옵션에서 정렬 규칙을 정의할 수 있습니다."
+
+#. 4rGHy
+#: sc/uiconfig/scalc/ui/subtotaloptionspage.ui:209
+msgctxt "subtotaloptionspage|btnuserdef"
+msgid "C_ustom sort order"
+msgstr "사용자 지정 정렬 순서(_U)"
 
 #. ikECk
 #: sc/uiconfig/scalc/ui/subtotaloptionspage.ui:260
@@ -9601,6 +10311,18 @@ msgctxt "textimportcsv|textlanguage"
 msgid "_Locale:"
 msgstr "로캘(_L):"
 
+#. GAQTV
+#: sc/uiconfig/scalc/ui/textimportcsv.ui:147
+msgctxt "textimportcsv|textfromrow"
+msgid "From ro_w:"
+msgstr "시작 행(_W):"
+
+#. 9eEuK
+#: sc/uiconfig/scalc/ui/textimportcsv.ui:283
+msgctxt "textimportcsv|toseparatedby"
+msgid "_Separated by"
+msgstr "구분 기호로 나누기(_S)"
+
 #. R8EM8
 #: sc/uiconfig/scalc/ui/textimportcsv.ui:304
 msgctxt "textimportcsv|todetectseparator"
@@ -9618,6 +10340,12 @@ msgstr "감지한 구분 기호를 사용합니다."
 msgctxt "textimportcsv|extended_tip|removespace"
 msgid "Removes starting and trailing spaces from data fields."
 msgstr "데이터 필드의 앞뒤 공백을 제거합니다."
+
+#. jhHJJ
+#: sc/uiconfig/scalc/ui/textimportcsv.ui:445
+msgctxt "textimportcsv|space"
+msgid "S_pace"
+msgstr "공백(_P)"
 
 #. aCntQ
 #: sc/uiconfig/scalc/ui/textimportcsv.ui:483
@@ -9673,6 +10401,12 @@ msgctxt "textimportcsv|extended_tip|evaluateformulas"
 msgid "When this option is enabled, cell content starting with an '=' equal sign is evaluated as formula expression. Otherwise, content is imported as text."
 msgstr "이 옵션을 사용하면 '=' 등호로 시작하는 셀 내용을 수식 표현식으로 계산합니다. 사용하지 않으면 내용을 텍스트로 가져옵니다."
 
+#. BpC82
+#: sc/uiconfig/scalc/ui/textimportcsv.ui:686
+msgctxt "textimportcsv|skipemptycells"
+msgid "If enabled, blank cells in source will not override the target."
+msgstr "사용하면 원본의 빈 셀이 대상을 덮어쓰지 않습니다."
+
 #. tEG2b
 #: sc/uiconfig/scalc/ui/textimportcsv.ui:691
 msgctxt "textimportcsv|extended_tip|skipemptycells"
@@ -9697,6 +10431,12 @@ msgctxt "textimportcsv|alwaysshow"
 msgid "_Always show on import"
 msgstr "가져올 때 항상 표시(_A)"
 
+#. RNFRE
+#: sc/uiconfig/scalc/ui/textimportoptions.ui:8
+msgctxt "textimportoptions|TextImportOptionsDialog"
+msgid "Import Options"
+msgstr "가져오기 옵션"
+
 #. oMBob
 #: sc/uiconfig/scalc/ui/textimportoptions.ui:129
 msgctxt "textimportoptions|label2"
@@ -9708,6 +10448,18 @@ msgstr "가져오기에 사용할 로캘 선택"
 msgctxt "textimportoptions|convertdata"
 msgid "Detect numbers with _scientific notation"
 msgstr "과학적 표기법 숫자 감지(_S)"
+
+#. 3HG48
+#: sc/uiconfig/scalc/ui/texttransformationentry.ui:29
+msgctxt "texttransformationentry|name"
+msgid "Text Transformation"
+msgstr "텍스트 변환"
+
+#. PTyGj
+#: sc/uiconfig/scalc/ui/texttransformationentry.ui:51
+msgctxt "texttransformation_type|trim"
+msgid "Trim"
+msgstr "공백 제거"
 
 #. FaUMW
 #: sc/uiconfig/scalc/ui/texttransformationentry.ui:66
@@ -9763,6 +10515,12 @@ msgctxt "extended_tip|rangefind"
 msgid "Specifies that each reference is highlighted in color in the formula. The cell range is also enclosed by a colored border as soon as the cell containing the reference is selected for editing."
 msgstr "수식에서 각 참조를 색으로 강조하도록 지정합니다. 참조가 든 셀을 편집하려고 선택하면 셀 범위도 색 테두리로 둘러쌉니다."
 
+#. ah84V
+#: sc/uiconfig/scalc/ui/tpviewpage.ui:223
+msgctxt "tpviewpage|anchor"
+msgid "_Anchor"
+msgstr "고정 위치(_A)"
+
 #. B5SJi
 #: sc/uiconfig/scalc/ui/tpviewpage.ui:231
 msgctxt "extended_tip|anchor"
@@ -9804,6 +10562,12 @@ msgstr "코멘트 작성자"
 msgctxt "extended_tip|cbNoteAuthor"
 msgid "Specifies whether the author of the comment is displayed above the comment."
 msgstr "코멘트 위에 코멘트 작성자를 표시할지 지정합니다."
+
+#. oCEpm
+#: sc/uiconfig/scalc/ui/tpviewpage.ui:381
+msgctxt "tpviewpage|rowcolheader"
+msgid "Colu_mn/row headers"
+msgstr "열/행 머리글(_M)"
 
 #. sF7Bk
 #: sc/uiconfig/scalc/ui/tpviewpage.ui:389
@@ -9863,7 +10627,19 @@ msgstr "그리기 개체, 프레임, 그래픽 및 기타 개체를 옮길 때 �
 #: sc/uiconfig/scalc/ui/tpviewpage.ui:718
 msgctxt "extended_tip|_Grid lines:"
 msgid "Specifies when grid lines will be displayed. "
-msgstr "눈금선을 표시할 시점을 지정합니다. "
+msgstr "격자선을 표시할 시점을 지정합니다. "
+
+#. BUibB
+#: sc/uiconfig/scalc/ui/tpviewpage.ui:732
+msgctxt "tpviewpage|grid"
+msgid "Show"
+msgstr "표시"
+
+#. GXPYd
+#: sc/uiconfig/scalc/ui/tpviewpage.ui:733
+msgctxt "tpviewpage|grid"
+msgid "Show on colored cells"
+msgstr "색이 있는 셀에도 표시"
 
 #. vFtNT
 #: sc/uiconfig/scalc/ui/tpviewpage.ui:738
@@ -9913,6 +10689,12 @@ msgctxt "extended_tip|rbSystemCursor"
 msgid "Shows the pointer as the system default, typically as an arrow."
 msgstr "시스템 기본 포인터를 표시합니다. 보통 화살표 모양입니다."
 
+#. Cb4AM
+#: sc/uiconfig/scalc/ui/tpviewpage.ui:862
+msgctxt "tpviewpage|label1"
+msgid "Visual Aids"
+msgstr "시각적 보조 도구"
+
 #. QZdvR
 #: sc/uiconfig/scalc/ui/tpviewpage.ui:899
 msgctxt "extended_tip|Ob_jects/Images:"
@@ -9925,11 +10707,23 @@ msgctxt "extended_tip|Char_ts:"
 msgid "Defines if charts in your document are shown or hidden."
 msgstr "문서의 차트를 표시할지 숨길지 정의합니다."
 
+#. q544D
+#: sc/uiconfig/scalc/ui/tpviewpage.ui:931
+msgctxt "tpviewpage|draw_label"
+msgid "_Drawing objects:"
+msgstr "그리기 개체(_D):"
+
 #. fhVCA
 #: sc/uiconfig/scalc/ui/tpviewpage.ui:937
 msgctxt "extended_tip|_Drawing objects:"
 msgid "Defines if drawing objects in your document are shown or hidden."
 msgstr "문서의 그리기 개체를 표시할지 숨길지 정의합니다."
+
+#. mpELg
+#: sc/uiconfig/scalc/ui/tpviewpage.ui:951
+msgctxt "tpviewpage|objgrf"
+msgid "Show"
+msgstr "표시"
 
 #. oKpbX
 #: sc/uiconfig/scalc/ui/tpviewpage.ui:956
@@ -9937,11 +10731,23 @@ msgctxt "extended_tip|objgrf"
 msgid "Defines if objects and graphics are shown or hidden."
 msgstr "개체와 그래픽을 표시할지 숨길지 정의합니다."
 
+#. wFBeZ
+#: sc/uiconfig/scalc/ui/tpviewpage.ui:970
+msgctxt "tpviewpage|diagram"
+msgid "Show"
+msgstr "표시"
+
 #. oVE9C
 #: sc/uiconfig/scalc/ui/tpviewpage.ui:975
 msgctxt "extended_tip|diagram"
 msgid "Defines if charts in your document are shown or hidden."
 msgstr "문서의 차트를 표시할지 숨길지 정의합니다."
+
+#. YaiTQ
+#: sc/uiconfig/scalc/ui/tpviewpage.ui:989
+msgctxt "tpviewpage|draw"
+msgid "Show"
+msgstr "표시"
 
 #. FDGKD
 #: sc/uiconfig/scalc/ui/tpviewpage.ui:994
@@ -9960,6 +10766,12 @@ msgstr "Calc 기본 창에 표시할 요소를 정의합니다. 표에서 값 �
 msgctxt "ttestdialog|extended_tip|TTestDialog"
 msgid "Calculates the paired t-Test of two data samples."
 msgstr "두 데이터 표본의 대응 t-검정을 계산합니다."
+
+#. h7unP
+#: sc/uiconfig/scalc/ui/ungroupdialog.ui:132
+msgctxt "ungroupdialog|includeLabel"
+msgid "Deactivate for"
+msgstr "해제 대상"
 
 #. hCaRD
 #: sc/uiconfig/scalc/ui/validationcriteriapage.ui:49
@@ -10015,6 +10827,12 @@ msgctxt "validationcriteriapage|extended_tip|max"
 msgid "Enter the maximum value for the data validation option that you selected in the Allow box."
 msgstr "허용 상자에서 선택한 데이터 유효성 검사 옵션의 최댓값을 입력합니다."
 
+#. NBBSA
+#: sc/uiconfig/scalc/ui/validationdialog.ui:8
+msgctxt "validationdialog|ValidationDialog"
+msgid "Validity"
+msgstr "유효성 검사"
+
 #. EHf6R
 #: sc/uiconfig/scalc/ui/validationhelptabpage.ui:90
 msgctxt "validationhelptabpage|inputhelp_label"
@@ -10027,11 +10845,23 @@ msgctxt "validationhelptabpage|extended_tip|inputhelp_text"
 msgid "Enter the message that you want to display when the cell or cell range is selected."
 msgstr "셀이나 셀 범위를 선택할 때 표시할 메시지를 입력합니다."
 
+#. XEHEu
+#: sc/uiconfig/scalc/ui/warnautocorrect.ui:13
+msgctxt "warnautocorrect|WarnAutoCorrect"
+msgid "%PRODUCTNAME Calc found an error in the formula entered."
+msgstr "%PRODUCTNAME Calc가 입력한 수식에서 오류를 발견했습니다."
+
 #. 7BDGp
 #: sc/uiconfig/scalc/ui/warnautocorrect.ui:14
 msgctxt "warnautocorrect|WarnAutoCorrect"
 msgid "Do you want to accept the correction proposed below?"
 msgstr "아래에 제안한 수정 사항을 수락하시겠습니까?"
+
+#. eN8dT
+#: sc/uiconfig/scalc/ui/xmlsourcedialog.ui:276
+msgctxt "xmlsourcedialog|label4"
+msgid "Map to Document"
+msgstr "문서에 매핑"
 
 #. bPHtB
 #: sc/uiconfig/scalc/ui/ztestdialog.ui:305
@@ -10789,7 +11619,7 @@ msgstr "텍스트"
 
 msgctxt "ocGET_DATE_VALUE"
 msgid "A text enclosed in quotation marks which returns a date in a %PRODUCTNAME date format."
-msgstr "%PRODUCTNAME 시간 형식으로 표시된 시간을 따옴표로 묶은 텍스트입니다."
+msgstr "%PRODUCTNAME 날짜 형식의 날짜를 반환하는, 따옴표로 묶은 텍스트입니다."
 
 msgctxt "ocGET_DAY"
 msgid "Returns the sequential date of the month as an integer (1-31) in relation to the date value."
@@ -10857,7 +11687,7 @@ msgstr "날짜 목록"
 
 msgctxt "ocNETWORKDAYS"
 msgid "Optional set of one or more dates to be considered as holiday."
-msgstr "공휴일로 지정할 하나 이상의 추가 일자 모음"
+msgstr "공휴일로 간주할 하나 이상의 날짜 모음입니다(선택 사항)."
 
 msgctxt "ocNETWORKDAYS"
 msgid "Array"
@@ -10865,7 +11695,7 @@ msgstr "배열"
 
 msgctxt "ocNETWORKDAYS"
 msgid "Optional list of numbers to indicate working (0) and weekend (non-zero) days. When omitted, weekend is Saturday and Sunday."
-msgstr "근무일과 주말로 지정할 추가 날자 목록. 생략하면 토요일과 일요일을 주말로 설정합니다."
+msgstr "근무일(0)과 주말(0이 아닌 값)을 나타내는 숫자 목록입니다(선택 사항). 생략하면 토요일과 일요일이 주말입니다."
 
 msgctxt "ocNETWORKDAYS_MS"
 msgid "Returns the number of workdays between two dates using arguments to indicate weekend days and holidays."
@@ -10893,7 +11723,7 @@ msgstr "숫자 또는 문자열"
 
 msgctxt "ocNETWORKDAYS_MS"
 msgid "Optional number or string to indicate when weekends occur. When omitted, weekend is Saturday and Sunday."
-msgstr "주말을 가리키는 추가적인 숫자나 문자열. 생략하면 토요일과 일요일을 주말로 설정합니다."
+msgstr "주말을 지정하는 숫자 또는 문자열입니다(선택 사항). 생략하면 토요일과 일요일이 주말입니다."
 
 msgctxt "ocNETWORKDAYS_MS"
 msgid "Array"
@@ -10901,7 +11731,7 @@ msgstr "배열"
 
 msgctxt "ocNETWORKDAYS_MS"
 msgid "Optional set of one or more dates to be considered as holiday."
-msgstr "공휴일로 지정할 하나 이상의 추가 일자 모음"
+msgstr "공휴일로 간주할 하나 이상의 날짜 모음입니다(선택 사항)."
 
 msgctxt "ocWORKDAY_MS"
 msgid "Returns the serial number of the date before or after a number of workdays using arguments to indicate weekend days and holidays."
@@ -10917,7 +11747,7 @@ msgstr "시작 날짜입니다."
 
 msgctxt "ocWORKDAY_MS"
 msgid "Days"
-msgstr "날짜"
+msgstr "일수"
 
 msgctxt "ocWORKDAY_MS"
 msgid "The number of workdays before or after start date."
@@ -10929,7 +11759,7 @@ msgstr "숫자 또는 문자열"
 
 msgctxt "ocWORKDAY_MS"
 msgid "Optional number or string to indicate when weekends occur. When omitted, weekend is Saturday and Sunday."
-msgstr "주말을 가리키는 추가적인 숫자나 문자열. 생략하면 토요일과 일요일을 주말로 설정합니다."
+msgstr "주말을 지정하는 숫자 또는 문자열입니다(선택 사항). 생략하면 토요일과 일요일이 주말입니다."
 
 msgctxt "ocWORKDAY_MS"
 msgid "Array"
@@ -10937,7 +11767,7 @@ msgstr "배열"
 
 msgctxt "ocWORKDAY_MS"
 msgid "Optional set of one or more dates to be considered as holiday."
-msgstr "공휴일로 지정할 하나 이상의 추가 일자 모음"
+msgstr "공휴일로 간주할 하나 이상의 날짜 모음입니다(선택 사항)."
 
 msgctxt "ocGET_HOUR"
 msgid "Determines the sequential number of the hour of the day (0-23) for the time value."
@@ -11053,7 +11883,7 @@ msgstr "유형"
 
 msgctxt "ocGET_DAY_OF_WEEK"
 msgid "Fixes the beginning of the week and the type of calculation to be used."
-msgstr "사용할 계산 유형과 주의 시작을 수정합니다."
+msgstr "주의 시작 요일과 사용할 계산 유형을 지정합니다."
 
 msgctxt "ocGET_YEAR"
 msgid "Returns the year of a date value as an integer."
@@ -11429,7 +12259,7 @@ msgstr "기간"
 
 msgctxt "ocIPMT"
 msgid "Periods. The periods for which the compounded interest is to be calculated. P = 1 denotes for the first period, P = NPER for the last one."
-msgstr "기간입니다. 복리 이자를 계산할 기간입니다. P = 1은 첫번째 기간을, P = NPER은 마지막 기간을 의미합니다."
+msgstr "기간입니다. 복리 이자를 계산할 기간입니다. P = 1은 첫 번째 기간을, P = NPER은 마지막 기간을 의미합니다."
 
 msgctxt "ocIPMT"
 msgid "NPER"
@@ -11481,7 +12311,7 @@ msgstr "기간"
 
 msgctxt "ocPPMT"
 msgid "Period. The period for which the repayments are to be calculated. Per = 1 denotes for the first period, P = NPER for the last"
-msgstr "기간입니다. 상환 금액을 계산할 기간입니다. Per = 1은 첫번째 기간을, P = NPER은 마지막 기간을 의미합니다."
+msgstr "기간입니다. 상환 금액을 계산할 기간입니다. Per = 1은 첫 번째 기간을, P = NPER은 마지막 기간을 의미합니다."
 
 msgctxt "ocPPMT"
 msgid "NPER"
@@ -11549,7 +12379,7 @@ msgstr "S"
 
 msgctxt "ocCUM_PRINC"
 msgid "The start period. The first period to be taken into account. S = 1 denotes the very first period."
-msgstr "시작 기간. 계산에 참고할 첫 시작 기간. S = 1 은 첫 시작 기간을 의미합니다."
+msgstr "시작 기간입니다. 계산에 포함할 첫 번째 기간입니다. S = 1은 맨 처음 기간을 의미합니다."
 
 msgctxt "ocCUM_PRINC"
 msgid "E"
@@ -11557,7 +12387,7 @@ msgstr "E"
 
 msgctxt "ocCUM_PRINC"
 msgid "End period. The last period to be taken into account."
-msgstr "최종 기간입니다. 계산에 고려할 최종 기간."
+msgstr "최종 기간입니다. 계산에 포함할 마지막 기간입니다."
 
 msgctxt "ocCUM_PRINC"
 msgid "Type"
@@ -11601,7 +12431,7 @@ msgstr "S"
 
 msgctxt "ocCUM_IPMT"
 msgid "The start period. The first period to be taken into account. S = 1 denotes the very first period."
-msgstr "시작 기간. 계산에 참고할 첫 시작 기간. S = 1 은 첫 시작 기간을 의미합니다."
+msgstr "시작 기간입니다. 계산에 포함할 첫 번째 기간입니다. S = 1은 맨 처음 기간을 의미합니다."
 
 msgctxt "ocCUM_IPMT"
 msgid "E"
@@ -11645,7 +12475,7 @@ msgstr "내용연수"
 
 msgctxt "ocSYD"
 msgid "Useful life. The number of periods in the useful life of the asset."
-msgstr "내용연수입니다. 자산이 감가 상각되는 기간수(자산의 내용연수)입니다."
+msgstr "내용연수입니다. 자산이 감가 상각되는 기간 수(자산의 내용연수)입니다."
 
 msgctxt "ocSYD"
 msgid "Period"
@@ -11681,7 +12511,7 @@ msgstr "내용연수"
 
 msgctxt "ocSLN"
 msgid "Useful life. The number of periods in the useful life of the asset."
-msgstr "내용연수입니다. 자산이 감가 상각되는 기간수(자산의 내용연수)입니다."
+msgstr "내용연수입니다. 자산이 감가 상각되는 기간 수(자산의 내용연수)입니다."
 
 msgctxt "ocDDB"
 msgid "Calculates the depreciation of an asset for a specific period using the double-declining balance method or declining balance factor."
@@ -11709,7 +12539,7 @@ msgstr "내용연수"
 
 msgctxt "ocDDB"
 msgid "Useful life. The number of periods in the useful life of the asset."
-msgstr "내용연수입니다. 자산이 감가 상각되는 기간수(자산의 내용연수)입니다."
+msgstr "내용연수입니다. 자산이 감가 상각되는 기간 수(자산의 내용연수)입니다."
 
 msgctxt "ocDDB"
 msgid "Period"
@@ -11721,11 +12551,11 @@ msgstr "기간입니다. 평균 내용연수 항목과 같은 시간 단위를 �
 
 msgctxt "ocDDB"
 msgid "Factor"
-msgstr "요소"
+msgstr "계수"
 
 msgctxt "ocDDB"
 msgid "Factor. The factor for balance decline. F = 2 means a double declining balance factor"
-msgstr "요소입니다. 잔액 체감의 요소입니다. F = 2는 이중 체감 요소를 의미합니다."
+msgstr "계수입니다. 잔액 체감 계수입니다. F = 2는 이중 체감 계수를 의미합니다."
 
 msgctxt "ocDB"
 msgid "Returns the real depreciation of an asset for a specified period using the fixed-declining balance method."
@@ -11753,7 +12583,7 @@ msgstr "내용연수"
 
 msgctxt "ocDB"
 msgid "Useful life. The number of periods in the useful life of the asset."
-msgstr "내용연수입니다. 자산이 감가 상각되는 기간수(자산의 내용연수)입니다."
+msgstr "내용연수입니다. 자산이 감가 상각되는 기간 수(자산의 내용연수)입니다."
 
 msgctxt "ocDB"
 msgid "Period"
@@ -11789,7 +12619,7 @@ msgstr "잔존 가치"
 
 msgctxt "ocVBD"
 msgid "Salvage. The salvage value of an asset at the end of its useful life."
-msgstr "잔존 가치입니다. 자산이 감가 상각되는 말기 자산의 잔존 가치입니다."
+msgstr "잔존 가치입니다. 내용연수 말기의 자산 잔존 가치입니다."
 
 msgctxt "ocVBD"
 msgid "Life"
@@ -11797,7 +12627,7 @@ msgstr "내용연수"
 
 msgctxt "ocVBD"
 msgid "Useful life. The number of periods in the useful life of the asset."
-msgstr "내용연수입니다. 자산이 감가 상각되는 기간수(자산의 내용연수)입니다."
+msgstr "내용연수입니다. 자산이 감가 상각되는 기간 수(자산의 내용연수)입니다."
 
 msgctxt "ocVBD"
 msgid "Start"
@@ -11805,7 +12635,7 @@ msgstr "시작"
 
 msgctxt "ocVBD"
 msgid "Start. The first period for depreciation in the same time unit as the useful life."
-msgstr "시작 시점입니다. 내용연수와 같은 시간 단위를 사용하는 감가상각의 첫번째 기간입니다."
+msgstr "시작 시점입니다. 내용연수와 같은 시간 단위를 사용하는 감가상각의 첫 번째 기간입니다."
 
 msgctxt "ocVBD"
 msgid "End"
@@ -11817,11 +12647,11 @@ msgstr "최종 시점입니다. 내용연수와 같은 시간 단위를 사용�
 
 msgctxt "ocVBD"
 msgid "Factor"
-msgstr "요소"
+msgstr "계수"
 
 msgctxt "ocVBD"
 msgid "Factor. The factor for the reduction of the depreciation. Factor = 2 denotes double rate depreciation."
-msgstr "요소. 감가상각 감면의 요소입니다. F = 2는 이중 체감법을 의미합니다."
+msgstr "계수입니다. 감가상각 감소 계수입니다. 계수 = 2는 이중 체감법을 의미합니다."
 
 msgctxt "ocVBD"
 msgid "NoSwitch"
@@ -11869,7 +12699,7 @@ msgstr "NPER"
 
 msgctxt "ocNOMINAL"
 msgid "Periods. The number of interest payment per year."
-msgstr "기간입니다. 연간 이자 납입 기간수입니다."
+msgstr "기간입니다. 연간 이자 지급 횟수입니다."
 
 msgctxt "ocNPV"
 msgid "Net present value. Calculates the net present value of an investment based on a series of periodic payments and a discount rate."
@@ -11933,7 +12763,7 @@ msgstr "투자에 대한 이자율(배열 내 음수값)입니다."
 
 msgctxt "ocMIRR"
 msgid "Reinvest rate"
-msgstr "재투자 비율"
+msgstr "재투자 이자율"
 
 msgctxt "ocMIRR"
 msgid "Interest rate for reinvestments (the positive values in the array)."
@@ -12189,7 +13019,7 @@ msgstr "값"
 
 msgctxt "ocTYPE"
 msgid "The value for which the data type is to be determined."
-msgstr "데이터 유형을 지정하는 값입니다."
+msgstr "데이터 유형을 확인할 값입니다."
 
 msgctxt "ocCELL"
 msgid "Determines information about address, formatting or contents of a cell."
@@ -12229,7 +13059,7 @@ msgstr "논리 값"
 
 msgctxt "ocNOT"
 msgid "An expression that can be either TRUE or FALSE."
-msgstr "식의 값은 TRUE 또는 FALSE 입니다."
+msgstr "TRUE 또는 FALSE가 될 수 있는 식입니다."
 
 msgctxt "ocTRUE"
 msgid "Returns the logical value TRUE."
@@ -12249,7 +13079,7 @@ msgstr "TRUE 또는 FALSE인 임의의 값 또는 식입니다."
 
 msgctxt "ocIF"
 msgid "Then value"
-msgstr "값"
+msgstr "참일 때 값"
 
 msgctxt "ocIF"
 msgid "The result of the function if the logical test returns a TRUE."
@@ -12257,7 +13087,7 @@ msgstr "논리 검사에서 TRUE를 돌려주는 경우 표시할 함수의 결�
 
 msgctxt "ocIF"
 msgid "Otherwise value"
-msgstr "다른 값"
+msgstr "거짓일 때 값"
 
 msgctxt "ocIF"
 msgid "The result of the function if the logical test returns FALSE."
@@ -12273,7 +13103,7 @@ msgstr "값"
 
 msgctxt "ocIF_ERROR"
 msgid "The value to be calculated."
-msgstr "변환할 값입니다."
+msgstr "계산할 값입니다."
 
 msgctxt "ocIF_ERROR"
 msgid "Alternative value"
@@ -12281,7 +13111,7 @@ msgstr "대체값"
 
 msgctxt "ocIF_ERROR"
 msgid "The alternative to be returned, should value be an error value."
-msgstr "값이 오류값이면 대체값이 리턴됩니다."
+msgstr "값이 오류 값이면 반환할 대체 값입니다."
 
 msgctxt "ocIF_NA"
 msgid "Returns value if not a #N/A error, else alternative."
@@ -12293,7 +13123,7 @@ msgstr "값"
 
 msgctxt "ocIF_NA"
 msgid "The value to be calculated."
-msgstr "변환할 값입니다."
+msgstr "계산할 값입니다."
 
 msgctxt "ocIF_NA"
 msgid "Alternative value"
@@ -12301,7 +13131,7 @@ msgstr "대체값"
 
 msgctxt "ocIF_NA"
 msgid "The alternative to be returned, should value be a #N/A error."
-msgstr "값이 오류값이면 대체값이 리턴됩니다."
+msgstr "값이 #N/A 오류이면 반환할 대체 값입니다."
 
 msgctxt "ocOR"
 msgid "Returns TRUE if an argument is TRUE."
@@ -12349,7 +13179,7 @@ msgstr "숫자"
 
 msgctxt "ocABS"
 msgid "The number whose absolute value is to be returned."
-msgstr "절대값을 구할 숫자입니다."
+msgstr "절댓값을 구할 숫자입니다."
 
 msgctxt "ocPOWER"
 msgid "Returns a^b, base a raised to the power of exponent b."
@@ -12361,7 +13191,7 @@ msgstr "밑수"
 
 msgctxt "ocPOWER"
 msgid "The base a of the power a^b."
-msgstr "a^b 거듭제곱의 기수 a입니다."
+msgstr "a^b 거듭제곱의 밑수 a입니다."
 
 msgctxt "ocPOWER"
 msgid "Exponent"
@@ -12381,7 +13211,7 @@ msgstr "범위"
 
 msgctxt "ocCOUNT_EMPTY_CELLS"
 msgid "The range in which empty cells are to be counted."
-msgstr "빈 셀을 셀 범위입니다."
+msgstr "빈 셀의 개수를 구할 범위입니다."
 
 msgctxt "ocPI"
 msgid "Returns the value of the number Pi."
@@ -12477,7 +13307,7 @@ msgstr "평균 범위"
 
 msgctxt "ocAVERAGE_IF"
 msgid "The range from which the values are to be averaged."
-msgstr "값의 총합을 구할 범위입니다."
+msgstr "평균을 구할 값이 있는 범위입니다."
 
 msgctxt "ocSUM_IFS"
 msgid "Totals the values of cells in a range that meet multiple criteria in multiple ranges."
@@ -12505,7 +13335,7 @@ msgstr "기준 "
 
 msgctxt "ocSUM_IFS"
 msgid "Criteria 1, criteria 2,... are the criteria to be applied to the ranges given."
-msgstr "지정된 범위에 적용된 조건1, 조건2,..."
+msgstr "지정한 범위에 적용할 조건 1, 조건 2,..."
 
 msgctxt "ocAVERAGE_IFS"
 msgid "Averages the value of the cells that meet multiple criteria in multiple ranges."
@@ -12517,7 +13347,7 @@ msgstr "평균 범위"
 
 msgctxt "ocAVERAGE_IFS"
 msgid "The range from which the values are to be averaged."
-msgstr "값의 총합을 구할 범위입니다."
+msgstr "평균을 구할 값이 있는 범위입니다."
 
 msgctxt "ocAVERAGE_IFS"
 msgid "Range "
@@ -12533,7 +13363,7 @@ msgstr "기준 "
 
 msgctxt "ocAVERAGE_IFS"
 msgid "Criteria 1, criteria 2,... are the criteria to be applied to the ranges given."
-msgstr "지정된 범위에 적용된 조건1, 조건2,..."
+msgstr "지정한 범위에 적용할 조건 1, 조건 2,..."
 
 msgctxt "ocCOUNT_IFS"
 msgid "Counts the cells that meet multiple criteria in multiple ranges."
@@ -12553,7 +13383,7 @@ msgstr "기준 "
 
 msgctxt "ocCOUNT_IFS"
 msgid "Criteria 1, criteria 2,... are the criteria to be applied to the ranges given."
-msgstr "지정된 범위에 적용된 조건1, 조건2,..."
+msgstr "지정한 범위에 적용할 조건 1, 조건 2,..."
 
 msgctxt "ocCOUNT_IF"
 msgid "Counts the arguments which meet the set conditions."
@@ -12665,7 +13495,7 @@ msgstr "숫자"
 
 msgctxt "ocARC_COS"
 msgid "A value between -1 and 1 for which the arccosine is to be returned."
-msgstr "아크 코사인을 구할 -1에서 1 사이의 값입니다."
+msgstr "아크코사인을 구할 -1에서 1 사이의 값입니다."
 
 msgctxt "ocARC_SIN"
 msgid "Returns the arcsine of a number."
@@ -12689,7 +13519,7 @@ msgstr "숫자"
 
 msgctxt "ocARC_COS_HYP"
 msgid "A value greater than or equal to 1 for which the inverse hyperbolic cosine is to be returned."
-msgstr "1보다 크거나 같은 역쌍곡코사인 값을 반환합니다."
+msgstr "역쌍곡 코사인을 구할 1 이상의 값입니다."
 
 msgctxt "ocARC_SIN_HYP"
 msgid "Returns the inverse hyperbolic sine of a number."
@@ -12725,7 +13555,7 @@ msgstr "숫자"
 
 msgctxt "ocARC_TAN"
 msgid "The value for which the arctangent is to be returned."
-msgstr "아크 탄젠트를 구할 값입니다."
+msgstr "아크탄젠트를 구할 값입니다."
 
 msgctxt "ocARC_COT_HYP"
 msgid "Returns the inverse hyperbolic cotangent of a number."
@@ -12877,7 +13707,7 @@ msgstr "각도"
 
 msgctxt "ocCOSECANT"
 msgid "The angle in radians for which the cosecant is to be calculated."
-msgstr "코탄젠트를 계산할 라디안 단위의 각도입니다."
+msgstr "코시컨트를 계산할 라디안 단위의 각도입니다."
 
 msgctxt "ocSECANT"
 msgid "Return the secant of an angle. SEC(x)=1/COS(x)"
@@ -12889,7 +13719,7 @@ msgstr "각도"
 
 msgctxt "ocSECANT"
 msgid "The angle in radians for which the secant is to be calculated."
-msgstr "시컨트을 계산할 라디안 단위의 각도입니다."
+msgstr "시컨트를 계산할 라디안 단위의 각도입니다."
 
 msgctxt "ocCOSECANT_HYP"
 msgid "Return the hyperbolic cosecant of a hyperbolic angle. CSCH(x)=1/SINH(x)"
@@ -12901,7 +13731,7 @@ msgstr "각도"
 
 msgctxt "ocCOSECANT_HYP"
 msgid "The hyperbolic angle in radians for which the hyperbolic cosecant is to be calculated."
-msgstr "라디언 단위로 쌍곡선 각도의 쌍곡선 코시컨트가 계산됩니다."
+msgstr "쌍곡 코시컨트를 계산할 라디안 단위의 쌍곡각입니다."
 
 msgctxt "ocSECANT_HYP"
 msgid "Return the hyperbolic secant of a hyperbolic angle. SECH(x)=1/COSH(x)"
@@ -12913,7 +13743,7 @@ msgstr "각도"
 
 msgctxt "ocSECANT_HYP"
 msgid "The hyperbolic angle in radians for which the hyperbolic secant is to be calculated."
-msgstr "라디언 단위로 쌍곡선 각도의 쌍곡선 시컨트가 계산됩니다."
+msgstr "쌍곡 시컨트를 계산할 라디안 단위의 쌍곡각입니다."
 
 msgctxt "ocDEG"
 msgid "Converts a radian to degrees"
@@ -12969,7 +13799,7 @@ msgstr "밑수"
 
 msgctxt "ocLOG"
 msgid "The base of the logarithm. If omitted, the base is regarded as 10."
-msgstr "알고리즘 기본값. 이를 생략하면 기본값은 10으로 가정됩니다."
+msgstr "로그의 밑입니다. 생략하면 밑을 10으로 간주합니다."
 
 msgctxt "ocLN"
 msgid "Calculates the natural logarithm of a number."
@@ -13037,7 +13867,7 @@ msgstr "숫자"
 
 msgctxt "ocPLUS_MINUS"
 msgid "The number for which the algebraic sign is to be determined."
-msgstr "대수 기호를 지정하는 숫자입니다."
+msgstr "부호를 판별할 숫자입니다."
 
 msgctxt "ocSUB_TOTAL"
 msgid "Calculates subtotals in a spreadsheet."
@@ -13077,7 +13907,7 @@ msgstr "옵션"
 
 msgctxt "ocAGGREGATE"
 msgid "Option index. Is an index of the possible ignore options."
-msgstr "선택 사항 목록. 무시할 선택 사항 목록"
+msgstr "옵션 색인입니다. 가능한 무시 옵션의 색인입니다."
 
 msgctxt "ocAGGREGATE"
 msgid "Reference 1 or array"
@@ -13093,7 +13923,7 @@ msgstr "참조 2..n 또는 k "
 
 msgctxt "ocAGGREGATE"
 msgid "The cells of the range which are to be taken into account or mandatory 2nd argument for certain functions."
-msgstr "계산할 셀 범위이거나 특정 기능을 위한 두번째 특수 인수"
+msgstr "계산할 셀 범위이거나, 특정 함수에 필수인 두 번째 인수입니다."
 
 msgctxt "ocINT"
 msgid "Rounds a number down to the nearest integer."
@@ -13157,7 +13987,7 @@ msgstr "숫자"
 
 msgctxt "ocROUND_UP"
 msgid "The number to be rounded up."
-msgstr "반올림할 숫자입니다."
+msgstr "올림할 숫자입니다."
 
 msgctxt "ocROUND_UP"
 msgid "Count"
@@ -13197,7 +14027,7 @@ msgstr "숫자"
 
 msgctxt "ocEVEN"
 msgid "The number to be rounded up."
-msgstr "반올림할 숫자입니다."
+msgstr "올림할 숫자입니다."
 
 msgctxt "ocODD"
 msgid "Rounds a positive number up and negative number down to the nearest odd integer."
@@ -13209,7 +14039,7 @@ msgstr "숫자"
 
 msgctxt "ocODD"
 msgid "The number to be rounded up."
-msgstr "반올림할 숫자입니다."
+msgstr "올림할 숫자입니다."
 
 msgctxt "ocCEIL_MS"
 msgid ""
@@ -13225,7 +14055,7 @@ msgstr "숫자"
 
 msgctxt "ocCEIL_MS"
 msgid "The number to be rounded up."
-msgstr "반올림할 숫자입니다."
+msgstr "올림할 숫자입니다."
 
 msgctxt "ocCEIL_MS"
 msgid "Significance"
@@ -13233,7 +14063,7 @@ msgstr "유의값"
 
 msgctxt "ocCEIL_MS"
 msgid "The number to whose multiple the value is rounded."
-msgstr "배수로 값을 반올림할 숫자입니다."
+msgstr "이 숫자의 배수로 값을 올림합니다."
 
 msgctxt "ocCEIL_PRECISE"
 msgid "Rounds a number up to the nearest multiple of significance, regardless of sign of significance."
@@ -13245,7 +14075,7 @@ msgstr "숫자"
 
 msgctxt "ocCEIL_PRECISE"
 msgid "The number to be rounded up."
-msgstr "반올림할 숫자입니다."
+msgstr "올림할 숫자입니다."
 
 msgctxt "ocCEIL_PRECISE"
 msgid "Significance"
@@ -13253,7 +14083,7 @@ msgstr "유의값"
 
 msgctxt "ocCEIL_PRECISE"
 msgid "The number to whose multiple the value is rounded."
-msgstr "배수로 값을 반올림할 숫자입니다."
+msgstr "이 숫자의 배수로 값을 올림합니다."
 
 msgctxt "ocCEIL_ISO"
 msgid "Rounds a number up to the nearest multiple of significance, regardless of sign of significance."
@@ -13265,7 +14095,7 @@ msgstr "숫자"
 
 msgctxt "ocCEIL_ISO"
 msgid "The number to be rounded up."
-msgstr "반올림할 숫자입니다."
+msgstr "올림할 숫자입니다."
 
 msgctxt "ocCEIL_ISO"
 msgid "Significance"
@@ -13273,7 +14103,7 @@ msgstr "유의값"
 
 msgctxt "ocCEIL_ISO"
 msgid "The number to whose multiple the value is rounded."
-msgstr "배수로 값을 반올림할 숫자입니다."
+msgstr "이 숫자의 배수로 값을 올림합니다."
 
 msgctxt "ocCEIL"
 msgid "Rounds a number up to the nearest multiple of significance."
@@ -13285,7 +14115,7 @@ msgstr "숫자"
 
 msgctxt "ocCEIL"
 msgid "The number to be rounded up."
-msgstr "반올림할 숫자입니다."
+msgstr "올림할 숫자입니다."
 
 msgctxt "ocCEIL"
 msgid "Significance"
@@ -13293,7 +14123,7 @@ msgstr "유의값"
 
 msgctxt "ocCEIL"
 msgid "If given the number to whose multiple the value is rounded, else -1 or 1 depending on sign of Number."
-msgstr "값의 배수로 반올림 된 수를 지정하면 숫자의 부호에 따라 -1 또는 1이 됩니다."
+msgstr "지정하면 이 숫자의 배수로 값을 올림하고, 생략하면 숫자의 부호에 따라 -1 또는 1을 사용합니다."
 
 msgctxt "ocCEIL"
 msgid "Mode"
@@ -13301,7 +14131,7 @@ msgstr "모드"
 
 msgctxt "ocCEIL"
 msgid "If given and not equal to zero then rounded up according to amount when a negative number and significance."
-msgstr "지정한 숫자가 0이 아니면 음수 및 유의값인 경우 총액에 따라 반올림합니다."
+msgstr "지정한 값이 0이 아니면, 숫자와 유의값이 음수일 때 절댓값을 기준으로 올림합니다."
 
 msgctxt "ocCEIL_MATH"
 msgid "Rounds a number up to the nearest multiple of significance."
@@ -13313,7 +14143,7 @@ msgstr "숫자"
 
 msgctxt "ocCEIL_MATH"
 msgid "The number to be rounded up."
-msgstr "반올림할 숫자입니다."
+msgstr "올림할 숫자입니다."
 
 msgctxt "ocCEIL_MATH"
 msgid "Significance"
@@ -13321,7 +14151,7 @@ msgstr "유의값"
 
 msgctxt "ocCEIL_MATH"
 msgid "If given the number to whose multiple the value is rounded, else 1."
-msgstr "값의 배수로 반올림 된 수를 지정하거나, 1을 지정합니다."
+msgstr "지정하면 이 숫자의 배수로 값을 올림하고, 생략하면 1을 사용합니다."
 
 msgctxt "ocCEIL_MATH"
 msgid "Mode"
@@ -13329,7 +14159,7 @@ msgstr "모드"
 
 msgctxt "ocCEIL_MATH"
 msgid "For negative numbers; if given and not equal to zero then rounds away from zero, else rounds towards zero."
-msgstr "음수; 지정한 숫자가 0이 아니면, 0에서 멀어지도록 반올림되고, 그렇지 않으면 0에 가까워지도록 반올림됩니다."
+msgstr "음수에 적용됩니다. 지정한 값이 0이 아니면 0에서 먼 쪽으로, 그렇지 않으면 0에 가까운 쪽으로 반올림합니다."
 
 msgctxt "ocFLOOR"
 msgid "Rounds number down to the nearest multiple of significance."
@@ -13357,7 +14187,7 @@ msgstr "모드"
 
 msgctxt "ocFLOOR"
 msgid "If given and not equal to zero then rounded towards zero with negative number and significance."
-msgstr "지정한 숫자가 0이 아니면, 음수 및 유의값과 함께 0에 가까워지도록 반올림됩니다."
+msgstr "지정한 값이 0이 아니면, 숫자와 유의값이 음수일 때 0에 가까운 쪽으로 반올림합니다."
 
 msgctxt "ocFLOOR_MS"
 msgid ""
@@ -13409,7 +14239,7 @@ msgstr "모드"
 
 msgctxt "ocFLOOR_MATH"
 msgid "For negative numbers; if given and not equal to or less than zero rounds towards zero."
-msgstr "음수; 지정한 숫자가 0이 아니거나 0보다 작으면, 0에 가까워지도록 반올림됩니다."
+msgstr "음수에 적용됩니다. 지정한 값이 0이 아니거나 0보다 작으면 0에 가까운 쪽으로 반올림합니다."
 
 msgctxt "ocFLOOR_PRECISE"
 msgid "Rounds number down (towards -∞) to the nearest multiple of significance."
@@ -13497,7 +14327,7 @@ msgstr "배열"
 
 msgctxt "ocMAT_DET"
 msgid "The array for which the determinant is to be determined."
-msgstr "행렬식을 지정하는 배열입니다."
+msgstr "행렬식을 구할 배열입니다."
 
 msgctxt "ocMAT_INV"
 msgid "Returns the inverse of an array."
@@ -13509,7 +14339,7 @@ msgstr "배열"
 
 msgctxt "ocMAT_INV"
 msgid "The array to be inverted."
-msgstr "역배열을 구할 배열입니다."
+msgstr "역행렬을 구할 배열입니다."
 
 msgctxt "ocMSVD"
 msgid "Returns one part of the singular value decomposition of an array."
@@ -13541,7 +14371,7 @@ msgstr "차원"
 
 msgctxt "ocMATRIX_UNIT"
 msgid "The size of the unitary array."
-msgstr "unitary 배열의 크기입니다."
+msgstr "단위 행렬의 크기입니다."
 
 msgctxt "ocBYCOL"
 msgid "Applies a function to each column of an array. Returns an single-row array of the same width."
@@ -13713,11 +14543,11 @@ msgstr "데이터의 배열입니다."
 
 msgctxt "ocFREQUENCY"
 msgid "Classes"
-msgstr "클래스"
+msgstr "계급"
 
 msgctxt "ocFREQUENCY"
 msgid "The array for forming classes."
-msgstr "클래스 형성을 위한 배열입니다."
+msgstr "계급을 구성하기 위한 배열입니다."
 
 msgctxt "ocLINEST"
 msgid "Calculates parameters of the linear regression as an array."
@@ -13741,15 +14571,15 @@ msgstr "X 데이터 배열입니다."
 
 msgctxt "ocLINEST"
 msgid "Linear type"
-msgstr "선형"
+msgstr "선형 유형"
 
 msgctxt "ocLINEST"
 msgid "If type = 0 the linears will be calculated through the zero point, or else moved linears."
-msgstr "유형=0인 경우 선형은 0점을 통해 계산되며 0이 아닌 경우에는 선형을 이동합니다."
+msgstr "유형이 0이면 원점을 지나는 직선으로, 그렇지 않으면 이동한 직선으로 계산합니다."
 
 msgctxt "ocLINEST"
 msgid "Stats"
-msgstr "상태"
+msgstr "통계"
 
 msgctxt "ocLINEST"
 msgid "If parameter = 0 then only the regression coefficient will be calculated, otherwise other values as well."
@@ -13785,7 +14615,7 @@ msgstr "유형 = 0이면 y=m^x로, 아니면 y=b*m^x로 함수를 계산합니�
 
 msgctxt "ocLOGEST"
 msgid "Stats"
-msgstr "상태"
+msgstr "통계"
 
 msgctxt "ocLOGEST"
 msgid "If parameter = 0 then only the regression coefficient will be calculated, otherwise other values as well."
@@ -13821,11 +14651,11 @@ msgstr "값의 재계산을 위한 X 데이터 배열입니다."
 
 msgctxt "ocTREND"
 msgid "Linear type"
-msgstr "선형"
+msgstr "선형 유형"
 
 msgctxt "ocTREND"
 msgid "If type = 0 the linears will be calculated through the zero point, or else moved linears."
-msgstr "유형=0인 경우 선형은 0점을 통해 계산되며 0이 아닌 경우에는 선형을 이동합니다."
+msgstr "유형이 0이면 원점을 지나는 직선으로, 그렇지 않으면 이동한 직선으로 계산합니다."
 
 msgctxt "ocGROWTH"
 msgid "Calculates points on the exponential regression function."
@@ -13885,7 +14715,7 @@ msgstr "값 "
 
 msgctxt "ocCOUNT_2"
 msgid "Value 1, value 2, ... are arguments representing the values to be counted."
-msgstr "값 1, 값 2, ...는 횟수에 포함되는 인수입니다."
+msgstr "값 1, 값 2, ...는 개수를 셀 값을 나타내는 인수입니다."
 
 msgctxt "ocMAX"
 msgid "Returns the maximum value in a list of arguments."
@@ -13897,7 +14727,7 @@ msgstr "숫자 "
 
 msgctxt "ocMAX"
 msgid "Number 1, number 2, ... are numerical arguments for which the largest number is to be determined."
-msgstr "숫자 1, 숫자 2, ...는 최대 숫자를 지정하는 숫자 인수입니다."
+msgstr "숫자 1, 숫자 2, ...는 가장 큰 수를 구할 숫자 인수입니다."
 
 msgctxt "ocMAX_A"
 msgid "Returns the maximum value in a list of arguments. Text is evaluated as Zero."
@@ -13909,7 +14739,7 @@ msgstr "값 "
 
 msgctxt "ocMAX_A"
 msgid "Value 1, value 2,    are arguments whose largest value is to be determined."
-msgstr "값 1, 값 2,    는 최대값을 지정하는 인수입니다."
+msgstr "값 1, 값 2,    는 최댓값을 구할 인수입니다."
 
 msgctxt "ocMIN"
 msgid "Returns the minimum value in a list of arguments."
@@ -13921,7 +14751,7 @@ msgstr "숫자 "
 
 msgctxt "ocMIN"
 msgid "Number 1, number 2, ... are numerical arguments for which the smallest number is to be determined."
-msgstr "숫자 1, 숫자 2, ...는 최소 숫자를 지정하는 숫자 인수입니다."
+msgstr "숫자 1, 숫자 2, ...는 가장 작은 수를 구할 숫자 인수입니다."
 
 msgctxt "ocMIN_A"
 msgid "Returns the smallest value in a list of arguments. Text is evaluated as zero."
@@ -13933,7 +14763,7 @@ msgstr "값 "
 
 msgctxt "ocMIN_A"
 msgid "Value 1; value 2;... are arguments whose smallest number is to be determined."
-msgstr "값 1; 값 2;...는 최소값을 지정하는 인수입니다."
+msgstr "값 1; 값 2;...는 최솟값을 구할 인수입니다."
 
 msgctxt "ocVAR"
 msgid "Calculates the variance based on a sample."
@@ -13981,7 +14811,7 @@ msgstr "숫자 "
 
 msgctxt "ocVAR_P"
 msgid "Number 1, number 2, ... are numerical arguments which represent a population."
-msgstr "숫자 1, 숫자 2, ...는 모집단의 표본 집단을 표시하는 숫자 인수입니다."
+msgstr "숫자 1, 숫자 2, ...는 모집단을 나타내는 숫자 인수입니다."
 
 msgctxt "ocVAR_P_MS"
 msgid "Calculates variance based on the entire population."
@@ -13993,7 +14823,7 @@ msgstr "숫자 "
 
 msgctxt "ocVAR_P_MS"
 msgid "Number 1, number 2, ... are numerical arguments which represent a population."
-msgstr "숫자 1, 숫자 2, ...는 모집단의 표본 집단을 표시하는 숫자 인수입니다."
+msgstr "숫자 1, 숫자 2, ...는 모집단을 나타내는 숫자 인수입니다."
 
 msgctxt "ocVAR_P_A"
 msgid "Returns the variance based on the entire population. Text is evaluated as zero."
@@ -14053,7 +14883,7 @@ msgstr "숫자 "
 
 msgctxt "ocST_DEV_P"
 msgid "Number 1, number 2, ... are numerical arguments which portray a population."
-msgstr "숫자 1, 숫자 2, ...는 모집단의 표본 집단을 표시하는 숫자 인수입니다."
+msgstr "숫자 1, 숫자 2, ...는 모집단을 나타내는 숫자 인수입니다."
 
 msgctxt "ocST_DEV_P_MS"
 msgid "Calculates the standard deviation based on the entire population."
@@ -14065,7 +14895,7 @@ msgstr "숫자 "
 
 msgctxt "ocST_DEV_P_MS"
 msgid "Number 1, number 2, ... are numerical arguments which portray a population."
-msgstr "숫자 1, 숫자 2, ...는 모집단의 표본 집단을 표시하는 숫자 인수입니다."
+msgstr "숫자 1, 숫자 2, ...는 모집단을 나타내는 숫자 인수입니다."
 
 msgctxt "ocST_DEV_P_A"
 msgid "Returns the standard deviation based on the entire population. Text is evaluated as zero."
@@ -14273,7 +15103,7 @@ msgstr "알파"
 
 msgctxt "ocPERCENTILE_EXC"
 msgid "The percentile value, range 0...1, exclusive."
-msgstr "백분위값, 범위 0...1, 배타적"
+msgstr "0...1 범위(0과 1 제외)의 백분위수 값입니다."
 
 msgctxt "ocPERCENTILE_INC"
 msgid "Returns the alpha percentile of a sample."
@@ -14293,7 +15123,7 @@ msgstr "알파"
 
 msgctxt "ocPERCENTILE_INC"
 msgid "The percentile value, range 0...1, inclusive."
-msgstr "백분위값, 범위 0...1, 포괄적"
+msgstr "0...1 범위(0과 1 포함)의 백분위수 값입니다."
 
 msgctxt "ocQUARTILE"
 msgid "Returns the quartile of a sample."
@@ -14413,7 +15243,7 @@ msgstr "값"
 
 msgctxt "ocPERCENT_RANK"
 msgid "The value for which percentage ranking is to be determined."
-msgstr "백분율 순위를 지정하는 값입니다."
+msgstr "백분율 순위를 구할 값입니다."
 
 msgctxt "ocPERCENT_RANK"
 msgid "Significance"
@@ -14441,7 +15271,7 @@ msgstr "값"
 
 msgctxt "ocPERCENT_RANK_EXC"
 msgid "The value for which percentage ranking is to be determined."
-msgstr "백분율 순위를 지정하는 값입니다."
+msgstr "백분율 순위를 구할 값입니다."
 
 msgctxt "ocPERCENT_RANK_EXC"
 msgid "Significance"
@@ -14469,7 +15299,7 @@ msgstr "값"
 
 msgctxt "ocPERCENT_RANK_INC"
 msgid "The value for which percentage ranking is to be determined."
-msgstr "백분율 순위를 지정하는 값입니다."
+msgstr "백분율 순위를 구할 값입니다."
 
 msgctxt "ocPERCENT_RANK_INC"
 msgid "Significance"
@@ -14489,7 +15319,7 @@ msgstr "값"
 
 msgctxt "ocRANK"
 msgid "The value for which the rank is to be determined."
-msgstr "순위를 지정하는 값입니다."
+msgstr "순위를 구할 값입니다."
 
 msgctxt "ocRANK"
 msgid "Data"
@@ -14517,7 +15347,7 @@ msgstr "값"
 
 msgctxt "ocRANK_EQ"
 msgid "The value for which the rank is to be determined."
-msgstr "순위를 지정하는 값입니다."
+msgstr "순위를 구할 값입니다."
 
 msgctxt "ocRANK_EQ"
 msgid "Data"
@@ -14545,7 +15375,7 @@ msgstr "값"
 
 msgctxt "ocRANK_AVG"
 msgid "The value for which the rank is to be determined."
-msgstr "순위를 지정하는 값입니다."
+msgstr "순위를 구할 값입니다."
 
 msgctxt "ocRANK_AVG"
 msgid "Data"
@@ -14581,7 +15411,7 @@ msgstr "알파"
 
 msgctxt "ocTRIM_MEAN"
 msgid "The percentage of marginal data that is not to be taken into account."
-msgstr "계산하지 않을 한계 데이터의 백분율입니다."
+msgstr "계산에서 제외할 양 끝 데이터의 백분율입니다."
 
 msgctxt "ocPROB"
 msgid "Returns the discrete probability of an interval."
@@ -14609,15 +15439,15 @@ msgstr "시작"
 
 msgctxt "ocPROB"
 msgid "The start of the value interval whose probabilities is to be totalled."
-msgstr "확률의 총합을 구할 시작 값 구간입니다."
+msgstr "확률의 총합을 구할 값 구간의 시작값입니다."
 
 msgctxt "ocPROB"
 msgid "End"
-msgstr "최종"
+msgstr "끝"
 
 msgctxt "ocPROB"
 msgid "The end of the value interval where the probabilities are to be totalled."
-msgstr "확률의 총합을 구할 최종값 구간입니다."
+msgstr "확률의 총합을 구할 값 구간의 끝값입니다."
 
 msgctxt "ocB"
 msgid "Returns the probability of a trial result using binomial distribution."
@@ -14629,7 +15459,7 @@ msgstr "시행"
 
 msgctxt "ocB"
 msgid "The number of trials."
-msgstr "시행 기간입니다."
+msgstr "시행 횟수입니다."
 
 msgctxt "ocB"
 msgid "SP"
@@ -14701,7 +15531,7 @@ msgstr "숫자"
 
 msgctxt "ocFISHER_INV"
 msgid "The value that is to be transformed back."
-msgstr "다시 변환될 값입니다."
+msgstr "역변환할 값입니다."
 
 msgctxt "ocBINOM_DIST"
 msgid "Values of the binomial distribution."
@@ -14737,7 +15567,7 @@ msgstr "C"
 
 msgctxt "ocBINOM_DIST"
 msgid "Cumulated. C=0 calculates the individual probability, C=1 the cumulated probability."
-msgstr "누적 C=0인 경우에는 개별 확률을, C=1인 경우에는 누적 확률을 계산합니다."
+msgstr "누적 여부입니다. C=0이면 개별 확률을, C=1이면 누적 확률을 계산합니다."
 
 msgctxt "ocBINOM_DIST_MS"
 msgid "Values of the binomial distribution."
@@ -14773,7 +15603,7 @@ msgstr "C"
 
 msgctxt "ocBINOM_DIST_MS"
 msgid "Cumulated. C=0 calculates the individual probability, C=1 the cumulated probability."
-msgstr "누적 C=0인 경우에는 개별 확률을, C=1인 경우에는 누적 확률을 계산합니다."
+msgstr "누적 여부입니다. C=0이면 개별 확률을, C=1이면 누적 확률을 계산합니다."
 
 msgctxt "ocNEG_BINOM_VERT"
 msgid "Values of the negative binomial distribution."
@@ -14837,7 +15667,7 @@ msgstr "누적"
 
 msgctxt "ocNEG_BINOM_DIST_MS"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocCRIT_BINOM"
 msgid "Returns the smallest value for which the cumulative binomial distribution is greater than or equal to a criterion value."
@@ -14921,7 +15751,7 @@ msgstr "누적"
 
 msgctxt "ocPOISSON_DIST"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE or omitted calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocPOISSON_DIST_MS"
 msgid "Returns the Poisson distribution."
@@ -14949,7 +15779,7 @@ msgstr "누적"
 
 msgctxt "ocPOISSON_DIST_MS"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE or omitted calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocNORM_DIST"
 msgid "Values of the normal distribution."
@@ -14985,7 +15815,7 @@ msgstr "C"
 
 msgctxt "ocNORM_DIST"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE or omitted calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocNORM_DIST_MS"
 msgid "Values of the normal distribution."
@@ -15021,7 +15851,7 @@ msgstr "C"
 
 msgctxt "ocNORM_DIST_MS"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocNORM_INV"
 msgid "Values of the inverse normal distribution."
@@ -15109,7 +15939,7 @@ msgstr "누적"
 
 msgctxt "ocSTD_NORM_DIST_MS"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocS_NORM_INV"
 msgid "Values of the inverse standard normal distribution."
@@ -15153,7 +15983,7 @@ msgstr "평균"
 
 msgctxt "ocLOG_NORM_DIST"
 msgid "The mean value of the log normal distribution. It is set to 0 if omitted."
-msgstr "로그 정규 분포의 평균 값입니다. 생략하면 0으로 지정됩니다."
+msgstr "로그 정규 분포의 평균값입니다. 생략하면 0으로 지정됩니다."
 
 msgctxt "ocLOG_NORM_DIST"
 msgid "STDEV"
@@ -15161,7 +15991,7 @@ msgstr "STDEV"
 
 msgctxt "ocLOG_NORM_DIST"
 msgid "The standard deviation of the log normal distribution. It is set to 1 if omitted."
-msgstr "로그 정규 분포의 표준편차입니다. 생략하면 1로 지정됩니다."
+msgstr "로그 정규 분포의 표준 편차입니다. 생략하면 1로 지정됩니다."
 
 msgctxt "ocLOG_NORM_DIST"
 msgid "Cumulative"
@@ -15169,7 +15999,7 @@ msgstr "누적"
 
 msgctxt "ocLOG_NORM_DIST"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE or omitted calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocLOG_NORM_DIST_MS"
 msgid "Values of the log normal distribution."
@@ -15205,7 +16035,7 @@ msgstr "누적"
 
 msgctxt "ocLOG_NORM_DIST_MS"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocLOG_INV"
 msgid "Values of the inverse of the lognormal distribution."
@@ -15289,7 +16119,7 @@ msgstr "C"
 
 msgctxt "ocEXP_DIST"
 msgid "Cumulated. C=0 calculates the density function, C=1 the distribution."
-msgstr "누적 C=0인 경우에는 밀도 함수를, C=1인 경우에는 분포를 계산합니다."
+msgstr "누적 여부입니다. C=0이면 밀도 함수를, C=1이면 분포를 계산합니다."
 
 msgctxt "ocEXP_DIST_MS"
 msgid "Values of the exponential distribution."
@@ -15317,7 +16147,7 @@ msgstr "C"
 
 msgctxt "ocEXP_DIST_MS"
 msgid "Cumulated. C=0 calculates the density function, C=1 the distribution."
-msgstr "누적 C=0인 경우에는 밀도 함수를, C=1인 경우에는 분포를 계산합니다."
+msgstr "누적 여부입니다. C=0이면 밀도 함수를, C=1이면 분포를 계산합니다."
 
 msgctxt "ocGAMMA_DIST"
 msgid "Returns the value of the probability density function or the cumulative distribution function for the Gamma distribution."
@@ -15353,7 +16183,7 @@ msgstr "누적"
 
 msgctxt "ocGAMMA_DIST"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE or omitted calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocGAMMA_DIST_MS"
 msgid "Returns the value of the probability density function or the cumulative distribution function for the Gamma distribution."
@@ -15389,7 +16219,7 @@ msgstr "누적"
 
 msgctxt "ocGAMMA_DIST_MS"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocGAMMA_INV"
 msgid "Values of the inverse gamma distribution."
@@ -15481,7 +16311,7 @@ msgstr "숫자"
 
 msgctxt "ocGAMMA"
 msgid "The value for which the Gamma function is to be calculated."
-msgstr "감마 함수의 값을 계산할 값입니다."
+msgstr "감마 함수를 계산할 값입니다."
 
 msgctxt "ocBETA_DIST"
 msgid "Values of the beta distribution."
@@ -15521,7 +16351,7 @@ msgstr "분포값 구간에 대한 시작 값입니다."
 
 msgctxt "ocBETA_DIST"
 msgid "End"
-msgstr "최종"
+msgstr "끝"
 
 msgctxt "ocBETA_DIST"
 msgid "The final value for the value interval of the distribution."
@@ -15533,7 +16363,7 @@ msgstr "누적"
 
 msgctxt "ocBETA_DIST"
 msgid "0 or FALSE for probability density function, any other value or TRUE or omitted for cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocBETA_INV"
 msgid "Values of the inverse beta distribution."
@@ -15573,7 +16403,7 @@ msgstr "분포값 구간에 대한 시작 값입니다."
 
 msgctxt "ocBETA_INV"
 msgid "End"
-msgstr "최종"
+msgstr "끝"
 
 msgctxt "ocBETA_INV"
 msgid "The final value for the value interval of the distribution."
@@ -15613,7 +16443,7 @@ msgstr "누적"
 
 msgctxt "ocBETA_DIST_MS"
 msgid "0 or FALSE for probability density function, any other value or TRUE or omitted for cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocBETA_DIST_MS"
 msgid "Start"
@@ -15625,7 +16455,7 @@ msgstr "분포값 구간에 대한 시작 값입니다."
 
 msgctxt "ocBETA_DIST_MS"
 msgid "End"
-msgstr "최종"
+msgstr "끝"
 
 msgctxt "ocBETA_DIST_MS"
 msgid "The final value for the value interval of the distribution."
@@ -15669,7 +16499,7 @@ msgstr "분포값 구간에 대한 시작 값입니다."
 
 msgctxt "ocBETA_INV_MS"
 msgid "End"
-msgstr "최종"
+msgstr "끝"
 
 msgctxt "ocBETA_INV_MS"
 msgid "The final value for the value interval of the distribution."
@@ -15709,7 +16539,7 @@ msgstr "C"
 
 msgctxt "ocWEIBULL"
 msgid "Cumulated. C=0 calculates the density function, C=1 the distribution."
-msgstr "누적 C=0인 경우에는 밀도 함수를, C=1인 경우에는 분포를 계산합니다."
+msgstr "누적 여부입니다. C=0이면 밀도 함수를, C=1이면 분포를 계산합니다."
 
 msgctxt "ocWEIBULL_MS"
 msgid "Returns the values of the Weibull distribution."
@@ -15745,7 +16575,7 @@ msgstr "C"
 
 msgctxt "ocWEIBULL_MS"
 msgid "Cumulated. C=0 calculates the density function, C=1 the distribution."
-msgstr "누적 C=0인 경우에는 밀도 함수를, C=1인 경우에는 분포를 계산합니다."
+msgstr "누적 여부입니다. C=0이면 밀도 함수를, C=1이면 분포를 계산합니다."
 
 msgctxt "ocHYP_GEOM_DIST"
 msgid "Values of the hypergeometric distribution."
@@ -15789,7 +16619,7 @@ msgstr "누적"
 
 msgctxt "ocHYP_GEOM_DIST"
 msgid "Cumulated. TRUE calculates the cumulative distribution function, FALSE the probability mass function."
-msgstr "누적됨. TRUE면 누적 분포 함수를 계산하고, FALSE는 확률 질량 함수를 계산합니다."
+msgstr "누적 여부입니다. TRUE면 누적 분포 함수를, FALSE면 확률 질량 함수를 계산합니다."
 
 msgctxt "ocHYP_GEOM_DIST_MS"
 msgid "Values of the hypergeometric distribution."
@@ -15833,7 +16663,7 @@ msgstr "누적"
 
 msgctxt "ocHYP_GEOM_DIST_MS"
 msgid "Cumulated. TRUE calculates the cumulative distribution function, FALSE the probability mass function."
-msgstr "누적됨. TRUE면 누적 분포 함수를 계산하고, FALSE는 확률 질량 함수를 계산합니다."
+msgstr "누적 여부입니다. TRUE면 누적 분포 함수를, FALSE면 확률 질량 함수를 계산합니다."
 
 msgctxt "ocT_DIST"
 msgid "Returns the t-distribution."
@@ -16217,7 +17047,7 @@ msgstr "숫자"
 
 msgctxt "ocCHISQ_DIST"
 msgid "The value for which the probability density function or cumulative distribution function is to be calculated."
-msgstr "확률 밀도 함수나 누적 분포 함수의 값을 계산합니다."
+msgstr "확률 밀도 함수나 누적 분포 함수를 계산할 값입니다."
 
 msgctxt "ocCHISQ_DIST"
 msgid "Degrees of Freedom"
@@ -16233,7 +17063,7 @@ msgstr "누적"
 
 msgctxt "ocCHISQ_DIST"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE or omitted calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE, 혹은 빈 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocCHISQ_DIST_MS"
 msgid "Returns left-tail probability of the cumulative distribution function or values of the probability density function of the chi-square distribution."
@@ -16245,7 +17075,7 @@ msgstr "숫자"
 
 msgctxt "ocCHISQ_DIST_MS"
 msgid "The value for which the probability density function or cumulative distribution function is to be calculated."
-msgstr "확률 밀도 함수나 누적 분포 함수의 값을 계산합니다."
+msgstr "확률 밀도 함수나 누적 분포 함수를 계산할 값입니다."
 
 msgctxt "ocCHISQ_DIST_MS"
 msgid "Degrees of Freedom"
@@ -16261,7 +17091,7 @@ msgstr "누적"
 
 msgctxt "ocCHISQ_DIST_MS"
 msgid "0 or FALSE calculates the probability density function. Any other value or TRUE calculates the cumulative distribution function."
-msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
+msgstr "0이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른 값이나 TRUE 값이면 누적 분포 함수를 계산합니다."
 
 msgctxt "ocCHI_INV"
 msgid "Values of the inverse of CHIDIST(x; DegreesOfFreedom)."
@@ -16273,7 +17103,7 @@ msgstr "숫자"
 
 msgctxt "ocCHI_INV"
 msgid "The probability value for which the inverse chi square distribution is to be calculated."
-msgstr "역카이 제곱 분포를 계산할 확률 값입니다."
+msgstr "역카이 제곱 분포를 계산할 확률값입니다."
 
 msgctxt "ocCHI_INV"
 msgid "Degrees freedom"
@@ -16293,7 +17123,7 @@ msgstr "숫자"
 
 msgctxt "ocCHI_INV_MS"
 msgid "The probability value for which the inverse chi square distribution is to be calculated."
-msgstr "역카이 제곱 분포를 계산할 확률 값입니다."
+msgstr "역카이 제곱 분포를 계산할 확률값입니다."
 
 msgctxt "ocCHI_INV_MS"
 msgid "Degrees freedom"
@@ -16313,7 +17143,7 @@ msgstr "확률"
 
 msgctxt "ocCHISQ_INV"
 msgid "The probability value for which the inverse of the chi square distribution is to be calculated."
-msgstr "역카이 제곱 분포의 확률을 계산합니다."
+msgstr "역카이 제곱 분포를 계산할 확률값입니다."
 
 msgctxt "ocCHISQ_INV"
 msgid "Degrees of Freedom"
@@ -16333,7 +17163,7 @@ msgstr "확률"
 
 msgctxt "ocCHISQ_INV_MS"
 msgid "The probability value for which the inverse of the chi square distribution is to be calculated."
-msgstr "역카이 제곱 분포의 확률을 계산합니다."
+msgstr "역카이 제곱 분포를 계산할 확률값입니다."
 
 msgctxt "ocCHISQ_INV_MS"
 msgid "Degrees of Freedom"
@@ -16521,7 +17351,7 @@ msgstr "시그마"
 
 msgctxt "ocZ_TEST"
 msgid "The known standard deviation of the population. If omitted, the standard deviation of the given sample is used."
-msgstr "모집단의 알려진 표준편차입니다. 생략하면 주어진 표본의 표준편차가 사용됩니다."
+msgstr "모집단의 알려진 표준 편차입니다. 생략하면 주어진 표본의 표준 편차가 사용됩니다."
 
 msgctxt "ocZ_TEST_MS"
 msgid "Calculates the probability of observing a z-statistic greater than the one computed based on a sample."
@@ -16549,7 +17379,7 @@ msgstr "시그마"
 
 msgctxt "ocZ_TEST_MS"
 msgid "The known standard deviation of the population. If omitted, the standard deviation of the given sample is used."
-msgstr "모집단의 알려진 표준편차입니다. 생략하면 주어진 표본의 표준편차가 사용됩니다."
+msgstr "모집단의 알려진 표준 편차입니다. 생략하면 주어진 표본의 표준 편차가 사용됩니다."
 
 msgctxt "ocCHI_TEST"
 msgid "Returns the chi square independence test."
@@ -16601,7 +17431,7 @@ msgstr "데이터 1"
 
 msgctxt "ocF_TEST"
 msgid "The first record array."
-msgstr "첫번째 레코드 배열입니다."
+msgstr "첫 번째 레코드 배열입니다."
 
 msgctxt "ocF_TEST"
 msgid "Data 2"
@@ -16621,7 +17451,7 @@ msgstr "데이터 1"
 
 msgctxt "ocF_TEST_MS"
 msgid "The first record array."
-msgstr "첫번째 레코드 배열입니다."
+msgstr "첫 번째 레코드 배열입니다."
 
 msgctxt "ocF_TEST_MS"
 msgid "Data 2"
@@ -16641,7 +17471,7 @@ msgstr "데이터 1"
 
 msgctxt "ocT_TEST"
 msgid "The first record array."
-msgstr "첫번째 레코드 배열입니다."
+msgstr "첫 번째 레코드 배열입니다."
 
 msgctxt "ocT_TEST"
 msgid "Data 2"
@@ -16657,7 +17487,7 @@ msgstr "모드"
 
 msgctxt "ocT_TEST"
 msgid "Mode specifies the number of distribution tails to return. 1 = one-tailed, 2 = two-tailed distribution"
-msgstr "모드에서는 구할 분포 수를 지정합니다. 1 = 단측 검증, 2 = 양측 검증"
+msgstr "모드는 구할 분포 꼬리 수를 지정합니다. 1 = 단측 검정, 2 = 양측 검정"
 
 msgctxt "ocT_TEST"
 msgid "Type"
@@ -16677,7 +17507,7 @@ msgstr "데이터 1"
 
 msgctxt "ocT_TEST_MS"
 msgid "The first record array."
-msgstr "첫번째 레코드 배열입니다."
+msgstr "첫 번째 레코드 배열입니다."
 
 msgctxt "ocT_TEST_MS"
 msgid "Data 2"
@@ -16693,7 +17523,7 @@ msgstr "모드"
 
 msgctxt "ocT_TEST_MS"
 msgid "Mode specifies the number of distribution tails to return. 1 = one-tailed, 2 = two-tailed distribution"
-msgstr "모드에서는 구할 분포 수를 지정합니다. 1 = 단측 검증, 2 = 양측 검증"
+msgstr "모드는 구할 분포 꼬리 수를 지정합니다. 1 = 단측 검정, 2 = 양측 검정"
 
 msgctxt "ocT_TEST_MS"
 msgid "Type"
@@ -16793,7 +17623,7 @@ msgstr "데이터 1"
 
 msgctxt "ocPEARSON"
 msgid "The first record array."
-msgstr "첫번째 레코드 배열입니다."
+msgstr "첫 번째 레코드 배열입니다."
 
 msgctxt "ocPEARSON"
 msgid "Data 2"
@@ -16813,7 +17643,7 @@ msgstr "데이터 1"
 
 msgctxt "ocCORREL"
 msgid "The first record array."
-msgstr "첫번째 레코드 배열입니다."
+msgstr "첫 번째 레코드 배열입니다."
 
 msgctxt "ocCORREL"
 msgid "Data 2"
@@ -16833,7 +17663,7 @@ msgstr "데이터 1"
 
 msgctxt "ocCOVAR"
 msgid "The first record array."
-msgstr "첫번째 레코드 배열입니다."
+msgstr "첫 번째 레코드 배열입니다."
 
 msgctxt "ocCOVAR"
 msgid "Data 2"
@@ -16853,7 +17683,7 @@ msgstr "데이터 1"
 
 msgctxt "ocCOVARIANCE_P"
 msgid "The first record array."
-msgstr "첫번째 레코드 배열입니다."
+msgstr "첫 번째 레코드 배열입니다."
 
 msgctxt "ocCOVARIANCE_P"
 msgid "Data 2"
@@ -16873,7 +17703,7 @@ msgstr "데이터 1"
 
 msgctxt "ocCOVARIANCE_S"
 msgid "The first record array."
-msgstr "첫번째 레코드 배열입니다."
+msgstr "첫 번째 레코드 배열입니다."
 
 msgctxt "ocCOVARIANCE_S"
 msgid "Data 2"
@@ -16937,11 +17767,11 @@ msgstr "타임라인"
 
 msgctxt "ocFORECAST_ETS_ADD"
 msgid "The date or numeric array; a consistent step between values is needed."
-msgstr "날짜 또는 숫자 배열. 값 사이에 일관된 단계가 필요합니다."
+msgstr "날짜 또는 숫자 배열. 값 사이의 간격이 일정해야 합니다."
 
 msgctxt "ocFORECAST_ETS_ADD"
 msgid "Period length"
-msgstr "기간"
+msgstr "기간 길이"
 
 msgctxt "ocFORECAST_ETS_ADD"
 msgid "Number of Samples in Period (default 1); length of the seasonal pattern."
@@ -16961,7 +17791,7 @@ msgstr "집계"
 
 msgctxt "ocFORECAST_ETS_ADD"
 msgid "Aggregation (default 1 = AVERAGE); method to be used to aggregate identical (time) values."
-msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시간) 값을 집계합니다."
+msgstr "집계(기본값 1 = AVERAGE). 동일한 (시간) 값을 집계하는 데 사용할 방법입니다."
 
 msgctxt "ocFORECAST_ETS_MUL"
 msgid "Calculates future value(s) using multiplicative Exponential Smoothing algorithm."
@@ -16989,11 +17819,11 @@ msgstr "타임라인"
 
 msgctxt "ocFORECAST_ETS_MUL"
 msgid "The date or numeric array; a consistent step between values is needed."
-msgstr "날짜 또는 숫자 배열. 값 사이에 일관된 단계가 필요합니다."
+msgstr "날짜 또는 숫자 배열. 값 사이의 간격이 일정해야 합니다."
 
 msgctxt "ocFORECAST_ETS_MUL"
 msgid "Period length"
-msgstr "기간"
+msgstr "기간 길이"
 
 msgctxt "ocFORECAST_ETS_MUL"
 msgid "Number of Samples in Period (default 1); length of the seasonal pattern."
@@ -17013,7 +17843,7 @@ msgstr "집계"
 
 msgctxt "ocFORECAST_ETS_MUL"
 msgid "Aggregation (default 1 = AVERAGE); method to be used to aggregate identical (time) values."
-msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시간) 값을 집계합니다."
+msgstr "집계(기본값 1 = AVERAGE). 동일한 (시간) 값을 집계하는 데 사용할 방법입니다."
 
 msgctxt "ocFORECAST_ETS_PIA"
 msgid "Returns a prediction interval at the specified target value(s) for additive Exponential Smoothing method"
@@ -17041,7 +17871,7 @@ msgstr "타임라인"
 
 msgctxt "ocFORECAST_ETS_PIA"
 msgid "The date or numeric array; a consistent step between values is needed."
-msgstr "날짜 또는 숫자 배열. 값 사이에 일관된 단계가 필요합니다."
+msgstr "날짜 또는 숫자 배열. 값 사이의 간격이 일정해야 합니다."
 
 msgctxt "ocFORECAST_ETS_PIA"
 msgid "Confidence level"
@@ -17049,11 +17879,11 @@ msgstr "신뢰 수준"
 
 msgctxt "ocFORECAST_ETS_PIA"
 msgid "Confidence level (default 0.95); value 0 to 1 (exclusive) for 0 to 100% calculated prediction interval."
-msgstr "신뢰 수준(기본값 : 0.95). 계산된 예측 간격 0 ~ 100 %의 경우 값 0 ~ 1 (배타적)"
+msgstr "신뢰 수준(기본값 0.95). 0–100%의 예측 구간을 계산하는 0–1 값(0과 1 제외)입니다."
 
 msgctxt "ocFORECAST_ETS_PIA"
 msgid "Period length"
-msgstr "기간"
+msgstr "기간 길이"
 
 msgctxt "ocFORECAST_ETS_PIA"
 msgid "Number of Samples in Period (default 1); length of the seasonal pattern."
@@ -17073,7 +17903,7 @@ msgstr "집계"
 
 msgctxt "ocFORECAST_ETS_PIA"
 msgid "Aggregation (default 1 = AVERAGE); method to be used to aggregate identical (time) values."
-msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시간) 값을 집계합니다."
+msgstr "집계(기본값 1 = AVERAGE). 동일한 (시간) 값을 집계하는 데 사용할 방법입니다."
 
 msgctxt "ocFORECAST_ETS_PIM"
 msgid "Returns a prediction interval at the specified target value(s) for multiplicative Exponential Smoothing method"
@@ -17101,7 +17931,7 @@ msgstr "타임라인"
 
 msgctxt "ocFORECAST_ETS_PIM"
 msgid "The date or numeric array; a consistent step between values is needed."
-msgstr "날짜 또는 숫자 배열. 값 사이에 일관된 단계가 필요합니다."
+msgstr "날짜 또는 숫자 배열. 값 사이의 간격이 일정해야 합니다."
 
 msgctxt "ocFORECAST_ETS_PIM"
 msgid "Confidence level"
@@ -17109,11 +17939,11 @@ msgstr "신뢰 수준"
 
 msgctxt "ocFORECAST_ETS_PIM"
 msgid "Confidence level (default 0.95); value 0 to 1 (exclusive) for 0 to 100% calculated prediction interval."
-msgstr "신뢰 수준(기본값 : 0.95). 계산된 예측 간격 0 ~ 100 %의 경우 값 0 ~ 1 (배타적)"
+msgstr "신뢰 수준(기본값 0.95). 0–100%의 예측 구간을 계산하는 0–1 값(0과 1 제외)입니다."
 
 msgctxt "ocFORECAST_ETS_PIM"
 msgid "Period length"
-msgstr "기간"
+msgstr "기간 길이"
 
 msgctxt "ocFORECAST_ETS_PIM"
 msgid "Number of Samples in Period (default 1); length of the seasonal pattern."
@@ -17133,7 +17963,7 @@ msgstr "집계"
 
 msgctxt "ocFORECAST_ETS_PIM"
 msgid "Aggregation (default 1 = AVERAGE); method to be used to aggregate identical (time) values."
-msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시간) 값을 집계합니다."
+msgstr "집계(기본값 1 = AVERAGE). 동일한 (시간) 값을 집계하는 데 사용할 방법입니다."
 
 msgctxt "ocFORECAST_ETS_SEA"
 msgid "Calculates the number of samples in period (season) using additive Exponential Triple Smoothing algorithm."
@@ -17153,7 +17983,7 @@ msgstr "타임라인"
 
 msgctxt "ocFORECAST_ETS_SEA"
 msgid "The date or numeric array; a consistent step between values is needed."
-msgstr "날짜 또는 숫자 배열. 값 사이에 일관된 단계가 필요합니다."
+msgstr "날짜 또는 숫자 배열. 값 사이의 간격이 일정해야 합니다."
 
 msgctxt "ocFORECAST_ETS_SEA"
 msgid "Data completion"
@@ -17169,7 +17999,7 @@ msgstr "집계"
 
 msgctxt "ocFORECAST_ETS_SEA"
 msgid "Aggregation (default 1 = AVERAGE); method to be used to aggregate identical (time) values."
-msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시간) 값을 집계합니다."
+msgstr "집계(기본값 1 = AVERAGE). 동일한 (시간) 값을 집계하는 데 사용할 방법입니다."
 
 msgctxt "ocFORECAST_ETS_STA"
 msgid "Returns statistical value(s) using additive Exponential Smoothing algorithm."
@@ -17189,7 +18019,7 @@ msgstr "타임라인"
 
 msgctxt "ocFORECAST_ETS_STA"
 msgid "The date or numeric array; a consistent step between values is needed."
-msgstr "날짜 또는 숫자 배열. 값 사이에 일관된 단계가 필요합니다."
+msgstr "날짜 또는 숫자 배열. 값 사이의 간격이 일정해야 합니다."
 
 msgctxt "ocFORECAST_ETS_STA"
 msgid "Statistic type"
@@ -17201,7 +18031,7 @@ msgstr "계산된 예측에 대해 반환될 통계를 나타내는 값 (1 ~ 9) 
 
 msgctxt "ocFORECAST_ETS_STA"
 msgid "Period length"
-msgstr "기간"
+msgstr "기간 길이"
 
 msgctxt "ocFORECAST_ETS_STA"
 msgid "Number of Samples in Period (default 1); length of the seasonal pattern."
@@ -17221,7 +18051,7 @@ msgstr "집계"
 
 msgctxt "ocFORECAST_ETS_STA"
 msgid "Aggregation (default 1 = AVERAGE); method to be used to aggregate identical (time) values."
-msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시간) 값을 집계합니다."
+msgstr "집계(기본값 1 = AVERAGE). 동일한 (시간) 값을 집계하는 데 사용할 방법입니다."
 
 msgctxt "ocFORECAST_ETS_STM"
 msgid "Returns statistical value(s) using multiplicative Exponential Smoothing algorithm."
@@ -17241,7 +18071,7 @@ msgstr "타임라인"
 
 msgctxt "ocFORECAST_ETS_STM"
 msgid "The date or numeric array; a consistent step between values is needed."
-msgstr "날짜 또는 숫자 배열. 값 사이에 일관된 단계가 필요합니다."
+msgstr "날짜 또는 숫자 배열. 값 사이의 간격이 일정해야 합니다."
 
 msgctxt "ocFORECAST_ETS_STM"
 msgid "Statistic type"
@@ -17253,7 +18083,7 @@ msgstr "계산된 예측에 대해 반환될 통계를 나타내는 값 (1 ~ 9) 
 
 msgctxt "ocFORECAST_ETS_STM"
 msgid "Period length"
-msgstr "기간"
+msgstr "기간 길이"
 
 msgctxt "ocFORECAST_ETS_STM"
 msgid "Number of samples in period (default 1); length of the seasonal pattern."
@@ -17273,7 +18103,7 @@ msgstr "집계"
 
 msgctxt "ocFORECAST_ETS_STM"
 msgid "Aggregation (default 1 = AVERAGE); method to be used to aggregate identical (time) values."
-msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시간) 값을 집계합니다."
+msgstr "집계(기본값 1 = AVERAGE). 동일한 (시간) 값을 집계하는 데 사용할 방법입니다."
 
 msgctxt "ocFORECAST_LIN"
 msgid "Returns a value along a linear regression"
@@ -17369,7 +18199,7 @@ msgstr "색인"
 
 msgctxt "ocCHOOSE"
 msgid "The index of the value (1..30) selected."
-msgstr "1~30의 색인값을 선택했습니다."
+msgstr "선택할 값의 색인(1–30)입니다."
 
 msgctxt "ocCHOOSE"
 msgid "Value "
@@ -17413,7 +18243,7 @@ msgstr "참조"
 
 msgctxt "ocSHEET"
 msgid "The reference to a cell or a range or the character string of a sheet name."
-msgstr "셀이나 범위 또는 시트 이름의 문자열에 대한 참조입니다."
+msgstr "셀이나 범위에 대한 참조, 또는 시트 이름 문자열입니다."
 
 msgctxt "ocCOLUMNS"
 msgid "Returns the number of columns in an array or reference."
@@ -17425,7 +18255,7 @@ msgstr "배열"
 
 msgctxt "ocCOLUMNS"
 msgid "The array (reference) for which the number of columns is to be determined."
-msgstr "열 수를 지정하는 배열(참조)입니다."
+msgstr "열 수를 구할 배열(참조)입니다."
 
 msgctxt "ocROWS"
 msgid "Returns the number of rows in a reference or array."
@@ -17437,7 +18267,7 @@ msgstr "배열"
 
 msgctxt "ocROWS"
 msgid "The array (reference) for which the number of rows is to be determined."
-msgstr "행 수를 지정하는 배열(참조)입니다."
+msgstr "행 수를 구할 배열(참조)입니다."
 
 msgctxt "ocSHEETS"
 msgid "Returns the number of sheets of a given reference. If no parameter has been entered, the total number of sheets in the document is returned."
@@ -17675,7 +18505,7 @@ msgstr "결과 벡터"
 
 msgctxt "ocLOOKUP"
 msgid "The vector (row or range) from which the value is to be determined."
-msgstr "값을 지정하는 벡터(행 또는 범위)입니다."
+msgstr "값을 가져올 벡터(행 또는 범위)입니다."
 
 msgctxt "ocMATCH"
 msgid "Defines a position in an array after comparing values."
@@ -17691,7 +18521,7 @@ msgstr "비교하는 데 사용되는 값입니다."
 
 msgctxt "ocMATCH"
 msgid "Lookup array"
-msgstr "Lookup 배열"
+msgstr "조회 배열"
 
 msgctxt "ocMATCH"
 msgid "The array (range) in which the search is made."
@@ -17825,7 +18655,7 @@ msgstr "표현식"
 
 msgctxt "ocERROR_TYPE_ODF"
 msgid "The error value whose identifying number you want to find. Can be the actual error value or a reference to a cell that you want to test."
-msgstr "찾으려는 식별 번호를 가진 오류 값. 실제 오류 값이거나 테스트할 셀에 대한 참조일 수 있습니다."
+msgstr "식별 번호를 찾을 오류 값입니다. 실제 오류 값이거나 검사할 셀에 대한 참조일 수 있습니다."
 
 msgctxt "ocSTYLE"
 msgid "Applies a Style to the formula cell."
@@ -17869,11 +18699,11 @@ msgstr "서버 응용 프로그램의 이름입니다."
 
 msgctxt "ocDDE"
 msgid "Topic/file"
-msgstr "제목/파일"
+msgstr "주제/파일"
 
 msgctxt "ocDDE"
 msgid "The topic or name of the file."
-msgstr "제목이거나 파일명"
+msgstr "주제 또는 파일 이름입니다."
 
 msgctxt "ocDDE"
 msgid "Item/range"
@@ -17997,11 +18827,11 @@ msgstr "값"
 
 msgctxt "ocCURRENCY"
 msgid "Value is a number, a reference to a cell containing a number or a formula that results in a number."
-msgstr "값은 숫자거나, 숫자가 포함된 셀 참조, 또는 숫자로 표시되는 수식입니다."
+msgstr "값은 숫자, 숫자가 포함된 셀에 대한 참조, 또는 결과가 숫자인 수식입니다."
 
 msgctxt "ocCURRENCY"
 msgid "Decimals"
-msgstr "소수"
+msgstr "소수 자릿수"
 
 msgctxt "ocCURRENCY"
 msgid "Decimal places. Denotes the number of digits to the right of the decimal point."
@@ -18061,7 +18891,7 @@ msgstr "여러 텍스트 항목을 하나로 결합합니다. 셀 범위를 인�
 
 msgctxt "ocTEXTJOIN_MS"
 msgid "Delimiter"
-msgstr "구분문자"
+msgstr "구분 기호"
 
 msgctxt "ocTEXTJOIN_MS"
 msgid "Text string to be used as delimiter."
@@ -18141,7 +18971,7 @@ msgstr "최소 범위"
 
 msgctxt "ocMINIFS_MS"
 msgid "The range from which the minimum will be determined."
-msgstr "최소값을 결정할 범위입니다."
+msgstr "최솟값을 결정할 범위입니다."
 
 msgctxt "ocMINIFS_MS"
 msgid "Range "
@@ -18157,7 +18987,7 @@ msgstr "기준 "
 
 msgctxt "ocMINIFS_MS"
 msgid "Criteria 1, criteria 2,... are the criteria to be applied to the ranges given."
-msgstr "지정된 범위에 적용된 조건1, 조건2,..."
+msgstr "지정한 범위에 적용할 기준 1, 기준 2,...입니다."
 
 msgctxt "ocMAXIFS_MS"
 msgid "Returns the maximum value in a range that meet multiple criteria in multiple ranges."
@@ -18169,7 +18999,7 @@ msgstr "최대 범위"
 
 msgctxt "ocMAXIFS_MS"
 msgid "The range from which the maximum will be determined."
-msgstr "최대값을 결정할 범위입니다."
+msgstr "최댓값을 결정할 범위입니다."
 
 msgctxt "ocMAXIFS_MS"
 msgid "Range "
@@ -18185,7 +19015,7 @@ msgstr "기준 "
 
 msgctxt "ocMAXIFS_MS"
 msgid "Criteria 1, criteria 2,... are the criteria to be applied to the ranges given."
-msgstr "지정된 범위에 적용된 조건1, 조건2,..."
+msgstr "지정한 범위에 적용할 기준 1, 기준 2,...입니다."
 
 msgctxt "ocEXACT"
 msgid "Specifies whether two texts are identical."
@@ -18197,7 +19027,7 @@ msgstr "텍스트 1"
 
 msgctxt "ocEXACT"
 msgid "The first text to be used for comparing texts."
-msgstr "텍스트 비교에 사용할 첫번째 텍스트입니다."
+msgstr "텍스트 비교에 사용할 첫 번째 텍스트입니다."
 
 msgctxt "ocEXACT"
 msgid "Text 2"
@@ -18213,7 +19043,7 @@ msgstr "텍스트 문자열을 다른 텍스트에서 찾습니다(대/소문자
 
 msgctxt "ocFIND"
 msgid "Find text"
-msgstr "텍스트 찾기"
+msgstr "찾을 텍스트"
 
 msgctxt "ocFIND"
 msgid "The text to be found."
@@ -18241,7 +19071,7 @@ msgstr "텍스트값을 다른 텍스트에서 찾습니다(대/소문자 구분
 
 msgctxt "ocSEARCH"
 msgid "Find text"
-msgstr "텍스트 찾기"
+msgstr "찾을 텍스트"
 
 msgctxt "ocSEARCH"
 msgid "The text to be found."
@@ -18353,7 +19183,7 @@ msgstr "값"
 
 msgctxt "ocT"
 msgid "The value to be checked and returned if it is text."
-msgstr "텍스트인 경우에 값을 확인하고 반환합니다."
+msgstr "확인하여 텍스트이면 반환할 값입니다."
 
 msgctxt "ocREPLACE"
 msgid "Replaces characters within a text string with a different text string."
@@ -18405,7 +19235,7 @@ msgstr "형식을 지정할 숫자입니다."
 
 msgctxt "ocFIXED"
 msgid "Decimals"
-msgstr "소수"
+msgstr "소수 자릿수"
 
 msgctxt "ocFIXED"
 msgid "Decimal places. The number of fixed decimal places that are to be displayed. Default 2."
@@ -18413,11 +19243,11 @@ msgstr "소수 자릿수. 표시할 고정 소수 자릿수입니다. 기본값�
 
 msgctxt "ocFIXED"
 msgid "No thousands separators"
-msgstr "천단위 구분 기호 없음"
+msgstr "천 단위 구분 기호 없음"
 
 msgctxt "ocFIXED"
 msgid "Thousands separator. If 0 or omitted the locale group separator is used else the separator is suppressed."
-msgstr "천단위 구분 문자. 0 또는 생략되면, 지역 그룹 문자가 사용되며, 구분 문자는 표시되지 않습니다."
+msgstr "천 단위 구분 기호입니다. 0이거나 생략하면 로캘의 그룹 구분 기호를 사용하고, 그렇지 않으면 구분 기호를 표시하지 않습니다."
 
 msgctxt "ocLEN"
 msgid "Calculates length of a text string."
@@ -18429,7 +19259,7 @@ msgstr "텍스트"
 
 msgctxt "ocLEN"
 msgid "The text in which the length is to be determined."
-msgstr "길이를 지정하는 텍스트입니다."
+msgstr "길이를 구할 텍스트입니다."
 
 msgctxt "ocLEFT"
 msgid "Returns the first character or characters of a text."
@@ -18441,7 +19271,7 @@ msgstr "텍스트"
 
 msgctxt "ocLEFT"
 msgid "The text where the initial partial words are to be determined."
-msgstr "처음 부분의 단어를 지정하는 텍스트입니다."
+msgstr "앞부분 문자를 추출할 텍스트입니다."
 
 msgctxt "ocLEFT"
 msgid "Number"
@@ -18461,7 +19291,7 @@ msgstr "텍스트"
 
 msgctxt "ocRIGHT"
 msgid "The text in which the end partial words are to be determined."
-msgstr "끝 부분의 단어를 지정하는 텍스트입니다."
+msgstr "끝부분 문자를 추출할 텍스트입니다."
 
 msgctxt "ocRIGHT"
 msgid "Number"
@@ -18481,7 +19311,7 @@ msgstr "텍스트"
 
 msgctxt "ocMID"
 msgid "The text in which partial words are to be determined."
-msgstr "일부 단어를 지정하는 텍스트입니다."
+msgstr "일부 문자를 추출할 텍스트입니다."
 
 msgctxt "ocMID"
 msgid "Start"
@@ -18489,7 +19319,7 @@ msgstr "시작"
 
 msgctxt "ocMID"
 msgid "The position from which the part word is to be determined."
-msgstr "일부 단어를 지정하는 위치입니다."
+msgstr "추출을 시작할 위치입니다."
 
 msgctxt "ocMID"
 msgid "Number"
@@ -18529,15 +19359,15 @@ msgstr "텍스트"
 
 msgctxt "ocSUBSTITUTE"
 msgid "The text in which partial words are to be replaced."
-msgstr "일부 단어가 바뀌는 텍스트입니다."
+msgstr "일부 문자열을 바꿀 텍스트입니다."
 
 msgctxt "ocSUBSTITUTE"
 msgid "Search text"
-msgstr "텍스트 검색"
+msgstr "찾을 텍스트"
 
 msgctxt "ocSUBSTITUTE"
 msgid "The partial string to be (repeatedly) replaced."
-msgstr "반복해서 바뀌는 부분 문자열입니다."
+msgstr "(반복해서) 바꿀 부분 문자열입니다."
 
 msgctxt "ocSUBSTITUTE"
 msgid "New text"
@@ -18545,15 +19375,15 @@ msgstr "새 텍스트"
 
 msgctxt "ocSUBSTITUTE"
 msgid "The text which is to replace the text string."
-msgstr "텍스트 문자열이 바뀌는 텍스트입니다."
+msgstr "해당 문자열을 대체할 텍스트입니다."
 
 msgctxt "ocSUBSTITUTE"
 msgid "Occurrence"
-msgstr "발생"
+msgstr "순번"
 
 msgctxt "ocSUBSTITUTE"
 msgid "Which occurrence of the old text is to be replaced."
-msgstr "바꿀 기존 텍스트의 위치입니다."
+msgstr "기존 텍스트 중 몇 번째 항목을 바꿀지 지정합니다."
 
 msgctxt "ocREGEX"
 msgid "Matches and extracts or optionally replaces text using regular expressions."
@@ -18609,7 +19439,7 @@ msgstr "기수"
 
 msgctxt "ocBASE"
 msgid "The base number for conversion must be in the range 2 - 36."
-msgstr "변환을 위한 밑수는 2 ? 36의 범위에 있어야 합니다."
+msgstr "변환할 기수는 2–36 범위여야 합니다."
 
 msgctxt "ocBASE"
 msgid "Minimum length"
@@ -18637,7 +19467,7 @@ msgstr "기수"
 
 msgctxt "ocDECIMAL"
 msgid "The base number for conversion must be in the range 2 - 36."
-msgstr "변환을 위한 밑수는 2 ? 36의 범위에 있어야 합니다."
+msgstr "변환할 기수는 2–36 범위여야 합니다."
 
 msgctxt "ocCONVERT_OOO"
 msgid "Converts a value according to a conversion table in the configuration (main.xcd)."
@@ -18657,11 +19487,11 @@ msgstr "텍스트"
 
 msgctxt "ocCONVERT_OOO"
 msgid "Unit from which something is converted, case-sensitive."
-msgstr "변환할 단위입니다. 대/소문자를 구분합니다."
+msgstr "변환 전 단위입니다. 대/소문자를 구분합니다."
 
 msgctxt "ocCONVERT_OOO"
 msgid "Unit into which something is converted, case-sensitive."
-msgstr "변환할 단위입니다. 대/소문자를 구분합니다."
+msgstr "변환 후 단위입니다. 대/소문자를 구분합니다."
 
 msgctxt "ocROMAN"
 msgid "Converts a number to a Roman numeral."
@@ -18673,7 +19503,7 @@ msgstr "숫자"
 
 msgctxt "ocROMAN"
 msgid "The number to be converted to a Roman numeral must be in the 0 - 3999 range."
-msgstr "로마 숫자로 변환할 숫자는 0 ? 3999의 범위에 있어야 합니다."
+msgstr "로마 숫자로 변환할 숫자는 0–3999 범위여야 합니다."
 
 msgctxt "ocROMAN"
 msgid "Mode"
@@ -18681,7 +19511,7 @@ msgstr "모드"
 
 msgctxt "ocROMAN"
 msgid "The more this value increases, the more the Roman numeral is simplified. The value must be in the 0 - 4 range."
-msgstr "이 값이 커질수록 로마 숫자는 더 단순해집니다. 값은 0 ? 4의 범위에 있어야 합니다."
+msgstr "이 값이 커질수록 로마 숫자는 더 단순해집니다. 값은 0–4 범위여야 합니다."
 
 msgctxt "ocARABIC"
 msgid "Calculates the value of a Roman numeral."
@@ -18745,7 +19575,7 @@ msgstr "변환할 값입니다."
 
 msgctxt "ocEUROCONVERT"
 msgid "From currency"
-msgstr "통화에서"
+msgstr "원래 통화"
 
 msgctxt "ocEUROCONVERT"
 msgid "ISO 4217 code of the currency from which is converted."
@@ -18753,7 +19583,7 @@ msgstr "변환된 원래 통화의 ISO 4217 코드입니다."
 
 msgctxt "ocEUROCONVERT"
 msgid "To currency"
-msgstr "통화로"
+msgstr "대상 통화"
 
 msgctxt "ocEUROCONVERT"
 msgid "ISO 4217 code of the currency into which is converted."
@@ -18769,11 +19599,11 @@ msgstr "값을 생략하거나 0 또는 FALSE이면, 결과를 To_currency의 �
 
 msgctxt "ocEUROCONVERT"
 msgid "Triangulation precision"
-msgstr "삼각 측량 정확도"
+msgstr "삼각 환산 정확도"
 
 msgctxt "ocEUROCONVERT"
 msgid "If given and >=3, the intermediate result of a triangular conversion is rounded to that precision. If omitted, the result is not rounded."
-msgstr "값을 지정하고 이 값이 3보다 크거나 같으면 삼각 변환의 중간 결과가 해당 정밀도로 반올림됩니다. 값을 생략하면 결과가 반올림되지 않습니다."
+msgstr "값을 지정하고 이 값이 3 이상이면 삼각 환산의 중간 결과를 해당 정확도로 반올림합니다. 값을 생략하면 결과를 반올림하지 않습니다."
 
 msgctxt "ocNUMBERVALUE"
 msgid "Converts text to a number, in a locale-independent way."
@@ -18813,7 +19643,7 @@ msgstr "숫자1"
 
 msgctxt "ocBITAND"
 msgid "Positive integer less than 2^48."
-msgstr "2^48 보다 작은 양의 정수"
+msgstr "2^48보다 작은 양의 정수"
 
 msgctxt "ocBITAND"
 msgid "Number2"
@@ -18829,7 +19659,7 @@ msgstr "숫자1"
 
 msgctxt "ocBITOR"
 msgid "Positive integer less than 2^48."
-msgstr "2^48 보다 작은 양의 정수"
+msgstr "2^48보다 작은 양의 정수"
 
 msgctxt "ocBITOR"
 msgid "Number2"
@@ -18845,7 +19675,7 @@ msgstr "숫자1"
 
 msgctxt "ocBITXOR"
 msgid "Positive integer less than 2^48."
-msgstr "2^48 보다 작은 양의 정수"
+msgstr "2^48보다 작은 양의 정수"
 
 msgctxt "ocBITXOR"
 msgid "Number2"
@@ -18861,11 +19691,11 @@ msgstr "숫자"
 
 msgctxt "ocBITRSHIFT"
 msgid "The value to be shifted. Positive integer less than 2^48."
-msgstr "이동해야 할 값입니다. 2^48 보다 작은 양의 정수입니다."
+msgstr "이동할 값입니다. 2^48보다 작은 양의 정수입니다."
 
 msgctxt "ocBITRSHIFT"
 msgid "Shift"
-msgstr "Shift"
+msgstr "이동"
 
 msgctxt "ocBITRSHIFT"
 msgid "The integer number of bits the value is to be shifted."
@@ -18881,11 +19711,11 @@ msgstr "숫자"
 
 msgctxt "ocBITLSHIFT"
 msgid "The value to be shifted. Positive integer less than 2^48."
-msgstr "이동해야 할 값입니다. 2^48 보다 작은 양의 정수입니다."
+msgstr "이동할 값입니다. 2^48보다 작은 양의 정수입니다."
 
 msgctxt "ocBITLSHIFT"
 msgid "Shift"
-msgstr "Shift"
+msgstr "이동"
 
 msgctxt "ocBITLSHIFT"
 msgid "The integer number of bits the value is to be shifted."
@@ -18901,7 +19731,7 @@ msgstr "텍스트"
 
 msgctxt "ocLENB"
 msgid "The text in which the length is to be determined."
-msgstr "길이를 지정하는 텍스트입니다."
+msgstr "길이를 구할 텍스트입니다."
 
 msgctxt "ocRIGHTB"
 msgid "Returns the last character or characters of a text,with DBCS"
@@ -18913,7 +19743,7 @@ msgstr "텍스트"
 
 msgctxt "ocRIGHTB"
 msgid "The text in which the end partial words are to be determined."
-msgstr "끝 부분의 단어를 지정하는 텍스트입니다."
+msgstr "끝부분 문자를 추출할 텍스트입니다."
 
 msgctxt "ocRIGHTB"
 msgid "Number"
@@ -18933,7 +19763,7 @@ msgstr "텍스트"
 
 msgctxt "ocLEFTB"
 msgid "The text where the initial partial words are to be determined."
-msgstr "처음 부분의 단어를 지정하는 텍스트입니다."
+msgstr "앞부분 문자를 추출할 텍스트입니다."
 
 msgctxt "ocLEFTB"
 msgid "Number"
@@ -18953,7 +19783,7 @@ msgstr "텍스트"
 
 msgctxt "ocMIDB"
 msgid "The text in which partial words are to be determined."
-msgstr "일부 단어를 지정하는 텍스트입니다."
+msgstr "일부 문자를 추출할 텍스트입니다."
 
 msgctxt "ocMIDB"
 msgid "Start"
@@ -18961,7 +19791,7 @@ msgstr "시작"
 
 msgctxt "ocMIDB"
 msgid "The position from which the part word is to be determined."
-msgstr "일부 단어를 지정하는 위치입니다."
+msgstr "추출을 시작할 위치입니다."
 
 msgctxt "ocMIDB"
 msgid "Number"
@@ -19037,7 +19867,7 @@ msgstr "URI"
 
 msgctxt "ocWEBSERVICE"
 msgid "URI of the webservice"
-msgstr "WEBSERVICE의 URI"
+msgstr "웹 서비스의 URI"
 
 msgctxt "ocENCODEURL"
 msgid "Return a URL-encoded string."
@@ -19085,7 +19915,7 @@ msgstr "피감수"
 
 msgctxt "ocRAWSUBTRACT"
 msgid "Number from which following arguments are subtracted."
-msgstr "다음 인수를 뺀 수"
+msgstr "뒤의 인수를 빼는 대상 숫자입니다."
 
 msgctxt "ocRAWSUBTRACT"
 msgid "Subtrahend "
@@ -19093,7 +19923,7 @@ msgstr "감수 "
 
 msgctxt "ocRAWSUBTRACT"
 msgid "Subtrahend 1, subtrahend 2, ... are numerical arguments subtracted from the minuend."
-msgstr "감수 1, 감수 2, ... 는 피감수에서 뺀 숫자 인수입니다."
+msgstr "감수 1, 감수 2, ...는 피감수에서 뺄 숫자 인수입니다."
 
 msgctxt "ocROUNDSIG"
 msgid "Rounds a number to predefined significant digits."
@@ -19109,7 +19939,7 @@ msgstr "반올림할 숫자입니다."
 
 msgctxt "ocROUNDSIG"
 msgid "Digits"
-msgstr "자리수"
+msgstr "자릿수"
 
 msgctxt "ocROUNDSIG"
 msgid "The number of significant digits to which value is to be rounded."
@@ -19145,7 +19975,7 @@ msgstr "바꿀 문자 수입니다."
 
 msgctxt "ocREPLACEB"
 msgid "New text"
-msgstr "다음 텍스트"
+msgstr "새 텍스트"
 
 msgctxt "ocREPLACEB"
 msgid "The text to be inserted."
@@ -19157,7 +19987,7 @@ msgstr "다른 문자열에서 문자열을 찾습니다.(대/소문자 구분, 
 
 msgctxt "ocFINDB"
 msgid "Find text"
-msgstr "텍스트 찾기"
+msgstr "찾을 텍스트"
 
 msgctxt "ocFINDB"
 msgid "The text to be found."
@@ -19185,7 +20015,7 @@ msgstr "다른 문자열에서 문자열을 찾습니다.(대/소문자 미구�
 
 msgctxt "ocSEARCHB"
 msgid "Find text"
-msgstr "텍스트 찾기"
+msgstr "찾을 텍스트"
 
 msgctxt "ocSEARCHB"
 msgid "The text to be found."
@@ -19425,7 +20255,7 @@ msgstr "반환할 열 수입니다."
 
 msgctxt "ocRANDARRAY"
 msgid "Min"
-msgstr "최소"
+msgstr "최솟값"
 
 msgctxt "ocRANDARRAY"
 msgid "The lower limit of the generated numbers."
@@ -19625,7 +20455,7 @@ msgstr "원본 텍스트입니다."
 
 msgctxt "ocTEXTAFTER"
 msgid "Delimiter"
-msgstr "구분문자"
+msgstr "구분 기호"
 
 msgctxt "ocTEXTAFTER"
 msgid "The delimiter. Multiple delimiters can be supplied."
@@ -19677,7 +20507,7 @@ msgstr "원본 텍스트입니다."
 
 msgctxt "ocTEXTBEFORE"
 msgid "Delimiter"
-msgstr "구분문자"
+msgstr "구분 기호"
 
 msgctxt "ocTEXTBEFORE"
 msgid "The delimiter. Multiple delimiters can be supplied."
@@ -19861,7 +20691,7 @@ msgstr "이름 1"
 
 msgctxt "ocLET"
 msgid "The first name to assign. Must start with a letter. Cannot be the output of a formula or conflict with range syntax."
-msgstr "지정할 첫 번째 이름입니다. 문자로 시작해야 합니다. 수식의 출력이거나 범위 구문과 충돌하면 안 됩니다."
+msgstr "지정할 첫 번째 이름입니다. 문자로 시작해야 합니다. 수식의 출력일 수 없으며 범위 구문과 충돌해서도 안 됩니다."
 
 msgctxt "ocLET"
 msgid "Name value "
@@ -20365,7 +21195,7 @@ msgstr "현재 피벗 테이블의 데이터가 포함된 영역을 선택합니
 
 msgctxt "pivottablelayoutdialog-mobile|label9"
 msgid "Source"
-msgstr "출처"
+msgstr "원본"
 
 msgctxt "pivottablelayoutdialog-mobile|destination-tab"
 msgid "Destination"
