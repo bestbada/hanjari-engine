@@ -130,7 +130,9 @@ jobs:
           grep -n "coVersionHash.*-${GITHUB_SHA::7}'" android/lib/libSettings.gradle
           cd android && ./gradlew assembleRelease assembleDebug :lib:assembleRelease 2>&1 | tail -60
           find . -name '*.apk' -exec ls -la {} \;
-          find . -name '*.aar' -exec ls -la {} \;
+          ls -la build/lib/outputs/aar/lib-release.aar  # 없으면 여기서 실패한다(빈 묶음이 올라가던 문제)
+          # 엔진 단계를 건너뛰려면 무엇을 저장해야 하는지 재 본다(캐시 한도 10GB)
+          du -sh /mnt/ccache ../engine/instdir ../engine/workdir ../engine/workdir/* 2>/dev/null | sort -rh | head -25 || true
       - name: 결과 올리기
         if: steps.engine.outputs.done == 'true'
         uses: actions/upload-artifact@v4
@@ -146,6 +148,6 @@ jobs:
         with:
           name: aar
           path: |
-            /mnt/w/co/android/lib/build/outputs/aar/*.aar
+            /mnt/w/co/android/build/lib/outputs/aar/lib-release.aar
             /mnt/w/engine-commit.txt
           if-no-files-found: warn
