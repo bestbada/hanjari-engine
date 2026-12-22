@@ -1,0 +1,13 @@
+diff --git a/browser/mocha_tests/sources.ts b/browser/mocha_tests/sources.ts
+index c823c5d..1af8cba 100644
+--- a/browser/mocha_tests/sources.ts
++++ b/browser/mocha_tests/sources.ts
+@@ -39,6 +39,8 @@
+ /// <reference path="../src/app/ExportFormats.ts" />
+ /// <reference path="../src/app/AccountPresetSync.ts" />
+ /// <reference path="../src/control/VideoBackgroundDialog.ts" />
++/// <reference path="../src/control/CellCheckbox.ts" />
++/// <reference path="../src/control/RecommendedChart.ts" />
+ /// <reference path="../src/docdispatcher.ts" />
+ /// <reference path="../src/core/geometry.ts" />
+ /// <reference path="../src/core/DPIChangeListener.ts" />
