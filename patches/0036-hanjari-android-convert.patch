@@ -1,0 +1,241 @@
+diff --git a/android/lib/src/main/cpp/androidapp.cpp b/android/lib/src/main/cpp/androidapp.cpp
+index ee88446..b8263fd 100644
+--- a/android/lib/src/main/cpp/androidapp.cpp
++++ b/android/lib/src/main/cpp/androidapp.cpp
+@@ -525,7 +525,7 @@ extern "C" jboolean cokit_initialize(JNIEnv* env, jstring dataDir, jstring cache
+ /// Start the engine and the COOLWSD instance. Both live as long as the process, so the second
+ /// and later calls do nothing.
+ extern "C" JNIEXPORT void JNICALL
+-Java_org_libreoffice_androidlib_LOActivity_initializeEngine(JNIEnv* env, jobject, jstring dataDir,
++Java_org_libreoffice_androidlib_LOActivity_initializeEngine(JNIEnv* env, jclass, jstring dataDir,
+                                                             jstring cacheDir, jstring apkFile,
+                                                             jobject assetManager, jstring uiMode,
+                                                             jstring userName)
+@@ -584,6 +584,31 @@ Java_org_libreoffice_androidlib_LOActivity_saveAsNative(JNIEnv *env, jobject, ji
+         env->ReleaseStringUTFChars(options_, options);
+ }
+ 
++static std::string javaString(JNIEnv* env, jstring text)
++{
++    const char* chars = env->GetStringUTFChars(text, nullptr);
++    std::string copy(chars ? chars : "");
++    if (chars)
++        env->ReleaseStringUTFChars(text, chars);
++    return copy;
++}
++
++/// 한자리: 화면 없이 변환한다. 성공하면 빈 글, 아니면 이유.
++extern "C" JNIEXPORT jstring JNICALL
++Java_org_libreoffice_androidlib_LOActivity_convertNative(JNIEnv* env, jclass, jstring fromUrl,
++                                                         jstring toUrl, jstring format,
++                                                         jstring language)
++{
++    const std::string error =
++        convertDocument(javaString(env, fromUrl), javaString(env, toUrl), javaString(env, format),
++                        javaString(env, language));
++    if (error.empty())
++        return env->NewStringUTF("");
++    LOG_ERR("Cannot convert: " << error);
++    // 이유에 든 이모지 등은 NewStringUTF가 받지 못하는 글자라 기록에만 남긴다.
++    return env->NewStringUTF(error.substr(0, error.find(':')).c_str());
++}
++
+ extern "C"
+ JNIEXPORT void JNICALL
+ Java_org_libreoffice_androidlib_LOActivity_postUnoCommandNative(JNIEnv* pEnv, jobject, jint documentId,
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 6a89a64..822bc9b 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -515,10 +515,7 @@ public class LOActivity extends AppCompatActivity {
+         new AsyncTask<Void, Void, Void>() {
+             @Override
+             protected Void doInBackground(Void... voids) {
+-                // copy the new assets
+-                if (copyFromAssets(getAssets(), "unpack", getApplicationInfo().dataDir)) {
+-                    sPrefs.edit().putString(ASSETS_EXTRACTED_GIT_COMMIT, BuildConfig.GIT_COMMIT).apply();
+-                }
++                unpackAssets(getApplicationContext());
+                 return null;
+             }
+ 
+@@ -529,6 +526,34 @@ public class LOActivity extends AppCompatActivity {
+         }.execute();
+     }
+ 
++    /** Copy the assets the engine reads from disk, once for each build. */
++    private static synchronized boolean unpackAssets(Context context) {
++        final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
++        if (prefs.getString(ASSETS_EXTRACTED_GIT_COMMIT, "").equals(BuildConfig.GIT_COMMIT))
++            return true;
++        if (!copyFromAssets(context.getAssets(), "unpack", context.getApplicationInfo().dataDir))
++            return false;
++        prefs.edit().putString(ASSETS_EXTRACTED_GIT_COMMIT, BuildConfig.GIT_COMMIT).apply();
++        return true;
++    }
++
++    /**
++     * 한자리: 화면 없이 문서를 다른 형식(pdf 등)으로 바꾼다. 끝날 때까지 기다리므로 UI 스레드에서 부르지 않는다.
++     * 처음 부르면 엔진도 켠다.
++     */
++    public static void convert(Context context, File from, File to, String format) throws IOException {
++        final Context app = context.getApplicationContext();
++        if (!unpackAssets(app))
++            throw new IOException("unpack");
++        startEngine(app);
++        final String error = convertNative(Uri.fromFile(from).toString(), Uri.fromFile(to).toString(), format,
++                app.getResources().getConfiguration().getLocales().get(0).toLanguageTag());
++        if (!error.isEmpty())
++            throw new IOException(error);
++    }
++
++    private static native String convertNative(String fromUrl, String toUrl, String format, String language);
++
+     private void initUIWhenDocumentFree() {
+         final String uri = intentUri();
+         if (uri == null || !DocumentCloseService.isPending(uri)) {
+@@ -1616,20 +1641,24 @@ public class LOActivity extends AppCompatActivity {
+         closeDocumentThen(this::finishAndRemoveTask);
+     }
+ 
++    /** Start the engine and the COOLWSD server, or do nothing when they run already. */
++    private static synchronized void startEngine(Context app) {
++        String dataDir = app.getApplicationInfo().dataDir;
++        Log.i(TAG, String.format("Initializing COKit, dataDir=%s\n", dataDir));
++
++        String cacheDir = app.getCacheDir().getAbsolutePath();
++        String apkFile = app.getPackageResourcePath();
++        AssetManager assetManager = app.getAssets();
++        String uiMode = (app.getResources().getBoolean(R.bool.isLargeScreen) && !isChromeOS(app)) ? "notebookbar" : "classic";
++        String userName = PreferenceManager.getDefaultSharedPreferences(app).getString(USER_NAME_KEY, "Guest User");
++        initializeEngine(dataDir, cacheDir, apkFile, assetManager, uiMode, userName);
++    }
++
+     private void loadDocument() {
+         mProgressDialog.determinate(R.string.loading);
+ 
+         // setup the COOLWSD
+-        ApplicationInfo applicationInfo = getApplicationInfo();
+-        String dataDir = applicationInfo.dataDir;
+-        Log.i(TAG, String.format("Initializing COKit, dataDir=%s\n", dataDir));
+-
+-        String cacheDir = getApplication().getCacheDir().getAbsolutePath();
+-        String apkFile = getApplication().getPackageResourcePath();
+-        AssetManager assetManager = getResources().getAssets();
+-        String uiMode = (isLargeScreen() && !isChromeOS()) ? "notebookbar" : "classic";
+-        String userName = getPrefs().getString(USER_NAME_KEY, "Guest User");
+-        initializeEngine(dataDir, cacheDir, apkFile, assetManager, uiMode, userName);
++        startEngine(getApplicationContext());
+ 
+         mDocumentId = openDocument(urlToLoad);
+         mWebViewClient.setDocumentId(mDocumentId);
+@@ -1704,7 +1733,7 @@ public class LOActivity extends AppCompatActivity {
+      * Start the engine and the COOLWSD server. They serve every document of the process, so only
+      * the first call does anything.
+      */
+-    private native void initializeEngine(String dataDir, String cacheDir, String apkFile, AssetManager assetManager, String uiMode, String userName);
++    private static native void initializeEngine(String dataDir, String cacheDir, String apkFile, AssetManager assetManager, String uiMode, String userName);
+ 
+     /** Returns the number the native side knows the document by. */
+     private native int openDocument(String loadFileURL);
+diff --git a/kit/Kit.cpp b/kit/Kit.cpp
+index f7f76b9..91cb1a2 100644
+--- a/kit/Kit.cpp
++++ b/kit/Kit.cpp
+@@ -4775,7 +4775,6 @@ std::future<COKit*> initKitRunLoopThread()
+         return future;
+ }
+ 
+-#if defined(QTAPP) || defined(MACOS) || defined(_WIN32)
+ /// The engine of the process. It initialises once, on the thread that then runs its run loop.
+ static std::shared_future<COKit*> theEngine()
+ {
+@@ -4783,6 +4782,61 @@ static std::shared_future<COKit*> theEngine()
+     return engine;
+ }
+ 
++#if defined(__ANDROID__)
++/// 한자리: 엔진 스레드에서 돈다. 암호가 걸린 문서는 물을 화면이 없으므로 묻지 않고 실패로 끝낸다.
++static std::string convertOnEngineThread(COKit& kit, const std::string& fromUrl,
++                                         const std::string& toUrl, const std::string& format,
++                                         const std::string& language)
++{
++    kit.setOptionalFeatures({ .bRangeHeaders = true });
++    const std::string options = "Batch=true,Language=" + language;
++    const std::unique_ptr<COKitDocument> document(
++        kit.documentLoadWithOptions(fromUrl.c_str(), options.c_str()));
++    std::string error;
++    if (!document)
++        error = "load: " + kit.getError();
++    else if (!document->saveAs(toUrl.c_str(), format.c_str(), nullptr))
++        error = "save: " + kit.getError();
++    // 열려 있는 문서가 암호를 다시 물을 수 있도록 Document::load()가 켠 값으로 되돌린다.
++    kit.setOptionalFeatures({ .bDocumentPassword = true,
++                              .bDocumentPasswordToModify = true,
++                              .bRangeHeaders = true });
++    return error;
++}
++
++std::string convertDocument(const std::string& fromUrl, const std::string& toUrl,
++                            const std::string& format, const std::string& language)
++{
++    COKit* kit = theEngine().get();
++    if (!kit)
++        return "no engine";
++
++    std::promise<std::string> promise;
++    std::future<std::string> result = promise.get_future();
++    {
++        // 열린 문서가 없으면 엔진 스레드는 새 KitSocketPoll을 기다리며 잔다. 하나를 만들어 깨우고
++        // 그 안에서 일한다. 엔진의 목록은 약한 참조라 콜백도 poll을 쥐고 있어야 한다.
++        const std::shared_ptr<KitSocketPoll> poll = KitSocketPoll::create();
++        poll->runOnClientThread();
++        poll->addCallback(
++            [&, poll]
++            {
++                try
++                {
++                    promise.set_value(
++                        convertOnEngineThread(*kit, fromUrl, toUrl, format, language));
++                }
++                catch (const std::exception& exc)
++                {
++                    promise.set_value(std::string("exception: ") + exc.what());
++                }
++            });
++    }
++    return result.get();
++}
++#endif
++
++#if defined(QTAPP) || defined(MACOS) || defined(_WIN32)
+ void startEngine() { theEngine(); }
+ 
+ std::string getGlobalCommandValues(const std::string& command)
+@@ -5608,7 +5662,7 @@ void lokit_main(
+         // once.
+         static COKit* kit = theEngine().get();
+ #elif defined(__ANDROID__)
+-        static COKit* kit = initKitRunLoopThread().get();
++        static COKit* kit = theEngine().get();
+ #elif defined(__EMSCRIPTEN__)
+         // The WASM app has no run loop thread and no install directory to point the engine at.
+         static COKit* kit = cok_init_2(nullptr, nullptr);
+diff --git a/kit/Kit.hpp b/kit/Kit.hpp
+index 9428848..c5a65b5 100644
+--- a/kit/Kit.hpp
++++ b/kit/Kit.hpp
+@@ -53,6 +53,13 @@ struct COKit;
+ void flushKitConfiguration();
+ #endif
+ 
++#if defined(__ANDROID__)
++/// 한자리: 화면 없이 문서를 열어 다른 형식으로 저장한다. 엔진 스레드가 일을 마칠 때까지 기다린다.
++/// setupKitEnvironment()와 cokit_initialize() 뒤에 부른다. 성공하면 빈 글, 아니면 이유를 준다.
++std::string convertDocument(const std::string& fromUrl, const std::string& toUrl,
++                            const std::string& format, const std::string& language);
++#endif
++
+ void lokit_main(
+ #if !MOBILEAPP
+     const std::string& childRoot, const std::string& jailId, const std::string& configId,

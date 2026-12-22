@@ -1,0 +1,11 @@
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1725,3 +1725,8 @@
+ html.hanjari-phone .notebookbar .ui-iconview-root {
+ 	--notebookbar-element-height: 62px;
+ }
++
++/* 한자리: 폰에서 칸 이름(재생 시간 등)이 두 줄로 접힌다 */
++.hanjari-phone .notebookbar .ui-grid .ui-text {
++	white-space: nowrap;
++}
