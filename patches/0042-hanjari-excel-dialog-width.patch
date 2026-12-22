@@ -1,0 +1,28 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index a0c4aa3..4263cb6 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6257,6 +6257,23 @@ img#collab-choice-avatar {
+ 		word-break: keep-all;
+ 	}
+ 
++	/* Excel 페이지 스타일의 페이지 탭: 나란한 세 덩어리를 위아래로 쌓는다 */
++	.hanjari-phone .lokdialog_container .ui-grid:has(> #checkResizeAllPages) {
++		display: flex;
++		flex-direction: column;
++		align-items: stretch;
++	}
++
++	/* 셀 서식의 숫자 탭: 서식 코드 칸을 줄여 삭제 단추가 밖으로 밀리지 않게 한다 */
++	.hanjari-phone #NumberingFormatPage .ui-grid:has(> #formatted) {
++		grid-template-columns: minmax(0, 1fr) repeat(3, auto) !important;
++	}
++
++	.hanjari-phone #NumberingFormatPage #formatted-input {
++		width: 100%;
++		min-width: 0;
++	}
++
+ 	/* 스타일 창의 일반 탭: 목록 칸을 줄여 '스타일 편집' 단추가 밖으로 밀리지 않게 한다 */
+ 	.hanjari-phone .lokdialog_container .ui-tabs-content .ui-grid:has(> #editstyle) {
+ 		grid-template-columns: max-content minmax(0, 1fr) auto !important;
