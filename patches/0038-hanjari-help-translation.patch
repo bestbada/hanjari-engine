@@ -1,0 +1,75 @@
+diff --git a/browser/html/cool-help.html b/browser/html/cool-help.html
+index f252624..a3180ee 100644
+--- a/browser/html/cool-help.html
++++ b/browser/html/cool-help.html
+@@ -792,7 +792,7 @@
+     </ul>
+     <div class="screenshot" id="help-track-changes-tooltip-faq"><img alt="Tooltip over an inserted text showing the kind of change, the author and the date" src="images/help/en/track-changes-tooltip.png"/></div>
+     <p>The color assigned to the changes depends on the user that changes the document.</p>
+-    <p>To hide the changes choose <span class="ui">Review</span> → <span class="ui">View Changes</span> → <span class="ui">Hidden</span>, and <span class="ui">Inline</span> to show them again. Beware that if track changes are enabled but hidden, you still record changes and may inadvertently leave unwanted text available in the document.</p>
++    <p>To hide the changes choose <span class="ui">Review</span> → <span class="ui">View Changes</span> → <span class="ui">Hidden</span>, and <span class="ui">Inline</span> to show them again. Beware that if track changes are enabled but hidden, you still record changes and may inadvertently leave unwanted text available in the document.</p>
+     <p>Changes can be accepted or rejected. To accept or reject a change, right-click it and choose <span class="ui">Accept Change</span> or <span class="ui">Reject Change</span>. Alternatively, place the cursor in the change and choose <span class="ui">Review</span> → <span class="ui">Accept</span> or <span class="ui">Reject</span>. Furthermore, if you need to filter changes before accepting or rejecting, choose <span class="ui">Review</span> → <span class="ui">Manage</span>. A dialog shows a list of all tracked changes. Use the dialog buttons accordingly.</p>
+     <div class="screenshot" id="help-manage-changes"><img alt="Manage Changes dialog with a list of tracked changes showing action, author, date, and comment columns, and Accept, Reject, Accept All, Reject All buttons" src="images/help/en/manage-changes.png"/></div>
+     </div>
+diff --git a/browser/src/control/Toolbar.js b/browser/src/control/Toolbar.js
+index b4ce815..382b73a 100644
+--- a/browser/src/control/Toolbar.js
++++ b/browser/src/control/Toolbar.js
+@@ -557,13 +557,6 @@ window.L.Map.include({
+ 			}
+ 		} else /* id === 'online-help' */ {
+ 			document.getElementById('keyboard-shortcuts-content').classList.add('hide');
+-			// The help is shared by the web-based product and by the apps, so drop
+-			// the content of the other one, before the search can show or match it.
+-			const otherProduct = document.documentElement.getAttribute('data-app-type') === 'mobile'
+-				? '.webBasedCOOLOnly' : '.mobileAppAndCODAOnly';
+-			document.getElementById('online-help-content').querySelectorAll(otherProduct).forEach(function (element) {
+-				element.remove();
+-			});
+ 			if (window.socketProxy) {
+ 				var helpdiv = document.getElementById('online-help-content');
+ 				var imgList = helpdiv.querySelectorAll('img');
+@@ -605,7 +598,8 @@ window.L.Map.include({
+ 			contentElement.querySelectorAll(translatableTags[i]).forEach(function (element) {
+ 				// html2po trims the extracted string, so the indentation the
+ 				// element carries in cool-help.html is not part of the msgid.
+-				var orig = element.innerHTML.trim();
++				// 한자리: 번역 원문은 줄바꿈과 들여쓰기가 한 칸으로 줄어 있다
++				var orig = element.innerHTML.trim().replace(/\s+/g, ' ');
+ 				var trans = orig.toLocaleHelpString();
+ 				// Try harder when the whole content is wrapped in a single inline
+ 				// tag: html2po trims those (<kbd> around the keyboard shortcuts,
+@@ -621,6 +615,16 @@ window.L.Map.include({
+ 						}
+ 					}
+ 				}
++				// 한자리: 번역 원문에는 그림이 "<img ... />"로 적혀 있고, 문단 끝의 그림은 빠져 있다
++				if (orig === trans) {
++					var selfClosed = orig.replace(/(<img\b[^>]*)>/g, '$1 />');
++					var withoutPicture = /^(.+?) *(<(?:img|div)\b.*)$/.exec(orig);
++					if (selfClosed.toLocaleHelpString() !== selfClosed) {
++						trans = selfClosed.toLocaleHelpString();
++					} else if (withoutPicture && withoutPicture[1].toLocaleHelpString() !== withoutPicture[1]) {
++						trans = withoutPicture[1].toLocaleHelpString() + ' ' + withoutPicture[2];
++					}
++				}
+ 				// Assign only on an actual change: re-setting innerHTML recreates
+ 				// the children, detaching elements that are yet to be translated.
+ 				if (trans !== orig) {
+@@ -633,6 +637,16 @@ window.L.Map.include({
+ 		contentElement.querySelectorAll('img[alt]').forEach(function (image) {
+ 			image.alt = image.alt.toLocaleHelpString();
+ 		});
++		if (id === 'online-help-content') {
++			// The help is shared by the web-based product and by the apps, so drop
++			// the content of the other one, before the search can show or match it.
++			// 한자리: 번역한 뒤에 지운다. 먼저 지우면 문단이 번역 원문과 달라져 영어로 남는다
++			const otherProduct = document.documentElement.getAttribute('data-app-type') === 'mobile'
++				? '.webBasedCOOLOnly' : '.mobileAppAndCODAOnly';
++			document.getElementById('online-help-content').querySelectorAll(otherProduct).forEach(function (element) {
++				element.remove();
++			});
++		}
+ 
+ 		// Substitute {productname} in Online Help and replace special Mac key names
+ 		if (id === 'online-help-content') {

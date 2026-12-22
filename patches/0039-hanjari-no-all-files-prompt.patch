@@ -1,0 +1,35 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 29fa8ad..551979f 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -74,6 +74,7 @@ import java.nio.channels.FileChannel;
+ import java.nio.channels.ReadableByteChannel;
+ import java.nio.file.Files;
+ import java.nio.file.StandardCopyOption;
++import java.util.Arrays;
+ import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.List;
+@@ -802,9 +803,22 @@ public class LOActivity extends AppCompatActivity {
+         if ((getIntent().getFlags() & Intent.FLAG_GRANT_WRITE_URI_PERMISSION) != 0)
+             return false;
+ 
++        // 한자리: 판매판 앱은 이 권한을 요청하지 않아 설정에 가도 켤 수 없다. 묻지 않고 보기 전용이라고만 알린다
++        if (!declaresAllFilesAccess())
++            return false;
++
+         return !Environment.isExternalStorageManager() && resolveSaveTarget(uri) != null;
+     }
+ 
++    private boolean declaresAllFilesAccess() {
++        try {
++            String[] asked = getPackageManager().getPackageInfo(getPackageName(), PackageManager.GET_PERMISSIONS).requestedPermissions;
++            return asked != null && Arrays.asList(asked).contains("android.permission.MANAGE_EXTERNAL_STORAGE");
++        } catch (PackageManager.NameNotFoundException e) {
++            return false;
++        }
++    }
++
+     /** Show something in fullscreen mode. Required to show slideshows (but also, say, videos) in a fullscreen view */
+     private void showFullScreenView(View view, WebChromeClient.CustomViewCallback callback) {
+         if (mCurrentFullScreenView != null) {
