@@ -1688,6 +1688,12 @@ msgctxt "RID_SVXSTR_LEND31"
 msgid "CF Zero Many"
 msgstr "까마귀발 0·다수"
 
+#. EXsKo
+#: include/svx/strings.hrc:1016
+msgctxt "RID_SVXSTR_TRASNGR0"
+msgid "Transparency"
+msgstr "투명도"
+
 #. LfjDh
 #: include/svx/strings.hrc:1027
 msgctxt "RID_SVXSTR_ORIGDOCRECOV"
@@ -2452,6 +2458,12 @@ msgstr "WebP 이미지"
 msgctxt "RID_SVXSTR_UNDO_GRAFMODE"
 msgid "Image Mode"
 msgstr "이미지 모드"
+
+#. ernMB
+#: include/svx/strings.hrc:1447
+msgctxt "RID_SVXSTR_UNDO_GRAFTRANSPARENCY"
+msgid "Transparency"
+msgstr "투명도"
 
 #. keSs2
 #: include/svx/strings.hrc:1474
