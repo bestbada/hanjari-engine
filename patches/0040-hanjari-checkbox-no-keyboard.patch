@@ -1,0 +1,27 @@
+diff --git a/browser/src/canvas/sections/MouseControl.ts b/browser/src/canvas/sections/MouseControl.ts
+index 466cd52..00a80c5 100644
+--- a/browser/src/canvas/sections/MouseControl.ts
++++ b/browser/src/canvas/sections/MouseControl.ts
+@@ -1555,7 +1555,8 @@ class MouseControl extends CanvasSectionObject {
+ 			app.map.focus(
+ 				(<any>window).mode.desktopView() ?
+ 					undefined
+-				:	this.getMobileKeyboardVisibility(),
++				:	// 한자리: 체크박스일 수 있으면 자판을 미룬다. 아니면 CellCheckbox.tap이 연다
++					!this.mayToggleCheckbox && this.getMobileKeyboardVisibility(),
+ 			);
+ 		}
+ 
+diff --git a/browser/src/control/CellCheckbox.ts b/browser/src/control/CellCheckbox.ts
+index e974018..3b88569 100644
+--- a/browser/src/control/CellCheckbox.ts
++++ b/browser/src/control/CellCheckbox.ts
+@@ -88,6 +88,8 @@ class CellCheckbox {
+ 			const cells = table ? Array.from(table.querySelectorAll('td')) : [];
+ 			if (cells.length === 1 && CellCheckbox.isCheckbox(cells[0]))
+ 				CellCheckbox.toggleCurrent(cells[0]);
++			// 보통 숫자 0과 1이다. 누를 때 미뤄 둔 폰 자판을 연다
++			else if (!(window as any).mode.desktopView()) app.map.focus(true);
+ 		});
+ 	}
+ 

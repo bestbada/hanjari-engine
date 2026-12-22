@@ -1,0 +1,17 @@
+diff --git a/browser/css/cool.css b/browser/css/cool.css
+index 1c67db6..a238fe8 100644
+--- a/browser/css/cool.css
++++ b/browser/css/cool.css
+@@ -847,6 +847,12 @@ input, button {
+ 	box-shadow: 0 2px 6px var(--color-box-shadow-light);
+ }
+ 
++/* 한자리: left가 50%라 폭이 화면 절반으로 줄어, 폰에서 안내 글이 낱말 가운데서 네 줄로 접힌다 */
++.hanjari-phone #interaction-mode-bar {
++	width: max-content;
++	word-break: keep-all;
++}
++
+ /* The Edit Text button of the selected object, at the top of the view of the document, in its
+    middle. Only the button takes presses. */
+ .html-object-section.text-edit-section {
