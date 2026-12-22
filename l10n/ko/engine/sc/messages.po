@@ -723,6 +723,238 @@ msgctxt "STR_SHEET_VIEW_TEMPORARY_NAME_TEMPLATE"
 msgid "Temporary View %1"
 msgstr "임시 보기 %1"
 
+#. GTs4S
+#: sc/inc/scfuncs.hrc:74
+msgctxt "SC_OPCODE_DB_GET"
+msgid "Defines the contents of the cell of a data range which matches the search criteria."
+msgstr "검색 기준과 일치하는 값이 있는 셀의 내용을 반환합니다."
+
+#. fQPHB
+#: sc/inc/scfuncs.hrc:86
+msgctxt "SC_OPCODE_DB_MAX"
+msgid "Returns the maximum value from all of the cells of a data range which correspond to the search criteria."
+msgstr "검색 기준과 일치하는 값이 있는 모든 셀의 최댓값을 구합니다."
+
+#. e9z3D
+#: sc/inc/scfuncs.hrc:98
+msgctxt "SC_OPCODE_DB_MIN"
+msgid "Returns the minimum of all cells of a data range where the contents correspond to the search criteria."
+msgstr "검색 기준과 일치하는 값이 있는 모든 셀의 최솟값을 구합니다."
+
+#. UUJKA
+#: sc/inc/scfuncs.hrc:134
+msgctxt "SC_OPCODE_DB_STD_DEV_P"
+msgid "Returns the standard deviation with regards to the population of all cells of a data range matching the search criteria."
+msgstr "검색 기준과 일치하는 값이 있는 모든 셀을 모집단으로 하여 표준 편차를 반환합니다."
+
+#. ucdoS
+#: sc/inc/scfuncs.hrc:158
+msgctxt "SC_OPCODE_DB_VAR"
+msgid "Determines the variance of all the cells in a data range where the contents match the search criteria."
+msgstr "검색 기준과 일치하는 값이 있는 모든 셀의 분산을 계산합니다."
+
+#. m7qTy
+#: sc/inc/scfuncs.hrc:170
+msgctxt "SC_OPCODE_DB_VAR_P"
+msgid "Determines variance of a population based on all cells in a data range where contents match the search criteria."
+msgstr "검색 기준과 일치하는 값이 있는 모든 셀을 기준으로 모집단 분산을 계산합니다."
+
+#. enYun
+#: sc/inc/scfuncs.hrc:202
+msgctxt "SC_OPCODE_GET_DAY"
+msgid "Returns the sequential date of the month as an integer (1-31) in relation to the date value."
+msgstr "날짜 값의 일(1-31)을 정수로 반환합니다."
+
+#. WxBru
+#: sc/inc/scfuncs.hrc:222
+msgctxt "SC_OPCODE_NETWORKDAYS"
+msgid "Returns the number of workdays between two dates using arguments to indicate weekenddays and holidays."
+msgstr "주말과 공휴일을 지정하는 인수를 사용하여 두 날짜 사이의 근무일 수를 반환합니다."
+
+#. fmBGW
+#: sc/inc/scfuncs.hrc:236
+msgctxt "SC_OPCODE_NETWORKDAYS_MS"
+msgid "Returns the number of workdays between two dates using arguments to indicate weekend days and holidays."
+msgstr "주말과 공휴일을 지정하는 인수를 사용하여 두 날짜 사이의 근무일 수를 반환합니다."
+
+#. 5iAyC
+#: sc/inc/scfuncs.hrc:250
+msgctxt "SC_OPCODE_WORKDAY_MS"
+msgid "Returns the serial number of the date before or after a number of workdays using arguments to indicate weekend days and holidays."
+msgstr "주말과 공휴일을 지정하는 인수를 사용하여 지정한 근무일 수 전이나 후 날짜의 일련 번호를 반환합니다."
+
+#. VC8Lk
+#: sc/inc/scfuncs.hrc:264
+msgctxt "SC_OPCODE_GET_HOUR"
+msgid "Determines the sequential number of the hour of the day (0-23) for the time value."
+msgstr "시간의 시 값을 나타내는 순차적 숫자(0-23)를 반환합니다."
+
+#. sVCpp
+#: sc/inc/scfuncs.hrc:272
+msgctxt "SC_OPCODE_GET_MIN"
+msgid "Determines the sequential number for the minute of the hour (0-59) for the time value."
+msgstr "시간의 분값을 나타내는 순차적 숫자(0-59)를 반환합니다."
+
+#. xnEn2
+#: sc/inc/scfuncs.hrc:280
+msgctxt "SC_OPCODE_GET_MONTH"
+msgid "Determines the sequential number of a month of the year (1-12) for the date value."
+msgstr "날짜의 월값을 나타내는 순차적 숫자(1-12)를 반환합니다."
+
+#. orccZ
+#: sc/inc/scfuncs.hrc:288
+msgctxt "SC_OPCODE_GET_ACT_TIME"
+msgid "Determines the current time of the computer."
+msgstr "컴퓨터의 현재 시간을 반환합니다."
+
+#. YDEUs
+#: sc/inc/scfuncs.hrc:294
+msgctxt "SC_OPCODE_GET_SEC"
+msgid "Determines the sequential number of the second of a minute (0-59) for the time value."
+msgstr "시간의 초 값을 나타내는 순차적 숫자(0-59)를 반환합니다."
+
+#. vncGX
+#: sc/inc/scfuncs.hrc:302
+msgctxt "SC_OPCODE_GET_TIME"
+msgid "Determines a time value from the details for hour, minute and second."
+msgstr "시, 분, 초의 세부 사항에 대한 시간 값을 반환합니다."
+
+#. tGJaZ
+#: sc/inc/scfuncs.hrc:322
+msgctxt "SC_OPCODE_GET_ACT_DATE"
+msgid "Determines the current date of the computer."
+msgstr "컴퓨터의 현재 날짜를 반환합니다."
+
+#. FiEhB
+#: sc/inc/scfuncs.hrc:356
+msgctxt "SC_OPCODE_GET_DATEDIF"
+msgid "Returns the number of whole days, months or years between 'start date' and 'end date'."
+msgstr "'시작 날짜'와 '종료 날짜' 사이의 온전한 일, 월 또는 연 수를 반환합니다."
+
+#. HVtZ8
+#: sc/inc/scfuncs.hrc:385
+msgctxt "SC_OPCODE_WEEKNUM_OOO"
+msgid ""
+"Calculates the calendar week corresponding to the given date.\n"
+"This function only provides interoperability with %PRODUCTNAME 5.0 and earlier and OpenOffice.org."
+msgstr ""
+"주어진 날짜의 달력 주 번호를 계산합니다.\n"
+"이 함수는 %PRODUCTNAME 5.0 이전 버전 및 OpenOffice.org와의 호환성을 위해서만 제공됩니다."
+
+#. hd9mD
+#: sc/inc/scfuncs.hrc:485
+msgctxt "SC_OPCODE_IPMT"
+msgid "Compounded interest. Calculates the interest payment on the principal for an investment with regular payments and a constant interest rate for a given period."
+msgstr "복리 이자입니다. 일정 금액을 정기적으로 납입하고 일정한 이율을 적용하는 투자에서 주어진 기간의 원금에 대한 이자를 계산합니다."
+
+#. pgK5D
+#: sc/inc/scfuncs.hrc:521
+msgctxt "SC_OPCODE_CUM_PRINC"
+msgid "Cumulative capital. Calculates the total amount of the repayment share in a period for an investment with constant interest rate."
+msgstr "누적 원금입니다. 이자율이 일정한 투자에서 일정 기간의 원금 상환 총액을 계산합니다."
+
+#. bAXP7
+#: sc/inc/scfuncs.hrc:583
+msgctxt "SC_OPCODE_DDB"
+msgid "Calculates the depreciation of an asset for a specific period using the double-declining balance method or declining balance factor."
+msgstr "이중 체감법 또는 체감 계수를 사용하여 특정 기간 동안 자산의 감가상각을 계산합니다."
+
+#. 7A9Cf
+#: sc/inc/scfuncs.hrc:635
+msgctxt "SC_OPCODE_EFFECT"
+msgid "Calculates the annual net interest rate for a nominal interest rate."
+msgstr "명목 이자율에 대한 연간 실효 이자율을 계산합니다."
+
+#. yCgjr
+#: sc/inc/scfuncs.hrc:645
+msgctxt "SC_OPCODE_NOMINAL"
+msgid "Calculates the yearly nominal interest rate as an effective interest rate."
+msgstr "실효 이자율을 바탕으로 연간 명목 이자율을 계산합니다."
+
+#. 4pCL3
+#: sc/inc/scfuncs.hrc:655
+msgctxt "SC_OPCODE_NPV"
+msgid "Net present value. Calculates the net present value of an investment based on a series of periodic payments and a discount rate."
+msgstr "순 현재 가치입니다. 일련의 정기 지급액과 할인율을 기준으로 투자의 순 현재 가치를 계산합니다."
+
+#. xeEfA
+#: sc/inc/scfuncs.hrc:687
+msgctxt "SC_OPCODE_ISPMT"
+msgid "Returns the amount of interest for constant amortization rates."
+msgstr "원금 균등 상환 방식의 이자 금액을 반환합니다."
+
+#. 566bB
+#: sc/inc/scfuncs.hrc:701
+msgctxt "SC_OPCODE_PDURATION"
+msgid "Duration. Calculates the number of periods required by an investment to attain the desired value."
+msgstr "기간입니다. 투자가 원하는 가치에 도달하는 데 필요한 기간 수를 계산합니다."
+
+#. fCHvr
+#: sc/inc/scfuncs.hrc:713
+msgctxt "SC_OPCODE_RRI"
+msgid "Interest. Calculates the interest rate which represents the rate of return from an investment."
+msgstr "이자입니다. 투자의 수익률을 나타내는 이자율을 계산합니다."
+
+#. VP7rD
+#: sc/inc/scfuncs.hrc:835
+msgctxt "SC_OPCODE_CELL"
+msgid "Determines information about address, formatting or contents of a cell."
+msgstr "셀의 주소, 서식 설정 또는 내용에 관한 정보를 반환합니다."
+
+#. edvgD
+#: sc/inc/scfuncs.hrc:883
+msgctxt "SC_OPCODE_IF_ERROR"
+msgid "Returns value if not an error value, else alternative."
+msgstr "오류값이 아니면 값을 반환하고, 오류값이면 대체값을 반환합니다."
+
+#. AEkuH
+#: sc/inc/scfuncs.hrc:893
+msgctxt "SC_OPCODE_IF_NA"
+msgid "Returns value if not a #N/A error, else alternative."
+msgstr "#N/A 오류가 아니면 값을 반환하고, #N/A 오류면 대체값을 반환합니다."
+
+#. oWP6A
+#: sc/inc/scfuncs.hrc:911
+msgctxt "SC_OPCODE_XOR"
+msgid "Returns TRUE if an odd number of arguments evaluates to TRUE."
+msgstr "홀수 개의 인수가 TRUE이면 TRUE를 반환합니다."
+
+#. EXiAr
+#: sc/inc/scfuncs.hrc:927
+msgctxt "SC_OPCODE_ABS"
+msgid "Absolute value of a number."
+msgstr "숫자의 절댓값입니다."
+
+#. 6CEv7
+#: sc/inc/scfuncs.hrc:995
+msgctxt "SC_OPCODE_AVERAGE_IF"
+msgid "Averages the arguments that meet the conditions."
+msgstr "조건에 맞는 인수의 평균을 구합니다."
+
+#. RqVYL
+#: sc/inc/scfuncs.hrc:1006
+msgctxt "SC_OPCODE_SUM_IFS"
+msgid "Totals the values of cells in a range that meet multiple criteria in multiple ranges."
+msgstr "여러 범위에서 여러 조건을 만족하는 셀 값의 합계를 구합니다."
+
+#. AoDCe
+#: sc/inc/scfuncs.hrc:1018
+msgctxt "SC_OPCODE_AVERAGE_IFS"
+msgid "Averages the value of the cells that meet multiple criteria in multiple ranges."
+msgstr "여러 범위에서 여러 조건을 만족하는 셀 값의 평균을 구합니다."
+
+#. 8NmPC
+#: sc/inc/scfuncs.hrc:1030
+msgctxt "SC_OPCODE_COUNT_IFS"
+msgid "Counts the cells that meet multiple criteria in multiple ranges."
+msgstr "여러 범위에서 여러 조건을 만족하는 셀의 개수를 셉니다."
+
+#. wKWDz
+#: sc/inc/scfuncs.hrc:1040
+msgctxt "SC_OPCODE_COUNT_IF"
+msgid "Counts the arguments which meet the set conditions."
+msgstr "설정한 조건에 맞는 인수를 셉니다."
+
 #. Le6a5
 #: sc/inc/scfuncs.hrc:1064
 msgctxt "SC_OPCODE_IS_EVEN"
@@ -735,11 +967,223 @@ msgctxt "SC_OPCODE_IS_ODD"
 msgid "Returns TRUE if the value truncated to integer is odd."
 msgstr "값의 소수점 이하를 버린 정수가 홀수이면 TRUE를 반환합니다."
 
+#. ZFTPM
+#: sc/inc/scfuncs.hrc:1238
+msgctxt "SC_OPCODE_COSECANT"
+msgid "Return the cosecant of an angle. CSC(x)=1/SIN(x)"
+msgstr "각의 코시컨트 값을 반환합니다. CSC(x)=1/SIN(x)"
+
+#. DrEgm
+#: sc/inc/scfuncs.hrc:1338
+msgctxt "SC_OPCODE_PLUS_MINUS"
+msgid "Returns the algebraic sign of a number."
+msgstr "숫자의 대수적 부호를 구합니다."
+
+#. qUPdR
+#: sc/inc/scfuncs.hrc:1370
+msgctxt "SC_OPCODE_INT"
+msgid "Rounds a number down to the nearest integer."
+msgstr "가장 가까운 정수로 내림합니다."
+
+#. 2fNKB
+#: sc/inc/scfuncs.hrc:1372
+msgctxt "SC_OPCODE_INT"
+msgid "The number to be rounded down."
+msgstr "내림할 숫자입니다."
+
+#. iBJsA
+#: sc/inc/scfuncs.hrc:1398
+msgctxt "SC_OPCODE_ROUND_UP"
+msgid "Rounds a number up to the predefined accuracy."
+msgstr "미리 정의된 정밀도로 숫자를 올림합니다."
+
+#. B3zfB
+#: sc/inc/scfuncs.hrc:1408
+msgctxt "SC_OPCODE_ROUND_DOWN"
+msgid "Rounds a number down to a predefined accuracy."
+msgstr "미리 정의된 정밀도로 숫자를 내림합니다."
+
+#. PBMH2
+#: sc/inc/scfuncs.hrc:1410
+msgctxt "SC_OPCODE_ROUND_DOWN"
+msgid "The number to be rounded down."
+msgstr "내림할 숫자입니다."
+
+#. mYjqF
+#: sc/inc/scfuncs.hrc:1412
+msgctxt "SC_OPCODE_ROUND_DOWN"
+msgid "The number of places down to which a number is to be rounded."
+msgstr "내림할 숫자의 자릿수입니다."
+
+#. HA6AT
+#: sc/inc/scfuncs.hrc:1418
+msgctxt "SC_OPCODE_EVEN"
+msgid "Rounds a positive number up and negative number down to the nearest even integer."
+msgstr "양수는 올림하고 음수는 내림하여 가장 가까운 짝수 정수로 만듭니다."
+
+#. ViufC
+#: sc/inc/scfuncs.hrc:1426
+msgctxt "SC_OPCODE_ODD"
+msgid "Rounds a positive number up and negative number down to the nearest odd integer."
+msgstr "양수는 올림하고 음수는 내림하여 가장 가까운 홀수 정수로 만듭니다."
+
+#. Ab3DG
+#: sc/inc/scfuncs.hrc:1434
+msgctxt "SC_OPCODE_CEIL_MS"
+msgid ""
+"Rounds a number away from zero to the nearest multiple of significance.\n"
+"This function exists for interoperability with Microsoft Excel 2007 or older versions."
+msgstr ""
+"숫자를 0에서 멀어지는 방향으로 가장 가까운 유의값의 배수로 올림합니다.\n"
+"이 함수는 Microsoft Excel 2007 또는 이전 버전과의 호환성을 위해 존재합니다."
+
+#. 5vQRv
+#: sc/inc/scfuncs.hrc:1444
+msgctxt "SC_OPCODE_CEIL_PRECISE"
+msgid "Rounds a number up to the nearest multiple of significance, regardless of sign of significance."
+msgstr "유의값의 부호에 관계없이 가장 가까운 유의값의 배수까지 숫자를 올림합니다."
+
+#. edDBP
+#: sc/inc/scfuncs.hrc:1454
+msgctxt "SC_OPCODE_CEIL_ISO"
+msgid "Rounds a number up to the nearest multiple of significance, regardless of sign of significance."
+msgstr "유의값의 부호에 관계없이 가장 가까운 유의값의 배수까지 숫자를 올림합니다."
+
+#. SMSMv
+#: sc/inc/scfuncs.hrc:1464
+msgctxt "SC_OPCODE_CEIL"
+msgid "Rounds a number up to the nearest multiple of significance."
+msgstr "가장 가까운 유의값 배수로 올림합니다."
+
+#. 6M8Fz
+#: sc/inc/scfuncs.hrc:1476
+msgctxt "SC_OPCODE_CEIL_MATH"
+msgid "Rounds a number up to the nearest multiple of significance."
+msgstr "가장 가까운 유의값 배수로 올림합니다."
+
+#. zGxYF
+#: sc/inc/scfuncs.hrc:1488
+msgctxt "SC_OPCODE_FLOOR"
+msgid "Rounds number down to the nearest multiple of significance."
+msgstr "가장 가까운 유의값 배수로 내림합니다."
+
+#. RBzNk
+#: sc/inc/scfuncs.hrc:1490
+msgctxt "SC_OPCODE_FLOOR"
+msgid "The number to be rounded down."
+msgstr "내림할 숫자입니다."
+
+#. gV64T
+#: sc/inc/scfuncs.hrc:1492
+msgctxt "SC_OPCODE_FLOOR"
+msgid "The number to whose multiple the value is to be rounded down."
+msgstr "배수로 값을 내림할 숫자입니다."
+
+#. 2oGdX
+#: sc/inc/scfuncs.hrc:1500
+msgctxt "SC_OPCODE_FLOOR_MS"
+msgid ""
+"Rounds number towards zero to the nearest multiple of absolute value of significance.\n"
+"This function exists for interoperability with Microsoft Excel 2007 or older versions."
+msgstr ""
+"숫자를 0에 가까워지는 방향으로 가장 가까운 유의값 절댓값의 배수로 버림합니다.\n"
+"이 함수는 Microsoft Excel 2007 또는 이전 버전과의 호환성을 위해 존재합니다."
+
+#. P986N
+#: sc/inc/scfuncs.hrc:1502
+msgctxt "SC_OPCODE_FLOOR_MS"
+msgid "The number to be rounded down."
+msgstr "내림할 숫자입니다."
+
+#. ougtr
+#: sc/inc/scfuncs.hrc:1504
+msgctxt "SC_OPCODE_FLOOR_MS"
+msgid "The number to whose multiple the value is to be rounded down."
+msgstr "배수로 값을 내림할 숫자입니다."
+
+#. sHVCJ
+#: sc/inc/scfuncs.hrc:1512
+msgctxt "SC_OPCODE_FLOOR_MATH"
+msgid "The number to be rounded down."
+msgstr "내림할 숫자입니다."
+
+#. FYVCb
+#: sc/inc/scfuncs.hrc:1514
+msgctxt "SC_OPCODE_FLOOR_MATH"
+msgid "The number to whose multiple the value is to be rounded down."
+msgstr "배수로 값을 내림할 숫자입니다."
+
+#. yUt4j
+#: sc/inc/scfuncs.hrc:1524
+msgctxt "SC_OPCODE_FLOOR_PRECISE"
+msgid "The number to be rounded down."
+msgstr "내림할 숫자입니다."
+
+#. DHxNC
+#: sc/inc/scfuncs.hrc:1548
+msgctxt "SC_OPCODE_MAT_TRANS"
+msgid "Array transposition. Exchanges the rows and columns of an array."
+msgstr "배열 전치입니다. 배열의 행과 열을 교환합니다."
+
+#. 6FfMG
+#: sc/inc/scfuncs.hrc:1582
+msgctxt "SC_OPCODE_MATRIX_UNIT"
+msgid "Returns the unitary square array of a certain size."
+msgstr "지정한 크기의 단위 정사각 배열을 반환합니다."
+
+#. dg4DZ
+#: sc/inc/scfuncs.hrc:1590
+msgctxt "SC_OPCODE_SUM_PRODUCT"
+msgid "(Inner products) Returns the sum of the products of array arguments."
+msgstr "(내적) 배열 인수 곱의 합을 구합니다."
+
+#. qEEma
+#: sc/inc/scfuncs.hrc:1710
+msgctxt "SC_OPCODE_MAX"
+msgid "Returns the maximum value in a list of arguments."
+msgstr "인수 목록에서 최댓값을 구합니다."
+
+#. vAvc6
+#: sc/inc/scfuncs.hrc:1718
+msgctxt "SC_OPCODE_MAX_A"
+msgid "Returns the maximum value in a list of arguments. Text is evaluated as Zero."
+msgstr "인수 목록에서 최댓값을 구합니다. 텍스트는 0으로 평가합니다."
+
+#. KCSbZ
+#: sc/inc/scfuncs.hrc:1726
+msgctxt "SC_OPCODE_MIN"
+msgid "Returns the minimum value in a list of arguments."
+msgstr "인수 목록에서 최솟값을 구합니다."
+
+#. DYsAS
+#: sc/inc/scfuncs.hrc:1734
+msgctxt "SC_OPCODE_MIN_A"
+msgid "Returns the smallest value in a list of arguments. Text is evaluated as zero."
+msgstr "인수 목록에서 최솟값을 구합니다. 텍스트는 0으로 평가합니다."
+
+#. RLBWa
+#: sc/inc/scfuncs.hrc:1758
+msgctxt "SC_OPCODE_VAR_A"
+msgid "Returns the variance based on a sample. Text is evaluated as zero."
+msgstr "표본 집단을 기준으로 분산을 구합니다. 텍스트는 0으로 평가합니다."
+
 #. nSGrq
 #: sc/inc/scfuncs.hrc:1760
 msgctxt "SC_OPCODE_VAR_A"
 msgid "Value 1; value 2; ... are arguments representing a sample taken from the population."
 msgstr "값1, 값2, ...는 모집단에서 추출한 표본을 나타내는 인수입니다."
+
+#. 7BF8p
+#: sc/inc/scfuncs.hrc:1782
+msgctxt "SC_OPCODE_VAR_P_A"
+msgid "Returns the variance based on the entire population. Text is evaluated as zero."
+msgstr "모집단을 기준으로 분산을 구합니다. 텍스트는 0으로 평가합니다."
+
+#. BV6Gb
+#: sc/inc/scfuncs.hrc:1806
+msgctxt "SC_OPCODE_ST_DEV_A"
+msgid "Returns the standard deviation based on a sample. Text is evaluated as zero."
+msgstr "표본 집단을 기준으로 표준 편차를 구합니다. 텍스트는 0으로 평가합니다."
 
 #. E7rud
 #: sc/inc/scfuncs.hrc:1808
@@ -747,11 +1191,53 @@ msgctxt "SC_OPCODE_ST_DEV_A"
 msgid "Value 1; value 2; ... are arguments representing a sample taken from the population."
 msgstr "값1, 값2, ...는 모집단에서 추출한 표본을 나타내는 인수입니다."
 
+#. mLDRD
+#: sc/inc/scfuncs.hrc:1830
+msgctxt "SC_OPCODE_ST_DEV_P_A"
+msgid "Returns the standard deviation based on the entire population. Text is evaluated as zero."
+msgstr "모집단을 기준으로 표준 편차를 구합니다. 텍스트는 0으로 평가합니다."
+
+#. UZBe5
+#: sc/inc/scfuncs.hrc:1846
+msgctxt "SC_OPCODE_AVERAGE_A"
+msgid "Returns the average value for a sample. Text is evaluated as zero."
+msgstr "표본 집단의 평균값을 구합니다. 텍스트는 0으로 평가합니다."
+
 #. ePeyk
 #: sc/inc/scfuncs.hrc:1848
 msgctxt "SC_OPCODE_AVERAGE_A"
 msgid "Value 1; value 2; ... are arguments representing a sample taken from the population."
 msgstr "값1, 값2, ...는 모집단에서 추출한 표본을 나타내는 인수입니다."
+
+#. d8XUA
+#: sc/inc/scfuncs.hrc:1870
+msgctxt "SC_OPCODE_SKEW"
+msgid "Returns the skewness of a distribution."
+msgstr "분포의 왜도를 구합니다."
+
+#. wCDBj
+#: sc/inc/scfuncs.hrc:1878
+msgctxt "SC_OPCODE_SKEWP"
+msgid "Returns the skewness of a distribution using the population of a random variable."
+msgstr "확률 변수의 모집단을 사용하여 분포의 왜도를 구합니다."
+
+#. RpbdF
+#: sc/inc/scfuncs.hrc:1910
+msgctxt "SC_OPCODE_MODAL_VALUE"
+msgid "Returns the most common value in a sample."
+msgstr "표본 집단에서 가장 자주 나타나는 값을 구합니다."
+
+#. P78Ym
+#: sc/inc/scfuncs.hrc:1918
+msgctxt "SC_OPCODE_MODAL_VALUE_MS"
+msgid "Returns the most common value in a sample."
+msgstr "표본 집단에서 가장 자주 나타나는 값을 구합니다."
+
+#. CkE7G
+#: sc/inc/scfuncs.hrc:1926
+msgctxt "SC_OPCODE_MODAL_VALUE_MULTI"
+msgid "Returns the most common value in a sample."
+msgstr "표본 집단에서 가장 자주 나타나는 값을 구합니다."
 
 #. zLWCs
 #: sc/inc/scfuncs.hrc:1942
@@ -764,6 +1250,168 @@ msgstr "표본의 알파 백분위수를 반환합니다."
 msgctxt "SC_OPCODE_PERCENTILE"
 msgid "The percentile value between 0 and 1, inclusive."
 msgstr "0에서 1까지(0과 1 포함)의 백분위수 값입니다."
+
+#. TDZ7r
+#: sc/inc/scfuncs.hrc:1972
+msgctxt "SC_OPCODE_QUARTILE"
+msgid "Returns the quartile of a sample."
+msgstr "표본 집단의 사분위수를 구합니다."
+
+#. URenM
+#: sc/inc/scfuncs.hrc:1982
+msgctxt "SC_OPCODE_QUARTILE_EXC"
+msgid "Returns the quartile of a sample."
+msgstr "표본 집단의 사분위수를 구합니다."
+
+#. 47cAT
+#: sc/inc/scfuncs.hrc:1992
+msgctxt "SC_OPCODE_QUARTILE_INC"
+msgid "Returns the quartile of a sample."
+msgstr "표본 집단의 사분위수를 구합니다."
+
+#. DraGu
+#: sc/inc/scfuncs.hrc:2002
+msgctxt "SC_OPCODE_LARGE"
+msgid "Returns the k-th largest value of a sample."
+msgstr "표본 집단에서 k번째로 큰 값을 구합니다."
+
+#. HCszB
+#: sc/inc/scfuncs.hrc:2012
+msgctxt "SC_OPCODE_SMALL"
+msgid "Returns the k-th smallest value of a sample."
+msgstr "표본 집단에서 k번째로 작은 값을 구합니다."
+
+#. i5gm7
+#: sc/inc/scfuncs.hrc:2094
+msgctxt "SC_OPCODE_TRIM_MEAN"
+msgid "Returns the mean of a sample without including the marginal values."
+msgstr "양극단의 값을 포함하지 않은 표본 집단의 평균을 구합니다."
+
+#. PMiis
+#: sc/inc/scfuncs.hrc:2104
+msgctxt "SC_OPCODE_PROB"
+msgid "Returns the discrete probability of an interval."
+msgstr "구간의 이산 확률을 구합니다."
+
+#. Zidgx
+#: sc/inc/scfuncs.hrc:2132
+msgctxt "SC_OPCODE_PHI"
+msgid "Values of the distribution function for a standard normal distribution."
+msgstr "표준 정규 분포의 분포 함숫값입니다."
+
+#. zGzDq
+#: sc/inc/scfuncs.hrc:2192
+msgctxt "SC_OPCODE_NEG_BINOM_VERT"
+msgid "Values of the negative binomial distribution."
+msgstr "음이항 분포의 값입니다."
+
+#. bZRUF
+#: sc/inc/scfuncs.hrc:2204
+msgctxt "SC_OPCODE_NEG_BINOM_DIST_MS"
+msgid "Values of the negative binomial distribution."
+msgstr "음이항 분포의 값입니다."
+
+#. ehpkD
+#: sc/inc/scfuncs.hrc:2218
+msgctxt "SC_OPCODE_CRIT_BINOM"
+msgid "Returns the smallest value for which the cumulative binomial distribution is greater than or equal to a criterion value."
+msgstr "누적 이항 분포가 기준 값보다 크거나 같은 최솟값을 구합니다."
+
+#. uHvfK
+#: sc/inc/scfuncs.hrc:2230
+msgctxt "SC_OPCODE_BINOM_INV"
+msgid "Returns the smallest value for which the cumulative binomial distribution is greater than or equal to a criterion value."
+msgstr "누적 이항 분포가 기준 값보다 크거나 같은 최솟값을 구합니다."
+
+#. QJrVu
+#: sc/inc/scfuncs.hrc:2428
+msgctxt "SC_OPCODE_GAMMA_DIST"
+msgid "Returns the value of the probability density function or the cumulative distribution function for the Gamma distribution."
+msgstr "감마 분포에 대한 확률 밀도 함수나 누적 분포 함수의 값을 계산합니다."
+
+#. 5PpFd
+#: sc/inc/scfuncs.hrc:2442
+msgctxt "SC_OPCODE_GAMMA_DIST_MS"
+msgid "Returns the value of the probability density function or the cumulative distribution function for the Gamma distribution."
+msgstr "감마 분포에 대한 확률 밀도 함수나 누적 분포 함수의 값을 계산합니다."
+
+#. BT53q
+#: sc/inc/scfuncs.hrc:2574
+msgctxt "SC_OPCODE_WEIBULL"
+msgid "Returns the values of the Weibull distribution."
+msgstr "Weibull 분포값을 구합니다."
+
+#. 3cKfF
+#: sc/inc/scfuncs.hrc:2588
+msgctxt "SC_OPCODE_WEIBULL_MS"
+msgid "Returns the values of the Weibull distribution."
+msgstr "Weibull 분포값을 구합니다."
+
+#. 6tL8y
+#: sc/inc/scfuncs.hrc:2803
+msgctxt "SC_OPCODE_CHISQ_DIST"
+msgid "Returns left-tail probability of the cumulative distribution function or values of the probability density function of the chi-square distribution."
+msgstr "카이 제곱 분포의 누적 분포 함수의 왼쪽 꼬리 확률 또는 확률 밀도 함수의 값을 계산합니다."
+
+#. reAtC
+#: sc/inc/scfuncs.hrc:2816
+msgctxt "SC_OPCODE_CHISQ_DIST_MS"
+msgid "Returns left-tail probability of the cumulative distribution function or values of the probability density function of the chi-square distribution."
+msgstr "카이 제곱 분포의 누적 분포 함수의 왼쪽 꼬리 확률 또는 확률 밀도 함수의 값을 계산합니다."
+
+#. zGN5H
+#: sc/inc/scfuncs.hrc:2829
+msgctxt "SC_OPCODE_CHI_INV"
+msgid "Values of the inverse of CHIDIST(x; DegreesOfFreedom)."
+msgstr "CHIDIST(x; DegreesOfFreedom)의 역함숫값입니다."
+
+#. AqhLE
+#: sc/inc/scfuncs.hrc:2840
+msgctxt "SC_OPCODE_CHI_INV_MS"
+msgid "Values of the inverse of CHIDIST(x; DegreesOfFreedom)."
+msgstr "CHIDIST(x; DegreesOfFreedom)의 역함숫값입니다."
+
+#. vA5pq
+#: sc/inc/scfuncs.hrc:2851
+msgctxt "SC_OPCODE_CHISQ_INV"
+msgid "Values of the inverse of CHISQDIST(x;DegreesOfFreedom;TRUE())."
+msgstr "CHISQDIST(x;DegreesOfFreedom;TRUE())의 역함숫값입니다."
+
+#. M8PMA
+#: sc/inc/scfuncs.hrc:2862
+msgctxt "SC_OPCODE_CHISQ_INV_MS"
+msgid "Values of the inverse of CHISQ.DIST(x;DegreesOfFreedom;TRUE())."
+msgstr "CHISQ.DIST(x;DegreesOfFreedom;TRUE())의 역함숫값입니다."
+
+#. mC7Bc
+#: sc/inc/scfuncs.hrc:2905
+msgctxt "SC_OPCODE_CONFIDENCE"
+msgid "Returns a (1-alpha) confidence interval for a normal distribution."
+msgstr "정규 분포에 대한 (1-알파) 신뢰 구간을 구합니다."
+
+#. hdBGE
+#: sc/inc/scfuncs.hrc:2917
+msgctxt "SC_OPCODE_CONFIDENCE_N"
+msgid "Returns a (1-alpha) confidence interval for a normal distribution."
+msgstr "정규 분포에 대한 (1-알파) 신뢰 구간을 구합니다."
+
+#. zAcVE
+#: sc/inc/scfuncs.hrc:2929
+msgctxt "SC_OPCODE_CONFIDENCE_T"
+msgid "Returns a (1-alpha) confidence interval for a Student's t distribution."
+msgstr "스튜던트 t 분포에 대한 (1-알파) 신뢰 구간을 구합니다."
+
+#. CfCjB
+#: sc/inc/scfuncs.hrc:2985
+msgctxt "SC_OPCODE_F_TEST"
+msgid "Calculates the F test."
+msgstr "F 검정을 계산합니다."
+
+#. xAyB8
+#: sc/inc/scfuncs.hrc:2995
+msgctxt "SC_OPCODE_F_TEST_MS"
+msgid "Calculates the F test."
+msgstr "F 검정을 계산합니다."
 
 #. VFkJA
 #: sc/inc/scfuncs.hrc:3005
@@ -788,6 +1436,48 @@ msgstr "t-검정을 계산합니다."
 msgctxt "SC_OPCODE_T_TEST_MS"
 msgid "The type of the t-test."
 msgstr "t-검정의 유형입니다."
+
+#. XHpHo
+#: sc/inc/scfuncs.hrc:3135
+msgctxt "SC_OPCODE_FORECAST_ETS_ADD"
+msgid "Calculates future value(s) using additive Exponential Smoothing algorithm."
+msgstr "가법 지수 평활 알고리즘을 사용하여 미래 값을 계산합니다."
+
+#. ZE4ec
+#: sc/inc/scfuncs.hrc:3153
+msgctxt "SC_OPCODE_FORECAST_ETS_MUL"
+msgid "Calculates future value(s) using multiplicative Exponential Smoothing algorithm."
+msgstr "승법 지수 평활 알고리즘을 사용하여 미래 값을 계산합니다."
+
+#. JNrxu
+#: sc/inc/scfuncs.hrc:3171
+msgctxt "SC_OPCODE_FORECAST_ETS_PIA"
+msgid "Returns a prediction interval at the specified target value(s) for additive Exponential Smoothing method"
+msgstr "가법 지수 평활 방법에서 지정한 대상 값의 예측 구간을 반환합니다."
+
+#. bFPyC
+#: sc/inc/scfuncs.hrc:3191
+msgctxt "SC_OPCODE_FORECAST_ETS_PIM"
+msgid "Returns a prediction interval at the specified target value(s) for multiplicative Exponential Smoothing method"
+msgstr "승법 지수 평활 방법에서 지정한 대상 값의 예측 구간을 반환합니다."
+
+#. c2bd2
+#: sc/inc/scfuncs.hrc:3225
+msgctxt "SC_OPCODE_FORECAST_ETS_STA"
+msgid "Returns statistical value(s) using additive Exponential Smoothing algorithm."
+msgstr "가법 지수 평활 알고리즘을 사용하여 통계 값을 계산합니다."
+
+#. deJuC
+#: sc/inc/scfuncs.hrc:3243
+msgctxt "SC_OPCODE_FORECAST_ETS_STM"
+msgid "Returns statistical value(s) using multiplicative Exponential Smoothing algorithm."
+msgstr "승법 지수 평활 알고리즘을 사용하여 통계 값을 계산합니다."
+
+#. Nn2dh
+#: sc/inc/scfuncs.hrc:3315
+msgctxt "SC_OPCODE_ROW"
+msgid "Defines the internal row number of a reference."
+msgstr "참조의 내부 행 번호를 반환합니다."
 
 #. vFGhz
 #: sc/inc/scfuncs.hrc:3362
@@ -909,6 +1599,18 @@ msgstr ""
 "2 - 오름차순으로 정렬된 값을 이진 검색.\n"
 "-2 - 내림차순으로 정렬된 값을 이진 검색."
 
+#. 269jg
+#: sc/inc/scfuncs.hrc:3425
+msgctxt "SC_OPCODE_LOOKUP"
+msgid "Determines a value in a vector by comparison to values in another vector."
+msgstr "다른 벡터값과 비교하여 특정 벡터값을 반환합니다."
+
+#. 4qd5a
+#: sc/inc/scfuncs.hrc:3437
+msgctxt "SC_OPCODE_MATCH"
+msgid "Defines a position in an array after comparing values."
+msgstr "값을 비교한 후 배열에서의 위치를 반환합니다."
+
 #. dgPj5
 #: sc/inc/scfuncs.hrc:3443
 msgctxt "SC_OPCODE_MATCH"
@@ -987,6 +1689,12 @@ msgstr ""
 "2 - 오름차순으로 정렬된 값을 이진 검색.\n"
 "-2 - 내림차순으로 정렬된 값을 이진 검색."
 
+#. DEgFE
+#: sc/inc/scfuncs.hrc:3521
+msgctxt "SC_OPCODE_HYPERLINK"
+msgid "Construct a Hyperlink."
+msgstr "하이퍼링크를 만듭니다."
+
 #. g8sc4
 #: sc/inc/scfuncs.hrc:3639
 msgctxt "SC_OPCODE_SWITCH_MS"
@@ -1005,11 +1713,35 @@ msgctxt "SC_OPCODE_SWITCH_MS"
 msgid "Value to compare against expression. If no result is given, then value is returned as default result."
 msgstr "식과 비교할 값입니다. 결과를 지정하지 않으면 이 값이 기본 결과로 반환됩니다."
 
+#. e5Dg2
+#: sc/inc/scfuncs.hrc:3673
+msgctxt "SC_OPCODE_EXACT"
+msgid "Specifies whether two texts are identical."
+msgstr "두 텍스트가 일치하는지 확인합니다."
+
+#. EszaV
+#: sc/inc/scfuncs.hrc:3707
+msgctxt "SC_OPCODE_TRIM"
+msgid "Removes extra spaces from text."
+msgstr "텍스트에서 불필요한 공백을 제거합니다."
+
 #. CTmcM
 #: sc/inc/scfuncs.hrc:3783
 msgctxt "SC_OPCODE_FIXED"
 msgid "Decimal places. The number of fixed decimal places that are to be displayed. Default 2."
 msgstr "소수 자릿수. 표시할 고정 소수 자릿수입니다. 기본값은 2입니다."
+
+#. Ec5G6
+#: sc/inc/scfuncs.hrc:3799
+msgctxt "SC_OPCODE_LEFT"
+msgid "Returns the first character or characters of a text."
+msgstr "텍스트의 앞에서부터 하나 이상의 문자를 반환합니다."
+
+#. FkF2R
+#: sc/inc/scfuncs.hrc:3809
+msgctxt "SC_OPCODE_RIGHT"
+msgid "Returns the last character or characters of a text."
+msgstr "텍스트의 끝에서부터 하나 이상의 문자를 반환합니다."
 
 #. Axp3k
 #: sc/inc/scfuncs.hrc:3855
@@ -1052,6 +1784,84 @@ msgstr "플래그 또는 발생 순번"
 msgctxt "SC_OPCODE_REGEX"
 msgid "Text specifying option flags, \"g\" for global replacement. Or number of occurrence to match or replace."
 msgstr "옵션 플래그를 지정하는 텍스트입니다. 전체 바꾸기는 \"g\"입니다. 또는 일치시키거나 바꿀 발생 순번입니다."
+
+#. Gp7Ph
+#: sc/inc/scfuncs.hrc:3869
+msgctxt "SC_OPCODE_BASE"
+msgid "Converts a positive integer to text from a number system to the base defined."
+msgstr "양의 정수를 지정한 밑(진법)의 텍스트로 변환합니다."
+
+#. xDzRi
+#: sc/inc/scfuncs.hrc:3881
+msgctxt "SC_OPCODE_DECIMAL"
+msgid "Converts a text of a specified number system to a positive integer in the base given."
+msgstr "지정한 진법의 텍스트를 양의 정수로 변환합니다."
+
+#. upY2X
+#: sc/inc/scfuncs.hrc:3957
+msgctxt "SC_OPCODE_NUMBERVALUE"
+msgid "Converts text to a number, in a locale-independent way."
+msgstr "텍스트를 로케일과는 상관없는 방식으로 숫자로 변환합니다."
+
+#. 8TCwg
+#: sc/inc/scfuncs.hrc:3969
+msgctxt "SC_OPCODE_BITAND"
+msgid "Bitwise \"AND\" of two integers."
+msgstr "두 정수 값의 비트 단위 \"AND\"를 계산합니다."
+
+#. 8thnw
+#: sc/inc/scfuncs.hrc:3978
+msgctxt "SC_OPCODE_BITOR"
+msgid "Bitwise \"OR\" of two integers."
+msgstr "두 정수 값의 비트 단위 \"OR\"를 계산합니다."
+
+#. vH6JS
+#: sc/inc/scfuncs.hrc:3987
+msgctxt "SC_OPCODE_BITXOR"
+msgid "Bitwise \"exclusive OR\" of two integers."
+msgstr "두 정수 값의 비트 단위 \"exclusive OR\"를 계산합니다."
+
+#. MAnys
+#: sc/inc/scfuncs.hrc:3996
+msgctxt "SC_OPCODE_BITRSHIFT"
+msgid "Bitwise right shift of an integer value."
+msgstr "정수 값을 비트 단위로 오른쪽 시프트합니다."
+
+#. YTSPV
+#: sc/inc/scfuncs.hrc:4005
+msgctxt "SC_OPCODE_BITLSHIFT"
+msgid "Bitwise left shift of an integer value."
+msgstr "정수 값을 비트 단위로 왼쪽 시프트합니다."
+
+#. KQzBT
+#: sc/inc/scfuncs.hrc:4021
+msgctxt "SC_OPCODE_RIGHTB"
+msgid "Returns the last character or characters of a text,with DBCS"
+msgstr "텍스트의 끝에서부터 하나 이상의 문자를 반환합니다.(DBCS 기반)"
+
+#. smAs2
+#: sc/inc/scfuncs.hrc:4030
+msgctxt "SC_OPCODE_LEFTB"
+msgid "Returns the first character or characters of a text,with DBCS"
+msgstr "텍스트의 앞에서부터 하나 이상의 문자를 반환합니다.(DBCS 기반)"
+
+#. gnEH3
+#: sc/inc/scfuncs.hrc:4079
+msgctxt "SC_OPCODE_ENCODEURL"
+msgid "Return a URL-encoded string."
+msgstr "URL로 인코딩한 문자열을 반환합니다."
+
+#. gWVmB
+#: sc/inc/scfuncs.hrc:4086
+msgctxt "SC_OPCODE_ERF_MS"
+msgid "Returns the error function."
+msgstr "오차 함수를 반환합니다."
+
+#. RdZKS
+#: sc/inc/scfuncs.hrc:4093
+msgctxt "SC_OPCODE_ERFC_MS"
+msgid "Returns the complementary error function."
+msgstr "여오차 함수를 반환합니다."
 
 #. iLpAt
 #: sc/inc/scfuncs.hrc:4157
@@ -9045,7 +9855,7 @@ msgstr "검색 기준이 있는 셀 범위를 지정합니다."
 
 msgctxt "ocDB_GET"
 msgid "Defines the contents of the cell of a data range which matches the search criteria."
-msgstr "검색 기준과 일치하는 값이 있는 셀의 내용을 지정합니다."
+msgstr "검색 기준과 일치하는 값이 있는 셀의 내용을 반환합니다."
 
 msgctxt "ocDB_GET"
 msgid "Database"
@@ -9073,7 +9883,7 @@ msgstr "검색 기준이 있는 셀 범위를 지정합니다."
 
 msgctxt "ocDB_MAX"
 msgid "Returns the maximum value from all of the cells of a data range which correspond to the search criteria."
-msgstr "검색 기준과 일치하는 값이 있는 모든 셀의 최대값을 구합니다."
+msgstr "검색 기준과 일치하는 값이 있는 모든 셀의 최댓값을 구합니다."
 
 msgctxt "ocDB_MAX"
 msgid "Database"
@@ -9101,7 +9911,7 @@ msgstr "검색 기준이 있는 셀 범위를 지정합니다."
 
 msgctxt "ocDB_MIN"
 msgid "Returns the minimum of all cells of a data range where the contents correspond to the search criteria."
-msgstr "검색 기준과 일치하는 값이 있는 모든 셀의 최소값을 구합니다."
+msgstr "검색 기준과 일치하는 값이 있는 모든 셀의 최솟값을 구합니다."
 
 msgctxt "ocDB_MIN"
 msgid "Database"
@@ -9185,7 +9995,7 @@ msgstr "검색 기준이 있는 셀 범위를 지정합니다."
 
 msgctxt "ocDB_STD_DEV_P"
 msgid "Returns the standard deviation with regards to the population of all cells of a data range matching the search criteria."
-msgstr "검색 기준과 일치하는 값이 있는 모든 셀의 모집단에 관련된 표준 편차를 구합니다."
+msgstr "검색 기준과 일치하는 값이 있는 모든 셀을 모집단으로 하여 표준 편차를 반환합니다."
 
 msgctxt "ocDB_STD_DEV_P"
 msgid "Database"
@@ -9241,7 +10051,7 @@ msgstr "검색 기준이 있는 셀 범위를 지정합니다."
 
 msgctxt "ocDB_VAR"
 msgid "Determines the variance of all the cells in a data range where the contents match the search criteria."
-msgstr "검색 기준과 일치하는 값이 있는 모든 셀의 분산을 지정합니다."
+msgstr "검색 기준과 일치하는 값이 있는 모든 셀의 분산을 계산합니다."
 
 msgctxt "ocDB_VAR"
 msgid "Database"
@@ -9269,7 +10079,7 @@ msgstr "검색 기준이 있는 셀 범위를 지정합니다."
 
 msgctxt "ocDB_VAR_P"
 msgid "Determines variance of a population based on all cells in a data range where contents match the search criteria."
-msgstr "검색 기준과 일치하는 값이 있는 모든 셀을 기준으로 모집단 분산을 지정합니다."
+msgstr "검색 기준과 일치하는 값이 있는 모든 셀을 기준으로 모집단 분산을 계산합니다."
 
 msgctxt "ocDB_VAR_P"
 msgid "Database"
@@ -9337,7 +10147,7 @@ msgstr "%PRODUCTNAME 시간 형식으로 표시된 시간을 따옴표로 묶은
 
 msgctxt "ocGET_DAY"
 msgid "Returns the sequential date of the month as an integer (1-31) in relation to the date value."
-msgstr "월의 날짜를 정수로 나타내는 순차적 날짜(1-31)를 구합니다."
+msgstr "날짜 값의 일(1-31)을 정수로 반환합니다."
 
 msgctxt "ocGET_DAY"
 msgid "Number"
@@ -9377,7 +10187,7 @@ msgstr "차이 계산에 사용되는 방식: 유형=0인 경우에는 미국 �
 
 msgctxt "ocNETWORKDAYS"
 msgid "Returns the number of workdays between two dates using arguments to indicate weekenddays and holidays."
-msgstr "주말과 공휴일을 표시하기 위해 인수로 주어진 두 날짜 사이의 근무일 수를 구합니다."
+msgstr "주말과 공휴일을 지정하는 인수를 사용하여 두 날짜 사이의 근무일 수를 반환합니다."
 
 msgctxt "ocNETWORKDAYS"
 msgid "Start date"
@@ -9413,7 +10223,7 @@ msgstr "근무일과 주말로 지정할 추가 날자 목록. 생략하면 토�
 
 msgctxt "ocNETWORKDAYS_MS"
 msgid "Returns the number of workdays between two dates using arguments to indicate weekend days and holidays."
-msgstr "주말과 공휴일을 표시하기 위해 인수로 주어진 두 날짜 사이의 근무일 수를 구합니다."
+msgstr "주말과 공휴일을 지정하는 인수를 사용하여 두 날짜 사이의 근무일 수를 반환합니다."
 
 msgctxt "ocNETWORKDAYS_MS"
 msgid "Start date"
@@ -9449,7 +10259,7 @@ msgstr "공휴일로 지정할 하나 이상의 추가 일자 모음"
 
 msgctxt "ocWORKDAY_MS"
 msgid "Returns the serial number of the date before or after a number of workdays using arguments to indicate weekend days and holidays."
-msgstr "주말과 공휴일을 표시하기 위해 인수를 이용하여 근무일의 이전/이후 연속된 날자를 구합니다."
+msgstr "주말과 공휴일을 지정하는 인수를 사용하여 지정한 근무일 수 전이나 후 날짜의 일련 번호를 반환합니다."
 
 msgctxt "ocWORKDAY_MS"
 msgid "Start date"
@@ -9485,7 +10295,7 @@ msgstr "공휴일로 지정할 하나 이상의 추가 일자 모음"
 
 msgctxt "ocGET_HOUR"
 msgid "Determines the sequential number of the hour of the day (0-23) for the time value."
-msgstr "시간의 시 값을 나타내는 순차적 숫자(0-23)를 지정합니다."
+msgstr "시간의 시 값을 나타내는 순차적 숫자(0-23)를 반환합니다."
 
 msgctxt "ocGET_HOUR"
 msgid "Number"
@@ -9497,7 +10307,7 @@ msgstr "내부 시간 값입니다."
 
 msgctxt "ocGET_MIN"
 msgid "Determines the sequential number for the minute of the hour (0-59) for the time value."
-msgstr "시간의 분값을 나타내는 순차적 숫자(0-59)를 지정합니다."
+msgstr "시간의 분값을 나타내는 순차적 숫자(0-59)를 반환합니다."
 
 msgctxt "ocGET_MIN"
 msgid "Number"
@@ -9509,7 +10319,7 @@ msgstr "내부 시간 값입니다."
 
 msgctxt "ocGET_MONTH"
 msgid "Determines the sequential number of a month of the year (1-12) for the date value."
-msgstr "날짜의 월값을 나타내는 순차적 숫자(1-12)를 지정합니다."
+msgstr "날짜의 월값을 나타내는 순차적 숫자(1-12)를 반환합니다."
 
 msgctxt "ocGET_MONTH"
 msgid "Number"
@@ -9521,11 +10331,11 @@ msgstr "날짜의 내부 숫자입니다."
 
 msgctxt "ocGET_ACT_TIME"
 msgid "Determines the current time of the computer."
-msgstr "컴퓨터의 현재 시간을 지정합니다."
+msgstr "컴퓨터의 현재 시간을 반환합니다."
 
 msgctxt "ocGET_SEC"
 msgid "Determines the sequential number of the second of a minute (0-59) for the time value."
-msgstr "시간의 초 값을 나타내는 순차적 숫자(0-59)를 지정합니다."
+msgstr "시간의 초 값을 나타내는 순차적 숫자(0-59)를 반환합니다."
 
 msgctxt "ocGET_SEC"
 msgid "Number"
@@ -9537,7 +10347,7 @@ msgstr "내부 시간 값입니다."
 
 msgctxt "ocGET_TIME"
 msgid "Determines a time value from the details for hour, minute and second."
-msgstr "시, 분, 초의 세부 사항에 대한 시간 값을 지정합니다."
+msgstr "시, 분, 초의 세부 사항에 대한 시간 값을 반환합니다."
 
 msgctxt "ocGET_TIME"
 msgid "Hour"
@@ -9577,7 +10387,7 @@ msgstr "%PRODUCTNAME 시간 형식으로 표시된 시간을 따옴표로 묶은
 
 msgctxt "ocGET_ACT_DATE"
 msgid "Determines the current date of the computer."
-msgstr "컴퓨터의 현재 날짜를 지정합니다."
+msgstr "컴퓨터의 현재 날짜를 반환합니다."
 
 msgctxt "ocGET_DAY_OF_WEEK"
 msgid "Returns the day of the week for the date value as an integer."
@@ -9633,7 +10443,7 @@ msgstr "날짜 수 차이 계산을 위한 시작 날짜입니다."
 
 msgctxt "ocGET_DATEDIF"
 msgid "Returns the number of whole days, months or years between 'start date' and 'end date'."
-msgstr "'시작 날짜'와 '종료 날짜' 간의 모든 년, 월, 일 수를 반환합니다."
+msgstr "'시작 날짜'와 '종료 날짜' 사이의 온전한 일, 월 또는 연 수를 반환합니다."
 
 msgctxt "ocGET_DATEDIF"
 msgid "Start date"
@@ -9697,7 +10507,7 @@ msgid ""
 "This function only provides interoperability with %PRODUCTNAME 5.0 and earlier and OpenOffice.org."
 msgstr ""
 "주어진 날짜의 달력 주 번호를 계산합니다.\n"
-"이 함수는 %PRODUCTNAME 5.0 이전 버전 및 오픈오피스와의 호환성을 위해 제공됩니다."
+"이 함수는 %PRODUCTNAME 5.0 이전 버전 및 OpenOffice.org와의 호환성을 위해서만 제공됩니다."
 
 msgctxt "ocWEEKNUM_OOO"
 msgid "Number"
@@ -9957,7 +10767,7 @@ msgstr "추정값입니다. 반복 계산 방식을 적용했을 때의 예상 �
 
 msgctxt "ocIPMT"
 msgid "Compounded interest. Calculates the interest payment on the principal for an investment with regular payments and a constant interest rate for a given period."
-msgstr "복리 이자입니다. 일정 금액을 정기적으로 납입하고 일정한 이율을 적용하는 투자의 원금에 대한 이자를 계산합니다."
+msgstr "복리 이자입니다. 일정 금액을 정기적으로 납입하고 일정한 이율을 적용하는 투자에서 주어진 기간의 원금에 대한 이자를 계산합니다."
 
 msgctxt "ocIPMT"
 msgid "Rate"
@@ -10061,7 +10871,7 @@ msgstr "유형=1은 기초를, 유형=0은 기말을 의미합니다."
 
 msgctxt "ocCUM_PRINC"
 msgid "Cumulative capital. Calculates the total amount of the repayment share in a period for an investment with constant interest rate."
-msgstr "누적 자금. 고정 이자율을 기준으로 일정 기간의 투자에 대한 총 상환 금액을 계산합니다."
+msgstr "누적 원금입니다. 이자율이 일정한 투자에서 일정 기간의 원금 상환 총액을 계산합니다."
 
 msgctxt "ocCUM_PRINC"
 msgid "Rate"
@@ -10229,7 +11039,7 @@ msgstr "내용연수입니다. 자산이 감가 상각되는 기간수(자산의
 
 msgctxt "ocDDB"
 msgid "Calculates the depreciation of an asset for a specific period using the double-declining balance method or declining balance factor."
-msgstr "이중 체감법 또는 정률 요소를 사용하여 특정 기간 동안 자산의 감가상각을 계산합니다."
+msgstr "이중 체감법 또는 체감 계수를 사용하여 특정 기간 동안 자산의 감가상각을 계산합니다."
 
 msgctxt "ocDDB"
 msgid "Cost"
@@ -10377,7 +11187,7 @@ msgstr "NoSwitch = 0은 선형 감가 상각으로의 전환을 나타내며, No
 
 msgctxt "ocEFFECT"
 msgid "Calculates the annual net interest rate for a nominal interest rate."
-msgstr "명목 이자율에 대한 연간 순 이자율을 계산합니다."
+msgstr "명목 이자율에 대한 연간 실효 이자율을 계산합니다."
 
 msgctxt "ocEFFECT"
 msgid "NOM"
@@ -10397,7 +11207,7 @@ msgstr "기간. 연간 이자 지급 횟수입니다."
 
 msgctxt "ocNOMINAL"
 msgid "Calculates the yearly nominal interest rate as an effective interest rate."
-msgstr "연간 명목 이자율을 실질 이자율로 계산합니다."
+msgstr "실효 이자율을 바탕으로 연간 명목 이자율을 계산합니다."
 
 msgctxt "ocNOMINAL"
 msgid "Effective rate"
@@ -10417,7 +11227,7 @@ msgstr "기간입니다. 연간 이자 납입 기간수입니다."
 
 msgctxt "ocNPV"
 msgid "Net present value. Calculates the net present value of an investment based on a series of periodic payments and a discount rate."
-msgstr "순 현재 가치입니다. 정기적으로 일정 금액을 납입하고 일정한 이율을 적용하는 투자의 순 현재 가치를 계산합니다."
+msgstr "순 현재 가치입니다. 일련의 정기 지급액과 할인율을 기준으로 투자의 순 현재 가치를 계산합니다."
 
 msgctxt "ocNPV"
 msgid "Rate"
@@ -10485,7 +11295,7 @@ msgstr "재투자에 대한 이자율(배열 내 양수값)입니다."
 
 msgctxt "ocISPMT"
 msgid "Returns the amount of interest for constant amortization rates."
-msgstr "정기 상각 비율에 대한 이자 금액을 구합니다."
+msgstr "원금 균등 상환 방식의 이자 금액을 반환합니다."
 
 msgctxt "ocISPMT"
 msgid "Rate"
@@ -10521,7 +11331,7 @@ msgstr "투자 금액입니다."
 
 msgctxt "ocPDURATION"
 msgid "Duration. Calculates the number of periods required by an investment to attain the desired value."
-msgstr "기간. 원하는 가치를 달성하기 위해 투자에 필요한 횟수를 계산합니다."
+msgstr "기간입니다. 투자가 원하는 가치에 도달하는 데 필요한 기간 수를 계산합니다."
 
 msgctxt "ocPDURATION"
 msgid "Rate"
@@ -10549,7 +11359,7 @@ msgstr "투자의 미래 가치입니다."
 
 msgctxt "ocRRI"
 msgid "Interest. Calculates the interest rate which represents the rate of return from an investment."
-msgstr "이자입니다. 투자 수익률 대비 이자율을 계산합니다."
+msgstr "이자입니다. 투자의 수익률을 나타내는 이자율을 계산합니다."
 
 msgctxt "ocRRI"
 msgid "Periods"
@@ -10737,7 +11547,7 @@ msgstr "데이터 유형을 지정하는 값입니다."
 
 msgctxt "ocCELL"
 msgid "Determines information about address, formatting or contents of a cell."
-msgstr "셀의 주소, 서식 설정 또는 내용에 관한 정보를 지정합니다."
+msgstr "셀의 주소, 서식 설정 또는 내용에 관한 정보를 반환합니다."
 
 msgctxt "ocCELL"
 msgid "Info type"
@@ -10809,7 +11619,7 @@ msgstr "논리 검사에서 FALSE를 돌려주는 경우 표시할 함수의 결
 
 msgctxt "ocIF_ERROR"
 msgid "Returns value if not an error value, else alternative."
-msgstr "오류값이 아니면 값을 리턴하고, 오류값이면 대체값을 리턴합니다."
+msgstr "오류값이 아니면 값을 반환하고, 오류값이면 대체값을 반환합니다."
 
 msgctxt "ocIF_ERROR"
 msgid "Value"
@@ -10829,7 +11639,7 @@ msgstr "값이 오류값이면 대체값이 리턴됩니다."
 
 msgctxt "ocIF_NA"
 msgid "Returns value if not a #N/A error, else alternative."
-msgstr "#N/A 오류가 아니면 값을 리턴하고, #N/A 오류면 대체값을 리턴합니다."
+msgstr "#N/A 오류가 아니면 값을 반환하고, #N/A 오류면 대체값을 반환합니다."
 
 msgctxt "ocIF_NA"
 msgid "Value"
@@ -10861,7 +11671,7 @@ msgstr "논리 값 1, 논리 값 2,... 는 테스트되어야 하는 조건이�
 
 msgctxt "ocXOR"
 msgid "Returns TRUE if an odd number of arguments evaluates to TRUE."
-msgstr "홀수 개의 인수가 TRUE 이면 TRUE 값을 리턴합니다."
+msgstr "홀수 개의 인수가 TRUE이면 TRUE를 반환합니다."
 
 msgctxt "ocXOR"
 msgid "Logical value "
@@ -10885,7 +11695,7 @@ msgstr "논리 값 1, 논리 값 2;...는 테스트되어야 하는 조건이며
 
 msgctxt "ocABS"
 msgid "Absolute value of a number."
-msgstr "숫자의 절대값입니다."
+msgstr "숫자의 절댓값입니다."
 
 msgctxt "ocABS"
 msgid "Number"
@@ -10997,7 +11807,7 @@ msgstr "값의 총합을 구할 범위입니다."
 
 msgctxt "ocAVERAGE_IF"
 msgid "Averages the arguments that meet the conditions."
-msgstr "조건에 맞는 인수의 총합을 구합니다."
+msgstr "조건에 맞는 인수의 평균을 구합니다."
 
 msgctxt "ocAVERAGE_IF"
 msgid "Range"
@@ -11025,7 +11835,7 @@ msgstr "값의 총합을 구할 범위입니다."
 
 msgctxt "ocSUM_IFS"
 msgid "Totals the values of cells in a range that meet multiple criteria in multiple ranges."
-msgstr "다중 범위 내에서 다중 조건에 맞는 셀의 값 합계"
+msgstr "여러 범위에서 여러 조건을 만족하는 셀 값의 합계를 구합니다."
 
 msgctxt "ocSUM_IFS"
 msgid "Sum range"
@@ -11053,7 +11863,7 @@ msgstr "지정된 범위에 적용된 조건1, 조건2,..."
 
 msgctxt "ocAVERAGE_IFS"
 msgid "Averages the value of the cells that meet multiple criteria in multiple ranges."
-msgstr "다중 범위 내에서 다중 조건에 맞는 셀의 값 평균"
+msgstr "여러 범위에서 여러 조건을 만족하는 셀 값의 평균을 구합니다."
 
 msgctxt "ocAVERAGE_IFS"
 msgid "Average range"
@@ -11081,7 +11891,7 @@ msgstr "지정된 범위에 적용된 조건1, 조건2,..."
 
 msgctxt "ocCOUNT_IFS"
 msgid "Counts the cells that meet multiple criteria in multiple ranges."
-msgstr "다중 범위 내에서 다중 조건에 맞는 셀 갯수"
+msgstr "여러 범위에서 여러 조건을 만족하는 셀의 개수를 셉니다."
 
 msgctxt "ocCOUNT_IFS"
 msgid "Range "
@@ -11101,7 +11911,7 @@ msgstr "지정된 범위에 적용된 조건1, 조건2,..."
 
 msgctxt "ocCOUNT_IF"
 msgid "Counts the arguments which meet the set conditions."
-msgstr "집합 조건에 맞는 인수를 셉니다."
+msgstr "설정한 조건에 맞는 인수를 셉니다."
 
 msgctxt "ocCOUNT_IF"
 msgid "Range"
@@ -11413,7 +12223,7 @@ msgstr "Y 좌표의 값입니다."
 
 msgctxt "ocCOSECANT"
 msgid "Return the cosecant of an angle. CSC(x)=1/SIN(x)"
-msgstr "각의 코탄젠트 값을 반환합니다. CSC(x)=1/SIN(x)"
+msgstr "각의 코시컨트 값을 반환합니다. CSC(x)=1/SIN(x)"
 
 msgctxt "ocCOSECANT"
 msgid "Angle"
@@ -11573,7 +12383,7 @@ msgstr "피제수를 나눌 숫자입니다."
 
 msgctxt "ocPLUS_MINUS"
 msgid "Returns the algebraic sign of a number."
-msgstr "숫자의 대수 기호를 구합니다."
+msgstr "숫자의 대수적 부호를 구합니다."
 
 msgctxt "ocPLUS_MINUS"
 msgid "Number"
@@ -11641,7 +12451,7 @@ msgstr "계산할 셀 범위이거나 특정 기능을 위한 두번째 특수 �
 
 msgctxt "ocINT"
 msgid "Rounds a number down to the nearest integer."
-msgstr "가장 가까운 정수로 반버림합니다."
+msgstr "가장 가까운 정수로 내림합니다."
 
 msgctxt "ocINT"
 msgid "Number"
@@ -11649,7 +12459,7 @@ msgstr "숫자"
 
 msgctxt "ocINT"
 msgid "The number to be rounded down."
-msgstr "반버림할 숫자입니다."
+msgstr "내림할 숫자입니다."
 
 msgctxt "ocTRUNC"
 msgid "Truncates the decimal places of a number."
@@ -11693,7 +12503,7 @@ msgstr "반올림할 숫자의 자릿수입니다."
 
 msgctxt "ocROUND_UP"
 msgid "Rounds a number up to the predefined accuracy."
-msgstr "미리 정의된 정밀도로 숫자를 반올림합니다."
+msgstr "미리 정의된 정밀도로 숫자를 올림합니다."
 
 msgctxt "ocROUND_UP"
 msgid "Number"
@@ -11713,7 +12523,7 @@ msgstr "반올림할 숫자의 자릿수입니다."
 
 msgctxt "ocROUND_DOWN"
 msgid "Rounds a number down to a predefined accuracy."
-msgstr "미리 정의된 정밀도로 숫자를 반버림합니다."
+msgstr "미리 정의된 정밀도로 숫자를 내림합니다."
 
 msgctxt "ocROUND_DOWN"
 msgid "Number"
@@ -11721,7 +12531,7 @@ msgstr "숫자"
 
 msgctxt "ocROUND_DOWN"
 msgid "The number to be rounded down."
-msgstr "반버림할 숫자입니다."
+msgstr "내림할 숫자입니다."
 
 msgctxt "ocROUND_DOWN"
 msgid "Count"
@@ -11729,11 +12539,11 @@ msgstr "개수"
 
 msgctxt "ocROUND_DOWN"
 msgid "The number of places down to which a number is to be rounded."
-msgstr "반버림할 숫자의 자릿수입니다."
+msgstr "내림할 숫자의 자릿수입니다."
 
 msgctxt "ocEVEN"
 msgid "Rounds a positive number up and negative number down to the nearest even integer."
-msgstr "양수는 가장 가까운 짝수인 정수로 반올림하고 음수는 가장 가까운 짝수인 정수로 반버림합니다."
+msgstr "양수는 올림하고 음수는 내림하여 가장 가까운 짝수 정수로 만듭니다."
 
 msgctxt "ocEVEN"
 msgid "Number"
@@ -11745,7 +12555,7 @@ msgstr "반올림할 숫자입니다."
 
 msgctxt "ocODD"
 msgid "Rounds a positive number up and negative number down to the nearest odd integer."
-msgstr "양수는 가장 가까운 홀수인 정수로 반올림하고 음수는 가장 가까운 홀수인 정수로 반버림합니다."
+msgstr "양수는 올림하고 음수는 내림하여 가장 가까운 홀수 정수로 만듭니다."
 
 msgctxt "ocODD"
 msgid "Number"
@@ -11760,8 +12570,8 @@ msgid ""
 "Rounds a number away from zero to the nearest multiple of significance.\n"
 "This function exists for interoperability with Microsoft Excel 2007 or older versions."
 msgstr ""
-"숫자를 0에서 멀어지도록 가장 가까운 유의값의 배수로 반올림합니다 .\n"
-"이 기능은 Microsoft Excel 2007 또는 이전 버전과의 호환성을 위해 존재합니다."
+"숫자를 0에서 멀어지는 방향으로 가장 가까운 유의값의 배수로 올림합니다.\n"
+"이 함수는 Microsoft Excel 2007 또는 이전 버전과의 호환성을 위해 존재합니다."
 
 msgctxt "ocCEIL_MS"
 msgid "Number"
@@ -11781,7 +12591,7 @@ msgstr "배수로 값을 반올림할 숫자입니다."
 
 msgctxt "ocCEIL_PRECISE"
 msgid "Rounds a number up to the nearest multiple of significance, regardless of sign of significance."
-msgstr "유의값의 부호에 관계없이 가장 가까운 유의값의 배수까지 숫자를 반올림합니다."
+msgstr "유의값의 부호에 관계없이 가장 가까운 유의값의 배수까지 숫자를 올림합니다."
 
 msgctxt "ocCEIL_PRECISE"
 msgid "Number"
@@ -11801,7 +12611,7 @@ msgstr "배수로 값을 반올림할 숫자입니다."
 
 msgctxt "ocCEIL_ISO"
 msgid "Rounds a number up to the nearest multiple of significance, regardless of sign of significance."
-msgstr "유의값의 부호에 관계없이 가장 가까운 유의값의 배수까지 숫자를 반올림합니다."
+msgstr "유의값의 부호에 관계없이 가장 가까운 유의값의 배수까지 숫자를 올림합니다."
 
 msgctxt "ocCEIL_ISO"
 msgid "Number"
@@ -11821,7 +12631,7 @@ msgstr "배수로 값을 반올림할 숫자입니다."
 
 msgctxt "ocCEIL"
 msgid "Rounds a number up to the nearest multiple of significance."
-msgstr "가장 가까운 유의값 배수로 반올림합니다."
+msgstr "가장 가까운 유의값 배수로 올림합니다."
 
 msgctxt "ocCEIL"
 msgid "Number"
@@ -11849,7 +12659,7 @@ msgstr "지정한 숫자가 0이 아니면 음수 및 유의값인 경우 총액
 
 msgctxt "ocCEIL_MATH"
 msgid "Rounds a number up to the nearest multiple of significance."
-msgstr "가장 가까운 유의값 배수로 반올림합니다."
+msgstr "가장 가까운 유의값 배수로 올림합니다."
 
 msgctxt "ocCEIL_MATH"
 msgid "Number"
@@ -11877,7 +12687,7 @@ msgstr "음수; 지정한 숫자가 0이 아니면, 0에서 멀어지도록 반�
 
 msgctxt "ocFLOOR"
 msgid "Rounds number down to the nearest multiple of significance."
-msgstr "가장 가까운 유의값 배수로 반버림합니다."
+msgstr "가장 가까운 유의값 배수로 내림합니다."
 
 msgctxt "ocFLOOR"
 msgid "Number"
@@ -11885,7 +12695,7 @@ msgstr "숫자"
 
 msgctxt "ocFLOOR"
 msgid "The number to be rounded down."
-msgstr "반버림할 숫자입니다."
+msgstr "내림할 숫자입니다."
 
 msgctxt "ocFLOOR"
 msgid "Significance"
@@ -11893,7 +12703,7 @@ msgstr "유의값"
 
 msgctxt "ocFLOOR"
 msgid "The number to whose multiple the value is to be rounded down."
-msgstr "배수로 값을 반버림할 숫자입니다."
+msgstr "배수로 값을 내림할 숫자입니다."
 
 msgctxt "ocFLOOR"
 msgid "Mode"
@@ -11908,8 +12718,8 @@ msgid ""
 "Rounds number towards zero to the nearest multiple of absolute value of significance.\n"
 "This function exists for interoperability with Microsoft Excel 2007 or older versions."
 msgstr ""
-"숫자를 0에 가까워지도록 가장 가까운 유의값의 절대값의 배수로 반올림합니다.\n"
-"이 기능은 Microsoft Excel 2007 또는 이전 버전과의 호환성을 위해 존재합니다."
+"숫자를 0에 가까워지는 방향으로 가장 가까운 유의값 절댓값의 배수로 버림합니다.\n"
+"이 함수는 Microsoft Excel 2007 또는 이전 버전과의 호환성을 위해 존재합니다."
 
 msgctxt "ocFLOOR_MS"
 msgid "Number"
@@ -11917,7 +12727,7 @@ msgstr "숫자"
 
 msgctxt "ocFLOOR_MS"
 msgid "The number to be rounded down."
-msgstr "반버림할 숫자입니다."
+msgstr "내림할 숫자입니다."
 
 msgctxt "ocFLOOR_MS"
 msgid "Significance"
@@ -11925,7 +12735,7 @@ msgstr "유의값"
 
 msgctxt "ocFLOOR_MS"
 msgid "The number to whose multiple the value is to be rounded down."
-msgstr "배수로 값을 반버림할 숫자입니다."
+msgstr "배수로 값을 내림할 숫자입니다."
 
 msgctxt "ocFLOOR_MATH"
 msgid "Rounds number down to the nearest multiple of significance, regardless of sign of significance."
@@ -11937,7 +12747,7 @@ msgstr "숫자"
 
 msgctxt "ocFLOOR_MATH"
 msgid "The number to be rounded down."
-msgstr "반버림할 숫자입니다."
+msgstr "내림할 숫자입니다."
 
 msgctxt "ocFLOOR_MATH"
 msgid "Significance"
@@ -11945,7 +12755,7 @@ msgstr "유의값"
 
 msgctxt "ocFLOOR_MATH"
 msgid "The number to whose multiple the value is to be rounded down."
-msgstr "배수로 값을 반버림할 숫자입니다."
+msgstr "배수로 값을 내림할 숫자입니다."
 
 msgctxt "ocFLOOR_MATH"
 msgid "Mode"
@@ -11965,7 +12775,7 @@ msgstr "숫자"
 
 msgctxt "ocFLOOR_PRECISE"
 msgid "The number to be rounded down."
-msgstr "반버림할 숫자입니다."
+msgstr "내림할 숫자입니다."
 
 msgctxt "ocFLOOR_PRECISE"
 msgid "Significance"
@@ -12001,7 +12811,7 @@ msgstr "정수 1, 정수 2...는 최소 공배수를 계산할 정수입니다."
 
 msgctxt "ocMAT_TRANS"
 msgid "Array transposition. Exchanges the rows and columns of an array."
-msgstr "배열 이항입니다. 배열의 행과 열을 교환합니다."
+msgstr "배열 전치입니다. 배열의 행과 열을 교환합니다."
 
 msgctxt "ocMAT_TRANS"
 msgid "Array"
@@ -12077,7 +12887,7 @@ msgstr "반환할 부분: 1은 왼쪽 벡터, 2 또는 생략은 한 열로 된 
 
 msgctxt "ocMATRIX_UNIT"
 msgid "Returns the unitary square array of a certain size."
-msgstr "특정 크기의 유니타리 제곱 배열을 구합니다."
+msgstr "지정한 크기의 단위 정사각 배열을 반환합니다."
 
 msgctxt "ocMATRIX_UNIT"
 msgid "Dimensions"
@@ -12117,7 +12927,7 @@ msgstr "배열의 각 행에 대해 호출할 함수(LAMBDA 등)입니다."
 
 msgctxt "ocMAKEARRAY"
 msgid "Array generation. Creates an array of certain dimensions, with generated contents."
-msgstr "배열 생성. 지정한 크기의 배열을 만들고 내용을 생성합니다."
+msgstr "배열 생성입니다. 지정한 크기의 배열을 만들고 내용을 생성합니다."
 
 msgctxt "ocMAKEARRAY"
 msgid "Rows"
@@ -12173,7 +12983,7 @@ msgstr "자리표시자 텍스트"
 
 msgctxt "ocSUM_PRODUCT"
 msgid "(Inner products) Returns the sum of the products of array arguments."
-msgstr "(내적 곱)배열 인수 곱의 합을 구합니다."
+msgstr "(내적) 배열 인수 곱의 합을 구합니다."
 
 msgctxt "ocSUM_PRODUCT"
 msgid "Array "
@@ -12433,7 +13243,7 @@ msgstr "값 1, 값 2, ...는 횟수에 포함되는 인수입니다."
 
 msgctxt "ocMAX"
 msgid "Returns the maximum value in a list of arguments."
-msgstr "인수 목록에서 최대값을 구합니다."
+msgstr "인수 목록에서 최댓값을 구합니다."
 
 msgctxt "ocMAX"
 msgid "Number "
@@ -12445,7 +13255,7 @@ msgstr "숫자 1, 숫자 2, ...는 최대 숫자를 지정하는 숫자 인수�
 
 msgctxt "ocMAX_A"
 msgid "Returns the maximum value in a list of arguments. Text is evaluated as Zero."
-msgstr "인수 목록에서 최대값을 구합니다. 텍스트는 0으로 구합니다."
+msgstr "인수 목록에서 최댓값을 구합니다. 텍스트는 0으로 평가합니다."
 
 msgctxt "ocMAX_A"
 msgid "Value "
@@ -12457,7 +13267,7 @@ msgstr "값 1, 값 2,    는 최대값을 지정하는 인수입니다."
 
 msgctxt "ocMIN"
 msgid "Returns the minimum value in a list of arguments."
-msgstr "인수 목록에서 최소값을 구합니다."
+msgstr "인수 목록에서 최솟값을 구합니다."
 
 msgctxt "ocMIN"
 msgid "Number "
@@ -12469,7 +13279,7 @@ msgstr "숫자 1, 숫자 2, ...는 최소 숫자를 지정하는 숫자 인수�
 
 msgctxt "ocMIN_A"
 msgid "Returns the smallest value in a list of arguments. Text is evaluated as zero."
-msgstr "인수 목록에서 최소값을 구합니다. 텍스트는 0으로 구합니다."
+msgstr "인수 목록에서 최솟값을 구합니다. 텍스트는 0으로 평가합니다."
 
 msgctxt "ocMIN_A"
 msgid "Value "
@@ -12505,7 +13315,7 @@ msgstr "숫자 1, 숫자 2, ...는 모집단의 표본 집단을 표시하는 �
 
 msgctxt "ocVAR_A"
 msgid "Returns the variance based on a sample. Text is evaluated as zero."
-msgstr "표본 집단을 기준으로 분산을 구합니다. 텍스트는 0으로 구합니다."
+msgstr "표본 집단을 기준으로 분산을 구합니다. 텍스트는 0으로 평가합니다."
 
 msgctxt "ocVAR_A"
 msgid "Value "
@@ -12541,7 +13351,7 @@ msgstr "숫자 1, 숫자 2, ...는 모집단의 표본 집단을 표시하는 �
 
 msgctxt "ocVAR_P_A"
 msgid "Returns the variance based on the entire population. Text is evaluated as zero."
-msgstr "모집단을 기준으로 분산을 구합니다. 텍스트는 0으로 구합니다."
+msgstr "모집단을 기준으로 분산을 구합니다. 텍스트는 0으로 평가합니다."
 
 msgctxt "ocVAR_P_A"
 msgid "Value "
@@ -12577,7 +13387,7 @@ msgstr "숫자 1, 숫자 2, ...는 모집단의 표본 집단을 표시하는 �
 
 msgctxt "ocST_DEV_A"
 msgid "Returns the standard deviation based on a sample. Text is evaluated as zero."
-msgstr "표본 집단을 기준으로 표준 편차를 구합니다. 텍스트는 0으로 구합니다."
+msgstr "표본 집단을 기준으로 표준 편차를 구합니다. 텍스트는 0으로 평가합니다."
 
 msgctxt "ocST_DEV_A"
 msgid "Value "
@@ -12613,7 +13423,7 @@ msgstr "숫자 1, 숫자 2, ...는 모집단의 표본 집단을 표시하는 �
 
 msgctxt "ocST_DEV_P_A"
 msgid "Returns the standard deviation based on the entire population. Text is evaluated as zero."
-msgstr "모집단을 기준으로 표준 편차를 구합니다. 텍스트는 0으로 구합니다."
+msgstr "모집단을 기준으로 표준 편차를 구합니다. 텍스트는 0으로 평가합니다."
 
 msgctxt "ocST_DEV_P_A"
 msgid "Value "
@@ -12637,7 +13447,7 @@ msgstr "숫자 1, 숫자 2;...는 표본 집단을 나타내는 숫자 인수입
 
 msgctxt "ocAVERAGE_A"
 msgid "Returns the average value for a sample. Text is evaluated as zero."
-msgstr "표본 집단의 평균값을 구합니다. 텍스트는 0으로 구합니다."
+msgstr "표본 집단의 평균값을 구합니다. 텍스트는 0으로 평가합니다."
 
 msgctxt "ocAVERAGE_A"
 msgid "Value "
@@ -12673,7 +13483,7 @@ msgstr "숫자 1, 숫자 2;...는 표본 집단을 표시하는 숫자 인수입
 
 msgctxt "ocSKEW"
 msgid "Returns the skewness of a distribution."
-msgstr "분포의 왜곡도를 구합니다."
+msgstr "분포의 왜도를 구합니다."
 
 msgctxt "ocSKEW"
 msgid "Number "
@@ -12685,7 +13495,7 @@ msgstr "숫자 1, 숫자 2, ...는 분포의 표본 집단을 표시하는 숫�
 
 msgctxt "ocSKEWP"
 msgid "Returns the skewness of a distribution using the population of a random variable."
-msgstr "임의 변수의 모집단을 사용하여 분포의 왜곡을 구합니다."
+msgstr "확률 변수의 모집단을 사용하여 분포의 왜도를 구합니다."
 
 msgctxt "ocSKEWP"
 msgid "Number "
@@ -12733,7 +13543,7 @@ msgstr "숫자 1, 숫자 2, ...는 표본 집단을 표시하는 숫자 인수�
 
 msgctxt "ocMODAL_VALUE"
 msgid "Returns the most common value in a sample."
-msgstr "표본 집단에서 가장 일반적인 값을 구합니다."
+msgstr "표본 집단에서 가장 자주 나타나는 값을 구합니다."
 
 msgctxt "ocMODAL_VALUE"
 msgid "Number "
@@ -12745,7 +13555,7 @@ msgstr "숫자 1, 숫자 2, ...는 표본 집단을 표시하는 숫자 인수�
 
 msgctxt "ocMODAL_VALUE_MS"
 msgid "Returns the most common value in a sample."
-msgstr "표본 집단에서 가장 일반적인 값을 구합니다."
+msgstr "표본 집단에서 가장 자주 나타나는 값을 구합니다."
 
 msgctxt "ocMODAL_VALUE_MS"
 msgid "Number "
@@ -12757,7 +13567,7 @@ msgstr "숫자 1, 숫자 2, ...는 표본 집단을 표시하는 숫자 인수�
 
 msgctxt "ocMODAL_VALUE_MULTI"
 msgid "Returns the most common value in a sample."
-msgstr "표본 집단에서 가장 일반적인 값을 구합니다."
+msgstr "표본 집단에서 가장 자주 나타나는 값을 구합니다."
 
 msgctxt "ocMODAL_VALUE_MULTI"
 msgid "Number "
@@ -12841,7 +13651,7 @@ msgstr "백분위값, 범위 0...1, 포괄적"
 
 msgctxt "ocQUARTILE"
 msgid "Returns the quartile of a sample."
-msgstr "표본 집단의 분위수를 구합니다."
+msgstr "표본 집단의 사분위수를 구합니다."
 
 msgctxt "ocQUARTILE"
 msgid "Data"
@@ -12861,7 +13671,7 @@ msgstr "4분위수의 유형(0 = MIN, 1 = 25%, 2 = 50 %, 3 = 75 %, 4 =MAX)"
 
 msgctxt "ocQUARTILE_EXC"
 msgid "Returns the quartile of a sample."
-msgstr "표본 집단의 분위수를 구합니다."
+msgstr "표본 집단의 사분위수를 구합니다."
 
 msgctxt "ocQUARTILE_EXC"
 msgid "Data"
@@ -12881,7 +13691,7 @@ msgstr "4분위수의 유형(1 = 25%, 2 = 50%, 3 = 75%)."
 
 msgctxt "ocQUARTILE_INC"
 msgid "Returns the quartile of a sample."
-msgstr "표본 집단의 분위수를 구합니다."
+msgstr "표본 집단의 사분위수를 구합니다."
 
 msgctxt "ocQUARTILE_INC"
 msgid "Data"
@@ -12901,7 +13711,7 @@ msgstr "4분위수의 유형(0 = MIN, 1 = 25%, 2 = 50 %, 3 = 75 %, 4 =MAX)"
 
 msgctxt "ocLARGE"
 msgid "Returns the k-th largest value of a sample."
-msgstr "표본 집단의 k번째 최대값을 구합니다."
+msgstr "표본 집단에서 k번째로 큰 값을 구합니다."
 
 msgctxt "ocLARGE"
 msgid "Data"
@@ -12921,7 +13731,7 @@ msgstr "값의 순위입니다."
 
 msgctxt "ocSMALL"
 msgid "Returns the k-th smallest value of a sample."
-msgstr "표본 집단의 k번째 최소값을 구합니다."
+msgstr "표본 집단에서 k번째로 작은 값을 구합니다."
 
 msgctxt "ocSMALL"
 msgid "Data"
@@ -13109,7 +13919,7 @@ msgstr "순서: 0 또는 생략된 경우는 내림차순을, 0이 아닌 다른
 
 msgctxt "ocTRIM_MEAN"
 msgid "Returns the mean of a sample without including the marginal values."
-msgstr "마진값을 포함하지 않은 표본 집단의 평균을 구합니다."
+msgstr "양극단의 값을 포함하지 않은 표본 집단의 평균을 구합니다."
 
 msgctxt "ocTRIM_MEAN"
 msgid "Data"
@@ -13129,7 +13939,7 @@ msgstr "계산하지 않을 한계 데이터의 백분율입니다."
 
 msgctxt "ocPROB"
 msgid "Returns the discrete probability of an interval."
-msgstr "구간의 discreet 확률을 구합니다."
+msgstr "구간의 이산 확률을 구합니다."
 
 msgctxt "ocPROB"
 msgid "Data"
@@ -13201,7 +14011,7 @@ msgstr "시행 횟수의 상한값입니다."
 
 msgctxt "ocPHI"
 msgid "Values of the distribution function for a standard normal distribution."
-msgstr "표준 정규 분포를 계산할 분포 함수값입니다."
+msgstr "표준 정규 분포의 분포 함숫값입니다."
 
 msgctxt "ocPHI"
 msgid "Number"
@@ -13321,7 +14131,7 @@ msgstr "누적 C=0인 경우에는 개별 확률을, C=1인 경우에는 누적 
 
 msgctxt "ocNEG_BINOM_VERT"
 msgid "Values of the negative binomial distribution."
-msgstr "음수 이항 분포의 값입니다."
+msgstr "음이항 분포의 값입니다."
 
 msgctxt "ocNEG_BINOM_VERT"
 msgid "X"
@@ -13349,7 +14159,7 @@ msgstr "시행 중 성공 확률입니다."
 
 msgctxt "ocNEG_BINOM_DIST_MS"
 msgid "Values of the negative binomial distribution."
-msgstr "음수 이항 분포의 값입니다."
+msgstr "음이항 분포의 값입니다."
 
 msgctxt "ocNEG_BINOM_DIST_MS"
 msgid "X"
@@ -13385,7 +14195,7 @@ msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른
 
 msgctxt "ocCRIT_BINOM"
 msgid "Returns the smallest value for which the cumulative binomial distribution is greater than or equal to a criterion value."
-msgstr "누적 이항 분포가 기준 값보다 작거나 같은 최소값을 구합니다."
+msgstr "누적 이항 분포가 기준 값보다 크거나 같은 최솟값을 구합니다."
 
 msgctxt "ocCRIT_BINOM"
 msgid "Trials"
@@ -13413,7 +14223,7 @@ msgstr "도달되거나 초과된 경계 확률입니다."
 
 msgctxt "ocBINOM_INV"
 msgid "Returns the smallest value for which the cumulative binomial distribution is greater than or equal to a criterion value."
-msgstr "누적 이항 분포가 기준 값보다 작거나 같은 최소값을 구합니다."
+msgstr "누적 이항 분포가 기준 값보다 크거나 같은 최솟값을 구합니다."
 
 msgctxt "ocBINOM_INV"
 msgid "Trials"
@@ -13865,7 +14675,7 @@ msgstr "누적 C=0인 경우에는 밀도 함수를, C=1인 경우에는 분포�
 
 msgctxt "ocGAMMA_DIST"
 msgid "Returns the value of the probability density function or the cumulative distribution function for the Gamma distribution."
-msgstr "감마 분표에 대한 확률 밀도 함수나 누적 분포 함수의 값을 계산합니다."
+msgstr "감마 분포에 대한 확률 밀도 함수나 누적 분포 함수의 값을 계산합니다."
 
 msgctxt "ocGAMMA_DIST"
 msgid "Number"
@@ -13901,7 +14711,7 @@ msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른
 
 msgctxt "ocGAMMA_DIST_MS"
 msgid "Returns the value of the probability density function or the cumulative distribution function for the Gamma distribution."
-msgstr "감마 분표에 대한 확률 밀도 함수나 누적 분포 함수의 값을 계산합니다."
+msgstr "감마 분포에 대한 확률 밀도 함수나 누적 분포 함수의 값을 계산합니다."
 
 msgctxt "ocGAMMA_DIST_MS"
 msgid "Number"
@@ -14221,7 +15031,7 @@ msgstr "분포값 구간에 대한 마지막 값입니다."
 
 msgctxt "ocWEIBULL"
 msgid "Returns the values of the Weibull distribution."
-msgstr " Weibull 분포값을 구합니다."
+msgstr "Weibull 분포값을 구합니다."
 
 msgctxt "ocWEIBULL"
 msgid "Number"
@@ -14257,7 +15067,7 @@ msgstr "누적 C=0인 경우에는 밀도 함수를, C=1인 경우에는 분포�
 
 msgctxt "ocWEIBULL_MS"
 msgid "Returns the values of the Weibull distribution."
-msgstr " Weibull 분포값을 구합니다."
+msgstr "Weibull 분포값을 구합니다."
 
 msgctxt "ocWEIBULL_MS"
 msgid "Number"
@@ -14753,7 +15563,7 @@ msgstr "카이 제곱 분포의 자유도입니다."
 
 msgctxt "ocCHISQ_DIST"
 msgid "Returns left-tail probability of the cumulative distribution function or values of the probability density function of the chi-square distribution."
-msgstr "누적 분포 함수나 카이 제곱 분포의 확률 밀도 함수의 왼쪽 꼬리 확률을 계산합니다."
+msgstr "카이 제곱 분포의 누적 분포 함수의 왼쪽 꼬리 확률 또는 확률 밀도 함수의 값을 계산합니다."
 
 msgctxt "ocCHISQ_DIST"
 msgid "Number"
@@ -14781,7 +15591,7 @@ msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른
 
 msgctxt "ocCHISQ_DIST_MS"
 msgid "Returns left-tail probability of the cumulative distribution function or values of the probability density function of the chi-square distribution."
-msgstr "누적 분포 함수나 카이 제곱 분포의 확률 밀도 함수의 왼쪽 꼬리 확률을 계산합니다."
+msgstr "카이 제곱 분포의 누적 분포 함수의 왼쪽 꼬리 확률 또는 확률 밀도 함수의 값을 계산합니다."
 
 msgctxt "ocCHISQ_DIST_MS"
 msgid "Number"
@@ -14809,7 +15619,7 @@ msgstr "0 이나 FALSE 값이면 확률 밀도 함수를 계산합니다. 다른
 
 msgctxt "ocCHI_INV"
 msgid "Values of the inverse of CHIDIST(x; DegreesOfFreedom)."
-msgstr "역정규 분포값입니다.(x; DegreesOfFreedom)"
+msgstr "CHIDIST(x; DegreesOfFreedom)의 역함숫값입니다."
 
 msgctxt "ocCHI_INV"
 msgid "Number"
@@ -14829,7 +15639,7 @@ msgstr "카이 제곱 분포의 자유도입니다."
 
 msgctxt "ocCHI_INV_MS"
 msgid "Values of the inverse of CHIDIST(x; DegreesOfFreedom)."
-msgstr "역정규 분포값입니다.(x; DegreesOfFreedom)"
+msgstr "CHIDIST(x; DegreesOfFreedom)의 역함숫값입니다."
 
 msgctxt "ocCHI_INV_MS"
 msgid "Number"
@@ -14849,7 +15659,7 @@ msgstr "카이 제곱 분포의 자유도입니다."
 
 msgctxt "ocCHISQ_INV"
 msgid "Values of the inverse of CHISQDIST(x;DegreesOfFreedom;TRUE())."
-msgstr "역 CHISQDIST(x;DegreesOfFreedom;TRUE())의 값"
+msgstr "CHISQDIST(x;DegreesOfFreedom;TRUE())의 역함숫값입니다."
 
 msgctxt "ocCHISQ_INV"
 msgid "Probability"
@@ -14869,7 +15679,7 @@ msgstr "카이 제곱 분포의 자유도입니다."
 
 msgctxt "ocCHISQ_INV_MS"
 msgid "Values of the inverse of CHISQ.DIST(x;DegreesOfFreedom;TRUE())."
-msgstr "역 CHISQDIST(x;DegreesOfFreedom;TRUE())의 값"
+msgstr "CHISQ.DIST(x;DegreesOfFreedom;TRUE())의 역함숫값입니다."
 
 msgctxt "ocCHISQ_INV_MS"
 msgid "Probability"
@@ -14957,7 +15767,7 @@ msgstr "요소에서 선택한 수입니다."
 
 msgctxt "ocCONFIDENCE"
 msgid "Returns a (1-alpha) confidence interval for a normal distribution."
-msgstr "정규 분포에 대한 (1 알파) 신뢰 구간을 구합니다."
+msgstr "정규 분포에 대한 (1-알파) 신뢰 구간을 구합니다."
 
 msgctxt "ocCONFIDENCE"
 msgid "Alpha"
@@ -14985,7 +15795,7 @@ msgstr "모집단의 크기입니다."
 
 msgctxt "ocCONFIDENCE_N"
 msgid "Returns a (1-alpha) confidence interval for a normal distribution."
-msgstr "정규 분포에 대한 (1 알파) 신뢰 구간을 구합니다."
+msgstr "정규 분포에 대한 (1-알파) 신뢰 구간을 구합니다."
 
 msgctxt "ocCONFIDENCE_N"
 msgid "Alpha"
@@ -15013,7 +15823,7 @@ msgstr "모집단의 크기입니다."
 
 msgctxt "ocCONFIDENCE_T"
 msgid "Returns a (1-alpha) confidence interval for a Student's t distribution."
-msgstr "스튜던트 t 분포에 대한 (1 알파) 신뢰 구간을 구합니다."
+msgstr "스튜던트 t 분포에 대한 (1-알파) 신뢰 구간을 구합니다."
 
 msgctxt "ocCONFIDENCE_T"
 msgid "Alpha"
@@ -15137,7 +15947,7 @@ msgstr "예상된 데이터 배열입니다."
 
 msgctxt "ocF_TEST"
 msgid "Calculates the F test."
-msgstr "F 검사를 계산합니다."
+msgstr "F 검정을 계산합니다."
 
 msgctxt "ocF_TEST"
 msgid "Data 1"
@@ -15157,7 +15967,7 @@ msgstr "두 번째 레코드 배열입니다."
 
 msgctxt "ocF_TEST_MS"
 msgid "Calculates the F test."
-msgstr "F 검사를 계산합니다."
+msgstr "F 검정을 계산합니다."
 
 msgctxt "ocF_TEST_MS"
 msgid "Data 1"
@@ -15457,7 +16267,7 @@ msgstr "X 데이터 배열입니다."
 
 msgctxt "ocFORECAST_ETS_ADD"
 msgid "Calculates future value(s) using additive Exponential Smoothing algorithm."
-msgstr "가법 지수 평활 알고리즘을 사용하여 미래 가치를 계산합니다."
+msgstr "가법 지수 평활 알고리즘을 사용하여 미래 값을 계산합니다."
 
 msgctxt "ocFORECAST_ETS_ADD"
 msgid "Target"
@@ -15509,7 +16319,7 @@ msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시�
 
 msgctxt "ocFORECAST_ETS_MUL"
 msgid "Calculates future value(s) using multiplicative Exponential Smoothing algorithm."
-msgstr "승법 지수 평활 알고리즘을 사용하여 미래 가치를 계산합니다."
+msgstr "승법 지수 평활 알고리즘을 사용하여 미래 값을 계산합니다."
 
 msgctxt "ocFORECAST_ETS_MUL"
 msgid "Target"
@@ -15561,7 +16371,7 @@ msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시�
 
 msgctxt "ocFORECAST_ETS_PIA"
 msgid "Returns a prediction interval at the specified target value(s) for additive Exponential Smoothing method"
-msgstr "가법 지수 평활 메서드에 대해 지정된 대상 값에서 예측 간격을 반환합니다."
+msgstr "가법 지수 평활 방법에서 지정한 대상 값의 예측 구간을 반환합니다."
 
 msgctxt "ocFORECAST_ETS_PIA"
 msgid "Target"
@@ -15621,7 +16431,7 @@ msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시�
 
 msgctxt "ocFORECAST_ETS_PIM"
 msgid "Returns a prediction interval at the specified target value(s) for multiplicative Exponential Smoothing method"
-msgstr "승법 지수 평활 메서드에 대해 지정된 대상 값에서 예측 간격을 반환합니다."
+msgstr "승법 지수 평활 방법에서 지정한 대상 값의 예측 구간을 반환합니다."
 
 msgctxt "ocFORECAST_ETS_PIM"
 msgid "Target"
@@ -15717,7 +16527,7 @@ msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시�
 
 msgctxt "ocFORECAST_ETS_STA"
 msgid "Returns statistical value(s) using additive Exponential Smoothing algorithm."
-msgstr "가법 지수 평활 알고리즘을 사용하여 통계 가치를 계산합니다."
+msgstr "가법 지수 평활 알고리즘을 사용하여 통계 값을 계산합니다."
 
 msgctxt "ocFORECAST_ETS_STA"
 msgid "Values"
@@ -15769,7 +16579,7 @@ msgstr "집계(기본값 1 = 평균). 메서드를 사용하여 동일한 (시�
 
 msgctxt "ocFORECAST_ETS_STM"
 msgid "Returns statistical value(s) using multiplicative Exponential Smoothing algorithm."
-msgstr "승법 지수 평활 알고리즘을 사용하여 통계 가치를 계산합니다."
+msgstr "승법 지수 평활 알고리즘을 사용하여 통계 값을 계산합니다."
 
 msgctxt "ocFORECAST_ETS_STM"
 msgid "Values"
@@ -15937,7 +16747,7 @@ msgstr "셀 또는 범위 참조입니다."
 
 msgctxt "ocROW"
 msgid "Defines the internal row number of a reference."
-msgstr "참조의 내부 행 번호를 지정합니다."
+msgstr "참조의 내부 행 번호를 반환합니다."
 
 msgctxt "ocROW"
 msgid "Reference"
@@ -16195,7 +17005,7 @@ msgstr "참조 스타일: 0 또는 FALSE이면 R1C1 스타일을 의미하고, �
 
 msgctxt "ocLOOKUP"
 msgid "Determines a value in a vector by comparison to values in another vector."
-msgstr "다른 벡터값과 비교하여 특정 벡터값을 지정합니다."
+msgstr "다른 벡터값과 비교하여 특정 벡터값을 반환합니다."
 
 msgctxt "ocLOOKUP"
 msgid "Search criterion"
@@ -16223,7 +17033,7 @@ msgstr "값을 지정하는 벡터(행 또는 범위)입니다."
 
 msgctxt "ocMATCH"
 msgid "Defines a position in an array after comparing values."
-msgstr "값을 비교한 후 배열에서의 위치를 지정합니다."
+msgstr "값을 비교한 후 배열에서의 위치를 반환합니다."
 
 msgctxt "ocMATCH"
 msgid "Search criterion"
@@ -16251,7 +17061,7 @@ msgstr "유형은 1(첫 열 배열 오름차순), 0(정확히 일치 또는 와�
 
 msgctxt "ocX_MATCH"
 msgid "Defines a relative position in an array or range of cells after comparing values."
-msgstr "값을 비교하여 배열 또는 셀 범위에서의 상대 위치를 지정합니다."
+msgstr "값을 비교하여 배열 또는 셀 범위에서의 상대 위치를 반환합니다."
 
 msgctxt "ocX_MATCH"
 msgid "Search criterion"
@@ -16437,7 +17247,7 @@ msgstr "데이터를 숫자로 변환하는 방식을 지정합니다."
 
 msgctxt "ocHYPERLINK"
 msgid "Construct a Hyperlink."
-msgstr "Hyperlink 구성"
+msgstr "하이퍼링크를 만듭니다."
 
 msgctxt "ocHYPERLINK"
 msgid "URL"
@@ -16733,7 +17543,7 @@ msgstr "지정된 범위에 적용된 조건1, 조건2,..."
 
 msgctxt "ocEXACT"
 msgid "Specifies whether two texts are identical."
-msgstr "두 텍스트가 일치하는지를 지정합니다."
+msgstr "두 텍스트가 일치하는지 확인합니다."
 
 msgctxt "ocEXACT"
 msgid "Text 1"
@@ -16809,7 +17619,7 @@ msgstr "검색을 시작할 텍스트의 위치입니다."
 
 msgctxt "ocTRIM"
 msgid "Removes extra spaces from text."
-msgstr "텍스트에서 공백을 제거합니다."
+msgstr "텍스트에서 불필요한 공백을 제거합니다."
 
 msgctxt "ocTRIM"
 msgid "Text"
@@ -16977,7 +17787,7 @@ msgstr "길이를 지정하는 텍스트입니다."
 
 msgctxt "ocLEFT"
 msgid "Returns the first character or characters of a text."
-msgstr "텍스트의 첫 번째 문자를 반환합니다."
+msgstr "텍스트의 앞에서부터 하나 이상의 문자를 반환합니다."
 
 msgctxt "ocLEFT"
 msgid "Text"
@@ -16997,7 +17807,7 @@ msgstr "시작 텍스트의 문자 수입니다."
 
 msgctxt "ocRIGHT"
 msgid "Returns the last character or characters of a text."
-msgstr "텍스트의 마지막 문자를 반환합니다."
+msgstr "텍스트의 끝에서부터 하나 이상의 문자를 반환합니다."
 
 msgctxt "ocRIGHT"
 msgid "Text"
@@ -17137,7 +17947,7 @@ msgstr "옵션 플래그를 지정하는 텍스트(\"g\"는 전체 바꾸기) �
 
 msgctxt "ocBASE"
 msgid "Converts a positive integer to text from a number system to the base defined."
-msgstr "숫자 체계에서 정의된 기준에 따라 양의 정수를 텍스트로 변환합니다."
+msgstr "양의 정수를 지정한 밑(진법)의 텍스트로 변환합니다."
 
 msgctxt "ocBASE"
 msgid "Number"
@@ -17165,7 +17975,7 @@ msgstr "텍스트가 지정 길이보다 짧으면 문자열의 왼쪽에 0이 �
 
 msgctxt "ocDECIMAL"
 msgid "Converts a text of a specified number system to a positive integer in the base given."
-msgstr "지정한 기준에 따라 지정된 숫자 체계의 텍스트를 양의 정수로 변환합니다."
+msgstr "지정한 진법의 텍스트를 양의 정수로 변환합니다."
 
 msgctxt "ocDECIMAL"
 msgid "Text"
@@ -17321,7 +18131,7 @@ msgstr "값을 지정하고 이 값이 3보다 크거나 같으면 삼각 변환
 
 msgctxt "ocNUMBERVALUE"
 msgid "Converts text to a number, in a locale-independent way."
-msgstr "텍스트를 로케일과는 상관 없는 방식으로 숫자로 변환합니다."
+msgstr "텍스트를 로케일과는 상관없는 방식으로 숫자로 변환합니다."
 
 msgctxt "ocNUMBERVALUE"
 msgid "Text"
@@ -17349,7 +18159,7 @@ msgstr "그룹 구분자로 사용할 문자를 정의합니다."
 
 msgctxt "ocBITAND"
 msgid "Bitwise \"AND\" of two integers."
-msgstr "두 정수값의 비트단위 \"AND\""
+msgstr "두 정수 값의 비트 단위 \"AND\"를 계산합니다."
 
 msgctxt "ocBITAND"
 msgid "Number1"
@@ -17365,7 +18175,7 @@ msgstr "숫자2"
 
 msgctxt "ocBITOR"
 msgid "Bitwise \"OR\" of two integers."
-msgstr "두 정수 값의 비트 단위 \"OR\""
+msgstr "두 정수 값의 비트 단위 \"OR\"를 계산합니다."
 
 msgctxt "ocBITOR"
 msgid "Number1"
@@ -17381,7 +18191,7 @@ msgstr "숫자2"
 
 msgctxt "ocBITXOR"
 msgid "Bitwise \"exclusive OR\" of two integers."
-msgstr "두 정수값의 비트 단위 \"exclusive OR\""
+msgstr "두 정수 값의 비트 단위 \"exclusive OR\"를 계산합니다."
 
 msgctxt "ocBITXOR"
 msgid "Number1"
@@ -17397,7 +18207,7 @@ msgstr "숫자2"
 
 msgctxt "ocBITRSHIFT"
 msgid "Bitwise right shift of an integer value."
-msgstr "정수 값의 비트 단위 오른쪽 쉬프트 연산"
+msgstr "정수 값을 비트 단위로 오른쪽 시프트합니다."
 
 msgctxt "ocBITRSHIFT"
 msgid "Number"
@@ -17417,7 +18227,7 @@ msgstr "이동하려는 값의 비트 단위 정수"
 
 msgctxt "ocBITLSHIFT"
 msgid "Bitwise left shift of an integer value."
-msgstr "정수 값의 비트 단위 왼쪽 시프트 연산"
+msgstr "정수 값을 비트 단위로 왼쪽 시프트합니다."
 
 msgctxt "ocBITLSHIFT"
 msgid "Number"
@@ -17449,7 +18259,7 @@ msgstr "길이를 지정하는 텍스트입니다."
 
 msgctxt "ocRIGHTB"
 msgid "Returns the last character or characters of a text,with DBCS"
-msgstr "텍스트의 마지막 문자를 반환합니다.(DBCS 기반)"
+msgstr "텍스트의 끝에서부터 하나 이상의 문자를 반환합니다.(DBCS 기반)"
 
 msgctxt "ocRIGHTB"
 msgid "Text"
@@ -17469,7 +18279,7 @@ msgstr "마지막 텍스트의 문자 수입니다."
 
 msgctxt "ocLEFTB"
 msgid "Returns the first character or characters of a text,with DBCS"
-msgstr "텍스트의 첫 번째 문자를 반환합니다.(DBCS 기반)"
+msgstr "텍스트의 앞에서부터 하나 이상의 문자를 반환합니다.(DBCS 기반)"
 
 msgctxt "ocLEFTB"
 msgid "Text"
@@ -17585,7 +18395,7 @@ msgstr "WEBSERVICE의 URI"
 
 msgctxt "ocENCODEURL"
 msgid "Return a URL-encoded string."
-msgstr "URL 인코딩 문자열 구하기"
+msgstr "URL로 인코딩한 문자열을 반환합니다."
 
 msgctxt "ocENCODEURL"
 msgid "Text"
@@ -17597,7 +18407,7 @@ msgstr "URL 인코딩으로 변환할 문자열"
 
 msgctxt "ocERF_MS"
 msgid "Returns the error function."
-msgstr "오류 함수를 반환합니다."
+msgstr "오차 함수를 반환합니다."
 
 msgctxt "ocERF_MS"
 msgid "Lower limit"
@@ -17609,7 +18419,7 @@ msgstr "적분의 하한"
 
 msgctxt "ocERFC_MS"
 msgid "Returns the complementary error function."
-msgstr "대체 오류 함수를 반환합니다."
+msgstr "여오차 함수를 반환합니다."
 
 msgctxt "ocERFC_MS"
 msgid "Lower limit"
