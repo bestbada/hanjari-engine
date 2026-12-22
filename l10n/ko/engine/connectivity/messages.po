@@ -203,6 +203,12 @@ msgctxt "STR_NO_TABLE_CONTAINER"
 msgid "An error occurred while obtaining the connection’s table container."
 msgstr "연결의 테이블 컨테이너를 가져오는 중 오류가 발생했습니다."
 
+#. VLEMM
+#: connectivity/inc/strings.hrc:117
+msgctxt "STR_ERROR_NEW_VERSION"
+msgid "The connection could not be established. The database was created by a newer version of %PRODUCTNAME."
+msgstr "데이터베이스로 연결을 하지 못했습니다. 새 버전의 %PRODUCTNAME로 만들어진 데이터베이스입니다."
+
 #. VEbfy
 #: connectivity/inc/strings.hrc:120
 msgctxt "STR_PARSER_CYCLIC_SUB_QUERIES"

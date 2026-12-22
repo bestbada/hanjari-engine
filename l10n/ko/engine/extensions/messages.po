@@ -116,6 +116,12 @@ msgctxt "RID_STR_PROPTITLE_DBGRID"
 msgid "Table Control"
 msgstr "표 컨트롤"
 
+#. sefJb
+#: extensions/inc/strings.hrc:297
+msgctxt "RID_UPDATE_STR_NO_UPD_FOUND"
+msgid "%PRODUCTNAME %PRODUCTVERSION is up to date."
+msgstr "%PRODUCTNAME %PRODUCTVERSION는 최신 버전입니다."
+
 #. AQZW2
 #: extensions/inc/strings.hrc:338
 msgctxt "STR_SLOW_PREVIEW"
@@ -144,7 +150,7 @@ msgid ""
 "\n"
 "Click the button below to open another dialog where you can enter the settings for your data source."
 msgstr ""
-"주소 데이터를 템플릿에 넣으려면 %PRODUCTNAME이 어느 필드에 어떤 데이터가 있는지 알아야 합니다.\n"
+"주소 데이터를 템플릿에 넣으려면 %PRODUCTNAME가 어느 필드에 어떤 데이터가 있는지 알아야 합니다.\n"
 "\n"
 "예를 들어 전자 메일 주소를 \"email\", \"E-mail\", \"EM\" 또는 전혀 다른 이름의 필드에 저장했을 수 있습니다.\n"
 "\n"

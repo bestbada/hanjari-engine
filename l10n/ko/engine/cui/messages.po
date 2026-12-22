@@ -88,6 +88,12 @@ msgctxt "RID_SVXSTR_NUM_FORMAT_AFTER_SPACE"
 msgid "Bulleted and numbered lists immediate after pressing space"
 msgstr "공백 입력 직후 글머리 기호 및 번호 매기기 목록 적용"
 
+#. 9aeNR
+#: cui/inc/strings.hrc:361
+msgctxt "aboutdialog|derived"
+msgid "%PRODUCTNAME is derived from LibreOffice which was based on OpenOffice.org"
+msgstr "%PRODUCTNAME는 OpenOffice.org에 기반을 둔 LibreOffice에서 파생되었습니다."
+
 #. 3FZFt
 #: cui/inc/strings.hrc:371
 msgctxt "RID_SVXSTR_QRCODEDATALONG"
@@ -1358,7 +1364,7 @@ msgstr "슬라이드 노트를 인쇄하려면 파일 ▸ 인쇄 ▸ %PRODUCTNAM
 #: cui/inc/tipoftheday.hrc:57
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "To start temporarily with a fresh user profile, or to restore a non-working %PRODUCTNAME, use Help ▸ Restart in Safe Mode."
-msgstr "새 사용자 프로필로 잠시 시작하거나 작동하지 않는 %PRODUCTNAME을(를) 복구하려면 도움말 ▸ 안전 모드로 다시 시작을 사용합니다."
+msgstr "새 사용자 프로필로 잠시 시작하거나 작동하지 않는 %PRODUCTNAME를 복구하려면 도움말 ▸ 안전 모드로 다시 시작을 사용합니다."
 
 #. Hv5Ff
 #. https://help.libreoffice.org/%PRODUCTVERSION/%LANGUAGENAME/text/shared/01/profile_safe_mode.html
@@ -1652,7 +1658,7 @@ msgstr "Writer 템플릿에 이미지 자리표시자를 넣고 싶으십니까?
 #: cui/inc/tipoftheday.hrc:114
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "%PRODUCTNAME supports four macro security levels (from low to very high) and trusted sources."
-msgstr "%PRODUCTNAME은(는) 네 가지 매크로 보안 수준(낮음에서 매우 높음까지)과 신뢰할 수 있는 원본을 지원합니다."
+msgstr "%PRODUCTNAME는 네 가지 매크로 보안 수준(낮음에서 매우 높음까지)과 신뢰할 수 있는 원본을 지원합니다."
 
 #. SNTbc
 #. https://help.libreoffice.org/%PRODUCTVERSION/%LANGUAGENAME/text/shared/optionen/01030300.html
@@ -1792,7 +1798,7 @@ msgstr "보기 ▸ 수식 표시(또는 도구 ▸ 옵션 ▸ %PRODUCTNAME Calc 
 #: cui/inc/tipoftheday.hrc:137
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "%PRODUCTNAME is developed by a friendly community, made up of hundreds of contributors around the world. Join us with your skills beyond coding."
-msgstr "%PRODUCTNAME은(는) 전 세계 수백 명의 기여자로 이루어진 친근한 커뮤니티가 개발합니다. 코딩 외의 능력으로도 함께해 주십시오."
+msgstr "%PRODUCTNAME는 전 세계 수백 명의 기여자로 이루어진 친근한 커뮤니티가 개발합니다. 코딩 외의 능력으로도 함께해 주십시오."
 
 #. FqEQs
 #: cui/inc/tipoftheday.hrc:138
@@ -2194,7 +2200,7 @@ msgstr "바로 가기 키를 찾으려고 도구 ▸ 사용자 지정 ▸ 키보
 #: cui/inc/tipoftheday.hrc:204
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "%PRODUCTNAME can automatically add a numbered caption when you insert objects. See Tools ▸ Options ▸ %PRODUCTNAME Writer ▸ AutoCaption."
-msgstr "%PRODUCTNAME은 개체를 삽입할 때 번호가 붙은 캡션을 자동으로 추가할 수 있습니다. 도구 ▸ 옵션 ▸ %PRODUCTNAME Writer ▸ 자동 캡션을 참고하십시오."
+msgstr "%PRODUCTNAME는 개체를 삽입할 때 번호가 붙은 캡션을 자동으로 추가할 수 있습니다. 도구 ▸ 옵션 ▸ %PRODUCTNAME Writer ▸ 자동 캡션을 참고하십시오."
 
 #. 8kpGG
 #. https://help.libreoffice.org/%PRODUCTVERSION/%LANGUAGENAME/text/shared/optionen/01041100.html
@@ -2466,7 +2472,7 @@ msgstr "번호로 특정 페이지에 바로 가려면 상태 표시줄의 맨 �
 #: cui/inc/tipoftheday.hrc:249
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "%PRODUCTNAME supports over 150 languages."
-msgstr "%PRODUCTNAME은 150개가 넘는 언어를 지원합니다."
+msgstr "%PRODUCTNAME는 150개가 넘는 언어를 지원합니다."
 
 #. SLU8G
 #: cui/inc/tipoftheday.hrc:250
@@ -2530,7 +2536,7 @@ msgstr "Writer에서 페이지 번호를 바꾸려면 첫 번째 단락의 속�
 #: cui/inc/tipoftheday.hrc:259
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Run %PRODUCTNAME in any browser via rollApp."
-msgstr "rollApp을 통해 어떤 브라우저에서나 %PRODUCTNAME을 실행할 수 있습니다."
+msgstr "rollApp을 통해 어떤 브라우저에서나 %PRODUCTNAME를 실행할 수 있습니다."
 
 #. mPz5B
 #: cui/inc/tipoftheday.hrc:260
@@ -2549,7 +2555,7 @@ msgstr "제목이 아닌 단락을 “목차”에 넣으려면 단락 설정의
 #: cui/inc/tipoftheday.hrc:262
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Apart from table of contents, %PRODUCTNAME can create Alphabetical, Illustrations, Tables, Objects, Bibliography, User-Defined indexes."
-msgstr "%PRODUCTNAME은 목차 외에도 문자순, 그림, 표, 개체, 참고 문헌, 사용자 정의 색인을 만들 수 있습니다."
+msgstr "%PRODUCTNAME는 목차 외에도 문자순, 그림, 표, 개체, 참고 문헌, 사용자 정의 색인을 만들 수 있습니다."
 
 #. 2DrYx
 #. https://help.libreoffice.org/%PRODUCTVERSION/%LANGUAGENAME/text/swriter/guide/indices_toc.html
@@ -2599,7 +2605,7 @@ msgstr "Calc의 셀을 슬라이드의 표준 보기로 끌어다 놓으면 표�
 #: cui/inc/tipoftheday.hrc:270
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "%PRODUCTNAME helps you not to enter two or more spaces in Writer. Check Tools ▸ AutoCorrect ▸ AutoCorrect Options ▸ Options ▸ Ignore double spaces."
-msgstr "%PRODUCTNAME은 Writer에서 공백이 두 개 이상 입력되지 않도록 도와줍니다. 도구 ▸ 자동 고침 ▸ 자동 고침 옵션 ▸ 옵션 ▸ 이중 공백 무시를 확인하십시오."
+msgstr "%PRODUCTNAME는 Writer에서 공백이 두 개 이상 입력되지 않도록 도와줍니다. 도구 ▸ 자동 고침 ▸ 자동 고침 옵션 ▸ 옵션 ▸ 이중 공백 무시를 확인하십시오."
 
 #. 3Fjtd
 #: cui/inc/tipoftheday.hrc:271
@@ -7601,7 +7607,7 @@ msgstr "인증서 관리자 실행 파일의 경로를 입력합니다."
 #: cui/uiconfig/ui/optsecuritypage.ui:654
 msgctxt "optsecuritypage|label11"
 msgid "Select custom certificate manager executable. Note that %PRODUCTNAME tries to locate installed ones automatically."
-msgstr "사용자 지정 인증서 관리자 실행 파일을 선택합니다. %PRODUCTNAME은 설치된 인증서 관리자를 자동으로 찾습니다."
+msgstr "사용자 지정 인증서 관리자 실행 파일을 선택합니다. %PRODUCTNAME는 설치된 인증서 관리자를 자동으로 찾습니다."
 
 #. CuGEB
 #: cui/uiconfig/ui/optsecuritypage.ui:698
