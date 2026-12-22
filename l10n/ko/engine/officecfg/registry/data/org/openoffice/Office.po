@@ -16,6 +16,16 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1552718991.000000\n"
 
+#. vVFd6
+#: Common.xcu
+msgctxt ""
+"Common.xcu\n"
+"..Common.Menus.New.m14\n"
+"Title\n"
+"value.text"
+msgid "Templates..."
+msgstr "템플릿..."
+
 #. Dntv2
 #: ExtendedColorScheme.xcu
 msgctxt ""
@@ -375,3 +385,13 @@ msgctxt ""
 "value.text"
 msgid "Database documents (Base)"
 msgstr "데이터베이스 문서(Base)"
+
+#. D5ASv
+#: UI.xcu
+msgctxt ""
+"UI.xcu\n"
+"..UI.FilterClassification.LocalFilters.Classes.excel456templ\n"
+"DisplayName\n"
+"value.text"
+msgid "Microsoft Excel 4.x - 5.0 / 95 Templates"
+msgstr "Microsoft Excel 4.x - 5.0 / 95 템플릿"

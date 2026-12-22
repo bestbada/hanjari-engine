@@ -8149,6 +8149,12 @@ msgctxt "rightfooterdialog|RightFooterDialog"
 msgid "Footer (right)"
 msgstr "꼬리말(오른쪽)"
 
+#. stFFG
+#: sc/uiconfig/scalc/ui/rowheightdialog.ui:129
+msgctxt "rowheightdialog|extended_tip|default"
+msgid "Adjusts the row height to the size based on the default template. Existing contents may be shown vertically cropped. The height no longer increases automatically when you enter larger contents."
+msgstr "행 높이를 기본 템플릿에 기반한 크기로 조정합니다. 기존 내용이 세로로 잘려서 표시될 수 있습니다. 더 많은 내용을 입력해도 더 이상 높이가 자동으로 증가하지 않습니다."
+
 #. FkbDr
 #: sc/uiconfig/scalc/ui/samplingdialog.ui:320
 msgctxt "samplingdialog|with-replacement"

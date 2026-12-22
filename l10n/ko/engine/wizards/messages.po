@@ -16,6 +16,12 @@ msgstr ""
 "X-Generator: Weblate 5.4.3\n"
 "X-POOTLE-MTIME: 1561793214.000000\n"
 
+#. PAQXq
+#: wizards/com/sun/star/wizards/common/strings.hrc:52
+msgctxt "RID_COMMON_START_20"
+msgid "Template created via <wizard_name> on <current_date>."
+msgstr "<current_date> 에 <wizard_name> 을(를) 통해 만든 템플릿"
+
 #. vAgUQ
 #: wizards/com/sun/star/wizards/common/strings.hrc:64
 msgctxt "RID_LETTERWIZARDDIALOG_START_9"
@@ -34,11 +40,53 @@ msgctxt "RID_LETTERWIZARDDIALOG_START_18"
 msgid "~Footer"
 msgstr "꼬리말(~F)"
 
+#. 3E8JG
+#: wizards/com/sun/star/wizards/common/strings.hrc:80
+msgctxt "RID_LETTERWIZARDDIALOG_START_25"
+msgid "Letter Template"
+msgstr "편지 템플릿"
+
+#. CDuy7
+#: wizards/com/sun/star/wizards/common/strings.hrc:81
+msgctxt "RID_LETTERWIZARDDIALOG_START_26"
+msgid "Create a ~letter from this template"
+msgstr "이 템플릿으로 편지 만들기(~L)"
+
+#. sZhk5
+#: wizards/com/sun/star/wizards/common/strings.hrc:82
+msgctxt "RID_LETTERWIZARDDIALOG_START_27"
+msgid "Make ~manual changes to this letter template"
+msgstr "이 편지 템플릿을 수동으로 변경(~M)"
+
+#. 2JKh5
+#: wizards/com/sun/star/wizards/common/strings.hrc:86
+msgctxt "RID_LETTERWIZARDDIALOG_START_31"
+msgid "This wizard helps you to create a letter template. You can then use the template as the basis for writing letters as often as desired."
+msgstr "이 마법사는 편지 템플릿 만들기를 도와줍니다. 그리고 나서 원할 때마다 이 템플릿을 편지 쓰기의 기준으로 사용할 수 있습니다."
+
 #. BgERg
 #: wizards/com/sun/star/wizards/common/strings.hrc:101
 msgctxt "RID_LETTERWIZARDDIALOG_START_47"
 msgid "Footer"
 msgstr "꼬리말"
+
+#. Pgcir
+#: wizards/com/sun/star/wizards/common/strings.hrc:102
+msgctxt "RID_LETTERWIZARDDIALOG_START_48"
+msgid "This wizard creates a letter template which enables you to create multiple letters with the same layout and settings."
+msgstr "이 마법사는 레이아웃과 설정이 동일한 여러 편지를 만드는 데 사용할 수 있는 편지 템플릿을 만듭니다."
+
+#. C9EDv
+#: wizards/com/sun/star/wizards/common/strings.hrc:103
+msgctxt "RID_LETTERWIZARDDIALOG_START_49"
+msgid "To create another new letter out of the template just navigate to the template location and double-click it."
+msgstr "템플릿을 바탕으로 다른 새 편지를 만들려면 이 템플릿 위치로 이동하여 두 번 클릭하면 됩니다."
+
+#. 2mzob
+#: wizards/com/sun/star/wizards/common/strings.hrc:104
+msgctxt "RID_LETTERWIZARDDIALOG_START_50"
+msgid "Template name:"
+msgstr "템플릿 이름:"
 
 #. 5f9zG
 #: wizards/com/sun/star/wizards/common/strings.hrc:111
@@ -70,17 +118,71 @@ msgctxt "RID_FAXWIZARDDIALOG_START_9"
 msgid "~Footer"
 msgstr "꼬리말(~F)"
 
+#. efBSo
+#: wizards/com/sun/star/wizards/common/strings.hrc:152
+msgctxt "RID_FAXWIZARDDIALOG_START_12"
+msgid "My Fax Template"
+msgstr "내 팩스 템플릿"
+
+#. sQqFH
+#: wizards/com/sun/star/wizards/common/strings.hrc:153
+msgctxt "RID_FAXWIZARDDIALOG_START_13"
+msgid "Create a ~fax from this template"
+msgstr "이 템플릿으로 팩스 만들기(~F)"
+
+#. YdfgK
+#: wizards/com/sun/star/wizards/common/strings.hrc:154
+msgctxt "RID_FAXWIZARDDIALOG_START_14"
+msgid "Make ~manual changes to this fax template"
+msgstr "이 팩스 템플릿을 수동으로 변경(~M)"
+
+#. u7oAX
+#: wizards/com/sun/star/wizards/common/strings.hrc:157
+msgctxt "RID_FAXWIZARDDIALOG_START_17"
+msgid "This wizard helps you to create a fax template. The template can then be used to create a fax whenever needed."
+msgstr "이 마법사는 팩스 템플릿 만들기를 도와줍니다. 그런 다음 필요할 때마다 이 템플릿을 사용하여 팩스를 만들 수 있습니다."
+
 #. n5WG4
 #: wizards/com/sun/star/wizards/common/strings.hrc:162
 msgctxt "RID_FAXWIZARDDIALOG_START_22"
 msgid "Footer"
 msgstr "꼬리말"
 
+#. 4r9Bt
+#: wizards/com/sun/star/wizards/common/strings.hrc:163
+msgctxt "RID_FAXWIZARDDIALOG_START_23"
+msgid "This wizard creates a fax template which enables you to create multiple faxes with the same layout and settings."
+msgstr "이 마법사는 레이아웃과 설정이 동일한 여러 팩스를 만드는 데 사용할 수 있는 팩스 템플릿을 만듭니다."
+
+#. 58yuF
+#: wizards/com/sun/star/wizards/common/strings.hrc:164
+msgctxt "RID_FAXWIZARDDIALOG_START_24"
+msgid "To create another new fax out of the template, go to the location where you saved the template and double-click the file."
+msgstr "템플릿을 바탕으로 다른 새 팩스를 만들려면 템플릿을 저장한 위치로 가서 해당 파일을 두 번 클릭하십시오."
+
+#. keXXU
+#: wizards/com/sun/star/wizards/common/strings.hrc:165
+msgctxt "RID_FAXWIZARDDIALOG_START_25"
+msgid "Template name:"
+msgstr "템플릿 이름:"
+
+#. FR29z
+#: wizards/com/sun/star/wizards/common/strings.hrc:169
+msgctxt "RID_FAXWIZARDDIALOG_START_29"
+msgid "Select items to include in the fax template"
+msgstr "팩스 템플릿에 포함할 항목 선택"
+
 #. vDdmJ
 #: wizards/com/sun/star/wizards/common/strings.hrc:171
 msgctxt "RID_FAXWIZARDDIALOG_START_31"
 msgid "Enter text for the footer"
 msgstr "꼬리말에 텍스트 입력"
+
+#. RceCM
+#: wizards/com/sun/star/wizards/common/strings.hrc:172
+msgctxt "RID_FAXWIZARDDIALOG_START_32"
+msgid "Choose a name and save the template"
+msgstr "이름 선택 및 템플릿 저장"
 
 #. u3Sj9
 #: wizards/com/sun/star/wizards/common/strings.hrc:217
@@ -93,6 +195,78 @@ msgstr "포함할 항목"
 msgctxt "RID_FAXWIZARDROADMAP_START_4"
 msgid "Footer"
 msgstr "꼬리말"
+
+#. AV2GE
+#: wizards/com/sun/star/wizards/common/strings.hrc:224
+msgctxt "RID_AGENDAWIZARDDIALOG_START_2"
+msgid "Make ~manual changes to this agenda template"
+msgstr "이 일정 템플릿을 수동으로 변경(~M)"
+
+#. LoA9c
+#: wizards/com/sun/star/wizards/common/strings.hrc:225
+msgctxt "RID_AGENDAWIZARDDIALOG_START_3"
+msgid "Template name:"
+msgstr "템플릿 이름:"
+
+#. GrttH
+#: wizards/com/sun/star/wizards/common/strings.hrc:229
+msgctxt "RID_AGENDAWIZARDDIALOG_START_7"
+msgid "Please select the headings you wish to include in your agenda template"
+msgstr "일정 템플릿에 포함할 제목을 선택하십시오."
+
+#. tRVBT
+#: wizards/com/sun/star/wizards/common/strings.hrc:232
+msgctxt "RID_AGENDAWIZARDDIALOG_START_10"
+msgid "Please select the names you wish to include in your agenda template"
+msgstr "일정 템플릿에 포함할 이름을 선택하십시오."
+
+#. jEmHD
+#: wizards/com/sun/star/wizards/common/strings.hrc:233
+msgctxt "RID_AGENDAWIZARDDIALOG_START_11"
+msgid "Choose a name and save the template"
+msgstr "이름 선택 및 템플릿 저장"
+
+#. r3FDF
+#: wizards/com/sun/star/wizards/common/strings.hrc:235
+msgctxt "RID_AGENDAWIZARDDIALOG_START_13"
+msgid "This wizard helps you to create an agenda template. The template can then be used to create an agenda whenever needed."
+msgstr "이 마법사는 일정 템플릿 만들기를 도와줍니다. 그런 다음 필요할 때마다 이 템플릿을 사용하여 일정을 만들 수 있습니다."
+
+#. QgtRY
+#: wizards/com/sun/star/wizards/common/strings.hrc:241
+msgctxt "RID_AGENDAWIZARDDIALOG_START_19"
+msgid "Create an ~agenda from this template"
+msgstr "이 템플릿으로부터 일정 만들기(~A)"
+
+#. TUJyC
+#: wizards/com/sun/star/wizards/common/strings.hrc:242
+msgctxt "RID_AGENDAWIZARDDIALOG_START_20"
+msgid "To create a new agenda out of the template, go to the location where you saved the template and double-click the file."
+msgstr "템플릿을 기반으로 새 일정을 만들려면 템플릿을 저장한 위치로 가서 해당 파일을 두 번 클릭하십시오."
+
+#. jrfhT
+#: wizards/com/sun/star/wizards/common/strings.hrc:253
+msgctxt "RID_AGENDAWIZARDDIALOG_START_31"
+msgid "The agenda template will include placeholders for the names of the selected people. When creating an agenda from the template, you can replace these placeholder with the appropriate names."
+msgstr "일정 템플릿에는 선택한 사람의 이름을 나타내는 자리 표시자가 있습니다. 템플릿으로부터 일정을 만들 때 이러한 자리 표시자를 해당 이름으로 바꿀 수 있습니다."
+
+#. Fmprn
+#: wizards/com/sun/star/wizards/common/strings.hrc:258
+msgctxt "RID_AGENDAWIZARDDIALOG_START_36"
+msgid "The agenda template will include placeholders for the selected items."
+msgstr "일정 템플릿에는 선택한 항목을 나타내는 자리 표시자가 있습니다."
+
+#. ZzHUC
+#: wizards/com/sun/star/wizards/common/strings.hrc:260
+msgctxt "RID_AGENDAWIZARDDIALOG_START_39"
+msgid "This wizard creates an agenda template which enables you to create multiple agendas with the same layout and settings."
+msgstr "이 마법사는 레이아웃과 설정이 동일한 여러 일정을 만드는 데 사용할 수 있는 일정 템플릿을 만듭니다."
+
+#. YpeTB
+#: wizards/com/sun/star/wizards/common/strings.hrc:263
+msgctxt "RID_AGENDAWIZARDDIALOG_START_42"
+msgid "My Agenda Template"
+msgstr "내 일정 템플릿"
 
 #. SmygH
 #: wizards/com/sun/star/wizards/common/strings.hrc:272

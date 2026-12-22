@@ -16,6 +16,33 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1521943580.000000\n"
 
+#. PZzAA
+#: registryitem_draw.ulf
+msgctxt ""
+"registryitem_draw.ulf\n"
+"STR_REG_VAL_SO60_DRAW_TEMPLATE\n"
+"LngText.text"
+msgid "%SXWFORMATNAME %SXWFORMATVERSION Drawing Template"
+msgstr "%SXWFORMATNAME %SXWFORMATVERSION 그리기 템플릿"
+
+#. MBkrm
+#: registryitem_draw.ulf
+msgctxt ""
+"registryitem_draw.ulf\n"
+"STR_REG_VAL_OO_DRAW_TEMPLATE\n"
+"LngText.text"
+msgid "OpenDocument Drawing Template"
+msgstr "OpenDocument 그리기 템플릿"
+
+#. AKHEf
+#: registryitem_draw.ulf
+msgctxt ""
+"registryitem_draw.ulf\n"
+"STR_REG_VAL_MS_VISIO_TEMPLATE\n"
+"LngText.text"
+msgid "Microsoft Visio 2000/XP/2003 Template"
+msgstr "Microsoft Visio 2000/XP/2003 템플릿"
+
 #. HGCEG
 #: registryitem_draw.ulf
 msgctxt ""

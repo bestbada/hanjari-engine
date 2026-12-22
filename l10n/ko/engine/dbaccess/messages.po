@@ -630,6 +630,12 @@ msgctxt "querypropertiesdialog|extended_tip|QueryPropertiesDialog"
 msgid "In the Query Properties dialog you can set two properties of the SQL Query, i.e. whether to return distinct values, and whether to limit the result set."
 msgstr "쿼리 속성 대화 상자에서는 SQL 쿼리의 두 가지 속성, 즉 고유 값 반환 여부와 결과 집합 제한 여부를 설정할 수 있습니다."
 
+#. HKRpK
+#: dbaccess/uiconfig/ui/rowheightdialog.ui:137
+msgctxt "rowheightdialog|extended_tip|automatic"
+msgid "Adjusts the row height to the size based on the default template. Existing contents may be shown vertically cropped. The height no longer increases automatically when you enter larger contents."
+msgstr "행 높이를 기본 템플릿에 기반한 크기로 조정합니다. 기존 내용이 세로로 잘려서 표시될 수 있습니다. 더 많은 내용을 입력해도 더 이상 높이가 자동으로 증가하지 않습니다."
+
 #. nDP3A
 #: dbaccess/uiconfig/ui/specialjdbcconnectionpage.ui:24
 msgctxt "specialjdbcconnectionpage|header"

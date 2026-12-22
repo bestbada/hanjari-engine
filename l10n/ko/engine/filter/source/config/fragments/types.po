@@ -46,6 +46,26 @@ msgctxt ""
 msgid "Excel 2007 Template"
 msgstr "Excel 2007 템플릿"
 
+#. 6sRkN
+#: MS_PowerPoint_2007_XML_Template.xcu
+msgctxt ""
+"MS_PowerPoint_2007_XML_Template.xcu\n"
+"MS PowerPoint 2007 XML Template\n"
+"UIName\n"
+"value.text"
+msgid "PowerPoint 2007–365 Template"
+msgstr "파워포인트 2007-365 템플릿"
+
+#. kY2wR
+#: calc8_template.xcu
+msgctxt ""
+"calc8_template.xcu\n"
+"calc8_template\n"
+"UIName\n"
+"value.text"
+msgid "Calc 8 Template"
+msgstr "Calc 8 템플릿"
+
 #. Dgvhb
 #: calc_OOXML.xcu
 msgctxt ""
@@ -65,3 +85,63 @@ msgctxt ""
 "value.text"
 msgid "Excel 2010–365 Spreadsheet Template"
 msgstr "Excel 2010–365 스프레드시트 템플릿"
+
+#. SCWxn
+#: draw8_template.xcu
+msgctxt ""
+"draw8_template.xcu\n"
+"draw8_template\n"
+"UIName\n"
+"value.text"
+msgid "Draw 8 Template"
+msgstr "Draw 8 템플릿"
+
+#. BtFHe
+#: impress8_template.xcu
+msgctxt ""
+"impress8_template.xcu\n"
+"impress8_template\n"
+"UIName\n"
+"value.text"
+msgid "Impress 8 Template"
+msgstr "Impress 8 템플릿"
+
+#. 7GNGh
+#: writer8_template.xcu
+msgctxt ""
+"writer8_template.xcu\n"
+"writer8_template\n"
+"UIName\n"
+"value.text"
+msgid "Writer 8 Template"
+msgstr "Writer 8 템플릿"
+
+#. baaXD
+#: writer_MS_Word_2007_XML_Template.xcu
+msgctxt ""
+"writer_MS_Word_2007_XML_Template.xcu\n"
+"writer_MS_Word_2007_Template\n"
+"UIName\n"
+"value.text"
+msgid "Word 2007 Template"
+msgstr "워드 2007 템플릿"
+
+#. dp7AA
+#: writerglobal8_template.xcu
+msgctxt ""
+"writerglobal8_template.xcu\n"
+"writerglobal8_template\n"
+"UIName\n"
+"value.text"
+msgid "Writer 8 Master Document Template"
+msgstr "Writer 8 마스터 문서 템플릿"
+
+#. uFNm3
+#: writerweb8_writer_template.xcu
+msgctxt ""
+"writerweb8_writer_template.xcu\n"
+"writerweb8_writer_template\n"
+"UIName\n"
+"value.text"
+msgid "Writer/Web 8 Template"
+msgstr "Writer/Web 8 템플릿"

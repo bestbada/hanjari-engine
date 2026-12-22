@@ -1633,6 +1633,18 @@ msgctxt "loadtemplatedialog|fromfile|tooltip_text"
 msgid "Copy styles from selected external document to current document."
 msgstr "선택한 외부 문서의 스타일을 현재 문서로 복사합니다."
 
+#. YCguC
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:165
+msgctxt "loadtemplatedialog|extended_tip|categories"
+msgid "Lists the available template categories. Click a category to view its contents in the Templates list."
+msgstr "사용 가능한 템플릿 범주를 나열합니다 범주를 클릭하면 범주 내용이 템플릿 목록에 표시됩니다."
+
+#. hkGaT
+#: sfx2/uiconfig/ui/loadtemplatedialog.ui:230
+msgctxt "loadtemplatedialog|extended_tip|templates"
+msgid "Lists the available templates for the selected category."
+msgstr "선택한 범주의 사용 가능한 템플릿을 나열합니다."
+
 #. LAAM3
 #: sfx2/uiconfig/ui/loadtemplatedialog.ui:241
 msgctxt "loadtemplatedialog|label2|tooltip_text"

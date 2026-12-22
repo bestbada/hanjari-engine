@@ -1916,6 +1916,16 @@ msgctxt ""
 msgid "Through White"
 msgstr "흰색을 거쳐"
 
+#. 5vAPZ
+#: GenericCategories.xcu
+msgctxt ""
+"GenericCategories.xcu\n"
+"..GenericCategories.Commands.Categories.11\n"
+"Name\n"
+"value.text"
+msgid "Templates"
+msgstr "템플릿"
+
 #. 3NBsY
 #: GenericCategories.xcu
 msgctxt ""
@@ -3006,6 +3016,26 @@ msgctxt ""
 msgid "Gr~id and Helplines"
 msgstr "격자와 안내선(~I)"
 
+#. VdbFs
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:NewDoc\n"
+"Label\n"
+"value.text"
+msgid "Templates"
+msgstr "템플릿"
+
+#. Z5UDc
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:NewDoc\n"
+"ContextLabel\n"
+"value.text"
+msgid "Manage Templates"
+msgstr "템플릿 관리"
+
 #. spfFL
 #: GenericCommands.xcu
 msgctxt ""
@@ -3165,6 +3195,16 @@ msgctxt ""
 "value.text"
 msgid "Move selected paragraphs down one paragraph"
 msgstr "선택한 단락을 한 단락 아래로 이동"
+
+#. KQLPA
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:SaveAsTemplate\n"
+"Label\n"
+"value.text"
+msgid "Save as Template..."
+msgstr "템플릿으로 저장..."
 
 #. VLS4s
 #: GenericCommands.xcu
@@ -4585,6 +4625,26 @@ msgctxt ""
 "value.text"
 msgid "Basic Macro Organizer..."
 msgstr "Basic 매크로 구성..."
+
+#. kJNVF
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:TemplateManager\n"
+"Label\n"
+"value.text"
+msgid "Templates"
+msgstr "템플릿"
+
+#. TAgSe
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:TemplateMenu\n"
+"Label\n"
+"value.text"
+msgid "Te~mplates"
+msgstr "템플릿(~M)"
 
 #. yFDPL
 #: GenericCommands.xcu

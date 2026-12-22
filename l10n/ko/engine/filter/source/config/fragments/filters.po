@@ -16,6 +16,106 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1552632675.000000\n"
 
+#. e9XuE
+#: MS_Excel_4_0_Vorlage_Template.xcu
+msgctxt ""
+"MS_Excel_4_0_Vorlage_Template.xcu\n"
+"MS Excel 4.0 Vorlage/Template\n"
+"UIName\n"
+"value.text"
+msgid "Microsoft Excel 4.0 Template"
+msgstr "Microsoft Excel 4.0 템플릿"
+
+#. jrJsh
+#: MS_Excel_5_0_95_Vorlage_Template.xcu
+msgctxt ""
+"MS_Excel_5_0_95_Vorlage_Template.xcu\n"
+"MS Excel 5.0/95 Vorlage/Template\n"
+"UIName\n"
+"value.text"
+msgid "Microsoft Excel 5.0 Template"
+msgstr "Microsoft Excel 5.0 템플릿"
+
+#. kFEki
+#: MS_Excel_95_Vorlage_Template.xcu
+msgctxt ""
+"MS_Excel_95_Vorlage_Template.xcu\n"
+"MS Excel 95 Vorlage/Template\n"
+"UIName\n"
+"value.text"
+msgid "Microsoft Excel 95 Template"
+msgstr "Microsoft Excel 95 템플릿"
+
+#. j6CcH
+#: MS_Excel_97_Vorlage_Template.xcu
+msgctxt ""
+"MS_Excel_97_Vorlage_Template.xcu\n"
+"MS Excel 97 Vorlage/Template\n"
+"UIName\n"
+"value.text"
+msgid "Excel 97–2003 Template"
+msgstr "Excel 97–2003 템플릿"
+
+#. w6jpN
+#: MS_PowerPoint_97_Vorlage.xcu
+msgctxt ""
+"MS_PowerPoint_97_Vorlage.xcu\n"
+"MS PowerPoint 97 Vorlage\n"
+"UIName\n"
+"value.text"
+msgid "PowerPoint 97–2003 Template"
+msgstr "PowerPoint 97–2003 템플릿"
+
+#. GXZZf
+#: MS_Word_2007_XML_Template.xcu
+msgctxt ""
+"MS_Word_2007_XML_Template.xcu\n"
+"MS Word 2007 XML Template\n"
+"UIName\n"
+"value.text"
+msgid "Word 2007 Template"
+msgstr "워드 2007 템플릿"
+
+#. FLJEr
+#: MS_Word_95_Vorlage.xcu
+msgctxt ""
+"MS_Word_95_Vorlage.xcu\n"
+"MS Word 95 Vorlage\n"
+"UIName\n"
+"value.text"
+msgid "Microsoft Word 95 Template"
+msgstr "마이크로소프트 워드 95 템플릿"
+
+#. 5dqtn
+#: MS_Word_97_Vorlage.xcu
+msgctxt ""
+"MS_Word_97_Vorlage.xcu\n"
+"MS Word 97 Vorlage\n"
+"UIName\n"
+"value.text"
+msgid "Word 97–2003 Template"
+msgstr "워드 97–2003 템플릿"
+
+#. YmifQ
+#: OOXML_Text_Template.xcu
+msgctxt ""
+"OOXML_Text_Template.xcu\n"
+"Office Open XML Text Template\n"
+"UIName\n"
+"value.text"
+msgid "Word 2010–365 Template"
+msgstr "워드 2010–365 템플릿"
+
+#. VZmGZ
+#: calc8_template.xcu
+msgctxt ""
+"calc8_template.xcu\n"
+"calc8_template\n"
+"UIName\n"
+"value.text"
+msgid "ODF Spreadsheet Template"
+msgstr "ODF 스프레드시트 템플릿"
+
 #. Cfr4v
 #: calc_MS_Excel_2007_VBA_XML.xcu
 msgctxt ""
@@ -65,3 +165,123 @@ msgctxt ""
 "value.text"
 msgid "Excel 2010–365 Template"
 msgstr "Excel 2010–365 템플릿"
+
+#. QuUM5
+#: calc_StarOffice_XML_Calc_Template.xcu
+msgctxt ""
+"calc_StarOffice_XML_Calc_Template.xcu\n"
+"calc_StarOffice_XML_Calc_Template\n"
+"UIName\n"
+"value.text"
+msgid "OpenOffice.org 1.0 Spreadsheet Template"
+msgstr "OpenOffice.org 1.0 스프레드시트 템플릿"
+
+#. JzyXZ
+#: draw8_template.xcu
+msgctxt ""
+"draw8_template.xcu\n"
+"draw8_template\n"
+"UIName\n"
+"value.text"
+msgid "ODF Drawing Template"
+msgstr "ODF 그리기 템플릿"
+
+#. XqdTg
+#: draw_StarOffice_XML_Draw_Template.xcu
+msgctxt ""
+"draw_StarOffice_XML_Draw_Template.xcu\n"
+"draw_StarOffice_XML_Draw_Template\n"
+"UIName\n"
+"value.text"
+msgid "OpenOffice.org 1.0 Drawing Template"
+msgstr "OpenOffice.org 1.0 그리기 템플릿"
+
+#. yYDVB
+#: impress8_template.xcu
+msgctxt ""
+"impress8_template.xcu\n"
+"impress8_template\n"
+"UIName\n"
+"value.text"
+msgid "ODF Presentation Template"
+msgstr "ODF 프레젠테이션 템플릿"
+
+#. uGCji
+#: impress_MS_PowerPoint_2007_XML_Template.xcu
+msgctxt ""
+"impress_MS_PowerPoint_2007_XML_Template.xcu\n"
+"Impress MS PowerPoint 2007 XML Template\n"
+"UIName\n"
+"value.text"
+msgid "PowerPoint 2007–365 Template"
+msgstr "파워포인트 2007–365 템플릿"
+
+#. vcvUA
+#: impress_OOXML_Template.xcu
+msgctxt ""
+"impress_OOXML_Template.xcu\n"
+"Impress Office Open XML Template\n"
+"UIName\n"
+"value.text"
+msgid "Office Open XML Presentation Template"
+msgstr "Office Open XML 프레젠테이션 템플릿"
+
+#. oviUa
+#: impress_StarOffice_XML_Impress_Template.xcu
+msgctxt ""
+"impress_StarOffice_XML_Impress_Template.xcu\n"
+"impress_StarOffice_XML_Impress_Template\n"
+"UIName\n"
+"value.text"
+msgid "OpenOffice.org 1.0 Presentation Template"
+msgstr "OpenOffice.org 1.0 프레젠테이션 템플릿"
+
+#. uEnC4
+#: writer8_template.xcu
+msgctxt ""
+"writer8_template.xcu\n"
+"writer8_template\n"
+"UIName\n"
+"value.text"
+msgid "ODF Text Document Template"
+msgstr "ODF 텍스트 템플릿"
+
+#. xxieP
+#: writer_StarOffice_XML_Writer_Template.xcu
+msgctxt ""
+"writer_StarOffice_XML_Writer_Template.xcu\n"
+"writer_StarOffice_XML_Writer_Template\n"
+"UIName\n"
+"value.text"
+msgid "OpenOffice.org 1.0 Text Document Template"
+msgstr "OpenOffice.org 1.0 텍스트 문서 템플릿"
+
+#. kp5x8
+#: writer_web_StarOffice_XML_Writer_Web_Template.xcu
+msgctxt ""
+"writer_web_StarOffice_XML_Writer_Web_Template.xcu\n"
+"writer_web_StarOffice_XML_Writer_Web_Template\n"
+"UIName\n"
+"value.text"
+msgid "OpenOffice.org 1.0 HTML Template"
+msgstr "OpenOffice.org 1.0 HTML 템플릿"
+
+#. UqpiB
+#: writerglobal8_template.xcu
+msgctxt ""
+"writerglobal8_template.xcu\n"
+"writerglobal8_template\n"
+"UIName\n"
+"value.text"
+msgid "ODF Master Document Template"
+msgstr "ODF 마스터 문서 템플릿"
+
+#. C2WrF
+#: writerweb8_writer_template.xcu
+msgctxt ""
+"writerweb8_writer_template.xcu\n"
+"writerweb8_writer_template\n"
+"UIName\n"
+"value.text"
+msgid "HTML Document Template"
+msgstr "HTML 문서 템플릿"

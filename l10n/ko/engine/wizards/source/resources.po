@@ -16,6 +16,15 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1561793222.000000\n"
 
+#. BGj7a
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"RID_COMMON_20\n"
+"property.text"
+msgid "Template created via <wizard_name> on <current_date>."
+msgstr "<current_date>에 <wizard_name>을(를) 통해 만든 템플릿"
+
 #. HhPzF
 #: resources_en_US.properties
 msgctxt ""
@@ -33,6 +42,15 @@ msgctxt ""
 "property.text"
 msgid "The following hidden control in the form '<REPORTFORM>' could not be read: '<CONTROLNAME>'."
 msgstr "다음의 '<REPORTFORM>' 양식 안에 숨겨진 컨트롤을 읽지 못했습니다.: '<CONTROLNAME>'"
+
+#. agw3x
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"RID_REPORT_72\n"
+"property.text"
+msgid "An error occurred in the wizard.<BR>The template '%PATH' could be erroneous.<BR>Either the required sections or tables do not exist or exist under the wrong name.<BR>See the Help for more detailed information.<BR>Please select another template."
+msgstr "마법사에서 오류가 발생했습니다.<BR>템플릿 '%PATH'이(가) 잘못되었을 수 있습니다.<BR>필요한 구역이나 표가 없거나 이름이 틀립니다.<BR>자세한 내용은 도움말을 참조하십시오.<BR>다른 템플릿을 선택하십시오."
 
 #. WzptL
 #: resources_en_US.properties
@@ -61,6 +79,15 @@ msgctxt ""
 msgid "Arrange the controls on your form"
 msgstr "양식에 컨트롤을 배치하십시오."
 
+#. G8T6x
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"CorrespondenceDialog_3\n"
+"property.text"
+msgid "Use of This Template"
+msgstr "이 템플릿 사용"
+
 #. gpGUV
 #: resources_en_US.properties
 msgctxt ""
@@ -69,3 +96,84 @@ msgctxt ""
 "property.text"
 msgid "The bookmark 'Recipient' is missing."
 msgstr "즐겨찾기'Recipient'가 없습니다."
+
+#. WM8Eu
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"AgendaDlgName\n"
+"property.text"
+msgid "Minutes Template"
+msgstr "프로토콜 템플릿"
+
+#. 8QmDc
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"MSTemplateCheckbox_1_\n"
+"property.text"
+msgid "Word templates"
+msgstr "Word 템플릿"
+
+#. AujXQ
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"MSTemplateCheckbox_2_\n"
+"property.text"
+msgid "Excel templates"
+msgstr "Excel 템플릿"
+
+#. hPB75
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"MSTemplateCheckbox_3_\n"
+"property.text"
+msgid "PowerPoint templates"
+msgstr "PowerPoint 템플릿"
+
+#. uAmbh
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"GroupnameDefault\n"
+"property.text"
+msgid "Imported_Templates"
+msgstr "가져오기_템플릿"
+
+#. tbXgc
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"ProgressMoreTemplates\n"
+"property.text"
+msgid "Templates"
+msgstr "템플릿"
+
+#. AEPyE
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"SumMSTextTemplates\n"
+"property.text"
+msgid "All Word templates contained in the following directory will be imported:"
+msgstr "다음 디렉터리에 있는 모든 Word 템플릿을 가져옵니다:"
+
+#. G2vMa
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"SumMSTableTemplates\n"
+"property.text"
+msgid "All Excel templates contained in the following directory will be imported:"
+msgstr "다음 디렉터리에 있는 모든 Excel 템플릿을 가져옵니다:"
+
+#. AEEwA
+#: resources_en_US.properties
+msgctxt ""
+"resources_en_US.properties\n"
+"SumMSDrawTemplates\n"
+"property.text"
+msgid "All PowerPoint templates contained in the following directory will be imported:"
+msgstr "다음 디렉터리에 있는 모든 PowerPoint 템플릿을 가져옵니다:"

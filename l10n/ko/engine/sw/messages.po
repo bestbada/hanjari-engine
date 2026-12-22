@@ -3978,6 +3978,12 @@ msgctxt "STR_TOKEN_HELP_AUTHORITY"
 msgid "Citation: "
 msgstr "인용: "
 
+#. 3QFYB
+#: sw/inc/strings.hrc:1402
+msgctxt "STR_FRMUI_COLL_HEADER"
+msgid " (Template: "
+msgstr " (템플릿: "
+
 #. GBVqD
 #: sw/inc/strings.hrc:1415
 msgctxt "STR_HYP_OK"
@@ -4744,6 +4750,12 @@ msgstr "글꼴, 음영, 테두리를 포함한 서식을 현재 표에 자동으
 msgctxt "autotext|extended_tip|newtext"
 msgid "Creates a new AutoText entry only from the text in the selection that you made in the current document. Graphics, tables and other objects are not included. You must first enter a name before you see this command."
 msgstr "현재 문서에서 선택한 영역의 텍스트만으로 새 상용구 항목을 만듭니다. 그래픽, 표 및 기타 개체는 포함되지 않습니다. 이 명령이 표시되게 하려면 먼저 이름을 입력해야 합니다."
+
+#. 9KgvM
+#: sw/uiconfig/swriter/ui/autotext.ui:141
+msgctxt "autotext|extended_tip|import"
+msgid "Opens a dialog where you can select the 97/2000/XP Word document or template, containing the AutoText entries that you want to import."
+msgstr "가져오려는 상용구 항목이 포함된 마이크로소프트 워드 97/2000/XP 문서나 템플릿을 선택할 수 있는 대화 상자 열기."
 
 #. gxCjR
 #: sw/uiconfig/swriter/ui/autotext.ui:542
@@ -7499,6 +7511,12 @@ msgctxt "insertdbcolumnsdialog|extended_tip|autoformat"
 msgid "Opens the AutoFormat dialog, in which you can select format styles that are immediately applied when inserting the table."
 msgstr "표를 삽입할 때 즉시 적용되는 서식 스타일을 선택할 수 있는 자동 서식 대화 상자를 엽니다."
 
+#. mTErr
+#: sw/uiconfig/swriter/ui/insertdbcolumnsdialog.ui:742
+msgctxt "insertdbcolumnsdialog|extended_tip|parastyle"
+msgid "This is where you can select other Paragraph Styles to apply to the paragraph you want to insert into the document."
+msgstr "필요하면 여기서 다른 단락 스타일을 선택하여 삽입되는 단락에 적용할 수 있습니다."
+
 #. PLsmF
 #: sw/uiconfig/swriter/ui/insertfootnote.ui:52
 msgctxt "insertfootnote|prev"
@@ -7798,6 +7816,12 @@ msgstr "데이터 레코드마다 문서를 하나씩 만듭니다."
 msgctxt "mailmerge|extended_tip|generate"
 msgid "Generate each file name from data contained in a database."
 msgstr "데이터베이스에 있는 데이터로 각 파일 이름을 생성합니다."
+
+#. Ew2Bo
+#: sw/uiconfig/swriter/ui/mailmergedialog.ui:108
+msgctxt "mailmergedialog|template"
+msgid "From a _template"
+msgstr "템플릿으로부터(_T)"
 
 #. kGwFD
 #: sw/uiconfig/swriter/ui/managechangessidebar.ui:65
@@ -8212,6 +8236,18 @@ msgstr "다음 주소 블록 미리 보기"
 msgctxt "mmsalutationpage|extended_tip|MMSalutationPage"
 msgid "Specify the properties for the salutation."
 msgstr "인사말의 속성을 지정합니다."
+
+#. GieL3
+#: sw/uiconfig/swriter/ui/mmselectpage.ui:90
+msgctxt "mmselectpage|template"
+msgid "Start from a t_emplate"
+msgstr "템플릿에서 시작(_E)"
+
+#. BxBQF
+#: sw/uiconfig/swriter/ui/mmselectpage.ui:100
+msgctxt "mmselectpage|extended_tip|template"
+msgid "Select the template that you want to create your mail merge document with."
+msgstr "편지 병합 문서를 만드는 데 사용할 템플릿을 선택합니다."
 
 #. i7inE
 #: sw/uiconfig/swriter/ui/mmselectpage.ui:156
@@ -11042,6 +11078,12 @@ msgstr "휴대 전화 번호를 입력합니다"
 msgctxt "privateuserpage|privateuserpage-atkobject"
 msgid "Private data"
 msgstr "개인 데이터"
+
+#. HUwVH
+#: sw/uiconfig/swriter/ui/querydefaultcompatdialog.ui:15
+msgctxt "querydefaultcompatdialog|QueryDefaultCompatDialog"
+msgid "This will affect all new documents based on the default template."
+msgstr "이것은 기본 템플릿을 사용하는 새 문서에 영향을 미칩니다."
 
 #. mZvzh
 #: sw/uiconfig/swriter/ui/readonlymenu.ui:156
