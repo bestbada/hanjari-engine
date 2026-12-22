@@ -11912,3 +11912,15 @@ msgstr "%PRODUCTNAME 프레젠테이션"
 msgctxt "SID_SD_GRAPHIC_OPTIONS_RES"
 msgid "%PRODUCTNAME Draw"
 msgstr "%PRODUCTNAME 그리기"
+
+#. 5FGfv
+#: cui/uiconfig/ui/colorpickerdialog.ui:334
+msgctxt "colorpickerdialog|blueRadiobutton"
+msgid "_Blue:"
+msgstr "파란색(_B):"
+
+#. BRPVs
+#: cui/uiconfig/ui/numberingformatpage.ui:346
+msgctxt "numberingformatpage|negnumred"
+msgid "_Negative numbers red"
+msgstr "음수는 빨간색으로 표시(_N)"

@@ -7683,3 +7683,117 @@ msgstr "선택한 기준점을 삭제합니다."
 msgctxt "RID_STR_PROPTITLE_CHECKBOX"
 msgid "Check Box"
 msgstr "체크박스"
+
+#. GeKPD
+#: include/svx/strings.hrc:506
+msgctxt "SIP_SA_GRAFRED"
+msgid "Red"
+msgstr "빨간색"
+
+#. TmBML
+#: include/svx/strings.hrc:508
+msgctxt "SIP_SA_GRAFBLUE"
+msgid "Blue"
+msgstr "파란색"
+
+#. TGLmD
+#: include/svx/strings.hrc:583
+msgctxt "RID_SVXSTR_COLOR_YELLOW"
+msgid "Yellow"
+msgstr "노란색"
+
+#. juJeM
+#: include/svx/strings.hrc:587
+msgctxt "RID_SVXSTR_COLOR_RED"
+msgid "Red"
+msgstr "빨간색"
+
+#. qbcF9
+#: include/svx/strings.hrc:591
+msgctxt "RID_SVXSTR_COLOR_BLUE"
+msgid "Blue"
+msgstr "파란색"
+
+#. jVxFC
+#: include/svx/strings.hrc:682
+msgctxt "RID_SVXSTR_TBLAFMT_BLUE"
+msgid "Blue"
+msgstr "파란색"
+
+#. gdfFF
+#: include/svx/strings.hrc:692
+msgctxt "RID_SVXSTR_TBLAFMT_RED"
+msgid "Red"
+msgstr "빨간색"
+
+#. sZbit
+#: include/svx/strings.hrc:694
+msgctxt "RID_SVXSTR_TBLAFMT_YELLOW"
+msgid "Yellow"
+msgstr "노란색"
+
+#. mZwMD
+#: include/svx/strings.hrc:715
+msgctxt "RID_SVXSTR_GRDT1"
+msgid "Linear blue/white"
+msgstr "선형 파란색/흰색"
+
+#. cLHvA
+#: include/svx/strings.hrc:717
+msgctxt "RID_SVXSTR_GRDT3"
+msgid "Linear yellow/brown"
+msgstr "선형 노란색/갈색"
+
+#. uiTTS
+#: include/svx/strings.hrc:719
+msgctxt "RID_SVXSTR_GRDT5"
+msgid "Radial red/yellow"
+msgstr "방사형 빨간색/노란색"
+
+#. SsUvr
+#: include/svx/strings.hrc:720
+msgctxt "RID_SVXSTR_GRDT6"
+msgid "Rectangular red/white"
+msgstr "직사각형 빨간색/흰색"
+
+#. CKwQP
+#: include/svx/strings.hrc:721
+msgctxt "RID_SVXSTR_GRDT7"
+msgid "Square yellow/white"
+msgstr "정사각형 노란색/흰색"
+
+#. hi3tb
+#: include/svx/strings.hrc:722
+msgctxt "RID_SVXSTR_GRDT8"
+msgid "Ellipsoid blue gray/light blue"
+msgstr "타원형 회청색/밝은 파란색"
+
+#. b6AwV
+#: include/svx/strings.hrc:723
+msgctxt "RID_SVXSTR_GRDT9"
+msgid "Axial light red/white"
+msgstr "축 밝은 빨간색/흰색"
+
+#. fw5hA
+#: include/svx/strings.hrc:1441
+msgctxt "RID_SVXSTR_UNDO_GRAFRED"
+msgid "Red"
+msgstr "빨간색"
+
+#. BhvBe
+#: include/svx/strings.hrc:1443
+msgctxt "RID_SVXSTR_UNDO_GRAFBLUE"
+msgid "Blue"
+msgstr "파란색"
+
+#. EP8P3
+#: svx/uiconfig/ui/findreplacedialog.ui:201
+msgctxt "findreplacedialog|searchformatted"
+msgid "For_matted display"
+msgstr "표시된 형식으로 찾기(_M)"
+
+#. Q6fG8
+#: svx/uiconfig/ui/findreplacedialog.ui:1225
+msgctxt "findreplacedialog|label3"
+msgid "Other _options"
+msgstr "다른 옵션(_O)"

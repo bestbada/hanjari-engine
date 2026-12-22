@@ -15057,3 +15057,23 @@ msgctxt ""
 "value.text"
 msgid "Replace with Check Box"
 msgstr "체크박스로 바꾸기"
+
+#. cG9KB
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:GrafRed\n"
+"Label\n"
+"value.text"
+msgid "Red"
+msgstr "빨간색"
+
+#. BY3gD
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:GrafBlue\n"
+"Label\n"
+"value.text"
+msgid "Blue"
+msgstr "파란색"

@@ -15038,3 +15038,15 @@ msgstr "%PRODUCTNAME 이미지"
 msgctxt "mailmerge|swriter"
 msgid "%PRODUCTNAME Writer"
 msgstr "%PRODUCTNAME 문서"
+
+#. sNxPE
+#: sw/inc/strings.hrc:1210
+msgctxt "STR_CHANNELR"
+msgid "Red: "
+msgstr "빨간색: "
+
+#. qQsPp
+#: sw/inc/strings.hrc:1212
+msgctxt "STR_CHANNELB"
+msgid "Blue: "
+msgstr "파란색: "

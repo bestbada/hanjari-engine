@@ -19875,7 +19875,7 @@ msgstr "RGBA 색을 나타내는 구현 정의 값을 반환합니다."
 
 msgctxt "ocCOLOR"
 msgid "Red"
-msgstr "적색"
+msgstr "빨간색"
 
 msgctxt "ocCOLOR"
 msgid "Value of red"
@@ -19891,7 +19891,7 @@ msgstr "녹색 값"
 
 msgctxt "ocCOLOR"
 msgid "Blue"
-msgstr "청색"
+msgstr "파란색"
 
 msgctxt "ocCOLOR"
 msgid "Value of blue"
@@ -22251,3 +22251,21 @@ msgstr "현재의 수식 구분자 설정이 로케일과 충돌하기 때문에
 msgctxt "STR_MSSG_DOSUBTOTALS_0"
 msgid "%PRODUCTNAME Calc"
 msgstr "%PRODUCTNAME 스프레드시트"
+
+#. gdGoc
+#: sc/inc/scfuncs.hrc:4060
+msgctxt "SC_OPCODE_COLOR"
+msgid "Red"
+msgstr "빨간색"
+
+#. G6oQC
+#: sc/inc/scfuncs.hrc:4064
+msgctxt "SC_OPCODE_COLOR"
+msgid "Blue"
+msgstr "파란색"
+
+#. jkDKD
+#: sc/uiconfig/scalc/ui/sidebarnumberformat.ui:232
+msgctxt "sidebarnumberformat|negativenumbersred"
+msgid "_Negative numbers in red"
+msgstr "음수는 빨간색으로 표시(_N)"

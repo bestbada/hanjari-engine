@@ -1682,3 +1682,9 @@ msgstr "초기화(_R)"
 msgctxt "restartdialog|reason_extension_install"
 msgid "For the extension to work properly, %PRODUCTNAME must be restarted."
 msgstr "확장 기능이 제대로 작동하려면, %PRODUCTNAME를 다시 시작해야 합니다."
+
+#. hBbuZ
+#: include/svtools/strings.hrc:180
+msgctxt "STR_SVT_FONTMAP_NOTAVAILABLE"
+msgid "This font has not been installed. The closest available font will be used."
+msgstr "이 글꼴이 설치되어 있지 않아 가장 비슷한 글꼴을 사용합니다."
