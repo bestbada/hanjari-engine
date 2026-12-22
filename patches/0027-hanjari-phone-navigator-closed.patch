@@ -1,0 +1,13 @@
+--- a/browser/src/control/Control.UIManager.ts
++++ b/browser/src/control/Control.UIManager.ts
+@@ -1421,7 +1421,9 @@
+ 	 * so there the panel is open unless the user turned it off.
+ 	 */
+ 	isNavigatorPreferred(): boolean {
+-		return this.getBooleanDocTypePref('ShowNavigator', this.map.isPresentationOrDrawing());
++		// 한자리: 폰에서는 탐색 창이 화면 절반을 넘게 가려 처음에는 닫아 둔다. 사용자가 열면 그 선택을 따른다
++		const isPhone = document.documentElement.classList.contains('hanjari-phone');
++		return this.getBooleanDocTypePref('ShowNavigator', !isPhone && this.map.isPresentationOrDrawing());
+ 	}
+ 
+ 	/**
