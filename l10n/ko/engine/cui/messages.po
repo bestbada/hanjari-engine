@@ -5378,6 +5378,12 @@ msgctxt "galleryfilespage|image-atkobject"
 msgid "Preview"
 msgstr "미리 보기"
 
+#. iqzdT
+#: cui/uiconfig/ui/galleryfilespage.ui:215
+msgctxt "galleryfilespage|extended_tip|findfiles"
+msgid "Locate the directory containing the files that you want to add, and then click OK."
+msgstr "추가할 파일이 있는 디렉터리를 찾은 다음 확인을 클릭합니다."
+
 #. WuFU3
 #. %1 will be replaced by a gallery theme name
 #: cui/uiconfig/ui/gallerythemedialog.ui:8

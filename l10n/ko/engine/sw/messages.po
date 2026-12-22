@@ -4815,13 +4815,13 @@ msgstr "상용구 범주를 추가하거나 이름을 바꾸거나 삭제합니�
 #: sw/uiconfig/swriter/ui/autotext.ui:224
 msgctxt "autotext|extended_tip|path"
 msgid "Opens the Edit Paths dialog, where you can select the directory to store AutoText."
-msgstr "경로 편집 대화 상자를 엽니다. 여기서는 상용구를 저장할 디렉토리를 선택할 수 있습니다."
+msgstr "경로 편집 대화 상자를 엽니다. 여기서는 상용구를 저장할 디렉터리를 선택할 수 있습니다."
 
 #. UXSeo
 #: sw/uiconfig/swriter/ui/autotext.ui:320
 msgctxt "autotext|extended_tip|relfile"
 msgid "Links to AutoText directories on your computer are relative."
-msgstr "컴퓨터의 상용구 디렉토리에 대한 링크는 컴퓨터에 따라 다를 수 있습니다."
+msgstr "컴퓨터의 상용구 디렉터리에 대한 링크는 컴퓨터에 따라 다를 수 있습니다."
 
 #. ZrcM8
 #: sw/uiconfig/swriter/ui/autotext.ui:436
@@ -5967,7 +5967,7 @@ msgstr "선택한 상용구 범주의 이름을 표시합니다. 범주의 이�
 #: sw/uiconfig/swriter/ui/editcategories.ui:203
 msgctxt "editcategories|extended_tip|pathlb"
 msgid "Displays the current path to the directory where the selected AutoText category files are stored. If you are creating an AutoText category, select where you want to store the category files."
-msgstr "선택한 상용구 범주 파일이 저장되어 있는 디렉토리에 대한 현재 경로를 표시합니다. 상용구 범주를 만드는 경우 범주 파일을 저장할 위치를 선택합니다."
+msgstr "선택한 상용구 범주 파일이 저장되어 있는 디렉터리에 대한 현재 경로를 표시합니다. 상용구 범주를 만드는 경우 범주 파일을 저장할 위치를 선택합니다."
 
 #. saGoB
 #: sw/uiconfig/swriter/ui/editcategories.ui:305

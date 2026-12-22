@@ -806,6 +806,26 @@ msgctxt ""
 msgid "~Number"
 msgstr "숫자(~N)"
 
+#. 4DJpG
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:PasteTextImportDialog\n"
+"Label\n"
+"value.text"
+msgid "Use Text Import Dialog"
+msgstr "텍스트 가져오기 대화 상자 사용"
+
+#. yombs
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:PasteTextImportDialog\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Use text import dialog"
+msgstr "텍스트 가져오기 대화 상자 사용"
+
 #. E8VxX
 #: CalcCommands.xcu
 msgctxt ""
@@ -2545,6 +2565,16 @@ msgctxt ""
 "value.text"
 msgid "Match Diacritics"
 msgstr "분음 부호 일치"
+
+#. K4avN
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:SearchLabel\n"
+"Label\n"
+"value.text"
+msgid "Search results message"
+msgstr "검색 결과 메시지"
 
 #. FRnb6
 #: GenericCommands.xcu

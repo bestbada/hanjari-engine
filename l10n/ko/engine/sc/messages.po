@@ -8023,6 +8023,12 @@ msgctxt "randomnumbergenerator|extended_tip|RandomNumberGeneratorDialog"
 msgid "Populate a cell range with automatically generated pseudo random numbers with the selected distribution function and its parameters."
 msgstr "선택한 분포 함수와 매개 변수에 따라 자동 생성한 의사 난수로 셀 범위를 채웁니다."
 
+#. kbBoD
+#: sc/uiconfig/scalc/ui/recalcquerydialog.ui:30
+msgctxt "recalcquerydialog|ask"
+msgid "Always perform this without prompt in the future."
+msgstr "앞으로는 이 메시지를 표시하지 않고 수행"
+
 #. NuoZN
 #: sc/uiconfig/scalc/ui/regressiondialog.ui:102
 msgctxt "regressiondialog|variable1-range-label"
