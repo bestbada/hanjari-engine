@@ -10362,7 +10362,7 @@ msgstr "더 보기"
 #: cui/uiconfig/ui/similaritysearchdialog.ui:127
 msgctxt "similaritysearchdialog|extended_tip|otherfld"
 msgid "Enter the number of characters in the search term that can be exchanged."
-msgstr "검색어에서 서로 바뀔 수 있는 문자 수를 입력합니다."
+msgstr "검색어에서 다른 문자로 바뀔 수 있는 문자 수를 입력합니다."
 
 #. TBNnx
 #: cui/uiconfig/ui/similaritysearchdialog.ui:234
@@ -11924,3 +11924,345 @@ msgstr "파란색(_B):"
 msgctxt "numberingformatpage|negnumred"
 msgid "_Negative numbers red"
 msgstr "음수는 빨간색으로 표시(_N)"
+
+#. F2oLa
+#: cui/uiconfig/ui/accelconfigpage.ui:223
+msgctxt "accelconfigpage|extended_tip|change"
+msgid "Assigns the key combination selected in the Shortcut keys list to the command selected in the Function list."
+msgstr "바로 가기 키 목록에서 선택한 키 조합을 기능 목록에서 선택한 명령에 지정합니다."
+
+#. yANEF
+#: cui/uiconfig/ui/accelconfigpage.ui:261
+msgctxt "accelconfigpage|extended_tip|load"
+msgid "Replaces the shortcut key configuration with one that was previously saved."
+msgstr "바로 가기 키 구성을 이전에 저장한 구성으로 바꿉니다."
+
+#. e9TFA
+#: cui/uiconfig/ui/accelconfigpage.ui:281
+msgctxt "accelconfigpage|extended_tip|save"
+msgid "Saves the current shortcut key configuration, so that you can load it later."
+msgstr "나중에 로드할 수 있도록 현재 바로 가기 키 구성을 저장합니다."
+
+#. 8DnFJ
+#: cui/uiconfig/ui/accelconfigpage.ui:452
+msgctxt "accelconfigpage|extended_tip|category"
+msgid "Lists the available function categories. To assign shortcuts to Styles, open the \"Styles\" category."
+msgstr "사용 가능한 기능 범주를 나열합니다. 스타일에 바로 가기 키를 지정하려면 \"스타일\" 범주를 엽니다."
+
+#. PzCaG
+#: cui/uiconfig/ui/accelconfigpage.ui:545
+msgctxt "accelconfigpage|extended_tip|keys"
+msgid "Displays the shortcut keys that are assigned to the selected function."
+msgstr "선택한 기능에 지정된 바로 가기 키를 표시합니다."
+
+#. 784tz
+#: cui/uiconfig/ui/acorreplacepage.ui:240
+msgctxt "acorreplacepage|extended_tip|textonly"
+msgid "Saves the entry in the With box without formatting. When the replacement is made, the text uses the same format as the document text."
+msgstr "바꿀 내용 상자의 항목을 서식 없이 저장합니다. 바꾸기를 수행할 때 문서 텍스트와 같은 서식이 텍스트에 적용됩니다."
+
+#. 9D3Vt
+#: cui/uiconfig/ui/applylocalizedpage.ui:139
+msgctxt "applylocalizedpage|extended_tip|list"
+msgid "Select to apply the replacements while you type [T], or when you modify existing text [M]."
+msgstr "입력하는 동안[T] 또는 기존 텍스트를 수정할 때[M] 바꾸기를 적용하려면 선택합니다."
+
+#. KM3Dj
+#: cui/uiconfig/ui/applylocalizedpage.ui:200
+msgctxt "applylocalizedpage|extended_tip|checklist"
+msgid "Select to apply the replacements while you type [T], or when you modify existing text [M]."
+msgstr "입력하는 동안[T] 또는 기존 텍스트를 수정할 때[M] 바꾸기를 적용하려면 선택합니다."
+
+#. VmG2i
+#: cui/uiconfig/ui/calloutpage.ui:45
+msgctxt "calloutpage|extended_tip|valueset"
+msgid "Click the Callout style that you want to apply to the selected callout."
+msgstr "선택한 설명선에 적용할 설명선 스타일을 클릭합니다."
+
+#. StuZd
+#: cui/uiconfig/ui/calloutpage.ui:99
+msgctxt "calloutpage|extended_tip|extension"
+msgid "Select where you want to extend the callout line from, in relation to the callout box."
+msgstr "설명선 상자를 기준으로 설명선이 뻗어 나올 위치를 선택합니다."
+
+#. CGjKD
+#: cui/uiconfig/ui/calloutpage.ui:131
+msgctxt "calloutpage|extended_tip|length"
+msgid "Enter the length of the callout line segment that extends from the callout box to the inflection point of the line."
+msgstr "설명선 상자에서 선이 꺾이는 지점까지의 길이를 입력합니다."
+
+#. QEDdo
+#: cui/uiconfig/ui/calloutpage.ui:170
+msgctxt "calloutpage|extended_tip|optimal"
+msgid "Click here to display a single-angled line in an optimal way."
+msgstr "한 번 꺾인 선을 최적으로 표시하려면 여기를 클릭하십시오."
+
+#. ZgPFC
+#: cui/uiconfig/ui/calloutpage.ui:228
+msgctxt "calloutpage|extended_tip|position"
+msgid "Select where you want to extend the callout line from, in relation to the callout box."
+msgstr "설명선 상자를 기준으로 설명선이 뻗어 나올 위치를 선택합니다."
+
+#. rj7LU
+#: cui/uiconfig/ui/calloutpage.ui:248
+msgctxt "calloutpage|extended_tip|by"
+msgid "Select where you want to extend the callout line from, in relation to the callout box."
+msgstr "설명선 상자를 기준으로 설명선이 뻗어 나올 위치를 선택합니다."
+
+#. 9SDGt
+#: cui/uiconfig/ui/calloutpage.ui:294
+msgctxt "calloutpage|extended_tip|spacing"
+msgid "Enter the amount of space that you want to leave between the end of the callout line, and the callout box."
+msgstr "설명선 끝과 설명선 상자 사이의 간격을 입력합니다."
+
+#. mvLuE
+#: cui/uiconfig/ui/calloutpage.ui:333
+msgctxt "calloutpage|extended_tip|CalloutPage"
+msgid "Click the Callout style that you want to apply to the selected callout."
+msgstr "선택한 설명선에 적용할 설명선 스타일을 클릭합니다."
+
+#. zCCrx
+#: cui/uiconfig/ui/charnamepage.ui:151
+msgctxt "charnamepage|extended_tip|westlanglb-cjk"
+msgid "Sets the language that the spellchecker uses for the selected text or the text that you type. Available language modules have a check mark in front of them."
+msgstr "선택한 텍스트나 입력하는 텍스트에 대해 맞춤법 검사에서 사용할 언어를 설정합니다. 사용 가능한 언어 모듈 앞에는 확인 표시가 있습니다."
+
+#. KLJQT
+#: cui/uiconfig/ui/charnamepage.ui:576
+msgctxt "charnamepage|extended_tip|eastlanglb"
+msgid "Sets the language that the spellchecker uses for the selected text or the text that you type. Available language modules have a check mark in front of them."
+msgstr "선택한 텍스트나 입력하는 텍스트에 대해 맞춤법 검사에서 사용할 언어를 설정합니다. 사용 가능한 언어 모듈 앞에는 확인 표시가 있습니다."
+
+#. zCKxL
+#: cui/uiconfig/ui/charnamepage.ui:772
+msgctxt "charnamepage|extended_tip|ctllanglb"
+msgid "Sets the language that the spellchecker uses for the selected text or the text that you type. Available language modules have a check mark in front of them."
+msgstr "선택한 텍스트나 입력하는 텍스트에 대해 맞춤법 검사에서 사용할 언어를 설정합니다. 사용 가능한 언어 모듈 앞에는 확인 표시가 있습니다."
+
+#. G63AW
+#: cui/uiconfig/ui/connectortabpage.ui:82
+msgctxt "connectortabpage|extended_tip|LB_TYPE"
+msgid "Lists the types of connectors that are available."
+msgstr "사용할 수 있는 연결선 유형을 나열합니다."
+
+#. vUAiW
+#: cui/uiconfig/ui/connectortabpage.ui:166
+msgctxt "connectortabpage|extended_tip|MTR_FLD_LINE_1"
+msgid "Enter a skew value for Line 1."
+msgstr "선 1의 기울기 값을 입력합니다."
+
+#. SGov7
+#: cui/uiconfig/ui/connectortabpage.ui:185
+msgctxt "connectortabpage|extended_tip|MTR_FLD_LINE_2"
+msgid "Enter a skew value for Line 2."
+msgstr "선 2의 기울기 값을 입력합니다."
+
+#. Cv7eg
+#: cui/uiconfig/ui/connectortabpage.ui:204
+msgctxt "connectortabpage|extended_tip|MTR_FLD_LINE_3"
+msgid "Enter a skew value for Line 3."
+msgstr "선 3의 기울기 값을 입력합니다."
+
+#. md9nD
+#: cui/uiconfig/ui/connectortabpage.ui:314
+msgctxt "connectortabpage|extended_tip|MTR_FLD_HORZ_1"
+msgid "Enter the amount of horizontal space you want at the beginning of the connector."
+msgstr "연결선의 처음 위치에 원하는 만큼의 가로 공백을 입력합니다."
+
+#. pUTnF
+#: cui/uiconfig/ui/connectortabpage.ui:333
+msgctxt "connectortabpage|extended_tip|MTR_FLD_HORZ_2"
+msgid "Enter the amount of horizontal space you want at the end of the connector."
+msgstr "연결선의 마지막 위치에 원하는 만큼의 가로 공백을 입력합니다."
+
+#. 23o9a
+#: cui/uiconfig/ui/connectortabpage.ui:352
+msgctxt "connectortabpage|extended_tip|MTR_FLD_VERT_1"
+msgid "Enter the amount of vertical space you want at the beginning of the connector."
+msgstr "연결선의 처음 위치에 원하는 만큼의 세로 공백을 입력합니다."
+
+#. 22Tvd
+#: cui/uiconfig/ui/connectortabpage.ui:371
+msgctxt "connectortabpage|extended_tip|MTR_FLD_VERT_2"
+msgid "Enter the amount of vertical space you want at the end of the connector."
+msgstr "연결선의 마지막 위치에 원하는 만큼의 세로 공백을 입력합니다."
+
+#. mF6Pw
+#: cui/uiconfig/ui/cuiimapdlg.ui:324
+msgctxt "cuiimapdlg|extended_tip|descTV"
+msgid "Enter a description for the hotspot."
+msgstr "핫스폿의 설명을 입력하십시오."
+
+#. DovuA
+#: cui/uiconfig/ui/dimensionlinestabpage.ui:166
+msgctxt "dimensionlinestabpage|extended_tip|TSB_BELOW_REF_EDGE"
+msgid "Reverses the properties set in the Line area."
+msgstr "선 영역에 설정된 속성을 반대로 바꿉니다."
+
+#. y83im
+#: cui/uiconfig/ui/fmsearchdialog.ui:675
+msgctxt "fmsearchdialog|extended_tip|cbStartOver"
+msgid "Restarts the search. A forward search restarts with the first record. A backwards search restarts with the last record."
+msgstr "검색을 다시 시작합니다. 앞으로 검색할 때는 첫 번째 레코드부터, 뒤로 검색할 때는 마지막 레코드부터 다시 시작합니다."
+
+#. DvSCa
+#: cui/uiconfig/ui/numberingpositionpage.ui:239
+msgctxt "numberingpositionpage|extended_tip|atmf"
+msgid "If you select a tab stop to follow the numbering, you can enter a non-negative value as the tab stop position."
+msgstr "번호 매기기 다음에 탭 중지를 선택하면, 탭 중지 위치에 음수 값이 아닌 값을 입력할 수 있습니다."
+
+#. B4zEG
+#: cui/uiconfig/ui/hangulhanjaoptdialog.ui:284
+msgctxt "hangulhanjaoptdialog|extended_tip|ignorepost"
+msgid "Ignores positional characters at the end of Korean words when you search a dictionary."
+msgstr "사전을 검색할 때 한글 단어 끝의 조사를 무시합니다."
+
+#. FDCFK
+#: cui/uiconfig/ui/insertoleobject.ui:251
+msgctxt "insertoleobject|extended_tip|linktofile"
+msgid "Enable this checkbox to insert the OLE object as a link to the original file. If this checkbox is not enabled, the OLE object will be embedded into your document."
+msgstr "OLE 개체를 원본 파일에 대한 링크로 삽입하려면 이 확인란을 선택합니다. 선택하지 않으면 OLE 개체가 문서에 포함됩니다."
+
+#. Dzrz4
+#: cui/uiconfig/ui/movemenu.ui:130
+msgctxt "movemenu|extended_tip|menuname"
+msgid "Enter a name for the menu. To specify a letter in the name as an accelerator key, enter a tilde (~) before the letter."
+msgstr "메뉴 이름을 입력하십시오. 이름에 있는 글자를 바로 가기 키로 지정하려면 글자 앞에 틸드(~)를 입력합니다."
+
+#. W9NrD
+#: cui/uiconfig/ui/optctlpage.ui:148
+msgctxt "extended_tip|movementlogical"
+msgid "Pressing the Right Arrow key moves the text cursor toward the end of the current text. Pressing the Left Arrow key moves the text cursor toward the beginning of the current text."
+msgstr "오른쪽 화살표 키를 누르면 텍스트 커서가 현재 텍스트의 끝으로 이동합니다. 왼쪽 화살표 키를 누르면 텍스트 커서가 현재 텍스트의 처음으로 이동합니다."
+
+#. DrWP3
+#: cui/uiconfig/ui/optfltrpage.ui:55
+msgctxt "extended_tip|wo_exec"
+msgid "The VBA (Visual Basic for Applications) code will be loaded ready to be executed. If this checkbox is not checked, the VBA code will be commented out so it can be inspected, but will not run."
+msgstr "VBA(응용 프로그램을 위한 Visual Basic) 코드를 실행할 수 있는 상태로 불러옵니다. 이 확인란을 선택하지 않으면 VBA 코드가 주석 처리되어 살펴볼 수는 있지만 실행되지는 않습니다."
+
+#. qvcsz
+#: cui/uiconfig/ui/optfltrpage.ui:185
+msgctxt "extended_tip|ex_exec"
+msgid "The VBA (Visual Basic for Applications) code will be loaded ready to be executed. If this checkbox is not checked, the VBA code will be commented out so it can be inspected, but will not run."
+msgstr "VBA(응용 프로그램을 위한 Visual Basic) 코드를 실행할 수 있는 상태로 불러옵니다. 이 확인란을 선택하지 않으면 VBA 코드가 주석 처리되어 살펴볼 수는 있지만 실행되지는 않습니다."
+
+#. k4PCs
+#: cui/uiconfig/ui/optfontspage.ui:351
+msgctxt "extended_tip | replacements"
+msgid "Substitutes a font with a font of your choice. The substitution replaces a font only when it is displayed on screen, or on screen and when printing. The replacement does not change the font settings that are saved in the document."
+msgstr "글꼴을 원하는 글꼴로 대체합니다. 화면에 표시할 때만, 또는 화면에 표시할 때와 인쇄할 때 모두 대체합니다. 대체해도 문서에 저장된 글꼴 설정은 바뀌지 않습니다."
+
+#. xgwm4
+#: cui/uiconfig/ui/password.ui:384
+msgctxt "password|extended_tip|expander"
+msgid "Click to show or hide the file sharing password options."
+msgstr "파일 공유 암호 옵션을 표시하거나 숨기려면 클릭합니다."
+
+#. uqcmG
+#: cui/uiconfig/ui/percentdialog.ui:117
+msgctxt "percentdialog|extended_tip|PercentDialog"
+msgid "Enter the minimum length for combining single-lined paragraphs as a percentage of the page width."
+msgstr "한 줄 단락을 결합하는 데 사용할 최소 길이를 페이지 너비의 백분율로 입력합니다."
+
+#. CDrF8
+#: cui/uiconfig/ui/pickgraphicpage.ui:86
+msgctxt "pickgraphicpage|extended_tip|PickGraphicPage"
+msgid "Displays the different graphics that you can use as bullets in a bulleted list."
+msgstr "글머리 기호 목록에서 글머리 기호로 사용할 수 있는 여러 그래픽을 표시합니다."
+
+#. iK8Hr
+#: cui/uiconfig/ui/similaritysearchdialog.ui:189
+msgctxt "similaritysearchdialog|extended_tip|shorterfld"
+msgid "Enter the number of characters by which a word can be shorter than the search term."
+msgstr "단어가 검색어보다 짧을 수 있는 최대 문자 수를 입력합니다."
+
+#. u2yey
+#: cui/uiconfig/ui/smarttagoptionspage.ui:44
+msgctxt "smarttagoptionspage|extended_tip|main"
+msgid "Enables Smart Tags to be evaluated and shown in your text document."
+msgstr "텍스트 문서에서 스마트 태그를 평가하고 표시할 수 있게 합니다."
+
+#. fsyKA
+#: cui/uiconfig/ui/spellingdialog.ui:295
+msgctxt "spellingdialog|extended_tip|sentence"
+msgid "Displays the sentence with the misspelled word highlighted. Edit the word or the sentence, or click one of the suggestions in the text box below."
+msgstr "문장에서 철자가 잘못된 단어가 강조 표시됩니다. 단어 또는 문장을 편집하거나 아래 텍스트 상자의 추천 단어를 클릭하십시오."
+
+#. E63nm
+#: cui/uiconfig/ui/spellingdialog.ui:366
+msgctxt "spellingdialog|extended_tip|ignorerule"
+msgid "While performing a grammar check, click Ignore Rule to ignore the rule that is currently flagged as a grammar error."
+msgstr "문법 검사 중에 현재 문법 오류로 표시한 규칙을 무시하려면 규칙 무시를 클릭합니다."
+
+#. JAsBm
+#: cui/uiconfig/ui/spellingdialog.ui:386
+msgctxt "spellingdialog|extended_tip|add"
+msgid "Adds the unknown word to a user-defined dictionary."
+msgstr "알 수 없는 단어를 사용자 정의 사전에 추가합니다."
+
+#. YFz8g
+#: cui/uiconfig/ui/spellingdialog.ui:412
+msgctxt "spellingdialog|extended_tip|addmb"
+msgid "Adds the unknown word to a user-defined dictionary."
+msgstr "알 수 없는 단어를 사용자 정의 사전에 추가합니다."
+
+#. m7FFp
+#: cui/uiconfig/ui/spellingdialog.ui:503
+msgctxt "spellingdialog|extended_tip|change"
+msgid "Replaces the unknown word with the current suggestion. If you changed more than just the misspelled word, the entire sentence is replaced."
+msgstr "알 수 없는 단어를 현재 추천 단어로 바꿉니다. 맞춤법이 틀린 단어 외의 부분도 고쳤으면 문장 전체가 바뀝니다."
+
+#. 9kjPB
+#: cui/uiconfig/ui/spellingdialog.ui:523
+msgctxt "spellingdialog|extended_tip|changeall"
+msgid "Replaces all occurrences of the unknown word with the current suggestion."
+msgstr "알 수 없는 단어를 모두 현재 추천 단어로 바꿉니다."
+
+#. xW3j2
+#: cui/uiconfig/ui/thesaurus.ui:173
+msgctxt "thesaurus|extended_tip|left"
+msgid "Recalls the previous contents of the \"Current word\" text box."
+msgstr "\"현재 단어\" 텍스트 상자의 이전 내용을 다시 불러옵니다."
+
+#. C6wQP
+#: cui/uiconfig/ui/wordcompletionpage.ui:81
+msgctxt "wordcompletionpage|extended_tip|enablewordcomplete"
+msgid "Stores frequently used words, and automatically completes a word after you type three letters that match the first three letters of a stored word."
+msgstr "자주 사용하는 단어를 저장하고, 저장한 단어의 처음 세 글자와 일치하는 세 글자를 입력하면 단어를 자동으로 완성합니다."
+
+#. XSEGa
+#: cui/uiconfig/ui/wordcompletionpage.ui:180
+msgctxt "wordcompletionpage|extended_tip|minwordlen"
+msgid "Enter the minimum word length for a word to become eligible for the word completion feature."
+msgstr "단어 완성 기능을 적용할 단어의 최소 길이를 입력합니다."
+
+#. Ypa2L
+#: cui/uiconfig/ui/wordcompletionpage.ui:213
+msgctxt "wordcompletionpage|extended_tip|maxentries"
+msgid "Enter the maximum number of words that you want to store in the Word Completion list."
+msgstr "단어 완성 목록에 저장할 최대 단어 수를 입력합니다."
+
+#. gPj5A
+#: cui/uiconfig/ui/wordcompletionpage.ui:242
+msgctxt "wordcompletionpage|extended_tip|acceptwith"
+msgid "Select the key that you want to use to accept the automatic word completion."
+msgstr "자동 단어 완성을 적용하는 데 사용할 키를 선택합니다."
+
+#. AJuiz
+#: cui/uiconfig/ui/wordcompletionpage.ui:366
+msgctxt "wordcompletionpage|extended_tip|collectwords"
+msgid "Adds the frequently used words to a list. To remove a word from the Word Completion list, select the word, and then click Delete Entry."
+msgstr "자주 사용하는 단어를 목록에 추가합니다. 단어 완성 목록에서 단어를 제거하려면 단어를 선택한 다음 항목 삭제를 클릭합니다."
+
+#. 4HjyH
+#: cui/uiconfig/ui/wordcompletionpage.ui:387
+msgctxt "wordcompletionpage|extended_tip|delete"
+msgid "Removes the selected word or words from the Word Completion list."
+msgstr "단어 완성 목록에서 선택한 단어를 제거합니다."
+
+#. zqnKv
+#: cui/uiconfig/ui/wordcompletionpage.ui:418
+msgctxt "wordcompletionpage|extended_tip|WordCompletionPage"
+msgid "Stores frequently used words, and automatically completes a word after you type three letters that match the first three letters of a stored word."
+msgstr "자주 사용하는 단어를 저장하고, 저장한 단어의 처음 세 글자와 일치하는 세 글자를 입력하면 단어를 자동으로 완성합니다."

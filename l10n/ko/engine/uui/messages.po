@@ -440,3 +440,137 @@ msgstr "파일이 이미 있음"
 msgctxt "stock"
 msgid "_Reset"
 msgstr "초기화(_R)"
+
+#. 3rNDF
+#: uui/inc/ids.hrc:43
+msgctxt "RID_UUI_ERRHDL"
+msgid ""
+"Beware!\n"
+"\n"
+"You are about to load a very unusual sort of file ($(ARG2)) from the URL:\n"
+"\n"
+"$(ARG1)\n"
+"\n"
+"Are you certain that this file is a legacy document created many years ago?"
+msgstr ""
+"주의!\n"
+"\n"
+"다음 URL에서 특수한 파일($(ARG2))을 불러오려고 합니다.\n"
+"\n"
+"$(ARG1)\n"
+"\n"
+"이 파일이 수년 전에 만들어진 이전 버전의 문서인지 확실합니까?"
+
+#. CUbSR
+#: uui/inc/ids.hrc:139
+msgctxt "RID_UUI_ERRHDL"
+msgid ""
+"The file '$(ARG1)' is corrupt and therefore cannot be opened. %PRODUCTNAME can try to repair the file.\n"
+"\n"
+"The corruption could be the result of document manipulation or of structural document damage due to data transmission.\n"
+"\n"
+"We recommend that you do not trust the content of the repaired document.\n"
+"Execution of macros is disabled for this document.\n"
+"\n"
+"Should %PRODUCTNAME repair the file?\n"
+msgstr ""
+"'$(ARG1)' 파일은 손상되었으므로 열 수 없습니다. %PRODUCTNAME에서 파일 복구를 시도할 수 있습니다.\n"
+"\n"
+"이 손상은 문서 조작이나 데이터 전송으로 인한 문서 구조상의 손상 때문일 수 있습니다.\n"
+"\n"
+"복구된 문서의 내용을 신뢰하지 않는 것이 좋습니다.\n"
+"이 문서의 매크로를 실행할 수 없습니다.\n"
+"\n"
+"%PRODUCTNAME로 파일을 복구하시겠습니까?\n"
+
+#. QCACp
+#: uui/inc/ids.hrc:145
+msgctxt "RID_UUI_ERRHDL"
+msgid ""
+"The personal configuration file '$(ARG1)' is corrupted and must be deleted to continue. Some of your personal settings may be lost.\n"
+"Do you want to continue startup of %PRODUCTNAME without the corrupted configuration data?"
+msgstr ""
+"개인 구성 파일 '$(ARG1)'이(가) 손상되었습니다. 계속하려면 이 파일을 삭제해야 합니다. 일부 개인 설정이 사라질 수 있습니다.\n"
+"손상된 구성 데이터 없이 %PRODUCTNAME를 시작하시겠습니까?"
+
+#. vHe5t
+#: uui/inc/ids.hrc:166
+msgctxt "STR_UUI_UNKNOWNAUTH_UNTRUSTED"
+msgid ""
+"Unable to verify the identity of $(ARG1) site.\n"
+"\n"
+"Before accepting this certificate, you should examine this site's certificate carefully. Are you willing to accept this certificate for the purpose of identifying the Web site $(ARG1)?"
+msgstr ""
+"$(ARG1) 사이트의 신원을 확인할 수 없습니다.\n"
+"\n"
+"이 인증서를 수락하기 전에 이 사이트의 인증서를 주의 깊게 살펴봐야 합니다. $(ARG1) 웹 사이트를 확인하는 용도로 이 인증서를 수락하시겠습니까?"
+
+#. kBZVn
+#: uui/inc/ids.hrc:167
+msgctxt "STR_UUI_SSLWARN_EXPIRED"
+msgid ""
+"$(ARG1) is a site that uses a security certificate to encrypt data during transmission, but its certificate expired on $(ARG2).\n"
+"\n"
+"You should check to make sure that your computer's time is correct."
+msgstr ""
+"$(ARG1)은(는) 전송 중 데이터를 암호화하기 위해 보안 인증서를 사용하는 사이트이지만, 인증서가 $(ARG2)에 만료되었습니다.\n"
+"\n"
+"컴퓨터 시각이 정확한지 확인하십시오."
+
+#. iyR2A
+#: uui/inc/ids.hrc:169
+msgctxt "STR_UUI_SSLWARN_DOMAINMISMATCH"
+msgid ""
+"You have attempted to establish a connection with $(ARG1). However, the security certificate presented belongs to $(ARG2). It is possible, though unlikely, that someone may be trying to intercept your communication with this web site.\n"
+"\n"
+"If you suspect the certificate shown does not belong to $(ARG1), please cancel the connection and notify the site administrator.\n"
+"\n"
+"Would you like to continue anyway?"
+msgstr ""
+"$(ARG1)에 연결을 시도했습니다. 그러나 제시된 보안 인증서는 $(ARG2)의 것입니다. 가능성은 낮지만 누군가 이 웹 사이트와의 통신을 가로채려는 것일 수 있습니다.\n"
+"\n"
+"표시된 인증서가 $(ARG1)의 것이 아니라고 의심되면 연결을 취소하고 사이트 관리자에게 알리십시오.\n"
+"\n"
+"그래도 계속하시겠습니까?"
+
+#. zd5oX
+#: uui/inc/ids.hrc:171
+msgctxt "STR_UUI_SSLWARN_INVALID"
+msgid ""
+"The certificate could not be validated. You should examine this site's certificate carefully.\n"
+"\n"
+"If you suspect the certificate shown, please cancel the connection and notify the site administrator."
+msgstr ""
+"인증서의 유효성을 확인할 수 없습니다. 이 사이트의 인증서를 주의 깊게 살펴봐야 합니다.\n"
+"\n"
+"표시된 인증서가 의심되면 연결을 취소하고 사이트 관리자에게 알리십시오."
+
+#. uFhJT
+#: uui/inc/strings.hrc:38
+msgctxt "STR_ALREADYOPEN_SAVE_MSG"
+msgid ""
+"Document file '$(ARG1)' is locked for editing by yourself on a different system since $(ARG2)\n"
+"\n"
+"Close document on other system and retry saving or ignore own file locking and save current document."
+msgstr ""
+"문서 파일 '$(ARG1)'은(는) $(ARG2)부터 사용자 본인이 다른 시스템에서 편집하려고 잠근 상태입니다.\n"
+"\n"
+"다른 시스템에서 문서를 닫고 저장을 다시 시도하거나, 본인의 파일 잠금을 무시하고 현재 문서를 저장하십시오."
+
+#. umCKE
+#: uui/inc/strings.hrc:55
+msgctxt "STR_FILECHANGED_MSG"
+msgid ""
+"The file has been changed since it was opened for editing in %PRODUCTNAME. Saving your version of the document will overwrite changes made by others.\n"
+"\n"
+"Do you want to save anyway?"
+msgstr ""
+"%PRODUCTNAME에서 편집하려고 연 뒤에 파일이 변경되었습니다. 내 버전의 문서를 저장하면 다른 사람이 변경한 내용을 덮어씁니다.\n"
+"\n"
+"그래도 저장하시겠습니까?"
+
+#. eBpmB
+#: uui/uiconfig/ui/setmasterpassworddlg.ui:86
+msgctxt "setmasterpassworddlg|label1"
+msgid "Passwords for web connections are protected by a master password. You will be asked to enter it once per session, if %PRODUCTNAME retrieves a password from the protected password list."
+msgstr "웹 연결 암호는 마스터 암호로 보호됩니다. %PRODUCTNAME가 보호된 암호 목록에서 암호를 가져오는 경우 세션당 한 번 마스터 암호를 입력하라는 메시지가 표시됩니다."

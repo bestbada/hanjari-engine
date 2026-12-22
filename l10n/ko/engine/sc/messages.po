@@ -9889,7 +9889,7 @@ msgstr "연결"
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:695
 msgctxt "sparklinedialog|extended_tip|cbEmptyCells"
 msgid "Display empty cells as: Gap - the missing data is not displayed. The line type discontinues in the gap and the column is not displayed. Zero - the missing data is displayed as value zero. Span - for line type only, draws a continuous line connecting the previous value to the next value."
-msgstr "빈 셀 표시 방식: 간격 - 누락된 데이터를 표시하지 않습니다. 선 유형은 간격에서 끊기고 열은 표시되지 않습니다. 0 - 누락된 데이터를 값 0으로 표시합니다. 연결 - 선 유형에만 해당하며, 이전 값과 다음 값을 잇는 연속선을 그립니다."
+msgstr "빈 셀 표시 방식: 간격 - 누락된 데이터를 표시하지 않습니다. 선 유형은 간격에서 끊기고 세로 막대는 표시되지 않습니다. 0 - 누락된 데이터를 값 0으로 표시합니다. 연결 - 선 유형에만 해당하며, 이전 값과 다음 값을 잇는 연속선을 그립니다."
 
 #. fkB5s
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:706
@@ -9925,7 +9925,7 @@ msgstr "선"
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:751
 msgctxt "SparklineDialog|optionType_Column"
 msgid "Column"
-msgstr "열"
+msgstr "세로 막대"
 
 #. UirXW
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:752
@@ -9937,7 +9937,7 @@ msgstr "누적"
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:756
 msgctxt "sparklinedialog|extended_tip|cbType"
 msgid "Select the sparkline type in the drop-down list. Choices are: Line - draws a line between data values.  Column - draws a bar for each data value. Stacked - also known as win/loss: displays equally sized bars indicating positive and negative values."
-msgstr "드롭다운 목록에서 스파크라인 유형을 선택합니다. 선택 항목: 선 - 데이터 값 사이에 선을 그립니다.  열 - 각 데이터 값의 막대를 그립니다. 누적 - 승/패라고도 하며, 양수와 음수를 나타내는 같은 크기의 막대를 표시합니다."
+msgstr "드롭다운 목록에서 스파크라인 유형을 선택합니다. 선택 항목: 선 - 데이터 값 사이에 선을 그립니다.  세로 막대 - 각 데이터 값의 막대를 그립니다. 누적 - 승/패라고도 하며, 양수와 음수를 나타내는 같은 크기의 막대를 표시합니다."
 
 #. zmCsJ
 #: sc/uiconfig/scalc/ui/sparklinedialog.ui:769
@@ -22275,3 +22275,216 @@ msgstr "음수는 빨간색으로 표시(_N)"
 msgctxt "SC_OPCODE_SECANT"
 msgid "The angle in radians for which the secant is to be calculated."
 msgstr "시컨트를 계산할 라디안 단위의 각도입니다."
+
+#. iUrsE
+#. STR_SELCOUNT_ROWARG is %1 of STR_SELCOUNT. %d of STR_SELCOUNT_ROWARG is number of rows
+#: sc/inc/globstr.hrc:164
+msgctxt "STR_SELCOUNT_ROWARG"
+msgid "%d row"
+msgid_plural "%d rows"
+msgstr[0] "행 %d개"
+
+#. EW9XA
+#. STR_SELCOUNT_COLARG is %2 of STR_SELCOUNT. %d of STR_SELCOUNT_ROWARG is number of columns
+#: sc/inc/globstr.hrc:166
+msgctxt "STR_SELCOUNT_COLARG"
+msgid "%d column"
+msgid_plural "%d columns"
+msgstr[0] "열 %d개"
+
+#. Mdt6C
+#. %d will be replaced by the number of selected sheets
+#. e.g. Are you sure you want to delete the 3 selected sheets?
+#: sc/inc/globstr.hrc:280
+msgctxt "STR_QUERY_DELTAB"
+msgid "Are you sure you want to delete the selected sheet?"
+msgid_plural "Are you sure you want to delete the %d selected sheets?"
+msgstr[0] "선택한 시트 %d개를 삭제하시겠습니까?"
+
+#. yACgJ
+#: sc/inc/globstr.hrc:351
+msgctxt "STR_SCATTR_PAGE_SCALE_PAGES"
+msgid "One page"
+msgid_plural "%1 pages"
+msgstr[0] "%1페이지"
+
+#. bKv77
+#: sc/inc/strings.hrc:61
+msgctxt "SCSTR_TOTAL"
+msgid "One result found"
+msgid_plural "%1 results found"
+msgstr[0] "검색 결과 %1개"
+
+#. 3CXjk
+#: sc/uiconfig/scalc/ui/advancedfilterdialog.ui:484
+msgctxt "advancedfilterdialog|extended_tip|AdvancedFilterDialog"
+msgid "Defines an advanced filter."
+msgstr "고급 필터를 정의합니다."
+
+#. KtQDR
+#: sc/uiconfig/scalc/ui/autoformattable.ui:303
+msgctxt "autoformattable|extended_tip|numformatcb"
+msgid "When marked, specifies that you want to retain the number format of the selected format."
+msgstr "선택하면 선택한 서식의 숫자 서식을 유지하도록 지정합니다."
+
+#. D2WKC
+#: sc/uiconfig/scalc/ui/autoformattable.ui:322
+msgctxt "autoformattable|extended_tip|bordercb"
+msgid "When marked, specifies that you want to retain the border of the selected format."
+msgstr "선택하면 선택한 서식의 테두리를 유지하도록 지정합니다."
+
+#. GjAFM
+#: sc/uiconfig/scalc/ui/autoformattable.ui:341
+msgctxt "autoformattable|extended_tip|fontcb"
+msgid "When marked, specifies that you want to retain the font of the selected format."
+msgstr "선택하면 선택한 서식의 글꼴을 유지하도록 지정합니다."
+
+#. ReXDK
+#: sc/uiconfig/scalc/ui/autoformattable.ui:360
+msgctxt "autoformattable|extended_tip|patterncb"
+msgid "When marked, specifies that you want to retain the pattern of the selected format."
+msgstr "선택하면 선택한 서식의 패턴을 유지하도록 지정합니다."
+
+#. nKX4E
+#: sc/uiconfig/scalc/ui/autoformattable.ui:379
+msgctxt "autoformattable|extended_tip|alignmentcb"
+msgid "When marked, specifies that you want to retain the alignment of the selected format."
+msgstr "선택하면 선택한 서식의 맞춤을 유지하도록 지정합니다."
+
+#. YUhEA
+#: sc/uiconfig/scalc/ui/autoformattable.ui:398
+msgctxt "autoformattable|extended_tip|autofitcb"
+msgid "When marked, specifies that you want to retain the width and height of the selected cells of the selected format."
+msgstr "선택하면 선택한 서식의 선택한 셀의 너비와 높이를 유지하도록 지정합니다."
+
+#. jkUCZ
+#: sc/uiconfig/scalc/ui/cellprotectionpage.ui:43
+msgctxt "cellprotectionpage|extended_tip|checkProtected"
+msgid "Prevents the selected cells from being modified."
+msgstr "선택한 셀을 수정할 수 없게 합니다."
+
+#. aG9xb
+#: sc/uiconfig/scalc/ui/consolidatedialog.ui:199
+msgctxt "consolidatedialog|extended_tip|consareas"
+msgid "Displays the cell ranges that you want to consolidate."
+msgstr "통합할 셀 범위를 표시합니다."
+
+#. 4F3RM
+#: sc/uiconfig/scalc/ui/deletecontents.ui:223
+msgctxt "deletecontents|extended_tip|formats"
+msgid "Deletes format attributes applied to cells. All cell content remains unchanged."
+msgstr "셀에 적용된 서식 속성을 삭제합니다. 모든 셀 내용은 변경되지 않습니다."
+
+#. FK3U8
+#: sc/uiconfig/scalc/ui/filldlg.ui:109
+msgctxt "filldlg|extended_tip|down"
+msgid "Creates a downward series in the selected cell range for the column using the defined increment to the end value."
+msgstr "지정한 증분을 사용하여 선택한 열의 셀 범위에 끝 값까지 아래 방향으로 데이터 계열을 만듭니다."
+
+#. UGDpf
+#: sc/uiconfig/scalc/ui/filldlg.ui:130
+msgctxt "filldlg|extended_tip|right"
+msgid "Creates a series running from left to right within the selected cell range using the defined increment to the end value."
+msgstr "지정한 증분을 사용하여 선택한 셀 범위 안에서 끝 값까지 왼쪽에서 오른쪽으로 진행하는 데이터 계열을 만듭니다."
+
+#. y6hB6
+#: sc/uiconfig/scalc/ui/filldlg.ui:151
+msgctxt "filldlg|extended_tip|up"
+msgid "Creates an upward series in the cell range of the column using the defined increment to the end value."
+msgstr "지정한 증분을 사용하여 열의 셀 범위에 끝 값까지 위쪽 방향으로 데이터 계열을 만듭니다."
+
+#. CZSAg
+#: sc/uiconfig/scalc/ui/filldlg.ui:172
+msgctxt "filldlg|extended_tip|left"
+msgid "Creates a series running from right to left in the selected cell range using the defined increment to the end value."
+msgstr "지정한 증분을 사용하여 선택한 셀 범위에서 끝 값까지 오른쪽에서 왼쪽으로 진행하는 데이터 계열을 만듭니다."
+
+#. Ve8TQ
+#: sc/uiconfig/scalc/ui/filldlg.ui:249
+msgctxt "filldlg|extended_tip|growth"
+msgid "Creates a growth series using the defined increment and end value."
+msgstr "지정된 증분과 끝 값을 사용하여 등비 데이터 계열을 만듭니다."
+
+#. kWBhB
+#: sc/uiconfig/scalc/ui/imoptdialog.ui:152
+msgctxt "imoptdialog|extended_tip|asshown"
+msgid "Enabled by default, data will be saved as displayed, including applied number formats. If this checkbox is not marked, raw data content will be saved, as in older versions of the software."
+msgstr "기본으로 활성화되며, 데이터는 적용된 숫자 서식을 포함하여 표시된 대로 저장됩니다. 이 확인란을 선택하지 않으면 이전 버전 소프트웨어처럼 원시 데이터 내용이 저장됩니다."
+
+#. YGAFd
+#: sc/uiconfig/scalc/ui/optcalculatepage.ui:134
+msgctxt "extended_tip|calc"
+msgid "Specifies whether to make calculations using the rounded values displayed in the sheet. Charts will be shown with the displayed values. If the Precision as shown option is not marked, the displayed numbers are rounded, but they are calculated internally using the non-rounded number."
+msgstr "시트에 표시된 반올림된 값을 사용하여 계산할지 여부를 지정합니다. 차트도 표시된 값으로 나타납니다. 표시된 정밀도 사용 옵션을 선택하지 않으면 표시되는 숫자만 반올림되고 내부적으로는 반올림되지 않은 숫자를 사용하여 계산합니다."
+
+#. vCDBD
+#: sc/uiconfig/scalc/ui/optimalrowheightdialog.ui:129
+msgctxt "optimalrowheightdialog|extended_tip|default"
+msgid "Restores the default value for the optimal row height."
+msgstr "최적 행 높이의 기본값을 복원합니다."
+
+#. ik7CK
+#: sc/uiconfig/scalc/ui/retypepassdialog.ui:93
+msgctxt "retypepassdialog|descLabel"
+msgid "The document you are about to export has one or more protected items with password that cannot be exported. Please re-type your password to be able to export your document."
+msgstr "내보내려는 문서에 암호로 보호되어 내보낼 수 없는 항목이 하나 이상 있습니다. 문서를 내보낼 수 있도록 암호를 다시 입력하십시오."
+
+#. AFrxj
+#: sc/uiconfig/scalc/ui/scenariodialog.ui:208
+msgctxt "scenariodialog|extended_tip|copyback"
+msgid "Copies the values of cells that you change into the active scenario. If you do not select this option, the scenario is not changed when you change cell values. The behavior of the Copy back setting depends on the cell protection, the sheet protection, and the Prevent changes settings."
+msgstr "변경된 셀 값을 활성 시나리오에 복사합니다. 이 옵션을 선택하지 않으면 셀 값을 변경할 때 시나리오가 변경되지 않습니다. 다시 복사 설정의 동작은 셀 보호, 시트 보호 및 변경 금지 설정에 따라 다릅니다."
+
+#. QJLrA
+#: sc/uiconfig/scalc/ui/scenariodialog.ui:246
+msgctxt "scenariodialog|extended_tip|preventchanges"
+msgid "Prevents changes to the active scenario. The behavior of the Copy back setting depends on the cell protection, the sheet protection, and the Prevent changes settings."
+msgstr "활성 시나리오의 변경을 방지합니다. 다시 복사 설정의 동작은 셀 보호, 시트 보호 및 변경 금지 설정에 따라 다릅니다."
+
+#. gBdW4
+#: sc/uiconfig/scalc/ui/selectsource.ui:147
+msgctxt "selectsource|extended_tip|selection"
+msgid "Uses the selected cells as the data source for the pivot table."
+msgstr "선택한 셀을 피벗 테이블의 데이터 원본으로 사용합니다."
+
+#. S9LNt
+#: sc/uiconfig/scalc/ui/selectsource.ui:189
+msgctxt "selectsource|extended_tip|external"
+msgid "Opens the External Source dialog where you can select the OLAP data source for the pivot table."
+msgstr "피벗 테이블의 OLAP 데이터 원본을 선택할 수 있는 외부 원본 대화 상자를 엽니다."
+
+#. JV3gr
+#: sc/uiconfig/scalc/ui/selectsource.ui:227
+msgctxt "selectsource|extended_tip|SelectSourceDialog"
+msgid "Opens a dialog where you can select the source for your pivot table, and then create your table."
+msgstr "피벗 테이블의 원본을 선택한 다음 표를 만들 수 있는 대화 상자를 엽니다."
+
+#. xpXCL
+#: sc/uiconfig/scalc/ui/sharedocumentdlg.ui:121
+msgctxt "sharedocumentdlg|warning"
+msgid "Note: Changes to formatting attributes like fonts, colors, and number formats will not be saved and some functionalities like editing charts and drawing objects are not available in shared mode. Turn off shared mode to get exclusive access needed for those changes and functionalities."
+msgstr "참고: 공유 모드에서는 글꼴, 색, 숫자 서식 같은 서식 속성의 변경 내용이 저장되지 않으며, 차트나 그리기 개체 편집 같은 일부 기능을 사용할 수 없습니다. 이러한 변경이나 기능에 필요한 단독 사용 권한을 얻으려면 공유 모드를 끄십시오."
+
+#. 9e6DK
+#: sc/uiconfig/scalc/ui/sharedwarningdialog.ui:13
+msgctxt "sharedwarningdialog|SharedWarningDialog"
+msgid "Changes to formatting attributes like fonts, colors, and number formats will not be saved and some functionalities like editing charts and drawing objects are not available in shared mode. Turn off shared mode to get exclusive access needed for those changes and functionalities."
+msgstr "공유 모드에서는 글꼴, 색, 숫자 서식 같은 서식 속성의 변경 내용이 저장되지 않으며, 차트나 그리기 개체 편집 같은 일부 기능을 사용할 수 없습니다. 이러한 변경이나 기능에 필요한 단독 사용 권한을 얻으려면 공유 모드를 끄십시오."
+
+#. 5fBmk
+#: sc/uiconfig/scalc/ui/textimportcsv.ui:163
+msgctxt "textimportcsv|extended_tip|charset"
+msgid "Specifies the character set to be used in the imported file."
+msgstr "가져올 파일에서 사용할 문자 집합을 지정합니다."
+
+#. FM2uG
+#: sc/uiconfig/scalc/ui/textimportcsv.ui:190
+msgctxt "textimportcsv|extended_tip|language"
+msgid "Determines how the number strings are imported."
+msgstr "숫자 문자열을 가져오는 방법을 지정합니다."
+
+#. 6A4E9
+#: sc/uiconfig/scalc/ui/xmlsourcedialog.ui:301
+msgctxt "xmlsourcedialog|extended_tip|XMLSourceDialog"
+msgid "Import XML data in a spreadsheet."
+msgstr "스프레드시트로 XML 데이터를 가져옵니다."

@@ -1688,3 +1688,105 @@ msgstr "확장 기능이 제대로 작동하려면, %PRODUCTNAME를 다시 시�
 msgctxt "STR_SVT_FONTMAP_NOTAVAILABLE"
 msgid "This font has not been installed. The closest available font will be used."
 msgstr "이 글꼴이 설치되어 있지 않아 가장 비슷한 글꼴을 사용합니다."
+
+#. Tunzz
+#: include/svtools/strings.hrc:277
+msgctxt "STR_ERROR_JVMCREATIONFAILED_MAC"
+msgid "%PRODUCTNAME requires a Java runtime environment (JRE) to perform this task. The selected JRE is defective. Please select another version or install a new JRE and select it under %PRODUCTNAME - Preferences - %PRODUCTNAME - Advanced."
+msgstr "%PRODUCTNAME에서 이 작업을 수행하려면 JRE(Java Runtime Environment)가 필요합니다. 하지만 선택한 JRE에 결함이 있습니다. 다른 버전을 선택하거나 새 JRE를 설치한 다음 [%PRODUCTNAME] - [기본 설정] - [%PRODUCTNAME] - [고급]에서 선택하십시오."
+
+#. rKxCS
+#: include/svtools/strings.hrc:278
+msgctxt "STR_ERROR_JVMCREATIONFAILED"
+msgid "%PRODUCTNAME requires a Java runtime environment (JRE) to perform this task. The selected JRE is defective. Please select another version or install a new JRE and select it under Tools - Options - %PRODUCTNAME - Advanced."
+msgstr "%PRODUCTNAME에서 이 작업을 수행하려면 JRE(Java Runtime Environment)가 필요합니다. 하지만 선택한 JRE에 결함이 있습니다. 다른 버전을 선택하거나 새 JRE를 설치한 다음 [도구] - [옵션] - [%PRODUCTNAME] - [고급]에서 선택하십시오."
+
+#. 76BEm
+#: include/svtools/strings.hrc:275
+msgctxt "STR_WARNING_INVALIDJAVASETTINGS_MAC"
+msgid "The %PRODUCTNAME configuration has been changed. Under %PRODUCTNAME - Preferences - %PRODUCTNAME - Advanced, select the Java runtime environment you want to have used by %PRODUCTNAME."
+msgstr "%PRODUCTNAME 구성이 변경되었습니다. [%PRODUCTNAME] - [기본 설정] - [%PRODUCTNAME] - [고급]에서 %PRODUCTNAME에서 사용할 자바 런타임 환경(Java Runtime Environment)을 선택하십시오."
+
+#. BZvFF
+#: include/svtools/strings.hrc:276
+msgctxt "STR_WARNING_INVALIDJAVASETTINGS"
+msgid "The %PRODUCTNAME configuration has been changed. Under Tools - Options - %PRODUCTNAME - Advanced, select the Java runtime environment you want to have used by %PRODUCTNAME."
+msgstr "%PRODUCTNAME 구성이 변경되었습니다. [도구] - [옵션] - [%PRODUCTNAME] - [고급]에서 %PRODUCTNAME에서 사용할 자바 런타임 환경(Java Runtime Environment)을 선택하십시오."
+
+#. 2rwEJ
+#: svtools/uiconfig/ui/graphicexport.ui:222
+msgctxt "graphicexport|extended_tip|widthmf"
+msgid "Specifies the measurement units."
+msgstr "측정 단위를 지정합니다."
+
+#. BPaB3
+#: svtools/uiconfig/ui/graphicexport.ui:242
+msgctxt "graphicexport|extended_tip|heightmf"
+msgid "Specifies the height."
+msgstr "높이를 지정합니다."
+
+#. Da3fv
+#: svtools/uiconfig/ui/graphicexport.ui:262
+msgctxt "graphicexport|extended_tip|resolutionmf"
+msgid "Enter the image resolution. Select the measurement units from the list box."
+msgstr "이미지 해상도를 입력합니다. 목록 상자에서 측정 단위를 선택합니다."
+
+#. QL8mE
+#: svtools/uiconfig/ui/graphicexport.ui:284
+msgctxt "graphicexport|extended_tip|widthlb"
+msgid "Specifies the width."
+msgstr "너비를 지정합니다."
+
+#. ND5ki
+#: svtools/uiconfig/ui/graphicexport.ui:304
+msgctxt "graphicexport|extended_tip|resolutionlb"
+msgid "Enter the image resolution. Select the measurement units from the list box."
+msgstr "이미지 해상도를 입력합니다. 목록 상자에서 측정 단위를 선택합니다."
+
+#. Dc5fy
+#: svtools/uiconfig/ui/graphicexport.ui:348
+msgctxt "graphicexport|extended_tip|colordepthlb"
+msgid "Select the color depth from 8 bit grayscale or 24 bit true color."
+msgstr "8비트 회색조 또는 24비트 트루 컬러 중에서 색 농도를 선택합니다."
+
+#. DqpKW
+#: svtools/uiconfig/ui/graphicexport.ui:541
+msgctxt "graphicexport|extended_tip|rlecb"
+msgid "Applies RLE (Run Length Encoding) to the BMP graphics."
+msgstr "BMP 그래픽에 RLE(Run Length Encoding)를 적용합니다."
+
+#. cLvu6
+#: svtools/uiconfig/ui/graphicexport.ui:581
+msgctxt "graphicexport|extended_tip|interlacedcb"
+msgid "Specifies whether the graphic is to be saved in interlaced mode."
+msgstr "그래픽을 인터레이스 방식으로 저장할지 여부를 지정합니다."
+
+#. gLbUQ
+#: svtools/uiconfig/ui/graphicexport.ui:761
+msgctxt "graphicexport|extended_tip|epsipreviewcb"
+msgid "Specifies whether a monochrome preview graphic in EPSI format is exported together with the PostScript file. This format only contains printable characters from the 7-bit ASCII code."
+msgstr "EPSI 형식의 흑백 미리 보기 그림을 PostScript 파일과 함께 내보낼지 여부를 지정합니다. 이 형식은 7비트 ASCII 코드의 인쇄 가능한 문자만 담습니다."
+
+#. LNHEi
+#: svtools/uiconfig/ui/graphicexport.ui:812
+msgctxt "graphicexport|extended_tip|color1rb"
+msgid "Exports the file in color."
+msgstr "파일을 컬러로 내보냅니다."
+
+#. TWEx8
+#: svtools/uiconfig/ui/graphicexport.ui:832
+msgctxt "graphicexport|extended_tip|color2rb"
+msgid "Exports the file in grayscale tones."
+msgstr "파일을 회색조로 내보냅니다."
+
+#. 5cYFM
+#: svtools/uiconfig/ui/graphicexport.ui:954
+msgctxt "graphicexport|extended_tip|compresslzw"
+msgid "LZW compression is the compression of a file into a smaller file using a table-based lookup algorithm."
+msgstr "LZW 압축은 테이블 기반 조회 알고리즘을 사용해 파일을 더 작은 파일로 압축하는 방식입니다."
+
+#. kW3QD
+#: svtools/uiconfig/ui/graphicexport.ui:974
+msgctxt "graphicexport|extended_tip|compressnone"
+msgid "Specifies that you do not wish to use compression."
+msgstr "압축을 사용하지 않도록 지정합니다."

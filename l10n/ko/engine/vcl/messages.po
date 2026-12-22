@@ -2072,7 +2072,7 @@ msgstr "짝수 페이지"
 #: vcl/uiconfig/ui/printdialog.ui:855
 msgctxt "printdialog|extended_tip|evenoddbox"
 msgid "Select the subset of pages to print."
-msgstr "인쇄할 페이지 모음을 선택합니다."
+msgstr "전체 페이지 중 인쇄할 일부를 선택합니다."
 
 #. GWEdG
 #: vcl/uiconfig/ui/printdialog.ui:876
@@ -2232,3 +2232,75 @@ msgstr "웹 편집기에서 클립보드를 복사했습니다. 전체 내용을
 msgctxt "stock"
 msgid "_Reset"
 msgstr "초기화(_R)"
+
+#. azXfE
+#: vcl/uiconfig/ui/printdialog.ui:563
+msgctxt "printdialog|extended_tip|rbRangePages"
+msgid "Prints only the pages or slides that you specify in the Pages box."
+msgstr "페이지 상자에 지정한 페이지나 슬라이드만 인쇄합니다."
+
+#. svd2Q
+#: vcl/uiconfig/ui/printdialog.ui:755
+msgctxt "printdialog|extended_tip|reverseorder"
+msgid "Check to print pages in reverse order."
+msgstr "페이지를 역순으로 인쇄하려면 선택합니다."
+
+#. X4Am9
+#: vcl/uiconfig/ui/printdialog.ui:818
+msgctxt "printdialog|extended_tip|collate"
+msgid "Check to not rely on the printer to create collated copies but create a print job for each copy instead."
+msgstr "프린터의 한 부씩 인쇄 기능에 맡기지 않고 매수마다 인쇄 작업을 따로 만들려면 선택합니다."
+
+#. PkAo9
+#: vcl/uiconfig/ui/printdialog.ui:969
+msgctxt "printdialog|extended_tip|pageorientationbox"
+msgid "Select the orientation of the paper."
+msgstr "용지 방향을 선택합니다."
+
+#. ok8Lw
+#: vcl/uiconfig/ui/printdialog.ui:1035
+msgctxt "printdialog|extended_tip|pagespersheetbtn"
+msgid "Print multiple pages per sheet of paper."
+msgstr "용지 한 장에 여러 페이지를 인쇄합니다."
+
+#. duVEo
+#: vcl/uiconfig/ui/printdialog.ui:1084
+msgctxt "printdialog|extended_tip|pagespersheetbox"
+msgid "Select how many pages to print per sheet of paper."
+msgstr "용지 한 장에 인쇄할 페이지 수를 선택합니다."
+
+#. X8bjE
+#: vcl/uiconfig/ui/printdialog.ui:1117
+msgctxt "printdialog|extended_tip|pagerows"
+msgid "Select number of rows."
+msgstr "행 수를 선택합니다."
+
+#. Z2EDz
+#: vcl/uiconfig/ui/printdialog.ui:1148
+msgctxt "printdialog|extended_tip|pagecols"
+msgid "Select number of columns."
+msgstr "열 수를 선택합니다."
+
+#. QxE58
+#: vcl/uiconfig/ui/printdialog.ui:1179
+msgctxt "printdialog|extended_tip|pagemarginsb"
+msgid "Select margin between individual pages on each sheet of paper."
+msgstr "각 용지에서 페이지 사이의 여백을 선택합니다."
+
+#. EDFnW
+#: vcl/uiconfig/ui/printdialog.ui:1222
+msgctxt "printdialog|extended_tip|sheetmarginsb"
+msgid "Select margin between the printed pages and paper edge."
+msgstr "인쇄된 페이지와 용지 가장자리 사이의 여백을 선택합니다."
+
+#. DvF8r
+#: vcl/uiconfig/ui/printdialog.ui:1272
+msgctxt "printdialog|extended_tip|orderbox"
+msgid "Select order in which pages are to be printed."
+msgstr "페이지를 인쇄할 순서를 선택합니다."
+
+#. 8aAGu
+#: vcl/uiconfig/ui/printdialog.ui:1293
+msgctxt "printdialog|extended_tip|bordercb"
+msgid "Check to draw a border around each page."
+msgstr "각 페이지 둘레에 테두리를 그리려면 선택합니다."

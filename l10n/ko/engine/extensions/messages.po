@@ -399,7 +399,7 @@ msgstr "링크 활성화"
 #: extensions/uiconfig/spropctrlr/ui/labelselectiondialog.ui:99
 msgctxt "labelselectiondialog|label"
 msgid "These are control fields that can be used as label fields for the $controlclass$ $controlname$."
-msgstr "이 필드는 $control_class$ $control_name$에 대한 레이블 필드로 사용할 수 있는 컨트롤 필드입니다."
+msgstr "$controlclass$ $controlname$의 레이블 필드로 사용할 수 있는 컨트롤 필드입니다."
 
 #. NT324
 #: extensions/uiconfig/spropctrlr/ui/labelselectiondialog.ui:170

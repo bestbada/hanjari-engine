@@ -1512,3 +1512,15 @@ msgstr "구조"
 msgctxt "stock"
 msgid "_Reset"
 msgstr "초기화(_R)"
+
+#. d2ndY
+#: filter/inc/strings.hrc:75
+msgctxt "STR_WARN_TRANSP_CONVERTED"
+msgid "Some objects were converted to an image in order to remove transparencies, because the target PDF format does not support transparencies. Possibly better results can be achieved if you remove the transparent objects before exporting."
+msgstr "대상 PDF 형식은 투명도를 지원하지 않으므로 투명도를 없애기 위해 일부 개체를 이미지로 변환했습니다. 내보내기 전에 투명 개체를 제거하면 더 좋은 결과를 얻을 수 있습니다."
+
+#. x2ex7
+#: filter/uiconfig/ui/xmlfiltertabpagetransformation.ui:44
+msgctxt "xmlfiltertabpagetransformation|extended_tip|doc"
+msgid "Enter the DOCTYPE of the XML file."
+msgstr "XML 파일의 DOCTYPE을 입력합니다."

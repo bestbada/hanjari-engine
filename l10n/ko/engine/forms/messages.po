@@ -20,7 +20,7 @@ msgstr ""
 #: forms/inc/strings.hrc:45
 msgctxt "RID_STR_INVALID_VALIDATOR"
 msgid "The control is connected to an external value binding, which at the same time acts as validator. You need to revoke the value binding, before you can set a new validator."
-msgstr "이 컨트롤은 외부 값 바인딩에 연결되어 있으며 동시에 검증자 역할을 합니다. 새 검증자를 설정하기 전에 값 바인딩을 폐기해야 합니다."
+msgstr "이 컨트롤은 외부 값 바인딩에 연결되어 있으며 동시에 검증자 역할을 합니다. 새 검증자를 설정하기 전에 값 바인딩을 해제해야 합니다."
 
 #. o7BXD
 #: forms/inc/strings.hrc:72
@@ -37,3 +37,75 @@ msgstr "아니요(_N)"
 msgctxt "stock"
 msgid "_Reset"
 msgstr "초기화(_R)"
+
+#. L9J7Z
+#: forms/inc/strings.hrc:33
+msgctxt "RID_ERR_REFRESHING_FORM"
+msgid "The data content could not be updated"
+msgstr "데이터 내용을 업데이트하지 못했습니다"
+
+#. Bu48A
+#: forms/inc/strings.hrc:51
+msgctxt "RID_STR_FEATURE_NOT_EXECUTABLE"
+msgid "This function cannot be executed, but is only for status queries."
+msgstr "이 기능은 실행할 수 없으며 상태 조회에만 사용됩니다."
+
+#. xr8Fy
+#: forms/inc/strings.hrc:60
+msgctxt "RID_STR_XFORMS_VALUE_MAX_INCL"
+msgid "The value must be smaller than or equal to $2."
+msgstr "값이 $2보다 작거나 같아야 합니다."
+
+#. yFzvb
+#: forms/inc/strings.hrc:62
+msgctxt "RID_STR_XFORMS_VALUE_MIN_INCL"
+msgid "The value must be greater than or equal to $2."
+msgstr "값이 $2보다 크거나 같아야 합니다."
+
+#. 8CqwC
+#: forms/inc/strings.hrc:63
+msgctxt "RID_STR_XFORMS_VALUE_MIN_EXCL"
+msgid "The value must be greater than $2."
+msgstr "값이 $2보다 커야 합니다."
+
+#. zcC3f
+#: forms/inc/strings.hrc:64
+msgctxt "RID_STR_XFORMS_VALUE_TOTAL_DIGITS"
+msgid "$2 digits allowed at most."
+msgstr "최대 $2자리까지 허용됩니다."
+
+#. EFgBN
+#: forms/inc/strings.hrc:65
+msgctxt "RID_STR_XFORMS_VALUE_FRACTION_DIGITS"
+msgid "$2 fraction digits allowed at most."
+msgstr "소수 자릿수는 최대 $2자리까지 허용됩니다."
+
+#. fFbKg
+#: forms/inc/strings.hrc:66
+msgctxt "RID_STR_XFORMS_VALUE_LENGTH"
+msgid "The string must be $2 characters long."
+msgstr "문자열이 $2자여야 합니다."
+
+#. CzF3L
+#: forms/inc/strings.hrc:67
+msgctxt "RID_STR_XFORMS_VALUE_MIN_LENGTH"
+msgid "The string must be at least $2 characters long."
+msgstr "문자열이 최소 $2자여야 합니다."
+
+#. effSk
+#: forms/inc/strings.hrc:68
+msgctxt "RID_STR_XFORMS_VALUE_MAX_LENGTH"
+msgid "The string can only be $2 characters long at most."
+msgstr "문자열은 최대 $2자까지 가능합니다."
+
+#. SFp7z
+#: forms/inc/strings.hrc:82
+msgctxt "RID_STR_XFORMS_PATTERN_DOESNT_MATCH"
+msgid "The string '$1' does not match the required regular expression '$2'."
+msgstr "문자열 '$1'이(가) 필요한 정규식 '$2'와(과) 일치하지 않습니다."
+
+#. AGvgC
+#: forms/inc/strings.hrc:84
+msgctxt "RID_STR_XFORMS_CANT_REMOVE_TYPE"
+msgid "This is a built-in type and cannot be removed."
+msgstr "내장 유형이므로 제거할 수 없습니다."

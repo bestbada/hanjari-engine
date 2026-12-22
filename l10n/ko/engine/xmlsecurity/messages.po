@@ -353,3 +353,27 @@ msgstr "검색"
 msgctxt "stock"
 msgid "_Reset"
 msgstr "초기화(_R)"
+
+#. YFxBG
+#: xmlsecurity/inc/strings.hrc:39
+msgctxt "STR_XMLSECDLG_OLD_ODF_FORMAT"
+msgid ""
+"This document contains signatures in ODF 1.1 (OpenOffice.org 2.x) format. Signing documents in %PRODUCTNAME %PRODUCTVERSION requires ODF 1.2 format version. Thus no signatures can be added or removed to this document.\n"
+"\n"
+"Save document in ODF 1.2 format and add all desired signatures again."
+msgstr ""
+"이 문서에는 ODF 1.1 (OpenOffice.org 2.x) 형식의 서명이 포함되어 있습니다. %PRODUCTNAME %PRODUCTVERSION에서 문서에 서명하려면 ODF 1.2 형식을 사용해야 합니다. 따라서 이 문서에 서명을 추가하거나 제거할 수 없습니다.\n"
+"\n"
+"문서를 ODF 1.2 형식으로 저장하고, 원하는 서명을 모두 다시 추가하십시오."
+
+#. Za9FH
+#: xmlsecurity/uiconfig/ui/securitylevelpage.ui:18
+msgctxt "securitylevelpage|low"
+msgid ""
+"_Low (not recommended).\n"
+"All macros will be executed without confirmation.\n"
+"Use this setting only if you are certain that all documents that will be opened are safe."
+msgstr ""
+"낮음(_L)(권장하지 않음).\n"
+"모든 매크로를 확인 없이 실행합니다.\n"
+"여는 모든 문서가 안전하다고 확신하는 경우에만 이 설정을 사용하십시오."
