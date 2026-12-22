@@ -1,0 +1,53 @@
+diff --git a/android/lib/build.gradle b/android/lib/build.gradle
+index 307e29c..4ac219a 100644
+--- a/android/lib/build.gradle
++++ b/android/lib/build.gradle
+@@ -143,6 +143,10 @@ tasks.register('copyUnpackAssets', Copy) {
+                 "opens___.ttf"
+         ]
+     }
++    // 한자리: 한글 글꼴과 OFL 원문. build.yml이 앱 빌드 전에 받아 둔다
++    into('user/fonts') {
++        from 'hanjari-fonts'
++    }
+     into('etc/fonts') {
+         from 'fonts.conf'
+         doFirst {
+diff --git a/android/lib/fonts.conf b/android/lib/fonts.conf
+index 51355b7..71f349f 100644
+--- a/android/lib/fonts.conf
++++ b/android/lib/fonts.conf
+@@ -27,6 +27,33 @@
+ 		</prefer>
+ 	</alias>
+ 
++<!--
++  한자리: 폰에 없는 한글 글꼴을 무료판(oo-fonts.js)과 같은 짝으로 바꾼다.
++  문서에 적힌 이름 그대로 찾으므로 한글 이름과 영어 이름을 모두 적는다.
++-->
++	<alias binding="same"><family>Nanum Gothic</family><accept><family>NanumGothic</family></accept></alias>
++	<alias binding="same"><family>나눔고딕</family><accept><family>NanumGothic</family></accept></alias>
++	<alias binding="same"><family>맑은 고딕</family><accept><family>NanumGothic</family></accept></alias>
++	<alias binding="same"><family>Malgun Gothic</family><accept><family>NanumGothic</family></accept></alias>
++	<alias binding="same"><family>굴림</family><accept><family>NanumGothic</family></accept></alias>
++	<alias binding="same"><family>Gulim</family><accept><family>NanumGothic</family></accept></alias>
++	<alias binding="same"><family>돋움</family><accept><family>NanumGothic</family></accept></alias>
++	<alias binding="same"><family>Dotum</family><accept><family>NanumGothic</family></accept></alias>
++	<alias binding="same"><family>함초롬돋움</family><accept><family>NanumGothic</family></accept></alias>
++	<alias binding="same"><family>HCR Dotum</family><accept><family>NanumGothic</family></accept></alias>
++	<alias binding="same"><family>Nanum Myeongjo</family><accept><family>NanumMyeongjo</family></accept></alias>
++	<alias binding="same"><family>나눔명조</family><accept><family>NanumMyeongjo</family></accept></alias>
++	<alias binding="same"><family>바탕</family><accept><family>NanumMyeongjo</family></accept></alias>
++	<alias binding="same"><family>Batang</family><accept><family>NanumMyeongjo</family></accept></alias>
++	<alias binding="same"><family>궁서</family><accept><family>NanumMyeongjo</family></accept></alias>
++	<alias binding="same"><family>Gungsuh</family><accept><family>NanumMyeongjo</family></accept></alias>
++	<alias binding="same"><family>함초롬바탕</family><accept><family>NanumMyeongjo</family></accept></alias>
++	<alias binding="same"><family>HCR Batang</family><accept><family>NanumMyeongjo</family></accept></alias>
++	<alias binding="same"><family>휴먼명조</family><accept><family>NanumMyeongjo</family></accept></alias>
++	<alias binding="same"><family>본고딕</family><accept><family>Noto Sans KR</family></accept></alias>
++	<alias binding="same"><family>Source Han Sans KR</family><accept><family>Noto Sans KR</family></accept></alias>
++	<alias binding="same"><family>Pretendard</family><accept><family>Noto Sans KR</family></accept></alias>
++
+ <!--
+   Accept deprecated 'mono' alias, replacing it with 'monospace'
+ -->

@@ -1,0 +1,48 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index 795ff00..d12d221 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6209,3 +6209,43 @@ img#collab-choice-avatar {
+ 		box-shadow: -16px 0 0 var(--color-background-lighter), 16px 0 0 var(--color-background-lighter), 0 16px 0 var(--color-background-lighter), -16px 16px 0 var(--color-background-lighter), 16px 16px 0 var(--color-background-lighter);
+ 	}
+ }
++
++/* 한자리: 폰 폭에서 창의 나머지 탭(배경, 투명도, 탭 설정 등)과 마법사 창도 옆으로 밀지 않게 한다 */
++@media (max-width: 480px) {
++
++	/* 옆으로 나란한 덩어리는 자리가 없으면 다음 줄로 내린다 */
++	.hanjari-phone .lokdialog_container .ui-tabs-content [style*='grid-auto-flow: column']:has(> .ui-grid, > .ui-frame-container, > div > .ui-frame-container),
++	.hanjari-phone .lokdialog_container :is(#colorpanels, #ParagraphTabsPage, #TransparencyTabPage #box2, #FormulaDialog #paned1) {
++		display: flex !important;
++		flex-wrap: wrap;
++	}
++
++	.hanjari-phone [id^='TemplateDialog'] #frame1 #grid2,
++	.hanjari-phone [id^='CHART2_HID_SCH_WIZARD'] #grid1 {
++		display: flex;
++		flex-direction: column;
++		align-items: stretch;
++	}
++
++	/* 묶음과 설명 글에 고정된 최소 폭을 풀어 글이 줄바꿈되게 한다 */
++	.hanjari-phone .lokdialog_container .ui-tabs-content .ui-frame-container,
++	.hanjari-phone .lokdialog_container .ui-tabs-content .ui-text,
++	.hanjari-phone #FormulaDialog #box3 {
++		min-width: 0 !important;
++	}
++
++	.hanjari-phone .lokdialog_container .ui-tabs-content .ui-text {
++		white-space: normal;
++	}
++
++	/* 미리보기 그림은 창 폭에 맞춘다 */
++	.hanjari-phone .lokdialog_container .ui-scrollwindow.has-ui-drawing-area,
++	.hanjari-phone .lokdialog_container .ui-drawing-area {
++		max-width: 100%;
++	}
++
++	/* 표의 열 너비 칸은 그 줄만 옆으로 민다 */
++	.hanjari-phone #TableColumnPage #frame7-content {
++		overflow-x: auto;
++	}
++}

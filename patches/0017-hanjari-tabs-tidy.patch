@@ -1,0 +1,41 @@
+diff --git a/browser/src/initialization/androidAppInitializer.ts b/browser/src/initialization/androidAppInitializer.ts
+index c2289e1..7d22c0b 100644
+--- a/browser/src/initialization/androidAppInitializer.ts
++++ b/browser/src/initialization/androidAppInitializer.ts
+@@ -14,6 +14,8 @@ class AndroidAppInitializer extends AppInitializerBase {
+ 		super();
+ 
+ 		window.ThisIsTheAndroidApp = true;
++		// 한자리: 이 앱에는 서명할 인증서를 넣는 길이 없어 서명 단추를 보이지 않는다(이미 서명된 문서의 상태 표시는 남는다)
++		window.documentSigningEnabled = false;
+ 		// 한자리: 폰(짧은 변 768 미만)이면 탭 메뉴를 폰에 맞춘다(묶음 안 접기, 단추 이름표). mode.ts의 옛 폰 판정과 같은 기준
+ 		if (screen.width < 768 || screen.height < 768)
+ 			document.documentElement.classList.add('hanjari-phone');
+diff --git a/browser/src/layer/tile/CanvasTileLayer.js b/browser/src/layer/tile/CanvasTileLayer.js
+index dc7f899..70664a2 100644
+--- a/browser/src/layer/tile/CanvasTileLayer.js
++++ b/browser/src/layer/tile/CanvasTileLayer.js
+@@ -4704,7 +4704,8 @@ window.L.CanvasTileLayer = window.L.Layer.extend({
+ 		this._initContainer();
+ 
+ 		const showSidebarWriter = window.prefs.getBoolean('text.ShowSidebar');
+-		if (this.isWriter() && showSidebarWriter) {
++		// 한자리: 폰에서는 저장된 값과 상관없이 속성 창을 닫은 채 시작한다(엔진이 내용을 보내지 않아 빈 창이 남는다)
++		if (this.isWriter() && showSidebarWriter && window.mode.desktopView()) {
+ 			if (map.sidebar)
+ 				map.sidebar.showSidebar();
+ 			else
+diff --git a/browser/src/map/Map.js b/browser/src/map/Map.js
+index 5197aeb..44fe905 100644
+--- a/browser/src/map/Map.js
++++ b/browser/src/map/Map.js
+@@ -333,7 +333,8 @@ window.L.Map = window.L.Evented.extend({
+ 					// then the command is hidden like an unsupported format -- the banner still
+ 					// shows the classification. wsd also drops the command, so this is only UX.
+ 					var canChange = !this['wopi'] || this['wopi'].UserCanChangeSecurityLabel;
+-					var supported = !!e.commandValues.supported && canChange;
++					// 한자리: 안드로이드 앱에는 고를 보안 레이블 정책(SPIF) 파일이 없어 단추를 보이지 않는다
++					var supported = !!e.commandValues.supported && canChange && !window.ThisIsTheAndroidApp;
+ 					// What the notebookbar was last built with: its builders read
+ 					// _securityLabelSupported, so this is the layout on screen.
+ 					var wasSupported = this._securityLabelSupported === true;
