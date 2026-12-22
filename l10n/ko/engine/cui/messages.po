@@ -3932,6 +3932,12 @@ msgctxt "baselinksdialog|LINKS"
 msgid "Element"
 msgstr "요소"
 
+#. NpTPK
+#: cui/uiconfig/ui/baselinksdialog.ui:356
+msgctxt "baselinksdialog|AUTOMATIC"
+msgid "_Automatic"
+msgstr "자동(_A)"
+
 #. x8SG6
 #: cui/uiconfig/ui/baselinksdialog.ui:385
 msgctxt "baselinksdialog|extended_tip|MANUAL"
@@ -6476,6 +6482,12 @@ msgstr "선 스타일 저장"
 msgctxt "linestyletabpage|CTL_PREVIEW-atkobject"
 msgid "Example"
 msgstr "예제"
+
+#. 2q5YF
+#: cui/uiconfig/ui/linetabpage.ui:86
+msgctxt "linetabpage|menuitem2"
+msgid "_Automatic"
+msgstr "자동(_A)"
 
 #. sBL64
 #: cui/uiconfig/ui/linetabpage.ui:260
@@ -10735,6 +10747,12 @@ msgstr "끝날 때 텍스트 표시(_V)"
 msgctxt "textanimtabpage|FT_AMOUNT"
 msgid "Increment:"
 msgstr "증가량:"
+
+#. cKvSH
+#: cui/uiconfig/ui/textanimtabpage.ui:470
+msgctxt "textanimtabpage|TSB_AUTO"
+msgid "_Automatic"
+msgstr "자동(_A)"
 
 #. xq5Sb
 #: cui/uiconfig/ui/textanimtabpage.ui:482

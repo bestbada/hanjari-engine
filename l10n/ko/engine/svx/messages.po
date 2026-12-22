@@ -616,6 +616,12 @@ msgctxt "SIP_EE_PARA_BULLET"
 msgid "Bullets and Numberings"
 msgstr "글머리 기호 및 번호 매기기"
 
+#. feirn
+#: include/svx/strings.hrc:484
+msgctxt "SIP_EE_PARA_SBL"
+msgid "Line spacing"
+msgstr "줄 간격"
+
 #. PFSUR
 #: include/svx/strings.hrc:498
 msgctxt "SIP_EE_CHAR_ESCAPEMENT"
@@ -6233,6 +6239,12 @@ msgctxt "extended_tip|OptGridPage"
 msgid "Specifies the settings for the configurable grid on your document pages. This grid helps you determine the exact position of your objects. You can also set this grid in line with the \"magnetic\" snap grid."
 msgstr "문서 페이지에서 구성할 수 있는 눈금의 설정을 지정합니다. 이 눈금은 개체의 정확한 위치를 정하는 데 도움이 됩니다. 이 눈금을 \"자석\" 물림 눈금에 맞춰 설정할 수도 있습니다."
 
+#. CAibt
+#: svx/uiconfig/ui/paralinespacingcontrol.ui:107
+msgctxt "paralinespacingcontrol|label3"
+msgid "Line Spacing:"
+msgstr "줄 간격:"
+
 #. 5jgLT
 #: svx/uiconfig/ui/paralinespacingcontrol.ui:126
 msgctxt "paralinespacingcontrol|line_dist"
@@ -6803,6 +6815,12 @@ msgctxt "sidebarparagraph|belowparaspacing-atkobject"
 msgid "Below Paragraph Spacing"
 msgstr "단락 아래 간격"
 
+#. EK89C
+#: svx/uiconfig/ui/sidebarparagraph.ui:397
+msgctxt "sidebarparagraph|setlinespacing|tooltip_text"
+msgid "Line Spacing"
+msgstr "줄 간격"
+
 #. mpMaQ
 #: svx/uiconfig/ui/sidebarparagraph.ui:451
 msgctxt "sidebarparagraph|increaseindent|tooltip_text"
@@ -7199,6 +7217,12 @@ msgctxt "surfacewindow|RID_SVXSTR_METALMSO"
 msgid "Meta_l (MS-compatible)"
 msgstr "금속 (MS 호환)(_L)"
 
+#. ECSGJ
+#: svx/uiconfig/ui/tablewindow.ui:36
+msgctxt "tablewindow|moreoptions"
+msgid "_More Options"
+msgstr "추가 옵션(_M)"
+
 #. BsL29
 #: svx/uiconfig/ui/tablewindow.ui:40
 msgctxt "tablewindow|moreoptions|tooltip_text"
@@ -7216,6 +7240,12 @@ msgstr "0.0"
 msgctxt "textunderlinecontrol|wave|tooltip_text"
 msgid "Wave"
 msgstr "물결선"
+
+#. xJTZe
+#: svx/uiconfig/ui/textunderlinecontrol.ui:250
+msgctxt "textunderlinecontrol|moreoptions"
+msgid "_More Options..."
+msgstr "추가 옵션(_M)..."
 
 #. b73Ag
 #: svx/uiconfig/ui/themecoloreditdialog.ui:10
@@ -7529,7 +7559,7 @@ msgstr "아래:"
 
 msgctxt "sidebarparagraph|linespacinglabel"
 msgid "Line Spacing:"
-msgstr "행간:"
+msgstr "줄 간격:"
 
 msgctxt "sidebarparagraph|beforetextindentlabel"
 msgid "Before:"

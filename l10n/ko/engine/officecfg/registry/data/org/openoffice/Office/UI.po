@@ -10396,6 +10396,16 @@ msgctxt ""
 msgid "Insert columns after"
 msgstr "오른쪽에 열 삽입"
 
+#. 3QC4Z
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:PasteSpecial\n"
+"PopupLabel\n"
+"value.text"
+msgid "~More Options..."
+msgstr "추가 옵션(~M)..."
+
 #. eG4dp
 #: WriterCommands.xcu
 msgctxt ""

@@ -4965,6 +4965,30 @@ msgctxt "conditionalentry|datetype"
 msgid "Last month"
 msgstr "지난달"
 
+#. TMvBu
+#: sc/uiconfig/scalc/ui/conditionalentry.ui:395
+msgctxt "conditionalentry|options"
+msgid "More Options..."
+msgstr "추가 옵션..."
+
+#. JWFYN
+#: sc/uiconfig/scalc/ui/conditionalentry.ui:410
+msgctxt "conditionalentry|colscalemin"
+msgid "Automatic"
+msgstr "자동"
+
+#. jYZ4B
+#: sc/uiconfig/scalc/ui/conditionalentry.ui:429
+msgctxt "conditionalentry|colscalemiddle"
+msgid "Automatic"
+msgstr "자동"
+
+#. F63FN
+#: sc/uiconfig/scalc/ui/conditionalentry.ui:448
+msgctxt "conditionalentry|colscalemax"
+msgid "Automatic"
+msgstr "자동"
+
 #. VP7Xe
 #: sc/uiconfig/scalc/ui/conditionalformatdialog.ui:132
 msgctxt "conditionalformatdialog|extended_tip|list"
@@ -5127,11 +5151,23 @@ msgctxt "createnamesdialog|left"
 msgid "_Left column"
 msgstr "왼쪽 열(_L)"
 
+#. 6B7HL
+#: sc/uiconfig/scalc/ui/databaroptions.ui:132
+msgctxt "databaroptions|min"
+msgid "Automatic"
+msgstr "자동"
+
 #. 7b5oQ
 #: sc/uiconfig/scalc/ui/databaroptions.ui:142
 msgctxt "databaroptions|extended_tip|min"
 msgid "Select the way the minimum is set"
 msgstr "최솟값을 설정하는 방법을 선택합니다"
+
+#. DiBWL
+#: sc/uiconfig/scalc/ui/databaroptions.ui:157
+msgctxt "databaroptions|max"
+msgid "Automatic"
+msgstr "자동"
 
 #. TJFRE
 #: sc/uiconfig/scalc/ui/databaroptions.ui:167
@@ -5186,6 +5222,12 @@ msgstr "채우기 색을 단색으로 할지 그라데이션으로 할지 선택
 msgctxt "databaroptions|label9"
 msgid "Color of vertical axis:"
 msgstr "세로 축 색상:"
+
+#. 5j8jz
+#: sc/uiconfig/scalc/ui/databaroptions.ui:421
+msgctxt "databaroptions|axis_pos"
+msgid "Automatic"
+msgstr "자동"
 
 #. f95PC
 #: sc/uiconfig/scalc/ui/databaroptions.ui:427
@@ -8156,6 +8198,12 @@ msgstr "클립보드의 내용을 지정한 형식으로 현재 문서에 삽입
 msgctxt "pivotfielddialog|extended_tip|options"
 msgid "Opens the Data Field Options dialog. The Options button is visible for filters and column or row fields only."
 msgstr "데이터 필드 옵션 대화 상자를 엽니다. 옵션 단추는 필터와 열 필드 또는 행 필드에만 표시됩니다."
+
+#. ABmZC
+#: sc/uiconfig/scalc/ui/pivotfielddialog.ui:148
+msgctxt "pivotfielddialog|auto"
+msgid "_Automatic"
+msgstr "자동(_A)"
 
 #. k2AjG
 #: sc/uiconfig/scalc/ui/pivotfielddialog.ui:211

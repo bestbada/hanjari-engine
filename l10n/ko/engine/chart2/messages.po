@@ -1005,6 +1005,12 @@ msgctxt "tp_RangeChooser|label2"
 msgid "End Table Index"
 msgstr "끝 표 번호"
 
+#. D6Bre
+#: chart2/uiconfig/ui/tp_Scale.ui:118
+msgctxt "tp_Scale|LB_AXIS_TYPE"
+msgid "Automatic"
+msgstr "자동"
+
 #. TsHtd
 #: chart2/uiconfig/ui/tp_Scale.ui:265
 msgctxt "tp_Scale|TXT_TIME_RESOLUTION"

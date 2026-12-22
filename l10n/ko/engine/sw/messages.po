@@ -11325,6 +11325,18 @@ msgctxt "outlinepositionpage|label17"
 msgid "Preview"
 msgstr "미리 보기"
 
+#. 9GNY9
+#: sw/uiconfig/swriter/ui/pagecolumncontrol.ui:245
+msgctxt "pagecolumncontrol|moreoptions"
+msgid "_More Options"
+msgstr "추가 옵션(_M)"
+
+#. tG9pB
+#: sw/uiconfig/swriter/ui/pagecolumncontrol.ui:249
+msgctxt "pagecolumncontrol|moreoptions|tooltip_text"
+msgid "More Options"
+msgstr "추가 옵션"
+
 #. F77AC
 #: sw/uiconfig/swriter/ui/pagefooterpanel.ui:47
 msgctxt "PageFooterPanel|extended_tip|FooterMarginPreset"
@@ -11444,6 +11456,18 @@ msgstr "왼쪽(_L)"
 msgctxt "pagemargincontrol|label1"
 msgid "Custom"
 msgstr "사용자 지정"
+
+#. LKnbm
+#: sw/uiconfig/swriter/ui/pagemargincontrol.ui:474
+msgctxt "pagemargincontrol|moreoptions"
+msgid "_More Options"
+msgstr "추가 옵션(_M)"
+
+#. SGvTq
+#: sw/uiconfig/swriter/ui/pagemargincontrol.ui:478
+msgctxt "pagemargincontrol|moreoptions|tooltip_text"
+msgid "More Options"
+msgstr "추가 옵션"
 
 #. DVeaU
 #: sw/uiconfig/swriter/ui/pagenumberdlg.ui:8
@@ -11576,6 +11600,18 @@ msgstr "쪽 번호 매기기 방식을 선택합니다."
 msgctxt "pagenumberdlg|previewLabel"
 msgid "Preview"
 msgstr "미리 보기"
+
+#. gks9T
+#: sw/uiconfig/swriter/ui/pagesizecontrol.ui:107
+msgctxt "pagesizecontrol|moreoptions"
+msgid "_More Options"
+msgstr "추가 옵션(_M)"
+
+#. WP4wn
+#: sw/uiconfig/swriter/ui/pagesizecontrol.ui:111
+msgctxt "pagesizecontrol|moreoptions|tooltip_text"
+msgid "More Options"
+msgstr "추가 옵션"
 
 #. PF9ME
 #: sw/uiconfig/swriter/ui/pagestylespanel.ui:48
