@@ -1,0 +1,282 @@
+diff --git a/browser/images/dark/lc_cleararrows.svg b/browser/images/dark/lc_cleararrows.svg
+new file mode 100644
+index 0000000..6b7c74d
+--- /dev/null
++++ b/browser/images/dark/lc_cleararrows.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m21 2-5.755859.3339844 1.03125 1.7324218-10.7636722 5.7753907h-.0019532c-.214701-.1383018-.2111789-.1210558-.3398437-.1992188-.0226226-.0203803-.0489918-.0352092-.0722657-.0546875-.0597522-.0498825-.1217153-.094777-.1855468-.1386718-.0789226-.0544672-.159923-.1035932-.2441406-.1484376-.06321-.0335494-.1255647-.0657455-.1914063-.09375-.0971864-.0415484-.1970851-.0726158-.2988281-.1015624-.0590111-.0166811-.1154912-.0384505-.1757813-.0507813-.160371-.0331382-.3243299-.0517175-.4902343-.0527344-.0039792-.0000244-.0077378-.0019477-.0117188-.0019531-.6898128 0-1.3132986.2806382-1.765625.7324219-.4530387.4524951-.734375 1.0766791-.734375 1.7675781s.2813363 1.315083.734375 1.767578c.1128145.112679.2346052.215117.3671875.304688h.0019531c.1325934.08945.2748108.167439.4238282.230468h.0019531c.1490364.06291.3046705.113309.4667969.146485.1633238.033549.3326152.050781.5058593.050781.1707811-.000232.3389385-.022391.5039063-.056641.052192-.0108.1011059-.028898.1523437-.042968.1125652-.03094.2230331-.06503.3300781-.111329.055173-.023839.1068367-.052318.1601563-.080078.097332-.05065.1909154-.106531.28125-.169922.051983-.03645.103101-.07281.1523437-.113281.0291861-.02399.0616628-.042969.0898438-.068359.1281145-.07783.1259635-.06283.3378906-.199219h.0019532l4.4960932 2.267578 5.410157 3.027344.453125-.453125-1.017578-1.017578-4.769532-2.669922-4.0605465-2.023438h-.0019531c-.07418-.04939-.051917-.033361-.125-.082031.01986-.06826.0368052-.137331.0507812-.207031.054788.000519.086061-.0026.1523438 0h.0019531 4.8984375.265625 1.089844 1.34375.001953 4.298828l.001953 2 4.998047-2.5-2.6875-1.34375-2.3125-1.15625v2h-5.646484-1.085938-.267578-4.8984375-.0019531c-.00767.000233-.078537-.0032-.1503906 0-.0136901-.07041-.0310933-.140018-.0507813-.208984.065234-.0433.05091-.031425.1210937-.078125l.0019532-.001953h.0019531l4.0644535-2.273438v-.0019531l6.703125-3.5019531 1.03125 1.7324218zm-3 18.128906-.658203.658203 1.398437.082032z" fill="#1e8bcd"/><path d="m22.285683 12.999968-4.285715 4.285714-4.285715-4.285714-.714285.714285 4.285714 4.285715-4.285714 4.285715.714285.714285 4.285715-4.285714 4.285715 4.285714.714285-.714285-4.285714-4.285715 4.285714-4.285715z" fill="#ed3d3b"/></svg>
+\ No newline at end of file
+diff --git a/browser/images/dark/lc_normalviewmode.svg b/browser/images/dark/lc_normalviewmode.svg
+new file mode 100644
+index 0000000..24be747
+--- /dev/null
++++ b/browser/images/dark/lc_normalviewmode.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m2 1v21h20v-21zm1 1h18v19h-18z" fill="#fafafa"/><path d="m3 2h18v19h-18z" fill="none"/><path d="m8 2v3h-5v1h5v3h-5v1h5v3h-5v1h5v3h-5v1h5v3h1v-3h6v3h1v-3h5v-1h-5v-3h5v-1h-5v-3h5v-1h-5v-3h5v-1h-5v-3h-1v3h-6v-3zm1 4h6v3h-6zm0 4h6v3h-6zm0 4h6v3h-6z" fill="#c8c6c4"/></svg>
+\ No newline at end of file
+diff --git a/browser/images/dark/lc_pagebreakmode.svg b/browser/images/dark/lc_pagebreakmode.svg
+new file mode 100644
+index 0000000..1156826
+--- /dev/null
++++ b/browser/images/dark/lc_pagebreakmode.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m3 2h18v19h-18z" fill="none"/><path d="m2 1v16h1v-15h12v-1zm14 0v1h5v15h1v-16zm-14 17v4h13v-1h-12v-3zm19 0v3h-5v1h6v-4z" fill="#fafafa"/><g fill="#ed3d3b"><path d="m15 2h1v3h-1z"/><path d="m15 6h1v3h-1z"/><path d="m15 10h1v3h-1z"/><path d="m15 14h1v3h-1z"/><path d="m15 18h1v3h-1z"/><path d="m3 17h5v1h-5z"/><path d="m9 17h6v1h-6z"/><path d="m16 17h5v1h-5z"/></g><path d="m8 2v3h-5v1h5v3h-5v1h5v3h-5v1h5v3h1v-3h6v-1h-6v-3h6v-1h-6v-3h6v-1h-6v-3z" fill="#c8c6c4"/></svg>
+\ No newline at end of file
+diff --git a/browser/images/dark/lc_showdependents.svg b/browser/images/dark/lc_showdependents.svg
+new file mode 100644
+index 0000000..14f51da
+--- /dev/null
++++ b/browser/images/dark/lc_showdependents.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m22 3v5h-7v-5zm-1 1h-5v3h5zm1 6v5h-7v-5zm-14 0v5h-7v-5zm13 1h-5v3h5zm-14 0h-5v3h5zm15 6v5h-7v-5zm-1 1h-5v3h5z" fill="#fafafa"/><path d="m21 4v3h-5v-3zm0 7v3h-5v-3zm-14 0v3h-5v-3zm14 7v3h-5v-3z" fill="none"/><g fill="#1e8bcd"><path d="m8.4941414 13.99414c-.449403.000092-.670587.54684-.347657.859375l3.4999996 3.5-1.646484 1.646485h4v-4l-1.646484 1.646484-3.4999996-3.5c-.09421-.09737-.223892-.152344-.359375-.152344z"/><path d="m8.4941414 11.00586c-.449403-.000092-.670587-.54684-.347657-.859375l3.4999996-3.5-1.646484-1.646485h4v4l-1.646484-1.646484-3.4999996 3.5c-.09421.09737-.223892.152344-.359375.152344z"/></g></svg>
+\ No newline at end of file
+diff --git a/browser/images/dark/lc_showprecedents.svg b/browser/images/dark/lc_showprecedents.svg
+new file mode 100644
+index 0000000..45aa496
+--- /dev/null
++++ b/browser/images/dark/lc_showprecedents.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m2 3v5h7v-5zm1 1h5v3h-5zm-1 6v5h7v-5zm13 0v5h7v-5zm-12 1h5v3h-5zm13 0h5v3h-5zm-14 6v5h7v-5zm1 1h5v3h-5z" fill="#fafafa"/><path d="m3 4v3h5v-3zm0 7v3h5v-3zm13 0v3h5v-3zm-13 7v3h5v-3z" fill="none"/><path d="m9.4941406 4.9941406c-.4494023.0000914-.6705869.5468399-.3476562.859375l3.4999996 3.5-1.646484 1.6464844h4v-4l-1.646484 1.6464844-3.5000004-3.5c-.0942073-.0973688-.2238918-.1523438-.359375-.1523438zm1.5058594 9.0058594 1.646484 1.646484-3.4999996 3.5c-.3229307.312535-.1017461.859284.3476562.859375.1354831 0 .2651676-.05497.359375-.152343l3.5000004-3.5 1.646484 1.646484v-4z" fill="#1e8bcd"/></svg>
+\ No newline at end of file
+diff --git a/browser/images/lc_cleararrows.svg b/browser/images/lc_cleararrows.svg
+new file mode 100644
+index 0000000..6b7c74d
+--- /dev/null
++++ b/browser/images/lc_cleararrows.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m21 2-5.755859.3339844 1.03125 1.7324218-10.7636722 5.7753907h-.0019532c-.214701-.1383018-.2111789-.1210558-.3398437-.1992188-.0226226-.0203803-.0489918-.0352092-.0722657-.0546875-.0597522-.0498825-.1217153-.094777-.1855468-.1386718-.0789226-.0544672-.159923-.1035932-.2441406-.1484376-.06321-.0335494-.1255647-.0657455-.1914063-.09375-.0971864-.0415484-.1970851-.0726158-.2988281-.1015624-.0590111-.0166811-.1154912-.0384505-.1757813-.0507813-.160371-.0331382-.3243299-.0517175-.4902343-.0527344-.0039792-.0000244-.0077378-.0019477-.0117188-.0019531-.6898128 0-1.3132986.2806382-1.765625.7324219-.4530387.4524951-.734375 1.0766791-.734375 1.7675781s.2813363 1.315083.734375 1.767578c.1128145.112679.2346052.215117.3671875.304688h.0019531c.1325934.08945.2748108.167439.4238282.230468h.0019531c.1490364.06291.3046705.113309.4667969.146485.1633238.033549.3326152.050781.5058593.050781.1707811-.000232.3389385-.022391.5039063-.056641.052192-.0108.1011059-.028898.1523437-.042968.1125652-.03094.2230331-.06503.3300781-.111329.055173-.023839.1068367-.052318.1601563-.080078.097332-.05065.1909154-.106531.28125-.169922.051983-.03645.103101-.07281.1523437-.113281.0291861-.02399.0616628-.042969.0898438-.068359.1281145-.07783.1259635-.06283.3378906-.199219h.0019532l4.4960932 2.267578 5.410157 3.027344.453125-.453125-1.017578-1.017578-4.769532-2.669922-4.0605465-2.023438h-.0019531c-.07418-.04939-.051917-.033361-.125-.082031.01986-.06826.0368052-.137331.0507812-.207031.054788.000519.086061-.0026.1523438 0h.0019531 4.8984375.265625 1.089844 1.34375.001953 4.298828l.001953 2 4.998047-2.5-2.6875-1.34375-2.3125-1.15625v2h-5.646484-1.085938-.267578-4.8984375-.0019531c-.00767.000233-.078537-.0032-.1503906 0-.0136901-.07041-.0310933-.140018-.0507813-.208984.065234-.0433.05091-.031425.1210937-.078125l.0019532-.001953h.0019531l4.0644535-2.273438v-.0019531l6.703125-3.5019531 1.03125 1.7324218zm-3 18.128906-.658203.658203 1.398437.082032z" fill="#1e8bcd"/><path d="m22.285683 12.999968-4.285715 4.285714-4.285715-4.285714-.714285.714285 4.285714 4.285715-4.285714 4.285715.714285.714285 4.285715-4.285714 4.285715 4.285714.714285-.714285-4.285714-4.285715 4.285714-4.285715z" fill="#ed3d3b"/></svg>
+\ No newline at end of file
+diff --git a/browser/images/lc_normalviewmode.svg b/browser/images/lc_normalviewmode.svg
+new file mode 100644
+index 0000000..1a4716b
+--- /dev/null
++++ b/browser/images/lc_normalviewmode.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m2 1v21h20v-21zm1 1h18v19h-18z" fill="#3a3a38"/><path d="m3 2h18v19h-18z" fill="#fafafa"/><path d="m8 2v3h-5v1h5v3h-5v1h5v3h-5v1h5v3h-5v1h5v3h1v-3h6v3h1v-3h5v-1h-5v-3h5v-1h-5v-3h5v-1h-5v-3h5v-1h-5v-3h-1v3h-6v-3zm1 4h6v3h-6zm0 4h6v3h-6zm0 4h6v3h-6z" fill="#797774"/></svg>
+\ No newline at end of file
+diff --git a/browser/images/lc_pagebreakmode.svg b/browser/images/lc_pagebreakmode.svg
+new file mode 100644
+index 0000000..6cc3eb8
+--- /dev/null
++++ b/browser/images/lc_pagebreakmode.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m3 2h18v19h-18z" fill="#fafafa"/><path d="m2 1v16h1v-15h12v-1zm14 0v1h5v15h1v-16zm-14 17v4h13v-1h-12v-3zm19 0v3h-5v1h6v-4z" fill="#3a3a38"/><g fill="#ed3d3b"><path d="m15 2h1v3h-1z"/><path d="m15 6h1v3h-1z"/><path d="m15 10h1v3h-1z"/><path d="m15 14h1v3h-1z"/><path d="m15 18h1v3h-1z"/><path d="m3 17h5v1h-5z"/><path d="m9 17h6v1h-6z"/><path d="m16 17h5v1h-5z"/></g><path d="m8 2v3h-5v1h5v3h-5v1h5v3h-5v1h5v3h1v-3h6v-1h-6v-3h6v-1h-6v-3h6v-1h-6v-3z" fill="#797774"/></svg>
+\ No newline at end of file
+diff --git a/browser/images/lc_showdependents.svg b/browser/images/lc_showdependents.svg
+new file mode 100644
+index 0000000..97155f9
+--- /dev/null
++++ b/browser/images/lc_showdependents.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m22 3v5h-7v-5zm-1 1h-5v3h5zm1 6v5h-7v-5zm-14 0v5h-7v-5zm13 1h-5v3h5zm-14 0h-5v3h5zm15 6v5h-7v-5zm-1 1h-5v3h5z" fill="#3a3a38"/><path d="m21 4v3h-5v-3zm0 7v3h-5v-3zm-14 0v3h-5v-3zm14 7v3h-5v-3z" fill="#fafafa"/><g fill="#1e8bcd"><path d="m8.4941414 13.99414c-.449403.000092-.670587.54684-.347657.859375l3.4999996 3.5-1.646484 1.646485h4v-4l-1.646484 1.646484-3.4999996-3.5c-.09421-.09737-.223892-.152344-.359375-.152344z"/><path d="m8.4941414 11.00586c-.449403-.000092-.670587-.54684-.347657-.859375l3.4999996-3.5-1.646484-1.646485h4v4l-1.646484-1.646484-3.4999996 3.5c-.09421.09737-.223892.152344-.359375.152344z"/></g></svg>
+\ No newline at end of file
+diff --git a/browser/images/lc_showprecedents.svg b/browser/images/lc_showprecedents.svg
+new file mode 100644
+index 0000000..388bdd5
+--- /dev/null
++++ b/browser/images/lc_showprecedents.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m2 3v5h7v-5zm1 1h5v3h-5zm-1 6v5h7v-5zm13 0v5h7v-5zm-12 1h5v3h-5zm13 0h5v3h-5zm-14 6v5h7v-5zm1 1h5v3h-5z" fill="#3a3a38"/><path d="m3 4v3h5v-3zm0 7v3h5v-3zm13 0v3h5v-3zm-13 7v3h5v-3z" fill="#fafafa"/><path d="m9.4941406 4.9941406c-.4494023.0000914-.6705869.5468399-.3476562.859375l3.4999996 3.5-1.646484 1.6464844h4v-4l-1.646484 1.6464844-3.5000004-3.5c-.0942073-.0973688-.2238918-.1523438-.359375-.1523438zm1.5058594 9.0058594 1.646484 1.646484-3.4999996 3.5c-.3229307.312535-.1017461.859284.3476562.859375.1354831 0 .2651676-.05497.359375-.152343l3.5000004-3.5 1.646484 1.646484v-4z" fill="#1e8bcd"/></svg>
+\ No newline at end of file
+diff --git a/browser/src/control/Control.NotebookbarCalc.js b/browser/src/control/Control.NotebookbarCalc.js
+index 289f7dc..5376f38 100644
+--- a/browser/src/control/Control.NotebookbarCalc.js
++++ b/browser/src/control/Control.NotebookbarCalc.js
+@@ -1555,6 +1555,24 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
+ 				]
+ 			},
+ 			{ type: 'separator', id: 'layout-sheetview-break', orientation: 'vertical' },
++			// 한자리: 무료판 보기 탭의 표준·페이지 나누기 미리보기
++			{
++				'id': 'view-normal',
++				'type': 'bigcustomtoolitem',
++				'text': _UNO('.uno:NormalViewMode', 'spreadsheet'),
++				'command': 'normalviewmode',
++				'icon': 'lc_normalviewmode.svg',
++				'accessibility': { focusBack: true, combination: 'NM', de: null }
++			},
++			{
++				'id': 'view-pagebreak',
++				'type': 'bigcustomtoolitem',
++				'text': _UNO('.uno:PagebreakMode', 'spreadsheet'),
++				'command': 'pagebreakmode',
++				'icon': 'lc_pagebreakmode.svg',
++				'accessibility': { focusBack: true, combination: 'PB', de: null }
++			},
++			{ type: 'separator', id: 'view-pagebreak-break', orientation: 'vertical' },
+ 			{
+ 				'type': 'overflowgroup',
+ 				'id': 'view-freeze',
+@@ -2403,6 +2421,38 @@ window.L.Control.NotebookbarCalc = window.L.Control.NotebookbarWriter.extend({
+ 				]
+ 			},
+ 			{ type: 'separator', id: 'formula-rangeoperations-break', orientation: 'vertical' },
++			// 한자리: 무료판 수식 탭의 추적 단추 셋(아이콘은 엔진 colibre에서 가져옴)
++			{
++				'type': 'overflowgroup',
++				'id': 'formula-trace',
++				'name': _UNO('.uno:AuditMenu', 'spreadsheet'),
++				'icon': 'lc_showprecedents.svg',
++				'accessibility': { focusBack: true, combination: 'TP', de: null },
++				'children' : [
++					{
++						'id': 'formula-show-precedents',
++						'type': 'bigtoolitem',
++						'text': _UNO('.uno:ShowPrecedents', 'spreadsheet'),
++						'command': '.uno:ShowPrecedents',
++						'accessibility': { focusBack: true, combination: 'TP', de: null }
++					},
++					{
++						'id': 'formula-show-dependents',
++						'type': 'bigtoolitem',
++						'text': _UNO('.uno:ShowDependents', 'spreadsheet'),
++						'command': '.uno:ShowDependents',
++						'accessibility': { focusBack: true, combination: 'TD', de: null }
++					},
++					{
++						'id': 'formula-clear-arrows',
++						'type': 'bigtoolitem',
++						'text': _UNO('.uno:ClearArrows', 'spreadsheet'),
++						'command': '.uno:ClearArrows',
++						'accessibility': { focusBack: true, combination: 'TC', de: null }
++					},
++				]
++			},
++			{ type: 'separator', id: 'formula-trace-break', orientation: 'vertical' },
+ 			{
+ 				'type': 'container',
+ 				'children': [
+diff --git a/browser/src/control/Control.NotebookbarImpress.js b/browser/src/control/Control.NotebookbarImpress.js
+index 880fa99..5727dc5 100644
+--- a/browser/src/control/Control.NotebookbarImpress.js
++++ b/browser/src/control/Control.NotebookbarImpress.js
+@@ -126,7 +126,7 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 				'accessibility': { focusBack: false, combination: 'P', de: null }
+ 			},
+ 			JSDialog.ImpressTransitionTab.getEntry(),
+-			// JSDialog.ImpressAnimationTab.getEntry(), requires core change
++			JSDialog.ImpressAnimationTab.getEntry(),
+ 			{
+ 				'id': 'Slideshow-tab-label',
+ 				'text': _('Slide Show'),
+@@ -222,7 +222,7 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 			this.getInsertTab(),
+ 			this.getDesignTab(),
+ 			this.getTransitionTab(),
+-			// this.getAnimationTab(), requires core change
++			this.getAnimationTab(),
+ 			this.getSlideshowTab(),
+ 			this.getReviewTab(),
+ 			this.getFormatTab(),
+@@ -553,8 +553,16 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 	},
+ 
+ 	getAnimationTab: function() {
+-		const tab = JSDialog.ImpressAnimationTab;
+-		return this.getTabPage(tab.getName(), tab.getContent());
++		// 한자리: tab.getContent()의 칸은 엔진이 채워 주지 않아 비어 보인다. 대신 엔진의 애니메이션 창을 연다
++		return this.getTabPage(JSDialog.ImpressAnimationTab.getName(), [
++			{
++				'id': 'animation-custom-animation',
++				'type': 'bigtoolitem',
++				'text': _UNO('.uno:CustomAnimation', 'presentation', true),
++				'command': '.uno:CustomAnimation',
++				'accessibility': { focusBack: true, combination: 'CA', de: null }
++			},
++		]);
+ 	},
+ 
+ 	// The setting that the Present From or the View listbox of the Slide Show tab shows: its
+@@ -3050,6 +3058,38 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 				]
+ 			},
+ 			{ type: 'separator', id: 'shape-leavegroup-break', orientation: 'vertical' },
++			// 한자리: 무료판의 도형 병합. 도형을 둘 이상 골라야 켜진다
++			{
++				'type': 'overflowgroup',
++				'id': 'shape-merge-group',
++				'name': _UNO('.uno:Merge', 'presentation'),
++				'icon': 'lc_merge.svg',
++				'accessibility': { focusBack: true, combination: 'MG', de: null },
++				'children' : [
++					{
++						'id': 'shape-merge',
++						'type': 'bigtoolitem',
++						'text': _UNO('.uno:Merge', 'presentation'),
++						'command': '.uno:Merge',
++						'accessibility': { focusBack: true, combination: 'MG', de: null }
++					},
++					{
++						'id': 'shape-substract',
++						'type': 'bigtoolitem',
++						'text': _UNO('.uno:Substract', 'presentation'),
++						'command': '.uno:Substract',
++						'accessibility': { focusBack: true, combination: 'MS', de: null }
++					},
++					{
++						'id': 'shape-intersect',
++						'type': 'bigtoolitem',
++						'text': _UNO('.uno:Intersect', 'presentation'),
++						'command': '.uno:Intersect',
++						'accessibility': { focusBack: true, combination: 'MI', de: null }
++					},
++				]
++			},
++			{ type: 'separator', id: 'shape-merge-break', orientation: 'vertical' },
+ 			{
+ 				'id': 'layout-interaction',
+ 				'type': 'bigtoolitem',
+diff --git a/browser/src/control/Notebookbar.ImpressAnimationTab.ts b/browser/src/control/Notebookbar.ImpressAnimationTab.ts
+index 7c44ef2..5e4ee75 100644
+--- a/browser/src/control/Notebookbar.ImpressAnimationTab.ts
++++ b/browser/src/control/Notebookbar.ImpressAnimationTab.ts
+@@ -25,7 +25,8 @@ class ImpressAnimationTab implements NotebookbarTab {
+ 			name: this.getName(),
+ 			accessibility: {
+ 				focusBack: false,
+-				combination: 'Z',
++				// 한자리: 'Z'는 옵션 단추 ZL, ZA, ZS를 가려서 바꿨다
++				combination: 'L',
+ 				de: null,
+ 			} as NotebookbarAccessibilityDescriptor,
+ 		} as NotebookbarTabEntry;
+diff --git a/browser/src/control/Notebookbar.WriterReferencesTab.ts b/browser/src/control/Notebookbar.WriterReferencesTab.ts
+index 3964bbf..61857bd 100644
+--- a/browser/src/control/Notebookbar.WriterReferencesTab.ts
++++ b/browser/src/control/Notebookbar.WriterReferencesTab.ts
+@@ -185,6 +185,14 @@ class WriterReferencesTab implements NotebookbarTab {
+ 				],
+ 				vertical: 'true',
+ 			},
++			// 한자리: 무료판 참조 탭의 캡션. 그림·표·도형을 골라야 켜진다
++			{
++				id: 'references-insert-caption-dialog',
++				type: 'bigtoolitem',
++				text: _UNO('.uno:InsertCaptionDialog', 'text'),
++				command: '.uno:InsertCaptionDialog',
++				accessibility: { focusBack: true, combination: 'IC', de: null },
++			} as ToolItemWidgetJSON,
+ 			{
+ 				type: 'separator',
+ 				id: 'references-insertreferencefield-break',
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+index 3212993..409e9cf 100644
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -1043,6 +1043,16 @@ class Dispatcher {
+ 			// https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollLeft
+ 			window.L.DomUtil.get('spreadsheet-tab-scroll').scrollLeft = 100000;
+ 		};
++		// 한자리: 엔진은 두 보기의 확대 배율을 따로 기억한다(페이지 나누기는 처음에 60%).
++		// 바꾼 뒤 지금 배율을 다시 보내지 않으면 누른 자리와 셀이 어긋난다.
++		this.actionsMap['normalviewmode'] = function () {
++			app.map.sendUnoCommand('.uno:NormalViewMode');
++			app.map._docLayer._sendClientZoom(true);
++		};
++		this.actionsMap['pagebreakmode'] = function () {
++			app.map.sendUnoCommand('.uno:PagebreakMode');
++			app.map._docLayer._sendClientZoom(true);
++		};
+ 		this.actionsMap['columnrowhighlight'] = function () {
+ 			var newState = !app.map.uiManager.getHighlightMode();
+ 			app.map.uiManager.setHighlightMode(newState);

@@ -1,0 +1,119 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index b96d5d0..795ff00 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6098,3 +6098,114 @@ img#collab-choice-avatar {
+ 	margin: 0;
+ 	overflow: hidden;
+ }
++
++/* 한자리: 폰 폭에서 큰 창(글꼴, 단락, 표 속성, 셀 서식 등)을 옆으로 밀지 않고 쓰게 한다 */
++@media (max-width: 480px) {
++
++	/* 엔진이 창마다 넣는 최소 폭(글꼴 656px 등)을 푼다 */
++	.hanjari-phone .lokdialog_container .root-container > .vertical.jsdialog {
++		min-width: 0 !important;
++	}
++
++	/* 왼쪽 세로 탭 줄(150px)은 위쪽 가로 줄로 옮기고 옆으로 민다 */
++	.hanjari-phone .ui-tabs-root.vertical {
++		grid-template-columns: minmax(0, 1fr);
++	}
++
++	.hanjari-phone .ui-tabs.vertical.jsdialog.ui-widget {
++		width: 100%;
++		height: auto;
++		flex-direction: row;
++		overflow: auto hidden;
++		border-inline-end: 0;
++		border-bottom: 1px solid var(--color-border-lighter);
++	}
++
++	.hanjari-phone .ui-tabs.vertical .ui-tab.jsdialog {
++		width: auto;
++		flex: 0 0 auto;
++		border-inline-start: 0 !important;
++	}
++
++	.hanjari-phone .ui-tabs.vertical .ui-tab.jsdialog .ui-tab-label {
++		white-space: nowrap;
++	}
++
++	.hanjari-phone .ui-tabs.vertical .ui-tab.selected.jsdialog {
++		text-decoration: underline 2px solid rgba(var(--doc-type), 1);
++	}
++
++	.hanjari-phone .ui-tabs-root.vertical > .ui-tabs-content.jsdialog {
++		grid-row: 2;
++		grid-column: 1;
++		padding-left: 0;
++	}
++
++	/* 숨은 탭 페이지가 창의 폭과 높이를 차지하지 않게 한다 */
++	.hanjari-phone .ui-tabs-content.jsdialog {
++		grid-template-columns: minmax(0, 1fr);
++	}
++
++	.hanjari-phone .ui-tabs-content.jsdialog > .ui-content {
++		min-width: 0;
++	}
++
++	.hanjari-phone .ui-tabs-content.jsdialog > .ui-content > *,
++	.hanjari-phone #CharNamePage.ui-grid > .ui-tabs-root {
++		min-width: 0;
++	}
++
++	.hanjari-phone .ui-tabs-content.jsdialog > .ui-content > .single-child-grid {
++		grid-template-columns: minmax(0, 1fr) !important;
++	}
++
++	.hanjari-phone .ui-tabs-content.jsdialog > .ui-content.hidden {
++		height: 0;
++		overflow: hidden;
++	}
++
++	/* 옆으로 나란한 묶음은 위아래로 쌓는다 */
++	.hanjari-phone .lokdialog_container .ui-tabs-content .ui-grid:has(> .ui-frame-container),
++	.hanjari-phone .lokdialog_container .ui-tabs-content .ui-grid:has(> .ui-grid > .ui-frame-container),
++	.hanjari-phone .lokdialog_container #CharNamePage.ui-grid,
++	.hanjari-phone #DrawPageDialog #frame1 #grid2 {
++		display: flex;
++		flex-direction: column;
++		align-items: stretch;
++	}
++
++	.hanjari-phone .lokdialog_container .ui-tabs-content .ui-grid > .ui-grid-cell:empty {
++		display: none;
++	}
++
++	/* 긴 글꼴 이름이 칸을 넓히지 않게 한다 */
++	.hanjari-phone #CharNamePage :is(#gdWestern, #gdAsian, #gdCTL) {
++		grid-template-columns: max-content minmax(0, 1fr) auto !important;
++	}
++
++	.hanjari-phone .lokdialog_container .ui-tabs-content .ui-checkbox-label {
++		white-space: normal;
++	}
++
++	.hanjari-phone .lokdialog_container .ui-checkbox-input {
++		flex-shrink: 0;
++	}
++
++	.hanjari-phone #FindReplaceDialog #checkboxrow {
++		display: flex !important;
++		flex-wrap: wrap;
++	}
++
++	.hanjari-phone .lokdialog_container :is(#search_grid, #replace_grid) {
++		grid-template-columns: max-content minmax(0, 1fr) !important;
++	}
++
++	/* 긴 창에서도 확인·취소가 늘 보이게 아래에 붙인다. 그림자는 여백으로 내용이 비치는 것을 가린다 */
++	.hanjari-phone .lokdialog_container [id^='dialog-action_area'] {
++		position: sticky;
++		bottom: 0;
++		z-index: 1;
++		background-color: var(--color-background-lighter);
++		box-shadow: -16px 0 0 var(--color-background-lighter), 16px 0 0 var(--color-background-lighter), 0 16px 0 var(--color-background-lighter), -16px 16px 0 var(--color-background-lighter), 16px 16px 0 var(--color-background-lighter);
++	}
++}
