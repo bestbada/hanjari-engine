@@ -38,12 +38,15 @@ jobs:
         id: engine
         run: |
           cd /mnt/w/co/engine
+          # 판매판: 언어는 ko·en만. 엔진과 gradle(localeFilters)이 모두 이 파일을 읽는다.
+          echo '--with-lang=ko en-US' > distro-configs/Langs.conf
           cat > autogen.input <<IN
           --with-android-ndk=$ANDROID_SDK_ROOT/ndk/$NDK_VER
           --with-android-sdk=$ANDROID_SDK_ROOT
           --with-distro=CPAndroidAarch64
           --with-external-tar=/mnt/tarballs
           --with-parallelism=4
+          --with-vendor=Hanjari
           IN
           ./autogen.sh 2>&1 | tail -40
           set +e
@@ -66,9 +69,11 @@ jobs:
         run: |
           cd /mnt/w/co
           ./autogen.sh 2>&1 | tail -20
-          ./configure --enable-androidapp 2>&1 | tail -40
+          ./configure --enable-androidapp --disable-branding \
+            --with-app-name=한자리 --with-vendor=Hanjari \
+            --with-app-package-name=kr.hanjari.engine 2>&1 | tail -40
           make -j4 2>&1 | tail -80
-          cd android && ./gradlew assembleDebug 2>&1 | tail -60
+          cd android && ./gradlew assembleRelease 2>&1 | tail -60
           find . -name '*.apk' -exec ls -la {} \;
       - name: 결과 올리기
         if: steps.engine.outputs.done == 'true'
