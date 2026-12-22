@@ -16,6 +16,24 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1523198869.000000\n"
 
+#. DhTM2
+#: framework/inc/strings.hrc:29
+msgctxt "STR_TOOLBAR_UNDOCK_TOOLBAR"
+msgid "U~ndock Toolbar"
+msgstr "도구 모음 도킹 해제(~N)"
+
+#. 7GcGg
+#: framework/inc/strings.hrc:30
+msgctxt "STR_TOOLBAR_DOCK_TOOLBAR"
+msgid "~Dock Toolbar"
+msgstr "도구 모음 도킹(~D)"
+
+#. hFZqj
+#: framework/inc/strings.hrc:31
+msgctxt "STR_TOOLBAR_DOCK_ALL_TOOLBARS"
+msgid "Dock ~All Toolbars"
+msgstr "모든 도구 모음 도킹(~A)"
+
 #. PVXtH
 #: framework/inc/strings.hrc:38
 msgctxt "STR_TOGGLE_CURRENT_MODULE"
@@ -33,6 +51,12 @@ msgstr "현재 모듈의 문서만 표시합니다"
 msgctxt "STR_LANGSTATUS_NONE"
 msgid "None (Do not check spelling)"
 msgstr "없음 (맞춤법 검사 안 함)"
+
+#. m72Ea
+#: framework/inc/strings.hrc:58
+msgctxt "STR_LANGSTATUS_HINT"
+msgid "Text Language. Right-click to set character or paragraph language"
+msgstr "텍스트 언어. 문자 또는 단락 언어를 설정하려면 마우스 오른쪽 단추를 클릭하십시오"
 
 #. ZGDAr
 #: framework/inc/strings.hrc:60

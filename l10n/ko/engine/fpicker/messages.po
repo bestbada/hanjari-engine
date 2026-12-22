@@ -32,6 +32,16 @@ msgstr ""
 "$(ARG1) 파일이 없습니다.\n"
 "올바른 파일 이름을 입력했는지 확인하십시오."
 
+#. o5hFk
+#: fpicker/inc/strings.hrc:34
+msgctxt "STR_SVT_NOREMOVABLEDEVICE"
+msgid ""
+"No removable storage device detected.\n"
+"Make sure it is plugged in properly and try again."
+msgstr ""
+"이동식 저장 장치를 찾을 수 없습니다.\n"
+"장치가 올바르게 연결되었는지 확인한 후 다시 시도하십시오."
+
 #. dx2yy
 msgctxt "stock"
 msgid "_No"
@@ -55,6 +65,13 @@ msgctxt "explorerfiledialog|gpgencrypt"
 msgid "Sign with default certificate"
 msgstr "기본 인증서로 서명"
 
+#. UysiP
+#. dear loplugins, please don't remove this constant, it will be used in follow-up commits
+#: include/fpicker/strings.hrc:17
+msgctxt "STR_SVT_FILEPICKER_GPGENCRYPT"
+msgid "Encrypt with ~GPG key"
+msgstr "GPG 키로 암호화(~G)"
+
 #. uyMuc
 #: include/fpicker/strings.hrc:18
 msgctxt "STR_SVT_FILEPICKER_GPGSIGN"
@@ -67,6 +84,24 @@ msgctxt "STR_SVT_FILEPICKER_SHOW_PREVIEW"
 msgid "Pr~eview"
 msgstr "미리 보기(~E)"
 
+#. TNmc2
+#: include/fpicker/strings.hrc:27
+msgctxt "STR_SVT_FILEPICKER_IMAGE_ANCHOR"
+msgid "A~nchor:"
+msgstr "고정 위치(~N):"
+
+#. 7pThC
+#: include/fpicker/strings.hrc:32
+msgctxt "STR_SVT_ALREADYEXISTOVERWRITE"
+msgid ""
+"A file named \"$filename$\" already exists.\n"
+"\n"
+"Do you want to replace it?"
+msgstr ""
+"\"$filename$\"라는 이름을 가진 파일이 이미 있습니다.\n"
+"\n"
+"덮어쓰겠습니까?"
+
 #. t4wDh
 #: include/fpicker/strings.hrc:33
 msgctxt "STR_SVT_ALREADYEXISTOVERWRITE_SECONDARY"
@@ -78,6 +113,12 @@ msgstr "\"$dirname$\"에 파일이 이미 있습니다. 바꾸면 그 내용을 
 msgctxt "STR_SVT_ALLFORMATS"
 msgid "All Formats"
 msgstr "모든 형식"
+
+#. KegFE
+#: include/fpicker/strings.hrc:36
+msgctxt "STR_SVT_ROOTLABEL"
+msgid "Root"
+msgstr "최상위 디렉터리"
 
 #. KACYH
 #: include/fpicker/strings.hrc:42

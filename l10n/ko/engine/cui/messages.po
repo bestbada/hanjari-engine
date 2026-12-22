@@ -27,6 +27,12 @@ msgctxt "stock"
 msgid "_No"
 msgstr "아니요(_N)"
 
+#. WyhJD
+#: cui/inc/strings.hrc:26
+msgctxt "RID_SVXSTR_KEY_TEMPLATE_PATH"
+msgid "Templates"
+msgstr "템플릿"
+
 #. xqrfE
 #: cui/inc/strings.hrc:60
 msgctxt "RID_SVXSTR_TABBED_COMPACT"
@@ -38,6 +44,120 @@ msgstr "간략 탭"
 msgctxt "RID_SVXSTR_GROUPEDBAR_COMPACT"
 msgid "Groupedbar Compact"
 msgstr "간략 그룹 막대"
+
+#. dkH9d
+#: cui/inc/strings.hrc:65
+msgctxt "RID_SVXSTR_HYPDLG_MACROACT1"
+msgid "Mouse over object"
+msgstr "개체 위로 마우스 이동"
+
+#. 9nkb2
+#: cui/inc/strings.hrc:70
+msgctxt "RID_SVXSTR_HYPERDLG_QUERYOVERWRITE"
+msgid "The file already exists. Overwrite?"
+msgstr "이 파일은 이미 있습니다. 덮어쓰시겠습니까?"
+
+#. X9CWA
+#: cui/inc/strings.hrc:90
+msgctxt "RID_SVXSTR_EDIT_GRAPHIC"
+msgid "Link"
+msgstr "링크"
+
+#. 3t3AC
+#: cui/inc/strings.hrc:98
+msgctxt "RID_SVXSTR_HANJA"
+msgid "Hanja"
+msgstr "한자"
+
+#. AsuQF
+#: cui/inc/strings.hrc:121
+msgctxt "RID_SVXSTR_EVENT_SUBCOMPONENT_OPENED"
+msgid "Loaded a sub component"
+msgstr "하위 컴포넌트 로드됨"
+
+#. Gf22f
+#: cui/inc/strings.hrc:122
+msgctxt "RID_SVXSTR_EVENT_SUBCOMPONENT_CLOSED"
+msgid "Closed a sub component"
+msgstr "하위 컴포넌트 닫힘"
+
+#. gcREA
+#: cui/inc/strings.hrc:130
+msgctxt "RID_SVXSTR_EVENT_ERROROCCURRED"
+msgid "Error occurred"
+msgstr "오류 발생"
+
+#. Zimeo
+#: cui/inc/strings.hrc:173
+msgctxt "RID_STR_SEARCH_ANYWHERE"
+msgid "anywhere in the field"
+msgstr "필드 내 모든 곳"
+
+#. AnJUu
+#: cui/inc/strings.hrc:186
+msgctxt "RID_SVXSTR_GALLERYPROPS_OBJECT"
+msgid "Object;Objects"
+msgstr "개체;개체"
+
+#. 54BsS
+#: cui/inc/strings.hrc:192
+msgctxt "RID_SVXSTR_ARCHIVE_TITLE"
+msgid "Select Archives"
+msgstr "보관 파일 선택"
+
+#. NDB5V
+#: cui/inc/strings.hrc:193
+msgctxt "RID_SVXSTR_ARCHIVE_HEADLINE"
+msgid "Archives"
+msgstr "보관 파일"
+
+#. 48ez3
+#: cui/inc/strings.hrc:199
+msgctxt "RID_SVXSTR_INVALID_STATE_FOR_OK_BUTTON"
+msgid "Please enter a password to open or to modify, or check the open read-only option to continue."
+msgstr "계속하려면 열기 암호나 수정 암호를 입력하거나 읽기 전용으로 열기 옵션을 선택하십시오."
+
+#. ZXcFw
+#: cui/inc/strings.hrc:201
+msgctxt "RID_SVXSTR_PASSWORD_LEN_INDICATOR"
+msgid "Password length limit of %1 reached"
+msgstr "암호 길이 제한 %1에 도달했습니다"
+
+#. 5ymS3
+#: cui/inc/strings.hrc:206
+msgctxt "STR_CLOSELINKMSG"
+msgid "Are you sure you want to remove the selected link?"
+msgstr "선택한 링크를 정말로 제거하시겠습니까?"
+
+#. wyMwT
+#: cui/inc/strings.hrc:207
+msgctxt "STR_CLOSELINKMSG_MULTI"
+msgid "Are you sure you want to remove the selected link?"
+msgstr "선택한 링크를 정말로 제거하시겠습니까?"
+
+#. ZcxRY
+#: cui/inc/strings.hrc:242
+msgctxt "RID_SVXSTR_CHG_MATH"
+msgid "MathType to %PRODUCTNAME Math or reverse"
+msgstr "MathType을 %PRODUCTNAME Math로 (또는 반대로)"
+
+#. Ttggs
+#: cui/inc/strings.hrc:243
+msgctxt "RID_SVXSTR_CHG_WRITER"
+msgid "WinWord to %PRODUCTNAME Writer or reverse"
+msgstr "WinWord를 %PRODUCTNAME Writer로 (또는 반대로)"
+
+#. ZJRKY
+#: cui/inc/strings.hrc:244
+msgctxt "RID_SVXSTR_CHG_CALC"
+msgid "Excel to %PRODUCTNAME Calc or reverse"
+msgstr "Excel을 %PRODUCTNAME Calc로 (또는 반대로)"
+
+#. VmuND
+#: cui/inc/strings.hrc:245
+msgctxt "RID_SVXSTR_CHG_IMPRESS"
+msgid "PowerPoint to %PRODUCTNAME Impress or reverse"
+msgstr "PowerPoint를 %PRODUCTNAME Impress로 (또는 반대로)"
 
 #. Y6sza
 #: cui/inc/strings.hrc:246
@@ -57,6 +177,22 @@ msgctxt "RID_SVXSTR_CHG_PDF"
 msgid "PDF to %PRODUCTNAME Draw"
 msgstr "PDF를 %PRODUCTNAME Draw로"
 
+#. kzhkA
+#: cui/inc/strings.hrc:251
+msgctxt "RID_SVXSTR_OPT_INVALID_DICT_NAME"
+msgid ""
+"The specified name is invalid.\n"
+"Please enter a new name."
+msgstr ""
+"지정한 이름이 유효하지 않습니다.\n"
+"새 이름을 입력하십시오."
+
+#. anivV
+#: cui/inc/strings.hrc:268
+msgctxt "RID_SVXSTR_CONFIRM_SET_LANGUAGE"
+msgid "Do you want to change the '%1' dictionary language?"
+msgstr "'%1' 사전의 언어를 변경하시겠습니까?"
+
 #. BQxwc
 #: cui/inc/strings.hrc:282
 msgctxt "RID_SVXSTR_SPELL_CLOSED_COMPOUND"
@@ -68,6 +204,24 @@ msgstr "붙여 쓸 수 있는 합성어 허용"
 msgctxt "RID_SVXSTR_SPELL_HYPHENATED_COMPOUND"
 msgid "Accept possible hyphenated compound words"
 msgstr "하이픈으로 연결된 합성어 허용"
+
+#. 79uiz
+#: cui/inc/strings.hrc:294
+msgctxt "RID_SVXSTR_JAVA_START_PARAM"
+msgid "Edit Parameter"
+msgstr "매개 변수 편집"
+
+#. fsbAN
+#: cui/inc/strings.hrc:296
+msgctxt "RID_SVXSTR_OPT_PROXYPORTS"
+msgid ""
+"Invalid value!\n"
+"\n"
+"The maximum value for a port number is 65535."
+msgstr ""
+"유효하지 않은 값입니다.\n"
+"\n"
+"포트 번호의 최댓값은 65535입니다."
 
 #. UCFD6
 #: cui/inc/strings.hrc:298
@@ -105,11 +259,60 @@ msgctxt "RID_SVXSTR_ANGLE_QUOTES"
 msgid "Replace two inequality signs (<< or >>) with angle quotes"
 msgstr "부등호 두 개(<< 또는 >>)를 꺾쇠 따옴표로 바꾸기"
 
+#. BvroE
+#. To translators: %1 will be replaced with a percentage, e.g. "10%"
+#: cui/inc/strings.hrc:332
+msgctxt "RID_SVXSTR_RIGHT_MARGIN"
+msgid "Combine single line paragraphs if length greater than %1"
+msgstr "길이가 %1보다 크면 한 줄짜리 단락 합치기"
+
 #. BAEej
 #: cui/inc/strings.hrc:334
 msgctxt "RID_SVXSTR_NUM_FORMAT_AFTER_SPACE"
 msgid "Bulleted and numbered lists immediate after pressing space"
 msgstr "공백 입력 직후 글머리 기호 및 번호 매기기 목록 적용"
+
+#. bzAHG
+#: cui/inc/strings.hrc:346
+msgctxt "RID_SVXSTR_SHADOW_STYLE_BOTTOMRIGHT"
+msgid "Cast Shadow to Bottom Right"
+msgstr "오른쪽 아래 방향 그림자"
+
+#. FjBGC
+#: cui/inc/strings.hrc:347
+msgctxt "RID_SVXSTR_SHADOW_STYLE_TOPRIGHT"
+msgid "Cast Shadow to Top Right"
+msgstr "오른쪽 위 방향 그림자"
+
+#. 5BkoC
+#: cui/inc/strings.hrc:348
+msgctxt "RID_SVXSTR_SHADOW_STYLE_BOTTOMLEFT"
+msgid "Cast Shadow to Bottom Left"
+msgstr "왼쪽 아래 방향 그림자"
+
+#. GYB8M
+#: cui/inc/strings.hrc:349
+msgctxt "RID_SVXSTR_SHADOW_STYLE_TOPLEFT"
+msgid "Cast Shadow to Top Left"
+msgstr "왼쪽 위 방향 그림자"
+
+#. xySty
+#: cui/inc/strings.hrc:356
+msgctxt "RID_SVXSTR_CANNOTCONVERTURL_ERR"
+msgid "The URL <%1> cannot be converted to a filesystem path."
+msgstr "URL <%1>은(는) 파일 시스템 경로로 변환할 수 없습니다."
+
+#. UfHtD
+#: cui/inc/strings.hrc:358
+msgctxt "aboutdialog|copyright"
+msgid "Copyright © 2000–2026 LibreOffice contributors."
+msgstr "저작권 © 2000–2026 LibreOffice 기여자."
+
+#. Lz9nx
+#: cui/inc/strings.hrc:360
+msgctxt "aboutdialog|libreoffice"
+msgid "LibreOffice was based on OpenOffice.org."
+msgstr "LibreOffice는 OpenOffice.org를 기반으로 제작되었습니다."
 
 #. 9aeNR
 #: cui/inc/strings.hrc:361
@@ -123,17 +326,59 @@ msgctxt "RID_SVXSTR_QRCODEDATALONG"
 msgid "The URL or text is too long for the current error correction level. Either shorten the text or decrease the correction level."
 msgstr "URL 또는 텍스트가 현재 오류 수정 수준에 비해 너무 깁니다. 텍스트를 줄이거나 수정 수준을 낮추십시오."
 
+#. TmK5f
+#: cui/inc/strings.hrc:377
+msgctxt "RID_SVXSTR_ADDITIONS_INSTALLING"
+msgid "Installing"
+msgstr "설치 중"
+
+#. izdAK
+#: cui/inc/strings.hrc:378
+msgctxt "RID_SVXSTR_ADDITIONS_SEARCHING"
+msgid "Searching..."
+msgstr "검색 중..."
+
 #. 88Ect
 #: cui/inc/strings.hrc:380
 msgctxt "RID_SVXSTR_ADDITIONS_DIALOG_TITLE_PREFIX"
 msgid "Extensions"
 msgstr "확장 기능"
 
+#. LWw9B
+#: cui/inc/strings.hrc:381
+msgctxt "RID_SVXSTR_ADDITIONS_DICTIONARY"
+msgid "Extensions: Dictionary"
+msgstr "확장 기능: 사전"
+
+#. MEZpu
+#: cui/inc/strings.hrc:382
+msgctxt "RID_SVXSTR_ADDITIONS_GALLERY"
+msgid "Extensions: Gallery"
+msgstr "확장 기능: 갤러리"
+
+#. R8obE
+#: cui/inc/strings.hrc:383
+msgctxt "RID_SVXSTR_ADDITIONS_ICONS"
+msgid "Extensions: Icons"
+msgstr "확장 기능: 아이콘"
+
+#. AqGWn
+#: cui/inc/strings.hrc:384
+msgctxt "RID_SVXSTR_ADDITIONS_PALETTES"
+msgid "Extensions: Color Palette"
+msgstr "확장 기능: 색상표"
+
 #. U5Npb
 #: cui/inc/strings.hrc:385
 msgctxt "RID_SVXSTR_ADDITIONS_THEMES"
 msgid "Extensions: Color Themes"
-msgstr "확장: 색 테마"
+msgstr "확장 기능: 색 테마"
+
+#. mncuJ
+#: cui/inc/strings.hrc:386
+msgctxt "RID_SVXSTR_ADDITIONS_TEMPLATES"
+msgid "Extensions: Templates"
+msgstr "확장 기능: 템플릿"
 
 #. Aqfn7
 #: cui/inc/strings.hrc:388
@@ -152,6 +397,12 @@ msgstr "모두 적용"
 msgctxt "RID_CUISTR_CLICK_RESULT"
 msgid "(Click on any test to view its resultant bitmap image)"
 msgstr "(테스트를 클릭하면 결과 비트맵 이미지가 표시됩니다)"
+
+#. BT9KG
+#: cui/inc/strings.hrc:394
+msgctxt "RID_CUISTR_ZIPFAIL"
+msgid "Creation of ZIP file failed."
+msgstr "ZIP 파일 생성이 실패하였습니다."
 
 #. 9QSQr
 #: cui/inc/strings.hrc:395
@@ -610,7 +861,7 @@ msgstr "SGML 구문 강조"
 #: cui/inc/strings.hrc:483
 msgctxt "REG_HTMLCOMMENT"
 msgid "Comment highlighting"
-msgstr "코멘트 강조"
+msgstr "주석 강조"
 
 #. kEFA6
 #: cui/inc/strings.hrc:484
@@ -694,7 +945,7 @@ msgstr "참조"
 #: cui/inc/strings.hrc:497
 msgctxt "REG_CALCNOTESBACKGROUND"
 msgid "Notes background"
-msgstr "노트 배경"
+msgstr "코멘트 배경"
 
 #. wFznX
 #: cui/inc/strings.hrc:498
@@ -1376,6 +1627,18 @@ msgctxt "STR_SELECTEDENTRYNOTFOUND"
 msgid "The selected entry doesn't exist. It will be removed from the list."
 msgstr "선택한 항목이 없습니다. 목록에서 제거합니다."
 
+#. mpS3V
+#: cui/inc/tipoftheday.hrc:54
+msgctxt "RID_CUI_TIPOFTHEDAY"
+msgid "%PRODUCTNAME offers a variety of user interface options to make you feel at home"
+msgstr "%PRODUCTNAME는 익숙한 느낌을 줄 수 있는 다양한 사용자 인터페이스 선택사항을 제공합니다"
+
+#. m8rYd
+#: cui/inc/tipoftheday.hrc:55
+msgctxt "RID_CUI_TIPOFTHEDAY"
+msgid "Need to allow changes to parts of a read-only document in Writer? Insert frames or sections that can authorize changes."
+msgstr "라이터(Writer)에서 읽기 전용 문서의 일부에 대한 변경을 허용해야 하나요? 변경 권한을 줄 수 있는 프레임 또는 섹션을 삽입하세요."
+
 #. BFjAp
 #. local help missing
 #: cui/inc/tipoftheday.hrc:56
@@ -1396,6 +1659,13 @@ msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Writing a book? %PRODUCTNAME master document lets you manage large documents as a container for individual %PRODUCTNAME Writer files."
 msgstr "책을 쓰고 계십니까? %PRODUCTNAME 마스터 문서를 사용하면 개별 %PRODUCTNAME Writer 파일을 담는 컨테이너로 큰 문서를 관리할 수 있습니다."
 
+#. GQABP
+#. local help missing
+#: cui/inc/tipoftheday.hrc:59
+msgctxt "RID_CUI_TIPOFTHEDAY"
+msgid "You can create editable Hybrid PDFs with %PRODUCTNAME."
+msgstr "%PRODUCTNAME로 편집 가능한 하이브리드 PDF를 만들 수 있습니다."
+
 #. LBkjN
 #: cui/inc/tipoftheday.hrc:60
 msgctxt "RID_CUI_TIPOFTHEDAY"
@@ -1407,6 +1677,12 @@ msgstr "상태 표시줄(문서 창 아래쪽)에 있는 열 가지 기능을 �
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Want to sum a cell through several sheets? Refer to the range of sheets e.g. =SUM(Sheet1.A1:Sheet2.A3)."
 msgstr "여러 시트에 걸쳐 한 셀의 합계를 구하고 싶으십니까? 시트 범위를 참조하면 됩니다. 예: =SUM(Sheet1.A1:Sheet2.A3)"
+
+#. AxXYW
+#: cui/inc/tipoftheday.hrc:62
+msgctxt "RID_CUI_TIPOFTHEDAY"
+msgid "You can create fillable form documents (even PDFs) with %PRODUCTNAME."
+msgstr "%PRODUCTNAME에서 입력 가능한 양식 문서(심지어 PDF도 포함)를 만들 수 있습니다."
 
 #. 3JyGD
 #: cui/inc/tipoftheday.hrc:64
@@ -1498,6 +1774,12 @@ msgstr "Writer에서 사진이나 이미지를 다양한 도형 모양으로 표
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Use Page/Slide ▸ Properties ▸ “Fit object to paper format” in Draw/Impress to resize the objects so that they fit on your chosen paper format."
 msgstr "Draw/Impress에서 페이지/슬라이드 ▸ 속성 ▸ “개체를 용지 형식에 맞춤”을 사용하면 선택한 용지 형식에 맞게 개체 크기를 조정할 수 있습니다."
+
+#. pESS4
+#: cui/inc/tipoftheday.hrc:80
+msgctxt "RID_CUI_TIPOFTHEDAY"
+msgid "In a Draw page, use “-” to zoom out; “+” to zoom in."
+msgstr "Draw 페이지에서 “-”로 축소하고 “+”로 확대합니다."
 
 #. PJFH2
 #: cui/inc/tipoftheday.hrc:81
@@ -1591,6 +1873,12 @@ msgstr "스프레드시트 셀에 날짜를 넣어야 합니까? %MOD1+;을 입�
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Insert your metadata in your document with Insert ▸ Fields ▸ More Fields… ▸ Document or DocInformation."
 msgstr "삽입 ▸ 필드 ▸ 추가 필드… ▸ 문서 또는 문서 정보로 문서에 메타데이터를 삽입합니다."
+
+#. FHorg
+#: cui/inc/tipoftheday.hrc:97
+msgctxt "RID_CUI_TIPOFTHEDAY"
+msgid "Get help from the community via the Ask portal."
+msgstr "Ask 포털을 통해 커뮤니티의 도움을 받으십시오."
 
 #. qnAAh
 #: cui/inc/tipoftheday.hrc:98
@@ -2041,7 +2329,7 @@ msgstr "<>를 한 번에 모두 제거하고 안의 텍스트는 남기고 싶�
 #: cui/inc/tipoftheday.hrc:173
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Need to present a report written with Writer? File ▸ Send ▸ Outline to Presentation automatically creates a slideshow from the outline."
-msgstr "Writer로 작성한 보고서를 발표해야 합니까? 파일 ▸ 보내기 ▸ 개요를 프레젠테이션으로 를 선택하면 개요에서 슬라이드 쇼가 자동으로 만들어집니다."
+msgstr "Writer로 작성한 보고서를 발표해야 합니까? 파일 ▸ 보내기 ▸ ‘개요를 프레젠테이션으로’를 선택하면 개요에서 슬라이드 쇼가 자동으로 만들어집니다."
 
 #. ZdyGi
 #: cui/inc/tipoftheday.hrc:174
@@ -2081,6 +2369,13 @@ msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "You can create an illustration index from object names, not only from captions."
 msgstr "캡션뿐 아니라 개체 이름으로도 그림 목차를 만들 수 있습니다."
 
+#. Bqtz5
+#. https://help.libreoffice.org/%PRODUCTVERSION/%LANGUAGENAME/text/shared/01/05190000.html
+#: cui/inc/tipoftheday.hrc:180
+msgctxt "RID_CUI_TIPOFTHEDAY"
+msgid "Use your Android or iPhone to remotely control your Impress presentation."
+msgstr "안드로이드나 아이폰을 이용하여 임프레스 프레젠테이션을 원격으로 제어할 수 있습니다."
+
 #. GgzTh
 #. local help missing
 #: cui/inc/tipoftheday.hrc:181
@@ -2106,6 +2401,12 @@ msgstr "도구 ▸ 옵션 ▸ %PRODUCTNAME Calc ▸ 계산 ▸ OpenCL 옵션에�
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Use the Connector tool from the Drawing toolbar in Draw/Impress to create nice flow charts and optionally copy/paste the object into Writer."
 msgstr "Draw/Impress의 그리기 도구 모음에 있는 연결선 도구로 멋진 순서도를 만들 수 있으며, 필요하면 개체를 Writer에 복사하여 붙여넣을 수 있습니다."
+
+#. Uq3tZ
+#: cui/inc/tipoftheday.hrc:185
+msgctxt "RID_CUI_TIPOFTHEDAY"
+msgid "Your donations support our worldwide community."
+msgstr "여러분의 기부가 전 세계의 우리 커뮤니티를 지원합니다."
 
 #. V2QjS
 #: cui/inc/tipoftheday.hrc:186
@@ -2318,6 +2619,12 @@ msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "To quickly zoom in on range selection, right click on the zoom part of the status bar and choose Optimal."
 msgstr "선택 범위를 빠르게 확대하려면 상태 표시줄의 확대/축소 부분을 마우스 오른쪽 단추로 클릭하고 최적을 선택합니다."
 
+#. FDNiA
+#: cui/inc/tipoftheday.hrc:220
+msgctxt "RID_CUI_TIPOFTHEDAY"
+msgid "You can sign existing PDF files and also verify those signatures."
+msgstr "기존의 PDF 파일에 서명할 수 있으며, 서명을 검증할 수 있습니다."
+
 #. hDiRV
 #. local help missing
 #: cui/inc/tipoftheday.hrc:221
@@ -2336,7 +2643,7 @@ msgstr "Calc의 서식 ▸ 조건부 서식 ▸ 관리에서 어떤 셀에 조�
 #: cui/inc/tipoftheday.hrc:223
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Tools ▸ Detective ▸ Mark Invalid Data highlights all cells in the sheet that contain values outside the validation rules."
-msgstr "도구 ▸ 검색기 ▸ 잘못된 데이터 표시를 사용하면 시트에서 유효성 검사 규칙에 맞지 않는 값이 있는 모든 셀을 강조 표시합니다."
+msgstr "도구 ▸ 추적 ▸ 잘못된 데이터 표시를 사용하면 시트에서 유효성 검사 규칙에 맞지 않는 값이 있는 모든 셀을 강조 표시합니다."
 
 #. 4V4Vw
 #. local help missing
@@ -2598,7 +2905,7 @@ msgstr "연속 데이터를 채워야 합니까? 셀 범위를 선택하고 시�
 #: cui/inc/tipoftheday.hrc:265
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Want to know if a cell is referred in formulas of other cells? Tools ▸ Detective ▸ Trace Dependents (Shift+F5)."
-msgstr "셀이 다른 셀의 수식에서 참조되는지 알고 싶으면 도구 ▸ 검색기 ▸ 참조하는 셀 추적(Shift+F5)을 사용합니다."
+msgstr "셀이 다른 셀의 수식에서 참조되는지 알고 싶으면 도구 ▸ 추적 ▸ 참조하는 셀 추적(Shift+F5)을 사용합니다."
 
 #. QeBjt
 #: cui/inc/tipoftheday.hrc:266
@@ -2733,6 +3040,18 @@ msgctxt "SID_GENERAL_OPTIONS_RES"
 msgid "Appearance"
 msgstr "모양"
 
+#. hh7Mg
+#: cui/inc/treeopt.hrc:43
+msgctxt "SID_GENERAL_OPTIONS_RES"
+msgid "Accessibility"
+msgstr "접근성"
+
+#. QR2hr
+#: cui/inc/treeopt.hrc:45
+msgctxt "SID_GENERAL_OPTIONS_RES"
+msgid "Basic IDE"
+msgstr "Basic IDE"
+
 #. rGXDi
 #: cui/inc/treeopt.hrc:52
 msgctxt "SID_LANGUAGE_OPTIONS_RES"
@@ -2756,6 +3075,12 @@ msgstr "DeepL 서버"
 msgctxt "SID_SW_EDITOPTIONS_RES"
 msgid "Mail Merge Email"
 msgstr "편지 병합 전자 메일"
+
+#. oUBac
+#: cui/inc/treeopt.hrc:144
+msgctxt "SID_FILTER_DLG_RES"
+msgid "Load/Save"
+msgstr "불러오기/저장"
 
 #. DG6Yn
 #: cui/inc/uimode.hrc:23
@@ -2785,7 +3110,7 @@ msgstr "사이드바가 펼쳐진 표준 사용자 인터페이스입니다. 다
 #: cui/inc/uimode.hrc:27
 msgctxt "RID_CUI_UIMODES"
 msgid "The Tabbed Compact variant aims to be familiar with the Microsoft Office interface, yet occupying less space for smaller screens."
-msgstr "간단한 탭 방식은 Microsoft Office 인터페이스와 친숙하면서도 작은 화면에 맞게 공간을 적게 차지하는 것을 목표로 합니다."
+msgstr "간단한 탭 방식은 Microsoft Office 인터페이스처럼 친숙하면서도 작은 화면에 맞게 공간을 적게 차지하는 것을 목표로 합니다."
 
 #. TmdAD
 #: cui/inc/uimode.hrc:28
@@ -2841,6 +3166,12 @@ msgctxt "extended_tip|preferences"
 msgid "List the preferences organized hierarchically in a tree layout."
 msgstr "기본 설정을 트리 레이아웃에 계층적으로 구성하여 나열합니다."
 
+#. KFo3i
+#: cui/uiconfig/ui/aboutdialog.ui:100
+msgctxt "aboutdialog|description"
+msgid "%PRODUCTNAME is a modern, easy-to-use, open source productivity suite for word processing, spreadsheets, presentations and more."
+msgstr "%PRODUCTNAME는 워드 프로세서, 스프레드시트, 프레젠테이션 등을 갖춘, 최신의 사용하기 쉬운 오픈 소스 생산성 제품군입니다."
+
 #. jZvGC
 #: cui/uiconfig/ui/aboutdialog.ui:217
 msgctxt "aboutdialog|btnCopyVersionTooltip"
@@ -2862,6 +3193,12 @@ msgid ""
 msgstr ""
 "바로 가기 키와 연결된 명령을 나열합니다. 기능 목록에서 선택한 명령의 바로 가기 키를 지정하거나 수정하려면 이 목록에서 바로 가기 키를 클릭한 다음 할당을 클릭합니다.\n"
 "이 목록에서 바로 가기 키를 빠르게 찾으려면 해당 키 조합을 누르면 됩니다."
+
+#. MP3WF
+#: cui/uiconfig/ui/accelconfigpage.ui:133
+msgctxt "accelconfigpage|label21"
+msgid "Shortcu_t Keys"
+msgstr "바로 가기 키(_T)"
 
 #. oakFo
 #: cui/uiconfig/ui/accelconfigpage.ui:168
@@ -2899,11 +3236,23 @@ msgctxt "accelconfigpage|extended_tip|searchEntry"
 msgid "Type here to search in the list of functions."
 msgstr "기능 목록에서 검색하려면 여기에 입력합니다."
 
+#. xfWzA
+#: cui/uiconfig/ui/accelconfigpage.ui:394
+msgctxt "accelconfigpage|label24"
+msgid "_Function"
+msgstr "기능(_F)"
+
 #. tTuVD
 #: cui/uiconfig/ui/accelconfigpage.ui:499
 msgctxt "accelconfigpage|extended_tip|function"
 msgid "Select a function that you want to assign a shortcut key to, click a key combination in the Shortcut keys list, and then click Assign. If the selected function already has a shortcut key, it is displayed in the Keys list."
 msgstr "바로 가기 키를 지정할 기능을 선택하고 바로 가기 키 목록에서 키 조합을 클릭한 다음 할당을 클릭합니다. 선택한 기능에 이미 바로 가기 키가 있으면 키 목록에 표시됩니다."
+
+#. CqdJF
+#: cui/uiconfig/ui/accelconfigpage.ui:569
+msgctxt "accelconfigpage|label22"
+msgid "F_unctions"
+msgstr "기능(_U)"
 
 #. kVeWd
 #: cui/uiconfig/ui/accelconfigpage.ui:582
@@ -3385,11 +3734,23 @@ msgctxt "appearance|lbDialogs"
 msgid "Dialogs"
 msgstr "대화 상자"
 
+#. FtXg9
+#: cui/uiconfig/ui/applyautofmtpage.ui:93
+msgctxt "applyautofmtpage|label2"
+msgid "[T]: AutoCorrect while typing"
+msgstr "[T]: 입력하는 동안 자동 고침"
+
 #. ybjKY
 #: cui/uiconfig/ui/applylocalizedpage.ui:249
 msgctxt "applylocalizedpage|extended_tip|singlereplace"
 msgid "Automatically replaces the default system symbol for the given type of quotation marks with the special character that you specify."
 msgstr "지정한 종류의 따옴표에 쓰이는 기본 시스템 기호를 지정한 특수 문자로 자동으로 바꿉니다."
+
+#. ASq8L
+#: cui/uiconfig/ui/applylocalizedpage.ui:288
+msgctxt "applylocalizedpage|startsingle-atkobject"
+msgid "Start quote of single quotes"
+msgstr "작은따옴표 시작"
 
 #. ZSG3R
 #: cui/uiconfig/ui/applylocalizedpage.ui:289
@@ -3397,11 +3758,23 @@ msgctxt "applylocalizedpage|extended_tip|startsingle"
 msgid "Select the special character that will automatically replace the current opening quotation mark in your document when you choose Tools - AutoCorrect - Apply."
 msgstr "도구 - 자동 고침 - 적용을 선택할 때 문서의 현재 여는 따옴표를 자동으로 대신할 특수 문자를 선택합니다."
 
+#. QY58F
+#: cui/uiconfig/ui/applylocalizedpage.ui:326
+msgctxt "applylocalizedpage|defaultsingle-atkobject"
+msgid "Single quotes default"
+msgstr "작은따옴표 기본값"
+
 #. nHhRe
 #: cui/uiconfig/ui/applylocalizedpage.ui:327
 msgctxt "applylocalizedpage|extended_tip|defaultsingle"
 msgid "Resets the quotation marks to the default symbols."
 msgstr "따옴표를 기본 기호로 되돌립니다."
+
+#. Am27U
+#: cui/uiconfig/ui/applylocalizedpage.ui:365
+msgctxt "applylocalizedpage|endsingle-atkobject"
+msgid "End quote of single quotes"
+msgstr "작은따옴표 끝"
 
 #. CHEww
 #: cui/uiconfig/ui/applylocalizedpage.ui:366
@@ -3409,11 +3782,23 @@ msgctxt "applylocalizedpage|extended_tip|endsingle"
 msgid "Select the special character that will automatically replace the current closing quotation mark in your document when you choose Tools - AutoCorrect - Apply."
 msgstr "도구 - 자동 고침 - 적용을 선택할 때 문서의 현재 닫는 따옴표를 자동으로 대신할 특수 문자를 선택합니다."
 
+#. VBKmS
+#: cui/uiconfig/ui/applylocalizedpage.ui:402
+msgctxt "applylocalizedpage|label1"
+msgid "Single Quotes"
+msgstr "작은따옴표"
+
 #. AADNo
 #: cui/uiconfig/ui/applylocalizedpage.ui:438
 msgctxt "applylocalizedpage|extended_tip|doublereplace"
 msgid "Automatically replaces the default system symbol for the given type of quotation marks with the special character that you specify."
 msgstr "지정한 종류의 따옴표에 쓰이는 기본 시스템 기호를 지정한 특수 문자로 자동으로 바꿉니다."
+
+#. BEFQi
+#: cui/uiconfig/ui/applylocalizedpage.ui:477
+msgctxt "applylocalizedpage|startdouble-atkobject"
+msgid "Start quote of double quotes"
+msgstr "큰따옴표 시작"
 
 #. XDtCo
 #: cui/uiconfig/ui/applylocalizedpage.ui:478
@@ -3421,17 +3806,35 @@ msgctxt "applylocalizedpage|extended_tip|startdouble"
 msgid "Select the special character that will automatically replace the current opening quotation mark in your document when you choose Tools - AutoCorrect - Apply."
 msgstr "도구 - 자동 고침 - 적용을 선택할 때 문서의 현재 여는 따옴표를 자동으로 대신할 특수 문자를 선택합니다."
 
+#. KFTqi
+#: cui/uiconfig/ui/applylocalizedpage.ui:515
+msgctxt "applylocalizedpage|defaultdouble-atkobject"
+msgid "Double quotes default"
+msgstr "큰따옴표 기본값"
+
 #. 8oRQv
 #: cui/uiconfig/ui/applylocalizedpage.ui:516
 msgctxt "applylocalizedpage|extended_tip|defaultdouble"
 msgid "Resets the quotation marks to the default symbols."
 msgstr "따옴표를 기본 기호로 되돌립니다."
 
+#. 85hDi
+#: cui/uiconfig/ui/applylocalizedpage.ui:554
+msgctxt "applylocalizedpage|enddouble-atkobject"
+msgid "End quote of double quotes"
+msgstr "큰따옴표 끝"
+
 #. AurnH
 #: cui/uiconfig/ui/applylocalizedpage.ui:555
 msgctxt "applylocalizedpage|extended_tip|enddouble"
 msgid "Select the special character that will automatically replace the current closing quotation mark in your document when you choose Tools - AutoCorrect - Apply."
 msgstr "도구 - 자동 고침 - 적용을 선택할 때 문서의 현재 닫는 따옴표를 자동으로 대신할 특수 문자를 선택합니다."
+
+#. BDqUY
+#: cui/uiconfig/ui/applylocalizedpage.ui:591
+msgctxt "applylocalizedpage|label10"
+msgid "Double Quotes"
+msgstr "큰따옴표"
 
 #. WaGoG
 #: cui/uiconfig/ui/applylocalizedpage.ui:618
@@ -3516,6 +3919,12 @@ msgstr "선택한 그리기 개체나 문서 요소의 채우기 옵션을 설�
 msgctxt "asiantypography|labelLineChange"
 msgid "Line Change"
 msgstr "줄 바꿈"
+
+#. C46DC
+#: cui/uiconfig/ui/baselinksdialog.ui:22
+msgctxt "baselinksdialog|BaseLinksDialog"
+msgid "Edit Links"
+msgstr "링크 편집"
 
 #. MJb22
 #: cui/uiconfig/ui/baselinksdialog.ui:184
@@ -3955,6 +4364,12 @@ msgctxt "certdialog|extended_tip|add"
 msgid "Opens the Select Path dialog to add a new Network Security Services Certificate directory to the list."
 msgstr "경로 선택 대화 상자를 열어 새 Network Security Services 인증서 디렉터리를 목록에 추가합니다."
 
+#. GFGjC
+#: cui/uiconfig/ui/certdialog.ui:132
+msgctxt "certdialog|label2"
+msgid "Select or add the correct Network Security Services Certificate directory to use for digital signatures:"
+msgstr "디지털 서명을 위한 정확한 네트워크 보안 서비스 인증서 디렉터리를 선택하거나 추가하십시오:"
+
 #. pbBGM
 #: cui/uiconfig/ui/certdialog.ui:275
 msgctxt "certdialog|extended_tip|CertDialog"
@@ -4105,6 +4520,12 @@ msgctxt "extended tip | blueSpinbutton"
 msgid "Set the Blue color value directly. Allowed values are 0 to 255."
 msgstr "파랑 값을 직접 설정합니다. 허용 값은 0–255입니다."
 
+#. 2nFsj
+#: cui/uiconfig/ui/colorpickerdialog.ui:413
+msgctxt "colorpickerdialog|label2"
+msgid "Hex _#:"
+msgstr "16진수(_#):"
+
 #. zPsRu
 #: cui/uiconfig/ui/colorpickerdialog.ui:432
 msgctxt "extended tip | hexEntry"
@@ -4151,13 +4572,13 @@ msgstr "HSB 색 모델에서 명도를 직접 설정합니다. 값은 백분율(
 #: cui/uiconfig/ui/colorpickerdialog.ui:704
 msgctxt "extended tip | cyanSpinbutton"
 msgid "Set the Cyan color value as expressed in the CMYK color model."
-msgstr "CMYK 색 모델의 녹청 값을 설정합니다."
+msgstr "CMYK 색 모델의 시안 값을 설정합니다."
 
 #. mMXFr
 #: cui/uiconfig/ui/colorpickerdialog.ui:723
 msgctxt "extended tip | magSpinbutton"
 msgid "Set the Magenta color value as expressed in the CMYK color model."
-msgstr "CMYK 색 모델의 자홍 값을 설정합니다."
+msgstr "CMYK 색 모델의 마젠타 값을 설정합니다."
 
 #. EEgiy
 #: cui/uiconfig/ui/colorpickerdialog.ui:742
@@ -4201,6 +4622,24 @@ msgctxt "comment|extended_tip|CommentDialog"
 msgid "Enter a comment for the recorded change."
 msgstr "기록된 변경 내용에 대한 코멘트를 입력합니다."
 
+#. VnKTH
+#: cui/uiconfig/ui/connectortabpage.ui:118
+msgctxt "connectortabpage|FT_LINE_1"
+msgid "Line _1:"
+msgstr "선 1(_1):"
+
+#. VHqZH
+#: cui/uiconfig/ui/connectortabpage.ui:132
+msgctxt "connectortabpage|FT_LINE_2"
+msgid "Line _2:"
+msgstr "선 2(_2):"
+
+#. vx3j2
+#: cui/uiconfig/ui/connectortabpage.ui:146
+msgctxt "connectortabpage|FT_LINE_3"
+msgid "Line _3:"
+msgstr "선 3(_3):"
+
 #. 6hSVr
 #: cui/uiconfig/ui/connectortabpage.ui:425
 msgctxt "connectortabpage|CTL_PREVIEW|tooltip_text"
@@ -4237,11 +4676,23 @@ msgctxt "connpooloptions|timeoutlabel"
 msgid "_Timeout (seconds):"
 msgstr "제한 시간(초)(_T):"
 
+#. b26rn
+#: cui/uiconfig/ui/connpooloptions.ui:284
+msgctxt "extended_tip|enablepooling"
+msgid "Select a driver from the list and mark the Enable pooling for this driver checkbox in order to pool its connection."
+msgstr "연결을 풀링하려면 목록에서 드라이버를 선택하고 이 드라이버에 대해 풀링 활성화 확인란을 선택합니다."
+
 #. dZqd5
 #: cui/uiconfig/ui/croppage.ui:375
 msgctxt "croppage|uncrop"
 msgid "Reset Crop"
 msgstr "자르기 초기화"
+
+#. DcBMH
+#: cui/uiconfig/ui/cuiimapdlg.ui:95
+msgctxt "cuiimapdlg|label1"
+msgid "_URL:"
+msgstr "URL(_U):"
 
 #. EhUMH
 #: cui/uiconfig/ui/cuiimapdlg.ui:115
@@ -4279,6 +4730,12 @@ msgctxt "cuiimapdlg|label5"
 msgid "Give a longer explanation of the image map if it is too complex to be described briefly in “Text Alternative.”"
 msgstr "“대체 텍스트”에 간략히 설명하기에는 이미지 맵이 너무 복잡하면 더 자세한 설명을 입력합니다."
 
+#. 8LR3s
+#: cui/uiconfig/ui/customizedialog.ui:8
+msgctxt "customizedialog|CustomizeDialog"
+msgid "Customize"
+msgstr "사용자 지정"
+
 #. iaGuz
 #: cui/uiconfig/ui/databaselinkdialog.ui:180
 msgctxt "extended_tip|name"
@@ -4314,6 +4771,30 @@ msgstr "데이터베이스 링크 대화 상자를 열어 새 항목을 만듭�
 msgctxt "extended_tip|edit"
 msgid "Opens the Database Link dialog to edit the selected entry."
 msgstr "데이터베이스 링크 대화 상자를 열어 선택한 항목을 편집합니다."
+
+#. RB56k
+#: cui/uiconfig/ui/dimensionlinestabpage.ui:73
+msgctxt "dimensionlinestabpage|FT_LINE_DIST"
+msgid "Line _distance:"
+msgstr "선 거리(_D):"
+
+#. tQ8gk
+#: cui/uiconfig/ui/dimensionlinestabpage.ui:88
+msgctxt "dimensionlinestabpage|FT_HELPLINE_OVERHANG"
+msgid "Guide _overhang:"
+msgstr "치수 표시선 돌출(_O):"
+
+#. JvLym
+#: cui/uiconfig/ui/dimensionlinestabpage.ui:102
+msgctxt "dimensionlinestabpage|FT_HELPLINE_DIST"
+msgid "_Guide distance:"
+msgstr "치수 표시선 거리(_G):"
+
+#. pt5Gm
+#: cui/uiconfig/ui/dimensionlinestabpage.ui:144
+msgctxt "dimensionlinestabpage|FT_DECIMALPLACES"
+msgid "Decimal _places:"
+msgstr "소수점 이하 자릿수(_P):"
 
 #. mJFBC
 #: cui/uiconfig/ui/dimensionlinestabpage.ui:205
@@ -4357,6 +4838,12 @@ msgctxt "lang"
 msgid "Assigns a new language to the current custom dictionary."
 msgstr "현재 사용자 사전에 새 언어를 지정합니다."
 
+#. PV8x9
+#: cui/uiconfig/ui/editdictionarydialog.ui:123
+msgctxt "editdictionarydialog|book_label"
+msgid "_Book:"
+msgstr "사전(_B):"
+
 #. mE3Lo
 #: cui/uiconfig/ui/editdictionarydialog.ui:185
 msgctxt "replace"
@@ -4368,6 +4855,12 @@ msgstr "이 입력란은 예외 사전이나 언어별 사용자 사전을 편�
 msgctxt "word"
 msgid "You can type a new word for inclusion in the dictionary. In the list below you will see the contents of the current custom dictionary."
 msgstr "사전에 넣을 새 단어를 입력할 수 있습니다. 아래 목록에서 현재 사용자 사전의 내용을 볼 수 있습니다."
+
+#. okMAh
+#: cui/uiconfig/ui/editdictionarydialog.ui:230
+msgctxt "editdictionarydialog|replace_label"
+msgid "_Replace By"
+msgstr "바꿀 단어(_R)"
 
 #. CP9Qq
 #: cui/uiconfig/ui/editdictionarydialog.ui:364
@@ -4705,6 +5198,12 @@ msgctxt "eventassignpage|extended_tip|libraries"
 msgid "Lists the office suite program and any open documents."
 msgstr "오피스 제품 프로그램과 열려 있는 문서를 나열합니다."
 
+#. y7Vyi
+#: cui/uiconfig/ui/eventassignpage.ui:248
+msgctxt "eventassignpage|macrotoft"
+msgid "Macro From"
+msgstr "매크로 위치"
+
 #. n2zaD
 #: cui/uiconfig/ui/eventassignpage.ui:310
 msgctxt "eventassignpage|extended_tip|macros"
@@ -4771,11 +5270,35 @@ msgctxt "fmsearchdialog|extended_tip|close"
 msgid "Closes the dialog. The settings of the last search will be saved until you quit the office suite."
 msgstr "대화 상자를 닫습니다. 마지막 검색 설정은 오피스 제품을 종료할 때까지 저장됩니다."
 
+#. CrVGp
+#: cui/uiconfig/ui/fmsearchdialog.ui:182
+msgctxt "fmsearchdialog|rbSearchForNull"
+msgid "Field content is _NULL"
+msgstr "필드 내용이 NULL임(_N)"
+
+#. zxjuF
+#: cui/uiconfig/ui/fmsearchdialog.ui:203
+msgctxt "fmsearchdialog|rbSearchForNotNull"
+msgid "Field content is not NU_LL"
+msgstr "필드 내용이 NULL이 아님(_L)"
+
+#. c6ZbD
+#: cui/uiconfig/ui/fmsearchdialog.ui:529
+msgctxt "fmsearchdialog|HalfFullFormsCJK"
+msgid "Match character wi_dth"
+msgstr "문자 너비 일치(_D)"
+
 #. m2QkD
 #: cui/uiconfig/ui/fmsearchdialog.ui:562
 msgctxt "fmsearchdialog|extended_tip|SoundsLikeCJK"
 msgid "Lets you specify the search options for similar notation used in Japanese text. Select this checkbox, and then click the Sounds button to specify the search options."
 msgstr "일본어 텍스트에서 사용되는 유사 표기 검색 옵션을 지정할 수 있습니다. 이 확인란을 선택한 다음 소리 단추를 클릭하여 검색 옵션을 지정합니다."
+
+#. Ra8jW
+#: cui/uiconfig/ui/fmsearchdialog.ui:604
+msgctxt "fmsearchdialog|cbApprox"
+msgid "S_imilarity search"
+msgstr "유사성 검색(_I)"
 
 #. zDTS6
 #: cui/uiconfig/ui/fmsearchdialog.ui:612
@@ -4806,6 +5329,12 @@ msgstr "정규 표현식으로 검색합니다."
 msgctxt "fmsearchdialog|extended_tip|cbWildCard"
 msgid "Allows a search with a * or ? wildcard."
 msgstr "* 또는 ? 와일드카드를 사용한 검색을 허용합니다."
+
+#. 8EDSy
+#: cui/uiconfig/ui/fmsearchdialog.ui:841
+msgctxt "fmsearchdialog|flState"
+msgid "State"
+msgstr "상태"
 
 #. tqCYV
 #: cui/uiconfig/ui/fmsearchdialog.ui:869
@@ -5030,6 +5559,12 @@ msgctxt "graphictestentry|gptestbutton"
 msgid "button"
 msgstr "단추"
 
+#. kh2or
+#: cui/uiconfig/ui/hangulhanjaconversiondialog.ui:103
+msgctxt "hangulhanjaconversiondialog|label1"
+msgid "Original"
+msgstr "원래 값"
+
 #. bJGUF
 #: cui/uiconfig/ui/hangulhanjaconversiondialog.ui:120
 msgctxt "hangulhanjaconversiondialog|extended_tip|originalword"
@@ -5174,17 +5709,41 @@ msgctxt "hangulhanjaconversiondialog|extended_tip|HangulHanjaConversionDialog"
 msgid "Converts the selected Korean text from Hangul to Hanja or from Hanja to Hangul."
 msgstr "선택한 한국어 텍스트를 한글에서 한자로, 또는 한자에서 한글로 변환합니다."
 
+#. AnsSG
+#: cui/uiconfig/ui/hangulhanjaeditdictdialog.ui:107
+msgctxt "hangulhanjaeditdictdialog|label4"
+msgid "Book"
+msgstr "사전"
+
 #. ttFFj
 #: cui/uiconfig/ui/hangulhanjaeditdictdialog.ui:154
 msgctxt "hangulhanjaeditdictdialog|extended_tip|original"
 msgid "Select the entry in the current dictionary that you want to edit. If you want, you can also type a new entry in this box."
 msgstr "현재 사전에서 편집할 항목을 선택합니다. 원하면 이 상자에 새 항목을 입력할 수도 있습니다."
 
+#. uPgna
+#: cui/uiconfig/ui/hangulhanjaeditdictdialog.ui:220
+msgctxt "hangulhanjaeditdictdialog|label2"
+msgid "Original"
+msgstr "원래 값"
+
+#. Kyy78
+#: cui/uiconfig/ui/hangulhanjaoptdialog.ui:22
+msgctxt "hangulhanjaoptdialog|HangulHanjaOptDialog"
+msgid "Hangul/Hanja Options"
+msgstr "한글/한자 옵션"
+
 #. eG9Qx
 #: cui/uiconfig/ui/hangulhanjaoptdialog.ui:231
 msgctxt "hangulhanjaoptdialog|extended_tip|dicts"
 msgid "Lists all user-defined dictionaries. Select the check box next to the dictionaries that you want to use. Clear the check box next to the dictionaries that you do not want to use."
 msgstr "모든 사용자 정의 사전을 나열합니다. 사용할 사전 옆의 확인란을 선택하고, 사용하지 않을 사전 옆의 확인란은 선택 해제합니다."
+
+#. DEoRc
+#: cui/uiconfig/ui/hangulhanjaoptdialog.ui:276
+msgctxt "hangulhanjaoptdialog|ignorepost"
+msgid "Ignore post-positional word"
+msgstr "조사 무시"
 
 #. r4cfH
 #: cui/uiconfig/ui/hatchpage.ui:329
@@ -5396,6 +5955,12 @@ msgctxt "hyperlinkmailpage|extended_tip|addressbook"
 msgid "Hides or shows the data source browser."
 msgstr "데이터 원본 브라우저를 숨기거나 표시합니다."
 
+#. NJi4c
+#: cui/uiconfig/ui/hyperlinkmailpage.ui:74
+msgctxt "hyperlinkmailpage|subject_label"
+msgid "_Subject:"
+msgstr "제목(_S):"
+
 #. hseLC
 #: cui/uiconfig/ui/hyperlinkmailpage.ui:93
 msgctxt "hyperlinkmailpage|extended_tip|subject"
@@ -5407,6 +5972,12 @@ msgstr "새 메시지 문서의 제목 줄에 삽입할 제목을 지정합니�
 msgctxt "hyperlinkmailpage|extended_tip|receiver"
 msgid "Assigns the specified email address to the hyperlink."
 msgstr "지정한 전자 메일 주소를 하이퍼링크에 할당합니다."
+
+#. eCvXD
+#: cui/uiconfig/ui/hyperlinkmailpage.ui:144
+msgctxt "hyperlinkmailpage|label2"
+msgid "Mail"
+msgstr "메일"
 
 #. Rx7bX
 #: cui/uiconfig/ui/hyperlinkmailpage.ui:180
@@ -5707,6 +6278,12 @@ msgstr "기본 세로 간격을 적용합니다."
 msgctxt "insertfloatingframe|extended_tip|InsertFloatingFrameDialog"
 msgid "Changes the properties of the selected floating frame. Floating frames work best when they contain an html document, and when they are inserted in another html document."
 msgstr "선택한 부동 프레임의 속성을 변경합니다. 부동 프레임은 HTML 문서를 담고 있고 다른 HTML 문서에 삽입했을 때 가장 잘 작동합니다."
+
+#. G8yfb
+#: cui/uiconfig/ui/insertoleobject.ui:262
+msgctxt "insertoleobject|asicon"
+msgid "Display as icon"
+msgstr "아이콘으로 표시"
 
 #. wdBbV
 #: cui/uiconfig/ui/insertoleobject.ui:311
@@ -6098,11 +6675,29 @@ msgctxt "macroselectordialog|label1"
 msgid "_Description"
 msgstr "설명(_D)"
 
+#. YTX8B
+#: cui/uiconfig/ui/menuassignpage.ui:46
+msgctxt "menuassignpage|insertseparator"
+msgid "Insert Separator"
+msgstr "구분자 삽입"
+
+#. RNPyo
+#: cui/uiconfig/ui/menuassignpage.ui:54
+msgctxt "menuassignpage|insertsubmenu"
+msgid "Insert Submenu"
+msgstr "하위 메뉴 삽입"
+
+#. rE3BD
+#: cui/uiconfig/ui/menuassignpage.ui:128 cui/uiconfig/ui/menuassignpage.ui:200
+msgctxt "menuassignpage|gear_move"
+msgid "_Move..."
+msgstr "이동(_M)..."
+
 #. 6Vz2j
 #: cui/uiconfig/ui/menuassignpage.ui:281
 msgctxt "menuassignpage|desc"
 msgid "Description of the currently selected function."
-msgstr "현재 선택한 함수의 설명입니다."
+msgstr "현재 선택한 기능의 설명입니다."
 
 #. 8WPmN
 #: cui/uiconfig/ui/menuassignpage.ui:288
@@ -6139,6 +6734,12 @@ msgstr "텍스트 상자에 문자열을 입력하여 명령 검색 범위를 �
 msgctxt "menuassignpage|extended_tip|savein"
 msgid "Select the location where the menu is to be attached. If attached to an office suite module, the menu is available for all files opened in that module. If attached to the file, the menu will be available only when that file is opened and active."
 msgstr "메뉴를 연결할 위치를 선택합니다. 오피스 제품군 모듈에 연결하면 해당 모듈에서 여는 모든 파일에서 메뉴를 사용할 수 있습니다. 파일에 연결하면 그 파일이 열려 있고 활성 상태일 때만 메뉴를 사용할 수 있습니다."
+
+#. D35vJ
+#: cui/uiconfig/ui/menuassignpage.ui:457
+msgctxt "menuassignpage|functionbtn"
+msgid "_Function"
+msgstr "기능(_F)"
 
 #. 2HL6E
 #: cui/uiconfig/ui/menuassignpage.ui:489
@@ -6228,7 +6829,7 @@ msgstr "경로 목록"
 #: cui/uiconfig/ui/multipathdialog.ui:217
 msgctxt "cui/ui/multipathdialog/paths"
 msgid "Contains a list of the paths that have already been added. Mark the default path for new files."
-msgstr "이미 추가한 경로의 목록이 들어 있습니다. 새 파일의 기본 경로에 표시하십시오."
+msgstr "이미 추가한 경로의 목록이 들어 있습니다. 새 파일의 기본 경로를 표시하십시오."
 
 #. wqoWr
 #: cui/uiconfig/ui/newtabledialog.ui:138
@@ -6241,6 +6842,18 @@ msgstr "새 표의 열 수를 입력합니다."
 msgctxt "newtabledialog|extended_tip|rows"
 msgid "Enter the number of rows for the new table."
 msgstr "새 표의 행 수를 입력합니다."
+
+#. KyP6r
+#: cui/uiconfig/ui/newtoolbardialog.ui:97
+msgctxt "newtoolbardialog|label1"
+msgid "_Toolbar name:"
+msgstr "도구 모음 이름(_T):"
+
+#. keChx
+#: cui/uiconfig/ui/newtoolbardialog.ui:139
+msgctxt "newtoolbardialog|label2"
+msgid "_Save in:"
+msgstr "저장 위치(_S):"
 
 #. BGmuQ
 #: cui/uiconfig/ui/numberingformatpage.ui:87
@@ -6560,6 +7173,24 @@ msgctxt "numberingpositionpage|extended_tip|indentatmf"
 msgid "Enter the distance from the left page margin at which the numbering symbol will be aligned."
 msgstr "번호 매기기 기호를 정렬할 왼쪽 페이지 여백에서의 거리를 입력합니다."
 
+#. FW9wv
+#: cui/uiconfig/ui/numberingpositionpage.ui:219
+msgctxt "numberingpositionpage|at"
+msgid "Tab stop at:"
+msgstr "탭 위치:"
+
+#. tsTNP
+#: cui/uiconfig/ui/numberingpositionpage.ui:272
+msgctxt "numberingpositionpage|liststore2"
+msgid "Tab stop"
+msgstr "탭"
+
+#. 3EFaG
+#: cui/uiconfig/ui/numberingpositionpage.ui:273
+msgctxt "numberingpositionpage|liststore2"
+msgid "Space"
+msgstr "공백"
+
 #. Dzg4p
 #: cui/uiconfig/ui/numberingpositionpage.ui:278
 msgctxt "numberingpositionpage|extended_tip|numfollowedbylb"
@@ -6589,6 +7220,16 @@ msgstr "번호 매기기 영역의 너비를 입력합니다. 번호 매기기 �
 msgctxt "numberingpositionpage|extended_tip|numdistmf"
 msgid "The alignment of the numbering symbol is adjusted to get the desired minimum space. If it is not possible because the numbering area is not wide enough, then the start of the text is adjusted."
 msgstr "원하는 최소 간격이 확보되도록 번호 매기기 기호의 맞춤을 조정합니다. 번호 매기기 영역의 너비가 충분하지 않아 그렇게 할 수 없으면 텍스트의 시작 위치를 조정합니다."
+
+#. EJUm3
+#: cui/uiconfig/ui/numberingpositionpage.ui:397
+msgctxt "numberingpositionpage|numdist"
+msgid ""
+"Minimum space between\n"
+"numbering and text:"
+msgstr ""
+"번호와 텍스트 사이의\n"
+"최소 간격:"
 
 #. h24KG
 #: cui/uiconfig/ui/numberingpositionpage.ui:413
@@ -6801,6 +7442,12 @@ msgctxt "extended_tip|highcontrast"
 msgid "Controls if high contrast mode is used. Select from “Automatic”, “Disable” and “Enable”. “Automatic” uses high contrast according to system settings."
 msgstr "고대비 모드 사용 여부를 제어합니다. “자동”, “사용 안 함”, “사용” 중에서 선택합니다. “자동”은 시스템 설정에 따라 고대비를 사용합니다."
 
+#. Sc8Cq
+#: cui/uiconfig/ui/optaccessibilitypage.ui:361
+msgctxt "optaccessibilitypage|autofontcolor"
+msgid "Use automatic font _color for screen display"
+msgstr "화면 표시에 자동 글꼴 색 사용(_C)"
+
 #. BAnK4
 #: cui/uiconfig/ui/optaccessibilitypage.ui:369
 msgctxt "extended_tip|autofontcolor"
@@ -6861,11 +7508,29 @@ msgctxt "extended_tip|javas"
 msgid "Select the JRE that you want to use. On some systems, you must wait a minute until the list gets populated. On some systems, you must restart the office suite to use your changed setting."
 msgstr "사용할 JRE를 선택합니다. 일부 시스템에서는 목록이 채워질 때까지 잠시 기다려야 합니다. 일부 시스템에서는 변경한 설정을 사용하려면 오피스 제품군을 다시 시작해야 합니다."
 
+#. 7QUQp
+#: cui/uiconfig/ui/optadvancedpage.ui:335
+msgctxt "optadvancedpage|label1"
+msgid "Java Options"
+msgstr "Java 옵션"
+
+#. rEtsc
+#: cui/uiconfig/ui/optadvancedpage.ui:368
+msgctxt "optadvancedpage|experimental"
+msgid "Enable experimental features (may be unstable)"
+msgstr "실험적 기능 사용(불안정할 수 있음)"
+
 #. CyDsa
 #: cui/uiconfig/ui/optadvancedpage.ui:377
 msgctxt "extended_tip|experimental"
 msgid "Enable experimental features"
 msgstr "실험적 기능 사용"
+
+#. rMVcA
+#: cui/uiconfig/ui/optadvancedpage.ui:388
+msgctxt "optadvancedpage|macrorecording"
+msgid "Enable macro recording (may be limited)"
+msgstr "매크로 기록 사용(제한될 수 있음)"
 
 #. 8Gjtp
 #: cui/uiconfig/ui/optadvancedpage.ui:397
@@ -6878,6 +7543,12 @@ msgstr "매크로 기록 사용"
 msgctxt "extended_tip|expertconfig"
 msgid "Opens the Expert Configuration dialog for advanced settings and configuration."
 msgstr "고급 설정과 구성을 위한 전문가 구성 대화 상자를 엽니다."
+
+#. nRFne
+#: cui/uiconfig/ui/optasianpage.ui:27
+msgctxt "optasianpage|charkerning"
+msgid "_Western text only"
+msgstr "서양 텍스트만(_W)"
 
 #. QCvQv
 #: cui/uiconfig/ui/optasianpage.ui:36
@@ -6919,7 +7590,19 @@ msgstr "첫 문자와 끝 문자를 정의할 언어를 지정합니다."
 #: cui/uiconfig/ui/optasianpage.ui:238
 msgctxt "extended_tip|standard"
 msgid "When you mark Default, the following two text boxes are filled with the default characters for the selected language:"
-msgstr "기본값에 표시하면 다음 두 텍스트 상자가 선택한 언어의 기본 문자로 채워집니다:"
+msgstr "기본값을 선택하면 다음 두 텍스트 상자가 선택한 언어의 기본 문자로 채워집니다:"
+
+#. 3Airv
+#: cui/uiconfig/ui/optasianpage.ui:272
+msgctxt "optasianpage|startft"
+msgid "Not _at start of line:"
+msgstr "줄 처음에 올 수 없는 문자(_A):"
+
+#. TiFfn
+#: cui/uiconfig/ui/optasianpage.ui:286
+msgctxt "optasianpage|endft"
+msgid "Not at _end of line:"
+msgstr "줄 끝에 올 수 없는 문자(_E):"
 
 #. ebuCA
 #: cui/uiconfig/ui/optasianpage.ui:305
@@ -6939,17 +7622,35 @@ msgctxt "extended_tip|codecomplete_enable"
 msgid "Display methods of a Basic object."
 msgstr "Basic 개체의 메서드를 표시합니다."
 
+#. kaYLZ
+#: cui/uiconfig/ui/optbasicidepage.ui:78
+msgctxt "optbasicidepage|autoclose_proc"
+msgid "Autoclose procedures"
+msgstr "프로시저 자동 닫기"
+
 #. hjYfe
 #: cui/uiconfig/ui/optbasicidepage.ui:86
 msgctxt "extended_tip|autoclose_proc"
 msgid "Automatically insert closing statements for procedures."
 msgstr "프로시저의 닫는 문을 자동으로 삽입합니다."
 
+#. qKTPa
+#: cui/uiconfig/ui/optbasicidepage.ui:97
+msgctxt "optbasicidepage|autoclose_paren"
+msgid "Autoclose parenthesis"
+msgstr "괄호 자동 닫기"
+
 #. UmekG
 #: cui/uiconfig/ui/optbasicidepage.ui:105
 msgctxt "extended_tip|autoclose_paren"
 msgid "Automatically close open parenthesis."
 msgstr "여는 괄호를 자동으로 닫습니다."
+
+#. EExBY
+#: cui/uiconfig/ui/optbasicidepage.ui:116
+msgctxt "optbasicidepage|autoclose_quotes"
+msgid "Autoclose quotes"
+msgstr "따옴표 자동 닫기"
 
 #. GKCkD
 #: cui/uiconfig/ui/optbasicidepage.ui:124
@@ -6963,11 +7664,23 @@ msgctxt "extended_tip|autocorrect"
 msgid "Correct cases of Basic variables and keywords while typing."
 msgstr "입력하는 동안 Basic 변수와 키워드의 대소문자를 바로잡습니다."
 
+#. iUBCy
+#: cui/uiconfig/ui/optbasicidepage.ui:187
+msgctxt "optbasicidepage|extendedtypes_enable"
+msgid "Use extended types"
+msgstr "확장 유형 사용"
+
 #. zYY9B
 #: cui/uiconfig/ui/optbasicidepage.ui:195
 msgctxt "extended_tip|extendedtypes_enable"
 msgid "Allow UNO object types as valid Basic types."
 msgstr "UNO 개체 유형을 유효한 Basic 유형으로 허용합니다."
+
+#. rG8Fi
+#: cui/uiconfig/ui/optbasicidepage.ui:210
+msgctxt "optbasicidepage|label3"
+msgid "Language Features"
+msgstr "언어 기능"
 
 #. VXGYT
 #: cui/uiconfig/ui/optchartcolorspage.ui:77
@@ -7004,6 +7717,12 @@ msgstr "잘못된 문자 조합의 사용과 인쇄를 방지합니다."
 msgctxt "extended_tip|numerals"
 msgid "Selects the type of numerals used within text, text in objects, fields, and controls, in all office suite modules. Only cell contents of Calc are not affected."
 msgstr "모든 오피스 제품군 모듈의 텍스트, 개체 안 텍스트, 필드, 컨트롤에서 사용하는 숫자 유형을 선택합니다. Calc의 셀 내용만 영향을 받지 않습니다."
+
+#. kWczF
+#: cui/uiconfig/ui/optctlpage.ui:254
+msgctxt "optctlpage|label4"
+msgid "General Options"
+msgstr "일반 옵션"
 
 #. xE3dG
 #: cui/uiconfig/ui/optdeeplpage.ui:29
@@ -7085,6 +7804,12 @@ msgctxt "extended_tip|highlighting"
 msgid "Microsoft Office has two character attributes similar to Writer character background. Select the appropriate attribute (highlighting or shading) which you would like to use during export to Microsoft Office file formats."
 msgstr "Microsoft Office에는 Writer의 문자 배경과 비슷한 문자 속성이 두 가지 있습니다. Microsoft Office 파일 형식으로 내보낼 때 사용할 속성(강조 표시 또는 음영)을 선택합니다."
 
+#. Dnrx7
+#: cui/uiconfig/ui/optfltrembedpage.ui:273
+msgctxt "optfltrembedpage|shading"
+msgid "Shading"
+msgstr "음영"
+
 #. 3PFE2
 #: cui/uiconfig/ui/optfltrembedpage.ui:282
 msgctxt "extended_tip|shading"
@@ -7121,6 +7846,12 @@ msgctxt "extended_tip|wo_basic"
 msgid "Loads and saves the Basic code from a Microsoft document as a special Basic module with the document. The disabled Microsoft Basic code is visible in the Basic IDE between Sub and End Sub."
 msgstr "Microsoft 문서의 Basic 코드를 문서와 함께 특수 Basic 모듈로 불러오고 저장합니다. 비활성화된 Microsoft Basic 코드는 Basic IDE의 Sub와 End Sub 사이에 표시됩니다."
 
+#. avyQV
+#: cui/uiconfig/ui/optfltrpage.ui:66
+msgctxt "optfltrpage|wo_saveorig"
+msgid "Save _original Basic code"
+msgstr "원본 Basic 코드 저장(_O)"
+
 #. 2gFSv
 #: cui/uiconfig/ui/optfltrpage.ui:74
 msgctxt "extended_tip|wo_saveorig"
@@ -7138,6 +7869,12 @@ msgstr "Microsoft Word"
 msgctxt "extended_tip|ex_basic"
 msgid "Loads and saves the Basic code from a Microsoft document as a special Basic module with the document. The disabled Microsoft Basic code is visible in the Basic IDE between Sub and End Sub."
 msgstr "Microsoft 문서의 Basic 코드를 문서와 함께 특수 Basic 모듈로 불러오고 저장합니다. 비활성화된 Microsoft Basic 코드는 Basic IDE의 Sub와 End Sub 사이에 표시됩니다."
+
+#. K6YYX
+#: cui/uiconfig/ui/optfltrpage.ui:196
+msgctxt "optfltrpage|ex_saveorig"
+msgid "Sa_ve original Basic code"
+msgstr "원본 Basic 코드 저장(_V)"
 
 #. BXFfA
 #: cui/uiconfig/ui/optfltrpage.ui:204
@@ -7157,6 +7894,12 @@ msgctxt "extended_tip|pp_basic"
 msgid "Loads and saves the Basic code from a Microsoft document as a special Basic module with the document. The disabled Microsoft Basic code is visible in the Basic IDE between Sub and End Sub."
 msgstr "Microsoft 문서의 Basic 코드를 문서와 함께 특수 Basic 모듈로 불러오고 저장합니다. 비활성화된 Microsoft Basic 코드는 Basic IDE의 Sub와 End Sub 사이에 표시됩니다."
 
+#. VSdyY
+#: cui/uiconfig/ui/optfltrpage.ui:306
+msgctxt "optfltrpage|pp_saveorig"
+msgid "Sav_e original Basic code"
+msgstr "원본 Basic 코드 저장(_E)"
+
 #. 8VTG9
 #: cui/uiconfig/ui/optfltrpage.ui:314
 msgctxt "extended_tip|pp_saveorig"
@@ -7168,6 +7911,12 @@ msgstr "문서에 포함된 원본 Microsoft Basic 코드를, 문서가 오피�
 msgctxt "optfltrpage|label3"
 msgid "Microsoft PowerPoint"
 msgstr "Microsoft PowerPoint"
+
+#. AFEDo
+#: cui/uiconfig/ui/optgeneralpage.ui:35
+msgctxt "optgeneralpage|exthelp"
+msgid "_Extended tips"
+msgstr "자세한 도움말(_E)"
 
 #. TyqBV
 #: cui/uiconfig/ui/optgeneralpage.ui:43
@@ -7199,11 +7948,41 @@ msgctxt "optgeneralpage|label2"
 msgid "Dialogs"
 msgstr "대화 상자"
 
+#. SFLLC
+#: cui/uiconfig/ui/optgeneralpage.ui:238
+msgctxt "optgeneralpage|docstatus"
+msgid "_Printing sets \"document modified\" status"
+msgstr "인쇄 시 \"문서 수정됨\" 상태로 설정(_P)"
+
+#. zEUCi
+#: cui/uiconfig/ui/optgeneralpage.ui:304
+msgctxt "optgeneralpage|label6"
+msgid "_Interpret as years between "
+msgstr "다음 사이의 연도로 해석(_I) "
+
+#. huNG6
+#: cui/uiconfig/ui/optgeneralpage.ui:323
+msgctxt "extended_tip | year"
+msgid "Defines a date range, within which the system recognizes a two-digit year."
+msgstr "시스템이 두 자리 연도를 인식하는 날짜 범위를 지정합니다."
+
+#. 7r6RF
+#: cui/uiconfig/ui/optgeneralpage.ui:362
+msgctxt "optgeneralpage|label5"
+msgid "Year (Two Digits)"
+msgstr "연도(두 자리)"
+
 #. pRnqG
 #: cui/uiconfig/ui/optgeneralpage.ui:389
 msgctxt "optgeneralpage|crashreport"
 msgid "Sen_d crash reports to The Document Foundation"
 msgstr "The Document Foundation에 충돌 보고서 보내기(_D)"
+
+#. rS3dG
+#: cui/uiconfig/ui/optgeneralpage.ui:428
+msgctxt "optgeneralpage|label7"
+msgid "Help Improve %PRODUCTNAME"
+msgstr "%PRODUCTNAME 개선 돕기"
 
 #. FvigS
 #: cui/uiconfig/ui/optgeneralpage.ui:516
@@ -7229,11 +8008,23 @@ msgctxt "extended_tip | OptGeneralPage"
 msgid "Specifies the general settings for the office suite."
 msgstr "오피스 제품군의 일반 설정을 지정합니다."
 
+#. FsiDE
+#: cui/uiconfig/ui/opthtmlpage.ui:86
+msgctxt "opthtmlpage|size7FT"
+msgid "Size _7:"
+msgstr "크기 7(_7):"
+
 #. eSVmw
 #: cui/uiconfig/ui/opthtmlpage.ui:103
 msgctxt "extended_tip|size7"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
 msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
+
+#. SfHVG
+#: cui/uiconfig/ui/opthtmlpage.ui:116
+msgctxt "opthtmlpage|size6FT"
+msgid "Size _6:"
+msgstr "크기 6(_6):"
 
 #. wWFqw
 #: cui/uiconfig/ui/opthtmlpage.ui:133
@@ -7241,11 +8032,23 @@ msgctxt "extended_tip|size6"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
 msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
 
+#. mbGGc
+#: cui/uiconfig/ui/opthtmlpage.ui:146
+msgctxt "opthtmlpage|size5FT"
+msgid "Size _5:"
+msgstr "크기 5(_5):"
+
 #. GAy87
 #: cui/uiconfig/ui/opthtmlpage.ui:163
 msgctxt "extended_tip|size5"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
 msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
+
+#. PwaSa
+#: cui/uiconfig/ui/opthtmlpage.ui:176
+msgctxt "opthtmlpage|size4FT"
+msgid "Size _4:"
+msgstr "크기 4(_4):"
 
 #. QEA47
 #: cui/uiconfig/ui/opthtmlpage.ui:193
@@ -7253,17 +8056,35 @@ msgctxt "extended_tip|size4"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
 msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
 
+#. FSRpm
+#: cui/uiconfig/ui/opthtmlpage.ui:206
+msgctxt "opthtmlpage|size3FT"
+msgid "Size _3:"
+msgstr "크기 3(_3):"
+
 #. drCYA
 #: cui/uiconfig/ui/opthtmlpage.ui:223
 msgctxt "extended_tip|size3"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
 msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
 
+#. unrKj
+#: cui/uiconfig/ui/opthtmlpage.ui:236
+msgctxt "opthtmlpage|size2FT"
+msgid "Size _2:"
+msgstr "크기 2(_2):"
+
 #. tvwUA
 #: cui/uiconfig/ui/opthtmlpage.ui:253
 msgctxt "extended_tip|size2"
 msgid "Use the spin buttons Size 1 to Size 7 to define the respective font sizes for the HTML <font size=1> to <font size=7> tags."
 msgstr "HTML <font size=1>부터 <font size=7> 태그에 해당하는 글꼴 크기를 정의하려면 크기 1부터 크기 7까지의 스핀 단추를 사용합니다."
+
+#. aiSoE
+#: cui/uiconfig/ui/opthtmlpage.ui:266
+msgctxt "opthtmlpage|size1FT"
+msgid "Size _1:"
+msgstr "크기 1(_1):"
 
 #. 99HCd
 #: cui/uiconfig/ui/opthtmlpage.ui:283
@@ -7295,6 +8116,12 @@ msgctxt "extended_tip|savegrflocal"
 msgid "Mark this check box to automatically upload the embedded pictures to the Internet server when uploading using a network protocol. Use the Save As dialog to save the document and enter a complete URL as the file name in the Internet."
 msgstr "네트워크 프로토콜을 사용해 업로드할 때 포함된 그림을 인터넷 서버에 자동으로 업로드하려면 이 확인란에 표시합니다. 다른 이름으로 저장 대화 상자를 사용해 문서를 저장하고 인터넷의 전체 URL을 파일 이름으로 입력합니다."
 
+#. Xc4iM
+#: cui/uiconfig/ui/opthtmlpage.ui:588
+msgctxt "opthtmlpage|printextension"
+msgid "_Print layout"
+msgstr "인쇄 레이아웃(_P)"
+
 #. CMsrc
 #: cui/uiconfig/ui/opthtmlpage.ui:597
 msgctxt "extended_tip|printextension"
@@ -7306,6 +8133,12 @@ msgstr "이 필드에 표시하면 현재 문서의 인쇄 레이아웃(예: 페
 msgctxt "extended_tip|starbasicwarning"
 msgid "If this field is marked, when exporting to HTML a warning is shown that Basic macros will be lost."
 msgstr "이 필드에 표시하면 HTML로 내보낼 때 Basic 매크로가 손실된다는 경고가 표시됩니다."
+
+#. puyKW
+#: cui/uiconfig/ui/opthtmlpage.ui:629
+msgctxt "opthtmlpage|starbasic"
+msgid "LibreOffice _Basic"
+msgstr "LibreOffice Basic(_B)"
 
 #. FN55y
 #: cui/uiconfig/ui/opthtmlpage.ui:638
@@ -7379,6 +8212,12 @@ msgctxt "extended_tip|matchcase"
 msgid "Specifies the options to be treated as equal in a search."
 msgstr "검색할 때 같은 것으로 간주할 옵션을 지정합니다."
 
+#. MkLv3
+#: cui/uiconfig/ui/optjsearchpage.ui:50
+msgctxt "optjsearchpage|matchfullhalfwidth"
+msgid "_full-width/half-width forms"
+msgstr "전각/반각 형태(_F)"
+
 #. 35mFr
 #: cui/uiconfig/ui/optjsearchpage.ui:58
 msgctxt "extended_tip|matchfullhalfwidth"
@@ -7415,6 +8254,12 @@ msgctxt "extended_tip|matchrepeatcharmarks"
 msgid "Specifies the options to be treated as equal in a search."
 msgstr "검색할 때 같은 것으로 간주할 옵션을 지정합니다."
 
+#. 62963
+#: cui/uiconfig/ui/optjsearchpage.ui:145
+msgctxt "optjsearchpage|matchvariantformkanji"
+msgid "_variant-form kanji (itaiji)"
+msgstr "한자 이체자(itaiji)(_V)"
+
 #. EQ6FA
 #: cui/uiconfig/ui/optjsearchpage.ui:153
 msgctxt "extended_tip|matchvariantformkanji"
@@ -7427,11 +8272,23 @@ msgctxt "extended_tip|matcholdkanaforms"
 msgid "Specifies the options to be treated as equal in a search."
 msgstr "검색할 때 같은 것으로 간주할 옵션을 지정합니다."
 
+#. Wxc7u
+#: cui/uiconfig/ui/optjsearchpage.ui:183
+msgctxt "optjsearchpage|matchdiziduzu"
+msgid "_di/zi, du/zu"
+msgstr "di/zi, du/zu(_D)"
+
 #. EBvfD
 #: cui/uiconfig/ui/optjsearchpage.ui:191
 msgctxt "extended_tip|matchdiziduzu"
 msgid "Specifies the options to be treated as equal in a search."
 msgstr "검색할 때 같은 것으로 간주할 옵션을 지정합니다."
+
+#. mAzGZ
+#: cui/uiconfig/ui/optjsearchpage.ui:202
+msgctxt "optjsearchpage|matchbavahafa"
+msgid "_ba/va, ha/fa"
+msgstr "ba/va, ha/fa(_B)"
 
 #. QMJfK
 #: cui/uiconfig/ui/optjsearchpage.ui:210
@@ -7439,11 +8296,23 @@ msgctxt "extended_tip|matchbavahafa"
 msgid "Specifies the options to be treated as equal in a search."
 msgstr "검색할 때 같은 것으로 간주할 옵션을 지정합니다."
 
+#. MJAYD
+#: cui/uiconfig/ui/optjsearchpage.ui:221
+msgctxt "optjsearchpage|matchtsithichidhizi"
+msgid "_tsi/thi/chi, dhi/zi"
+msgstr "tsi/thi/chi, dhi/zi(_T)"
+
 #. WBzBC
 #: cui/uiconfig/ui/optjsearchpage.ui:229
 msgctxt "extended_tip|matchtsithichidhizi"
 msgid "Specifies the options to be treated as equal in a search."
 msgstr "검색할 때 같은 것으로 간주할 옵션을 지정합니다."
+
+#. CDA8F
+#: cui/uiconfig/ui/optjsearchpage.ui:240
+msgctxt "optjsearchpage|matchhyuiyubyuvyu"
+msgid "h_yu/fyu, byu/vyu"
+msgstr "hyu/fyu, byu/vyu(_Y)"
 
 #. ZHDR5
 #: cui/uiconfig/ui/optjsearchpage.ui:248
@@ -7451,17 +8320,35 @@ msgctxt "extended_tip|matchhyuiyubyuvyu"
 msgid "Specifies the options to be treated as equal in a search."
 msgstr "검색할 때 같은 것으로 간주할 옵션을 지정합니다."
 
+#. MsCme
+#: cui/uiconfig/ui/optjsearchpage.ui:259
+msgctxt "optjsearchpage|matchseshezeje"
+msgid "_se/she, ze/je"
+msgstr "se/she, ze/je(_S)"
+
 #. ZgHGb
 #: cui/uiconfig/ui/optjsearchpage.ui:267
 msgctxt "extended_tip|matchseshezeje"
 msgid "Specifies the options to be treated as equal in a search."
 msgstr "검색할 때 같은 것으로 간주할 옵션을 지정합니다."
 
+#. nRKqj
+#: cui/uiconfig/ui/optjsearchpage.ui:278
+msgctxt "optjsearchpage|matchiaiya"
+msgid "_ia/iya (piano/piyano)"
+msgstr "ia/iya (piano/piyano)(_I)"
+
 #. SANdY
 #: cui/uiconfig/ui/optjsearchpage.ui:286
 msgctxt "extended_tip|matchiaiya"
 msgid "Specifies the options to be treated as equal in a search."
 msgstr "검색할 때 같은 것으로 간주할 옵션을 지정합니다."
+
+#. 4i3uv
+#: cui/uiconfig/ui/optjsearchpage.ui:297
+msgctxt "optjsearchpage|matchkiku"
+msgid "_ki/ku (tekisuto/tekusuto)"
+msgstr "ki/ku (tekisuto/tekusuto)(_K)"
 
 #. s4qyS
 #: cui/uiconfig/ui/optjsearchpage.ui:305
@@ -7547,6 +8434,12 @@ msgctxt "optlanguagespage|label6"
 msgid "Decimal key on the numpad:"
 msgstr "숫자 키패드의 소수점 키:"
 
+#. XmgPh
+#: cui/uiconfig/ui/optlanguagespage.ui:472
+msgctxt "optlanguagespage|dataaccpatterns"
+msgid "Date acceptance _patterns:"
+msgstr "날짜 인식 패턴(_P):"
+
 #. yBkAN
 #: cui/uiconfig/ui/optlanguagespage.ui:490
 msgctxt "extended_tip|localesetting"
@@ -7565,6 +8458,12 @@ msgctxt "extended_tip|datepatterns"
 msgid "Specifies the date acceptance patterns for the current locale. Calc spreadsheet and Writer table cell input needs to match locale dependent date acceptance patterns before it is recognized as a valid date."
 msgstr "현재 로캘의 날짜 인식 패턴을 지정합니다. Calc 스프레드시트와 Writer 표 셀에 입력한 값은 로캘에 따른 날짜 인식 패턴과 일치해야 유효한 날짜로 인식됩니다."
 
+#. WoNAA
+#: cui/uiconfig/ui/optlanguagespage.ui:537
+msgctxt "optlanguagespage|decimalseparator"
+msgid "_Same as locale setting ( %1 )"
+msgstr "지역 설정( %1 )과 동일(_S)"
+
 #. jDbZT
 #: cui/uiconfig/ui/optlanguagespage.ui:545
 msgctxt "extended_tip|decimalseparator"
@@ -7582,6 +8481,12 @@ msgstr "형식"
 msgctxt "lingumodules"
 msgid "Contains the installed language modules."
 msgstr "설치된 언어 모듈이 들어 있습니다."
+
+#. va3tH
+#: cui/uiconfig/ui/optlingupage.ui:157
+msgctxt "optlingupage|lingumodulesedit-atkobject"
+msgid "Edit Available language modules"
+msgstr "사용 가능한 언어 모듈 편집"
 
 #. peVgj
 #: cui/uiconfig/ui/optlingupage.ui:158
@@ -7607,6 +8512,12 @@ msgctxt "lingudictsnew"
 msgid "Opens the New Dictionary dialog, in which you can name a new user-defined dictionary or dictionary of exceptions and specify the language."
 msgstr "새 사용자 정의 사전 또는 예외 사전의 이름을 지정하고 언어를 설정할 수 있는 새 사전 대화 상자를 엽니다."
 
+#. B7nKn
+#: cui/uiconfig/ui/optlingupage.ui:304
+msgctxt "optlingupage|lingudictsedit-atkobject"
+msgid "Edit User-defined dictionaries"
+msgstr "사용자 정의 사전 편집"
+
 #. Y2AmA
 #: cui/uiconfig/ui/optlingupage.ui:305
 msgctxt "lingudictsedit"
@@ -7630,6 +8541,12 @@ msgstr "사용자 정의 사전(_U)"
 msgctxt "linguoptions"
 msgid "Defines the options for the spellcheck and hyphenation."
 msgstr "맞춤법 검사와 하이픈 넣기 옵션을 정의합니다."
+
+#. 5MSSC
+#: cui/uiconfig/ui/optlingupage.ui:450
+msgctxt "optlingupage|linguoptionsedit-atkobject"
+msgid "Edit Options"
+msgstr "옵션 편집"
 
 #. f85qm
 #: cui/uiconfig/ui/optlingupage.ui:451
@@ -7703,6 +8620,18 @@ msgctxt "optonlineupdatepage|labeldest"
 msgid "Download Destination"
 msgstr "다운로드 위치"
 
+#. b95Sc
+#: cui/uiconfig/ui/optonlineupdatepage.ui:402
+msgctxt "optonlineupdatepage|extrabits|tooltip_text"
+msgid "This information lets us make optimizations for your hardware and operating system."
+msgstr "이 정보를 통해 하드웨어와 운영 체제에 맞게 최적화할 수 있습니다."
+
+#. agWbu
+#: cui/uiconfig/ui/optonlineupdatepage.ui:438
+msgctxt "optonlineupdatepage|useragent_changed"
+msgid "Hit apply to update"
+msgstr "업데이트하려면 '적용'을 누르십시오"
+
 #. ZC9EF
 #: cui/uiconfig/ui/optonlineupdatepage.ui:494
 msgctxt "optonlineupdatepage|labelagent"
@@ -7757,6 +8686,12 @@ msgctxt "paths"
 msgid "To modify an entry in this list, click the entry and click Edit. You can also double click the entry."
 msgstr "이 목록의 항목을 수정하려면 항목을 클릭한 다음 편집을 클릭합니다. 항목을 두 번 클릭해도 됩니다."
 
+#. k8MmB
+#: cui/uiconfig/ui/optpathspage.ui:165
+msgctxt "optpathspage|default"
+msgid "_Default"
+msgstr "기본값(_D)"
+
 #. U2Nkh
 #: cui/uiconfig/ui/optpathspage.ui:172
 msgctxt "default"
@@ -7774,6 +8709,24 @@ msgstr "경로 선택 또는 경로 편집 대화 상자를 표시하려면 클�
 msgctxt "OptPathsPage"
 msgid "This section contains the default paths to important folders of the office suite. These paths can be edited by the user."
 msgstr "이 구역에는 오피스 제품군의 중요한 폴더에 대한 기본 경로가 들어 있습니다. 이 경로는 사용자가 편집할 수 있습니다."
+
+#. 4Aszp
+#: cui/uiconfig/ui/optproxypage.ui:65
+msgctxt "extended_tip|https"
+msgid "Type the name of the proxy server for HTTPS. Type the port in the right-hand field."
+msgstr "HTTPS 프록시 서버 이름을 입력합니다. 포트는 오른쪽 필드에 입력합니다."
+
+#. pkdvs
+#: cui/uiconfig/ui/optproxypage.ui:159
+msgctxt "optproxypage|httpft"
+msgid "HT_TP proxy:"
+msgstr "HTTP 프록시(_T):"
+
+#. 5tuq7
+#: cui/uiconfig/ui/optproxypage.ui:186
+msgctxt "optproxypage|httpsft"
+msgid "HTTP_S proxy:"
+msgstr "HTTPS 프록시(_S):"
 
 #. 69Rzq
 #: cui/uiconfig/ui/optsavepage.ui:43
@@ -7890,6 +8843,12 @@ msgctxt "odfversion"
 msgid "Some companies or organizations may require ODF documents in the ODF 1.0/1.1/1.2 or ODF 1.3 format. You can select these format to save in the listbox. These older formats cannot store all new features, so the new format ODF 1.4 (Extended) is recommended where possible."
 msgstr "일부 회사나 조직에서는 ODF 1.0/1.1/1.2 또는 ODF 1.3 형식의 ODF 문서를 요구할 수 있습니다. 목록 상자에서 저장할 형식으로 이러한 형식을 선택할 수 있습니다. 이전 형식은 모든 새 기능을 저장할 수 없으므로 가능하면 새 형식인 ODF 1.4 (Extended)를 권장합니다."
 
+#. bF5dA
+#: cui/uiconfig/ui/optsavepage.ui:557
+msgctxt "optsavepage|saveas_label"
+msgid "Always sa_ve as:"
+msgstr "항상 다음 형식으로 저장(_V):"
+
 #. iCZX2
 #: cui/uiconfig/ui/optsavepage.ui:573
 msgctxt "doctype"
@@ -7902,11 +8861,23 @@ msgctxt "saveas"
 msgid "Specifies how documents of the type selected on the left will always be saved as this file type. You may select another file type for the current document in the Save as dialog."
 msgstr "왼쪽에서 선택한 종류의 문서를 항상 이 파일 형식으로 저장하도록 지정합니다. 현재 문서는 다른 이름으로 저장 대화 상자에서 다른 파일 형식을 선택할 수 있습니다."
 
+#. 29FUf
+#: cui/uiconfig/ui/optsavepage.ui:601
+msgctxt "optsavepage|label6"
+msgid "D_ocument type:"
+msgstr "문서 종류(_O):"
+
 #. G7BAM
 #: cui/uiconfig/ui/optsavepage.ui:666
 msgctxt "OptSavePage"
 msgid "In the General section, you can select default settings for saving documents, and can select default file formats."
 msgstr "일반 구역에서 문서 저장의 기본 설정과 기본 파일 형식을 선택할 수 있습니다."
+
+#. nXJ6o
+#: cui/uiconfig/ui/optsecuritypage.ui:29
+msgctxt "optsecuritypage|tsas"
+msgid "_TSAs..."
+msgstr "TSA(_T)..."
 
 #. Wzygs
 #: cui/uiconfig/ui/optsecuritypage.ui:37
@@ -7914,11 +8885,23 @@ msgctxt "extended_tip|tsas"
 msgid "Opens the Time Stamping Authority URLs dialog."
 msgstr "타임스탬프 기관 URL 대화 상자를 엽니다."
 
+#. DPGqn
+#: cui/uiconfig/ui/optsecuritypage.ui:124
+msgctxt "optsecuritypage|cert"
+msgid "_Certificate..."
+msgstr "인증서(_C)..."
+
 #. GFX6B
 #: cui/uiconfig/ui/optsecuritypage.ui:132
 msgctxt "extended_tip|cert"
 msgid "Opens the Certificate Path dialog."
 msgstr "인증서 경로 대화 상자를 엽니다."
+
+#. dgPTb
+#: cui/uiconfig/ui/optsecuritypage.ui:153
+msgctxt "optsecuritypage|label7"
+msgid "Select the Network Security Services certificate directory to use for digital signatures."
+msgstr "디지털 서명에 사용할 네트워크 보안 서비스 인증서 디렉터리를 선택하십시오."
 
 #. eGAGp
 #: cui/uiconfig/ui/optsecuritypage.ui:243
@@ -7931,6 +8914,12 @@ msgstr "매크로 보안 대화 상자를 엽니다."
 msgctxt "extended_tip|savepassword"
 msgid "If enabled, all passwords that you use to access files from web servers will be securely stored. You can retrieve the passwords from the list after you enter the master password."
 msgstr "사용하면 웹 서버의 파일에 접근할 때 사용하는 모든 암호가 안전하게 저장됩니다. 마스터 암호를 입력하면 목록에서 암호를 가져올 수 있습니다."
+
+#. EYFvA
+#: cui/uiconfig/ui/optsecuritypage.ui:546
+msgctxt "optsecuritypage|label4"
+msgid "Adjust security related options and define warnings for hidden information in documents.  "
+msgstr "보안 관련 옵션을 조정하고 문서의 숨겨진 정보에 대한 경고를 설정합니다.  "
 
 #. pepKZ
 #: cui/uiconfig/ui/optsecuritypage.ui:567
@@ -7962,6 +8951,24 @@ msgctxt "optsecuritypage|label10"
 msgid "GPG Certificate Manager"
 msgstr "GPG 인증서 관리자"
 
+#. 4qdC2
+#: cui/uiconfig/ui/optuserpage.ui:333
+msgctxt "optuserpage|eastnameft"
+msgid "Last/first _name/initials:"
+msgstr "성/이름/머리글자(_N):"
+
+#. As2sL
+#: cui/uiconfig/ui/optuserpage.ui:778
+msgctxt "extended tips | country"
+msgid "Type your country and region"
+msgstr "국가와 지역을 입력하세요."
+
+#. QGc4K
+#: cui/uiconfig/ui/optuserpage.ui:859
+msgctxt "extended tip | position"
+msgid "Type your position in the company in this field."
+msgstr "이 필드에 회사 내 직위를 입력하세요."
+
 #. uGx9F
 #: cui/uiconfig/ui/optuserpage.ui:1141
 msgctxt "optuserpage|signingkey"
@@ -7979,6 +8986,12 @@ msgstr "서명 키 지우기"
 msgctxt "optuserpage|picksigningkey"
 msgid "Select..."
 msgstr "선택..."
+
+#. e6Czq
+#: cui/uiconfig/ui/optuserpage.ui:1191
+msgctxt "optuserpage|encryptionkeylabel"
+msgid "OpenPGP encryption _key:"
+msgstr "OpenPGP 암호화 키(_K):"
 
 #. PBCH8
 #: cui/uiconfig/ui/optuserpage.ui:1208
@@ -8028,11 +9041,29 @@ msgctxt "optviewpage|label12"
 msgid "Middle _button:"
 msgstr "가운데 단추(_B):"
 
+#. DeQ72
+#: cui/uiconfig/ui/optviewpage.ui:69
+msgctxt "extended_tip | mousemiddle"
+msgid "Defines the function of the middle mouse button."
+msgstr "마우스 가운데 단추의 기능을 정의합니다."
+
 #. zAzHY
 #: cui/uiconfig/ui/optviewpage.ui:141
 msgctxt "optviewpage|useaccel|tooltip_text"
 msgid "Requires restart"
 msgstr "다시 시작해야 합니다"
+
+#. qw73y
+#: cui/uiconfig/ui/optviewpage.ui:147
+msgctxt "extended_tip | useaccel"
+msgid "Directly accesses hardware features of the graphical display adapter to improve the screen display."
+msgstr "그래픽 디스플레이 어댑터의 하드웨어 기능에 직접 액세스하여 화면 표시를 개선합니다."
+
+#. 2MWvd
+#: cui/uiconfig/ui/optviewpage.ui:158
+msgctxt "optviewpage|useaa"
+msgid "Use anti-a_liasing"
+msgstr "안티앨리어싱 사용(_L)"
 
 #. iGxUy
 #: cui/uiconfig/ui/optviewpage.ui:162
@@ -8414,6 +9445,18 @@ msgctxt "paraindentspacing|checkCB_CONTEXTUALSPACING"
 msgid "Do not add space between paragraphs of the same style"
 msgstr "같은 스타일의 단락 사이에 간격 추가 안 함"
 
+#. cD4RR
+#: cui/uiconfig/ui/paraindentspacing.ui:391
+msgctxt "paraindentspacing|liststoreLB_LINEDIST"
+msgid "Double"
+msgstr "2줄"
+
+#. NYeFC
+#: cui/uiconfig/ui/paraindentspacing.ui:394
+msgctxt "paraindentspacing|liststoreLB_LINEDIST"
+msgid "Leading"
+msgstr "행간"
+
 #. SDfTp
 #: cui/uiconfig/ui/paraindentspacing.ui:395
 msgctxt "paraindentspacing|liststoreLB_LINEDIST"
@@ -8438,6 +9481,30 @@ msgstr "페이지 스타일에 설정된 경우 페이지 줄 간격(줄 맞춤 
 msgctxt "paraindentspacing|extended_tip|checkCB_REGISTER"
 msgid "If page line-spacing is activated and the Page style uses page line-spacing, then this paragraph will align to an invisible vertical page grid, regardless of their font size, so that each line is the same height."
 msgstr "페이지 줄 간격이 활성화되어 있고 페이지 스타일이 페이지 줄 간격을 사용하면, 이 단락은 글꼴 크기에 관계없이 보이지 않는 세로 페이지 눈금에 맞춰 정렬되어 모든 줄의 높이가 같아집니다."
+
+#. GxJB6
+#: cui/uiconfig/ui/paraindentspacing.ui:512
+msgctxt "paraindentspacing|labelFL_PROPERTIES"
+msgid "Line Spacing"
+msgstr "줄 간격"
+
+#. 7wy7e
+#: cui/uiconfig/ui/paratabspage.ui:147
+msgctxt "paratabspage|radiobuttonBTN_TABTYPE_DECIMAL"
+msgid "Deci_mal"
+msgstr "소수점(_M)"
+
+#. tGgBU
+#: cui/uiconfig/ui/paratabspage.ui:275
+msgctxt "paratabspage|radiobuttonST_RIGHTTAB_ASIAN"
+msgid "Righ_t/Bottom"
+msgstr "오른쪽/아래(_T)"
+
+#. v5JLo
+#: cui/uiconfig/ui/paratabspage.ui:426
+msgctxt "paratabspage|radiobuttonBTN_FILLCHAR_OTHER"
+msgid "C_haracter"
+msgstr "문자(_H)"
 
 #. jt6Gv
 #: cui/uiconfig/ui/password.ui:248
@@ -8480,6 +9547,12 @@ msgstr "문자 표시"
 msgctxt "password|extended_tip|togglebt4"
 msgid "Show or hide password characters"
 msgstr "암호 문자 표시 또는 숨기기"
+
+#. Sjh3k
+#: cui/uiconfig/ui/password.ui:378
+msgctxt "password|label3"
+msgid "_Options"
+msgstr "옵션(_O)"
 
 #. Y8R6K
 #: cui/uiconfig/ui/password.ui:516
@@ -8594,6 +9667,12 @@ msgstr "글머리 기호 변경"
 msgctxt "pickbulletpage|extended_tip|PickBulletPage"
 msgid "Displays the different bullet styles that you can apply."
 msgstr "적용할 수 있는 여러 글머리 기호 스타일을 표시합니다."
+
+#. GkQdm
+#: cui/uiconfig/ui/pickgraphicpage.ui:54
+msgctxt "pickgraphicpage|errorft"
+msgid "The Gallery theme 'Bullets' is empty (no images)."
+msgstr "'글머리' 테마가 비어 있습니다(이미지 없음)."
 
 #. q8tMx
 #: cui/uiconfig/ui/picknumberingpage.ui:30
@@ -8843,7 +9922,7 @@ msgstr "그라데이션 삭제"
 #: cui/uiconfig/ui/querydeletegradientdialog.ui:14
 msgctxt "querydeletegradientdialog|AskDelGradientDialog"
 msgid "Do you want to delete the gradient?"
-msgstr "그라데이션를 정말로 삭제하겠습니까?"
+msgstr "그라데이션을 정말로 삭제하겠습니까?"
 
 #. uCGs3
 #: cui/uiconfig/ui/querydeletelineenddialog.ui:7
@@ -8874,6 +9953,12 @@ msgstr "예"
 msgctxt "QueryDialog|Checkbox"
 msgid "Do show again"
 msgstr "다시 표시"
+
+#. PFBCG
+#: cui/uiconfig/ui/querysavelistdialog.ui:15
+msgctxt "querysavelistdialog|AskSaveList"
+msgid "Would you like to save the list now?"
+msgstr "지금 목록을 저장하시겠습니까?"
 
 #. aEKBj
 #: cui/uiconfig/ui/rotationtabpage.ui:61
@@ -8911,6 +9996,18 @@ msgctxt "screenshotannotationdialog|copy"
 msgid "C_opy Image"
 msgstr "이미지 복사(_O)"
 
+#. BsP7f
+#: cui/uiconfig/ui/screenshotannotationdialog.ui:82
+msgctxt "screenshotannotationdialog|label2"
+msgid "Click the widgets to add annotation:"
+msgstr "주석을 추가하려면 위젯을 클릭하십시오:"
+
+#. F4dCG
+#: cui/uiconfig/ui/screenshotannotationdialog.ui:110
+msgctxt "screenshotannotationdialog|label1"
+msgid "Paste the following markup into the help file:"
+msgstr "도움말 파일에 다음 마크업을 붙여넣으십시오:"
+
 #. xsmtf
 #: cui/uiconfig/ui/scriptorganizer.ui:164
 msgctxt "scriptorganizer|extended_tip|create"
@@ -8946,6 +10043,12 @@ msgstr "내 매크로, 응용 프로그램 매크로 또는 열려 있는 문서
 msgctxt "searchattrdialog|extended_tip|SearchAttrDialog"
 msgid "Choose the text attributes that you want to search for. For example, if you search for the Font attribute, all instances of text that do not use the default font are found. All text that has a directly coded font attribute, and all text where a style switches the font attribute, are found."
 msgstr "검색할 텍스트 속성을 선택합니다. 예를 들어 글꼴 속성을 검색하면 기본 글꼴을 사용하지 않는 모든 텍스트를 찾습니다. 글꼴 속성이 직접 지정된 모든 텍스트와 스타일이 글꼴 속성을 바꾸는 모든 텍스트를 찾습니다."
+
+#. 2nKNE
+#: cui/uiconfig/ui/searchformatdialog.ui:8
+msgctxt "searchformatdialog|SearchFormatDialog"
+msgid "Text Format "
+msgstr "텍스트 서식 "
 
 #. nPLGw
 #: cui/uiconfig/ui/securityoptionsdialog.ui:114
@@ -9121,6 +10224,12 @@ msgctxt "signatureline|extended_tip|edit_name"
 msgid "Enter your name as signer of the document. Your name will be inserted above the signature horizontal line."
 msgstr "문서 서명자로서 이름을 입력합니다. 이름은 서명 가로줄 위에 삽입됩니다."
 
+#. bMy9F
+#: cui/uiconfig/ui/signatureline.ui:129
+msgctxt "signatureline|edit_title"
+msgid "Director"
+msgstr "이사"
+
 #. BfTFx
 #: cui/uiconfig/ui/signatureline.ui:132
 msgctxt "signatureline|extended_tip|edit_title"
@@ -9132,6 +10241,13 @@ msgstr "서명자의 직함을 입력합니다. 직함은 서명란 그래픽 �
 msgctxt "signatureline|extended_tip|edit_email"
 msgid "Enter the email of the signer. The email is not displayed in the signature line graphic box, but is used for the digital signature."
 msgstr "서명자의 전자 메일을 입력합니다. 전자 메일은 서명란 그래픽 상자에 표시되지 않지만 디지털 서명에 사용됩니다."
+
+#. dMWtK
+#. Suggested Signer Title
+#: cui/uiconfig/ui/signatureline.ui:179
+msgctxt "signatureline|label_title"
+msgid "Title:"
+msgstr "직함:"
 
 #. 4R5Hz
 #: cui/uiconfig/ui/signatureline.ui:239
@@ -9157,11 +10273,42 @@ msgctxt "signatureline|extended_tip|edit_instructions"
 msgid "Insert instructions for the signer. The instructions appears in the Sign Signature Line dialog box, at the time of signature."
 msgstr "서명자를 위한 안내를 삽입합니다. 안내는 서명할 때 서명란 서명 대화 상자에 표시됩니다."
 
+#. jqCPH
+#: cui/uiconfig/ui/signatureline.ui:324
+msgctxt "signatureline|label_more"
+msgid "More"
+msgstr "더 보기"
+
+#. dgTR9
+#. Name of the signer
+#: cui/uiconfig/ui/signsignatureline.ui:107
+msgctxt "signsignatureline|label_name"
+msgid "Your Name:"
+msgstr "이름:"
+
 #. XNvhh
 #: cui/uiconfig/ui/signsignatureline.ui:126
 msgctxt "signsignatureline|extended_tip|edit_name"
 msgid "Enter your name as signer of the document. Your name will be inserted above the signature horizontal line."
 msgstr "문서 서명자로서 이름을 입력합니다. 이름은 서명 가로줄 위에 삽입됩니다."
+
+#. XhtMy
+#: cui/uiconfig/ui/signsignatureline.ui:149
+msgctxt "signsignatureline|btn_load_image"
+msgid "Use Signature Image"
+msgstr "서명 이미지 사용"
+
+#. wZRg8
+#: cui/uiconfig/ui/signsignatureline.ui:180
+msgctxt "signsignatureline|label_image_dimensions"
+msgid "Best image size: 600 x 100 px"
+msgstr "최적 이미지 크기: 600 x 100 px"
+
+#. SNBEH
+#: cui/uiconfig/ui/signsignatureline.ui:210
+msgctxt "signsignatureline|btn_select_certificate"
+msgid "Select Certificate"
+msgstr "인증서 선택"
 
 #. uJ9EC
 #: cui/uiconfig/ui/signsignatureline.ui:216
@@ -9186,6 +10333,12 @@ msgstr "코멘트 추가:"
 msgctxt "signsignatureline|extended_tip|edit_comment"
 msgid "Enter comments about the signature. The comments are displayed in the Description field of the certificate."
 msgstr "서명에 대한 코멘트를 입력합니다. 코멘트는 인증서의 설명 필드에 표시됩니다."
+
+#. kVoG9
+#: cui/uiconfig/ui/signsignatureline.ui:353
+msgctxt "signsignatureline|label_more"
+msgid "More"
+msgstr "더 보기"
 
 #. ncAU3
 #: cui/uiconfig/ui/similaritysearchdialog.ui:127
@@ -9228,6 +10381,18 @@ msgstr "제어점 2의 Y 좌표를 입력합니다"
 msgctxt "slantcornertabpage|label8"
 msgid "Control Point 2"
 msgstr "제어 포인트 2"
+
+#. 6HGgg
+#: cui/uiconfig/ui/smarttagoptionspage.ui:36
+msgctxt "smarttagoptionspage|main"
+msgid "Label text with smart tags"
+msgstr "텍스트에 스마트 태그 표시"
+
+#. BwUut
+#: cui/uiconfig/ui/smoothdialog.ui:153
+msgctxt "smoothdialog|label2"
+msgid "_Smooth radius:"
+msgstr "부드럽게 하기 반경(_S):"
 
 #. RHoUb
 #: cui/uiconfig/ui/smoothdialog.ui:200
@@ -9283,6 +10448,12 @@ msgctxt "specialcharacters|extended_tip|SpecialCharactersDialog"
 msgid "Allows a user to insert characters from the range of symbols found in the installed fonts."
 msgstr "설치된 글꼴에 있는 기호 범위에서 문자를 삽입할 수 있습니다."
 
+#. FcbQv
+#: cui/uiconfig/ui/spellingdialog.ui:61
+msgctxt "spellingdialog|options"
+msgid "_Options..."
+msgstr "옵션(_O)..."
+
 #. F3upa
 #: cui/uiconfig/ui/spellingdialog.ui:80
 msgctxt "spellingdialog|undo"
@@ -9300,6 +10471,12 @@ msgstr "사전에 없음(_N)"
 msgctxt "spellingdialog|extended_tip|ignoreall"
 msgid "Skips all occurrences of the unknown word until the end of the current office suite session and continues with the spellcheck."
 msgstr "현재 오피스 제품군 세션이 끝날 때까지 알 수 없는 단어를 모두 건너뛰고 맞춤법 검사를 계속합니다."
+
+#. ZZNQM
+#: cui/uiconfig/ui/spellingdialog.ui:357
+msgctxt "spellingdialog|ignorerule"
+msgid "I_gnore Rule"
+msgstr "규칙 건너뛰기(_G)"
 
 #. xcDLh
 #: cui/uiconfig/ui/spellingdialog.ui:377
@@ -9373,6 +10550,18 @@ msgctxt "splitcellsdialog|extended_tip|SplitCellsDialog"
 msgid "Splits the cell or group of cells horizontally or vertically into the number of cells that you enter."
 msgstr "셀 또는 셀 그룹을 입력한 개수의 셀로 가로 또는 세로로 나눕니다."
 
+#. hbDka
+#: cui/uiconfig/ui/storedwebconnectiondialog.ui:18
+msgctxt "storedwebconnectiondialog|StoredWebConnectionDialog"
+msgid "Stored Web Connection Information"
+msgstr "저장된 웹 연결 정보"
+
+#. EtCBG
+#: cui/uiconfig/ui/storedwebconnectiondialog.ui:82
+msgctxt "storedwebconnectiondialog|label1"
+msgid "Web login information (passwords are never shown)"
+msgstr "웹 로그인 정보 (암호는 표시되지 않습니다)"
+
 #. UaeBM
 #: cui/uiconfig/ui/swpossizepage.ui:74
 msgctxt "swpossizepage|ratio_tip"
@@ -9438,6 +10627,12 @@ msgstr "선택 항목을 문자처럼 고정합니다. 현재 줄의 높이가 �
 msgctxt "swpossizepage|toframe"
 msgid "To _frame"
 msgstr "프레임에(_F)"
+
+#. ckR4Z
+#: cui/uiconfig/ui/swpossizepage.ui:338
+msgctxt "swpossizepage|label1"
+msgid "Anchor"
+msgstr "고정 위치"
 
 #. mWjuy
 #: cui/uiconfig/ui/swpossizepage.ui:433
@@ -9522,6 +10717,18 @@ msgstr "페이지에서 선택한 개체 또는 프레임의 크기와 위치를
 msgctxt "textanimtabpage|FT_EFFECTS"
 msgid "E_ffect"
 msgstr "효과(_F)"
+
+#. AojvU
+#: cui/uiconfig/ui/textanimtabpage.ui:286
+msgctxt "textanimtabpage|TSB_STOP_INSIDE"
+msgid "Text _visible when exiting"
+msgstr "끝날 때 텍스트 표시(_V)"
+
+#. FGuFE
+#: cui/uiconfig/ui/textanimtabpage.ui:381
+msgctxt "textanimtabpage|FT_AMOUNT"
+msgid "Increment:"
+msgstr "증가량:"
 
 #. xq5Sb
 #: cui/uiconfig/ui/textanimtabpage.ui:482
@@ -9793,6 +11000,12 @@ msgctxt "thesaurus|extended_tip|langcb"
 msgid "Select a language for the thesaurus."
 msgstr "동의어 사전의 언어를 선택합니다."
 
+#. qZ6KM
+#: cui/uiconfig/ui/thesaurus.ui:285
+msgctxt "thesaurus|RID_SVXSTR_ERR_TEXTNOTFOUND"
+msgid "No alternatives found."
+msgstr "대체어가 없습니다."
+
 #. LESJs
 #: cui/uiconfig/ui/tipofthedaydialog.ui:147
 msgctxt "TipOfTheDay|Checkbox_Tooltip"
@@ -9997,11 +11210,29 @@ msgctxt "welcomedialog|appearancetab"
 msgid "Appearance"
 msgstr "모양"
 
+#. swBdf
+#: cui/uiconfig/ui/widgettestdialog.ui:68
+msgctxt "widgettestdialog|WidgetTestDialog"
+msgid "Test Widgets"
+msgstr "위젯 테스트"
+
+#. WFeum
+#: cui/uiconfig/ui/wordcompletionpage.ui:73
+msgctxt "wordcompletionpage|enablewordcomplete"
+msgid "Enable word _completion"
+msgstr "단어 완성 사용(_C)"
+
 #. gZhGZ
 #: cui/uiconfig/ui/wordcompletionpage.ui:107
 msgctxt "wordcompletionpage|extended_tip|appendspace"
 msgid "If you do not add punctuation after the word then a space is added automatically."
 msgstr "단어 뒤에 문장 부호를 넣지 않으면 공백이 자동으로 추가됩니다."
+
+#. YAb3D
+#: cui/uiconfig/ui/wordcompletionpage.ui:193
+msgctxt "wordcompletionpage|label1"
+msgid "_Max. entries:"
+msgstr "항목 최대 개수(_M):"
 
 #. iedK3
 #: cui/uiconfig/ui/wordcompletionpage.ui:276
@@ -10347,7 +11578,7 @@ msgstr "일본어로 검색"
 
 msgctxt "spellingdialog|undo"
 msgid "Undo"
-msgstr "실행취소"
+msgstr "실행 취소"
 
 msgctxt "spellingdialog|extended_tip|sentence"
 msgid "Displays the sentence with the misspelled word highlighted. Edit the word or the sentence, or click one of the suggestions in the Suggestions list."

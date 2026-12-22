@@ -28,6 +28,62 @@ msgstr ""
 "$(ARG1)\n"
 "이러한 큰 모듈은 암호 보호를 위해 이진 형식으로 저장해야 하는데, 이렇게 저장하면 LibreOffice 5.0.3 이전 버전에서는 읽을 수 없습니다. 이를 피하려면 모듈을 더 작게 나누십시오."
 
+#. CD7zU
+#: uui/inc/ids.hrc:53
+msgctxt "RID_UUI_ERRHDL"
+msgid "The tell operation on $(ARG1) could not be performed."
+msgstr "$(ARG1)에서 위치 확인 작업을 실행하지 못했습니다."
+
+#. v2dLh
+#: uui/inc/ids.hrc:77
+msgctxt "RID_UUI_ERRHDL"
+msgid "Error during shared access to $(ARG1)."
+msgstr "$(ARG1)을(를) 공유 액세스하는 동안 오류가 발생했습니다."
+
+#. 6DVTU
+#: uui/inc/ids.hrc:101
+msgctxt "RID_UUI_ERRHDL"
+msgid "$(ARG1) cannot be copied into itself."
+msgstr "$(ARG1)을(를) 자기 자신에 복사할 수 없습니다."
+
+#. cSCj6
+#: uui/inc/ids.hrc:137
+msgctxt "RID_UUI_ERRHDL"
+msgid "%PRODUCTNAME cannot keep files from being overwritten when this transmission protocol is used. Do you want to continue anyway?"
+msgstr "이 전송 프로토콜을 사용하면 %PRODUCTNAME에서 파일을 덮어쓰는 것을 막을 수 없습니다. 그래도 계속하시겠습니까?"
+
+#. DSoD4
+#: uui/inc/ids.hrc:153
+msgctxt "RID_UUI_ERRHDL"
+msgid "The file $(ARG1) is locked by another user. Currently, another write access to this file cannot be granted."
+msgstr "파일 $(ARG1)을(를) 다른 사용자가 사용 중입니다. 현재 이 파일에 대한 또 다른 쓰기 접근을 부여할 수 없습니다."
+
+#. k6aHT
+#: uui/inc/ids.hrc:155
+msgctxt "RID_UUI_ERRHDL"
+msgid "The file $(ARG1) is locked by yourself. Currently, another write access to this file cannot be granted."
+msgstr "파일 $(ARG1)을(를) 직접 잠근 상태입니다. 현재 이 파일에 대한 또 다른 쓰기 접근을 부여할 수 없습니다."
+
+#. ZoUzb
+#: uui/inc/ids.hrc:157
+msgctxt "RID_UUI_ERRHDL"
+msgid "The file $(ARG1) is currently not locked by yourself."
+msgstr "파일 $(ARG1)은(는) 현재 직접 잠근 상태가 아닙니다."
+
+#. gZzEy
+#: uui/inc/ids.hrc:161
+msgctxt "RID_UUI_ERRHDL"
+msgid ""
+"Component cannot be loaded, possibly broken or incomplete installation.\n"
+"Full error message:\n"
+"\n"
+" $(ARG1)."
+msgstr ""
+"구성 요소를 불러올 수 없습니다. 망가졌거나 불완전하게 설치되었습니다.\n"
+"전체 오류 메시지:\n"
+"\n"
+"$(ARG1)"
+
 #. dx2yy
 msgctxt "stock"
 msgid "_No"
@@ -38,6 +94,18 @@ msgstr "아니요(_N)"
 msgctxt "STR_ENTER_PASSWORD_TO_OPEN"
 msgid "The file “%s” is password-protected."
 msgstr "“%s” 파일은 암호로 보호되어 있습니다."
+
+#. BVofP
+#: uui/inc/strings.hrc:25
+msgctxt "STR_ENTER_SIMPLE_PASSWORD"
+msgid "Enter password: "
+msgstr "암호 입력: "
+
+#. UTuR2
+#: uui/inc/strings.hrc:26
+msgctxt "STR_CONFIRM_SIMPLE_PASSWORD"
+msgid "Confirm password: "
+msgstr "암호 확인: "
 
 #. U8JGN
 #. : %TITLE is the base dialog title, %FILENAME is the document's filename, %PRODUCTNAME is the application name (e.g. "LibreOfficeDev")
@@ -93,6 +161,26 @@ msgid ""
 msgstr ""
 "문서 이름: $(ARG1)\n"
 "사용자 이름: $(ARG2)"
+
+#. nqrvC
+#: uui/inc/strings.hrc:64
+msgctxt "STR_RENAME_OR_REPLACE"
+msgid ""
+"A file with the name \"%NAME\" already exists in the location \"%FOLDER\".\n"
+"Choose Replace to overwrite the existing file or provide a new name."
+msgstr ""
+"\"%NAME\" 파일이 \"%FOLDER\" 위치에 이미 있습니다.\n"
+"바꾸기를 선택해 기존 파일을 덮어쓰거나 새 이름을 입력하십시오."
+
+#. 3bJvA
+#: uui/inc/strings.hrc:65
+msgctxt "STR_NAME_CLASH_RENAME_ONLY"
+msgid ""
+"A file with the name \"%NAME\" already exists in the location \"%FOLDER\".\n"
+"Please enter a new name."
+msgstr ""
+"\"%NAME\" 파일이 \"%FOLDER\" 위치에 이미 있습니다.\n"
+"새 이름을 입력하십시오."
 
 #. nkUGA
 #: uui/inc/strings.hrc:75
@@ -168,17 +256,71 @@ msgstr ""
 "[ 아니요 ]를 누르면 다음 글꼴이 문서에서 제거됩니다.\n"
 "$(ARG1)"
 
+#. oHHac
+#: uui/uiconfig/ui/authfallback.ui:113
+msgctxt "authfallback|label1"
+msgid "Enter the 6 digit PIN:"
+msgstr "6자리 PIN을 입력하십시오:"
+
+#. SjxPP
+#: uui/uiconfig/ui/logindialog.ui:84
+msgctxt "logindialog|syscreds"
+msgid "_Use system credentials"
+msgstr "시스템 자격 증명 사용(_U)"
+
 #. AASJx
 #: uui/uiconfig/ui/logindialog.ui:99
 msgctxt "logindialog|remember"
 msgid "_Remember credentials"
 msgstr "자격 증명 기억(_R)"
 
+#. mD36F
+#: uui/uiconfig/ui/logindialog.ui:198
+msgctxt "logindialog|loginrealm"
+msgid ""
+"Enter user name and password for:\n"
+"“%2” on %1"
+msgstr ""
+"사용자 이름과 암호를 입력하십시오:\n"
+"%1의 “%2”"
+
+#. kRDiF
+#: uui/uiconfig/ui/logindialog.ui:212
+msgctxt "logindialog|wrongloginrealm"
+msgid ""
+"Wrong user name and password for:\n"
+"“%2” on %1"
+msgstr ""
+"사용자 이름 또는 암호가 잘못되었습니다:\n"
+"%1의 “%2”"
+
+#. WJkga
+#: uui/uiconfig/ui/logindialog.ui:240
+msgctxt "logindialog|requestinfo"
+msgid ""
+"Enter user name and password for:\n"
+"%1"
+msgstr ""
+"사용자 이름과 암호를 입력하십시오:\n"
+"%1"
+
+#. FGAvy
+#: uui/uiconfig/ui/logindialog.ui:254
+msgctxt "logindialog|errorft"
+msgid "Message from server:"
+msgstr "서버의 메시지:"
+
 #. svTn6
 #: uui/uiconfig/ui/macrowarnmedium.ui:27
 msgctxt "macrowarnmedium|cancel"
 msgid "_Disable Macros"
 msgstr "매크로 사용 안 함(_D)"
+
+#. tYAFs
+#: uui/uiconfig/ui/macrowarnmedium.ui:89
+msgctxt "macrowarnmedium|descr1Label"
+msgid "The document contains document macros signed by:"
+msgstr "문서에 다음 사용자가 서명한 문서 매크로가 포함되어 있습니다:"
 
 #. ZYQ7j
 #: uui/uiconfig/ui/macrowarnmedium.ui:128
@@ -287,3 +429,9 @@ msgstr "암호 강도를 시각적으로 표시하는 막대입니다."
 msgctxt "extended_tip|password2"
 msgid "Enter the master password again."
 msgstr "마스터 암호를 다시 입력합니다."
+
+#. dAeLu
+#: uui/uiconfig/ui/simplenameclash.ui:8
+msgctxt "simplenameclash|SimpleNameClashDialog"
+msgid "File Exists"
+msgstr "파일이 이미 있음"

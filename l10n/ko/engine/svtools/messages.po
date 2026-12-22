@@ -16,11 +16,23 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1552719576.000000\n"
 
+#. FaGBp
+#: include/svtools/strings.hrc:31
+msgctxt "STR_FORMAT_ID_STRING_TSVC"
+msgid "Unformatted text (TSV-Calc)"
+msgstr "서식 없는 텍스트 (TSV-Calc)"
+
 #. CdJBD
 #: include/svtools/strings.hrc:40
 msgctxt "STR_FORMAT_ID_NETSCAPE_BOOKMARK"
 msgid "Netscape Bookmark"
 msgstr "Netscape 즐겨찾기"
+
+#. afRsn
+#: include/svtools/strings.hrc:42
+msgctxt "STR_FORMAT_ID_STAROBJECT"
+msgid "Star object format"
+msgstr "Star 개체 형식"
 
 #. ZbYiG
 #: include/svtools/strings.hrc:71
@@ -34,17 +46,66 @@ msgctxt "STR_FORMAT_ID_BIFF_12"
 msgid "Microsoft Excel Binary Interchange Format 2007 (Biff12)"
 msgstr "Microsoft Excel 이진 교환 파일 형식 2007(Biff12)"
 
+#. L6Nn5
+#: include/svtools/strings.hrc:76
+msgctxt "STR_FORMAT_ID_LINK"
+msgid "Dynamic Data Exchange (DDE link)"
+msgstr "동적 데이터 교환 (DDE 링크)"
+
+#. 8NToB
+#: include/svtools/strings.hrc:81
+msgctxt "STR_FORMAT_ID_NOTES_DOCINFO"
+msgid "Notes document info"
+msgstr "Notes 문서 정보"
+
+#. iEkCL
+#: include/svtools/strings.hrc:88
+msgctxt "STR_FORMAT_ID_STARDRAW_60"
+msgid "OpenOffice.org 1.0 Draw object"
+msgstr "OpenOffice.org 1.0 Draw 개체"
+
+#. 67SN7
+#: include/svtools/strings.hrc:92
+msgctxt "STR_FORMAT_ID_STARMATH_60"
+msgid "OpenOffice.org 1.0 Math object"
+msgstr "OpenOffice.org 1.0 Math 개체"
+
+#. AuVFy
+#: include/svtools/strings.hrc:95
+msgctxt "STR_FORMAT_ID_DBACCESS_TABLE"
+msgid "Data source table"
+msgstr "데이터 원본 테이블"
+
+#. QbFAy
+#: include/svtools/strings.hrc:97
+msgctxt "STR_FORMAT_ID_DIALOG_60"
+msgid "OpenOffice.org 1.0 dialog"
+msgstr "OpenOffice.org 1.0 대화 상자"
+
 #. 2iSXp
 #: include/svtools/strings.hrc:100
 msgctxt "STR_FORMAT_ID_PNG_BITMAP"
 msgid "Portable Network Graphics (PNG)"
 msgstr "Portable Network Graphics(PNG)"
 
+#. KXJx2
+#: include/svtools/strings.hrc:104
+msgctxt "STR_FURTHER_OBJECT"
+msgid "Further objects"
+msgstr "그 밖의 개체"
+
 #. SDvZD
 #: include/svtools/strings.hrc:108
 msgctxt "STR_SVT_KB"
 msgid "kB"
 msgstr "kB"
+
+#. nAUWx
+#. default or normal sorting algorithm
+#: include/svtools/strings.hrc:118
+msgctxt "STR_SVT_COLLATE_NORMAL"
+msgid "Normal"
+msgstr "일반"
 
 #. KcNzz
 #: include/svtools/strings.hrc:158
@@ -57,6 +118,18 @@ msgstr "중간"
 msgctxt "STR_SVT_STYLE_MEDIUM_ITALIC"
 msgid "Medium Italic"
 msgstr "중간 기울임꼴"
+
+#. zhoAB
+#: include/svtools/strings.hrc:164
+msgctxt "STR_SVT_STYLE_BOOK"
+msgid "Book"
+msgstr "북"
+
+#. iceoL
+#: include/svtools/strings.hrc:179
+msgctxt "STR_SVT_FONTMAP_STYLENOTAVAILABLE"
+msgid "This font style will be simulated or the closest matching style will be used."
+msgstr "이 글꼴 스타일은 모방하여 표시하거나 가장 비슷한 스타일을 사용합니다."
 
 #. mJtKL
 #: include/svtools/strings.hrc:188
@@ -130,11 +203,77 @@ msgctxt "STR_SVT_ESTIMATED_SIZE_VEC"
 msgid "The file size is %1 kB."
 msgstr "파일 크기는 %1 kB입니다."
 
+#. 6zER8
+#: include/svtools/strings.hrc:208
+msgctxt "STR_SVT_PRNDLG_PAUSED"
+msgid "Paused"
+msgstr "일시 정지"
+
+#. nqqYs
+#: include/svtools/strings.hrc:209
+msgctxt "STR_SVT_PRNDLG_PENDING"
+msgid "Pending deletion"
+msgstr "삭제 대기 중"
+
+#. CGn9R
+#: include/svtools/strings.hrc:210
+msgctxt "STR_SVT_PRNDLG_BUSY"
+msgid "Busy"
+msgstr "사용 중"
+
+#. FYGFz
+#: include/svtools/strings.hrc:213
+msgctxt "STR_SVT_PRNDLG_WARMING_UP"
+msgid "Warming up"
+msgstr "예열 중"
+
+#. qntFR
+#: include/svtools/strings.hrc:214
+msgctxt "STR_SVT_PRNDLG_PROCESSING"
+msgid "Processing"
+msgstr "처리 중"
+
+#. drDMK
+#: include/svtools/strings.hrc:217
+msgctxt "STR_SVT_PRNDLG_ERROR"
+msgid "Error"
+msgstr "오류"
+
+#. 9QCL5
+#: include/svtools/strings.hrc:233
+msgctxt "STR_SVT_PRNDLG_JOBCOUNT"
+msgid "%d documents"
+msgstr "문서 %d개"
+
+#. UYGgj
+#: include/svtools/strings.hrc:243
+msgctxt "STR_FIELD_CITY"
+msgid "City"
+msgstr "도시"
+
+#. CFDX6
+#: include/svtools/strings.hrc:247
+msgctxt "STR_FIELD_INITIALS"
+msgid "Initials"
+msgstr "이니셜"
+
 #. Ss9vd
 #: include/svtools/strings.hrc:251
 msgctxt "STR_FIELD_FAX"
 msgid "Fax"
 msgstr "팩스"
+
+#. H3ygA
+#: include/svtools/strings.hrc:260
+msgctxt "STR_FIELD_STATE"
+msgid "State"
+msgstr "시/도"
+
+#. xP2AC
+#: include/svtools/strings.hrc:261
+msgctxt "STR_FIELD_OFFICETEL"
+msgid "Tel: Office"
+msgstr "사무실 전화번호"
 
 #. 3AAP2
 #: include/svtools/strings.hrc:268
@@ -147,6 +286,12 @@ msgstr "활성 콘텐츠를 사용할 수 없습니다."
 msgctxt "STR_ERROR_EXTERNAL_LINK_EDIT_DISABLED"
 msgid "It is not possible to edit external links. Active content is disabled in the security settings."
 msgstr "외부 링크를 편집할 수 없습니다. 보안 설정에서 활성 콘텐츠가 비활성화되어 있습니다."
+
+#. Fqcgq
+#: include/svtools/strings.hrc:270
+msgctxt "STR_SVT_DEFAULT_SERVICE_LABEL"
+msgid "$user$'s $service$"
+msgstr "$user$의 $service$"
 
 #. CgGG3
 #: include/svtools/strings.hrc:272
@@ -186,11 +331,113 @@ msgctxt "printersetupdialog|extended_tip|options"
 msgid "Opens the Printer Options dialog where you can override the global printer options set on the Tools - Options - %PRODUCTNAME Writer/Web - Print panel for the current document."
 msgstr "프린터 옵션 대화 상자를 엽니다. 여기에서 도구 - 옵션 - %PRODUCTNAME Writer/Web - 인쇄 패널에 설정한 전역 프린터 옵션을 현재 문서에 한해 재정의할 수 있습니다."
 
+#. q7s6f
+#: include/svtools/strings.hrc:290
+msgctxt "STR_DESCRIPTION_SOURCEFILE"
+msgid "Source code"
+msgstr "소스 코드"
+
 #. PZmAB
 #: include/svtools/strings.hrc:291
 msgctxt "STR_DESCRIPTION_BOOKMARKFILE"
 msgid "Bookmark file"
 msgstr "즐겨찾기 파일"
+
+#. jAA7S
+#: include/svtools/strings.hrc:295
+msgctxt "STR_DESCRIPTION_DATABASE_TABLE"
+msgid "Database table"
+msgstr "데이터베이스 테이블"
+
+#. hDFtd
+#: include/svtools/strings.hrc:307
+msgctxt "STR_DESCRIPTION_SOFFICE_TEMPLATE_DOC"
+msgid "StarOffice 3.0 - 5.0 Template"
+msgstr "StarOffice 3.0 - 5.0 템플릿"
+
+#. FWiWT
+#: include/svtools/strings.hrc:309
+msgctxt "STR_DESCRIPTION_EXCEL_TEMPLATE_DOC"
+msgid "MS Excel template"
+msgstr "MS Excel 템플릿"
+
+#. 5gtdF
+#: include/svtools/strings.hrc:316
+msgctxt "STR_DESCRIPTION_FACTORY_DRAW"
+msgid "Drawing"
+msgstr "그리기"
+
+#. DiNGB
+#: include/svtools/strings.hrc:321
+msgctxt "STR_DESCRIPTION_CALC_TEMPLATE"
+msgid "OpenOffice.org 1.0 Spreadsheet Template"
+msgstr "OpenOffice.org 1.0 스프레드시트 템플릿"
+
+#. FYKGV
+#: include/svtools/strings.hrc:322
+msgctxt "STR_DESCRIPTION_DRAW_TEMPLATE"
+msgid "OpenOffice.org 1.0 Drawing Template"
+msgstr "OpenOffice.org 1.0 그리기 템플릿"
+
+#. CTUQg
+#: include/svtools/strings.hrc:323
+msgctxt "STR_DESCRIPTION_IMPRESS_TEMPLATE"
+msgid "OpenOffice.org 1.0 Presentation Template"
+msgstr "OpenOffice.org 1.0 프레젠테이션 템플릿"
+
+#. Cbvtx
+#: include/svtools/strings.hrc:324
+msgctxt "STR_DESCRIPTION_WRITER_TEMPLATE"
+msgid "OpenOffice.org 1.0 Text Document Template"
+msgstr "OpenOffice.org 1.0 텍스트 문서 템플릿"
+
+#. DS7CP
+#: include/svtools/strings.hrc:330
+msgctxt "STR_DESCRIPTION_POWERPOINT_TEMPLATE"
+msgid "MS PowerPoint Template"
+msgstr "MS PowerPoint 템플릿"
+
+#. fHGcD
+#: include/svtools/strings.hrc:332
+msgctxt "STR_DESCRIPTION_SXMATH_DOC"
+msgid "OpenOffice.org 1.0 Formula"
+msgstr "OpenOffice.org 1.0 수식"
+
+#. CFw78
+#: include/svtools/strings.hrc:333
+msgctxt "STR_DESCRIPTION_SXCHART_DOC"
+msgid "OpenOffice.org 1.0 Chart"
+msgstr "OpenOffice.org 1.0 차트"
+
+#. tJhDC
+#: include/svtools/strings.hrc:334
+msgctxt "STR_DESCRIPTION_SXDRAW_DOC"
+msgid "OpenOffice.org 1.0 Drawing"
+msgstr "OpenOffice.org 1.0 그리기"
+
+#. f9ZNL
+#: include/svtools/strings.hrc:335
+msgctxt "STR_DESCRIPTION_SXCALC_DOC"
+msgid "OpenOffice.org 1.0 Spreadsheet"
+msgstr "OpenOffice.org 1.0 스프레드시트"
+
+#. PCBqi
+#: include/svtools/strings.hrc:336
+msgctxt "STR_DESCRIPTION_SXIMPRESS_DOC"
+msgid "OpenOffice.org 1.0 Presentation"
+msgstr "OpenOffice.org 1.0 프레젠테이션"
+
+#. Npija
+#: include/svtools/strings.hrc:337
+msgctxt "STR_DESCRIPTION_SXWRITER_DOC"
+msgid "OpenOffice.org 1.0 Text Document"
+msgstr "OpenOffice.org 1.0 텍스트 문서"
+
+#. tVnQQ
+#: include/svtools/strings.hrc:338
+msgctxt "STR_DESCRIPTION_SXGLOBAL_DOC"
+msgid "OpenOffice.org 1.0 Master Document"
+msgstr "OpenOffice.org 1.0 마스터 문서"
 
 #. gGRGw
 #: include/svtools/strings.hrc:340
@@ -258,6 +505,24 @@ msgctxt "STR_DESCRIPTION_OO_WRITER_TEMPLATE"
 msgid "%PRODUCTNAME Text Template"
 msgstr "%PRODUCTNAME 텍스트 템플릿"
 
+#. RgRyf
+#: include/svtools/strings.hrc:351
+msgctxt "STR_DESCRIPTION_EXTENSION"
+msgid "%PRODUCTNAME Extension"
+msgstr "%PRODUCTNAME 확장 기능"
+
+#. b8JK6
+#: include/svtools/strings.hrc:353
+msgctxt "STR_DESCRIPTION_HUNSPELL"
+msgid "Hunspell SpellChecker"
+msgstr "Hunspell 맞춤법 검사기"
+
+#. aGFNy
+#: include/svtools/strings.hrc:355
+msgctxt "STR_DESCRIPTION_MYTHES"
+msgid "MyThes Thesaurus"
+msgstr "MyThes 동의어 사전"
+
 #. eAiiA
 #: include/svtools/strings.hrc:357
 msgctxt "STR_DESCRIPTION_LANGUAGETOOL"
@@ -287,11 +552,23 @@ msgctxt "stock"
 msgid "_No"
 msgstr "아니요(_N)"
 
+#. Xx4Fb
+#: svtools/inc/borderline.hrc:19
+msgctxt "RID_SVXSTR_BORDERLINE"
+msgid "Solid"
+msgstr "실선"
+
 #. NDS6G
 #: svtools/inc/borderline.hrc:31
 msgctxt "RID_SVXSTR_BORDERLINE"
 msgid "Outset"
 msgstr "바깥 돌출"
+
+#. 7m7iw
+#: svtools/inc/borderline.hrc:32
+msgctxt "RID_SVXSTR_BORDERLINE"
+msgid "Inset"
+msgstr "안쪽 오목"
 
 #. F9rwV
 #: svtools/inc/borderline.hrc:33
@@ -317,11 +594,95 @@ msgctxt "RID_SVXSTR_BORDERLINE"
 msgid "Dash Dot Dot"
 msgstr "이점 쇄선"
 
+#. K3N24
+#: svtools/inc/errtxt.hrc:31
+msgctxt "RID_ERRCTX"
+msgid "$(ERR) loading the template $(ARG1)"
+msgstr "템플릿 $(ARG1)을(를) 로드하는 중 $(ERR)"
+
+#. 7rn79
+#: svtools/inc/errtxt.hrc:32 svtools/inc/errtxt.hrc:33
+msgctxt "RID_ERRCTX"
+msgid "$(ERR) saving the document $(ARG1)"
+msgstr "문서 $(ARG1)을(를) 저장하는 중 $(ERR)"
+
+#. KeE9c
+#: svtools/inc/errtxt.hrc:34
+msgctxt "RID_ERRCTX"
+msgid "$(ERR) displaying doc. information for document $(ARG1)"
+msgstr "문서 $(ARG1)의 문서 정보를 표시하는 중 $(ERR)"
+
+#. 5irLZ
+#: svtools/inc/errtxt.hrc:35
+msgctxt "RID_ERRCTX"
+msgid "$(ERR) writing document $(ARG1) as template"
+msgstr "문서 $(ARG1)을(를) 템플릿으로 기록하는 중 $(ERR)"
+
+#. AD6P7
+#: svtools/inc/errtxt.hrc:38
+msgctxt "RID_ERRCTX"
+msgid "$(ERR) loading document $(ARG1)"
+msgstr "문서 $(ARG1)을(를) 로드하는 중 $(ERR)"
+
+#. eE8XY
+#: svtools/inc/errtxt.hrc:49
+msgctxt "RID_ERRHDL"
+msgid "Abort"
+msgstr "중단"
+
+#. iCMkX
+#: svtools/inc/errtxt.hrc:63
+msgctxt "RID_ERRHDL"
+msgid "Incorrect format"
+msgstr "잘못된 형식"
+
+#. 4C2Re
+#: svtools/inc/errtxt.hrc:64
+msgctxt "RID_ERRHDL"
+msgid "Error creating object"
+msgstr "개체를 만드는 중 오류"
+
+#. QAMnZ
+#: svtools/inc/errtxt.hrc:90
+msgctxt "RID_ERRHDL"
+msgid "The seek operation could not be run."
+msgstr "파일 위치 이동(seek) 작업을 실행하지 못했습니다."
+
+#. yjXfb
+#: svtools/inc/errtxt.hrc:91
+msgctxt "RID_ERRHDL"
+msgid "The tell operation could not be run."
+msgstr "파일 위치 확인(tell) 작업을 실행하지 못했습니다."
+
+#. YEaEF
+#: svtools/inc/errtxt.hrc:102
+msgctxt "RID_ERRHDL"
+msgid "The specified template could not be found."
+msgstr "지정된 템플릿을 찾지 못했습니다."
+
+#. TgXUU
+#: svtools/inc/errtxt.hrc:103
+msgctxt "RID_ERRHDL"
+msgid "The file cannot be used as template."
+msgstr "파일을 템플릿으로 사용할 수 없습니다."
+
+#. CBBDi
+#: svtools/inc/errtxt.hrc:104
+msgctxt "RID_ERRHDL"
+msgid "This document has already been opened for editing."
+msgstr "이 문서는 이미 편집용으로 열려 있습니다."
+
 #. uzLTu
 #: svtools/inc/errtxt.hrc:107
 msgctxt "RID_ERRHDL"
 msgid "Document opened as read-only cannot be saved over itself."
 msgstr "읽기 전용으로 연 문서는 같은 파일에 덮어써 저장할 수 없습니다."
+
+#. nrUFF
+#: svtools/inc/errtxt.hrc:110
+msgctxt "RID_ERRHDL"
+msgid "Could not establish Internet connection to $(ARG1)."
+msgstr "$(ARG1)(으)로 인터넷을 연결하지 못했습니다."
 
 #. eNvGa
 #: svtools/inc/errtxt.hrc:111
@@ -332,6 +693,12 @@ msgid ""
 msgstr ""
 "클라이언트 오류 메시지:\n"
 "$(ARG2)"
+
+#. mfmpc
+#: svtools/inc/errtxt.hrc:121
+msgctxt "RID_ERRHDL"
+msgid "Could not create backup copy."
+msgstr "백업 사본을 만들지 못했습니다."
 
 #. AErwo
 #: svtools/inc/langtab.hrc:30
@@ -507,6 +874,18 @@ msgctxt "STR_ARR_SVT_LANGUAGE_TABLE"
 msgid "Extremaduran"
 msgstr "에스트레마두라어"
 
+#. fXSja
+#: svtools/uiconfig/ui/addresstemplatedialog.ui:8
+msgctxt "addresstemplatedialog|AddressTemplateDialog"
+msgid "Templates: Address Book Assignment"
+msgstr "템플릿: 주소록 지정"
+
+#. FSgAi
+#: svtools/uiconfig/ui/addresstemplatedialog.ui:118
+msgctxt "addresstemplatedialog|label43"
+msgid "Table:"
+msgstr "테이블:"
+
 #. z3CHk
 #: svtools/uiconfig/ui/addresstemplatedialog.ui:143
 msgctxt "addresstemplatedialog|extended_tip|datasource"
@@ -561,6 +940,12 @@ msgctxt "datewindow|STR_SVT_CALENDAR_NONE"
 msgid "None"
 msgstr "없음"
 
+#. puJ5X
+#: svtools/uiconfig/ui/graphicexport.ui:51
+msgctxt "graphicexport|GraphicExportDialog"
+msgid "%1 Options"
+msgstr "%1 옵션"
+
 #. C3C7t
 #: svtools/uiconfig/ui/graphicexport.ui:141
 msgctxt "graphicexport|modifydimensionscb"
@@ -572,6 +957,18 @@ msgstr "크기 수정"
 msgctxt "graphicexport|modifyresolutioncb"
 msgid "Modify resolution"
 msgstr "해상도 수정"
+
+#. S9aHs
+#: svtools/uiconfig/ui/graphicexport.ui:276
+msgctxt "graphicexport|liststore2"
+msgid "inches"
+msgstr "인치"
+
+#. 6vWVJ
+#: svtools/uiconfig/ui/graphicexport.ui:279
+msgctxt "graphicexport|liststore2"
+msgid "points"
+msgstr "포인트"
 
 #. eUi3Y
 #: svtools/uiconfig/ui/graphicexport.ui:385
@@ -591,6 +988,12 @@ msgctxt "graphicexport|extended_tip|compressionjpgwebpnf"
 msgid "Sets the quality for the export. Choose from a low quality with minimal file size, up to a high quality and big file size."
 msgstr "내보내기 품질을 설정합니다. 파일 크기가 가장 작은 낮은 품질부터 파일 크기가 큰 높은 품질까지 선택할 수 있습니다."
 
+#. Tk5y2
+#: svtools/uiconfig/ui/graphicexport.ui:445
+msgctxt "graphicexport|label9"
+msgid "Quality"
+msgstr "품질"
+
 #. AHkNV
 #: svtools/uiconfig/ui/graphicexport.ui:481
 msgctxt "graphicexport|extended_tip|compressionpngnf"
@@ -601,7 +1004,13 @@ msgstr "내보내기 압축률을 설정합니다. 압축률이 높으면 이미
 #: svtools/uiconfig/ui/graphicexport.ui:733
 msgctxt "graphicexport|tiffpreviewcb"
 msgid "Image preview (TIFF)"
-msgstr "그림 미리 보기(TIFF)"
+msgstr "이미지 미리 보기(TIFF)"
+
+#. AeEJu
+#: svtools/uiconfig/ui/graphicexport.ui:753
+msgctxt "graphicexport|epsipreviewcb"
+msgid "Interchange (EPSI)"
+msgstr "교환(EPSI)"
 
 #. sRbZb
 #: svtools/uiconfig/ui/graphicexport.ui:776
@@ -639,6 +1048,12 @@ msgctxt "printersetupdialog|extended_tip|PrinterSetupDialog"
 msgid "Select the default printer for the current document."
 msgstr "현재 문서의 기본 프린터를 선택합니다."
 
+#. dJB35
+#: svtools/uiconfig/ui/querydeletedialog.ui:14
+msgctxt "querydeletedialog|QueryDeleteDialog"
+msgid "Entry: %s"
+msgstr "항목: %s"
+
 #. SGCCG
 #: svtools/uiconfig/ui/restartdialog.ui:26
 msgctxt "restartdialog|yes"
@@ -650,6 +1065,24 @@ msgstr "지금 다시 시작(_R)"
 msgctxt "restartdialog|no"
 msgid "Restart _Later"
 msgstr "나중에 다시 시작(_L)"
+
+#. LBUvc
+#: svtools/uiconfig/ui/restartdialog.ui:72
+msgctxt "restartdialog|reason_java"
+msgid "For the selected Java runtime environment to work properly, %PRODUCTNAME must be restarted."
+msgstr "선택한 Java 런타임 환경이 제대로 작동하려면, %PRODUCTNAME를 다시 시작해야 합니다."
+
+#. DuVPb
+#: svtools/uiconfig/ui/restartdialog.ui:102
+msgctxt "restartdialog|reason_bibliography_install"
+msgid "For the bibliography to work properly, %PRODUCTNAME must be restarted."
+msgstr "참고 문헌이 제대로 작동하려면, %PRODUCTNAME를 다시 시작해야 합니다."
+
+#. WZXc9
+#: svtools/uiconfig/ui/restartdialog.ui:117
+msgctxt "restartdialog|reason_assigning_folders"
+msgid "For the assigned folders and archives to take effect, %PRODUCTNAME must be restarted."
+msgstr "지정한 폴더와 보관 파일을 적용하려면 %PRODUCTNAME를 다시 시작해야 합니다."
 
 #. uXRfT
 #: svtools/uiconfig/ui/restartdialog.ui:162

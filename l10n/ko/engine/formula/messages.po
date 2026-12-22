@@ -158,6 +158,18 @@ msgctxt "stock"
 msgid "_No"
 msgstr "아니요(_N)"
 
+#. YFdrJ
+#: formula/inc/strings.hrc:25
+msgctxt "STR_REQUIRED"
+msgid "(required)"
+msgstr "(필수)"
+
+#. tZZPF
+#: formula/inc/strings.hrc:31
+msgctxt "RID_STR_EXPAND"
+msgid "Expand"
+msgstr "확장"
+
 #. jzqcb
 #: formula/inc/strings.hrc:32
 msgctxt "FAV_ENABLED"
@@ -169,6 +181,12 @@ msgstr "즐겨찾기에 함수 추가 또는 제거"
 msgctxt "FAV_DISABLED"
 msgid "Extension functions can not be added to favorites"
 msgstr "확장 기능의 함수는 즐겨찾기에 추가할 수 없습니다"
+
+#. mie3P
+#: formula/uiconfig/ui/formuladialog.ui:70
+msgctxt "formuladialog|next"
+msgid "_Next >"
+msgstr "다음(_N) >"
 
 #. foBtU
 #: formula/uiconfig/ui/formuladialog.ui:153

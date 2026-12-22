@@ -16,16 +16,100 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1536591951.000000\n"
 
+#. HDgpp
+#: desktop/inc/strings.hrc:33
+msgctxt "RID_STR_CANNOT_DETECT_MEDIA_TYPE"
+msgid "Cannot detect media-type: "
+msgstr "미디어 유형을 확인할 수 없습니다: "
+
 #. G6SqW
 #: desktop/inc/strings.hrc:45
 msgctxt "RID_STR_PACKAGE_BUNDLE"
 msgid "Extension"
 msgstr "확장 기능"
 
+#. GjgyB
+#: desktop/inc/strings.hrc:70
+msgctxt "RID_STR_ACCEPT_LICENSE"
+msgid "Accept license for %EXTENSION_NAME"
+msgstr "%EXTENSION_NAME 라이선스 수락"
+
+#. mQAQ9
+#: desktop/inc/strings.hrc:77
+msgctxt "RID_STR_ERROR_MISSING_DEPENDENCIES"
+msgid "The extension cannot be enabled as the following system dependencies are not fulfilled:"
+msgstr "다음 시스템 종속성이 충족되지 않아 확장을 사용하도록 설정할 수 없습니다:"
+
+#. LncbY
+#: desktop/inc/strings.hrc:87
+msgctxt "RID_STR_WARNING_REMOVE_EXTENSION"
+msgid ""
+"You are about to remove the extension '%NAME'.\n"
+"Click 'OK' to remove the extension.\n"
+"Click 'Cancel' to stop removing the extension."
+msgstr ""
+"'%NAME' 확장을 제거하려고 합니다.\n"
+"확장을 제거하려면 '확인'을 클릭합니다.\n"
+"확장 제거를 중지하려면 '취소'를 클릭합니다."
+
+#. kGwZa
+#: desktop/inc/strings.hrc:114
+msgctxt "RID_DEPLOYMENT_DEPENDENCIES_OOO_MIN"
+msgid "Extension requires at least OpenOffice.org reference version %VERSION"
+msgstr "확장에는 OpenOffice.org 참조 버전 %VERSION 이상이 필요합니다."
+
+#. rcfFe
+#: desktop/inc/strings.hrc:115
+msgctxt "RID_DEPLOYMENT_DEPENDENCIES_OOO_MAX"
+msgid "Extension does not support OpenOffice.org reference versions greater than %VERSION"
+msgstr "확장은 %VERSION보다 높은 OpenOffice.org 참조 버전을 지원하지 않습니다."
+
+#. P4pgb
+#: desktop/inc/strings.hrc:117
+msgctxt "RID_DEPLOYMENT_DEPENDENCIES_LO_MAX"
+msgid "Extension does not support %PRODUCTNAME versions greater than %VERSION"
+msgstr "확장은 %VERSION보다 높은 %PRODUCTNAME 버전을 지원하지 않습니다."
+
+#. y7gVg
+#: desktop/inc/strings.hrc:145
+msgctxt "RID_DLG_UPDATE_NOINSTALLABLE"
+msgid "No installable updates are available. To see ignored or disabled updates, mark the check box 'Show all updates'."
+msgstr "설치할 수 있는 업데이트가 없습니다. 무시했거나 비활성화한 업데이트를 보려면 '모든 업데이트 표시' 확인란을 선택하십시오."
+
+#. fz5C3
+#: desktop/inc/strings.hrc:151
+msgctxt "RID_DLG_UPDATE_NODEPENDENCY_CUR_VER"
+msgid "You have %PRODUCTNAME %VERSION"
+msgstr "현재 버전: %PRODUCTNAME %VERSION"
+
+#. BYShb
+#: desktop/inc/strings.hrc:166
+msgctxt "STR_BOOTSTRAP_ERR_2NDOFFICE_WITHCAT"
+msgid "There is already another %PRODUCTNAME instance running.  Please close all %PRODUCTNAME processes before running with the '--cat' or '--script-cat' option."
+msgstr "이미 다른 %PRODUCTNAME 인스턴스가 실행 중입니다.  '--cat' 또는 '--script-cat' 옵션으로 실행하기 전에 모든 %PRODUCTNAME 프로세스를 닫으십시오."
+
+#. wbj4W
+#: desktop/inc/strings.hrc:167
+msgctxt "STR_ASK_START_SETUP_MANUALLY"
+msgid "Start the setup application to repair the installation from the CD or the folder containing the installation packages."
+msgstr "설치 프로그램을 시작하여 CD 또는 설치 패키지가 들어 있는 폴더에서 설치를 복구하십시오."
+
+#. aCY73
+#: desktop/inc/strings.hrc:188
+msgctxt "RID_STR_CONCURRENTINSTANCE"
+msgid "unopkg cannot be started. The lock file indicates it is already running. If this does not apply, delete the lock file at:"
+msgstr "unopkg를 시작할 수 없습니다. 잠금 파일에 따르면 이미 실행 중입니다. 그렇지 않다면 다음 위치의 잠금 파일을 삭제하십시오:"
+
 #. dx2yy
 msgctxt "stock"
 msgid "_No"
 msgstr "아니요(_N)"
+
+#. JNnsh
+#: desktop/uiconfig/ui/dependenciesdialog.ui:73
+msgctxt "dependenciesdialog|label1"
+msgid "The extension cannot be installed as the following system dependencies are not fulfilled:"
+msgstr "다음 시스템 종속성이 충족되지 않아 확장을 설치할 수 없습니다:"
 
 #. dKqR8
 #: desktop/uiconfig/ui/extensionmanager.ui:8
@@ -33,11 +117,29 @@ msgctxt "extensionmanager|ExtensionManagerDialog"
 msgid "Extensions"
 msgstr "확장 기능"
 
+#. DLME5
+#: desktop/uiconfig/ui/extensionmanager.ui:214
+msgctxt "extensionmanager|optionsbtn"
+msgid "_Options"
+msgstr "옵션(_O)"
+
 #. rirpA
 #: desktop/uiconfig/ui/extensionmanager.ui:240
 msgctxt "extensionmanager|extended_tip|updatebtn"
 msgid "Click to check for online updates of all installed extensions. To check for updates of the selected extension only, choose the Update command from the context menu. The check for availability of updates starts immediately."
 msgstr "설치된 모든 확장 기능의 온라인 업데이트를 확인하려면 클릭합니다. 선택한 확장 기능의 업데이트만 확인하려면 상황에 맞는 메뉴에서 업데이트 명령을 선택합니다. 업데이트 확인은 바로 시작됩니다."
+
+#. rvo9y
+#: desktop/uiconfig/ui/licensedialog.ui:70
+msgctxt "licensedialog|head"
+msgid "Please follow these steps to proceed with the installation of the extension:"
+msgstr "확장 설치를 진행하려면 다음 과정을 따라 하십시오:"
+
+#. 5h4GZ
+#: desktop/uiconfig/ui/licensedialog.ui:143
+msgctxt "licensedialog|label4"
+msgid "Read the complete License Agreement. Use the scroll bar or the 'Scroll Down' button in this dialog to view the entire license text."
+msgstr "사용권 계약 전문을 읽으십시오. 이 대화 상자의 스크롤 막대나 '아래로 스크롤' 단추를 사용하면 사용권 전문을 볼 수 있습니다."
 
 #. vg6DP
 #: desktop/uiconfig/ui/updateinstalldialog.ui:178
