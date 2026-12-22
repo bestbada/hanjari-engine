@@ -1,0 +1,11 @@
+--- a/browser/js/global.js
++++ b/browser/js/global.js
+@@ -1808,6 +1808,8 @@
+ 	else
+ 		global.langParam = 'en-US';
+ 	global.langParamLocale = new Intl.Locale(global.langParam);
++	// 한자리: 앱 묶음에는 l10n.js가 없어 문서 언어가 비므로 여기서 넣는다(:lang(ko) 이름표에 필요)
++	document.documentElement.lang = global.langParam;
+ 	global.queueMsg = [];
+ 	if (global.ThisIsTheEmscriptenApp)
+ 		// Temporary hack

@@ -1,0 +1,12 @@
+--- a/browser/src/layer/tile/CanvasTileLayer.js
++++ b/browser/src/layer/tile/CanvasTileLayer.js
+@@ -4674,7 +4674,8 @@
+ 			const maxZoom = this._getMaxZoom();
+ 
+ 			if (smartZoomEnabled) {
+-				const documentWidth = (this._documentWidthTwips / app.tile.size.x) * (RenderManager.tileSize * app.dpiScale)
++				// 한자리: app.tile.size에는 화면 배율이 이미 들어 있어 다시 곱하면 폰에서 문서가 20%로 열린다
++				const documentWidth = this._documentWidthTwips * app.twipsToPixels;
+ 				const containerSize = this._getDocumentContainerSize()[0] * app.dpiScale;
+ 				zoom = this._writerDynamicZoom(containerSize, documentWidth, this._partHasComments);
+ 			} else {
