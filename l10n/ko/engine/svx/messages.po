@@ -3328,7 +3328,7 @@ msgstr "목록 상자(~I)"
 #: svx/inc/formnavi.hrc:33
 msgctxt "RID_SVXSW_CONVERTMENU|ConvertToCheckBox"
 msgid "~Check Box"
-msgstr "확인란(~C)"
+msgstr "체크박스(~C)"
 
 #. 9WA4B
 #: svx/inc/formnavi.hrc:34
@@ -7677,3 +7677,9 @@ msgstr "핫스폿의 외곽선을 클릭한 곳에 기준점을 추가합니다.
 msgctxt "imapdialog|extended_tip|TBI_POLYDELETE"
 msgid "Deletes the selected anchor point."
 msgstr "선택한 기준점을 삭제합니다."
+
+#. CBmAL
+#: include/svx/strings.hrc:1227
+msgctxt "RID_STR_PROPTITLE_CHECKBOX"
+msgid "Check Box"
+msgstr "체크박스"

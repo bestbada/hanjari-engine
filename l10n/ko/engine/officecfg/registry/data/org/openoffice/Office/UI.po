@@ -7004,7 +7004,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Check Box Form Field"
-msgstr "확인란 양식 필드"
+msgstr "체크박스 양식 필드"
 
 #. uQxzu
 #: GenericCommands.xcu
@@ -9414,7 +9414,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Check Box Content Control"
-msgstr "확인란 콘텐츠 컨트롤"
+msgstr "체크박스 콘텐츠 컨트롤"
 
 #. QPuv9
 #: WriterCommands.xcu
@@ -9424,7 +9424,7 @@ msgctxt ""
 "ContextLabel\n"
 "value.text"
 msgid "Check Box"
-msgstr "확인란"
+msgstr "체크박스"
 
 #. vQMm3
 #: WriterCommands.xcu
@@ -9434,7 +9434,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Insert Check Box Content Control"
-msgstr "확인란 콘텐츠 컨트롤 삽입"
+msgstr "체크박스 콘텐츠 컨트롤 삽입"
 
 #. 2Kf7D
 #: WriterCommands.xcu
@@ -15027,3 +15027,33 @@ msgctxt ""
 "value.text"
 msgid "Formatting Mark"
 msgstr "편집 기호"
+
+#. gWac9
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:Checkbox\n"
+"Label\n"
+"value.text"
+msgid "Check Box"
+msgstr "체크박스"
+
+#. fhjEz
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:CheckBox\n"
+"Label\n"
+"value.text"
+msgid "Check Box"
+msgstr "체크박스"
+
+#. feVEc
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ConvertToCheckBox\n"
+"Label\n"
+"value.text"
+msgid "Replace with Check Box"
+msgstr "체크박스로 바꾸기"

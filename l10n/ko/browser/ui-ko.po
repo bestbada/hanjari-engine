@@ -6023,7 +6023,7 @@ msgstr "리치 텍스트"
 
 #: src/control/Control.NotebookbarWriter.js:1713
 msgid "Checkbox"
-msgstr "확인란"
+msgstr "체크박스"
 
 #: src/control/Control.NotebookbarWriter.js:1774
 msgid "Page Width"
@@ -9791,3 +9791,67 @@ msgstr "슬라이드 업데이트"
 
 msgid "Checking {0} for changes made in this presentation."
 msgstr "이 프레젠테이션에서 바꾼 내용이 {0}에 있는지 확인하는 중입니다."
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Draw"
+msgstr "그리기"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Pen"
+msgstr "펜"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Highlighter"
+msgstr "하이라이터"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Eraser"
+msgstr "지우개"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Draw with one finger. Move the view with two fingers."
+msgstr "한 손가락으로 그리고, 두 손가락으로 화면을 옮기십시오."
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Touch a stroke to erase it. Move the view with two fingers."
+msgstr "지울 획을 누르십시오. 두 손가락으로 화면을 옮깁니다."
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Select empty cells or one checkbox cell first"
+msgstr "빈 셀이나 체크박스 셀 하나를 먼저 선택하십시오"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Recommended Charts"
+msgstr "추천 차트"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Select data with numbers first"
+msgstr "숫자가 있는 데이터를 먼저 선택하십시오"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Column chart"
+msgstr "세로 막대 차트"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Bar chart"
+msgstr "가로 막대 차트"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Line chart"
+msgstr "선 차트"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Pie chart"
+msgstr "원형 차트"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Area chart"
+msgstr "영역 차트"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Scatter chart"
+msgstr "분산형 차트"
+
+#. 한자리 패치 0019·0021·0022에서 쓰는 글귀
+msgid "Finish"
+msgstr "끝내기"

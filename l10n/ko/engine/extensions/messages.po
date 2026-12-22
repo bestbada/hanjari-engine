@@ -499,3 +499,9 @@ msgstr "초기화 후에"
 msgctxt "RID_STR_EVT_APPROVERESETTED"
 msgid "Prior to reset"
 msgstr "초기화 전에"
+
+#. CBmAL
+#: extensions/inc/strings.hrc:269
+msgctxt "RID_STR_PROPTITLE_CHECKBOX"
+msgid "Check Box"
+msgstr "체크박스"
