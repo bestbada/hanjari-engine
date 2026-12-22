@@ -3513,7 +3513,7 @@ msgstr "열"
 #: sw/inc/strings.hrc:1142
 msgctxt "STR_WORDCOUNT_HINT"
 msgid "Word and character count. Click to open Word Count dialog."
-msgstr "낱말 및 글자 수입니다. 클릭하면 낱말 수 세기 대화 상자가 열립니다."
+msgstr "단어 및 글자 수입니다. 클릭하면 단어 수 대화 상자가 열립니다."
 
 #. xBHUG
 #: sw/inc/strings.hrc:1146
@@ -7591,7 +7591,7 @@ msgstr "독음:"
 #: sw/uiconfig/swriter/ui/indexentry.ui:267
 msgctxt "indexentry|extended_tip|phonetic0ed"
 msgid "Enter the phonetic reading for the corresponding entry. For example, if a Japanese Kanji word has more than one pronunciation, enter the correct pronunciation as a Katakana word. The Kanji word is then sorted according to the phonetic reading entry."
-msgstr "해당 항목에 해당하는 독음을 입력합니다. 예를 들어 일본어 한자(칸지) 낱말에 두 개 이상의 발음이 있는 경우, 맞는 발음을 카타카나 낱말로 입력합니다. 그러면, 일본어 한자(칸지) 낱말이 독음 항목에 따라 정렬이 됩니다."
+msgstr "해당 항목에 해당하는 독음을 입력합니다. 예를 들어 일본어 한자(칸지) 단어에 두 개 이상의 발음이 있는 경우, 맞는 발음을 카타카나 단어로 입력합니다. 그러면, 일본어 한자(칸지) 단어가 독음 항목에 따라 정렬이 됩니다."
 
 #. PFLz8
 #: sw/uiconfig/swriter/ui/indexentry.ui:282
@@ -10893,7 +10893,7 @@ msgstr "이 설정을 활성화하면 텍스트 격자가 원고지 모양으로
 #: sw/uiconfig/swriter/ui/optgeneralpage.ui:629
 msgctxt "optgeneralpage|label4"
 msgid "Word Count"
-msgstr "낱말 개수"
+msgstr "단어 수"
 
 #. qfBtq
 #: sw/uiconfig/swriter/ui/optgeneralpage.ui:644
@@ -13741,7 +13741,7 @@ msgstr "일치 파일(_C)"
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:976
 msgctxt "tocindexpage|extended_tip|fromfile"
 msgid "Automatically marks index entries using a concordance file - a list of words to include in an index."
-msgstr "일치 파일(색인에 포함할 낱말 목록)을 사용하여 색인 항목을 자동으로 표시합니다."
+msgstr "일치 파일(색인에 포함할 단어 목록)을 사용하여 색인 항목을 자동으로 표시합니다."
 
 #. 3F5So
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:1017
@@ -14119,13 +14119,13 @@ msgstr "현재 페이지 스타일의 배경에 워터마크 텍스트를 삽입
 #: sw/uiconfig/swriter/ui/wordcount-mobile.ui:8
 msgctxt "wordcount-mobile|WordCountDialog"
 msgid "Word Count"
-msgstr "낱말 개수"
+msgstr "단어 수"
 
 #. RBG3u
 #: sw/uiconfig/swriter/ui/wordcount-mobile.ui:133 sw/uiconfig/swriter/ui/wordcount-mobile.ui:325
 msgctxt "wordcount-mobile|label1"
 msgid "Words"
-msgstr "낱말 개수"
+msgstr "단어 수"
 
 #. sTP2G
 #: sw/uiconfig/swriter/ui/wordcount-mobile.ui:157 sw/uiconfig/swriter/ui/wordcount-mobile.ui:619
@@ -14155,13 +14155,13 @@ msgstr "코멘트"
 #: sw/uiconfig/swriter/ui/wordcount.ui:8
 msgctxt "wordcount|WordCountDialog"
 msgid "Word Count"
-msgstr "낱말 개수"
+msgstr "단어 수"
 
 #. 4rhHV
 #: sw/uiconfig/swriter/ui/wordcount.ui:76
 msgctxt "wordcount|label1"
 msgid "Words"
-msgstr "낱말 개수"
+msgstr "단어 수"
 
 #. MjCM7
 #: sw/uiconfig/swriter/ui/wordcount.ui:88
@@ -14720,3 +14720,80 @@ msgstr "내 기본값으로 설정(_D)"
 msgctxt "bulletsandnumbering|setdefault|tooltip_text"
 msgid "Save the current bullet and numbering style as your personal default for new lists."
 msgstr "현재 글머리 기호 및 번호 매기기 스타일을 새 목록의 개인 기본값으로 저장합니다."
+
+#. ECCBC
+#: sw/uiconfig/swriter/ui/optredlinepage.ui:66
+msgctxt "optredlinepage|insert"
+msgid "Italic"
+msgstr "기울임꼴"
+
+#. zDRCp
+#: sw/inc/strings.hrc:1009
+msgctxt "FLD_STAT_WORD"
+msgid "Words"
+msgstr "단어"
+
+#. 8Cjvb
+#: sw/inc/strings.hrc:1483
+msgctxt "createautomarkdialog|wordonly"
+msgid "Word only"
+msgstr "단어만"
+
+#. cyCFm
+#: sw/uiconfig/swriter/ui/createautomarkdialog.ui:123
+msgctxt "createautomarkdialog|extended_tip|CreateAutomarkDialog"
+msgid "Create or edit a list of words to include in an Alphabetical Index."
+msgstr "사전순 색인에 포함할 단어 목록을 만들거나 편집합니다."
+
+#. CXZcp
+#: sw/uiconfig/swriter/ui/dropcapspage.ui:78
+msgctxt "dropcapspage|checkCB_WORD"
+msgid "_Whole word"
+msgstr "전체 단어(_W)"
+
+#. x9AVP
+#: sw/uiconfig/swriter/ui/dropcapspage.ui:86
+msgctxt "dropcapspage|extended_tip|checkCB_WORD"
+msgid "Displays the first letter of the first word in the paragraph as a drop cap, and the remaining letters of the word as large type."
+msgstr "단락에서 첫 번째 단어의 첫 글자를 장식 설정하고 단어의 나머지 문자는 큰 글씨로 표시합니다."
+
+#. fQv56
+#: sw/uiconfig/swriter/ui/indexentry.ui:221
+msgctxt "indexentry|extended_tip|entryed"
+msgid "Displays the text that is selected in the document. If you want, you can enter a different word for the index entry. The selected text in the document is not changed."
+msgstr "문서에서 선택한 텍스트를 보여줍니다. 원하는 경우 색인 항목의 다른 단어를 입력할 수 있습니다. 문서에서 선택된 텍스트는 변경되지 않습니다."
+
+#. 8Q9RW
+#: sw/uiconfig/swriter/ui/indexentry.ui:549
+msgctxt "indexentry|searchcasewordonlycb"
+msgid "Whole words only"
+msgstr "전체 단어만 찾기"
+
+#. LBDEx
+#: sw/uiconfig/swriter/ui/optcomparison.ui:42
+msgctxt "optcomparison|byword"
+msgid "By w_ord"
+msgstr "단어로(_O)"
+
+#. sGGYz
+#: sw/uiconfig/swriter/ui/statisticsinfopage.ui:87
+msgctxt "statisticsinfopage|label33"
+msgid "Words:"
+msgstr "단어:"
+
+#. E6L2o
+#. To translators: STR_WORDCOUNT_WORDARG is $1 of STR_WORDCOUNT. $1 of STR_WORDCOUNT is number of words
+#: sw/inc/strings.hrc:308
+msgctxt "STR_WORDCOUNT_WORDARG"
+msgid "$1 word"
+msgid_plural "$1 words"
+msgstr[0] "$1 단어"
+
+#. uzSNE
+#. To translators: STR_WORDCOUNT_WORDARG_NO_SELECTION is $1 of STR_WORDCOUNT_NO_SELECTION.
+#. $1 of STR_WORDCOUNT_NO_SELECTION is number of words
+#: sw/inc/strings.hrc:316
+msgctxt "STR_WORDCOUNT_WORDARG_NO_SELECTION"
+msgid "$1 word"
+msgid_plural "$1 words"
+msgstr[0] "$1 단어"

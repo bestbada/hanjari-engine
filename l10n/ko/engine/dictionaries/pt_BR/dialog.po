@@ -303,3 +303,21 @@ msgctxt ""
 "property.text"
 msgid "Pronominal placement"
 msgstr "대명사 위치"
+
+#. GfJce
+#: pt_BR_en_US.properties
+msgctxt ""
+"pt_BR_en_US.properties\n"
+"hlp_spaces\n"
+"property.text"
+msgid "Check single spaces between words."
+msgstr "단어 사이의 한 칸 공백을 확인하세요."
+
+#. 2Cz8d
+#: pt_BR_en_US.properties
+msgctxt ""
+"pt_BR_en_US.properties\n"
+"spaces\n"
+"property.text"
+msgid "Word spacing"
+msgstr "단어 간격"

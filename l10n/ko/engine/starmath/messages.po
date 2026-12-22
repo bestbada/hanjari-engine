@@ -1362,3 +1362,27 @@ msgstr "수식 탭의 요소"
 msgctxt "mathelementspanel|categorylistlabel"
 msgid "_Element categories"
 msgstr "요소 범주(_E)"
+
+#. 9HXmb
+#: starmath/inc/strings.hrc:195
+msgctxt "RID_ITALX_HELP"
+msgid "Italic Font"
+msgstr "기울임꼴"
+
+#. aZbaD
+#: starmath/inc/strings.hrc:343
+msgctxt "RID_FONTITALIC"
+msgid "Italic"
+msgstr "기울임꼴"
+
+#. mBw2w
+#: starmath/uiconfig/smath/ui/fontdialog.ui:222
+msgctxt "fontdialog|italic"
+msgid "_Italic"
+msgstr "기울임꼴(_I)"
+
+#. W4VUL
+#: starmath/uiconfig/smath/ui/fontdialog.ui:230
+msgctxt "fontdialog|extended_tip|italic"
+msgid "Check this box to assign the italic attribute to the font."
+msgstr "이 확인란을 활성화시키면, 글꼴이 기울임꼴로 표시됩니다."

@@ -114,3 +114,12 @@ msgctxt ""
 "help.text"
 msgid "<ahelp hid=\".\">Enter an optional short summary or comment.</ahelp> See <link href=\"https://meta.wikimedia.org/wiki/Help:Edit_summary\"><emph>https://meta.wikimedia.org/wiki/Help:Edit_summary</emph></link>."
 msgstr "<ahelp hid=\".\">간단한 요약이나 코멘트를 입력합니다(선택 사항).</ahelp> <link href=\"https://meta.wikimedia.org/wiki/Help:Edit_summary\"><emph>https://meta.wikimedia.org/wiki/Help:Edit_summary</emph></link>을 참조하십시오."
+
+#. fvYKL
+#: wikiformats.xhp
+msgctxt ""
+"wikiformats.xhp\n"
+"par_id6397595\n"
+"help.text"
+msgid "Character styles modify the appearance of parts of a paragraph. The transformation supports bold, italics, bold/italics, subscript and superscript. All fixed-width fonts are transformed into the wiki typewriter style."
+msgstr "글자 스타일은 단락 일부의 모습을 변경합니다. 변환시에는 굵게, 기울임꼴, 굵게 기울임꼴, 위첨자, 아래첨자가 지원됩니다. 모든 고정폭 글꼴은 위키 타자체 스타일로 변환됩니다."

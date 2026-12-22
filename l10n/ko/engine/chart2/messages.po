@@ -37,49 +37,49 @@ msgstr "이 차트에는 내부 데이터 표가 포함되어 있습니다. 내�
 #: chart2/inc/strings.hrc:39
 msgctxt "STR_OBJECT_GRIDS"
 msgid "Grids"
-msgstr "격자선"
+msgstr "눈금선"
 
 #. zyanU
 #: chart2/inc/strings.hrc:40
 msgctxt "STR_OBJECT_GRID"
 msgid "Grid"
-msgstr "격자선"
+msgstr "눈금선"
 
 #. pEwe5
 #: chart2/inc/strings.hrc:41
 msgctxt "STR_OBJECT_GRID_MAJOR_X"
 msgid "X Axis Major Grid"
-msgstr "X 축 주 격자선"
+msgstr "X 축 주 눈금선"
 
 #. ETsPn
 #: chart2/inc/strings.hrc:42
 msgctxt "STR_OBJECT_GRID_MAJOR_Y"
 msgid "Y Axis Major Grid"
-msgstr "Y 축 주 격자선"
+msgstr "Y 축 주 눈금선"
 
 #. SonFW
 #: chart2/inc/strings.hrc:43
 msgctxt "STR_OBJECT_GRID_MAJOR_Z"
 msgid "Z Axis Major Grid"
-msgstr "Z 축 주 격자선"
+msgstr "Z 축 주 눈금선"
 
 #. sBgvb
 #: chart2/inc/strings.hrc:44
 msgctxt "STR_OBJECT_GRID_MINOR_X"
 msgid "X Axis Minor Grid"
-msgstr "X 축 보조 격자선"
+msgstr "X 축 보조 눈금선"
 
 #. 3YcEK
 #: chart2/inc/strings.hrc:45
 msgctxt "STR_OBJECT_GRID_MINOR_Y"
 msgid "Y Axis Minor Grid"
-msgstr "Y 축 보조 격자선"
+msgstr "Y 축 보조 눈금선"
 
 #. hkZQA
 #: chart2/inc/strings.hrc:46
 msgctxt "STR_OBJECT_GRID_MINOR_Z"
 msgid "Z Axis Minor Grid"
-msgstr "Z 축 보조 격자선"
+msgstr "Z 축 보조 눈금선"
 
 #. ESVL6
 #: chart2/inc/strings.hrc:66
@@ -115,13 +115,13 @@ msgstr "범례 켜기/끄기"
 #: chart2/inc/strings.hrc:94
 msgctxt "STR_ACTION_TOGGLE_GRID_HORZ"
 msgid "Horizontal grid major/major&minor/off"
-msgstr "가로 격자선 주/주 및 보조/끄기"
+msgstr "가로 눈금선 주/주 및 보조/끄기"
 
 #. jZDDr
 #: chart2/inc/strings.hrc:95
 msgctxt "STR_ACTION_TOGGLE_GRID_VERTICAL"
 msgid "Vertical grid major/major&minor/off"
-msgstr "세로 격자선 주/주 및 보조/끄기"
+msgstr "세로 눈금선 주/주 및 보조/끄기"
 
 #. ozAB8
 #: chart2/inc/strings.hrc:103
@@ -499,19 +499,19 @@ msgstr "왼쪽(_L)"
 #: chart2/uiconfig/ui/insertgriddlg.ui:8
 msgctxt "insertgriddlg|InsertGridDialog"
 msgid "Grids"
-msgstr "격자선"
+msgstr "눈금선"
 
 #. 9QbAA
 #: chart2/uiconfig/ui/insertgriddlg.ui:167
 msgctxt "insertgriddlg|label1"
 msgid "Major Grids"
-msgstr "주 격자선"
+msgstr "주 눈금선"
 
 #. QBQD4
 #: chart2/uiconfig/ui/insertgriddlg.ui:263
 msgctxt "insertgriddlg|label2"
 msgid "Minor Grids"
-msgstr "보조 격자선"
+msgstr "보조 눈금선"
 
 #. BE2dT
 #: chart2/uiconfig/ui/sidebaraxis.ui:75
@@ -553,7 +553,7 @@ msgstr "차트와 겹치지 않게 범례 표시"
 #: chart2/uiconfig/ui/sidebarelements.ui:339
 msgctxt "sidebarelements|label_gri"
 msgid "Gridlines"
-msgstr "격자선"
+msgstr "눈금선"
 
 #. Ap367
 #: chart2/uiconfig/ui/sidebarerrorbar.ui:65
@@ -775,13 +775,13 @@ msgstr "간격 눈금"
 #: chart2/uiconfig/ui/tp_AxisPositions.ui:589
 msgctxt "tp_AxisPositions|CB_MAJOR_GRID"
 msgid "Show major _grid"
-msgstr "주 격자선 표시(_G)"
+msgstr "주 눈금선 표시(_G)"
 
 #. 7c2Hs
 #: chart2/uiconfig/ui/tp_AxisPositions.ui:603
 msgctxt "tp_AxisPositions|CB_MINOR_GRID"
 msgid "_Show minor grid"
-msgstr "보조 격자선 표시(_S)"
+msgstr "보조 눈금선 표시(_S)"
 
 #. Dp5Ar
 #: chart2/uiconfig/ui/tp_AxisPositions.ui:617
@@ -799,7 +799,7 @@ msgstr "자세히(_E)..."
 #: chart2/uiconfig/ui/tp_AxisPositions.ui:647
 msgctxt "tp_AxisPositions|label2"
 msgid "Grids"
-msgstr "격자선"
+msgstr "눈금선"
 
 #. x3adg
 #: chart2/uiconfig/ui/tp_ChartColorPalette.ui:65
@@ -1165,13 +1165,13 @@ msgstr "왼쪽(_L)"
 #: chart2/uiconfig/ui/wizelementspage.ui:391
 msgctxt "wizelementspage|Axe"
 msgid "Choose Titles, Legend, and Grid Settings"
-msgstr "제목, 범례 및 격자선 설정 선택"
+msgstr "제목, 범례 및 눈금선 설정 선택"
 
 #. wNqwZ
 #: chart2/uiconfig/ui/wizelementspage.ui:482
 msgctxt "wizelementspage|label2"
 msgid "Display Grids"
-msgstr "격자선 표시"
+msgstr "눈금선 표시"
 
 msgctxt "STR_RANGE_NOTE_DIMENSIONS"
 msgid "The last two columns hold the dimensions; the columns before them are the features."
@@ -1580,3 +1580,9 @@ msgstr "밝은 변형"
 msgctxt "chartgradientpalettepopup|darkwin"
 msgid "Dark Variations"
 msgstr "어두운 변형"
+
+#. hcj99
+#: chart2/uiconfig/ui/insertgriddlg.ui:246
+msgctxt "insertgriddlg|extended_tip|secondaryZ"
+msgid "Adds gridlines that subdivide the Z axis into smaller sections."
+msgstr "Z 축을 더 작은 섹션으로 세분화하는 눈금선을 추가합니다."

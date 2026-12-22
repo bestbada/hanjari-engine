@@ -183,3 +183,9 @@ msgstr "보고서 머리글/꼬리말..."
 msgctxt "pagenumberdialog|bottompage"
 msgid "_Bottom of Page (Footer)"
 msgstr "페이지 아래(꼬리말)(_B)"
+
+#. xWJCf
+#: reportdesign/uiconfig/dbreport/ui/conditionwin.ui:226
+msgctxt "conditionwin|ToolBoxItem2"
+msgid "Italic"
+msgstr "기울임꼴"

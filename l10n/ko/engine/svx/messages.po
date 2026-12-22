@@ -7588,3 +7588,9 @@ msgstr "첫 줄:"
 msgctxt "sidebarshadow|transparency_label"
 msgid "_Transparency:"
 msgstr "투명도(_T):"
+
+#. gcVzb
+#: include/svx/strings.hrc:495
+msgctxt "SIP_EE_CHAR_ITALIC"
+msgid "Italic"
+msgstr "기울임꼴"

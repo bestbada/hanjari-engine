@@ -3412,7 +3412,7 @@ msgstr "'사용 가능한 슬라이드 마스터' 대화 상자를 표시합니�
 #: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:171
 msgctxt "slidetransitionspanel|loop_sound"
 msgid "Loop until next sound"
-msgstr "다음 소리가 나올 때까지 반복 재생"
+msgstr "다음 소리까지 반복"
 
 #. bFejF
 #: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:278
@@ -3775,3 +3775,15 @@ msgstr "HSL 감소(_D)"
 msgctxt "copydlg|extended_tip|hsldec"
 msgid "Creates intermediate colors counter-clockwise using the HSL color wheel"
 msgstr "HSL 색상환을 반시계 방향으로 따라 중간 색을 만듭니다"
+
+#. FsHZh
+#: sd/uiconfig/simpress/ui/customanimationfragment.ui:205
+msgctxt "customanimationfragment|italic"
+msgid "Italic"
+msgstr "기울임꼴"
+
+#. HgpdJ
+#: sd/uiconfig/simpress/ui/fontstylemenu.ui:20
+msgctxt "fontstylemenu|italic"
+msgid "Italic"
+msgstr "기울임꼴"

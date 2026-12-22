@@ -10675,7 +10675,7 @@ msgstr "그리기 개체, 프레임, 그래픽 및 기타 개체를 옮길 때 �
 #: sc/uiconfig/scalc/ui/tpviewpage.ui:718
 msgctxt "extended_tip|_Grid lines:"
 msgid "Specifies when grid lines will be displayed. "
-msgstr "격자선을 표시할 시점을 지정합니다. "
+msgstr "눈금선을 표시할 시점을 지정합니다. "
 
 #. BUibB
 #: sc/uiconfig/scalc/ui/tpviewpage.ui:732
@@ -22050,3 +22050,9 @@ msgstr "검색(_S)"
 msgctxt "functionpanel|categorylabel"
 msgid "_Category"
 msgstr "범주(_C)"
+
+#. bF3Yr
+#: sc/uiconfig/scalc/ui/tpviewpage.ui:712
+msgctxt "tpviewpage|grid_label"
+msgid "_Grid lines:"
+msgstr "눈금선(_G):"

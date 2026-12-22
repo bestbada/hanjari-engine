@@ -438,3 +438,17 @@ msgstr "모델에서 데이터 형식 '#type#'을(를) 삭제하시겠습니까?
 msgctxt "datefield|button|accessible_name"
 msgid "Choose a date"
 msgstr "날짜 선택"
+
+#. Jq54X
+#. To translators: That's the 'Bold Italic' as used for a font style, so please use a consistent translation.
+#: extensions/inc/strings.hrc:241
+msgctxt "RID_STR_FONTSTYLE_BOLD_ITALIC"
+msgid "Bold Italic"
+msgstr "굵은 기울임꼴"
+
+#. 2PqQ2
+#. To translators: That's the 'Italic' as used for a font style, so please use a consistent translation.
+#: extensions/inc/strings.hrc:243
+msgctxt "RID_STR_FONTSTYLE_ITALIC"
+msgid "Italic"
+msgstr "기울임꼴"

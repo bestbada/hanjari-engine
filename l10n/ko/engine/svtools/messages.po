@@ -1623,3 +1623,51 @@ msgstr "Skia 변경 사항을 적용하려면 %PRODUCTNAME를 다시 시작해�
 msgctxt "thineditcontrol|button"
 msgid "Pick Date"
 msgstr "날짜 선택"
+
+#. mZkDz
+#: include/svtools/strings.hrc:155
+msgctxt "STR_SVT_STYLE_LIGHT_ITALIC"
+msgid "Light Italic"
+msgstr "가는 기울임꼴"
+
+#. u5Gop
+#: include/svtools/strings.hrc:157
+msgctxt "STR_SVT_STYLE_NORMAL_ITALIC"
+msgid "Italic"
+msgstr "기울임꼴"
+
+#. cbXrP
+#: include/svtools/strings.hrc:161
+msgctxt "STR_SVT_STYLE_BOLD_ITALIC"
+msgid "Bold Italic"
+msgstr "굵은 기울임꼴"
+
+#. 4eGUH
+#: include/svtools/strings.hrc:163
+msgctxt "STR_SVT_STYLE_BLACK_ITALIC"
+msgid "Black Italic"
+msgstr "아주 굵은 기울임꼴"
+
+#. Guayv
+#: include/svtools/strings.hrc:168
+msgctxt "STR_SVT_STYLE_CONDENSED_BOLD_ITALIC"
+msgid "Condensed Bold Italic"
+msgstr "좁고 굵은 기울임꼴"
+
+#. bpDXQ
+#: include/svtools/strings.hrc:170
+msgctxt "STR_SVT_STYLE_CONDENSED_ITALIC"
+msgid "Condensed Italic"
+msgstr "좁은 기울임꼴"
+
+#. zurf4
+#: include/svtools/strings.hrc:173
+msgctxt "STR_SVT_STYLE_EXTRALIGHT_ITALIC"
+msgid "ExtraLight Italic"
+msgstr "매우 얇은 기울임꼴"
+
+#. LRtri
+#: include/svtools/strings.hrc:176
+msgctxt "STR_SVT_STYLE_SEMIBOLD_ITALIC"
+msgid "Semibold Italic"
+msgstr "약간 굵은 기울임꼴"
