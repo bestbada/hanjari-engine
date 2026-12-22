@@ -1217,6 +1217,42 @@ msgctxt "extended_tip|file"
 msgid "Specifies whether the print settings apply to direct printing or to printing to a file."
 msgstr "인쇄 설정을 직접 인쇄에 적용할지, 파일로 인쇄에 적용할지 지정합니다."
 
+#. GC8dk
+#: sfx2/uiconfig/ui/optprintpage.ui:245
+msgctxt "extended_tip|reducegrad"
+msgid "If this field is marked, gradients are printed with reduced quality."
+msgstr "이 필드가 표시되면, 그라데이션가 낮은 품질로 인쇄됩니다."
+
+#. skDME
+#: sfx2/uiconfig/ui/optprintpage.ui:269
+msgctxt "optprintpage|reducegradstripes"
+msgid "Gradient _stripes:"
+msgstr "그라데이션 줄무늬(_S):"
+
+#. k8zh7
+#: sfx2/uiconfig/ui/optprintpage.ui:278
+msgctxt "extended_tip|reducegradstripes"
+msgid "Specifies the maximum number of gradient stripes for printing."
+msgstr "인쇄할 최대 그라데이션 줄무늬 수를 지정합니다."
+
+#. 5HCxT
+#: sfx2/uiconfig/ui/optprintpage.ui:296
+msgctxt "extended_tip|reducegradstep"
+msgid "Specifies the maximum number of gradient stripes for printing."
+msgstr "인쇄할 최대 그라데이션 줄무늬 수를 지정합니다."
+
+#. TUbxx
+#: sfx2/uiconfig/ui/optprintpage.ui:322
+msgctxt "extended_tip|reducegradcolor"
+msgid "Specifies that gradients are only printed in a single intermediate color."
+msgstr "그라데이션가 단일 중간 색상으로 인쇄되도록 지정합니다."
+
+#. myMLR
+#: sfx2/uiconfig/ui/optprintpage.ui:369
+msgctxt "optprintpage|label1"
+msgid "Reduce Gradient"
+msgstr "그라데이션 감소"
+
 #. nNjfk
 #: sfx2/uiconfig/ui/optprintpage.ui:410
 msgctxt "extended_tip|reducebitmap"
