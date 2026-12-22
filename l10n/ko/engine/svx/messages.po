@@ -76,6 +76,12 @@ msgctxt "STR_DragInsertGluePoint"
 msgid "Insert gluepoint to %1"
 msgstr "%1에 붙임점 삽입"
 
+#. 9xhJw
+#: include/svx/strings.hrc:217
+msgctxt "STR_DragMethGradient"
+msgid "Interactive gradient for %1"
+msgstr "%1에 대한 대화형 그라데이션"
+
 #. YxpLB
 #: include/svx/strings.hrc:235
 msgctxt "STR_ViewMarkedGluePoint"
@@ -105,6 +111,18 @@ msgstr "붙임점 추가 선택"
 msgctxt "STR_UndoObjDecorative"
 msgid "Change decorative of %1"
 msgstr "%1의 장식용 속성 변경"
+
+#. DJM9B
+#: include/svx/strings.hrc:329
+msgctxt "SIP_XA_FILLGRADIENT"
+msgid "Gradient"
+msgstr "그라데이션"
+
+#. eK8kh
+#: include/svx/strings.hrc:333
+msgctxt "SIP_XA_GRADIENTSTEPCOUNT"
+msgid "Number of gradient steps"
+msgstr "그라데이션 단계의 수"
 
 #. AtDxf
 #: include/svx/strings.hrc:366
@@ -189,6 +207,12 @@ msgstr "부드러운 가장자리 효과 반경"
 msgctxt "STR_ObjNameSingulFONTWORK"
 msgid "Fontwork"
 msgstr "폰트워크"
+
+#. uNL7M
+#: include/svx/strings.hrc:543
+msgctxt "RID_SVXSTR_GRADIENT"
+msgid "Gradient"
+msgstr "그라데이션"
 
 #. BYCbC
 #: include/svx/strings.hrc:546
@@ -414,6 +438,61 @@ msgstr "청회색"
 msgctxt "RID_SVXSTR_TBLAFMT_LO6_FINANCIAL"
 msgid "Financial"
 msgstr "재무"
+
+#. YXbPg
+#: include/svx/strings.hrc:714
+msgctxt "RID_SVXSTR_GRDT0"
+msgid "Gradient"
+msgstr "그라데이션"
+
+#. S3bJ9
+#. gradients of unknown provenience
+#: include/svx/strings.hrc:782
+msgctxt "RID_SVXSTR_GRDT59"
+msgid "Gray Gradient"
+msgstr "회색 그라데이션"
+
+#. CDxDN
+#: include/svx/strings.hrc:783
+msgctxt "RID_SVXSTR_GRDT60"
+msgid "Yellow Gradient"
+msgstr "노란색 그라데이션"
+
+#. amMze
+#: include/svx/strings.hrc:784
+msgctxt "RID_SVXSTR_GRDT61"
+msgid "Orange Gradient"
+msgstr "주황색 그라데이션"
+
+#. bodAW
+#: include/svx/strings.hrc:785
+msgctxt "RID_SVXSTR_GRDT62"
+msgid "Red Gradient"
+msgstr "빨간색 그라데이션"
+
+#. Zn2x3
+#: include/svx/strings.hrc:786
+msgctxt "RID_SVXSTR_GRDT63"
+msgid "Pink Gradient"
+msgstr "분홍색 그라데이션"
+
+#. RYfTi
+#: include/svx/strings.hrc:788
+msgctxt "RID_SVXSTR_GRDT65"
+msgid "Cyan Gradient"
+msgstr "청록색 그라데이션"
+
+#. jAu7g
+#: include/svx/strings.hrc:789
+msgctxt "RID_SVXSTR_GRDT66"
+msgid "Blue Gradient"
+msgstr "파란색 그라데이션"
+
+#. 4ECED
+#: include/svx/strings.hrc:792
+msgctxt "RID_SVXSTR_GRDT69"
+msgid "Green Gradient"
+msgstr "녹색 그라데이션"
 
 #. vVBTx
 #: include/svx/strings.hrc:798
@@ -4261,6 +4340,30 @@ msgctxt "findreplacedialog|extended_tip|FindReplaceDialog"
 msgid "Finds or replaces text or formats in the current document."
 msgstr "현재 문서에서 텍스트나 서식을 찾거나 바꿉니다."
 
+#. E88GA
+#: svx/uiconfig/ui/floatingareastyle.ui:80
+msgctxt "floatingareastyle|angle|tooltip_text"
+msgid "Specify the angle of rotation for the gradient shading style."
+msgstr "그라데이션 음영 스타일의 회전 각도를 지정하십시오."
+
+#. xms3E
+#: svx/uiconfig/ui/floatingareastyle.ui:199
+msgctxt "floatingareastyle|start|tooltip_text"
+msgid "Enter a transparency value for the beginning point of the gradient, where 0% is fully opaque and 100% is fully transparent."
+msgstr "그라데이션 시작 부분에 적용한 투명도를 입력하십시오. 0%면 완전 불투명이고, 100%면 완전 투명입니다."
+
+#. fPaB7
+#: svx/uiconfig/ui/floatingareastyle.ui:212
+msgctxt "floatingareastyle|end|tooltip_text"
+msgid "Enter a transparency value for the endpoint of the gradient, where 0% is fully opaque and 100% is fully transparent."
+msgstr "그라데이션 끝 부분에 적용한 투명도를 입력하십시오. 0%면 완전 불투명이고, 100%면 완전 투명입니다."
+
+#. EmbBS
+#: svx/uiconfig/ui/floatingareastyle.ui:251
+msgctxt "floatingareastyle|border|tooltip_text"
+msgid "Specify the border value of gradient transparency."
+msgstr "그라데이션 투명도의 테두리 값을 지정하십시오."
+
 #. hrDvA
 #: svx/uiconfig/ui/floatingareastyle.ui:278
 msgctxt "floatingareastyle|label2"
@@ -4272,6 +4375,18 @@ msgstr "X 중앙(_X):"
 msgctxt "floatingareastyle|label3"
 msgid "Center _Y:"
 msgstr "Y 중앙(_Y):"
+
+#. C7FRC
+#: svx/uiconfig/ui/floatingareastyle.ui:305
+msgctxt "floatingareastyle|centerx|tooltip_text"
+msgid "Specify the horizontal offset percentage from the center for the gradient shading style. 50% is the horizontal center."
+msgstr "그라데이션 음영 스타일의 가운데에서 수평 오프셋 백분율을 지정하십시오. 수평 중심은 50%입니다."
+
+#. eBXEr
+#: svx/uiconfig/ui/floatingareastyle.ui:318
+msgctxt "floatingareastyle|centery|tooltip_text"
+msgid "Specify the vertical offset percentage from the center for the gradient shading style.  50% is the vertical center."
+msgstr "그라데이션 음영 스타일의 가운데에서 수직 오프셋 백분율을 지정하십시오. 수직 중심은 50%입니다."
 
 #. kFDBb
 #: svx/uiconfig/ui/floatingcontour.ui:41
@@ -5083,6 +5198,12 @@ msgctxt "sidebararea|fillstylearea-atkobject"
 msgid "Fill Type"
 msgstr "채우기 유형"
 
+#. eBXqH
+#: svx/uiconfig/ui/sidebararea.ui:133
+msgctxt "sidebararea|gradientstyle|tooltip_text"
+msgid "Select the gradient style."
+msgstr "그라데이션 스타일 선택"
+
 #. YTLeT
 #: svx/uiconfig/ui/sidebararea.ui:139
 msgctxt "sidebararea|gradientstyle"
@@ -5094,6 +5215,12 @@ msgstr "정사각형 (Quadratic)"
 msgctxt "sidebararea|gradientstyle"
 msgid "Rectangular"
 msgstr "직사각형"
+
+#. zAPDV
+#: svx/uiconfig/ui/sidebararea.ui:144
+msgctxt "sidebararea|gradientstyle-atkobject"
+msgid "Gradient Type"
+msgstr "그라데이션 유형"
 
 #. UPF58
 #: svx/uiconfig/ui/sidebararea.ui:208
@@ -5111,13 +5238,25 @@ msgstr "해칭/비트맵"
 #: svx/uiconfig/ui/sidebararea.ui:239
 msgctxt "sidebararea|fillgrad1|tooltip_text"
 msgid "Fill gradient from."
-msgstr "그라디언트 시작 색"
+msgstr "그라데이션 시작 색"
+
+#. UE2EH
+#: svx/uiconfig/ui/sidebararea.ui:264
+msgctxt "sidebararea|gradangle|tooltip_text"
+msgid "Select the gradient angle."
+msgstr "그라데이션 각도 선택"
+
+#. fuzvt
+#: svx/uiconfig/ui/sidebararea.ui:270
+msgctxt "sidebararea|gradangle-atkobject"
+msgid "Gradient angle"
+msgstr "그라데이션 각도"
 
 #. FjG3M
 #: svx/uiconfig/ui/sidebararea.ui:284
 msgctxt "sidebararea|fillgrad2|tooltip_text"
 msgid "Fill gradient to."
-msgstr "그라디언트 끝 색"
+msgstr "그라데이션 끝 색"
 
 #. AAqxT
 #: svx/uiconfig/ui/sidebararea.ui:319
@@ -5136,6 +5275,12 @@ msgstr "정사각형 (Quadratic)"
 msgctxt "sidebararea|transtype"
 msgid "Rectangular"
 msgstr "직사각형"
+
+#. 8hBpk
+#: svx/uiconfig/ui/sidebararea.ui:348
+msgctxt "sidebararea|gradient|tooltip_text"
+msgid "Specify the variation of gradient transparency."
+msgstr "그라데이션 투명도 변화값을 지정하십시오."
 
 #. K7L6F
 #: svx/uiconfig/ui/sidebareffect.ui:38

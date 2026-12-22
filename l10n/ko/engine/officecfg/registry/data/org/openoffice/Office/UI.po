@@ -1096,6 +1096,16 @@ msgctxt ""
 msgid "Open a dialog to change the layer of the object"
 msgstr "개체의 레이어를 바꾸는 대화 상자 열기"
 
+#. trSck
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Commands..uno:InteractiveGradient\n"
+"Label\n"
+"value.text"
+msgid "Gradient tool"
+msgstr "그라데이션 도구"
+
 #. GPG85
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -3535,6 +3545,16 @@ msgctxt ""
 "value.text"
 msgid "Image Control"
 msgstr "이미지 컨트롤"
+
+#. eiTcz
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FillFloatTransparence\n"
+"Label\n"
+"value.text"
+msgid "Gradient Fill Transparency"
+msgstr "그라데이션로 채우기의 투명도"
 
 #. D4EUF
 #: GenericCommands.xcu

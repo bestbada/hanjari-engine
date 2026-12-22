@@ -3483,6 +3483,12 @@ msgctxt "datbaroptions|extended_tip|negative_colour"
 msgid "Select the color for the negative values"
 msgstr "음수 값에 사용할 색을 선택합니다"
 
+#. XjywU
+#: sc/uiconfig/scalc/ui/databaroptions.ui:338
+msgctxt "databaroptions|fill_type"
+msgid "Gradient"
+msgstr "그라데이션"
+
 #. HCRXq
 #: sc/uiconfig/scalc/ui/databaroptions.ui:342
 msgctxt "databaroptions|extended_tip|fill_type"

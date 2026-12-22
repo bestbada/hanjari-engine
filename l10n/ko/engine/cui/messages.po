@@ -64,6 +64,12 @@ msgctxt "RID_SVXSTR_SPELL_HYPHENATED_COMPOUND"
 msgid "Accept possible hyphenated compound words"
 msgstr "하이픈으로 연결된 합성어 허용"
 
+#. UCFD6
+#: cui/inc/strings.hrc:298
+msgctxt "RID_SVXSTR_DESC_GRADIENT"
+msgid "Please enter a name for the gradient:"
+msgstr "여기에 그라데이션의 이름을 입력하십시오:"
+
 #. s9ED3
 #: cui/inc/strings.hrc:309
 msgctxt "RID_SVXSTR_DESC_LINEEND"
@@ -3440,6 +3446,12 @@ msgctxt "areatabpage|extended_tip|btncolor"
 msgid "Fills the object with a color selected on this page."
 msgstr "이 페이지에서 선택한 색으로 개체를 채웁니다."
 
+#. zXDcA
+#: cui/uiconfig/ui/areatabpage.ui:87
+msgctxt "areatabpage|btngradient"
+msgid "Gradient"
+msgstr "그라데이션"
+
 #. AGYbc
 #: cui/uiconfig/ui/areatabpage.ui:93
 msgctxt "areatabpage|extended_tip|btngradient"
@@ -3938,6 +3950,12 @@ msgctxt "certdialog|extended_tip|CertDialog"
 msgid "Select or add the correct Network Security Services Certificate directory to use for digital signatures."
 msgstr "디지털 서명에 사용할 올바른 Network Security Services 인증서 디렉터리를 선택하거나 추가합니다."
 
+#. PEg2a
+#: cui/uiconfig/ui/charnamepage.ui:187
+msgctxt "charnamepage|extended_tip|weststylelb-cjk"
+msgid "Select the formatting that you want to apply."
+msgstr "적용할 그라데이션를 선택합니다."
+
 #. 8quPQ
 #: cui/uiconfig/ui/charnamepage.ui:224
 msgctxt "charnamepage|extended_tip|westsizelb-cjk"
@@ -3956,6 +3974,12 @@ msgctxt "charnamepage|Tab_Western"
 msgid "Western"
 msgstr "서양 문자"
 
+#. BhQZB
+#: cui/uiconfig/ui/charnamepage.ui:420
+msgctxt "charnamepage|extended_tip|eaststylelb"
+msgid "Select the formatting that you want to apply."
+msgstr "적용할 그라데이션를 선택합니다."
+
 #. JSR99
 #: cui/uiconfig/ui/charnamepage.ui:443
 msgctxt "charnamepage|extended_tip|eastsizelb"
@@ -3973,6 +3997,12 @@ msgstr "적용할 글꼴을 선택합니다."
 msgctxt "charnamepage|Tab_Asian"
 msgid "Asian"
 msgstr "아시아 문자"
+
+#. 64NvC
+#: cui/uiconfig/ui/charnamepage.ui:689
+msgctxt "charnamepage|extended_tip|ctlstylelb"
+msgid "Select the formatting that you want to apply."
+msgstr "적용할 그라데이션를 선택합니다."
 
 #. CeMCG
 #: cui/uiconfig/ui/charnamepage.ui:712
@@ -4748,6 +4778,12 @@ msgctxt "fmsearchdialog|extended_tip|pbApproxSettings"
 msgid "Find terms that are similar to the Find text. Select this checkbox, and then click the Similarities button to define the similarity options."
 msgstr "찾을 텍스트와 비슷한 용어를 찾습니다. 이 확인란을 선택한 다음 유사성 단추를 클릭하여 유사성 옵션을 정의합니다."
 
+#. 6BpAF
+#: cui/uiconfig/ui/fmsearchdialog.ui:648
+msgctxt "fmsearchdialog|cbCase"
+msgid "_Match case"
+msgstr "대/소문자 구분(_M)"
+
 #. 4uneg
 #: cui/uiconfig/ui/fmsearchdialog.ui:694
 msgctxt "fmsearchdialog|extended_tip|cbRegular"
@@ -4809,6 +4845,24 @@ msgctxt "gallerythemedialog|GalleryThemeDialog"
 msgid "Properties of %1"
 msgstr "%1의 속성"
 
+#. YDCTd
+#: cui/uiconfig/ui/gradientpage.ui:118
+msgctxt "gradientpage|extended_tip|add"
+msgid "Adds a custom gradient to the current list. Specify the properties of your gradient, and then click this button"
+msgstr "현재 목록에 사용자 정의 그라데이션를 추가합니다. 그라데이션의 속성을 지정한 다음 이 버튼을 클릭합니다."
+
+#. EeXWP
+#: cui/uiconfig/ui/gradientpage.ui:137
+msgctxt "gradientpage|extended_tip|modify"
+msgid "Applies the current gradient properties to the selected gradient. If you want, you can save the gradient under a different name."
+msgstr "선택한 그라데이션에 현재 그라데이션 속성을 적용합니다. 원할 경우 그라데이션를 다른 이름으로 저장할 수 있습니다."
+
+#. 7ipyi
+#: cui/uiconfig/ui/gradientpage.ui:160
+msgctxt "gradientpage|label1"
+msgid "Gradient"
+msgstr "그라데이션"
+
 #. AVwFm
 #: cui/uiconfig/ui/gradientpage.ui:223
 msgctxt "gradientpage|gradienttypelb"
@@ -4820,6 +4874,12 @@ msgstr "정사각형(2차)"
 msgctxt "gradientpage|gradienttypelb"
 msgid "Rectangular"
 msgstr "직사각형"
+
+#. XasEx
+#: cui/uiconfig/ui/gradientpage.ui:228
+msgctxt "gradientpage|extended_tip|gradienttypelb"
+msgid "Select the gradient that you want to apply."
+msgstr "적용할 그라데이션를 선택합니다."
 
 #. d6UAy
 #: cui/uiconfig/ui/gradientpage.ui:257
@@ -4851,17 +4911,35 @@ msgctxt "gradientpage|extended_tip|bordermtr"
 msgid "Enter the amount by which you want to adjust the area of the endpoint color on the gradient. The endpoint color is the color that is selected in the To Color box."
 msgstr "그라데이션에서 끝 색 영역을 조정할 양을 입력합니다. 끝 색은 끝 색 상자에서 선택한 색입니다."
 
+#. qCvgc
+#: cui/uiconfig/ui/gradientpage.ui:444
+msgctxt "gradientpage|extended_tip|anglemtr"
+msgid "Enter a rotation angle for the selected gradient."
+msgstr "선택한 그라데이션의 회전 각도를 입력합니다."
+
 #. fwB6f
 #: cui/uiconfig/ui/gradientpage.ui:477
 msgctxt "gradientpage|extended_tip|colortomtr"
 msgid "Enter the intensity for the color in the To Color box, where 0% corresponds to black, and 100 % to the selected color."
 msgstr "끝 색 상자의 색 강도를 입력합니다. 0%는 검정, 100 %는 선택한 색에 해당합니다."
 
+#. C6iys
+#: cui/uiconfig/ui/gradientpage.ui:499
+msgctxt "gradientpage|extended_tip|colortolb"
+msgid "Select a color for the endpoint of the gradient."
+msgstr "그라데이션의 끝점 색상을 선택합니다."
+
 #. tFEUh
 #: cui/uiconfig/ui/gradientpage.ui:512
 msgctxt "gradientpage|colortoft"
 msgid "_To Color:"
 msgstr "끝 색(_T):"
+
+#. RnucA
+#: cui/uiconfig/ui/gradientpage.ui:536
+msgctxt "gradientpage|extended_tip|colorfromlb"
+msgid "Select a color for the beginning point of the gradient."
+msgstr "그라데이션의 시작점 색상을 선택합니다."
 
 #. B9z2L
 #: cui/uiconfig/ui/gradientpage.ui:553
@@ -8744,6 +8822,18 @@ msgctxt "querychangelineenddialog|AskChangeLineEndDialog"
 msgid "Would you like to save the arrow style now?"
 msgstr "지금 화살표 스타일을 저장하시겠습니까?"
 
+#. 5qG4Z
+#: cui/uiconfig/ui/querydeletegradientdialog.ui:7
+msgctxt "querydeletegradientdialog|AskDelGradientDialog"
+msgid "Delete gradient?"
+msgstr "그라데이션 삭제"
+
+#. GNRDb
+#: cui/uiconfig/ui/querydeletegradientdialog.ui:14
+msgctxt "querydeletegradientdialog|AskDelGradientDialog"
+msgid "Do you want to delete the gradient?"
+msgstr "그라데이션를 정말로 삭제하겠습니까?"
+
 #. uCGs3
 #: cui/uiconfig/ui/querydeletelineenddialog.ui:7
 msgctxt "querydeletelineenddialog|AskDelLineEndDialog"
@@ -9698,6 +9788,60 @@ msgctxt "TipOfTheDay|Checkbox_Tooltip"
 msgid "Enable the dialog again at Tools - Options - %PRODUCTNAME - General, or Help - Show Tip of the Day"
 msgstr "도구 - 옵션 - %PRODUCTNAME - 일반 또는 도움말 - 오늘의 팁 표시에서 이 대화 상자를 다시 사용할 수 있습니다"
 
+#. mHokD
+#: cui/uiconfig/ui/transparencytabpage.ui:116
+msgctxt "transparencytabpage|RBT_TRANS_GRADIENT"
+msgid "_Gradient"
+msgstr "그라데이션(_G)"
+
+#. 6WDfQ
+#: cui/uiconfig/ui/transparencytabpage.ui:125
+msgctxt "transparencytabpage|extended_tip|RBT_TRANS_GRADIENT"
+msgid "Applies a transparency gradient to the current fill color. Select this option, and then set the gradient properties."
+msgstr "현재 채우기 색상에 투명 그라데이션를 적용합니다. 이 옵션을 선택한 다음 그라데이션 속성을 설정합니다."
+
+#. 7XQDC
+#: cui/uiconfig/ui/transparencytabpage.ui:184
+msgctxt "transparencytabpage|extended_tip|MTR_TRGR_END_VALUE"
+msgid "Enter a transparency value for the endpoint of the gradient, where 0% is fully opaque and 100% is fully transparent."
+msgstr "그라데이션 끝점의 투명도 값을 입력합니다. 0%는 완전 불투명, 100%는 완전 투명입니다."
+
+#. fq8QF
+#: cui/uiconfig/ui/transparencytabpage.ui:202
+msgctxt "transparencytabpage|extended_tip|MTR_TRGR_START_VALUE"
+msgid "Enter a transparency value for the beginning point of the gradient, where 0% is fully opaque and 100% is fully transparent."
+msgstr "그라데이션 시작점의 투명도 값을 입력합니다. 0%는 완전 불투명, 100%는 완전 투명입니다."
+
+#. 5EEBy
+#: cui/uiconfig/ui/transparencytabpage.ui:220
+msgctxt "transparencytabpage|extended_tip|MTR_TRGR_BORDER"
+msgid "Enter the amount by which you want to adjust the transparent area of the gradient. The default value is 0%."
+msgstr "그라데이션의 투명 영역을 조정할 양을 입력합니다. 기본값은 0%입니다."
+
+#. Yr5Vv
+#: cui/uiconfig/ui/transparencytabpage.ui:238
+msgctxt "transparencytabpage|extended_tip|MTR_TRGR_ANGLE"
+msgid "Enter a rotation angle for the gradient."
+msgstr "그라데이션의 회전 각도를 입력합니다."
+
+#. tJHu5
+#: cui/uiconfig/ui/transparencytabpage.ui:256
+msgctxt "transparencytabpage|extended_tip|MTR_TRGR_CENTER_Y"
+msgid "Enter the vertical offset for the gradient."
+msgstr "그라데이션의 수직 오프셋을 입력합니다."
+
+#. nascp
+#: cui/uiconfig/ui/transparencytabpage.ui:274
+msgctxt "transparencytabpage|extended_tip|MTR_TRGR_CENTER_X"
+msgid "Enter the horizontal offset for the gradient."
+msgstr "그라데이션의 수평 오프셋을 입력합니다."
+
+#. 9hAzC
+#: cui/uiconfig/ui/transparencytabpage.ui:297
+msgctxt "transparencytabpage|extended_tip|LB_TRGR_GRADIENT_TYPES"
+msgid "Select the type of transparency gradient that you want to apply."
+msgstr "적용할 투명 그라데이션 유형을 선택합니다."
+
 #. kfKen
 #: cui/uiconfig/ui/transparencytabpage.ui:326
 msgctxt "transparencytabpage|FT_TRGR_CENTER_X"
@@ -10360,7 +10504,7 @@ msgstr "채우기 효과"
 
 msgctxt "filleffectsdialog|gradient"
 msgid "Gradient"
-msgstr "그라디언트"
+msgstr "그라데이션"
 
 msgctxt "filleffectsdialog|hatch"
 msgid "Hatch"
