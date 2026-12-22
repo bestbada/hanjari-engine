@@ -28,6 +28,12 @@ msgctxt "STR_TOGGLE_CURRENT_MODULE_HELP"
 msgid "Shows only documents from the current module"
 msgstr "현재 모듈의 문서만 표시합니다"
 
+#. rZBXF
+#: framework/inc/strings.hrc:54
+msgctxt "STR_LANGSTATUS_NONE"
+msgid "None (Do not check spelling)"
+msgstr "없음 (맞춤법 검사 안 함)"
+
 #. ZGDAr
 #: framework/inc/strings.hrc:60
 msgctxt "RID_STR_PROPTITLE_EDIT"

@@ -2046,6 +2046,16 @@ msgctxt ""
 msgid "Control Focus"
 msgstr "컨트롤 포커스"
 
+#. Z5SBD
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ToggleBreakPoint\n"
+"Label\n"
+"value.text"
+msgid "Breakpoint On/Off"
+msgstr "중단점 적용/적용 안 함"
+
 #. B337Y
 #: GenericCommands.xcu
 msgctxt ""
@@ -6735,6 +6745,16 @@ msgctxt ""
 "value.text"
 msgid "Insert Soft Hyphen..."
 msgstr "조건 하이픈 삽입..."
+
+#. JgxMM
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:NoBreak\n"
+"Label\n"
+"value.text"
+msgid "No Break"
+msgstr "줄바꿈 안 함"
 
 #. YNpFG
 #: WriterCommands.xcu

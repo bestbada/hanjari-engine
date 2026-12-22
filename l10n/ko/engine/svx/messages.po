@@ -3338,6 +3338,12 @@ msgctxt "docking3deffects|extended_tip|slant"
 msgid "Enter an angle from 0 to 90 degrees for an imaginary plane on which the shadow is cast."
 msgstr "그림자가 드리워지는 가상 평면의 각도를 0에서 90도 사이로 입력합니다."
 
+#. 4yMr6
+#: svx/uiconfig/ui/docking3deffects.ui:1015
+msgctxt "docking3deffects|shadow|tooltip_text"
+msgid "3D Shadowing On/Off"
+msgstr "3D 음영 적용/적용 안 함"
+
 #. uPZTo
 #: svx/uiconfig/ui/docking3deffects.ui:1019
 msgctxt "docking3deffects|extended_tip|shadow"

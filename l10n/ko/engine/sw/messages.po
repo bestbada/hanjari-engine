@@ -22,6 +22,12 @@ msgctxt "STR_LINK_TEXT_IS_NOT_NESTED"
 msgid "Avoid using links and reference fields in the header or footer."
 msgstr "머리글이나 꼬리말에 링크와 참조 필드를 사용하지 마십시오."
 
+#. CQviA
+#: sw/inc/AccessibilityCheckStrings.hrc:26
+msgctxt "STR_AVOID_FOOTNOTES"
+msgid "Avoid footnotes."
+msgstr "각주 사용 안 함."
+
 #. CACqA
 #: sw/inc/AccessibilityCheckStrings.hrc:32
 msgctxt "STR_AVOID_SPACES_SPACE"
@@ -3029,6 +3035,12 @@ msgid ""
 msgstr ""
 "접근성 검사 상태입니다.\n"
 "발견한 문제 수: %issues%."
+
+#. G3CQN
+#: sw/inc/strings.hrc:1156
+msgctxt "STR_NO_MIRROR"
+msgid "Don't mirror"
+msgstr "대칭 안 함"
 
 #. fzG3P
 #: sw/inc/strings.hrc:1163
@@ -9297,6 +9309,12 @@ msgctxt "extended_tip|onrequest"
 msgid "Updates links only on request while loading a document."
 msgstr "문서를 불러올 때 요청하는 경우에만 링크를 업데이트합니다."
 
+#. sbk3q
+#: sw/uiconfig/swriter/ui/optgeneralpage.ui:186
+msgctxt "optgeneralpage|never"
+msgid "_Never"
+msgstr "안 함(_N)"
+
 #. zCHEF
 #: sw/uiconfig/swriter/ui/optgeneralpage.ui:195
 msgctxt "extended_tip|never"
@@ -10436,6 +10454,12 @@ msgstr "링크로"
 msgctxt "readonlymenu|backascopy"
 msgid "Copy"
 msgstr "복사"
+
+#. sv6zF
+#: sw/uiconfig/swriter/ui/readonlymenu.ui:210
+msgctxt "readonlymenu|imagesoff"
+msgid "Image Off"
+msgstr "이미지 표시 안 함"
 
 #. 4EGtk
 #: sw/uiconfig/swriter/ui/readonlymenu.ui:238
