@@ -2576,16 +2576,6 @@ msgctxt ""
 msgid "Insert Column Before"
 msgstr "앞에 열 삽입"
 
-#. 3qbMi
-#: DrawImpressCommands.xcu
-msgctxt ""
-"DrawImpressCommands.xcu\n"
-"..DrawImpressCommands.UserInterface.Popups..uno:SelectTable\n"
-"ContextLabel\n"
-"value.text"
-msgid "~Select..."
-msgstr "선택(~S)..."
-
 #. wZN3D
 #: DrawImpressCommands.xcu
 msgctxt ""
@@ -9886,46 +9876,6 @@ msgctxt ""
 msgid "Text Box and Shap~e"
 msgstr "텍스트 상자와 도형(~E)"
 
-#. NAhU2
-#: WriterCommands.xcu
-msgctxt ""
-"WriterCommands.xcu\n"
-"..WriterCommands.UserInterface.Commands..uno:InsertDateField\n"
-"Label\n"
-"value.text"
-msgid "~Date (fixed)"
-msgstr "날짜(고정)(~D)"
-
-#. EHhWL
-#: WriterCommands.xcu
-msgctxt ""
-"WriterCommands.xcu\n"
-"..WriterCommands.UserInterface.Commands..uno:InsertDateFieldVar\n"
-"Label\n"
-"value.text"
-msgid "Dat~e (variable)"
-msgstr "날짜(가변)(~E)"
-
-#. EGdwC
-#: WriterCommands.xcu
-msgctxt ""
-"WriterCommands.xcu\n"
-"..WriterCommands.UserInterface.Commands..uno:InsertTimeField\n"
-"Label\n"
-"value.text"
-msgid "~Time (fixed)"
-msgstr "시간(고정)(~T)"
-
-#. YhXY4
-#: WriterCommands.xcu
-msgctxt ""
-"WriterCommands.xcu\n"
-"..WriterCommands.UserInterface.Commands..uno:InsertTimeFieldVar\n"
-"Label\n"
-"value.text"
-msgid "Time (~variable)"
-msgstr "시간(가변)(~V)"
-
 #. HuGFu
 #: WriterCommands.xcu
 msgctxt ""
@@ -10366,16 +10316,6 @@ msgctxt ""
 msgid "Columns B~efore"
 msgstr "왼쪽에 열 삽입(~E)"
 
-#. G9zT9
-#: WriterCommands.xcu
-msgctxt ""
-"WriterCommands.xcu\n"
-"..WriterCommands.UserInterface.Commands..uno:InsertColumnsBefore\n"
-"TooltipLabel\n"
-"value.text"
-msgid "Insert columns before"
-msgstr "왼쪽에 열 삽입"
-
 #. oY3As
 #: WriterCommands.xcu
 msgctxt ""
@@ -10395,16 +10335,6 @@ msgctxt ""
 "value.text"
 msgid "Columns A~fter"
 msgstr "오른쪽에 열 삽입(~F)"
-
-#. crDFB
-#: WriterCommands.xcu
-msgctxt ""
-"WriterCommands.xcu\n"
-"..WriterCommands.UserInterface.Commands..uno:InsertColumnsAfter\n"
-"TooltipLabel\n"
-"value.text"
-msgid "Insert columns after"
-msgstr "오른쪽에 열 삽입"
 
 #. 3QC4Z
 #: WriterCommands.xcu
