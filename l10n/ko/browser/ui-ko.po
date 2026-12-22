@@ -500,7 +500,7 @@ msgstr "눈금자 보기"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:853
 msgid "Show Formatting Marks"
-msgstr "서식 기호 표시"
+msgstr "편집 기호 표시"
 
 #: admin/src/integrator/AdminIntegratorSettings.ts:854 src/control/Control.NotebookbarWriter.js:2479 src/control/Control.NotebookbarWriter.js:2495 src/control/jsdialog/Widget.HTMLContent.ts:52
 msgid "Show Comments"
@@ -4707,7 +4707,7 @@ msgstr "공유..."
 
 #: src/control/Control.Menubar.ts:161 src/control/Control.Menubar.ts:509 src/control/Control.Menubar.ts:731 src/control/Control.Menubar.ts:903 src/control/Control.Menubar.ts:1231 src/control/Control.Menubar.ts:1287 src/control/Control.Menubar.ts:1346 src/control/Control.Menubar.ts:1396
 msgid "See Revision History"
-msgstr "개정 내역 보기"
+msgstr "버전 기록 보기"
 
 #: src/control/Control.Menubar.ts:162 src/control/Control.Menubar.ts:510 src/control/Control.Menubar.ts:732 src/control/Control.Menubar.ts:904 src/control/Control.Menubar.ts:1235 src/control/Control.Menubar.ts:1291 src/control/Control.Menubar.ts:1348 src/control/Control.Menubar.ts:1402
 msgid "Download as"
@@ -5531,11 +5531,11 @@ msgstr "클립보드"
 
 #: src/control/Control.NotebookbarCalc.js:507 src/control/Control.NotebookbarDraw.js:693 src/control/Control.NotebookbarImpress.js:990 src/control/Control.NotebookbarWriter.js:744 src/control/Control.TopToolbar.js:202
 msgid "Clone Formatting (double click to keep active)"
-msgstr "서식 복제(두 번 클릭하면 계속 유지)"
+msgstr "서식 복사(두 번 클릭하면 계속 유지)"
 
 #: src/control/Control.NotebookbarCalc.js:508
 msgid "Clone Formatting is active (press Enter on a cell to apply, click again or press Esc to exit)"
-msgstr "서식 복제가 켜져 있습니다(적용하려면 셀에서 Enter를 누르고, 끝내려면 다시 클릭하거나 Esc를 누르십시오)"
+msgstr "서식 복사가 켜져 있습니다(적용하려면 셀에서 Enter를 누르고, 끝내려면 다시 클릭하거나 Esc를 누르십시오)"
 
 #: src/control/Control.NotebookbarCalc.js:544 src/control/Control.NotebookbarDraw.js:730 src/control/Control.NotebookbarWriter.js:782
 msgid "Font"
@@ -5823,7 +5823,7 @@ msgstr "눈금자"
 
 #: src/control/Control.NotebookbarDraw.js:694 src/control/Control.NotebookbarImpress.js:991 src/control/Control.NotebookbarWriter.js:745 src/control/Control.TopToolbar.js:202
 msgid "Clone Formatting is active (click again or press Esc to exit)"
-msgstr "서식 복제가 켜져 있습니다(끝내려면 다시 클릭하거나 Esc를 누르십시오)"
+msgstr "서식 복사가 켜져 있습니다(끝내려면 다시 클릭하거나 Esc를 누르십시오)"
 
 #: src/control/Control.NotebookbarDraw.js:958 src/control/Control.NotebookbarImpress.js:1222 src/control/Control.NotebookbarWriter.js:927
 msgid "Paragraph"

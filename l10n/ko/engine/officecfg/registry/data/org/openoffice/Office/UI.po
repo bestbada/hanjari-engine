@@ -5984,7 +5984,7 @@ msgctxt ""
 "ContextLabel\n"
 "value.text"
 msgid "Clone Formatting"
-msgstr "서식 복제"
+msgstr "서식 복사"
 
 #. 7uXaL
 #: GenericCommands.xcu
@@ -5994,7 +5994,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Clone Formatting (double click for multi-selection)"
-msgstr "서식 복제 (다중 선택은 두 번 클릭)"
+msgstr "서식 복사 (다중 선택은 두 번 클릭)"
 
 #. Z5gHF
 #: GenericCommands.xcu
@@ -11124,7 +11124,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Formatting Marks"
-msgstr "서식 기호"
+msgstr "편집 기호"
 
 #. FFNXc
 #: WriterCommands.xcu
@@ -11134,7 +11134,7 @@ msgctxt ""
 "ContextLabel\n"
 "value.text"
 msgid "For~matting Marks"
-msgstr "서식 기호(~M)"
+msgstr "편집 기호(~M)"
 
 #. 9EFfF
 #: WriterCommands.xcu
@@ -11144,7 +11144,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Toggle Formatting Marks"
-msgstr "서식 기호 표시/숨기기"
+msgstr "편집 기호 표시/숨기기"
 
 #. bgx2K
 #: WriterCommands.xcu
@@ -11244,7 +11244,7 @@ msgctxt ""
 "ContextLabel\n"
 "value.text"
 msgid "Clone Formatting"
-msgstr "서식 복제"
+msgstr "서식 복사"
 
 #. 59EAt
 #: WriterCommands.xcu
@@ -11254,7 +11254,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Clone Formatting (double click and Ctrl or Cmd to alter behavior)"
-msgstr "서식 복제(두 번 클릭 및 Ctrl 또는 Cmd로 동작 변경)"
+msgstr "서식 복사(두 번 클릭 및 Ctrl 또는 Cmd로 동작 변경)"
 
 #. VToen
 #: WriterCommands.xcu
@@ -15017,3 +15017,13 @@ msgctxt ""
 "value.text"
 msgid "Merge Documen~t..."
 msgstr "변경 내용 합치기(~T)..."
+
+#. VBAL4
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Popups..uno:FormattingMarkMenu\n"
+"Label\n"
+"value.text"
+msgid "Formatting Mark"
+msgstr "편집 기호"
