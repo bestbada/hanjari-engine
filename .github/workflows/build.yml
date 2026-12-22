@@ -110,6 +110,8 @@ jobs:
           8eb1c1019fe7fe6d0b6e7d7bbbba1d9cbdd969d8c5f26455708f6cfb8a77284c  NanumMyeongjo-OFL.txt
           6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2  NotoSansKR-OFL.txt
           SUM
+          # 원문에 저작권 줄이 없어 글꼴 파일 안의 표시를 옮겨 적는다(OFL 2항)
+          sed -i '1i © 2014-2021 Adobe (http://www.adobe.com/).\n' NotoSansKR-OFL.txt
       - name: 앱 빌드
         if: steps.engine.outputs.done == 'true'
         run: |
