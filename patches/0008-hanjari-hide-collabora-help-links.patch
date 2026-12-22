@@ -1,0 +1,133 @@
+diff --git a/browser/src/control/Control.Menubar.ts b/browser/src/control/Control.Menubar.ts
+index f57db7f..bc473ad 100644
+--- a/browser/src/control/Control.Menubar.ts
++++ b/browser/src/control/Control.Menubar.ts
+@@ -482,12 +482,9 @@ class Menubar extends window.L.Control {
+ 			{name: _('Extensions'), id: 'extensions-menu', type: 'menu', menu: []},
+ 			{name: _UNO('.uno:HelpMenu', 'text'), id: 'help', type: 'menu', accessibility: {combination: 'MY'}, menu: [
+ 				{name: _('User Manual'), id: 'online-help', type: 'action', iosapp: false},
+-				{name: _('Show Tour'), id: 'onboardingtour', type: 'action'},
+ 				{type: 'separator', iosapp: false},
+ 				{name: _('Keyboard Shortcuts'), id: 'keyboard-shortcuts', type: 'action', iosapp: false},
+ 				{type: 'separator'},
+-				{name: _('Forum'), id: 'forum', type: 'action'},
+-				{name: _('Report an Issue'), id: 'report-an-issue', type: 'action', iosapp: false},
+ 				{name: _('Latest Updates'), id: 'latestupdates', type: 'action', iosapp: false},
+ 				{name: _('Send Feedback'), id: 'feedback', type: 'action', mobileapp: false},
+ 				{type: 'separator'},
+@@ -703,12 +700,9 @@ class Menubar extends window.L.Control {
+ 			{name: _('Extensions'), id: 'extensions-menu', type: 'menu', menu: []},
+ 			{name: _UNO('.uno:HelpMenu', 'presentation'), id: 'help', type: 'menu', accessibility: {combination: 'MY'}, menu: [
+ 				{name: _('User Manual'), id: 'online-help', type: 'action', iosapp: false},
+-				{name: _('Show Tour'), id: 'onboardingtour', type: 'action'},
+ 				{type: 'separator', iosapp: false},
+ 				{name: _('Keyboard Shortcuts'), id: 'keyboard-shortcuts', type: 'action', iosapp: false},
+ 				{type: 'separator'},
+-				{name: _('Forum'), id: 'forum', type: 'action'},
+-				{name: _('Report an Issue'), id: 'report-an-issue', type: 'action', iosapp: false},
+ 				{name: _('Latest Updates'), id: 'latestupdates', type: 'action', iosapp: false},
+ 				{name: _('Send Feedback'), id: 'feedback', type: 'action', mobileapp: false},
+ 				{type: 'separator'},
+@@ -877,12 +871,9 @@ class Menubar extends window.L.Control {
+ 			{name: _('Extensions'), id: 'extensions-menu', type: 'menu', menu: []},
+ 			{name: _UNO('.uno:HelpMenu', 'presentation'), id: 'help', type: 'menu', accessibility: {combination: 'MY'}, menu: [
+ 				{name: _('User Manual'), id: 'online-help', type: 'action', iosapp: false},
+-				{name: _('Show Tour'), id: 'onboardingtour', type: 'action'},
+ 				{type: 'separator', iosapp: false},
+ 				{name: _('Keyboard Shortcuts'), id: 'keyboard-shortcuts', type: 'action', iosapp: false},
+ 				{type: 'separator'},
+-				{name: _('Forum'), id: 'forum', type: 'action'},
+-				{name: _('Report an Issue'), id: 'report-an-issue', type: 'action', iosapp: false},
+ 				{name: _('Latest Updates'), id: 'latestupdates', type: 'action', iosapp: false},
+ 				{name: _('Send Feedback'), id: 'feedback', type: 'action', mobileapp: false},
+ 				{type: 'separator'},
+@@ -1204,12 +1195,9 @@ class Menubar extends window.L.Control {
+ 			{name: _('Extensions'), id: 'extensions-menu', type: 'menu', menu: []},
+ 			{name: _UNO('.uno:HelpMenu', 'spreadsheet'), id: 'help', type: 'menu', accessibility: {combination: 'MY'}, menu: [
+ 				{name: _('User Manual'), id: 'online-help', type: 'action', iosapp: false},
+-				{name: _('Show Tour'), id: 'onboardingtour', type: 'action'},
+ 				{type: 'separator', iosapp: false},
+ 				{name: _('Keyboard Shortcuts'), id: 'keyboard-shortcuts', type: 'action', iosapp: false},
+ 				{type: 'separator'},
+-				{name: _('Forum'), id: 'forum', type: 'action'},
+-				{name: _('Report an Issue'), id: 'report-an-issue', type: 'action', iosapp: false},
+ 				{name: _('Latest Updates'), id: 'latestupdates', type: 'action', iosapp: false},
+ 				{name: _('Send Feedback'), id: 'feedback', type: 'action', mobileapp: false},
+ 				{type: 'separator'},
+diff --git a/browser/src/control/Control.NotebookbarWriter.js b/browser/src/control/Control.NotebookbarWriter.js
+index 6760a31..e15353a 100644
+--- a/browser/src/control/Control.NotebookbarWriter.js
++++ b/browser/src/control/Control.NotebookbarWriter.js
+@@ -509,6 +509,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
+ 	},
+ 
+ 	getHelpTab: function() {
++		// 한자리: 둘러보기·포럼·문제 신고(Collabora 쪽 창구)는 뺀다
+ 		let hasLatestUpdates = window.enableWelcomeMessage || window.detect(window.features.welcomeSlideshow);
+ 		var hasFeedback = this.map.feedback;
+ 		var hasAccessibilitySupport = window.enableAccessibility &&
+@@ -521,19 +522,6 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
+ 		var hasServerAudit = this.getHiddenItems() ? !this.getHiddenItems().includes('server-audit') : true;
+ 
+ 		var content = [
+-				{
+-					'type': 'toolbox',
+-					'children': [
+-						{
+-							'id': 'onboardingtour',
+-							'type': 'bigcustomtoolitem',
+-							'text': _('Show Tour'),
+-							'icon': 'lc_onboardingtour.svg',
+-							'command': 'onboardingtour',
+-							'accessibility': { focusBack: false, combination: 'ST', de: null }
+-						}
+-					]
+-				},
+ 				{
+ 					'type': 'toolbox',
+ 					'children': [
+@@ -559,31 +547,6 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
+ 						}
+ 					]
+ 				},
+-				{ type: 'separator', id: 'help-forum-break', orientation: 'vertical' },
+-				{
+-					'type': 'toolbox',
+-					'children': [
+-						{
+-							'id': 'forum',
+-							'type': 'bigtoolitem',
+-							'text': _('Forum'),
+-							'command': '.uno:ForumHelp',
+-							'accessibility': { focusBack: true, combination: 'C', de: null }
+-						}
+-					]
+-				},
+-				{
+-					'type': 'toolbox',
+-					'children': [
+-						{
+-							'id': 'report-an-issue',
+-							'type': 'bigtoolitem',
+-							'text': _('Report an Issue'),
+-							'command': '.uno:ReportIssue',
+-							'accessibility': { focusBack: true, combination: 'K', de: null }
+-						},
+-					]
+-				},
+ 				hasLatestUpdates ?
+ 					{
+ 						'type': 'toolbox',
+diff --git a/browser/src/initialization/initializerBase.ts b/browser/src/initialization/initializerBase.ts
+index 516563b..374ff69 100644
+--- a/browser/src/initialization/initializerBase.ts
++++ b/browser/src/initialization/initializerBase.ts
+@@ -163,7 +163,7 @@ class InitializerBase {
+ 		window.coolwsdVersion = '';
+ 		window.enableWelcomeMessage = false;
+ 		window.autoShowWelcome = false;
+-		window.enableOnboardingTour = true;
++		window.enableOnboardingTour = false; // 한자리: 둘러보기 창을 저절로 띄우지 않는다
+ 		window.autoShowFeedback = true;
+ 		window.allowUpdateNotification = false;
+ 		window.useIntegrationTheme = false;
