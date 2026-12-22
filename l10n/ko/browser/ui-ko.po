@@ -4671,7 +4671,7 @@ msgstr "표 삽입"
 
 #: src/control/Control.LanguageDialog.js:64 src/control/Control.Menubar.ts:458 src/control/Control.Menubar.ts:460 src/control/Control.Menubar.ts:462 src/control/Control.Menubar.ts:695 src/control/Control.Menubar.ts:873 src/control/Control.Menubar.ts:1197 src/control/Control.StatusBar.js:867
 msgid "None (Do not check spelling)"
-msgstr "없음 (맞춤법 검사 안함)"
+msgstr "없음 (맞춤법 검사 안 함)"
 
 #: src/control/Control.LanguageDialog.js:82
 msgid "Select language"
@@ -7135,7 +7135,7 @@ msgstr "모든 텍스트 언어 설정"
 
 #: src/control/Control.StatusBar.js:886
 msgid "Set Language for Paragraph"
-msgstr "모든 문단 언어 설정"
+msgstr "단락 언어 설정"
 
 #: src/control/Control.StatusBar.js:887
 msgid "Set Language for Selection"

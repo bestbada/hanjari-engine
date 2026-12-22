@@ -369,6 +369,12 @@ msgctxt "designhelpbox|textview-tooltip"
 msgid "Field Properties Help"
 msgstr "필드 속성 도움말"
 
+#. wLXis
+#: dbaccess/uiconfig/ui/finalpagewizard.ui:75
+msgctxt "finalpagewizard|noregister"
+msgid "N_o, do not register the database"
+msgstr "아니오, 데이터베이스 등록 안 함(_O)"
+
 #. AxE5z
 #: dbaccess/uiconfig/ui/generalpagewizard.ui:77
 msgctxt "generalpagewizard|extended_tip|createDatabase"

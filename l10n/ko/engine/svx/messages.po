@@ -3100,6 +3100,12 @@ msgctxt "classificationdialog|extended_tip|intelectualPropertyPartAddButton"
 msgid "Click to add the part text to the intellectual property classification content."
 msgstr "클릭하면 부분 텍스트를 지식 재산권 분류 내용에 추가합니다."
 
+#. Dmqbu
+#: svx/uiconfig/ui/compressgraphicdialog.ui:50
+msgctxt "compressgraphicdialog|CompressGraphicDialog"
+msgid "Compress Image"
+msgstr "이미지 압축"
+
 #. DNcAG
 #: svx/uiconfig/ui/compressgraphicdialog.ui:317
 msgctxt "compressgraphicdialog|checkbox-change-resolution"
@@ -3337,6 +3343,12 @@ msgstr "사용할 음영 처리 방법을 선택합니다. 플랫 음영은 개�
 msgctxt "docking3deffects|extended_tip|slant"
 msgid "Enter an angle from 0 to 90 degrees for an imaginary plane on which the shadow is cast."
 msgstr "그림자가 드리워지는 가상 평면의 각도를 0에서 90도 사이로 입력합니다."
+
+#. 4yMr6
+#: svx/uiconfig/ui/docking3deffects.ui:1015
+msgctxt "docking3deffects|shadow|tooltip_text"
+msgid "3D Shadowing On/Off"
+msgstr "3D 음영 적용/적용 안 함"
 
 #. uPZTo
 #: svx/uiconfig/ui/docking3deffects.ui:1019

@@ -169,6 +169,12 @@ msgctxt "logindialog|remember"
 msgid "_Remember credentials"
 msgstr "자격 증명 기억(_R)"
 
+#. svTn6
+#: uui/uiconfig/ui/macrowarnmedium.ui:27
+msgctxt "macrowarnmedium|cancel"
+msgid "_Disable Macros"
+msgstr "매크로 사용 안 함(_D)"
+
 #. ZYQ7j
 #: uui/uiconfig/ui/macrowarnmedium.ui:128
 msgctxt "macrowarnmedium|viewSignsButton"

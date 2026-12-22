@@ -28,6 +28,12 @@ msgctxt "STR_STATUS_OBJECT_MARKED"
 msgid "Selection: %OBJECTNAME"
 msgstr "선택: %OBJECTNAME"
 
+#. Y7hDD
+#: chart2/inc/strings.hrc:93
+msgctxt "STR_ACTION_TOGGLE_LEGEND"
+msgid "Legend on/off"
+msgstr "범례 적용/적용 안 함"
+
 #. KSB4c
 #: chart2/inc/strings.hrc:128
 msgctxt "STR_DATA_TABLE"

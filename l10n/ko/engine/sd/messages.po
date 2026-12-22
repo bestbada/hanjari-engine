@@ -52,6 +52,12 @@ msgctxt "RID_PAGEFORMATPANEL_MARGINS_CM"
 msgid "Wide"
 msgstr "넓게"
 
+#. 5GmYw
+#: sd/inc/strings.hrc:28
+msgctxt "STR_MODIFYLAYER"
+msgid "Modify Layer"
+msgstr "레이어 수정"
+
 #. LD2DE
 #: sd/inc/strings.hrc:45
 msgctxt "STR_AUTOLAYOUT_TITLE"

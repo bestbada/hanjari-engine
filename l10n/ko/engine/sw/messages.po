@@ -22,6 +22,12 @@ msgctxt "STR_LINK_TEXT_IS_NOT_NESTED"
 msgid "Avoid using links and reference fields in the header or footer."
 msgstr "머리글이나 꼬리말에 링크와 참조 필드를 사용하지 마십시오."
 
+#. CQviA
+#: sw/inc/AccessibilityCheckStrings.hrc:26
+msgctxt "STR_AVOID_FOOTNOTES"
+msgid "Avoid footnotes."
+msgstr "각주 사용 안 함."
+
 #. CACqA
 #: sw/inc/AccessibilityCheckStrings.hrc:32
 msgctxt "STR_AVOID_SPACES_SPACE"
@@ -3030,6 +3036,12 @@ msgstr ""
 "접근성 검사 상태입니다.\n"
 "발견한 문제 수: %issues%."
 
+#. G3CQN
+#: sw/inc/strings.hrc:1156
+msgctxt "STR_NO_MIRROR"
+msgid "Don't mirror"
+msgstr "대칭 안 함"
+
 #. fzG3P
 #: sw/inc/strings.hrc:1163
 msgctxt "STR_FOOTER"
@@ -5314,6 +5326,12 @@ msgstr "구역을 숨기기 위해 충족해야 하는 조건을 입력합니다
 msgctxt "editsectiondialog|extended_tip|EditSectionDialog"
 msgid "Sets the properties of the section."
 msgstr "구역의 속성을 설정합니다."
+
+#. FKtHY
+#: sw/uiconfig/swriter/ui/endnotepage.ui:129
+msgctxt "endnotepage|label25"
+msgid "After"
+msgstr "뒤"
 
 #. zHbGd
 #: sw/uiconfig/swriter/ui/endnotepage.ui:210
@@ -8681,6 +8699,12 @@ msgctxt "notebookbar_groups|bookmark"
 msgid "Bookmark"
 msgstr "즐겨찾기"
 
+#. H7zCN
+#: sw/uiconfig/swriter/ui/notebookbar_groups.ui:2298
+msgctxt "notebookbar_groups|wrapright"
+msgid "After"
+msgstr "뒤"
+
 #. 62pRF
 #: sw/uiconfig/swriter/ui/numberingnamedialog.ui:138
 msgctxt "numberingnamedialog|extended_tip|form"
@@ -9296,6 +9320,12 @@ msgstr "문서를 불러올 때 항상 링크를 업데이트합니다. 단, 문
 msgctxt "extended_tip|onrequest"
 msgid "Updates links only on request while loading a document."
 msgstr "문서를 불러올 때 요청하는 경우에만 링크를 업데이트합니다."
+
+#. sbk3q
+#: sw/uiconfig/swriter/ui/optgeneralpage.ui:186
+msgctxt "optgeneralpage|never"
+msgid "_Never"
+msgstr "안 함(_N)"
 
 #. zCHEF
 #: sw/uiconfig/swriter/ui/optgeneralpage.ui:195
@@ -10437,6 +10467,12 @@ msgctxt "readonlymenu|backascopy"
 msgid "Copy"
 msgstr "복사"
 
+#. sv6zF
+#: sw/uiconfig/swriter/ui/readonlymenu.ui:210
+msgctxt "readonlymenu|imagesoff"
+msgid "Image Off"
+msgstr "이미지 표시 안 함"
+
 #. 4EGtk
 #: sw/uiconfig/swriter/ui/readonlymenu.ui:238
 msgctxt "readonlymenu|copyfield"
@@ -10934,6 +10970,12 @@ msgstr "선택한 수정 내용을 자동 고침 바꾸기 표에 잘못된 단�
 msgctxt "spellmenu|correctmenu"
 msgid "Always AutoCorrect _to"
 msgstr "항상 다음으로 자동 고침(_T)"
+
+#. Ys6Ab
+#: sw/uiconfig/swriter/ui/spellmenu.ui:118
+msgctxt "spellmenu|accept"
+msgid "Accept Change"
+msgstr "변경 사항 수락"
 
 #. ajD2B
 #: sw/uiconfig/swriter/ui/splittable.ui:101

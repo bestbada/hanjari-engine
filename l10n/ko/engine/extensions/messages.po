@@ -16,6 +16,12 @@ msgstr ""
 "X-Generator: LibreOffice\n"
 "X-POOTLE-MTIME: 1552632628.000000\n"
 
+#. LZ36B
+#: extensions/inc/stringarrays.hrc:236
+msgctxt "RID_RSC_ENUM_WHEEL_BEHAVIOR"
+msgid "Never"
+msgstr "절대 안 함"
+
 #. PZk54
 #: extensions/inc/strings.hrc:248
 msgctxt "RID_STR_SELECTIONMODEL"

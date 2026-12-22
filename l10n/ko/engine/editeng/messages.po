@@ -52,6 +52,18 @@ msgctxt "RID_SVXITEMS_NOHYPHENATION_TRUE"
 msgid "No hyphenation"
 msgstr "하이픈 넣기 없음"
 
+#. DkRjW
+#: include/editeng/editrids.hrc:194
+msgctxt "RID_SVXITEMS_PRINT_FALSE"
+msgid "Don't print"
+msgstr "인쇄 안 함"
+
+#. h5Vf5
+#: include/editeng/editrids.hrc:200
+msgctxt "RID_SVXITEMS_FMTSPLIT_FALSE"
+msgid "Don't split paragraph"
+msgstr "단락 분리 안 함"
+
 #. 9M5FB
 #: include/editeng/editrids.hrc:211
 msgctxt "RID_SVXITEMS_HYPHEN_KEEP_TRUE"
@@ -171,6 +183,12 @@ msgstr "단과 페이지를 넘는 하이픈 넣기 방지"
 msgctxt "RID_SVXITEMS_HYPHEN_KEEP_ALWAYS"
 msgid "Avoid hyphenation across last full paragraph line, column and page"
 msgstr "단락의 마지막 꽉 찬 줄, 단, 페이지를 넘는 하이픈 넣기 방지"
+
+#. AJF69
+#: include/editeng/editrids.hrc:279
+msgctxt "RID_SVXITEMS_FORBIDDEN_RULE_ON"
+msgid "Don't apply list of forbidden characters to beginning and end of lines"
+msgstr "줄 시작이나 끝에 금지 문자 목록 적용 안 함"
 
 #. XDWmB
 #: include/editeng/editrids.hrc:304
