@@ -152,19 +152,19 @@ msgstr "외부 링크를 편집할 수 없습니다. 보안 설정에서 활성 
 #: include/svtools/strings.hrc:272
 msgctxt "STR_WARNING_JAVANOTFOUND"
 msgid "%PRODUCTNAME requires a Java runtime environment (JRE) to perform this task. Please install a JRE and restart %PRODUCTNAME. %FAQLINK"
-msgstr "%PRODUCTNAME에서 이 작업을 수행하려면 Java 런타임 환경(JRE)이 필요합니다. JRE를 설치하고 %PRODUCTNAME을(를) 다시 시작하십시오. %FAQLINK"
+msgstr "%PRODUCTNAME에서 이 작업을 수행하려면 Java 런타임 환경(JRE)이 필요합니다. JRE를 설치하고 %PRODUCTNAME를 다시 시작하십시오. %FAQLINK"
 
 #. SBgjA
 #: include/svtools/strings.hrc:273
 msgctxt "STR_WARNING_JAVANOTFOUND_WIN"
 msgid "%PRODUCTNAME requires a %BITNESS-bit Java runtime environment (JRE) to perform this task. Please install a JRE and restart %PRODUCTNAME. %FAQLINK"
-msgstr "%PRODUCTNAME에서 이 작업을 수행하려면 %BITNESS비트 Java 런타임 환경(JRE)이 필요합니다. JRE를 설치하고 %PRODUCTNAME을(를) 다시 시작하십시오. %FAQLINK"
+msgstr "%PRODUCTNAME에서 이 작업을 수행하려면 %BITNESS비트 Java 런타임 환경(JRE)이 필요합니다. JRE를 설치하고 %PRODUCTNAME를 다시 시작하십시오. %FAQLINK"
 
 #. FY49S
 #: include/svtools/strings.hrc:274
 msgctxt "STR_WARNING_JAVANOTFOUND_MAC"
 msgid "%PRODUCTNAME requires Oracle's Java Development Kit (JDK) on macOS 10.10 or greater to perform this task. Please install them and restart %PRODUCTNAME. %FAQLINK"
-msgstr "%PRODUCTNAME에서 이 작업을 수행하려면 macOS 10.10 이상의 Oracle Java Development Kit(JDK)가 필요합니다. 설치한 후 %PRODUCTNAME을(를) 다시 시작하십시오. %FAQLINK"
+msgstr "%PRODUCTNAME에서 이 작업을 수행하려면 macOS 10.10 이상의 Oracle Java Development Kit(JDK)가 필요합니다. 설치한 후 %PRODUCTNAME를 다시 시작하십시오. %FAQLINK"
 
 #. gQRop
 #: include/svtools/strings.hrc:283
@@ -650,31 +650,31 @@ msgstr "나중에 다시 시작(_L)"
 #: svtools/uiconfig/ui/restartdialog.ui:162
 msgctxt "restartdialog|reason_language_change"
 msgid "For the updated UI language setting to take effect, %PRODUCTNAME must be restarted."
-msgstr "변경한 UI 언어 설정을 적용하려면 %PRODUCTNAME을(를) 다시 시작해야 합니다."
+msgstr "변경한 UI 언어 설정을 적용하려면 %PRODUCTNAME를 다시 시작해야 합니다."
 
 #. Y9MQ8
 #: svtools/uiconfig/ui/restartdialog.ui:207
 msgctxt "restartdialog|reason_theme_reload"
 msgid "To apply theme changes, %PRODUCTNAME must be restarted."
-msgstr "테마 변경 사항을 적용하려면 %PRODUCTNAME을(를) 다시 시작해야 합니다."
+msgstr "테마 변경 사항을 적용하려면 %PRODUCTNAME를 다시 시작해야 합니다."
 
 #. CdJen
 #: svtools/uiconfig/ui/restartdialog.ui:222
 msgctxt "restartdialog|reason_extension_install"
 msgid "To apply changes, %PRODUCTNAME must be restarted."
-msgstr "변경 사항을 적용하려면 %PRODUCTNAME을(를) 다시 시작해야 합니다."
+msgstr "변경 사항을 적용하려면 %PRODUCTNAME를 다시 시작해야 합니다."
 
 #. a3GKZ
 #: svtools/uiconfig/ui/restartdialog.ui:237
 msgctxt "restartdialog|reason_calculation"
 msgid "For the Calculation settings changes to take effect, %PRODUCTNAME must be restarted."
-msgstr "변경한 계산 설정을 적용하려면 %PRODUCTNAME을(를) 다시 시작해야 합니다."
+msgstr "변경한 계산 설정을 적용하려면 %PRODUCTNAME를 다시 시작해야 합니다."
 
 #. fpc8k
 #: svtools/uiconfig/ui/restartdialog.ui:266
 msgctxt "restartdialog|reason_skia"
 msgid "For the Skia changes to take effect, %PRODUCTNAME must be restarted."
-msgstr "Skia 변경 사항을 적용하려면 %PRODUCTNAME을(를) 다시 시작해야 합니다."
+msgstr "Skia 변경 사항을 적용하려면 %PRODUCTNAME를 다시 시작해야 합니다."
 
 #. v9FjK
 #: svtools/uiconfig/ui/thineditcontrol.ui:72

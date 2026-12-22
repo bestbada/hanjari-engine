@@ -428,6 +428,12 @@ msgctxt "RID_STR_OB_TYPE_ITEM"
 msgid "Item"
 msgstr "항목"
 
+#. FnkAZ
+#: basctl/inc/strings.hrc:173
+msgctxt "RID_STR_BRWTITLE_NO_PROPERTIES"
+msgid "No Control marked"
+msgstr "컨트롤이 표시되지 않음"
+
 #. G6SqW
 #: basctl/inc/strings.hrc:179
 msgctxt "RID_STR_PACKAGE_BUNDLE"

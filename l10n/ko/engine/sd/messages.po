@@ -260,6 +260,12 @@ msgctxt "STR_NAVIGATOR_CUSTOMSHAPE"
 msgid "Custom Shape"
 msgstr "사용자 정의 도형"
 
+#. nU2g2
+#: sd/inc/strings.hrc:266
+msgctxt "STR_LAYER_CONTROLS"
+msgid "Controls"
+msgstr "컨트롤"
+
 #. MhEh8
 #: sd/inc/strings.hrc:279
 msgctxt "STR_PRESOBJ_MPTITLE_MOBILE"
@@ -1275,6 +1281,24 @@ msgctxt "customanimationspanel|STR_CUSTOMANIMATION_LIST_HELPTEXT"
 msgid "First select the slide element and then click 'Add' to add an animation effect."
 msgstr "먼저 슬라이드 요소를 선택한 다음 '추가'를 클릭하여 애니메이션 효과를 추가합니다."
 
+#. CskWF
+#: sd/uiconfig/simpress/ui/customanimationspanel.ui:243
+msgctxt "customanimationspanel|extended_tip|add_effect"
+msgid "Adds another animation effect for the selected object on the slide."
+msgstr "슬라이드의 선택한 개체에 다른 애니메이션 효과를 추가합니다."
+
+#. wCc89
+#: sd/uiconfig/simpress/ui/customanimationspanel.ui:328
+msgctxt "customanimationspanel|categorylabel"
+msgid "Category:"
+msgstr "범주:"
+
+#. DhPiJ
+#: sd/uiconfig/simpress/ui/customanimationspanel.ui:463
+msgctxt "customanimationspanel|start_effect_list"
+msgid "On click"
+msgstr "클릭 시"
+
 #. J2bC5
 #: sd/uiconfig/simpress/ui/customanimationspanel.ui:587
 msgctxt "customanimationspanel|auto_preview"
@@ -1285,13 +1309,19 @@ msgstr "자동 미리 보기"
 #: sd/uiconfig/simpress/ui/customanimationspanel.ui:611
 msgctxt "customanimationspanel|play|tooltip_text"
 msgid "Preview Effect"
-msgstr "미리 보기 효과"
+msgstr "효과 미리 보기"
 
 #. sUTTG
 #: sd/uiconfig/simpress/ui/customanimationspanel.ui:618
 msgctxt "customanimationspanel|extended_tip|play"
 msgid "Plays the selected animation effect in the preview."
 msgstr "선택한 애니메이션 효과를 미리 보기에서 재생합니다."
+
+#. jYfdE
+#: sd/uiconfig/simpress/ui/customanimationtimingtab.ui:103
+msgctxt "customanimationtimingtab|start_list"
+msgid "On click"
+msgstr "클릭 시"
 
 #. jkPKA
 #: sd/uiconfig/simpress/ui/customanimationtimingtab.ui:179
@@ -1335,6 +1365,12 @@ msgctxt "headerfooterdialog|HeaderFooterDialog"
 msgid "Header and Footer"
 msgstr "머리글 및 꼬리말"
 
+#. 4dtgk
+#: sd/uiconfig/simpress/ui/headerfooterdialog.ui:192
+msgctxt "headerfooterdialog|notes"
+msgid "Notes and Handouts"
+msgstr "슬라이드 노트 및 인쇄물"
+
 #. htD4f
 #: sd/uiconfig/simpress/ui/headerfootertab.ui:315
 msgctxt "headerfootertab|footer_cb"
@@ -1346,6 +1382,12 @@ msgstr "꼬리말(_F)"
 msgctxt "headerfootertab|extended_tip|footer_cb"
 msgid "Adds the text that you enter in the Footer text box to the bottom of the slide."
 msgstr "꼬리말 텍스트 상자에 입력한 텍스트를 슬라이드 맨 아래에 추가합니다."
+
+#. oA3mG
+#: sd/uiconfig/simpress/ui/headerfootertab.ui:343
+msgctxt "headerfootertab|footer_label"
+msgid "F_ooter text:"
+msgstr "꼬리말 텍스트(_O):"
 
 #. 2uCnf
 #: sd/uiconfig/simpress/ui/impressprinteroptions.ui:47
@@ -1557,6 +1599,12 @@ msgctxt "navigatorpanel|STR_OBJECTS_TREE"
 msgid "Page Tree"
 msgstr "페이지 트리"
 
+#. LKqE8
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:141
+msgctxt "navigatorpanel|first|tooltip_text"
+msgid "First Slide"
+msgstr "첫 번째 슬라이드"
+
 #. Lqedn
 #: sd/uiconfig/simpress/ui/navigatorpanel.ui:145
 msgctxt "navigatorpanel|extended_tip|first"
@@ -1580,6 +1628,18 @@ msgstr "한 페이지 앞으로 이동합니다."
 msgctxt "navigatorpanel|extended_tip|last"
 msgid "Jumps to the last page."
 msgstr "마지막 페이지로 이동합니다."
+
+#. EUeae
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:237
+msgctxt "navigatorpanel|extended_tip|shapes"
+msgid "In the submenu you can choose to display a list of all shapes or only the named shapes. Use drag-and-drop in the list to reorder the shapes. When you set the focus to a slide and press the Tab key, the next shape in the defined order is selected."
+msgstr "하위 메뉴에서 모든 도형 목록을 표시할지 이름 있는 도형만 표시할지 선택할 수 있습니다. 목록에서 끌어서 놓아 도형의 순서를 바꿀 수 있습니다. 슬라이드에 포커스를 두고 Tab 키를 누르면 정해진 순서의 다음 도형이 선택됩니다."
+
+#. DzQZC
+#: sd/uiconfig/simpress/ui/navigatorpanel.ui:260
+msgctxt "navigatorpanel|extended_tip|NavigatorPanel"
+msgid "Opens the Navigator, where you can quickly jump to other slides or move between open files."
+msgstr "빠르게 다른 슬라이드로 이동하거나 열려 있는 파일 간에 이동할 수 있는 탐색기를 엽니다."
 
 #. pzb3K
 #: sd/uiconfig/simpress/ui/navigatorpanel.ui:271
@@ -2577,6 +2637,12 @@ msgctxt "slidedesigndialog|extended_tip|SlideDesignDialog"
 msgid "Displays the Available Master Slides dialog, where you can select a layout scheme for the current slide. Any objects in the slide design are inserted behind objects in the current slide."
 msgstr "'사용 가능한 슬라이드 마스터' 대화 상자를 표시합니다. 여기에서 현재 슬라이드의 레이아웃 구성을 선택할 수 있습니다. 슬라이드 디자인의 개체는 현재 슬라이드의 개체 뒤에 삽입됩니다."
 
+#. YUk3y
+#: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:171
+msgctxt "slidetransitionspanel|loop_sound"
+msgid "Loop until next sound"
+msgstr "다음 소리가 나올 때까지 반복 재생"
+
 #. bFejF
 #: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:278
 msgctxt "slidetransitionspanel|rb_auto_after"
@@ -2619,17 +2685,29 @@ msgctxt "slidetransitionspanel|rb_auto_repeat"
 msgid "Repeat Slideshow"
 msgstr "슬라이드 쇼 반복"
 
+#. czZBc
+#: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:453
+msgctxt "slidetransitionspanel|apply_to_all"
+msgid "Apply Transition to All Slides"
+msgstr "모든 슬라이드에 전환 적용"
+
 #. K7BfA
 #: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:495
 msgctxt "slidetransitionspanel|auto_preview"
 msgid "Automatic Preview"
 msgstr "자동 미리 보기"
 
+#. DEDBU
+#: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:503
+msgctxt "slidetransitionspanel|extended_tip|auto_preview"
+msgid "Select to see the slide transitions automatically in the document."
+msgstr "문서에서 슬라이드 전환을 자동으로 보려면 선택합니다."
+
 #. jEejn
 #: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:519
 msgctxt "slidetransitionspanel|play|tooltip_text"
 msgid "Preview Effect"
-msgstr "미리 보기 효과"
+msgstr "효과 미리 보기"
 
 #. HddiF
 #: sd/uiconfig/simpress/ui/slidetransitionspanel.ui:526
@@ -2637,11 +2715,41 @@ msgctxt "slidetransitionspanel|extended_tip|play"
 msgid "Shows the current slide transition as a preview."
 msgstr "현재 슬라이드 전환을 미리 보기로 표시합니다."
 
+#. 4otAa
+#: sd/uiconfig/simpress/ui/tabledesignpanel.ui:38
+msgctxt "tabledesignpanel|UseLastRowStyle"
+msgid "Tot_al row"
+msgstr "요약 행(_A)"
+
+#. CQgfk
+#: sd/uiconfig/simpress/ui/tabledesignpanel.ui:52
+msgctxt "tabledesignpanel|UseBandingRowStyle"
+msgid "_Banded rows"
+msgstr "줄무늬 행(_B)"
+
+#. 3KfJE
+#: sd/uiconfig/simpress/ui/tabledesignpanel.ui:66
+msgctxt "tabledesignpanel|UseFirstColumnStyle"
+msgid "Fi_rst column"
+msgstr "첫 번째 열(_R)"
+
+#. z5zRG
+#: sd/uiconfig/simpress/ui/tabledesignpanel.ui:94
+msgctxt "tabledesignpanel|UseBandingColumnStyle"
+msgid "Ba_nded columns"
+msgstr "줄무늬 열(_N)"
+
 #. fKBVs
 #: sd/uiconfig/simpress/ui/tabledesignpanel.ui:152
 msgctxt "tabledesignpanel|menunew"
 msgid "New"
 msgstr "새로 만들기"
+
+#. ZCDY2
+#: sd/uiconfig/simpress/ui/tabledesignpanel.ui:184
+msgctxt "tabledesignpanel|menuformat"
+msgid "Format"
+msgstr "서식"
 
 #. 8myJL
 #: sd/uiconfig/simpress/ui/tabledesignpanel.ui:194
@@ -2649,11 +2757,23 @@ msgctxt "tabledesignpanel|menufirstrow"
 msgid "Header row..."
 msgstr "머리글 행..."
 
+#. ZeuD3
+#: sd/uiconfig/simpress/ui/tabledesignpanel.ui:202
+msgctxt "tabledesignpanel|menulastrow"
+msgid "Total row..."
+msgstr "요약 행..."
+
 #. 3yZqr
 #: sd/uiconfig/simpress/ui/tabledesignpanel.ui:210
 msgctxt "tabledesignpanel|menuoddrows"
 msgid "Banded rows..."
 msgstr "줄무늬 행..."
+
+#. JzTgZ
+#: sd/uiconfig/simpress/ui/tabledesignpanel.ui:224
+msgctxt "tabledesignpanel|menufirstcolumn"
+msgid "First column..."
+msgstr "첫 번째 열..."
 
 #. MhPWp
 #: sd/uiconfig/simpress/ui/tabledesignpanel.ui:240
@@ -2699,7 +2819,7 @@ msgstr "슬라이드 속성"
 
 msgctxt "STR_CUSTOMANIMATION_ON_CLICK"
 msgid "On click"
-msgstr "클릭시"
+msgstr "클릭 시"
 
 msgctxt "STR_CUSTOMANIMATION_WITH_PREVIOUS"
 msgid "With previous"

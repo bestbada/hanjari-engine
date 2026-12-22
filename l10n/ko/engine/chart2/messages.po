@@ -172,6 +172,12 @@ msgctxt "dlg_InsertDataTable|dataTablePropertiesLabel"
 msgid "Data Table Properties"
 msgstr "데이터 표 속성"
 
+#. BE2dT
+#: chart2/uiconfig/ui/sidebaraxis.ui:75
+msgctxt "sidebaraxis|comboboxtext_label_position"
+msgid "Outside start"
+msgstr "바깥쪽 시작"
+
 #. NMcqp
 #: chart2/uiconfig/ui/sidebarcolors.ui:29
 msgctxt "sidebarcellappearance|bordertype|tooltip_text"
@@ -190,6 +196,12 @@ msgctxt "sidebarelements|checkbutton_legend"
 msgid "Show legend"
 msgstr "범례 표시"
 
+#. XxG3r
+#: chart2/uiconfig/ui/sidebarelements.ui:125
+msgctxt "sidebarelements|checkbutton_legend|tooltip_text"
+msgid "Show Legend"
+msgstr "범례 표시"
+
 #. WxtCZ
 #: chart2/uiconfig/ui/sidebarelements.ui:154
 msgctxt "sidebarelements|checkbutton_no_overlay"
@@ -201,6 +213,12 @@ msgstr "차트와 겹치지 않게 범례 표시"
 msgctxt "sidebarerrorbar|comboboxtext_type"
 msgid "Cell Range or Data Table"
 msgstr "셀 범위/데이터 표"
+
+#. iCPU4
+#: chart2/uiconfig/ui/sidebarerrorbar.ui:196
+msgctxt "sidebarerrorbar|label5"
+msgid "Indicator"
+msgstr "표시기"
 
 #. mZfrk
 #: chart2/uiconfig/ui/sidebartype.ui:80
@@ -214,11 +232,23 @@ msgctxt "sidebartype|3dscheme"
 msgid "Simple"
 msgstr "단순"
 
+#. B6KS5
+#: chart2/uiconfig/ui/sidebartype.ui:159
+msgctxt "sidebartype|stack"
+msgid "_Stack series"
+msgstr "계열 누적(_S)"
+
 #. EB58Z
 #: chart2/uiconfig/ui/sidebartype.ui:190
 msgctxt "sidebartype|linetype"
 msgid "Smooth"
 msgstr "부드럽게"
+
+#. thu3G
+#: chart2/uiconfig/ui/sidebartype.ui:229
+msgctxt "sidebartype|nolinesft"
+msgid "_Number of lines"
+msgstr "선 개수(_N)"
 
 #. 6cgoa
 #: chart2/uiconfig/ui/sidebartype.ui:257
@@ -322,6 +352,12 @@ msgctxt "tp_AxisPositions|TXT_POSITION"
 msgid "Position Axis"
 msgstr "축 위치"
 
+#. j3GGm
+#: chart2/uiconfig/ui/tp_AxisPositions.ui:276
+msgctxt "tp_AxisPositions|LB_PLACE_LABELS"
+msgid "Outside start"
+msgstr "바깥쪽 시작"
+
 #. x3adg
 #: chart2/uiconfig/ui/tp_ChartColorPalette.ui:65
 msgctxt "tp_ChartColorPalette|colorfulwin"
@@ -333,6 +369,12 @@ msgstr "다채로운"
 msgctxt "tp_ChartColorPalette|monochromaticwin"
 msgid "Monochromatic"
 msgstr "단색"
+
+#. CmGat
+#: chart2/uiconfig/ui/tp_ChartType.ui:418
+msgctxt "tp_ChartType|nolinesft"
+msgid "_Number of lines"
+msgstr "선 개수(_N)"
 
 #. P6EEx
 #: chart2/uiconfig/ui/tp_ChartType.ui:463
@@ -840,7 +882,7 @@ msgstr "XY 분산형 다이어그램에서 값의 순서가 달라도 X 값을 �
 
 msgctxt "tp_ChartType-mobile|nolinesft"
 msgid "_Number of lines"
-msgstr "줄 수(_N)"
+msgstr "선 개수(_N)"
 
 msgctxt "tp_ChartType-mobile|extended_tip|nolines"
 msgid "Set the number of lines for the Column and Line chart type."

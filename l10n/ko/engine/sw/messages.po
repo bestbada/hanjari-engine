@@ -2213,6 +2213,12 @@ msgctxt "STR_NUMDOWN"
 msgid "Promote list level"
 msgstr "목록 수준 올리기"
 
+#. rEZvN
+#: sw/inc/strings.hrc:490
+msgctxt "STR_INC_LEFTMARGIN"
+msgid "Increase Indent"
+msgstr "들여쓰기 늘리기"
+
 #. YpxYq
 #: sw/inc/strings.hrc:497
 msgctxt "STR_REINSTATE_REDLINE"
@@ -2384,6 +2390,12 @@ msgctxt "STR_STYLE_FAMILY_NUMBERING"
 msgid "List"
 msgstr "목록"
 
+#. JBWVd
+#: sw/inc/strings.hrc:664
+msgctxt "STR_PRINTOPTUI_FORM_CONTROLS"
+msgid "Form control~s"
+msgstr "양식 컨트롤(~S)"
+
 #. pbQtA
 #: sw/inc/strings.hrc:671
 msgctxt "STR_PRINTOPTUI_COMMENTS_ONLY"
@@ -2395,6 +2407,12 @@ msgstr "코멘트만"
 msgctxt "STR_PRINTOPTUI_COMMENTS"
 msgid "~Comments"
 msgstr "코멘트(~C)"
+
+#. aeeRP
+#: sw/inc/strings.hrc:691
+msgctxt "STR_ACCESS_TL_CONTENT"
+msgid "Content Navigation View"
+msgstr "내용 탐색 보기"
 
 #. PAB4k
 #: sw/inc/strings.hrc:694
@@ -2683,6 +2701,12 @@ msgstr "해결됨"
 msgctxt "STR_TOU"
 msgid "User-Defined Index"
 msgstr "사용자 정의 색인"
+
+#. NFzTx
+#: sw/inc/strings.hrc:795
+msgctxt "STR_TOX_OBJ"
+msgid "Table of Objects"
+msgstr "개체 목차"
 
 #. kHC7q
 #: sw/inc/strings.hrc:801
@@ -3060,6 +3084,18 @@ msgctxt "STR_FLY_AT_CHAR"
 msgid "to character"
 msgstr "문자에"
 
+#. 37hos
+#: sw/inc/strings.hrc:1186
+msgctxt "STR_LINE_TOP"
+msgid "Top of line"
+msgstr "줄 위"
+
+#. ZvEq7
+#: sw/inc/strings.hrc:1188
+msgctxt "STR_LINE_BOTTOM"
+msgid "Bottom of line"
+msgstr "줄 아래"
+
 #. jypsG
 #: sw/inc/strings.hrc:1189
 msgctxt "STR_REGISTER_ON"
@@ -3084,6 +3120,12 @@ msgctxt "STR_NUMRULE_OFF"
 msgid "List Style: (None)"
 msgstr "목록 스타일: (없음)"
 
+#. amiSY
+#: sw/inc/strings.hrc:1233
+msgctxt "ST_CTRL"
+msgid "Control"
+msgstr "컨트롤"
+
 #. A6Vgk
 #: sw/inc/strings.hrc:1239
 msgctxt "ST_RECENCY"
@@ -3101,6 +3143,12 @@ msgstr "유형별 필드"
 msgctxt "STR_IMGBTN_FRM_DOWN"
 msgid "Next frame"
 msgstr "다음 프레임"
+
+#. ZVCrD
+#: sw/inc/strings.hrc:1246
+msgctxt "STR_IMGBTN_CTRL_DOWN"
+msgid "Next control"
+msgstr "다음 컨트롤"
 
 #. Mwcvm
 #: sw/inc/strings.hrc:1248
@@ -4475,11 +4523,107 @@ msgctxt "charurlpage|extended_tip|unvisitedlb"
 msgid "Select a formatting style to use for unvisited links from the list. To add or modify a style in this list, close this dialog, and click the Styles icon on the Formatting toolbar."
 msgstr "방문하지 않은 링크에 사용할 서식 스타일을 목록에서 선택합니다. 이 목록의 스타일을 추가하거나 수정하려면 이 대화 상자를 닫고 서식 도구 모음의 스타일 아이콘을 클릭합니다."
 
+#. 2gD9K
+#: sw/uiconfig/swriter/ui/columnpage.ui:96
+msgctxt "columnpage|extended_tip|autowidth"
+msgid "Creates columns of equal width."
+msgstr "같은 너비의 단을 만듭니다."
+
 #. B3rfb
 #: sw/uiconfig/swriter/ui/columnpage.ui:122
 msgctxt "columnpage|columnft"
 msgid "Column"
-msgstr "단"
+msgstr "열"
+
+#. 4jPyG
+#: sw/uiconfig/swriter/ui/columnpage.ui:220
+msgctxt "columnpage|extended_tip|width3mf"
+msgid "Enter the width of the column."
+msgstr "단의 너비를 입력합니다."
+
+#. ForRd
+#: sw/uiconfig/swriter/ui/columnpage.ui:244
+msgctxt "columnpage|extended_tip|width2mf"
+msgid "Enter the width of the column."
+msgstr "단의 너비를 입력합니다."
+
+#. hrHx7
+#: sw/uiconfig/swriter/ui/columnpage.ui:268
+msgctxt "columnpage|extended_tip|width1mf"
+msgid "Enter the width of the column."
+msgstr "단의 너비를 입력합니다."
+
+#. rneea
+#: sw/uiconfig/swriter/ui/columnpage.ui:314
+msgctxt "columnpage|extended_tip|spacing1mf"
+msgid "Enter the amount of space that you want to leave between the columns."
+msgstr "단 사이의 간격을 입력합니다."
+
+#. CwCXd
+#: sw/uiconfig/swriter/ui/columnpage.ui:337
+msgctxt "columnpage|extended_tip|spacing2mf"
+msgid "Enter the amount of space that you want to leave between the columns."
+msgstr "단 사이의 간격을 입력합니다."
+
+#. j8J9w
+#: sw/uiconfig/swriter/ui/columnpage.ui:365
+msgctxt "columnpage|extended_tip|back"
+msgid "Moves the column display one column to the left."
+msgstr "단 표시를 왼쪽으로 한 단 이동합니다."
+
+#. EDA5k
+#: sw/uiconfig/swriter/ui/columnpage.ui:386
+msgctxt "columnpage|extended_tip|next"
+msgid "Moves the column display one column to the right."
+msgstr "단 표시를 오른쪽으로 한 단 이동합니다."
+
+#. yhqBe
+#: sw/uiconfig/swriter/ui/columnpage.ui:516
+msgctxt "columnpage|extended_tip|linestylelb"
+msgid "Select the formatting style for the column separator line. If you do not want a separator line, choose \"None\"."
+msgstr "단 구분선의 서식 스타일을 선택합니다. 구분선을 사용하지 않으려면 \"없음\"을 선택합니다."
+
+#. FMShH
+#: sw/uiconfig/swriter/ui/columnpage.ui:554
+msgctxt "columnpage|extended_tip|lineheightmf"
+msgid "Enter the length of the separator line as a percentage of the height of the column area."
+msgstr "구분선의 길이를 단 영역 높이에 대한 백분율로 입력합니다."
+
+#. 7SaDT
+#: sw/uiconfig/swriter/ui/columnpage.ui:681
+msgctxt "columnpage|label3"
+msgid "Columns:"
+msgstr "단:"
+
+#. aF466
+#: sw/uiconfig/swriter/ui/columnpage.ui:700
+msgctxt "columnpage|extended_tip|colsnf"
+msgid "Enter the number of columns that you want in the page, frame, or section."
+msgstr "페이지, 프레임 또는 구역에 원하는 단 수를 입력합니다."
+
+#. X9vG6
+#: sw/uiconfig/swriter/ui/columnpage.ui:723
+msgctxt "columnpage|balance"
+msgid "Evenly distribute contents _to all columns"
+msgstr "모든 단에 내용을 균등하게 분배(_T)"
+
+#. BYYDE
+#: sw/uiconfig/swriter/ui/columnpage.ui:731
+msgctxt "columnpage|extended_tip|balance"
+msgid "Distributes the text in multi-column sections. The text flows into all columns to the same height. The height of the section adjusts automatically."
+msgstr "다중 단 구역의 텍스트를 분배합니다. 텍스트는 같은 높이로 맞추어져서 모든 단에 들어갑니다. 구역의 높이는 자동 조정됩니다."
+
+#. AJFqx
+#: sw/uiconfig/swriter/ui/columnpage.ui:772
+msgctxt "columnpage|applytoft"
+msgid "_Apply to:"
+msgstr "적용 대상(_A):"
+
+#. dcDde
+#: sw/uiconfig/swriter/ui/columnpage.ui:843
+msgctxt "columnpage|extended_tip|valueset"
+msgid "Enter the number of columns that you want in the page, frame, or section."
+msgstr "페이지, 프레임 또는 구역에 원하는 단 수를 입력합니다."
 
 #. nTezC
 #: sw/uiconfig/swriter/ui/columnpage.ui:883
@@ -4492,6 +4636,12 @@ msgstr "미리 보기"
 msgctxt "columnpage|frameexample-atkobject"
 msgid "Preview"
 msgstr "미리 보기"
+
+#. 3dGYz
+#: sw/uiconfig/swriter/ui/columnpage.ui:923
+msgctxt "columnpage|extended_tip|ColumnPage"
+msgid "Specifies the number of columns and the column layout for a page style, frame, or section."
+msgstr "페이지 스타일, 프레임 또는 구역에 대해 단 수와 단 레이아웃을 지정합니다."
 
 #. RaBTY
 #: sw/uiconfig/swriter/ui/columnwidth.ui:135
@@ -4733,6 +4883,12 @@ msgctxt "conditionpage|filter"
 msgid "10th List Level"
 msgstr "10단계 목록 수준"
 
+#. AniaD
+#: sw/uiconfig/swriter/ui/conditionpage.ui:273
+msgctxt "conditionpage|label11"
+msgid "Options"
+msgstr "옵션"
+
 #. DCF97
 #: sw/uiconfig/swriter/ui/contentcontroldlg.ui:26
 msgctxt "contentcontroldlg|ContentControlDialog"
@@ -4930,6 +5086,12 @@ msgstr "표가 걸쳐 있는 각 페이지에 표 머리글을 반복합니다."
 msgctxt "converttexttable|extended_tip|dontsplitcb"
 msgid "Does not divide the table across pages."
 msgstr "표를 여러 페이지에 걸쳐 나누지 않습니다."
+
+#. Jsmkz
+#: sw/uiconfig/swriter/ui/converttexttable.ui:409
+msgctxt "converttexttable|label2"
+msgid "Options"
+msgstr "옵션"
 
 #. bFYNd
 #: sw/uiconfig/swriter/ui/converttexttable.ui:516
@@ -5597,6 +5759,12 @@ msgctxt "footnoteareapage|extended_tip|maxheight"
 msgid "Sets a maximum height for the footnote area. Enable this option, then enter the height."
 msgstr "각주 영역의 최대 높이를 설정합니다. 이 옵션을 켠 다음 높이를 입력합니다."
 
+#. YKAGh
+#: sw/uiconfig/swriter/ui/footnoteareapage.ui:105
+msgctxt "footnoteareapage|label3"
+msgid "Space to text"
+msgstr "텍스트와의 간격"
+
 #. 3gM96
 #: sw/uiconfig/swriter/ui/footnoteareapage.ui:126
 msgctxt "footnoteareapage|extended_tip|spacetotext"
@@ -5608,6 +5776,12 @@ msgstr "페이지 아래 여백과 각주 영역 첫 번째 텍스트 줄 사이
 msgctxt "footnoteareapage|extended_tip|maxheightsb"
 msgid "Enter the maximum height for the footnote area."
 msgstr "각주 영역의 최대 높이를 입력합니다."
+
+#. F3nWG
+#: sw/uiconfig/swriter/ui/footnoteareapage.ui:266
+msgctxt "footnoteareapage|label9"
+msgid "_Spacing to footnote contents"
+msgstr "각주 내용과의 간격(_S)"
 
 #. WGvV6
 #: sw/uiconfig/swriter/ui/footnoteareapage.ui:288
@@ -5807,6 +5981,18 @@ msgctxt "footnotesendnotestabpage|extended_tip|FootnotesEndnotesTabPage"
 msgid "Specifies where footnotes and endnotes are displayed as well as their numbering formats."
 msgstr "각주와 미주를 표시할 위치와 번호 형식을 지정합니다."
 
+#. GzLJU
+#: sw/uiconfig/swriter/ui/formatsectiondialog.ui:8
+msgctxt "formatsectiondialog|FormatSectionDialog"
+msgid "Options"
+msgstr "옵션"
+
+#. wKDPo
+#: sw/uiconfig/swriter/ui/formattablepage.ui:109
+msgctxt "formattablepage|extended_tip|name"
+msgid "Enter an internal name for the table. You can use this name to quickly locate the table in the Navigator."
+msgstr "표의 내부 이름을 입력합니다. 이 이름을 사용하여 탐색기에서 표를 빠르게 찾을 수 있습니다."
+
 #. DV6qH
 #: sw/uiconfig/swriter/ui/frmaddpage.ui:85
 msgctxt "frmaddpage|extended_tip|altname"
@@ -5867,6 +6053,18 @@ msgctxt "frmaddpage|extended_tip|vertalign"
 msgid "Specifies the vertical alignment of the frame's content. Mainly it means text content, but it also affects tables and other objects anchored to the text area (anchored as character, to character or to paragraph), for example frames, graphics or drawings."
 msgstr "프레임 내용의 세로 맞춤을 지정합니다. 주로 텍스트 내용을 뜻하지만, 텍스트 영역에 고정된(문자처럼, 문자에 또는 단락에 고정된) 표 및 프레임, 그래픽, 그리기 같은 기타 개체에도 영향을 줍니다."
 
+#. ikzFT
+#: sw/uiconfig/swriter/ui/frmaddpage.ui:301
+msgctxt "frmaddpage|editinreadonly"
+msgid "_Editable in read-only document"
+msgstr "읽기 전용 문서에서 편집 가능(_E)"
+
+#. ZSv3T
+#: sw/uiconfig/swriter/ui/frmaddpage.ui:346
+msgctxt "frmaddpage|extended_tip|textflow"
+msgid "Specifies the preferred text flow direction in a frame. To use the default text flow settings for the page, select Use superordinate object settings from the list."
+msgstr "프레임에서 원하는 텍스트 흐름 방향을 지정합니다. 페이지의 기본 텍스트 흐름 설정을 사용하려면 목록에서 상위 개체 설정 사용을 선택합니다."
+
 #. 9qEg2
 #: sw/uiconfig/swriter/ui/frmaddpage.ui:408
 msgctxt "frmaddpage|prev_label"
@@ -5909,6 +6107,12 @@ msgctxt "frmaddpage|extended_tip|FrameAddPage"
 msgid "Specifies properties for the selected object, graphic or frame."
 msgstr "선택한 개체, 그래픽 또는 프레임의 속성을 지정합니다."
 
+#. FApNw
+#: sw/uiconfig/swriter/ui/frmtypepage.ui:87
+msgctxt "frmtypepage|autowidthft"
+msgid "_Width (at least)"
+msgstr "(최소) 너비(_W)"
+
 #. up2BK
 #: sw/uiconfig/swriter/ui/frmtypepage.ui:114
 msgctxt "frmtypepage|extended_tip|width"
@@ -5921,6 +6125,12 @@ msgctxt "frmtypepage|extended_tip|relwidthrelation"
 msgid "Decides what 100% width means: either text area (excluding margins) or the entire page (including margins)."
 msgstr "100% 너비의 기준을 텍스트 영역(여백 제외) 또는 전체 페이지(여백 포함) 중에서 결정합니다."
 
+#. Rvr7b
+#: sw/uiconfig/swriter/ui/frmtypepage.ui:204
+msgctxt "frmtypepage|autoheightft"
+msgid "H_eight (at least)"
+msgstr "(최소) 높이(_E)"
+
 #. nAbJb
 #: sw/uiconfig/swriter/ui/frmtypepage.ui:231
 msgctxt "frmtypepage|extended_tip|height"
@@ -5932,6 +6142,12 @@ msgstr "선택한 개체의 높이를 입력합니다."
 msgctxt "frmtypepage|extended_tip|relheightrelation"
 msgid "Decides what 100% height means: either text area (excluding margins) or the entire page (including margins)."
 msgstr "100% 높이의 기준을 텍스트 영역(여백 제외) 또는 전체 페이지(여백 포함) 중에서 결정합니다."
+
+#. 4ZHrz
+#: sw/uiconfig/swriter/ui/frmtypepage.ui:307
+msgctxt "frmtypepage|extended_tip|origsize"
+msgid "Resets the size settings of the selected object to the original values."
+msgstr "선택한 개체의 크기 설정을 원래 값으로 되돌립니다."
 
 #. yvThs
 #: sw/uiconfig/swriter/ui/frmtypepage.ui:329
@@ -5963,17 +6179,35 @@ msgctxt "frmtypepage|extended_tip|topara"
 msgid "Anchors the selection to the current paragraph."
 msgstr "선택 항목을 현재 단락에 고정합니다."
 
+#. yX6rK
+#: sw/uiconfig/swriter/ui/frmtypepage.ui:497
+msgctxt "frmtypepage|tochar"
+msgid "To cha_racter"
+msgstr "문자에(_R)"
+
 #. CKgCn
 #: sw/uiconfig/swriter/ui/frmtypepage.ui:506
 msgctxt "frmtypepage|extended_tip|tochar"
 msgid "Anchors the selection to a character."
 msgstr "선택 항목을 문자에 고정합니다."
 
+#. C9xQY
+#: sw/uiconfig/swriter/ui/frmtypepage.ui:517
+msgctxt "frmtypepage|aschar"
+msgid "_As character"
+msgstr "문자처럼(_A)"
+
 #. idwGi
 #: sw/uiconfig/swriter/ui/frmtypepage.ui:526
 msgctxt "frmtypepage|extended_tip|aschar"
 msgid "Anchors the selection as character. The height of the current line is resized to match the height of the selection."
 msgstr "선택 항목을 문자처럼 고정합니다. 현재 줄의 높이가 선택 항목의 높이에 맞게 조정됩니다."
+
+#. TGg8f
+#: sw/uiconfig/swriter/ui/frmtypepage.ui:537
+msgctxt "frmtypepage|toframe"
+msgid "To _frame"
+msgstr "프레임에(_F)"
 
 #. d4jxE
 #: sw/uiconfig/swriter/ui/frmtypepage.ui:585
@@ -6059,6 +6293,12 @@ msgctxt "frmtypepage|extended_tip|vertanchor"
 msgid "Select the reference point for the selected vertical alignment option."
 msgstr "선택한 세로 맞춤 옵션의 기준점을 선택합니다."
 
+#. WwDCp
+#: sw/uiconfig/swriter/ui/frmtypepage.ui:894
+msgctxt "frmtypepage|mirror"
+msgid "_Mirror on even pages"
+msgstr "짝수 페이지에서 좌우 반전(_M)"
+
 #. Nftff
 #: sw/uiconfig/swriter/ui/frmtypepage.ui:903
 msgctxt "frmtypepage|extended_tip|mirror"
@@ -6143,11 +6383,23 @@ msgctxt "indexentry|label3"
 msgid "Entry:"
 msgstr "항목:"
 
+#. JbXGT
+#: sw/uiconfig/swriter/ui/indexentry.ui:234
+msgctxt "indexentry|sync|tooltip_text"
+msgid "Update entry from selection"
+msgstr "선택 영역으로 항목 업데이트"
+
 #. VzkGr
 #: sw/uiconfig/swriter/ui/indexentry.ui:249
 msgctxt "indexentry|phonetic0ft"
 msgid "Phonetic reading:"
 msgstr "독음:"
+
+#. DnAcC
+#: sw/uiconfig/swriter/ui/indexentry.ui:267
+msgctxt "indexentry|extended_tip|phonetic0ed"
+msgid "Enter the phonetic reading for the corresponding entry. For example, if a Japanese Kanji word has more than one pronunciation, enter the correct pronunciation as a Katakana word. The Kanji word is then sorted according to the phonetic reading entry."
+msgstr "해당 항목에 해당하는 독음을 입력합니다. 예를 들어 일본어 한자(칸지) 낱말에 두 개 이상의 발음이 있는 경우, 맞는 발음을 카타카나 낱말로 입력합니다. 그러면, 일본어 한자(칸지) 낱말이 독음 항목에 따라 정렬이 됩니다."
 
 #. PFLz8
 #: sw/uiconfig/swriter/ui/indexentry.ui:282
@@ -6195,7 +6447,7 @@ msgstr "둘째 키:"
 #: sw/uiconfig/swriter/ui/indexentry.ui:414
 msgctxt "indexentry|extended_tip|key2cb"
 msgid "Makes the current selection a sub-subentry of the 1st key. For example, if you select “cold”, and enter “weather” as the 1st key and “winter” as the 2nd key, the index entry will be “weather, winter, cold”."
-msgstr "현재 선택 항목을 첫째 키의 하위의 하위 항목으로 만듭니다. 예를 들어 “cold”를 선택하고 첫째 키로 “weather”, 둘째 키로 “winter”를 입력하면 색인 항목은 “weather, winter, cold”가 됩니다."
+msgstr "현재 선택 항목을 첫째 키의 하위 항목의 하위 항목으로 만듭니다. 예를 들어 “cold”를 선택하고 첫째 키로 “weather”, 둘째 키로 “winter”를 입력하면 색인 항목은 “weather, winter, cold”가 됩니다."
 
 #. bgwC9
 #: sw/uiconfig/swriter/ui/indexentry.ui:429
@@ -6214,6 +6466,12 @@ msgstr "생성된 색인에서 항목의 모양을 결정하는 색인 수준을
 msgctxt "indexentry|extended_tip|levelnf"
 msgid "Enter the index level for the entry. The index level determines the appearance of the entry, according to the settings for that level in the “Entries” tab and the “Styles” tab in the “Table of Contents, Index, or Bibliography” dialog. With default settings, a higher index level results in a greater indent for the entry in the generated index."
 msgstr "항목의 색인 수준을 입력합니다. 색인 수준은 “목차, 색인 또는 참고 문헌” 대화 상자의 “항목” 탭과 “스타일” 탭에 있는 해당 수준의 설정에 따라 항목의 모양을 결정합니다. 기본 설정에서는 색인 수준이 높을수록 생성된 색인에서 항목의 들여쓰기가 커집니다."
+
+#. B5PWe
+#: sw/uiconfig/swriter/ui/indexentry.ui:462
+msgctxt "indexentry|mainentrycb"
+msgid "Main entry"
+msgstr "주 항목"
 
 #. GKoEt
 #: sw/uiconfig/swriter/ui/indexentry.ui:471
@@ -6449,6 +6707,12 @@ msgctxt "insertbookmark|extended_tip|InsertBookmarkDialog"
 msgid "Inserts a bookmark at the cursor position. You can then use the Navigator to quickly jump to the marked location at a later time."
 msgstr "커서 위치에 즐겨찾기를 삽입합니다. 그러면 나중에 탐색기를 사용하여 표시한 위치로 빠르게 이동할 수 있습니다."
 
+#. BXTKY
+#: sw/uiconfig/swriter/ui/insertbreak.ui:109
+msgctxt "insertbreak|linerb-atkobject"
+msgid "Ends the current line, and moves the text found to the right of the cursor to the next line, without creating a new paragraph."
+msgstr "새 단락을 만들지 않고 현재 줄을 끝낸 다음, 커서 오른쪽에 있는 텍스트를 다음 줄로 이동합니다."
+
 #. 88jq6
 #: sw/uiconfig/swriter/ui/insertbreak.ui:123
 msgctxt "insertbreak|clearft"
@@ -6479,17 +6743,59 @@ msgctxt "insertbreak|clearlb3"
 msgid "Next Full Line"
 msgstr "다음 전체 줄"
 
+#. gqCuB
+#: sw/uiconfig/swriter/ui/insertbreak.ui:153
+msgctxt "insertbreak|columnrb"
+msgid "Column break"
+msgstr "단 나누기"
+
+#. poiJj
+#: sw/uiconfig/swriter/ui/insertbreak.ui:162
+msgctxt "insertbreak|columnrb-atkobject"
+msgid "Inserts a manual column break (in a multiple column layout), and moves the text found to the right of the cursor to the beginning of the next column. A manual column break is indicated by a nonprinting border at the top of the new column."
+msgstr "(다중 단 레이아웃에서) 수동 단 나누기를 삽입하고, 커서 오른쪽에 있는 텍스트를 다음 단의 시작 부분으로 이동합니다. 수동 단 나누기는 새 단의 맨 위에 인쇄되지 않는 테두리로 표시됩니다."
+
+#. 9GAAp
+#: sw/uiconfig/swriter/ui/insertbreak.ui:173
+msgctxt "insertbreak|pagerb"
+msgid "Page break"
+msgstr "페이지 나누기"
+
 #. qAj3x
 #: sw/uiconfig/swriter/ui/insertbreak.ui:196
 msgctxt "insertbreak|styleft"
 msgid "Page Style:"
 msgstr "페이지 스타일:"
 
+#. LbNq3
+#: sw/uiconfig/swriter/ui/insertbreak.ui:229
+msgctxt "insertbreak|pagenumcb"
+msgid "Change page number"
+msgstr "페이지 번호 변경"
+
 #. FqwUR
 #: sw/uiconfig/swriter/ui/insertbreak.ui:238
 msgctxt "insertbreak|pagenumcb-atkobject"
 msgid "Assigns the page number that you specify to the page that follows the manual page break. This option is only available if you assign an arbitrary page style to the page that follows manual page break."
-msgstr "수동 페이지 나누기 다음에 오는 페이지에 지정한 쪽 번호를 할당합니다. 이 옵션은 수동 페이지 나누기 다음에 오는 페이지에 임의의 페이지 스타일을 지정한 경우에만 사용할 수 있습니다."
+msgstr "수동 페이지 나누기 다음에 오는 페이지에 지정한 페이지 번호를 할당합니다. 이 옵션은 수동 페이지 나누기 다음에 오는 페이지에 임의의 페이지 스타일을 지정한 경우에만 사용할 수 있습니다."
+
+#. iWGZG
+#: sw/uiconfig/swriter/ui/insertbreak.ui:261
+msgctxt "insertbreak|pagenumsb-atkobject"
+msgid "Enter the new page number for the page that follows the manual page break."
+msgstr "수동 페이지 나누기 뒤에 오는 페이지에 적용할 페이지 번호를 입력하십시오."
+
+#. fYmmW
+#: sw/uiconfig/swriter/ui/insertbreak.ui:313
+msgctxt "insertbreak|extended_tip|BreakDialog"
+msgid "Inserts a manual line break, column break or a page break at the current cursor position."
+msgstr "현재 커서 위치에 수동 줄 나누기, 단 나누기 또는 페이지 나누기를 삽입합니다."
+
+#. CsBbW
+#: sw/uiconfig/swriter/ui/insertcaption.ui:37
+msgctxt "insertcaption|options"
+msgid "Options..."
+msgstr "옵션..."
 
 #. MSBmW
 #: sw/uiconfig/swriter/ui/insertcaption.ui:180
@@ -6526,6 +6832,18 @@ msgstr "(옵션의) “캡션 순서”가 “번호 먼저”일 때, 캡션 �
 msgctxt "insertcaption|extended_tip|num_separator_edit"
 msgid "Enter optional text to appear after the caption number. Only available when “Numbering first” is selected for “Caption order” in Options."
 msgstr "캡션 번호 뒤에 표시할 텍스트를 입력합니다(선택 사항). 옵션의 “캡션 순서”에서 “번호 먼저”를 선택한 경우에만 사용할 수 있습니다."
+
+#. QAJ9Q
+#: sw/uiconfig/swriter/ui/insertcaption.ui:294
+msgctxt "insertcaption|label4"
+msgid "Category:"
+msgstr "범주:"
+
+#. LySa4
+#: sw/uiconfig/swriter/ui/insertcaption.ui:317
+msgctxt "insertcaption|extended_tip|category"
+msgid "Select the caption category, or type a name to create a new category. The category text appears before the caption number in the caption label. Each predefined caption category is formatted with a paragraph style of the same name."
+msgstr "캡션 범주를 선택하거나 이름을 입력하여 새 범주를 만듭니다. 범주 텍스트가 캡션 레이블의 캡션 번호 앞에 표시됩니다. 미리 정의된 캡션 범주 각각은 같은 이름의 단락 스타일로 서식이 설정됩니다."
 
 #. Pg34D
 #: sw/uiconfig/swriter/ui/insertcaption.ui:379
@@ -6615,7 +6933,7 @@ msgstr "특수 문자를 각주 또는 미주의 고정 위치로 삽입합니�
 #: sw/uiconfig/swriter/ui/insertfootnote.ui:348
 msgctxt "insertfootnote|extended_tip|InsertFootnoteDialog"
 msgid "Inserts a footnote or an endnote in the document. The anchor for the note is inserted at the current cursor position."
-msgstr "문서에 각주 또는 미주를 삽입합니다. 주석의 고정 위치는 현재 커서 위치에 삽입됩니다."
+msgstr "문서에 각주 또는 미주를 삽입합니다. 각주/미주의 고정 위치는 현재 커서 위치에 삽입됩니다."
 
 #. zNdax
 #: sw/uiconfig/swriter/ui/inserttable.ui:147
@@ -6647,6 +6965,12 @@ msgctxt "inserttable|extended_tip|headercb"
 msgid "Includes a heading row in the table."
 msgstr "표에 제목 행을 포함합니다."
 
+#. 7obXo
+#: sw/uiconfig/swriter/ui/inserttable.ui:309
+msgctxt "inserttable|repeatcb"
+msgid "Repeat heading rows on new _pages"
+msgstr "새 페이지에 제목 행 반복(_P)"
+
 #. LdEem
 #: sw/uiconfig/swriter/ui/inserttable.ui:320
 msgctxt "inserttable|extended_tip|repeatcb"
@@ -6657,7 +6981,7 @@ msgstr "표가 두 페이지 이상에 걸치면 다음 페이지의 맨 위에 
 #: sw/uiconfig/swriter/ui/inserttable.ui:331
 msgctxt "inserttable|dontsplitcb"
 msgid "Don’t _split table over pages"
-msgstr "여러 페이지에 걸쳐 표를 나누지 마십시오.(_S)"
+msgstr "여러 페이지에 걸쳐 표 나누지 않음(_S)"
 
 #. rGaCK
 #: sw/uiconfig/swriter/ui/inserttable.ui:339
@@ -6670,6 +6994,18 @@ msgstr "표가 두 페이지 이상에 걸치지 않도록 합니다."
 msgctxt "inserttable|extended_tip|repeatheaderspin"
 msgid "Select the number of rows that you want to use for the heading."
 msgstr "제목으로 사용할 행의 개수를 선택합니다."
+
+#. kkA32
+#: sw/uiconfig/swriter/ui/inserttable.ui:379
+msgctxt "inserttable|repeatheaderafter"
+msgid "Heading ro_ws:"
+msgstr "제목 행(_W):"
+
+#. D26kf
+#: sw/uiconfig/swriter/ui/inserttable.ui:400
+msgctxt "inserttable|label2"
+msgid "Options"
+msgstr "옵션"
 
 #. GRq9m
 #: sw/uiconfig/swriter/ui/inserttable.ui:440
@@ -7805,6 +8141,12 @@ msgctxt "navigatorpanel|extended_tip|gotopage"
 msgid "Enter a page that you want to go to and press enter or use the buttons to move to the previous or next page."
 msgstr "이동할 페이지를 입력하고 Enter를 누르거나, 단추를 사용하여 이전 또는 다음 페이지로 이동합니다."
 
+#. DgvFE
+#: sw/uiconfig/swriter/ui/navigatorpanel.ui:386
+msgctxt "navigatorpanel|root|tooltip_text"
+msgid "Content Navigation View"
+msgstr "내용 탐색 보기"
+
 #. Uzb8i
 #: sw/uiconfig/swriter/ui/navigatorpanel.ui:390
 msgctxt "navigatorpanel|root|accessible_name"
@@ -7859,11 +8201,17 @@ msgctxt "navigatorpanel|extended_tip|anchor"
 msgid "Jumps between the footnote text and the footnote anchor."
 msgstr "각주 텍스트와 각주 고정 위치 사이를 이동합니다."
 
+#. GbEFs
+#: sw/uiconfig/swriter/ui/navigatorpanel.ui:464
+msgctxt "navigatorpanel|reminder|tooltip_text"
+msgid "Set Reminder"
+msgstr "미리 알림 설정"
+
 #. Ba2Be
 #: sw/uiconfig/swriter/ui/navigatorpanel.ui:468
 msgctxt "navigatorpanel|reminder|accessible_name"
 msgid "Set Reminder"
-msgstr "알림 설정"
+msgstr "미리 알림 설정"
 
 #. YdRTG
 #: sw/uiconfig/swriter/ui/navigatorpanel.ui:491
@@ -7960,6 +8308,12 @@ msgstr "업데이트"
 msgctxt "navigatorpanel|insert|accessible_name"
 msgid "Insert"
 msgstr "삽입"
+
+#. MvgHM
+#: sw/uiconfig/swriter/ui/navigatorpanel.ui:1542
+msgctxt "navigatorpanel|save|tooltip_text"
+msgid "Save Contents as well"
+msgstr "내용도 저장"
 
 #. p76EP
 #: sw/uiconfig/swriter/ui/navigatorpanel.ui:1546
@@ -8435,6 +8789,12 @@ msgctxt "numparapage|extended_tip|spinNF_NEW_START"
 msgid "Enter the number that you want to assign to the paragraph."
 msgstr "단락에 지정할 번호를 입력합니다."
 
+#. tBYXk
+#: sw/uiconfig/swriter/ui/numparapage.ui:384
+msgctxt "numparapage|checkCB_COUNT_PARA"
+msgid "_Include this paragraph in line numbering"
+msgstr "줄 번호 매기기에 이 단락 포함(_I)"
+
 #. mhtFH
 #: sw/uiconfig/swriter/ui/numparapage.ui:394
 msgctxt "numparapage|extended_tip|checkCB_COUNT_PARA"
@@ -8458,6 +8818,12 @@ msgstr "줄 번호 매기기를 다시 시작할 번호를 입력합니다"
 msgctxt "numparapage|extended_tip|NumParaPage"
 msgid "Adds or removes Outline Level, List Style, and line numbering from the paragraph. You can also reset the numbering in a numbered list."
 msgstr "단락에 개요 수준, 목록 스타일, 줄 번호 매기기를 추가하거나 제거합니다. 번호 매기기 목록의 번호를 재설정할 수도 있습니다."
+
+#. G8iDm
+#: sw/uiconfig/swriter/ui/optcaptionpage.ui:66
+msgctxt "optcaptionpage|label7"
+msgid "Category:"
+msgstr "범주:"
 
 #. PE5G2
 #: sw/uiconfig/swriter/ui/optcaptionpage.ui:94
@@ -8961,6 +9327,12 @@ msgctxt "extended_tip|squaremode"
 msgid "When this setting is enabled, the text grid will look like square page."
 msgstr "이 설정을 활성화하면 텍스트 눈금이 원고지 모양으로 표시됩니다."
 
+#. dgznZ
+#: sw/uiconfig/swriter/ui/optgeneralpage.ui:629
+msgctxt "optgeneralpage|label4"
+msgid "Word Count"
+msgstr "낱말 개수"
+
 #. qfBtq
 #: sw/uiconfig/swriter/ui/optgeneralpage.ui:644
 msgctxt "extended_tip|OptGeneralPage"
@@ -9231,6 +9603,12 @@ msgctxt "outlinenumberingpage|extended_tip|style"
 msgid "Select the paragraph style to assign to the selected outline level. Select [None] to skip the outline level."
 msgstr "선택한 개요 수준에 지정할 단락 스타일을 선택합니다. 개요 수준을 건너뛰려면 [없음]을 선택합니다."
 
+#. nrfyA
+#: sw/uiconfig/swriter/ui/outlinenumberingpage.ui:204
+msgctxt "outlinenumberingpage|label4"
+msgid "Number:"
+msgstr "번호:"
+
 #. Ee4ms
 #: sw/uiconfig/swriter/ui/outlinenumberingpage.ui:249
 msgctxt "outlinenumberingpage|extended_tip|numbering"
@@ -9266,6 +9644,18 @@ msgstr "제목 번호 앞에 표시할 텍스트를 입력합니다."
 msgctxt "outlinenumberingpage|extended_tip|suffix"
 msgid "Enter the text that you want to display after the heading number."
 msgstr "제목 번호 뒤에 표시할 텍스트를 입력합니다."
+
+#. zoAuC
+#: sw/uiconfig/swriter/ui/outlinenumberingpage.ui:401
+msgctxt "outlinenumberingpage|label8"
+msgid "Before:"
+msgstr "앞:"
+
+#. 3KmsV
+#: sw/uiconfig/swriter/ui/outlinenumberingpage.ui:415
+msgctxt "outlinenumberingpage|label9"
+msgid "After:"
+msgstr "뒤:"
 
 #. DC268
 #: sw/uiconfig/swriter/ui/outlinepositionpage.ui:89
@@ -9363,11 +9753,29 @@ msgctxt "PageFooterContent|samecontentLB|extended_tip"
 msgid "Choose which pages in the document or section show the same footer content."
 msgstr "문서 또는 구역에서 같은 꼬리말 내용을 표시할 페이지를 선택합니다."
 
+#. yEcLA
+#: sw/uiconfig/swriter/ui/pageformatpanel.ui:75
+msgctxt "pageformatpanel|orientation"
+msgid "Orientation:"
+msgstr "방향:"
+
+#. LAFBF
+#: sw/uiconfig/swriter/ui/pageformatpanel.ui:92
+msgctxt "pageformatpanel|paperwidth|tooltip_text"
+msgid "Paper Width"
+msgstr "용지 너비"
+
 #. HVdtX
 #: sw/uiconfig/swriter/ui/pageformatpanel.ui:102
 msgctxt "pageformatpanel|paperwidth|extended_tip"
 msgid "Displays the width of the selected paper format. To define a custom format, enter a width here."
 msgstr "선택한 용지 형식의 너비를 표시합니다. 사용자 정의 형식을 지정하려면 여기에 너비를 입력합니다."
+
+#. D6DaA
+#: sw/uiconfig/swriter/ui/pageformatpanel.ui:115
+msgctxt "pageformatpanel|paperheight|tooltip_text"
+msgid "Paper Height"
+msgstr "용지 높이"
 
 #. oAP2i
 #: sw/uiconfig/swriter/ui/pageformatpanel.ui:125
@@ -9410,6 +9818,12 @@ msgstr "머리글의 아래쪽 가장자리와 문서 본문의 위쪽 가장자
 msgctxt "pageheaderpanel|samecontentLB|extended_tip"
 msgid "Choose which pages in the document or section show the same header content."
 msgstr "문서 또는 구역에서 같은 머리글 내용을 표시할 페이지를 선택합니다."
+
+#. iob7E
+#: sw/uiconfig/swriter/ui/pageheaderpanel.ui:150
+msgctxt "pageheaderpanel|headertoggle|extended_tip"
+msgid "Check the box to enable headers."
+msgstr "머리글을 사용하려면 상자를 선택합니다."
 
 #. DVeaU
 #: sw/uiconfig/swriter/ui/pagenumberdlg.ui:8
@@ -9543,6 +9957,12 @@ msgctxt "pagenumberdlg|previewLabel"
 msgid "Preview"
 msgstr "미리 보기"
 
+#. PF9ME
+#: sw/uiconfig/swriter/ui/pagestylespanel.ui:48
+msgctxt "pagestylespanel|numberslabel"
+msgid "Number:"
+msgstr "번호:"
+
 #. wtJ3h
 #: sw/uiconfig/swriter/ui/pagestylespanel.ui:88
 msgctxt "pagestylespanel|numberbox|extended_tip"
@@ -9554,6 +9974,12 @@ msgstr "현재 페이지 스타일에 사용할 쪽 번호 형식을 선택합�
 msgctxt "pagestylespanel|layoutbox|extended_tip"
 msgid "Specify whether the current style should show odd pages, even pages, or both odd and even pages."
 msgstr "현재 스타일에서 홀수 페이지, 짝수 페이지 또는 홀수와 짝수 페이지를 모두 표시할지 지정합니다."
+
+#. gfUBD
+#: sw/uiconfig/swriter/ui/pagestylespanel.ui:143
+msgctxt "pagestylespanel|columnlabel"
+msgid "Columns:"
+msgstr "단:"
 
 #. ZQt8n
 #: sw/uiconfig/swriter/ui/pagestylespanel.ui:173
@@ -9699,6 +10125,12 @@ msgctxt "printeroptions|extended_tip|placeholders"
 msgid "Enable this option to print text placeholders. Disable this option to leave the text placeholders blank in the printout."
 msgstr "이 옵션을 활성화하면 텍스트 자리 표시자를 인쇄합니다. 비활성화하면 인쇄물에서 텍스트 자리 표시자가 빈칸으로 남습니다."
 
+#. 3y2Gm
+#: sw/uiconfig/swriter/ui/printeroptions.ui:106
+msgctxt "printeroptions|formcontrols"
+msgid "Form controls"
+msgstr "양식 컨트롤(~S)"
+
 #. y7HG4
 #: sw/uiconfig/swriter/ui/printeroptions.ui:114
 msgctxt "printeroptions|extended_tip|formcontrols"
@@ -9734,6 +10166,18 @@ msgstr "이 옵션을 활성화하면 자동으로 삽입된 빈 페이지를 �
 msgctxt "extended_tip|graphics"
 msgid "Specifies whether the graphics of your text document are printed."
 msgstr "텍스트 문서의 그래픽을 인쇄할지 지정합니다."
+
+#. YXZkf
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:53
+msgctxt "printoptionspage|formcontrols"
+msgid "Form control_s"
+msgstr "양식 컨트롤(_S)"
+
+#. awozF
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:61
+msgctxt "extended_tip|formcontrols"
+msgid "Specifies whether the form control fields of the text document are printed."
+msgstr "텍스트 문서의 양식 컨트롤 필드를 인쇄할지 여부를 지정합니다."
 
 #. DAfze
 #: sw/uiconfig/swriter/ui/printoptionspage.ui:80
@@ -10004,6 +10448,12 @@ msgstr "필드 내용 복사(_F)..."
 msgctxt "renameobjectdialog|label2"
 msgid "New name:"
 msgstr "새 이름:"
+
+#. vtbE3
+#: sw/uiconfig/swriter/ui/savelabeldialog.ui:166
+msgctxt "savelabeldialog|label1"
+msgid "Options"
+msgstr "옵션"
 
 #. Z9GeF
 #: sw/uiconfig/swriter/ui/sectionpage.ui:105
@@ -10341,6 +10791,12 @@ msgctxt "sidebarwrap|wrapthrough|tooltip_text"
 msgid "Through"
 msgstr "통과"
 
+#. Ceifw
+#: sw/uiconfig/swriter/ui/sortdialog.ui:123
+msgctxt "sortdialog|column"
+msgid "Column"
+msgstr "열"
+
 #. ASaRk
 #: sw/uiconfig/swriter/ui/sortdialog.ui:191
 msgctxt "sortdialog|extended_tip|up1"
@@ -10431,11 +10887,29 @@ msgctxt "sortdialog|extended_tip|typelb3"
 msgid "Select the sorting option that you want to use."
 msgstr "사용할 정렬 옵션을 선택합니다."
 
+#. dY8Rr
+#: sw/uiconfig/swriter/ui/sortdialog.ui:612
+msgctxt "sortdialog|columns"
+msgid "Columns"
+msgstr "열"
+
 #. PviSN
 #: sw/uiconfig/swriter/ui/sortdialog.ui:621
 msgctxt "sortdialog|extended_tip|columns"
 msgid "Sorts the columns in the table according to the current sort options."
 msgstr "현재 정렬 옵션에 따라 표의 열을 정렬합니다."
+
+#. dE3Av
+#: sw/uiconfig/swriter/ui/sortdialog.ui:695
+msgctxt "sortdialog|extended_tip|tabs"
+msgid "If the selected paragraphs correspond to a list separated by tabs, select this option."
+msgstr "선택된 단락이 탭으로 구분되어 있는 목록과 일치하면 이 옵션를 선택합니다."
+
+#. Nd8XG
+#: sw/uiconfig/swriter/ui/sortdialog.ui:882
+msgctxt "sortdialog|extended_tip|matchcase"
+msgid "Distinguishes between uppercase and lowercase letters when you sort a table. For Asian languages special handling applies."
+msgstr "표를 정렬할 때 대문자와 소문자를 구별합니다. 아시아 언어의 경우 특수한 처리가 적용됩니다."
 
 #. CFBDU
 #: sw/uiconfig/swriter/ui/spellmenu.ui:20
@@ -10497,6 +10971,12 @@ msgctxt "tablecolumnpage|extended_tip|adaptwidth"
 msgid "Reduces or increases table width with modified column width."
 msgstr "변경한 열 너비에 맞춰 표 너비를 줄이거나 늘립니다."
 
+#. MnC6Z
+#: sw/uiconfig/swriter/ui/tablecolumnpage.ui:94
+msgctxt "tablecolumnpage|adaptcolumns"
+msgid "Ad_just columns proportionally"
+msgstr "열 너비 비례 조정(_J)"
+
 #. Pmoga
 #: sw/uiconfig/swriter/ui/tablecolumnpage.ui:102
 msgctxt "tablecolumnpage|extended_tip|adaptcolumns"
@@ -10509,17 +10989,119 @@ msgctxt "tablecolumnpage|extended_tip|space"
 msgid "Displays the amount of space that is available for adjusting the width of the columns. To set the width of the table, click the Table tab."
 msgstr "열 너비 조정에 사용할 수 있는 공간의 크기를 표시합니다. 표 너비를 설정하려면 표 탭을 클릭합니다."
 
+#. GZ93v
+#: sw/uiconfig/swriter/ui/tablecolumnpage.ui:199
+msgctxt "tablecolumnpage|width2-atkobject"
+msgid "Column 2 Width"
+msgstr "2열 너비"
+
+#. emUrw
+#: sw/uiconfig/swriter/ui/tablecolumnpage.ui:222
+msgctxt "tablecolumnpage|width3-atkobject"
+msgid "Column 3 Width"
+msgstr "3열 너비"
+
+#. 56Y2z
+#: sw/uiconfig/swriter/ui/tablecolumnpage.ui:245
+msgctxt "tablecolumnpage|width4-atkobject"
+msgid "Column 4 Width"
+msgstr "4열 너비"
+
+#. ZBDu2
+#: sw/uiconfig/swriter/ui/tablecolumnpage.ui:268
+msgctxt "tablecolumnpage|width5-atkobject"
+msgid "Column 5 Width"
+msgstr "5열 너비"
+
+#. 3eDE3
+#: sw/uiconfig/swriter/ui/tablecolumnpage.ui:291
+msgctxt "tablecolumnpage|width6-atkobject"
+msgid "Column 6 Width"
+msgstr "6열 너비"
+
+#. cLHfy
+#: sw/uiconfig/swriter/ui/tablecolumnpage.ui:402
+msgctxt "tablecolumnpage|width1-atkobject"
+msgid "Column 1 Width"
+msgstr "1열 너비"
+
 #. MFwr2
 #: sw/uiconfig/swriter/ui/tablecolumnpage.ui:477
 msgctxt "tablecolumnpage|frmTitle"
 msgid "Columns"
 msgstr "열"
 
+#. YVWhW
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:51
+msgctxt "tabletextflowpage|break"
+msgid "_Break"
+msgstr "나누기(_B)"
+
+#. ATESc
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:99
+msgctxt "tabletextflowpage|column"
+msgid "Col_umn"
+msgstr "단(_U)"
+
+#. bU9Sj
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:111
+msgctxt "tabletextflowpage|extended_tip|column"
+msgid "Inserts a column break before or after the table on a multi-column page."
+msgstr "다중 단 페이지에서 표 앞이나 뒤에 단 나누기를 삽입합니다."
+
+#. bFvFr
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:122
+msgctxt "tabletextflowpage|before"
+msgid "Be_fore"
+msgstr "앞(_F)"
+
+#. wCFtD
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:134
+msgctxt "tabletextflowpage|extended_tip|before"
+msgid "Inserts a page or column break before the table."
+msgstr "표 앞에 페이지 나누기나 단 나누기를 삽입합니다."
+
+#. x9LiQ
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:145
+msgctxt "tabletextflowpage|after"
+msgid "_After"
+msgstr "뒤(_A)"
+
+#. y4ECA
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:157
+msgctxt "tabletextflowpage|extended_tip|after"
+msgid "Inserts a page or column break after the table."
+msgstr "표 뒤에 페이지 나누기나 단 나누기를 삽입합니다."
+
+#. NMMdy
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:195
+msgctxt "tabletextflowpage|extended_tip|pagestyle"
+msgid "Applies the page style that you specify to the first page that follows the page break."
+msgstr "페이지 나누기 뒤에 오는 첫 번째 페이지에 지정한 페이지 스타일을 적용합니다."
+
 #. b8xXZ
 #: sw/uiconfig/swriter/ui/tabletextflowpage.ui:230
 msgctxt "tabletextflowpage|extended_tip|pagenonf"
 msgid "Enter the page number for the first page that follows the break. If you want to continue the current page numbering, leave the checkbox unchecked."
 msgstr "나누기 다음에 오는 첫 페이지의 페이지 번호를 입력합니다. 현재 페이지 번호를 이어서 매기려면 확인란을 선택하지 않습니다."
+
+#. QXXZK
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:274
+msgctxt "tabletextflowpage|extended_tip|split"
+msgid "Allows a page break or column break between the rows of a table."
+msgstr "표의 행 사이에 페이지 나누기나 단 나누기를 허용합니다."
+
+#. HYN9t
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:295
+msgctxt "tabletextflowpage|extended_tip|splitrow"
+msgid "Allows a page break or column break inside a row of the table."
+msgstr "표 행 내에서 페이지 나누기나 단 나누기를 허용합니다."
+
+#. jGCyC
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:306
+msgctxt "tabletextflowpage|keep"
+msgid "_Keep with next paragraph"
+msgstr "다음 단락과 함께 유지(_K)"
 
 #. RgbAV
 #: sw/uiconfig/swriter/ui/tabletextflowpage.ui:348
@@ -10533,11 +11115,23 @@ msgctxt "tabletextflowpage|liststore1"
 msgid "Vertical (bottom to top)"
 msgstr "세로(아래에서 위로)"
 
+#. 5CGH9
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:350
+msgctxt "tabletextflowpage|liststore1"
+msgid "Use superordinate object settings"
+msgstr "상위 개체 설정 사용"
+
 #. FJnts
 #: sw/uiconfig/swriter/ui/tabletextflowpage.ui:354
 msgctxt "tabletextflowpage|extended_tip|textorientation"
 msgid "Select the orientation for the text in the cells."
 msgstr "셀 안 텍스트의 방향을 선택합니다."
+
+#. hLzfu
+#: sw/uiconfig/swriter/ui/tabletextflowpage.ui:433
+msgctxt "tabletextflowpage|extended_tip|repeatheadernf"
+msgid "Enter the number of rows to include in the heading."
+msgstr "제목에 포함할 행 수를 입력합니다."
 
 #. gKTob
 #: sw/uiconfig/swriter/ui/templatedialog1.ui:32
@@ -10567,7 +11161,7 @@ msgstr "중지(_S)"
 #: sw/uiconfig/swriter/ui/testmailsettings.ui:222
 msgctxt "testmailsettings|label8"
 msgid "%PRODUCTNAME is testing the email account settings..."
-msgstr "%PRODUCTNAME이(가) 전자 메일 계정 설정을 테스트하는 중입니다..."
+msgstr "%PRODUCTNAME가 전자 메일 계정 설정을 테스트하는 중입니다..."
 
 #. Ngg9E
 #: sw/uiconfig/swriter/ui/textgridpage.ui:155
@@ -10658,6 +11252,12 @@ msgstr "클릭하여 페이지 스타일을 편집합니다."
 msgctxt "titlepage|extended_tip|DLG_TITLEPAGE"
 msgid "Insert title pages in your document."
 msgstr "문서에 제목 페이지를 삽입합니다."
+
+#. Yk7XD
+#: sw/uiconfig/swriter/ui/tocdialog.ui:8
+msgctxt "tocdialog|TocDialog"
+msgid "Table of Contents, Index or Bibliography"
+msgstr "목차, 색인 또는 참고 문헌"
 
 #. 49G83
 #: sw/uiconfig/swriter/ui/tocdialog.ui:83
@@ -10887,6 +11487,12 @@ msgctxt "tocindexpage|liststore1"
 msgid "User-Defined Index"
 msgstr "사용자 정의 색인"
 
+#. CCQdU
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:114
+msgctxt "tocindexpage|liststore1"
+msgid "Table of Objects"
+msgstr "개체 목차"
+
 #. zR6VT
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:119
 msgctxt "tocindexpage|extended_tip|type"
@@ -10953,6 +11559,18 @@ msgctxt "tocindexpage|extended_tip|indexmarks"
 msgid "Choose this option to include any index entries inserted in the document for the selected index “Type”. Use “Insert - Table of Contents and Index - Index Entry” to insert index entries in the document."
 msgstr "선택한 색인 “유형”에 대해 문서에 삽입한 색인 항목을 포함하려면 이 옵션을 선택합니다. 문서에 색인 항목을 삽입하려면 “삽입 - 목차 및 색인 - 색인 항목”을 사용합니다."
 
+#. 7xipZ
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:406
+msgctxt "tocindexpage|extended_tip|fromtables"
+msgid "Includes tables in the index."
+msgstr "색인에 표를 포함합니다."
+
+#. rC8Gw
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:417
+msgctxt "tocindexpage|fromframes"
+msgid "Te_xt frames"
+msgstr "텍스트 프레임(_X)"
+
 #. TotLy
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:425
 msgctxt "tocindexpage|extended_tip|fromframes"
@@ -10981,19 +11599,49 @@ msgstr "표, 그림, 프레임, OLE 개체에 바로 앞 제목의 개요 수준
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:512
 msgctxt "tocindexpage|addstylescb|tooltip_text"
 msgid "Include selected paragraph styles in the index. Click the “Assign Styles” button."
-msgstr "선택한 단락 스타일을 색인에 포함합니다. “스타일 할당” 단추를 클릭합니다."
+msgstr "선택한 단락 스타일을 색인에 포함합니다. “스타일 지정” 단추를 클릭합니다."
 
 #. mDsDx
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:517
 msgctxt "tocindexpage|extended_tip|addstylescb"
 msgid "Includes the paragraph styles that you specify in the Assign Styles dialog as index entries. To select the paragraph styles that you want to include in the index, click the Assign Styles (...) button to the right of this box."
-msgstr "스타일 할당 대화 상자에서 지정한 단락 스타일을 색인 항목으로 포함합니다. 색인에 포함할 단락 스타일을 선택하려면 이 상자 오른쪽의 스타일 할당(...) 단추를 클릭합니다."
+msgstr "스타일 지정 대화 상자에서 지정한 단락 스타일을 색인 항목으로 포함합니다. 색인에 포함할 단락 스타일을 선택하려면 이 상자 오른쪽의 스타일 지정(...) 단추를 클릭합니다."
 
 #. QKGJv
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:562
 msgctxt "tocindexpage|extended_tip|styles"
 msgid "Opens the Assign Styles dialog, where you can select the paragraph styles to include in the index by choosing the outline level for where the style should be placed."
-msgstr "스타일 할당 대화 상자를 엽니다. 여기에서 스타일을 배치할 개요 수준을 골라 색인에 포함할 단락 스타일을 선택할 수 있습니다."
+msgstr "스타일 지정 대화 상자를 엽니다. 여기에서 스타일을 배치할 개요 수준을 골라 색인에 포함할 단락 스타일을 선택할 수 있습니다."
+
+#. zRKYU
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:623
+msgctxt "tocindexpage|objnames"
+msgid "Object names"
+msgstr "개체 이름"
+
+#. E8n8f
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:652
+msgctxt "tocindexpage|categoryft"
+msgid "Category:"
+msgstr "범주:"
+
+#. 7h4vk
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:681
+msgctxt "tocindexpage|displayft"
+msgid "Display:"
+msgstr "표시:"
+
+#. CmrdM
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:697
+msgctxt "tocindexpage|display"
+msgid "Category and Number"
+msgstr "범주 및 번호"
+
+#. NZYCR
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:802
+msgctxt "tocindexpage|extended_tip|objects"
+msgid "Select the object types that you want to include in a table of objects."
+msgstr "개체 목차에 포함할 개체 유형을 선택합니다."
 
 #. wes3j
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:859
@@ -11013,6 +11661,12 @@ msgctxt "tocindexpage|extended_tip|useff"
 msgid "Replaces identical index entries that occur on the directly following page(s), with a single entry that lists the first page number and a “f” or “ff”. For example, the entries “View 10, View 11” are combined as “View 10f”, and “View 10, View 11, View 12” as “View 10ff”. Actual appearance depends on the locale setting, but can be overridden with Sort - Language."
 msgstr "바로 다음 페이지에 나오는 동일한 색인 항목을 첫 페이지 번호와 “f” 또는 “ff”를 표시한 하나의 항목으로 바꿉니다. 예를 들어 “보기 10, 보기 11” 항목은 “보기 10f”로, “보기 10, 보기 11, 보기 12”는 “보기 10ff”로 결합됩니다. 실제 모양은 로캘 설정에 따라 다르지만 정렬 - 언어에서 재정의할 수 있습니다."
 
+#. Uivc8
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:890
+msgctxt "tocindexpage|usedash"
+msgid "Combine with -"
+msgstr "-로 결합"
+
 #. vtHCN
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:899
 msgctxt "tocindexpage|extended_tip|usedash"
@@ -11024,6 +11678,48 @@ msgstr "연속된 페이지에 나오는 동일한 색인 항목을 해당 항�
 msgctxt "tocindexpage|extended_tip|casesens"
 msgid "Distinguishes between uppercase and lowercase letters in otherwise identical index entries. For Asian languages special handling applies."
 msgstr "대소문자 외에는 동일한 색인 항목에서 대문자와 소문자를 구분합니다. 아시아 언어에는 특별한 처리가 적용됩니다."
+
+#. e35vc
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:930
+msgctxt "tocindexpage|initcaps"
+msgid "AutoCapitalize entries"
+msgstr "항목 첫 글자 자동 대문자"
+
+#. iyXrS
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:949
+msgctxt "tocindexpage|keyasentry"
+msgid "Keys as separate entries"
+msgstr "키를 별도 항목으로"
+
+#. AGmXC
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:968
+msgctxt "tocindexpage|fromfile"
+msgid "_Concordance file"
+msgstr "일치 파일(_C)"
+
+#. nchGe
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:976
+msgctxt "tocindexpage|extended_tip|fromfile"
+msgid "Automatically marks index entries using a concordance file - a list of words to include in an index."
+msgstr "일치 파일(색인에 포함할 낱말 목록)을 사용하여 색인 항목을 자동으로 표시합니다."
+
+#. 3F5So
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:1017
+msgctxt "tocindexpage|label5"
+msgid "Options"
+msgstr "옵션"
+
+#. x3YvG
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:1114
+msgctxt "tocindexpage|extended_tip|keytype"
+msgid "Select numeric when you want to sort numbers by value, such as in 1, 2, 12. Select alphanumeric, when you want to sort the numbers by character code, such as in 1, 12, 2."
+msgstr "1, 2, 12처럼 값 순서로 숫자를 정렬하려면 숫자를 선택하고, 1, 12, 2처럼 문자 코드 순서로 정렬하려면 영숫자를 선택합니다."
+
+#. Q9AQ5
+#: sw/uiconfig/swriter/ui/tocindexpage.ui:1188
+msgctxt "tocindexpage|numberentries"
+msgid "_Number entries"
+msgstr "항목에 번호 매기기(_N)"
 
 #. K3u4p
 #: sw/uiconfig/swriter/ui/tocindexpage.ui:1220
@@ -11108,6 +11804,18 @@ msgstr "프레임을 이동할 때 프레임 주위에 맞춤선을 표시합니
 msgctxt "extended_tip|graphics"
 msgid "Specifies whether to display images and objects on the screen."
 msgstr "화면에 이미지와 개체를 표시할지 지정합니다."
+
+#. jfsAp
+#: sw/uiconfig/swriter/ui/viewoptionspage.ui:152
+msgctxt "viewoptionspage|drawings"
+msgid "Dra_wings and controls"
+msgstr "그리기와 컨트롤(_W)"
+
+#. 9Rs4o
+#: sw/uiconfig/swriter/ui/viewoptionspage.ui:160
+msgctxt "extended_tip|drawings"
+msgid "Displays the drawings and controls contained in your document."
+msgstr "문서에 포함된 그리기와 컨트롤을 표시합니다."
 
 #. YonUg
 #: sw/uiconfig/swriter/ui/viewoptionspage.ui:171
@@ -11313,6 +12021,12 @@ msgctxt "warnhiddensectiondialog|WarnHiddenSectionDialog"
 msgid "There are hidden sections in the deleted area."
 msgstr "삭제한 영역에 숨긴 구역이 있습니다."
 
+#. DAAyA
+#: sw/uiconfig/swriter/ui/watermarkdialog.ui:118
+msgctxt "watermarkdialog|extended_tip|TextInput"
+msgid "Enter the watermark text to be displayed as image in the page background."
+msgstr "페이지 배경에 이미지로 표시할 워터마크 텍스트를 입력합니다."
+
 #. CAaVN
 #: sw/uiconfig/swriter/ui/watermarkdialog.ui:186
 msgctxt "watermarkdialog|extended_tip|Angle"
@@ -11343,6 +12057,30 @@ msgctxt "watermarkdialog|extended_tip|WatermarkDialog"
 msgid "Insert a watermark text in the current page style background."
 msgstr "현재 페이지 스타일의 배경에 워터마크 텍스트를 삽입합니다."
 
+#. ekn6L
+#: sw/uiconfig/swriter/ui/wordcount-mobile.ui:8
+msgctxt "wordcount-mobile|WordCountDialog"
+msgid "Word Count"
+msgstr "낱말 개수"
+
+#. RBG3u
+#: sw/uiconfig/swriter/ui/wordcount-mobile.ui:133 sw/uiconfig/swriter/ui/wordcount-mobile.ui:325
+msgctxt "wordcount-mobile|label1"
+msgid "Words"
+msgstr "낱말 개수"
+
+#. sTP2G
+#: sw/uiconfig/swriter/ui/wordcount-mobile.ui:157 sw/uiconfig/swriter/ui/wordcount-mobile.ui:619
+msgctxt "wordcount-mobile|label2"
+msgid "Characters including spaces"
+msgstr "공백을 포함한 글자 수"
+
+#. 9Wbgf
+#: sw/uiconfig/swriter/ui/wordcount-mobile.ui:181 sw/uiconfig/swriter/ui/wordcount-mobile.ui:301
+msgctxt "wordcount-mobile|label3"
+msgid "Characters excluding spaces"
+msgstr "공백을 제외한 글자 수"
+
 #. aWzKF
 #: sw/uiconfig/swriter/ui/wordcount-mobile.ui:205 sw/uiconfig/swriter/ui/wordcount-mobile.ui:277
 msgctxt "wordcount-mobile|cjkcharsft"
@@ -11354,6 +12092,30 @@ msgstr "아시아 문자 및 한글 단어"
 msgctxt "wordcount-mobile|comments"
 msgid "Comments"
 msgstr "코멘트"
+
+#. bNHAL
+#: sw/uiconfig/swriter/ui/wordcount.ui:8
+msgctxt "wordcount|WordCountDialog"
+msgid "Word Count"
+msgstr "낱말 개수"
+
+#. 4rhHV
+#: sw/uiconfig/swriter/ui/wordcount.ui:76
+msgctxt "wordcount|label1"
+msgid "Words"
+msgstr "낱말 개수"
+
+#. MjCM7
+#: sw/uiconfig/swriter/ui/wordcount.ui:88
+msgctxt "wordcount|label2"
+msgid "Characters including spaces"
+msgstr "공백을 포함한 글자 수"
+
+#. cnynW
+#: sw/uiconfig/swriter/ui/wordcount.ui:100
+msgctxt "wordcount|label3"
+msgid "Characters excluding spaces"
+msgstr "공백을 제외한 글자 수"
 
 #. a8cDA
 #: sw/uiconfig/swriter/ui/wordcount.ui:232
@@ -11426,6 +12188,36 @@ msgstr "개체를 문서의 별도 줄에 놓습니다. 문서의 텍스트는 �
 msgctxt "wrappage|extended_tip|optimal"
 msgid "Automatically wraps text to the left, to the right, or on all four sides of the border frame of the object. If the distance between the object and the page margin is less than 2 cm, the text is not wrapped."
 msgstr "개체 테두리 프레임의 왼쪽, 오른쪽 또는 네 면 모두에 텍스트를 자동으로 배치합니다. 개체와 페이지 여백 사이의 거리가 2cm 미만이면 텍스트를 배치하지 않습니다."
+
+#. AXBwG
+#: sw/uiconfig/swriter/ui/wrappage.ui:523
+msgctxt "wrappage|extended_tip|left"
+msgid "Enter the amount of space that you want between the left edge of the object and the text."
+msgstr "개체의 왼쪽 모서리와 텍스트 사이에 둘 간격을 입력합니다."
+
+#. xChMU
+#: sw/uiconfig/swriter/ui/wrappage.ui:542
+msgctxt "wrappage|extended_tip|right"
+msgid "Enter the amount of space that you want between the right edge of the object and the text."
+msgstr "개체의 오른쪽 모서리와 텍스트 사이에 둘 간격을 입력합니다."
+
+#. p4GHR
+#: sw/uiconfig/swriter/ui/wrappage.ui:561
+msgctxt "wrappage|extended_tip|top"
+msgid "Enter the amount of space that you want between the top edge of the object and the text."
+msgstr "개체의 위쪽 가장자리와 텍스트 사이에 둘 간격을 입력합니다."
+
+#. GpgCP
+#: sw/uiconfig/swriter/ui/wrappage.ui:580
+msgctxt "wrappage|extended_tip|bottom"
+msgid "Enter the amount of space that you want between the bottom edge of the object and the text."
+msgstr "개체의 아래쪽 가장자리와 텍스트 사이에 둘 간격을 입력합니다."
+
+#. LGNvR
+#: sw/uiconfig/swriter/ui/wrappage.ui:627
+msgctxt "wrappage|anchoronly"
+msgid "_First paragraph"
+msgstr "첫 번째 단락(_F)"
 
 #. RjfUh
 #: sw/uiconfig/swriter/ui/wrappage.ui:635
@@ -11683,11 +12475,11 @@ msgstr "스타일 지정 대화 상자에서 지정한 단락 스타일을 색�
 
 msgctxt "columnpage|back-atkobject"
 msgid "Previous Column"
-msgstr "이전 열"
+msgstr "이전 단"
 
 msgctxt "columnpage|next-atkobject"
 msgid "Next Column"
-msgstr "다음 열"
+msgstr "다음 단"
 
 msgctxt "columnpage|columnlinecolorft"
 msgid "_Color:"
@@ -11695,7 +12487,7 @@ msgstr "색상(_C):"
 
 msgctxt "columnpage|extended_tip|column-iconview"
 msgid "Enter the number of columns that you want in the page, frame, or section."
-msgstr "페이지, 프레임 또는 구역에 원하는 열 수를 입력합니다."
+msgstr "페이지, 프레임 또는 구역에 원하는 단 수를 입력합니다."
 
 msgctxt "tocentriespage|typeft"
 msgid "_Type"

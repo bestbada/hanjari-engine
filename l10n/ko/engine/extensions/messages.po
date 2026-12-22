@@ -82,17 +82,57 @@ msgctxt "RID_STR_INACTIVESELECTIONTEXTCOLOR"
 msgid "Inactive selection text color"
 msgstr "비활성 선택 영역 텍스트 색"
 
+#. AnnUr
+#: extensions/inc/strings.hrc:265
+msgctxt "RID_STR_CONFIRM_DELETE_DATA_TYPE"
+msgid ""
+"Do you want to delete the data type '#type#' from the model?\n"
+"Please note that this will affect all controls which are bound to this data type."
+msgstr ""
+"데이터 형식 '#type#'을(를) 모델에서 삭제하시겠습니까?\n"
+"삭제하면 이 데이터 형식에 바인딩된 모든 컨트롤에 영향을 주게 됩니다."
+
+#. ypu3s
+#: extensions/inc/strings.hrc:277
+msgctxt "RID_STR_PROPTITLE_HIDDENCONTROL"
+msgid "Hidden Control"
+msgstr "숨겨진 컨트롤"
+
+#. oXGS4
+#: extensions/inc/strings.hrc:278
+msgctxt "RID_STR_PROPTITLE_UNKNOWNCONTROL"
+msgid "Control (unknown type)"
+msgstr "컨트롤(알 수 없는 유형)"
+
+#. qT2Ed
+#: extensions/inc/strings.hrc:279
+msgctxt "RID_STR_PROPTITLE_IMAGECONTROL"
+msgid "Image Control"
+msgstr "이미지 컨트롤"
+
 #. op5EA
 #: extensions/inc/strings.hrc:286
 msgctxt "RID_STR_PROPTITLE_DBGRID"
 msgid "Table Control"
 msgstr "표 컨트롤"
 
+#. sefJb
+#: extensions/inc/strings.hrc:297
+msgctxt "RID_UPDATE_STR_NO_UPD_FOUND"
+msgid "%PRODUCTNAME %PRODUCTVERSION is up to date."
+msgstr "%PRODUCTNAME %PRODUCTVERSION는 최신 버전입니다."
+
 #. AQZW2
 #: extensions/inc/strings.hrc:338
 msgctxt "STR_SLOW_PREVIEW"
 msgid "The device does not offer a preview option. Therefore, a normal scan will be used as a preview instead. This may take a considerable amount of time."
 msgstr "이 장치는 미리 보기 옵션을 제공하지 않습니다. 따라서, 일반 스캔이 미리 보기 대신 사용됩니다. 미리 보기 보다 오래 걸릴 수 있습니다."
+
+#. ovzSX
+#: extensions/uiconfig/sabpilot/ui/contenttablepage.ui:228
+msgctxt "contenttablepage|label2"
+msgid "Control"
+msgstr "컨트롤"
 
 #. iPwFJ
 #: extensions/uiconfig/sabpilot/ui/datasourcepage.ui:134
@@ -110,7 +150,7 @@ msgid ""
 "\n"
 "Click the button below to open another dialog where you can enter the settings for your data source."
 msgstr ""
-"주소 데이터를 템플릿에 넣으려면 %PRODUCTNAME이 어느 필드에 어떤 데이터가 있는지 알아야 합니다.\n"
+"주소 데이터를 템플릿에 넣으려면 %PRODUCTNAME가 어느 필드에 어떤 데이터가 있는지 알아야 합니다.\n"
 "\n"
 "예를 들어 전자 메일 주소를 \"email\", \"E-mail\", \"EM\" 또는 전혀 다른 이름의 필드에 저장했을 수 있습니다.\n"
 "\n"
@@ -326,6 +366,12 @@ msgctxt "hyperlinkfield|tooltip"
 msgid "Activate link"
 msgstr "링크 활성화"
 
+#. aEYXg
+#: extensions/uiconfig/spropctrlr/ui/labelselectiondialog.ui:99
+msgctxt "labelselectiondialog|label"
+msgid "These are control fields that can be used as label fields for the $controlclass$ $controlname$."
+msgstr "이 필드는 $control_class$ $control_name$에 대한 레이블 필드로 사용할 수 있는 컨트롤 필드입니다."
+
 #. NT324
 #: extensions/uiconfig/spropctrlr/ui/labelselectiondialog.ui:170
 msgctxt "labelselectiondialog|extended_tip|noassignment"
@@ -343,6 +389,18 @@ msgstr "컨트롤 레이블의 원본을 지정합니다."
 msgctxt "multiline|tooltip"
 msgid "Multiline Editing"
 msgstr "여러 줄 편집"
+
+#. bdEtz
+#: extensions/uiconfig/spropctrlr/ui/taborder.ui:147
+msgctxt "taborder|extended_tip|CTRLtree"
+msgid "Lists all controls in the form. These controls can be selected with the tab key in the given order from top to bottom."
+msgstr "양식의 모든 컨트롤을 나열합니다. Tab 키를 사용하여 맨 위에서 맨 아래까지 지정된 순서대로 이러한 컨트롤을 선택할 수 있습니다."
+
+#. nQDDz
+#: extensions/uiconfig/spropctrlr/ui/taborder.ui:219
+msgctxt "taborder|label2"
+msgid "Controls"
+msgstr "컨트롤"
 
 msgctxt "RID_STR_CONFIRM_DELETE_DATA_TYPE"
 msgid "Do you want to delete the data type '#type#' from the model?\n"
