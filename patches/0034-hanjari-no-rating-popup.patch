@@ -1,0 +1,32 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index f980dfa..6a89a64 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -155,7 +155,6 @@ public class LOActivity extends AppCompatActivity {
+     private COWebViewClient mWebViewClient = null;
+     private SharedPreferences sPrefs;
+     private Handler mMainHandler = null;
+-    private RateAppController rateAppController;
+ 
+     private boolean isDocEditable = false;
+     private boolean isDocDebuggable = BuildConfig.DEBUG;
+@@ -391,10 +390,6 @@ public class LOActivity extends AppCompatActivity {
+ 
+         setContentView(R.layout.lolib_activity_main);
+         mProgressDialog = new ProgressDialog(this);
+-        if (BuildConfig.GOOGLE_PLAY_ENABLED)
+-            this.rateAppController = new RateAppController(this);
+-        else
+-            this.rateAppController = null;
+         this.mActivity = this;
+ 
+         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+@@ -1857,8 +1852,6 @@ public class LOActivity extends AppCompatActivity {
+ 
+                 if (messageID.equals("finish")) {
+                     mProgressDialog.dismiss();
+-                    if (BuildConfig.GOOGLE_PLAY_ENABLED && rateAppController != null)
+-                        rateAppController.askUserForRating();
+                     return;
+                 }
+ 
