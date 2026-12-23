@@ -4839,7 +4839,7 @@ msgstr "드롭다운 삽입"
 
 #: src/control/Control.Menubar.ts:444 src/control/Control.Menubar.ts:1511
 msgid "Insert Picture"
-msgstr "그림 삽입"
+msgstr "이미지 삽입"
 
 #: src/control/Control.Menubar.ts:445 src/control/Control.Menubar.ts:1512
 msgid "Insert Date"
@@ -5415,7 +5415,7 @@ msgstr "애니메이션"
 
 #: src/control/Control.Notebookbar.js:668 src/control/Control.NotebookbarWriter.js:3148
 msgid "Fill Color (Transparent Pictures Only)"
-msgstr "채우기 색(투명 그림만 해당)"
+msgstr "채우기 색(투명 이미지만 해당)"
 
 #: src/control/Control.Notebookbar.js:678
 msgid "Area"
@@ -5491,7 +5491,7 @@ msgstr "도형"
 
 #: src/control/Control.NotebookbarCalc.js:85 src/control/Control.NotebookbarDraw.js:115 src/control/Control.NotebookbarImpress.js:168 src/control/Control.NotebookbarWriter.js:121 src/control/Control.NotebookbarWriter.js:1729 src/layer/marker/TextInput.js:670
 msgid "Picture"
-msgstr "그림"
+msgstr "이미지"
 
 #: src/control/Control.NotebookbarCalc.js:92 src/control/Control.NotebookbarDraw.js:122 src/control/Control.NotebookbarImpress.js:175 src/control/Control.NotebookbarWriter.js:128 src/layer/marker/TextInput.js:683
 msgid "Chart"
@@ -9978,7 +9978,7 @@ msgstr "머무르기"
 
 #. Control.SlideLinkCompare.tsx
 msgid "The picture of the source slide is not available."
-msgstr "원본 슬라이드의 그림을 사용할 수 없습니다."
+msgstr "원본 슬라이드의 이미지를 사용할 수 없습니다."
 
 #. Control.SlideLinkCompare.tsx
 msgid "Slide {0}, will be removed"

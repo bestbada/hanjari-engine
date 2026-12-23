@@ -15618,3 +15618,21 @@ msgstr "탭을 삽입합니다. 탭에 점 채움선을 추가하려면 채울 �
 msgctxt "extended_tip|comments"
 msgid "Displays comments. Click a comment to edit the text. Use the context menu in Navigator to locate or delete a comment. Use the comments's context menu to delete this comment or all comments or all comments of this author."
 msgstr "코멘트를 표시합니다. 코멘트를 클릭하여 텍스트를 편집합니다. 탐색기의 컨텍스트 메뉴를 사용하여 코멘트를 찾거나 삭제합니다. 코멘트의 컨텍스트 메뉴를 사용하여 이 코멘트, 모든 코멘트 또는 이 작성자의 모든 코멘트를 삭제합니다."
+
+#. K9pGA
+#: sw/uiconfig/swriter/ui/printeroptions.ui:46
+msgctxt "printeroptions|pictures"
+msgid "Images and other graphic objects"
+msgstr "이미지와 기타 그래픽 개체"
+
+#. xxmtW
+#: sw/uiconfig/swriter/ui/printoptionspage.ui:34
+msgctxt "printoptionspage|graphics"
+msgid "_Images and objects"
+msgstr "이미지와 개체(_I)"
+
+#. UvEJG
+#: sw/uiconfig/swriter/ui/viewoptionspage.ui:114
+msgctxt "viewoptionspage|graphics"
+msgid "_Images and objects"
+msgstr "이미지와 개체(_I)"
