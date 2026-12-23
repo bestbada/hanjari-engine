@@ -1,0 +1,47 @@
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+index 2e017bd..89d6854 100644
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -83,6 +83,7 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 			this._RTL = true;
+ 
+ 		this.container = container;
++		if (document.documentElement.classList.contains('hanjari-phone')) this._keepPhoneScroll();
+ 
+ 		this.loadTab();
+ 
+@@ -297,6 +298,26 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 		}
+ 
+ 		JSDialog.RefreshScrollables();
++		this._restorePhoneScroll();
++	},
++
++	// 한자리: 단추 줄을 손으로 민 자리를 탭마다 기억한다. 줄을 다시 만들거나 폰을 돌려 저절로 바뀐 자리는 적지 않는다
++	_keepPhoneScroll: function() {
++		const bar = this.container;
++		this._phoneScroll = this._phoneScroll || {};
++		let draggedWidth = 0;
++		bar.addEventListener('touchstart', () => { draggedWidth = 0; }, { passive: true });
++		bar.addEventListener('touchmove', () => { draggedWidth = bar.clientWidth; }, { passive: true });
++		bar.addEventListener('scroll', () => {
++			if (draggedWidth && draggedWidth === bar.clientWidth)
++				this._phoneScroll[this._selectedTabId()] = bar.scrollLeft;
++		}, { passive: true });
++		new ResizeObserver(() => this._restorePhoneScroll()).observe(bar);
++	},
++
++	_restorePhoneScroll: function() {
++		if (this._phoneScroll && this.container)
++			this.container.scrollLeft = this._phoneScroll[this._selectedTabId()] || 0;
+ 	},
+ 
+ 	setTabs: function(tabs) {
+@@ -317,6 +338,7 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 	selectedTab: function(tabName) {
+ 		// implement in child classes
+ 		this._lastSelectedTabName = tabName;
++		this._restorePhoneScroll();
+ 	},
+ 
+ 	getInitialTabId: function() {

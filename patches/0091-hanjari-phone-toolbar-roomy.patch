@@ -1,0 +1,75 @@
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+index 86ee888..d515181 100644
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1517,7 +1517,7 @@ label.notebookbar.ui-checkbox-label {
+ }
+ 
+ /* 한자리: 폰에는 마우스를 올려 이름을 보는 방법이 없으므로 그림뿐인 단추 아래에 짧은 이름을 쓴다(무료판과 같은 이름) */
+-html.hanjari-phone:lang(ko) {--notebookbar-height: 96px; --notebookbar-element-height: 44px;}
++html.hanjari-phone:lang(ko) {--notebookbar-height: 76px; --notebookbar-element-height: 72px; --notebookbar-label-space: 0px;}
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label {height: auto;}
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label > button:first-child {height: auto; width: auto; min-width: var(--btn-size); overflow: visible; justify-content: flex-start;}
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label > button:first-child::after {position: static; display: block; margin-top: 2px; font-size: 9px; line-height: 11px; letter-spacing: -0.3px; white-space: nowrap; color: var(--color-main-text); pointer-events: none;}
+@@ -2047,3 +2047,61 @@ html.hanjari-phone {
+ .hanjari-phone #main-menu .shortcut {
+ 	display: none;
+ }
++
++/* 한자리: 폰에서 문서가 보이는 자리를 넓힌다(2026-12-24 사용자 결정). 단추 이름을 아이콘 아래가 아니라 옆에 두어 줄을 낮추고, 단추는 옆으로 넓혀 잘못 누르지 않게 한다 */
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .vertical.notebookbar {
++	row-gap: 4px;
++}
++
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .unotoolbutton.notebookbar.no-label > button:first-child {
++	flex-direction: row;
++	gap: 5px;
++	height: 34px;
++	min-width: 56px;
++	padding: 0 10px;
++}
++
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .unotoolbutton.notebookbar.no-label > button:first-child::after {
++	margin-top: 0;
++	font-size: 11px;
++	line-height: 14px;
++}
++
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .unotoolbutton.notebookbar.inline .unobutton {
++	height: 34px;
++	padding-inline: 10px;
++}
++
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .unotoolbutton.notebookbar.has-label:not(.inline) .unobutton {
++	min-width: 60px;
++}
++
++/* 폭이 못 박힌 단추(아래쪽 맞춤)도 이름만큼 넓게 */
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .unotoolbutton.notebookbar.no-label {
++	width: auto;
++}
++
++/* 옆 단추와 붙지 않게 */
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .horizontal.notebookbar {
++	column-gap: 6px;
++}
++
++/* 펼치는 화살표도 손가락으로 누를 만큼 넓게 */
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .unotoolbutton.notebookbar .arrowbackground {
++	min-width: 30px;
++}
++
++/* 홈·저장 줄도 조금 낮춘다 */
++@media (min-height: 481px) {
++	.hanjari-phone:lang(ko) #hanjari-top {
++		height: 40px;
++	}
++
++	.hanjari-phone:lang(ko) #hanjari-actions {
++		height: 42px;
++	}
++
++	.hanjari-phone:lang(ko) #hanjari-actions button {
++		height: 36px;
++	}
++}

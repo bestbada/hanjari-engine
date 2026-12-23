@@ -1,0 +1,59 @@
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+index 500f597..2e017bd 100644
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -236,6 +236,7 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 		$('.ui-tabs.notebookbar').show();
+ 		$('.notebookbar-shortcuts-bar').show();
+ 		this.extend();
++		this.map.uiManager.fitNotebookbarToPhoneOrientation();
+ 		$(window).resize();
+ 	},
+ 
+diff --git a/browser/src/control/Control.UIManager.ts b/browser/src/control/Control.UIManager.ts
+index 563c835..bbf7ef0 100644
+--- a/browser/src/control/Control.UIManager.ts
++++ b/browser/src/control/Control.UIManager.ts
+@@ -81,6 +81,7 @@ class UIManager extends window.L.Control {
+ 	// Undefined until the load message of the session is composed.
+ 	private themeSentToCore: boolean | undefined = undefined;
+ 	private notesPanelOpenedOnLoad: boolean = false;
++	private foldedForLandscape: boolean = false;
+ 	private backgroundSentToCore: boolean | undefined = undefined;
+ 	// Live OS light/dark tracking in the browser (see the constructor and
+ 	// followSystemDarkMode); null on native apps, which own dark mode.
+@@ -126,6 +127,9 @@ class UIManager extends window.L.Control {
+ 			map.on('legacyunoapinotice', this.showLegacyUnoApiSnackbarOnce, this);
+ 			map.on('docloaded', this._onDocLoadedForLegacyUnoApiSnackbar, this);
+ 			app.events.on('updatepermission', this.onUpdatePermission.bind(this));
++			// 한자리: 자판이 올라와 높이만 줄 때는 이 알림이 오지 않는다
++			if (document.documentElement.classList.contains('hanjari-phone'))
++				screen.orientation?.addEventListener('change', () => this.fitNotebookbarToPhoneOrientation());
+ 
+ 			if (window.mode.phoneView()) {
+ 				window.addEventListener('popstate', this.onGoBack.bind(this));
+@@ -2546,6 +2550,24 @@ class UIManager extends window.L.Control {
+ 		$('#document-container').removeClass('tabs-collapsed');
+ 	}
+ 
++	/**
++	 * 한자리: 폰이 가로면 단추 줄을 접어 문서 자리를 넓히고, 세로로 돌아오면 여기서 접은 것만 다시 편다.
++	 */
++	fitNotebookbarToPhoneOrientation(): void {
++		if (!document.documentElement.classList.contains('hanjari-phone') || this.map.isReadOnlyMode())
++			return;
++
++		// 펼친 폴더블처럼 짧은 변도 넉넉하면 접지 않는다
++		const low = Math.min(screen.width, screen.height) < 500 && !!screen.orientation?.type.startsWith('landscape');
++		if (low && !this.isNotebookbarCollapsed()) {
++			this.collapseNotebookbar();
++			this.foldedForLandscape = true;
++		} else if (!low && this.foldedForLandscape) {
++			this.foldedForLandscape = false;
++			this.extendNotebookbar();
++		}
++	}
++
+ 	showNotebookTab(id: string, show: boolean): void {
+ 		if (show) {
+ 			delete this.hiddenTabs[id];

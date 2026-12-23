@@ -1,0 +1,45 @@
+diff --git a/browser/mocha_tests/SpinField.test.ts b/browser/mocha_tests/SpinField.test.ts
+index cd6d53d..2176fff 100644
+--- a/browser/mocha_tests/SpinField.test.ts
++++ b/browser/mocha_tests/SpinField.test.ts
+@@ -152,6 +152,20 @@ describe('JSDialog spin field', function () {
+ 		nodeassert.strictEqual(input.value, '');
+ 	});
+ 
++	it('a text with the unit from core shows the unit once', function () {
++		const input = openField(field('0.25 pt', 9, 0.25), '.');
++		app.map.jsdialog.onJSAction({
++			data: {
++				jsontype: 'dialog',
++				action: 'action',
++				id: 'spinfield-test',
++				data: { control_id: 'leftmf', action_type: 'setText', text: '0.50 pt' },
++			},
++		});
++		drainLayout();
++		nodeassert.strictEqual(input.value, '0.50 pt');
++	});
++
+ 	it('Ctrl+End sets the maximum value', function () {
+ 		const input = openField(englishField, '.');
+ 		press(input, 'End', true);
+diff --git a/browser/src/control/Control.JSDialogBuilder.js b/browser/src/control/Control.JSDialogBuilder.js
+index 70ad7f5..b38ac11 100644
+--- a/browser/src/control/Control.JSDialogBuilder.js
++++ b/browser/src/control/Control.JSDialogBuilder.js
+@@ -2320,8 +2320,13 @@ window.L.Control.JSDialogBuilder = window.L.Control.extend({
+ 				control = innerInput;
+ 
+ 			var currentText = this._cleanText(data.text);
+-			if (isSpinField && control.parentElement._unit)
+-				currentText = JSDialog._formatSpinFieldValue(currentText, control.parentElement._unit);
++			var unit = isSpinField ? control.parentElement._unit : '';
++			if (unit) {
++				// 한자리: 엔진이 단위까지 넣어 보낸 글("0.25 pt")에 단위를 또 붙이지 않는다
++				if (currentText.endsWith(unit))
++					currentText = currentText.slice(0, -unit.length).trim();
++				currentText = JSDialog._formatSpinFieldValue(currentText, unit);
++			}
+ 			if (isSpinField)
+ 				JSDialog._setSpinFieldValue(control, currentText);
+ 			else

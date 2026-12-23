@@ -1,0 +1,53 @@
+diff --git a/engine/editeng/source/items/flditem.cxx b/engine/editeng/source/items/flditem.cxx
+index b9a6486..dd6367c 100644
+--- a/engine/editeng/source/items/flditem.cxx
++++ b/engine/editeng/source/items/flditem.cxx
+@@ -21,6 +21,7 @@
+ #include <osl/file.hxx>
+ #include <utility>
+ #include <typeindex>
++#include <i18nlangtag/mslangid.hxx>
+ #include <svl/numformat.hxx>
+ #include <svl/zforlist.hxx>
+ #include <tools/urlobj.hxx>
+@@ -406,6 +407,8 @@ OUString SvxDateField::GetFormatted( Date const & aDate, SvxDateFormat eFormat,
+         eFormat = SvxDateFormat::StdSmall;
+     }
+ 
++    // 한자리: 한국어 형식 표의 이 자리들은 한자(年月日)라서 한글 날짜 형식을 고른다
++    const bool bKorean = MsLangId::isKorean( MsLangId::getRealLanguage( eLang ) );
+     sal_uInt32 nFormatKey;
+ 
+     switch( eFormat )
+@@ -420,7 +423,7 @@ OUString SvxDateField::GetFormatted( Date const & aDate, SvxDateFormat eFormat,
+         break;
+         case SvxDateFormat::A:
+             // 13.02.96
+-            nFormatKey = rFormatter.GetFormatIndex( NF_DATE_SYS_DDMMYY, eLang );
++            nFormatKey = rFormatter.GetFormatIndex( bKorean ? NF_DATE_SYSTEM_SHORT : NF_DATE_SYS_DDMMYY, eLang );
+         break;
+         case SvxDateFormat::B:
+             // 13.02.1996
+@@ -428,7 +431,7 @@ OUString SvxDateField::GetFormatted( Date const & aDate, SvxDateFormat eFormat,
+         break;
+         case SvxDateFormat::C:
+             // 13. Feb 1996
+-            nFormatKey = rFormatter.GetFormatIndex( NF_DATE_SYS_DMMMYYYY, eLang );
++            nFormatKey = rFormatter.GetFormatIndex( bKorean ? NF_DATE_ISO_YYYYMMDD : NF_DATE_SYS_DMMMYYYY, eLang );
+         break;
+         case SvxDateFormat::D:
+             // 13. February 1996
+@@ -436,11 +439,11 @@ OUString SvxDateField::GetFormatted( Date const & aDate, SvxDateFormat eFormat,
+         break;
+         case SvxDateFormat::E:
+             // The, 13. February 1996
+-            nFormatKey = rFormatter.GetFormatIndex( NF_DATE_SYS_NNDMMMMYYYY, eLang );
++            nFormatKey = rFormatter.GetFormatIndex( bKorean ? NF_DATE_DEF_NNDDMMMYY : NF_DATE_SYS_NNDMMMMYYYY, eLang );
+         break;
+         case SvxDateFormat::F:
+             // Tuesday, 13. February 1996
+-            nFormatKey = rFormatter.GetFormatIndex( NF_DATE_SYS_NNNNDMMMMYYYY, eLang );
++            nFormatKey = rFormatter.GetFormatIndex( bKorean ? NF_DATE_SYSTEM_LONG : NF_DATE_SYS_NNNNDMMMMYYYY, eLang );
+         break;
+         default:
+             nFormatKey = rFormatter.GetStandardFormat( SvNumFormatType::DATE, eLang );

@@ -1,0 +1,60 @@
+diff --git a/browser/Makefile.am b/browser/Makefile.am
+index bfc084c..a1881e8 100644
+--- a/browser/Makefile.am
++++ b/browser/Makefile.am
+@@ -262,6 +262,7 @@ BACKSTAGE_SVG_NAMES = \
+ 	lc_shareas.svg \
+ 	lc_printpreview.svg \
+ 	backstage-save.svg \
++	backstage-about.svg \
+ 	lc_saveacopy.svg \
+ 	lc_signature.svg \
+ 	lc_printlayout.svg \
+diff --git a/browser/css/backstage.css b/browser/css/backstage.css
+index 5ad582a..db4029b 100644
+--- a/browser/css/backstage.css
++++ b/browser/css/backstage.css
+@@ -287,6 +287,11 @@ body:not([data-doctype]) .backstage-view {
+ 	padding: 4px 16px;
+ }
+ 
++/* 한자리: 종료와 옵션이 없는 앱에서는 "정보"를 위 항목들과 왼쪽 줄을 맞춘다 */
++#backstage-export + #backstage-about.backstage-sidebar-item {
++	justify-content: flex-start;
++}
++
+ /* Starter mode: vertical layout with big centered icons */
+ .is-starter-mode .backstage-sidebar-item {
+ 	flex-direction: column;
+@@ -1196,7 +1201,8 @@ body:not([data-doctype]) .backstage-view {
+ .property-value {
+ 	font-size: var(--medium-font-size);
+ 	color: var(--color-main-text);
+-	word-break: break-word;
++	word-break: keep-all;
++	overflow-wrap: anywhere;
+ 	flex: 1;
+ }
+ 
+diff --git a/browser/images/backstage-about.svg b/browser/images/backstage-about.svg
+new file mode 100644
+index 0000000..c8c1e01
+--- /dev/null
++++ b/browser/images/backstage-about.svg
+@@ -0,0 +1,4 @@
++<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
++  <path class="icon-primary" fill="rgb(58, 58, 56)" fill-rule="evenodd" d="m12 3a9 9 0 0 0 0 18 9 9 0 0 0 0-18zm0 1a8 8 0 0 1 0 16 8 8 0 0 1 0-16z"/>
++  <path class="icon-secondary" fill="rgb(30, 139, 205)" d="m11 7h2v2h-2zm0 4h2v6h-2z"/>
++</svg>
+diff --git a/browser/src/control/Control.BackstageView.ts b/browser/src/control/Control.BackstageView.ts
+index a6cda83..49d66f1 100644
+--- a/browser/src/control/Control.BackstageView.ts
++++ b/browser/src/control/Control.BackstageView.ts
+@@ -320,6 +320,7 @@ class BackstageView extends window.L.Class {
+ 				label: _('About'),
+ 				type: 'action',
+ 				actionType: 'about',
++				icon: 'backstage-about.svg',
+ 			},
+ 		];
+ 	}
