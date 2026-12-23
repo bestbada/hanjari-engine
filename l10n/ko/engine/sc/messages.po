@@ -22524,3 +22524,21 @@ msgstr "쉼표(_C)"
 msgctxt "textimportcsv|textalttitle"
 msgid "Text to Columns"
 msgstr "텍스트 나누기"
+
+#. BWDxf
+#: sc/uiconfig/scalc/ui/conditionalentry.ui:77
+msgctxt "conditionalentry|type"
+msgid "Date is"
+msgstr "날짜"
+
+#. 3Wm4v
+#: sc/uiconfig/scalc/ui/validationcriteriapage.ui:76
+msgctxt "validationcriteriapage|liststore2"
+msgid "less than or equal"
+msgstr "작거나 같음"
+
+#. 3CTKZ
+#: sc/uiconfig/scalc/ui/validationcriteriapage.ui:77
+msgctxt "validationcriteriapage|liststore2"
+msgid "greater than or equal to"
+msgstr "크거나 같음"
