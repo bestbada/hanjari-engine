@@ -1,0 +1,30 @@
+diff --git a/browser/src/app/ExportFormats.ts b/browser/src/app/ExportFormats.ts
+index 9131421..43156b4 100644
+--- a/browser/src/app/ExportFormats.ts
++++ b/browser/src/app/ExportFormats.ts
+@@ -43,7 +43,16 @@ function makeExportFormat(
+ 	};
+ }
+ 
++// 한자리: 다른 형식으로 바꾸기와 PDF 내보내기는 유료 기능이라 아직 막아 두고, 앱에서는 연 문서의 원래 형식만 보인다.
+ app.getExportFormats = function (docType: string): ExportFormat[] {
++	const formats = allExportFormats(docType);
++	if (!window.ThisIsAnApp) return formats;
++	const name = window.coolParams.get('file_name') || app.map?.options?.doc || '';
++	const own = name.split('?')[0].split('.').pop()?.toLowerCase();
++	return formats.filter((entry) => entry.format === own);
++};
++
++function allExportFormats(docType: string): ExportFormat[] {
+ 	// the mobile apps download the file directly
+ 	const pdf = makeExportFormat(
+ 		'pdf',
+@@ -137,7 +146,7 @@ app.getExportFormats = function (docType: string): ExportFormat[] {
+ 		];
+ 
+ 	return [];
+-};
++}
+ 
+ // The export formats a document of this type can also be saved as, named as
+ // the saveas command and the 'saveas-<format>' user interface ids name them.
