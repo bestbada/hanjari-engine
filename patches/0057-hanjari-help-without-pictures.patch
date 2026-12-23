@@ -1,0 +1,17 @@
+diff --git a/browser/src/control/Toolbar.js b/browser/src/control/Toolbar.js
+index 382b73a..fcd4e23 100644
+--- a/browser/src/control/Toolbar.js
++++ b/browser/src/control/Toolbar.js
+@@ -637,6 +637,12 @@ window.L.Map.include({
+ 		contentElement.querySelectorAll('img[alt]').forEach(function (image) {
+ 			image.alt = image.alt.toLocaleHelpString();
+ 		});
++		// 한자리: 폰 앱에는 도움말 화면 그림을 넣지 않는다(용량). 번역한 뒤에 지워야 문단이 번역 원문과 맞는다
++		if (window.ThisIsTheAndroidApp) {
++			contentElement.querySelectorAll('img[src*="images/help/"]').forEach(function (image) {
++				(image.closest('.screenshot') || image).remove();
++			});
++		}
+ 		if (id === 'online-help-content') {
+ 			// The help is shared by the web-based product and by the apps, so drop
+ 			// the content of the other one, before the search can show or match it.
