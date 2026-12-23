@@ -3898,19 +3898,19 @@ msgstr "와이드스크린"
 #: svx/source/dialog/page.hrc:96
 msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
 msgid "On-screen Show (4:3)"
-msgstr "화면 쇼(4:3)"
+msgstr "화면 슬라이드 쇼(4:3)"
 
 #. PFU8U
 #: svx/source/dialog/page.hrc:97
 msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
 msgid "On-screen Show (16:9)"
-msgstr "화면 쇼(16:9)"
+msgstr "화면 슬라이드 쇼(16:9)"
 
 #. 48LFY
 #: svx/source/dialog/page.hrc:98
 msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
 msgid "On-screen Show (16:10)"
-msgstr "화면 쇼(16:10)"
+msgstr "화면 슬라이드 쇼(16:10)"
 
 #. Jyka9
 #: svx/uiconfig/ui/acceptrejectchangesdialog.ui:89
@@ -7857,3 +7857,39 @@ msgstr "모든 변경 내용을 거부하고 문서에서 강조 표시를 제�
 msgctxt "redlineviewpage|extended_tip|RedlineViewPage"
 msgid "Accept or reject individual changes."
 msgstr "개별 변경 내용을 수락하거나 거부합니다."
+
+#. A5BnL
+#: svx/source/dialog/page.hrc:38
+msgctxt "RID_SVXSTRARY_PAPERSIZE_STD"
+msgid "Letter"
+msgstr "레터"
+
+#. sx5cV
+#: svx/source/dialog/page.hrc:39
+msgctxt "RID_SVXSTRARY_PAPERSIZE_STD"
+msgid "Legal"
+msgstr "리걸"
+
+#. JMsqY
+#: svx/source/dialog/page.hrc:41
+msgctxt "RID_SVXSTRARY_PAPERSIZE_STD"
+msgid "Tabloid"
+msgstr "타블로이드"
+
+#. 8zZQc
+#: svx/source/dialog/page.hrc:75
+msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
+msgid "Letter"
+msgstr "레터"
+
+#. NKMub
+#: svx/source/dialog/page.hrc:76
+msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
+msgid "Legal"
+msgstr "리걸"
+
+#. gWjE2
+#: svx/source/dialog/page.hrc:78
+msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
+msgid "Tabloid"
+msgstr "타블로이드"

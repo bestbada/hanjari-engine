@@ -2310,3 +2310,21 @@ msgstr "각 페이지 둘레에 테두리를 그리려면 선택합니다."
 msgctxt "SV_FUNIT_STRINGS"
 msgid "ch"
 msgstr "글자"
+
+#. TKbQV
+#: vcl/inc/print.hrc:40
+msgctxt "RID_STR_PAPERNAMES"
+msgid "Letter"
+msgstr "레터"
+
+#. GJoaX
+#: vcl/inc/print.hrc:41
+msgctxt "RID_STR_PAPERNAMES"
+msgid "Legal"
+msgstr "리걸"
+
+#. fGwCX
+#: vcl/inc/print.hrc:42
+msgctxt "RID_STR_PAPERNAMES"
+msgid "Tabloid"
+msgstr "타블로이드"

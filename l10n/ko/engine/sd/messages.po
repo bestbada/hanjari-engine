@@ -4020,3 +4020,27 @@ msgstr "선택한 개체를 각각 하나의 그림으로 추가합니다."
 msgctxt "masterlayoutdlg|extended_tip|header"
 msgid "Adds a header placeholder to the master slide for notes."
 msgstr "슬라이드 노트용 마스터에 머리글 자리 표시자를 추가합니다."
+
+#. VKhAG
+#: sd/uiconfig/simpress/ui/dlgfield.ui:120
+msgctxt "dlgfield|varRB"
+msgid "_Variable"
+msgstr "자동 업데이트(_V)"
+
+#. Qktzq
+#: sd/uiconfig/simpress/ui/headerfootertab.ui:64
+msgctxt "headerfootertab|header_label"
+msgid "Header _text:"
+msgstr "머리글 텍스트(_T):"
+
+#. LDq83
+#: sd/uiconfig/simpress/ui/headerfootertab.ui:137
+msgctxt "headerfootertab|rb_fixed"
+msgid "Fi_xed"
+msgstr "고정(_X)"
+
+#. Zch2Q
+#: sd/uiconfig/simpress/ui/headerfootertab.ui:195
+msgctxt "headerfootertab|rb_auto"
+msgid "_Variable"
+msgstr "자동 업데이트(_V)"
