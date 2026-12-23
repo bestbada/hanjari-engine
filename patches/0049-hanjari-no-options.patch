@@ -1,0 +1,14 @@
+diff --git a/browser/src/initialization/featureflags.ts b/browser/src/initialization/featureflags.ts
+index 9cbdd23..a551e1d 100644
+--- a/browser/src/initialization/featureflags.ts
++++ b/browser/src/initialization/featureflags.ts
+@@ -214,8 +214,8 @@ const features = {
+ 	/**
+ 	 * Environments which can use the options menu in the file backstage
+ 	 */
++	// 한자리: 안드로이드의 '옵션'은 Collabora 앱에만 있는 SettingsActivity를 열어, 그 화면이 없는 우리 앱은 누르면 죽는다.
+ 	backstageOptions:
+-		Platform.APP_ANDROID |
+ 		Platform.APP_CHROMEOS |
+ 		Platform.APP_IOS |
+ 		Platform.APP_LINUX |
