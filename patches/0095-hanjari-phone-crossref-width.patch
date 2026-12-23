@@ -1,0 +1,24 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index db7c408..9493565 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6402,6 +6402,19 @@ img#collab-choice-avatar {
+ 	grid-template-columns: auto minmax(0, 1fr) auto auto !important;
+ }
+ 
++/* 한자리: Word 필드 창의 상호 참조 탭에서 이름·값 칸이 폰 폭을 넘지 않게 좌우를 반씩 나눈다 */
++.hanjari-phone #FieldDialog #grid2:has(#fldrefvalueft) {
++	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
++}
++
++.hanjari-phone #FieldDialog #grid2:has(#fldrefvalueft) > #box1 {
++	grid-column: 2 !important;
++}
++
++.hanjari-phone #FieldDialog #grid1:has(#fldrefvalueft) {
++	grid-template-columns: auto minmax(0, 1fr) !important;
++}
++
+ /* 한자리: 엑셀의 유효성 검사(셀 범위), 조건부 서식, 고급 필터, 텍스트 나누기 창이 폰 폭을 넘지 않게 한다 */
+ .hanjari-phone #ValidationCriteriaPage.ui-grid {
+ 	grid-template-columns: auto minmax(0, 1fr) !important;
