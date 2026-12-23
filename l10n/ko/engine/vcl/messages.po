@@ -2304,3 +2304,9 @@ msgstr "페이지를 인쇄할 순서를 선택합니다."
 msgctxt "printdialog|extended_tip|bordercb"
 msgid "Check to draw a border around each page."
 msgstr "각 페이지 둘레에 테두리를 그리려면 선택합니다."
+
+#. UXbT9
+#: vcl/inc/units.hrc:51
+msgctxt "SV_FUNIT_STRINGS"
+msgid "ch"
+msgstr "글자"

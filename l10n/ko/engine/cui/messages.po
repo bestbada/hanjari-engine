@@ -9239,7 +9239,7 @@ msgstr "사용하면 모든 배경이 여백을 포함한 페이지 전체를 �
 #: cui/uiconfig/ui/paragalignpage.ui:118
 msgctxt "paragalignpage|radioBTN_LEFTALIGN"
 msgid "Force _Left"
-msgstr "왼쪽 강제(_L)"
+msgstr "항상 왼쪽(_L)"
 
 #. FYh55
 #: cui/uiconfig/ui/paragalignpage.ui:127
@@ -9251,7 +9251,7 @@ msgstr "단락을 왼쪽 페이지 여백에 맞춥니다."
 #: cui/uiconfig/ui/paragalignpage.ui:138
 msgctxt "paragalignpage|radioBTN_RIGHTALIGN"
 msgid "Force R_ight"
-msgstr "오른쪽 강제(_I)"
+msgstr "항상 오른쪽(_I)"
 
 #. zwUny
 #: cui/uiconfig/ui/paragalignpage.ui:147
@@ -9293,13 +9293,13 @@ msgstr "단락을 텍스트 격자에 맞춥니다."
 #: cui/uiconfig/ui/paragalignpage.ui:244
 msgctxt "paragalignpage|labelST_RIGHTALIGN_ASIAN"
 msgid "Force R_ight/Bottom"
-msgstr "오른쪽/아래 강제(_I)"
+msgstr "항상 오른쪽/아래(_I)"
 
 #. G6wDD
 #: cui/uiconfig/ui/paragalignpage.ui:256
 msgctxt "paragalignpage|labelST_LEFTALIGN_ASIAN"
 msgid "Force _Left/Top"
-msgstr "왼쪽/위 강제(_L)"
+msgstr "항상 왼쪽/위(_L)"
 
 #. RaDiT
 #: cui/uiconfig/ui/paragalignpage.ui:268
