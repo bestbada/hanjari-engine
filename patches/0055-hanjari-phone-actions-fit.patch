@@ -1,0 +1,13 @@
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+index 4bc904b..8124887 100644
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1862,7 +1862,7 @@ html.hanjari-phone {
+ 
+ #hanjari-actions button {
+ 	height: 38px;
+-	padding: 0 12px;
++	padding: 0 9px;
+ }
+ 
+ #hanjari-actions #hanjari-save {
