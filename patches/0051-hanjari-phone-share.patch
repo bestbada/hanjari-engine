@@ -1,0 +1,69 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 2be38aa..ca17ec5 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -11,6 +11,7 @@ import android.Manifest;
+ import android.app.Activity;
+ import android.app.AlertDialog;
+ import android.content.ActivityNotFoundException;
++import android.content.ClipData;
+ import android.content.ContentResolver;
+ import android.content.Context;
+ import android.content.DialogInterface;
+@@ -2180,6 +2181,9 @@ public class LOActivity extends AppCompatActivity {
+             case "downloadas":
+                 initiateSaveAs(messageAndParam[1]);
+                 return false;
++            case "HANJARISHARE":
++                runOnUiThread(() -> shareCopy(messageAndParam[1]));
++                return false;
+             case "exportfile":
+                 initiateExportFile(messageAndParam[1]);
+                 return false;
+@@ -2422,6 +2426,27 @@ public class LOActivity extends AppCompatActivity {
+         }).show();
+     }
+ 
++    /** 한자리: 지금 내용을 원래 이름의 사본으로 만들어 다른 앱에 보낸다. 원본은 건드리지 않는다. 사본은 앱의 Shots 제공자가 빌려준다 */
++    private void shareCopy(String format) {
++        try {
++            final File dir = new File(getCacheDir(), "shots");
++            dir.mkdirs();
++            final File copy = new File(dir, new File(getExportDisplayName("document." + format)).getName());
++            copy.delete(); // 지난번 사본이 남아 있으면 이번에 못 만든 것을 알 수 없다
++            saveAs(copy.toURI().toString(), format, null, false);
++            if (copy.length() == 0)
++                throw new IOException(copy.getName());
++            final Uri uri = Uri.parse("content://" + getPackageName() + ".shots/" + Uri.encode(copy.getName()));
++            final Intent send = new Intent(Intent.ACTION_SEND).setType(getMimeForFormat(format))
++                    .putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
++            send.setClipData(ClipData.newRawUri(copy.getName(), uri)); // 받는 앱이 읽을 권한을 함께 넘긴다
++            startActivity(Intent.createChooser(send, null));
++        } catch (Exception e) {
++            Log.e(TAG, "shareCopy: " + e.getMessage());
++            Toast.makeText(this, getString(R.string.failed_to_save_as, e.getMessage()), Toast.LENGTH_SHORT).show();
++        }
++    }
++
+     private void initiateExportFile(String optionsString) {
+         // The kit's COKitCallbackType::EXPORT_FILE branch sends "exportfile url=file:///..."
+         // for export flows like .uno:ExportToPDF. The file is already at a tmp
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+index 9329be4..500f597 100644
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -169,9 +169,12 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 		const actions = window.L.DomUtil.create('div', '', nav);
+ 		actions.id = 'hanjari-actions';
+ 		add(actions, 'hanjari-save', _('Save'), 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6', () => app.dispatcher.dispatch('save'));
+-		// 원래 형식으로만 저장한다(0047). 내보낼 수 없는 형식(docm 등)이면 단추를 두지 않는다
++		// 원래 형식만 쓴다(0047). 내보낼 수 없는 형식(docm 등)이면 두 단추를 두지 않는다
+ 		const own = app.getExportFormats(this._map.getDocType())[0];
+-		if (own) add(actions, 'hanjari-saveas', _('Save As'), 'M8 8V4h9l3 3v9h-4M4 8h9l3 3v9H4zM10 12v5M7.5 14.5h5', () => app.dispatcher.dispatch(own.downloadId));
++		if (own) {
++			add(actions, 'hanjari-share', _('Share'), 'M15.5 5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M3.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M15.5 19a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4', () => window.postMobileMessage('HANJARISHARE ' + own.format));
++			add(actions, 'hanjari-saveas', _('Save As'), 'M8 8V4h9l3 3v9h-4M4 8h9l3 3v9H4zM10 12v5M7.5 14.5h5', () => app.dispatcher.dispatch(own.downloadId));
++		}
+ 		add(actions, 'hanjari-print', _('Print'), 'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z', () => window.postMobileMessage('PRINT'));
+ 	},
+ 
