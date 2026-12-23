@@ -1,0 +1,94 @@
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+index 073b236..4bc904b 100644
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1955,12 +1955,6 @@ html.hanjari-phone {
+ 	display: none;
+ }
+ 
+-.hanjari-phone .main-nav.hasnotebookbar #main-menu {
+-	order: 4;
+-	flex: 0 0 100%;
+-	background: none;
+-}
+-
+ /* 가로로 들었거나 화면 키보드가 떠 낮을 때는 저장 줄을 그림만 남겨 윗줄에 합친다 */
+ @media (max-height: 480px) {
+ 	#hanjari-top {
+@@ -1995,3 +1989,49 @@ html.hanjari-phone {
+ 		display: none !important;
+ 	}
+ }
++
++/* 읽기 전용으로 열었을 때도 같은 모양. 탭 대신 메뉴가 온다 */
++.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) {
++	--color-main-text: #fff;
++	--color-text-darker: #fff;
++	--color-main-background: #46515c;
++	--color-background-lighter: #3c4854;
++	--color-background-darker: #5a6570;
++	flex-wrap: wrap;
++	height: auto !important;
++	min-height: 0;
++	padding: 0;
++	background: var(--hanjari-bar);
++	color: #fff;
++}
++
++.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #document-header,
++.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #document-titlebar,
++.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #closebuttonwrapper,
++.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #closebuttonwrapperseparator {
++	display: none !important;
++}
++
++.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #viewMode {
++	order: 2;
++	align-self: center;
++	margin-inline-end: 8px;
++}
++
++.hanjari-phone .main-nav #main-menu {
++	order: 4;
++	flex: 0 0 100%;
++	box-sizing: border-box;
++	max-width: 100%;
++	margin: 0;
++	background: none;
++}
++
++.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #main-menu > li > a {
++	color: #fff;
++}
++
++/* 폰에는 자판이 없고, 어두운 바탕에서 읽히지도 않는다 */
++.hanjari-phone #main-menu .shortcut {
++	display: none;
++}
+diff --git a/browser/src/control/Control.UIManager.ts b/browser/src/control/Control.UIManager.ts
+index 63d7b25..c91484b 100644
+--- a/browser/src/control/Control.UIManager.ts
++++ b/browser/src/control/Control.UIManager.ts
+@@ -1703,6 +1703,8 @@ class UIManager extends window.L.Control {
+ 		JSDialog.MessageRouter.flushPending('notebookbar');
+ 		if (showUI)
+ 			this.showNotebookbarControl();
++		else if (document.documentElement.classList.contains('hanjari-phone'))
++			this.notebookbar.impl._createPhoneTop(); // 한자리: 읽기 전용에도 같은 윗줄
+ 	}
+ 
+ 	/**
+diff --git a/browser/src/map/Map.js b/browser/src/map/Map.js
+index d9e13db..3289344 100644
+--- a/browser/src/map/Map.js
++++ b/browser/src/map/Map.js
+@@ -286,7 +286,8 @@ window.L.Map = window.L.Evented.extend({
+ 		}, this);
+ 
+ 		this.on('commandresult', function(e) {
+-			if (e.commandName === '.uno:Save' && !e.success)
++			// 바뀐 것이 없어 저장하지 않은 것(unmodified)은 실패가 아니다. 다른 앱에 다녀올 때마다 온다
++			if (e.commandName === '.uno:Save' && !e.success && !(e.result && e.result.value === 'unmodified'))
+ 				this._unsavedByUser = true;
+ 			if (e.commandName === '.uno:Save' && this.saveState) {
+ 				if (e.success)

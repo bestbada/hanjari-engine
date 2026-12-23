@@ -1,0 +1,121 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index c854eb3..3cdc346 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -136,6 +136,8 @@ public class LOActivity extends AppCompatActivity {
+     private volatile long mUserSaveAsked = 0;
+     private volatile boolean mCloseAfterSave = false;
+     private volatile boolean mDiscarding = false;
++    /** The close could not write the original. Only mTempFile holds what the user wrote. */
++    private volatile boolean mLeftUnsaved = false;
+ 
+     /// The actual file path of the document, when the app can write it directly.
+     private volatile File mResolvedFile = null;
+@@ -220,6 +222,7 @@ public class LOActivity extends AppCompatActivity {
+     public static final int REQUEST_ALL_FILES_ACCESS = 601;
+     public static final int REQUEST_LINKED_FOLDER = 602;
+     public static final int REQUEST_PICK_FILE = 603;
++    public static final int REQUEST_SAVE_ELSEWHERE = 604;
+ 
+     /// The files the document links to that wait for the user to allow the folder holding them.
+     private JSONArray mPendingLinkedFiles = null;
+@@ -1162,6 +1165,7 @@ public class LOActivity extends AppCompatActivity {
+             originalNotWritten();
+             return;
+         }
++        mLeftUnsaved = false;
+ 
+         final long asked = mUserSaveAsked;
+         if (asked == 0) {
+@@ -1189,6 +1193,8 @@ public class LOActivity extends AppCompatActivity {
+         mUserSaveAsked = 0;
+         mCloseAfterSave = false;
+         mAutosavedOver = true; // "저장 안 함"이 되돌리기를 한 번 더 해 보게 한다
++        if (!documentLoaded) // the document is closing, so it cannot stay open
++            mLeftUnsaved = true;
+         // Writing to a content: URI empties the file first, so what is there now may be cut short.
+         if (mResolvedFile == null && mUserSavedFile != null)
+             copyBackToIntent(mUserSavedFile);
+@@ -1408,6 +1414,14 @@ public class LOActivity extends AppCompatActivity {
+             return;
+         }
+ 
++        if (requestCode == REQUEST_SAVE_ELSEWHERE) {
++            if (resultCode == RESULT_OK && intent != null && intent.getData() != null)
++                saveElsewhere(intent.getData());
++            else
++                askToSaveElsewhere();
++            return;
++        }
++
+         if (resultCode != RESULT_OK) {
+             if (requestCode == REQUEST_SELECT_IMAGE_FILE) {
+                 valueCallback.onReceiveValue(null);
+@@ -1676,7 +1690,42 @@ public class LOActivity extends AppCompatActivity {
+     }
+ 
+     private void closeDocumentAndFinish() {
+-        closeDocumentThen(this::finishAndRemoveTask);
++        closeDocumentThen(() -> {
++            if (mLeftUnsaved)
++                askToSaveElsewhere();
++            else
++                finishAndRemoveTask();
++        });
++    }
++
++    // 한자리: 닫는 중에 원본에 쓰지 못하면 그대로 끝내지 않는다. 임시 파일에 남은 글을 다른 곳에 저장할지 묻는다
++    private void askToSaveElsewhere() {
++        if (isFinishing() || isDestroyed() || mTempFile == null || mTempFile.length() == 0) {
++            finishAndRemoveTask();
++            return;
++        }
++        new AlertDialog.Builder(this)
++                .setMessage(R.string.ask_save_elsewhere)
++                .setCancelable(false)
++                .setPositiveButton(R.string.save_and_close, (dialog, which) -> {
++                    // The app that lent the original may be gone. Without a type no screen would open.
++                    final String mime = getMimeType();
++                    createNewFileInputDialog(this, getFileName(true), mime != null ? mime : "application/octet-stream", REQUEST_SAVE_ELSEWHERE);
++                })
++                .setNegativeButton(R.string.close_without_saving, (dialog, which) -> finishAndRemoveTask())
++                .show();
++    }
++
++    private void saveElsewhere(Uri target) {
++        try (OutputStream out = getContentResolver().openOutputStream(target, "wt")) {
++            Files.copy(mTempFile.toPath(), out);
++        } catch (Exception e) {
++            Log.e(TAG, "saveElsewhere: " + e.getMessage());
++            reportSaveToFileFailed();
++            askToSaveElsewhere();
++            return;
++        }
++        finishAndRemoveTask();
+     }
+ 
+     /** Start the engine and the COOLWSD server, or do nothing when they run already. */
+diff --git a/android/lib/src/main/res/values-ko/strings.xml b/android/lib/src/main/res/values-ko/strings.xml
+index 6c16011..c411d41 100644
+--- a/android/lib/src/main/res/values-ko/strings.xml
++++ b/android/lib/src/main/res/values-ko/strings.xml
+@@ -28,6 +28,7 @@
+     <string name="all_files_access_grant">액세스 허용</string>
+     <string name="do_not_ask_again">다시 묻지 않기</string>
+     <string name="failed_to_save_file">변경 내용을 파일에 저장하지 못했습니다</string>
++    <string name="ask_save_elsewhere">원본 파일에 저장하지 못했습니다. 다른 곳에 저장할까요?</string>
+     <string name="later">나중에</string>
+     <string name="rate_our_app_text">마음에 드셨다면 Google Play에 평가를 남겨 주십시오. 좋은 의견은 저희에게 큰 힘이 됩니다.</string>
+     <string name="webview_too_old_title">WebView 업데이트 필요</string>
+diff --git a/android/lib/src/main/res/values/strings.xml b/android/lib/src/main/res/values/strings.xml
+index e903620..6363917 100644
+--- a/android/lib/src/main/res/values/strings.xml
++++ b/android/lib/src/main/res/values/strings.xml
+@@ -8,6 +8,7 @@
+     <string name="all_files_access_grant">Allow access</string>
+     <string name="do_not_ask_again">Do not ask again</string>
+     <string name="failed_to_save_file">Could not save the changes to the file</string>
++    <string name="ask_save_elsewhere">Could not save to the original file. Save it somewhere else?</string>
+     <string name="failed_to_load_file">Failed to determine the file to load</string>
+     <string name="failed_to_insert_image">Failed to insert image</string>
+     <string name="cannot_open_file_chooser">Cannot open file chooser</string>
