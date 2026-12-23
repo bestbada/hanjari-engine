@@ -15636,3 +15636,9 @@ msgstr "이미지와 개체(_I)"
 msgctxt "viewoptionspage|graphics"
 msgid "_Images and objects"
 msgstr "이미지와 개체(_I)"
+
+#. CoSEf
+#: sw/inc/strings.hrc:1364
+msgctxt "STR_LEVEL"
+msgid "Level "
+msgstr "수준 "
