@@ -1196,7 +1196,7 @@ msgstr "다른 애플리케이션이 문서를 잠근 경우에는 보기 모드
 
 #: html/cool-help.html%2Bdiv.div.div.p:460-7
 msgid "To save the document in a different format use <span class=\"ui\">Save As</span> on the <span class=\"ui\">File</span> tab."
-msgstr "문서를 다른 형식으로 저장하려면 <span class=\"ui\">파일</span> 탭의 <span class=\"ui\">다른 이름으로 저장</span>을 사용합니다."
+msgstr "문서의 사본을 다른 이름으로 저장하려면 <span class=\"ui\">파일</span> 탭의 <span class=\"ui\">다른 이름으로 저장</span>을 사용합니다."
 
 #: html/cool-help.html%2Bdiv.div.div.p:465-7
 msgid "Documents are automatically saved periodically, but if you want a document to be saved right away you can use <span class=\"ui\">Save</span> on the <span class=\"ui\">File</span> tab."
