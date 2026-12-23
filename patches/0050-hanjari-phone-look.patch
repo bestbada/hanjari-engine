@@ -1,0 +1,338 @@
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+index b7d3069..073b236 100644
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1517,7 +1517,7 @@ label.notebookbar.ui-checkbox-label {
+ }
+ 
+ /* 한자리: 폰에는 마우스를 올려 이름을 보는 방법이 없으므로 그림뿐인 단추 아래에 짧은 이름을 쓴다(무료판과 같은 이름) */
+-html.hanjari-phone:lang(ko) {--notebookbar-height: 118px; --notebookbar-element-height: 44px;}
++html.hanjari-phone:lang(ko) {--notebookbar-height: 96px; --notebookbar-element-height: 44px;}
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label {height: auto;}
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label > button:first-child {height: auto; width: auto; min-width: var(--btn-size); overflow: visible; justify-content: flex-start;}
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label > button:first-child::after {position: static; display: block; margin-top: 2px; font-size: 9px; line-height: 11px; letter-spacing: -0.3px; white-space: nowrap; color: var(--color-main-text); pointer-events: none;}
+@@ -1730,3 +1730,268 @@ html.hanjari-phone .notebookbar .ui-iconview-root {
+ .hanjari-phone .notebookbar .ui-grid .ui-text {
+ 	white-space: nowrap;
+ }
++
++/* 한자리: 폰의 문서 창을 기존 한자리처럼 보인다. 어두운 띠에 홈·문서 이름, 저장 줄, 메뉴 탭이 차례로 오고 그 아래 단추 두 줄이 온다 */
++html.hanjari-phone {
++	--hanjari-bar: #2e3a46;
++	--hanjari-toolbar: #f1f1f1;
++}
++
++.hanjari-phone[data-theme='dark'] {
++	--hanjari-toolbar: #262626;
++}
++
++.hanjari-phone .main-nav.hasnotebookbar {
++	--color-main-text: #fff;
++	--color-text-darker: #fff;
++	--color-main-background: #46515c;
++	--color-background-lighter: #3c4854;
++	--color-background-darker: #5a6570;
++	--color-btn-hover-bg: #46515c;
++	flex-wrap: wrap;
++	height: auto !important;
++	min-height: 0;
++	padding: 0;
++	background: var(--hanjari-bar);
++	color: #fff;
++}
++
++.hanjari-phone .main-nav.hasnotebookbar .notebookbar-shortcuts-bar,
++.hanjari-phone .main-nav.hasnotebookbar #document-header,
++.hanjari-phone .main-nav.hasnotebookbar #document-titlebar,
++.hanjari-phone .main-nav.hasnotebookbar #closebuttonwrapper,
++.hanjari-phone .main-nav.hasnotebookbar #closebuttonwrapperseparator {
++	display: none !important;
++}
++
++#hanjari-top,
++#hanjari-actions {
++	display: flex;
++	align-items: center;
++	font-family: var(--cool-font);
++}
++
++#hanjari-top {
++	order: 1;
++	flex: 1;
++	min-width: 0;
++	height: 44px;
++	align-items: stretch;
++}
++
++.hanjari-phone .main-nav.hasnotebookbar .notebookbar-options-section {
++	order: 2;
++	align-self: center;
++	padding-inline-end: 8px;
++}
++
++#hanjari-actions {
++	order: 3;
++	flex: 0 0 100%;
++	gap: 4px;
++	height: 48px;
++	padding: 0 8px;
++	box-sizing: border-box;
++	overflow-x: auto;
++	scrollbar-width: none;
++}
++
++.hanjari-phone .main-nav.hasnotebookbar .notebookbar-tabs-container {
++	order: 4;
++	flex: 0 0 100%;
++	height: 34px;
++	margin: 0;
++	padding: 0 4px;
++	box-sizing: border-box;
++}
++
++#hanjari-top button,
++#hanjari-actions button {
++	display: flex;
++	align-items: center;
++	gap: 7px;
++	flex-shrink: 0;
++	border: 0;
++	background: none;
++	color: #fff;
++	font: inherit;
++	font-size: 14px;
++	white-space: nowrap;
++}
++
++#hanjari-top button:focus-visible,
++#hanjari-actions button:focus-visible {
++	outline: 2px solid #fff;
++	outline-offset: -3px;
++}
++
++#hanjari-top svg,
++#hanjari-actions svg {
++	width: 20px;
++	height: 20px;
++	fill: none;
++	stroke: currentColor;
++	stroke-width: 1.7;
++}
++
++#hanjari-home {
++	padding: 0 14px;
++}
++
++#hanjari-doc {
++	display: flex;
++	align-items: center;
++	min-width: 0;
++	padding-inline-start: 14px;
++	border-radius: 10px 10px 0 0;
++	background: #4c5763;
++	font-size: 15px;
++	font-weight: bold;
++}
++
++#hanjari-doc span {
++	overflow: hidden;
++	text-overflow: ellipsis;
++	white-space: nowrap;
++}
++
++#hanjari-doc button {
++	align-self: stretch;
++	padding: 0 12px;
++}
++
++#hanjari-actions button {
++	height: 38px;
++	padding: 0 12px;
++}
++
++#hanjari-actions #hanjari-save {
++	padding: 0 16px;
++	border-radius: 8px;
++	background: #fff;
++	color: #1c1f26;
++	font-weight: bold;
++}
++
++.hanjari-phone .main-nav.hasnotebookbar button.ui-tab.notebookbar {
++	height: 100%;
++	padding: 0 9px;
++	border-radius: 0;
++	font-size: 14px;
++	box-shadow: none;
++}
++
++.hanjari-phone .main-nav.hasnotebookbar .ui-tabs.notebookbar,
++.hanjari-phone .main-nav.hasnotebookbar .notebookbar-tabs-container > * {
++	height: 100%;
++}
++
++.hanjari-phone .main-nav.hasnotebookbar .ui-tab.notebookbar.contextual:not(.selected) {
++	color: #8fd3d9;
++}
++
++.hanjari-phone .main-nav.hasnotebookbar .ui-tab.selected.notebookbar {
++	--color-text-darker: #1c1f26;
++	background-color: var(--hanjari-toolbar);
++}
++
++.hanjari-phone[data-theme='dark'] .main-nav.hasnotebookbar .ui-tab.selected.notebookbar {
++	--color-text-darker: #fff;
++}
++
++.hanjari-phone #toolbar-wrapper.hasnotebookbar,
++.hanjari-phone #toolbar-wrapper.hasnotebookbar .toolbar-row {
++	background: var(--hanjari-toolbar);
++}
++
++/* 기존 한자리에는 묶음 이름 줄이 없다 */
++.hanjari-phone .notebookbar.ui-overflow-group-bottom {
++	display: none !important;
++}
++
++/* 글꼴과 크기 칸이 한눈에 들어오게 */
++.hanjari-phone .notebookbar #fontnamecombobox {
++	width: 118px !important;
++	min-width: 0 !important;
++}
++
++.hanjari-phone .notebookbar #fontsizecombobox {
++	width: 60px !important;
++	min-width: 0 !important;
++}
++
++/* 문서를 가리는 나침반 단추. 탐색 창은 보기 탭에서 연다 */
++.hanjari-phone #navigator-floating-icon {
++	display: none !important;
++}
++
++/* 단추를 두 줄로 나란히 */
++.hanjari-phone .ui-tabpage > .notebookbar > .vertical.notebookbar {
++	height: auto !important;
++}
++
++.hanjari-phone .notebookbar .ui-overflow-group-inner,
++.hanjari-phone .notebookbar .ui-overflow-group {
++	height: auto;
++	padding-block: 0;
++}
++
++/* 접는 화살표가 차지하던 자리를 단추에 준다. 접기는 고른 탭을 한 번 더 누르면 된다 */
++.hanjari-phone .notebookbar-layout-section {
++	display: none;
++}
++
++.hanjari-phone .notebookbar #home-do {
++	gap: 2px;
++}
++
++/* 큰 단추(붙여넣기 등)의 이름도 옆 단추와 같은 크기로 */
++.hanjari-phone:lang(ko) .notebookbar #home-clipboard .unolabel {
++	font-size: 9px;
++	line-height: 11px;
++}
++
++.hanjari-phone .main-nav.readonly #hanjari-save {
++	display: none;
++}
++
++.hanjari-phone .main-nav.hasnotebookbar #main-menu {
++	order: 4;
++	flex: 0 0 100%;
++	background: none;
++}
++
++/* 가로로 들었거나 화면 키보드가 떠 낮을 때는 저장 줄을 그림만 남겨 윗줄에 합친다 */
++@media (max-height: 480px) {
++	#hanjari-top {
++		height: 38px;
++	}
++
++	.hanjari-phone .main-nav.hasnotebookbar .notebookbar-options-section {
++		order: 3;
++	}
++
++	#hanjari-actions {
++		order: 2;
++		flex: 0 0 auto;
++		height: 38px;
++		padding: 0 4px;
++	}
++
++	#hanjari-actions button,
++	#hanjari-actions #hanjari-save {
++		height: 32px;
++		padding: 0 8px;
++		font-size: 0;
++		gap: 0;
++	}
++}
++
++/* 가로로 든 채 키보드까지 뜨면 단추와 메뉴, 아래 줄을 감춰 쓰는 글이 보이게 한다 */
++@media (max-height: 260px) {
++	.hanjari-phone #toolbar-wrapper.hasnotebookbar,
++	.hanjari-phone .main-nav.hasnotebookbar .notebookbar-tabs-container,
++	.hanjari-phone #toolbar-down {
++		display: none !important;
++	}
++}
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+index dd6566e..9329be4 100644
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -103,6 +103,7 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 		$('#toolbar-wrapper').addClass('hasnotebookbar');
+ 		this.map.uiManager.showNotebookbarLayoutClass();
+ 		$('.main-nav').addClass('hasnotebookbar');
++		if (document.documentElement.classList.contains('hanjari-phone')) this._createPhoneTop();
+ 		this.floatingNavIcon = document.querySelector('.navigator-btn-wrapper');
+ 		if (this.floatingNavIcon)
+ 			this.floatingNavIcon.classList.add('hasnotebookbar');
+@@ -139,7 +140,43 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 		}
+ 	},
+ 
++	// 한자리: 기존 한자리처럼 윗줄에 홈과 문서 이름, 그 아래에 저장 줄을 둔다. 모양은 notebookbar.css
++	_createPhoneTop: function() {
++		$('#hanjari-top, #hanjari-actions').remove();
++		const nav = document.querySelector('.main-nav');
++		const add = (parent, id, text, path, run, label) => {
++			const button = window.L.DomUtil.create('button', '', parent);
++			button.id = id;
++			button.type = 'button';
++			const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
++			svg.setAttribute('viewBox', '0 0 24 24');
++			svg.setAttribute('aria-hidden', 'true');
++			svg.appendChild(document.createElementNS(svg.namespaceURI, 'path')).setAttribute('d', path);
++			button.append(svg, text);
++			button.setAttribute('aria-label', label || text);
++			button.addEventListener('click', run);
++		};
++		const close = () => app.dispatcher.dispatch('closeapp');
++
++		const top = window.L.DomUtil.create('div', '', nav);
++		top.id = 'hanjari-top';
++		add(top, 'hanjari-home', _('Home'), 'M4 11l8-7 8 7M6 9.5V20h12V9.5', close);
++		const doc = window.L.DomUtil.create('div', '', top);
++		doc.id = 'hanjari-doc';
++		window.L.DomUtil.create('span', '', doc).textContent = window.coolParams.get('file_name') || '';
++		add(doc, 'hanjari-close', '', 'M6 6l12 12M18 6L6 18', close, _('Close Document'));
++
++		const actions = window.L.DomUtil.create('div', '', nav);
++		actions.id = 'hanjari-actions';
++		add(actions, 'hanjari-save', _('Save'), 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6', () => app.dispatcher.dispatch('save'));
++		// 원래 형식으로만 저장한다(0047). 내보낼 수 없는 형식(docm 등)이면 단추를 두지 않는다
++		const own = app.getExportFormats(this._map.getDocType())[0];
++		if (own) add(actions, 'hanjari-saveas', _('Save As'), 'M8 8V4h9l3 3v9h-4M4 8h9l3 3v9H4zM10 12v5M7.5 14.5h5', () => app.dispatcher.dispatch(own.downloadId));
++		add(actions, 'hanjari-print', _('Print'), 'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z', () => window.postMobileMessage('PRINT'));
++	},
++
+ 	onRemove: function() {
++		$('#hanjari-top, #hanjari-actions').remove();
+ 		app.events.off('contextchange', this.onContextChange);
+ 		app.events.off('updatepermission', this._onUpdatePermissionBound);
+ 		$('.main-nav #document-header').remove();
