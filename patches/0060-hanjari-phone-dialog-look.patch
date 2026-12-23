@@ -1,0 +1,129 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index 4263cb6..318a49e 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6288,3 +6288,92 @@ img#collab-choice-avatar {
+ 		min-width: 0;
+ 	}
+ }
++
++/* 한자리: 폰에서 창의 모양을 기존 한자리에 맞춘다(회색 제목 띠, 어두운 뒤, 흰 입력칸, 가운데에 확인·취소) */
++.hanjari-phone .jsdialog-overlay.dimmed {
++	background: rgba(0, 0, 0, 0.2);
++}
++
++.hanjari-phone .lokdialog_container.ui-dialog:not(.modalpopup) {
++	border: 0;
++	border-radius: 5px;
++	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
++}
++
++/* 찾기와 특수 문자는 문서를 보면서 쓰므로 뒤를 어둡게 하지 않는다 */
++.hanjari-phone .lokdialog_container.ui-dialog:not(.modalpopup, :has(#FindReplaceDialog, #SpecialCharactersDialog)) {
++	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2), 0 0 0 100vmax rgba(0, 0, 0, 0.2);
++}
++
++.hanjari-phone .lokdialog_container:not(.modalpopup) > .ui-dialog-titlebar.ui-widget-header {
++	padding-inline: 40px;
++	border-bottom: 1px solid var(--color-border-lighter);
++	border-radius: 5px 5px 0 0;
++	background: var(--hanjari-toolbar) !important;
++}
++
++.hanjari-phone .lokdialog_container:not(.modalpopup) > .ui-dialog-titlebar > .ui-dialog-title {
++	float: none;
++	width: 100%;
++	margin: 0;
++	text-align: center;
++	font-size: 13px;
++	font-weight: 700;
++}
++
++.hanjari-phone .lokdialog_container :is(.ui-listbox, .ui-combobox, .ui-edit, .spinfieldcontainer, .ui-listbox-container, .spinfield, .ui-textarea, .menubutton):not(:disabled, [disabled]) {
++	border-radius: 1px;
++	background-color: var(--color-main-background);
++}
++
++.hanjari-phone:not([data-theme='dark']) .lokdialog_container :is(.ui-listbox, .ui-combobox, .ui-edit, .spinfieldcontainer, .spinfield):not(:disabled, [disabled], :focus) {
++	border-color: #c0c0c0;
++}
++
++.hanjari-phone .jsdialog-container .ui-button-box-right {
++	flex: 1;
++	align-items: center;
++	justify-content: center;
++	gap: 10px;
++}
++
++.hanjari-phone .jsdialog-container .ui-button-box-right > .ui-pushbutton-wrapper {
++	margin: 0;
++}
++
++.hanjari-phone .jsdialog-container .ui-button-box-right > .ui-pushbutton-wrapper:has(> .button-primary) {
++	order: -1;
++}
++
++.hanjari-phone .jsdialog-container .ui-button-box-right > .ui-pushbutton-wrapper > .ui-pushbutton.jsdialog {
++	min-width: 86px !important;
++	margin: 0 !important;
++	border-radius: 1px;
++	font-weight: 700;
++}
++
++.hanjari-phone .jsdialog-container .ui-button-box-right > .ui-pushbutton-wrapper > .ui-pushbutton.jsdialog:not(.button-primary) {
++	background-color: var(--color-main-background) !important;
++}
++
++/* 특수 문자: 검색·글꼴·범위가 한 줄에 놓여 화면 밖으로 나갔다 */
++.hanjari-phone #SpecialCharactersDialog #grid1 {
++	display: flex;
++	flex-direction: column;
++	align-items: stretch;
++}
++
++.hanjari-phone #SpecialCharactersDialog #grid1 > * {
++	width: 100%;
++	min-width: 0;
++}
++
++.hanjari-phone #SpecialCharactersDialog #grid2 {
++	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
++	gap: 4px 10px;
++}
++
++.hanjari-phone #SpecialCharactersDialog #showcharset {
++	grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)) !important;
++	overflow-x: hidden;
++}
+diff --git a/browser/src/control/Control.JSDialogBuilder.js b/browser/src/control/Control.JSDialogBuilder.js
+index 8f3c3dc..70ad7f5 100644
+--- a/browser/src/control/Control.JSDialogBuilder.js
++++ b/browser/src/control/Control.JSDialogBuilder.js
+@@ -379,7 +379,18 @@ window.L.Control.JSDialogBuilder = window.L.Control.extend({
+ 		}
+ 	},
+ 
++	// 한자리: 폰에는 자판이 없어 이름 뒤의 단축키 표시 "(~C)"를 뺀다
++	_dropPhoneAccessKey: function(text) {
++		return document.documentElement.classList.contains('hanjari-phone') ?
++			text.replace(/\s?\(~.\)/, '') : text;
++	},
++
+ 	_stressAccessKey: function(element, accessKey) {
++		if (accessKey && document.documentElement.classList.contains('hanjari-phone')) {
++			element.textContent = this._dropPhoneAccessKey(element.textContent).replace('~', '');
++			return;
++		}
++
+ 		if (!accessKey || window.mode.phoneView() ||
+ 			window.prefs.getBoolean('accessibilityState'))
+ 			return;
+@@ -426,7 +437,7 @@ window.L.Control.JSDialogBuilder = window.L.Control.extend({
+ 			text = text.slice(0, -3);
+ 		if (text.length > 1 && text.endsWith('…'))
+ 			text = text.slice(0, -1);
+-		return text.replace('~', '');
++		return this._dropPhoneAccessKey(text).replace('~', '');
+ 	},
+ 
+ 	_gradientStyleToLabel: function(state) {

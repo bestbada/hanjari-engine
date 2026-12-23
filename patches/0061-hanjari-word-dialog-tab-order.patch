@@ -1,0 +1,139 @@
+diff --git a/engine/sw/source/ui/chrdlg/pardlg.cxx b/engine/sw/source/ui/chrdlg/pardlg.cxx
+index 9630742..f396622 100644
+--- a/engine/sw/source/ui/chrdlg/pardlg.cxx
++++ b/engine/sw/source/ui/chrdlg/pardlg.cxx
+@@ -89,39 +89,8 @@ SwParaDlg::SwParaDlg(weld::Window *pParent,
+                    RID_M + RID_TAB_TEXTFLOW.sIconName);
+     }
+ 
+-    if(!bHtmlMode && SvtCJKOptions::IsAsianTypographyEnabled())
+-    {
+-        OSL_ENSURE(pFact->GetTabPageCreatorFunc(RID_SVXPAGE_PARA_ASIAN), "GetTabPageCreatorFunc fail!");
+-        OSL_ENSURE(pFact->GetTabPageRangesFunc(RID_SVXPAGE_PARA_ASIAN), "GetTabPageRangesFunc fail!");
+-        AddTabPage(u"asiantypo"_ustr, TabResId(RID_TAB_ASIANTYPO.aLabel),
+-                   pFact->GetTabPageCreatorFunc(RID_SVXPAGE_PARA_ASIAN),
+-                   pFact->GetTabPageRangesFunc(RID_SVXPAGE_PARA_ASIAN),
+-                   RID_M + RID_TAB_ASIANTYPO.sIconName);
+-    }
+-
+     if (!m_bDrawParaDlg)
+     {
+-        if(!(nDialogMode & DLG_ENVELOP))
+-            AddTabPage(u"outline"_ustr, TabResId(RID_TAB_OUTLINELIST.aLabel),
+-                       SwParagraphNumTabPage::Create, SwParagraphNumTabPage::GetRanges,
+-                       RID_M + RID_TAB_OUTLINELIST.sIconName);
+-    }
+-
+-    if(!bHtmlMode)
+-    {
+-        OSL_ENSURE(pFact->GetTabPageCreatorFunc(RID_SVXPAGE_TABULATOR), "GetTabPageCreatorFunc fail!");
+-        OSL_ENSURE(pFact->GetTabPageRangesFunc(RID_SVXPAGE_TABULATOR), "GetTabPageRangesFunc fail!");
+-        AddTabPage(u"tabs"_ustr, TabResId(RID_TAB_TABS.aLabel),
+-                   pFact->GetTabPageCreatorFunc(RID_SVXPAGE_TABULATOR),
+-                   pFact->GetTabPageRangesFunc(RID_SVXPAGE_TABULATOR),
+-                   RID_M + RID_TAB_TABS.sIconName);
+-    }
+-
+-    if (!m_bDrawParaDlg)
+-    {
+-        AddTabPage(u"dropcaps"_ustr, TabResId(RID_TAB_DROPCAPS.aLabel), SwDropCapsPage::Create,
+-                   SwDropCapsPage::GetRanges, RID_M + RID_TAB_DROPCAPS.sIconName);
+-
+         OSL_ENSURE(pFact->GetTabPageCreatorFunc( RID_SVXPAGE_BORDER ), "GetTabPageCreatorFunc fail!");
+         OSL_ENSURE(pFact->GetTabPageRangesFunc( RID_SVXPAGE_BORDER ), "GetTabPageRangesFunc fail!");
+         AddTabPage(u"borders"_ustr, TabResId(RID_TAB_BORDER.aLabel),
+@@ -143,6 +112,36 @@ SwParaDlg::SwParaDlg(weld::Window *pParent,
+         }
+     }
+ 
++    if(!bHtmlMode)
++    {
++        OSL_ENSURE(pFact->GetTabPageCreatorFunc(RID_SVXPAGE_TABULATOR), "GetTabPageCreatorFunc fail!");
++        OSL_ENSURE(pFact->GetTabPageRangesFunc(RID_SVXPAGE_TABULATOR), "GetTabPageRangesFunc fail!");
++        AddTabPage(u"tabs"_ustr, TabResId(RID_TAB_TABS.aLabel),
++                   pFact->GetTabPageCreatorFunc(RID_SVXPAGE_TABULATOR),
++                   pFact->GetTabPageRangesFunc(RID_SVXPAGE_TABULATOR),
++                   RID_M + RID_TAB_TABS.sIconName);
++    }
++
++    if (!m_bDrawParaDlg)
++    {
++        if(!(nDialogMode & DLG_ENVELOP))
++            AddTabPage(u"outline"_ustr, TabResId(RID_TAB_OUTLINELIST.aLabel),
++                       SwParagraphNumTabPage::Create, SwParagraphNumTabPage::GetRanges,
++                       RID_M + RID_TAB_OUTLINELIST.sIconName);
++        AddTabPage(u"dropcaps"_ustr, TabResId(RID_TAB_DROPCAPS.aLabel), SwDropCapsPage::Create,
++                   SwDropCapsPage::GetRanges, RID_M + RID_TAB_DROPCAPS.sIconName);
++    }
++
++    if(!bHtmlMode && SvtCJKOptions::IsAsianTypographyEnabled())
++    {
++        OSL_ENSURE(pFact->GetTabPageCreatorFunc(RID_SVXPAGE_PARA_ASIAN), "GetTabPageCreatorFunc fail!");
++        OSL_ENSURE(pFact->GetTabPageRangesFunc(RID_SVXPAGE_PARA_ASIAN), "GetTabPageRangesFunc fail!");
++        AddTabPage(u"asiantypo"_ustr, TabResId(RID_TAB_ASIANTYPO.aLabel),
++                   pFact->GetTabPageCreatorFunc(RID_SVXPAGE_PARA_ASIAN),
++                   pFact->GetTabPageRangesFunc(RID_SVXPAGE_PARA_ASIAN),
++                   RID_M + RID_TAB_ASIANTYPO.sIconName);
++    }
++
+     if (!sDefPage.isEmpty())
+         SetCurPageId(sDefPage);
+ }
+diff --git a/engine/sw/source/ui/frmdlg/frmdlg.cxx b/engine/sw/source/ui/frmdlg/frmdlg.cxx
+index 1dba74b..a36cac1 100644
+--- a/engine/sw/source/ui/frmdlg/frmdlg.cxx
++++ b/engine/sw/source/ui/frmdlg/frmdlg.cxx
+@@ -73,12 +73,6 @@ SwFrameDlg::SwFrameDlg(const SfxViewFrame& rViewFrame,
+ 
+     AddTabPage(u"type"_ustr, TabResId(RID_TAB_POSSIZE.aLabel), SwFramePage::Create,
+                RID_M + RID_TAB_POSSIZE.sIconName);
+-    AddTabPage(u"options"_ustr, TabResId(RID_TAB_FRAME_OPTIONS.aLabel), SwFrameAddPage::Create,
+-               RID_M + RID_TAB_FRAME_OPTIONS.sIconName);
+-    AddTabPage(u"wrap"_ustr, TabResId(RID_TAB_FRAME_WRAP.aLabel), SwWrapTabPage::Create,
+-               RID_M + RID_TAB_FRAME_WRAP.sIconName);
+-    AddTabPage(u"hyperlink"_ustr, TabResId(RID_TAB_HYPERLINK.aLabel), SwFrameURLPage::Create,
+-               RID_M + RID_TAB_HYPERLINK.sIconName);
+     if (m_sDlgType == "PictureDialog")
+     {
+         AddTabPage(u"picture"_ustr, TabResId(RID_TAB_ROTATION.aLabel), SwGrfExtPage::Create,
+@@ -86,6 +80,8 @@ SwFrameDlg::SwFrameDlg(const SfxViewFrame& rViewFrame,
+         AddTabPage(u"crop"_ustr, TabResId(RID_TAB_CROP.aLabel), RID_SVXPAGE_GRFCROP,
+                    RID_M + RID_TAB_CROP.sIconName);
+     }
++    AddTabPage(u"wrap"_ustr, TabResId(RID_TAB_FRAME_WRAP.aLabel), SwWrapTabPage::Create,
++               RID_M + RID_TAB_FRAME_WRAP.sIconName);
+     SfxAbstractDialogFactory* pFact = SfxAbstractDialogFactory::Create();
+ 
+     // add Area and Transparence TabPages
+@@ -103,6 +99,10 @@ SwFrameDlg::SwFrameDlg(const SfxViewFrame& rViewFrame,
+         AddTabPage(u"columns"_ustr, TabResId(RID_TAB_COLUMNS.aLabel), SwColumnPage::Create,
+                    RID_M + RID_TAB_COLUMNS.sIconName);
+     }
++    AddTabPage(u"options"_ustr, TabResId(RID_TAB_FRAME_OPTIONS.aLabel), SwFrameAddPage::Create,
++               RID_M + RID_TAB_FRAME_OPTIONS.sIconName);
++    AddTabPage(u"hyperlink"_ustr, TabResId(RID_TAB_HYPERLINK.aLabel), SwFrameURLPage::Create,
++               RID_M + RID_TAB_HYPERLINK.sIconName);
+     AddTabPage(u"macro"_ustr, TabResId(RID_TAB_MACRO.aLabel), RID_SVXPAGE_MACROASSIGN,
+                RID_M + RID_TAB_MACRO.sIconName);
+ 
+diff --git a/engine/sw/source/ui/table/tabledlg.cxx b/engine/sw/source/ui/table/tabledlg.cxx
+index 008c63a..fa60ab4 100644
+--- a/engine/sw/source/ui/table/tabledlg.cxx
++++ b/engine/sw/source/ui/table/tabledlg.cxx
+@@ -1228,14 +1228,14 @@ SwTableTabDlg::SwTableTabDlg(weld::Window* pParent, const SfxItemSet* pItemSet,
+     SfxAbstractDialogFactory* pFact = SfxAbstractDialogFactory::Create();
+     AddTabPage(u"table"_ustr, TabResId(RID_TAB_TABLE.aLabel), &SwFormatTablePage::Create,
+                RID_L + RID_TAB_TABLE.sIconName);
+-    AddTabPage(u"textflow"_ustr, TabResId(RID_TAB_TEXTFLOW.aLabel), &SwTextFlowPage::Create,
+-               RID_L + RID_TAB_TEXTFLOW.sIconName);
+     AddTabPage(u"columns"_ustr, TabResId(RID_TAB_COLUMNS.aLabel), &SwTableColumnPage::Create,
+                RID_L + RID_TAB_COLUMNS.sIconName);
+     AddTabPage(u"borders"_ustr, TabResId(RID_TAB_BORDER.aLabel),
+                pFact->GetTabPageCreatorFunc(RID_SVXPAGE_BORDER), RID_L + RID_TAB_BORDER.sIconName);
+     AddTabPage(u"background"_ustr, TabResId(RID_TAB_BACKGROUND.aLabel),
+                pFact->GetTabPageCreatorFunc(RID_SVXPAGE_BKG), RID_L + RID_TAB_BACKGROUND.sIconName);
++    AddTabPage(u"textflow"_ustr, TabResId(RID_TAB_TEXTFLOW.aLabel), &SwTextFlowPage::Create,
++               RID_L + RID_TAB_TEXTFLOW.sIconName);
+ }
+ 
+ void  SwTableTabDlg::PageCreated(const OUString& rId, SfxTabPage& rPage)
