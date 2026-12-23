@@ -1,0 +1,236 @@
+diff --git a/engine/sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui b/engine/sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui
+index 24ceb21..6ddde0d 100644
+--- a/engine/sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui
++++ b/engine/sc/uiconfig/scalc/ui/pivottablelayoutdialog.ui
+@@ -135,9 +135,117 @@
+                 <property name="can-focus">False</property>
+                 <property name="hexpand">True</property>
+                 <property name="vexpand">True</property>
++                <property name="orientation">vertical</property>
+                 <property name="spacing">6</property>
+                 <child>
+                   <!-- n-columns=2 n-rows=2 -->
++                  <object class="GtkBox" id="box3">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="hexpand">True</property>
++                    <property name="vexpand">True</property>
++                    <property name="orientation">vertical</property>
++                    <property name="spacing">6</property>
++                    <child>
++                      <object class="GtkLabel" id="label1">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="label" translatable="yes" context="pivottablelayoutdialog|label1">Available Fields:</property>
++                        <property name="use-underline">True</property>
++                        <property name="mnemonic-widget">listbox-fields</property>
++                        <property name="xalign">0</property>
++                        <attributes>
++                          <attribute name="weight" value="bold"/>
++                        </attributes>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkScrolledWindow">
++                        <property name="width-request">180</property>
++                        <property name="height-request">150</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="hexpand">True</property>
++                        <property name="vexpand">True</property>
++                        <property name="shadow-type">in</property>
++                        <child>
++                          <object class="GtkTreeView" id="listbox-fields">
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                            <property name="hexpand">True</property>
++                            <property name="vexpand">True</property>
++                            <property name="model">liststore2</property>
++                            <property name="headers-visible">False</property>
++                            <property name="headers-clickable">False</property>
++                            <property name="reorderable">True</property>
++                            <property name="search-column">0</property>
++                            <property name="show-expanders">False</property>
++                            <child internal-child="selection">
++                              <object class="GtkTreeSelection" id="Pivot Table Label List-selection"/>
++                            </child>
++                            <child>
++                              <object class="GtkTreeViewColumn" id="treeviewcolumn2">
++                                <child>
++                                  <object class="GtkCellRendererText" id="cellrenderertext2"/>
++                                  <attributes>
++                                    <attribute name="text">0</attribute>
++                                  </attributes>
++                                </child>
++                              </object>
++                            </child>
++                            <child internal-child="accessible">
++                              <object class="AtkObject" id="listbox-fields-atkobject">
++                                <property name="AtkObject::accessible-description" translatable="yes" context="pivottablelayoutdialog|extended_tip|listbox-fields">To define the layout of a pivot table, drag and drop data field buttons onto the Filters, Row Fields, Column Fields and Data Fields areas.</property>
++                              </object>
++                            </child>
++                          </object>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">True</property>
++                    <property name="fill">True</property>
++                    <property name="position">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkBox" id="boxline">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="vexpand">True</property>
++                    <property name="orientation">vertical</property>
++                    <property name="spacing">6</property>
++                    <child>
++                      <object class="GtkSeparator" id="separator1">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="orientation">horizontal</property>
++                      </object>
++                      <packing>
++                        <property name="expand">True</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">1</property>
++                  </packing>
++                </child>
++                <child>
+                   <object class="GtkGrid" id="grid7">
+                     <property name="visible">True</property>
+                     <property name="can-focus">False</property>
+@@ -468,113 +576,6 @@
+                       </packing>
+                     </child>
+                   </object>
+-                  <packing>
+-                    <property name="expand">True</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkBox" id="boxline">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="vexpand">True</property>
+-                    <property name="orientation">vertical</property>
+-                    <property name="spacing">6</property>
+-                    <child>
+-                      <object class="GtkSeparator" id="separator1">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">False</property>
+-                        <property name="orientation">vertical</property>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">True</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">0</property>
+-                      </packing>
+-                    </child>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkBox" id="box3">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="hexpand">True</property>
+-                    <property name="vexpand">True</property>
+-                    <property name="orientation">vertical</property>
+-                    <property name="spacing">6</property>
+-                    <child>
+-                      <object class="GtkLabel" id="label1">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">False</property>
+-                        <property name="label" translatable="yes" context="pivottablelayoutdialog|label1">Available Fields:</property>
+-                        <property name="use-underline">True</property>
+-                        <property name="mnemonic-widget">listbox-fields</property>
+-                        <property name="xalign">0</property>
+-                        <attributes>
+-                          <attribute name="weight" value="bold"/>
+-                        </attributes>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">False</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">0</property>
+-                      </packing>
+-                    </child>
+-                    <child>
+-                      <object class="GtkScrolledWindow">
+-                        <property name="width-request">180</property>
+-                        <property name="height-request">150</property>
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">True</property>
+-                        <property name="hexpand">True</property>
+-                        <property name="vexpand">True</property>
+-                        <property name="shadow-type">in</property>
+-                        <child>
+-                          <object class="GtkTreeView" id="listbox-fields">
+-                            <property name="visible">True</property>
+-                            <property name="can-focus">True</property>
+-                            <property name="hexpand">True</property>
+-                            <property name="vexpand">True</property>
+-                            <property name="model">liststore2</property>
+-                            <property name="headers-visible">False</property>
+-                            <property name="headers-clickable">False</property>
+-                            <property name="reorderable">True</property>
+-                            <property name="search-column">0</property>
+-                            <property name="show-expanders">False</property>
+-                            <child internal-child="selection">
+-                              <object class="GtkTreeSelection" id="Pivot Table Label List-selection"/>
+-                            </child>
+-                            <child>
+-                              <object class="GtkTreeViewColumn" id="treeviewcolumn2">
+-                                <child>
+-                                  <object class="GtkCellRendererText" id="cellrenderertext2"/>
+-                                  <attributes>
+-                                    <attribute name="text">0</attribute>
+-                                  </attributes>
+-                                </child>
+-                              </object>
+-                            </child>
+-                            <child internal-child="accessible">
+-                              <object class="AtkObject" id="listbox-fields-atkobject">
+-                                <property name="AtkObject::accessible-description" translatable="yes" context="pivottablelayoutdialog|extended_tip|listbox-fields">To define the layout of a pivot table, drag and drop data field buttons onto the Filters, Row Fields, Column Fields and Data Fields areas.</property>
+-                              </object>
+-                            </child>
+-                          </object>
+-                        </child>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">False</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">1</property>
+-                      </packing>
+-                    </child>
+-                  </object>
+                   <packing>
+                     <property name="expand">False</property>
+                     <property name="fill">True</property>

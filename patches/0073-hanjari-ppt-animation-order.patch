@@ -1,0 +1,80 @@
+diff --git a/engine/sd/uiconfig/simpress/ui/customanimationspanel.ui b/engine/sd/uiconfig/simpress/ui/customanimationspanel.ui
+index 2f1d4c9..0db81c8 100644
+--- a/engine/sd/uiconfig/simpress/ui/customanimationspanel.ui
++++ b/engine/sd/uiconfig/simpress/ui/customanimationspanel.ui
+@@ -438,7 +438,7 @@
+                   </object>
+                   <packing>
+                     <property name="left-attach">0</property>
+-                    <property name="top-attach">4</property>
++                    <property name="top-attach">5</property>
+                   </packing>
+                 </child>
+                 <child>
+@@ -459,7 +459,7 @@
+                   </object>
+                   <packing>
+                     <property name="left-attach">1</property>
+-                    <property name="top-attach">4</property>
++                    <property name="top-attach">5</property>
+                     <property name="width">2</property>
+                   </packing>
+                 </child>
+@@ -473,7 +473,7 @@
+                   </object>
+                   <packing>
+                     <property name="left-attach">0</property>
+-                    <property name="top-attach">5</property>
++                    <property name="top-attach">4</property>
+                   </packing>
+                 </child>
+                 <child>
+@@ -640,7 +640,7 @@
+                   </object>
+                   <packing>
+                     <property name="left-attach">1</property>
+-                    <property name="top-attach">5</property>
++                    <property name="top-attach">4</property>
+                     <property name="width">2</property>
+                   </packing>
+                 </child>
+diff --git a/engine/sd/uiconfig/simpress/ui/customanimationtimingtab.ui b/engine/sd/uiconfig/simpress/ui/customanimationtimingtab.ui
+index 9578aaf..7f2adfe 100644
+--- a/engine/sd/uiconfig/simpress/ui/customanimationtimingtab.ui
++++ b/engine/sd/uiconfig/simpress/ui/customanimationtimingtab.ui
+@@ -62,7 +62,7 @@
+               </object>
+               <packing>
+                 <property name="left_attach">0</property>
+-                <property name="top_attach">1</property>
++                <property name="top_attach">2</property>
+               </packing>
+             </child>
+             <child>
+@@ -76,7 +76,7 @@
+               </object>
+               <packing>
+                 <property name="left_attach">0</property>
+-                <property name="top_attach">2</property>
++                <property name="top_attach">1</property>
+               </packing>
+             </child>
+             <child>
+@@ -123,7 +123,7 @@
+               </object>
+               <packing>
+                 <property name="left_attach">1</property>
+-                <property name="top_attach">1</property>
++                <property name="top_attach">2</property>
+               </packing>
+             </child>
+             <child>
+@@ -140,7 +140,7 @@
+               </object>
+               <packing>
+                 <property name="left_attach">1</property>
+-                <property name="top_attach">2</property>
++                <property name="top_attach">1</property>
+               </packing>
+             </child>
+             <child>

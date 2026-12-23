@@ -1,0 +1,72 @@
+diff --git a/engine/sc/uiconfig/scalc/ui/deletecells.ui b/engine/sc/uiconfig/scalc/ui/deletecells.ui
+index c9fba7b..63cc440 100644
+--- a/engine/sc/uiconfig/scalc/ui/deletecells.ui
++++ b/engine/sc/uiconfig/scalc/ui/deletecells.ui
+@@ -88,17 +88,17 @@
+                 <property name="orientation">vertical</property>
+                 <property name="spacing">6</property>
+                 <child>
+-                  <object class="GtkRadioButton" id="up">
+-                    <property name="label" translatable="yes" context="deletecells|up">Shift cells _up</property>
++                  <object class="GtkRadioButton" id="left">
++                    <property name="label" translatable="yes" context="deletecells|left">Shift cells _left</property>
+                     <property name="visible">True</property>
+                     <property name="can-focus">True</property>
+                     <property name="receives-default">False</property>
+                     <property name="use-underline">True</property>
+-                    <property name="active">True</property>
+                     <property name="draw-indicator">True</property>
++                    <property name="group">up</property>
+                     <child internal-child="accessible">
+-                      <object class="AtkObject" id="up-atkobject">
+-                        <property name="AtkObject::accessible-description" translatable="yes" context="deletecells|extended_tip|up">Fills the space produced by the deleted cells with the cells underneath it.</property>
++                      <object class="AtkObject" id="left-atkobject">
++                        <property name="AtkObject::accessible-description" translatable="yes" context="deletecells|extended_tip|left">Fills the resulting space by the cells to the right of the deleted cells.</property>
+                       </object>
+                     </child>
+                   </object>
+@@ -109,17 +109,17 @@
+                   </packing>
+                 </child>
+                 <child>
+-                  <object class="GtkRadioButton" id="left">
+-                    <property name="label" translatable="yes" context="deletecells|left">Shift cells _left</property>
++                  <object class="GtkRadioButton" id="up">
++                    <property name="label" translatable="yes" context="deletecells|up">Shift cells _up</property>
+                     <property name="visible">True</property>
+                     <property name="can-focus">True</property>
+                     <property name="receives-default">False</property>
+                     <property name="use-underline">True</property>
++                    <property name="active">True</property>
+                     <property name="draw-indicator">True</property>
+-                    <property name="group">up</property>
+                     <child internal-child="accessible">
+-                      <object class="AtkObject" id="left-atkobject">
+-                        <property name="AtkObject::accessible-description" translatable="yes" context="deletecells|extended_tip|left">Fills the resulting space by the cells to the right of the deleted cells.</property>
++                      <object class="AtkObject" id="up-atkobject">
++                        <property name="AtkObject::accessible-description" translatable="yes" context="deletecells|extended_tip|up">Fills the space produced by the deleted cells with the cells underneath it.</property>
+                       </object>
+                     </child>
+                   </object>
+diff --git a/engine/sc/uiconfig/scalc/ui/insertcells.ui b/engine/sc/uiconfig/scalc/ui/insertcells.ui
+index 291c10a..121720a 100644
+--- a/engine/sc/uiconfig/scalc/ui/insertcells.ui
++++ b/engine/sc/uiconfig/scalc/ui/insertcells.ui
+@@ -117,7 +117,7 @@
+                   </object>
+                   <packing>
+                     <property name="left-attach">0</property>
+-                    <property name="top-attach">0</property>
++                    <property name="top-attach">1</property>
+                   </packing>
+                 </child>
+                 <child>
+@@ -137,7 +137,7 @@
+                   </object>
+                   <packing>
+                     <property name="left-attach">0</property>
+-                    <property name="top-attach">1</property>
++                    <property name="top-attach">0</property>
+                   </packing>
+                 </child>
+                 <child>

@@ -1,0 +1,97 @@
+diff --git a/browser/src/control/Notebookbar.ImpressTransitionTab.ts b/browser/src/control/Notebookbar.ImpressTransitionTab.ts
+index fd1b79b..74363f4 100644
+--- a/browser/src/control/Notebookbar.ImpressTransitionTab.ts
++++ b/browser/src/control/Notebookbar.ImpressTransitionTab.ts
+@@ -105,45 +105,6 @@ class ImpressTransitionTab implements NotebookbarTab {
+ 				type: 'separator',
+ 				orientation: 'vertical',
+ 			} as SeparatorWidgetJSON,
+-			{
+-				id: 'transition-sound-group',
+-				type: 'grid',
+-				rows: 2,
+-				cols: 2,
+-				children: [
+-					{
+-						id: 'sound_label',
+-						type: 'fixedtext',
+-						text: _('Sound'),
+-						top: '0',
+-						left: '0',
+-					} as TextWidget,
+-					{
+-						id: 'sound_list',
+-						type: 'listbox',
+-						text: '',
+-						entries: [],
+-						top: '0',
+-						left: '1',
+-						labelledBy: 'sound_label',
+-						accessibility: { focusBack: true, combination: 'SO', de: null },
+-					} as ListBoxWidget,
+-					{
+-						id: 'loop_sound',
+-						type: 'checkbox',
+-						text: _('Loop Until Next Sound'),
+-						top: '1',
+-						left: '0',
+-						width: '2',
+-						accessibility: { focusBack: true, combination: 'LS', de: null },
+-					} as CheckboxWidgetJSON,
+-				],
+-			} as GridWidgetJSON,
+-			{
+-				id: 'transition-sound-separator',
+-				type: 'separator',
+-				orientation: 'vertical',
+-			} as SeparatorWidgetJSON,
+ 			{
+ 				id: 'Transition-advance-group',
+ 				type: 'grid',
+@@ -185,6 +146,46 @@ class ImpressTransitionTab implements NotebookbarTab {
+ 				text: _('Apply to All Slides'),
+ 				image: app.LOUtil.getImageURL('lc_applytoallslides.svg'),
+ 			},
++			// 한자리: 무료판에 없는 소리는 맨 뒤에 둔다. 앞은 무료판과 같은 매개 변수, 재생 시간, 시작, 모두 적용 순서다
++			{
++				id: 'transition-sound-separator',
++				type: 'separator',
++				orientation: 'vertical',
++			} as SeparatorWidgetJSON,
++			{
++				id: 'transition-sound-group',
++				type: 'grid',
++				rows: 2,
++				cols: 2,
++				children: [
++					{
++						id: 'sound_label',
++						type: 'fixedtext',
++						text: _('Sound'),
++						top: '0',
++						left: '0',
++					} as TextWidget,
++					{
++						id: 'sound_list',
++						type: 'listbox',
++						text: '',
++						entries: [],
++						top: '0',
++						left: '1',
++						labelledBy: 'sound_label',
++						accessibility: { focusBack: true, combination: 'SO', de: null },
++					} as ListBoxWidget,
++					{
++						id: 'loop_sound',
++						type: 'checkbox',
++						text: _('Loop Until Next Sound'),
++						top: '1',
++						left: '0',
++						width: '2',
++						accessibility: { focusBack: true, combination: 'LS', de: null },
++					} as CheckboxWidgetJSON,
++				],
++			} as GridWidgetJSON,
+ 		];
+ 
+ 		return content as NotebookbarTabContent;

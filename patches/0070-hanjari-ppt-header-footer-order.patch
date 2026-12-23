@@ -1,0 +1,348 @@
+diff --git a/engine/sd/uiconfig/simpress/ui/headerfootertab.ui b/engine/sd/uiconfig/simpress/ui/headerfootertab.ui
+index df10e21..a671aee 100644
+--- a/engine/sd/uiconfig/simpress/ui/headerfootertab.ui
++++ b/engine/sd/uiconfig/simpress/ui/headerfootertab.ui
+@@ -30,76 +30,6 @@
+                 <property name="margin-top">6</property>
+                 <property name="orientation">vertical</property>
+                 <property name="spacing">6</property>
+-                <child>
+-                  <object class="GtkCheckButton" id="header_cb">
+-                    <property name="label" translatable="yes" context="headerfootertab|header_cb">Heade_r</property>
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="receives-default">False</property>
+-                    <property name="margin-top">6</property>
+-                    <property name="use-underline">True</property>
+-                    <property name="draw-indicator">True</property>
+-                    <child internal-child="accessible">
+-                      <object class="AtkObject" id="header_cb-atkobject">
+-                        <property name="AtkObject::accessible-description" translatable="yes" context="headerfootertab|extended_tip|header_cb">Adds the text that you enter in the Header text box to the top of the slide.</property>
+-                      </object>
+-                    </child>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkBox" id="header_box">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="margin-start">24</property>
+-                    <property name="spacing">12</property>
+-                    <child>
+-                      <object class="GtkLabel" id="header_label">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">False</property>
+-                        <property name="label" translatable="yes" context="headerfootertab|header_label">Header _text:</property>
+-                        <property name="use-underline">True</property>
+-                        <property name="mnemonic-widget">header_text</property>
+-                        <property name="xalign">1</property>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">False</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">0</property>
+-                      </packing>
+-                    </child>
+-                    <child>
+-                      <object class="GtkEntry" id="header_text">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">True</property>
+-                        <property name="activates-default">True</property>
+-                        <property name="truncate-multiline">True</property>
+-                        <child internal-child="accessible">
+-                          <object class="AtkObject" id="header_text-atkobject">
+-                            <property name="AtkObject::accessible-description" translatable="yes" context="headerfootertab|extended_tip|header_text">Adds the text that you enter to the top of the slide.</property>
+-                          </object>
+-                        </child>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">False</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">1</property>
+-                      </packing>
+-                    </child>
+-                    <accessibility>
+-                      <relation type="labelled-by" target="header_cb"/>
+-                    </accessibility>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+                 <child>
+                   <object class="GtkCheckButton" id="datetime_cb">
+                     <property name="label" translatable="yes" context="headerfootertab|datetime_cb">_Date and time</property>
+@@ -117,7 +47,7 @@
+                   <packing>
+                     <property name="expand">False</property>
+                     <property name="fill">True</property>
+-                    <property name="position">2</property>
++                    <property name="position">0</property>
+                   </packing>
+                 </child>
+                 <child>
+@@ -127,63 +57,6 @@
+                     <property name="margin-start">24</property>
+                     <property name="orientation">vertical</property>
+                     <property name="spacing">12</property>
+-                    <child>
+-                      <object class="GtkBox" id="box6">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">False</property>
+-                        <property name="spacing">12</property>
+-                        <child>
+-                          <object class="GtkRadioButton" id="rb_fixed">
+-                            <property name="label" translatable="yes" context="headerfootertab|rb_fixed">Fi_xed</property>
+-                            <property name="visible">True</property>
+-                            <property name="can-focus">True</property>
+-                            <property name="receives-default">False</property>
+-                            <property name="use-underline">True</property>
+-                            <property name="active">True</property>
+-                            <property name="draw-indicator">True</property>
+-                            <accessibility>
+-                              <relation type="label-for" target="datetime_value"/>
+-                            </accessibility>
+-                            <child internal-child="accessible">
+-                              <object class="AtkObject" id="rb_fixed-atkobject">
+-                                <property name="AtkObject::accessible-description" translatable="yes" context="headerfootertab|extended_tip|rb_fixed">Displays the date and time that you enter in the text box.</property>
+-                              </object>
+-                            </child>
+-                          </object>
+-                          <packing>
+-                            <property name="expand">False</property>
+-                            <property name="fill">True</property>
+-                            <property name="position">0</property>
+-                          </packing>
+-                        </child>
+-                        <child>
+-                          <object class="GtkEntry" id="datetime_value">
+-                            <property name="visible">True</property>
+-                            <property name="can-focus">True</property>
+-                            <property name="activates-default">True</property>
+-                            <accessibility>
+-                              <relation type="labelled-by" target="rb_fixed"/>
+-                            </accessibility>
+-                            <property name="truncate-multiline">True</property>
+-                            <child internal-child="accessible">
+-                              <object class="AtkObject" id="datetime_value-atkobject">
+-                                <property name="AtkObject::accessible-description" translatable="yes" context="headerfootertab|extended_tip|datetime_value">Displays the date and time that you enter in the text box.</property>
+-                              </object>
+-                            </child>
+-                          </object>
+-                          <packing>
+-                            <property name="expand">False</property>
+-                            <property name="fill">True</property>
+-                            <property name="position">1</property>
+-                          </packing>
+-                        </child>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">False</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">1</property>
+-                      </packing>
+-                    </child>
+                     <child>
+                       <!-- n-columns=1 n-rows=2 -->
+                       <object class="GtkGrid" id="grid1">
+@@ -288,6 +161,63 @@
+                           </packing>
+                         </child>
+                       </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkBox" id="box6">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="spacing">12</property>
++                        <child>
++                          <object class="GtkRadioButton" id="rb_fixed">
++                            <property name="label" translatable="yes" context="headerfootertab|rb_fixed">Fi_xed</property>
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                            <property name="receives-default">False</property>
++                            <property name="use-underline">True</property>
++                            <property name="active">True</property>
++                            <property name="draw-indicator">True</property>
++                            <accessibility>
++                              <relation type="label-for" target="datetime_value"/>
++                            </accessibility>
++                            <child internal-child="accessible">
++                              <object class="AtkObject" id="rb_fixed-atkobject">
++                                <property name="AtkObject::accessible-description" translatable="yes" context="headerfootertab|extended_tip|rb_fixed">Displays the date and time that you enter in the text box.</property>
++                              </object>
++                            </child>
++                          </object>
++                          <packing>
++                            <property name="expand">False</property>
++                            <property name="fill">True</property>
++                            <property name="position">0</property>
++                          </packing>
++                        </child>
++                        <child>
++                          <object class="GtkEntry" id="datetime_value">
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                            <property name="activates-default">True</property>
++                            <accessibility>
++                              <relation type="labelled-by" target="rb_fixed"/>
++                            </accessibility>
++                            <property name="truncate-multiline">True</property>
++                            <child internal-child="accessible">
++                              <object class="AtkObject" id="datetime_value-atkobject">
++                                <property name="AtkObject::accessible-description" translatable="yes" context="headerfootertab|extended_tip|datetime_value">Displays the date and time that you enter in the text box.</property>
++                              </object>
++                            </child>
++                          </object>
++                          <packing>
++                            <property name="expand">False</property>
++                            <property name="fill">True</property>
++                            <property name="position">1</property>
++                          </packing>
++                        </child>
++                      </object>
+                       <packing>
+                         <property name="expand">False</property>
+                         <property name="fill">True</property>
+@@ -298,12 +228,102 @@
+                       <relation type="labelled-by" target="datetime_cb"/>
+                     </accessibility>
+                   </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">1</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkCheckButton" id="slide_number">
++                    <property name="label" translatable="yes" context="headerfootertab|slide_number">_Slide number</property>
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="receives-default">False</property>
++                    <property name="use-underline">True</property>
++                    <property name="draw-indicator">True</property>
++                    <child internal-child="accessible">
++                      <object class="AtkObject" id="slide_number-atkobject">
++                        <property name="AtkObject::accessible-description" translatable="yes" context="headerfootertab|extended_tip|slide_number">Adds the slide number or the page number.</property>
++                      </object>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkCheckButton" id="header_cb">
++                    <property name="label" translatable="yes" context="headerfootertab|header_cb">Heade_r</property>
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="receives-default">False</property>
++                    <property name="margin-top">6</property>
++                    <property name="use-underline">True</property>
++                    <property name="draw-indicator">True</property>
++                    <child internal-child="accessible">
++                      <object class="AtkObject" id="header_cb-atkobject">
++                        <property name="AtkObject::accessible-description" translatable="yes" context="headerfootertab|extended_tip|header_cb">Adds the text that you enter in the Header text box to the top of the slide.</property>
++                      </object>
++                    </child>
++                  </object>
+                   <packing>
+                     <property name="expand">False</property>
+                     <property name="fill">True</property>
+                     <property name="position">3</property>
+                   </packing>
+                 </child>
++                <child>
++                  <object class="GtkBox" id="header_box">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="margin-start">24</property>
++                    <property name="spacing">12</property>
++                    <child>
++                      <object class="GtkLabel" id="header_label">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="label" translatable="yes" context="headerfootertab|header_label">Header _text:</property>
++                        <property name="use-underline">True</property>
++                        <property name="mnemonic-widget">header_text</property>
++                        <property name="xalign">1</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkEntry" id="header_text">
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="activates-default">True</property>
++                        <property name="truncate-multiline">True</property>
++                        <child internal-child="accessible">
++                          <object class="AtkObject" id="header_text-atkobject">
++                            <property name="AtkObject::accessible-description" translatable="yes" context="headerfootertab|extended_tip|header_text">Adds the text that you enter to the top of the slide.</property>
++                          </object>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                    <accessibility>
++                      <relation type="labelled-by" target="header_cb"/>
++                    </accessibility>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">4</property>
++                  </packing>
++                </child>
+                 <child>
+                   <object class="GtkBox" id="box7">
+                     <property name="visible">True</property>
+@@ -380,26 +400,6 @@
+                       </packing>
+                     </child>
+                   </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">4</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkCheckButton" id="slide_number">
+-                    <property name="label" translatable="yes" context="headerfootertab|slide_number">_Slide number</property>
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="receives-default">False</property>
+-                    <property name="use-underline">True</property>
+-                    <property name="draw-indicator">True</property>
+-                    <child internal-child="accessible">
+-                      <object class="AtkObject" id="slide_number-atkobject">
+-                        <property name="AtkObject::accessible-description" translatable="yes" context="headerfootertab|extended_tip|slide_number">Adds the slide number or the page number.</property>
+-                      </object>
+-                    </child>
+-                  </object>
+                   <packing>
+                     <property name="expand">False</property>
+                     <property name="fill">True</property>

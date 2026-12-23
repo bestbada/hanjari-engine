@@ -1,0 +1,157 @@
+diff --git a/engine/sd/uiconfig/simpress/ui/sidebarslidebackground.ui b/engine/sd/uiconfig/simpress/ui/sidebarslidebackground.ui
+index ce86f01..32af339 100644
+--- a/engine/sd/uiconfig/simpress/ui/sidebarslidebackground.ui
++++ b/engine/sd/uiconfig/simpress/ui/sidebarslidebackground.ui
+@@ -41,7 +41,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">0</property>
+-            <property name="top-attach">0</property>
++            <property name="top-attach">8</property>
+           </packing>
+         </child>
+         <child>
+@@ -55,7 +55,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">0</property>
+-            <property name="top-attach">2</property>
++            <property name="top-attach">0</property>
+           </packing>
+         </child>
+         <child>
+@@ -70,7 +70,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">1</property>
++            <property name="top-attach">9</property>
+           </packing>
+         </child>
+         <child>
+@@ -81,7 +81,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">2</property>
++            <property name="top-attach">0</property>
+           </packing>
+         </child>
+         <child>
+@@ -100,7 +100,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">3</property>
++            <property name="top-attach">1</property>
+           </packing>
+         </child>
+         <child>
+@@ -115,7 +115,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">11</property>
++            <property name="top-attach">7</property>
+           </packing>
+         </child>
+         <child>
+@@ -126,7 +126,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">9</property>
++            <property name="top-attach">11</property>
+           </packing>
+         </child>
+         <child>
+@@ -140,7 +140,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">0</property>
+-            <property name="top-attach">9</property>
++            <property name="top-attach">11</property>
+           </packing>
+         </child>
+         <child>
+@@ -153,7 +153,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">7</property>
++            <property name="top-attach">5</property>
+           </packing>
+         </child>
+         <child>
+@@ -184,7 +184,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">4</property>
++            <property name="top-attach">2</property>
+           </packing>
+         </child>
+         <child>
+@@ -203,7 +203,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">5</property>
++            <property name="top-attach">3</property>
+           </packing>
+         </child>
+         <child>
+@@ -222,7 +222,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">6</property>
++            <property name="top-attach">4</property>
+           </packing>
+         </child>
+         <child>
+@@ -238,7 +238,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">10</property>
++            <property name="top-attach">6</property>
+           </packing>
+         </child>
+         <child>
+@@ -249,7 +249,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">0</property>
++            <property name="top-attach">8</property>
+           </packing>
+         </child>
+         <child>
+@@ -263,7 +263,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">0</property>
+-            <property name="top-attach">1</property>
++            <property name="top-attach">9</property>
+           </packing>
+         </child>
+         <child>
+@@ -310,7 +310,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">1</property>
+-            <property name="top-attach">8</property>
++            <property name="top-attach">10</property>
+           </packing>
+         </child>
+         <child>
+@@ -324,7 +324,7 @@
+           </object>
+           <packing>
+             <property name="left-attach">0</property>
+-            <property name="top-attach">8</property>
++            <property name="top-attach">10</property>
+           </packing>
+         </child>
+         <child>

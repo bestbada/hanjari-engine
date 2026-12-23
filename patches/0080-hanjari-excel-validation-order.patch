@@ -1,0 +1,103 @@
+diff --git a/engine/sc/uiconfig/scalc/ui/validationcriteriapage.ui b/engine/sc/uiconfig/scalc/ui/validationcriteriapage.ui
+index f444c5d..fb24451 100644
+--- a/engine/sc/uiconfig/scalc/ui/validationcriteriapage.ui
++++ b/engine/sc/uiconfig/scalc/ui/validationcriteriapage.ui
+@@ -36,7 +36,7 @@
+       </object>
+       <packing>
+         <property name="left-attach">0</property>
+-        <property name="top-attach">5</property>
++        <property name="top-attach">1</property>
+       </packing>
+     </child>
+     <child>
+@@ -87,7 +87,7 @@
+       </object>
+       <packing>
+         <property name="left-attach">1</property>
+-        <property name="top-attach">5</property>
++        <property name="top-attach">1</property>
+       </packing>
+     </child>
+     <child>
+@@ -100,7 +100,7 @@
+       </object>
+       <packing>
+         <property name="left-attach">0</property>
+-        <property name="top-attach">6</property>
++        <property name="top-attach">5</property>
+       </packing>
+     </child>
+     <child>
+@@ -114,7 +114,7 @@
+       </object>
+       <packing>
+         <property name="left-attach">0</property>
+-        <property name="top-attach">9</property>
++        <property name="top-attach">8</property>
+       </packing>
+     </child>
+     <child>
+@@ -133,7 +133,7 @@
+       </object>
+       <packing>
+         <property name="left-attach">1</property>
+-        <property name="top-attach">1</property>
++        <property name="top-attach">2</property>
+       </packing>
+     </child>
+     <child>
+@@ -191,7 +191,7 @@
+       </object>
+       <packing>
+         <property name="left-attach">1</property>
+-        <property name="top-attach">8</property>
++        <property name="top-attach">7</property>
+       </packing>
+     </child>
+     <child>
+@@ -209,7 +209,7 @@
+       </object>
+       <packing>
+         <property name="left-attach">1</property>
+-        <property name="top-attach">9</property>
++        <property name="top-attach">8</property>
+       </packing>
+     </child>
+     <child>
+@@ -228,7 +228,7 @@
+       </object>
+       <packing>
+         <property name="left-attach">1</property>
+-        <property name="top-attach">2</property>
++        <property name="top-attach">9</property>
+       </packing>
+     </child>
+     <child>
+@@ -271,7 +271,7 @@
+       </object>
+       <packing>
+         <property name="left-attach">1</property>
+-        <property name="top-attach">6</property>
++        <property name="top-attach">5</property>
+       </packing>
+     </child>
+     <child>
+@@ -286,7 +286,7 @@
+       </object>
+       <packing>
+         <property name="left-attach">0</property>
+-        <property name="top-attach">7</property>
++        <property name="top-attach">6</property>
+       </packing>
+     </child>
+     <child>
+@@ -312,7 +312,7 @@
+       </object>
+       <packing>
+         <property name="left-attach">1</property>
+-        <property name="top-attach">7</property>
++        <property name="top-attach">6</property>
+       </packing>
+     </child>
+     <child>

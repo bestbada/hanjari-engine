@@ -1,0 +1,522 @@
+diff --git a/engine/sc/uiconfig/scalc/ui/pastespecial.ui b/engine/sc/uiconfig/scalc/ui/pastespecial.ui
+index 600b013..136c117 100644
+--- a/engine/sc/uiconfig/scalc/ui/pastespecial.ui
++++ b/engine/sc/uiconfig/scalc/ui/pastespecial.ui
+@@ -95,7 +95,7 @@
+           </packing>
+         </child>
+         <child>
+-          <!-- n-columns=3 n-rows=1 -->
++          <!-- n-columns=1 n-rows=3 -->
+           <object class="GtkGrid" id="grid1">
+             <property name="visible">True</property>
+             <property name="can-focus">False</property>
+@@ -119,12 +119,13 @@
+                     <property name="orientation">vertical</property>
+                     <property name="spacing">6</property>
+                     <child>
+-                      <object class="GtkBox">
++                      <!-- n-columns=2 n-rows=2 -->
++                      <object class="GtkGrid">
+                         <property name="visible">True</property>
+                         <property name="can-focus">False</property>
+-                        <property name="orientation">vertical</property>
+-                        <property name="spacing">6</property>
+-                        <property name="homogeneous">True</property>
++                        <property name="row-spacing">6</property>
++                        <property name="column-homogeneous">True</property>
++                        <property name="column-spacing">6</property>
+                         <child>
+                           <object class="GtkButton" id="paste_values_only">
+                             <property name="label" translatable="yes" context="pastespecial|paste_values_only|label">Values Only</property>
+@@ -144,9 +145,8 @@
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="expand">False</property>
+-                            <property name="fill">True</property>
+-                            <property name="position">0</property>
++                            <property name="left-attach">0</property>
++                            <property name="top-attach">0</property>
+                           </packing>
+                         </child>
+                         <child>
+@@ -167,9 +167,8 @@
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="expand">False</property>
+-                            <property name="fill">True</property>
+-                            <property name="position">1</property>
++                            <property name="left-attach">0</property>
++                            <property name="top-attach">1</property>
+                           </packing>
+                         </child>
+                         <child>
+@@ -190,9 +189,8 @@
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="expand">False</property>
+-                            <property name="fill">True</property>
+-                            <property name="position">2</property>
++                            <property name="left-attach">1</property>
++                            <property name="top-attach">0</property>
+                           </packing>
+                         </child>
+                         <child>
+@@ -213,9 +211,8 @@
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="expand">False</property>
+-                            <property name="fill">True</property>
+-                            <property name="position">3</property>
++                            <property name="left-attach">1</property>
++                            <property name="top-attach">1</property>
+                           </packing>
+                         </child>
+                       </object>
+@@ -279,7 +276,7 @@
+                     <property name="label-xalign">0</property>
+                     <property name="shadow-type">none</property>
+                     <child>
+-                      <!-- n-columns=1 n-rows=8 -->
++                      <!-- n-columns=2 n-rows=4 -->
+                       <object class="GtkGrid">
+                         <property name="visible">True</property>
+                         <property name="can-focus">False</property>
+@@ -320,8 +317,8 @@
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="left-attach">0</property>
+-                            <property name="top-attach">1</property>
++                            <property name="left-attach">1</property>
++                            <property name="top-attach">0</property>
+                           </packing>
+                         </child>
+                         <child>
+@@ -339,8 +336,8 @@
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="left-attach">0</property>
+-                            <property name="top-attach">2</property>
++                            <property name="left-attach">1</property>
++                            <property name="top-attach">1</property>
+                           </packing>
+                         </child>
+                         <child>
+@@ -358,8 +355,8 @@
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="left-attach">0</property>
+-                            <property name="top-attach">3</property>
++                            <property name="left-attach">1</property>
++                            <property name="top-attach">2</property>
+                           </packing>
+                         </child>
+                         <child>
+@@ -378,7 +375,7 @@
+                           </object>
+                           <packing>
+                             <property name="left-attach">0</property>
+-                            <property name="top-attach">4</property>
++                            <property name="top-attach">2</property>
+                           </packing>
+                         </child>
+                         <child>
+@@ -397,7 +394,7 @@
+                           </object>
+                           <packing>
+                             <property name="left-attach">0</property>
+-                            <property name="top-attach">5</property>
++                            <property name="top-attach">3</property>
+                           </packing>
+                         </child>
+                         <child>
+@@ -415,8 +412,8 @@
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="left-attach">0</property>
+-                            <property name="top-attach">6</property>
++                            <property name="left-attach">1</property>
++                            <property name="top-attach">3</property>
+                           </packing>
+                         </child>
+                         <child>
+@@ -435,7 +432,7 @@
+                           </object>
+                           <packing>
+                             <property name="left-attach">0</property>
+-                            <property name="top-attach">7</property>
++                            <property name="top-attach">1</property>
+                           </packing>
+                         </child>
+                       </object>
+@@ -458,7 +455,7 @@
+                   </packing>
+                 </child>
+                 <child>
+-                  <object class="GtkFrame" id="frmShift">
++                  <object class="GtkFrame" id="frmOperations">
+                     <property name="visible">True</property>
+                     <property name="can-focus">False</property>
+                     <property name="margin-bottom">12</property>
+@@ -466,16 +463,17 @@
+                     <property name="label-xalign">0</property>
+                     <property name="shadow-type">none</property>
+                     <child>
+-                      <object class="GtkBox" id="box2">
++                      <!-- n-columns=2 n-rows=3 -->
++                      <object class="GtkGrid" id="box4">
+                         <property name="visible">True</property>
+                         <property name="can-focus">False</property>
+                         <property name="margin-start">12</property>
+                         <property name="margin-top">3</property>
+-                        <property name="orientation">vertical</property>
+-                        <property name="spacing">3</property>
++                        <property name="row-spacing">3</property>
++                        <property name="column-spacing">24</property>
+                         <child>
+-                          <object class="GtkRadioButton" id="no_shift">
+-                            <property name="label" translatable="yes" context="pastespecial|no_shift">Don't shift</property>
++                          <object class="GtkRadioButton" id="none">
++                            <property name="label" translatable="yes" context="pastespecial|none">None</property>
+                             <property name="visible">True</property>
+                             <property name="can-focus">True</property>
+                             <property name="receives-default">False</property>
+@@ -483,66 +481,103 @@
+                             <property name="active">True</property>
+                             <property name="draw-indicator">True</property>
+                             <child internal-child="accessible">
+-                              <object class="AtkObject" id="no_shift-atkobject">
+-                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|no_shift">Inserted cells replace the target cells.</property>
++                              <object class="AtkObject" id="none-atkobject">
++                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|none">Does not apply an operation when you insert the cell range from the clipboard. The contents of the clipboard will replace existing cell contents.</property>
+                               </object>
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="expand">False</property>
+-                            <property name="fill">True</property>
+-                            <property name="position">0</property>
++                            <property name="left-attach">0</property>
++                            <property name="top-attach">0</property>
+                           </packing>
+                         </child>
+                         <child>
+-                          <object class="GtkRadioButton" id="move_down">
+-                            <property name="label" translatable="yes" context="pastespecial|move_down">Down</property>
++                          <object class="GtkRadioButton" id="add">
++                            <property name="label" translatable="yes" context="pastespecial|add">Add</property>
+                             <property name="visible">True</property>
+                             <property name="can-focus">True</property>
+                             <property name="receives-default">False</property>
+                             <property name="use-underline">True</property>
+                             <property name="draw-indicator">True</property>
+-                            <property name="group">no_shift</property>
++                            <property name="group">none</property>
+                             <child internal-child="accessible">
+-                              <object class="AtkObject" id="move_down-atkobject">
+-                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|move_down">Target cells are shifted downward when you insert cells from the clipboard.</property>
++                              <object class="AtkObject" id="add-atkobject">
++                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|add">Adds the values in the clipboard cells to the values in the target cells. Also, if the clipboard only contains comments, adds the comments to the target cells.</property>
+                               </object>
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="expand">False</property>
+-                            <property name="fill">True</property>
+-                            <property name="position">1</property>
++                            <property name="left-attach">0</property>
++                            <property name="top-attach">1</property>
+                           </packing>
+                         </child>
+                         <child>
+-                          <object class="GtkRadioButton" id="move_right">
+-                            <property name="label" translatable="yes" context="pastespecial|move_right">Right</property>
++                          <object class="GtkRadioButton" id="subtract">
++                            <property name="label" translatable="yes" context="pastespecial|subtract">Subtract</property>
+                             <property name="visible">True</property>
+                             <property name="can-focus">True</property>
+                             <property name="receives-default">False</property>
+                             <property name="use-underline">True</property>
+                             <property name="draw-indicator">True</property>
+-                            <property name="group">no_shift</property>
++                            <property name="group">none</property>
+                             <child internal-child="accessible">
+-                              <object class="AtkObject" id="move_right-atkobject">
+-                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|move_right">Target cells are shifted to the right when you insert cells from the clipboard.</property>
++                              <object class="AtkObject" id="subtract-atkobject">
++                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|subtract">Subtracts the values in the clipboard cells from the values in the target cells.</property>
+                               </object>
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="expand">False</property>
+-                            <property name="fill">True</property>
+-                            <property name="position">2</property>
++                            <property name="left-attach">0</property>
++                            <property name="top-attach">2</property>
++                          </packing>
++                        </child>
++                        <child>
++                          <object class="GtkRadioButton" id="multiply">
++                            <property name="label" translatable="yes" context="pastespecial|multiply">Multiply</property>
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                            <property name="receives-default">False</property>
++                            <property name="use-underline">True</property>
++                            <property name="draw-indicator">True</property>
++                            <property name="group">none</property>
++                            <child internal-child="accessible">
++                              <object class="AtkObject" id="multiply-atkobject">
++                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|multiply">Multiplies the values in the clipboard cells with the values in the target cells.</property>
++                              </object>
++                            </child>
++                          </object>
++                          <packing>
++                            <property name="left-attach">1</property>
++                            <property name="top-attach">0</property>
++                          </packing>
++                        </child>
++                        <child>
++                          <object class="GtkRadioButton" id="divide">
++                            <property name="label" translatable="yes" context="pastespecial|divide">Divide</property>
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                            <property name="receives-default">False</property>
++                            <property name="use-underline">True</property>
++                            <property name="draw-indicator">True</property>
++                            <property name="group">none</property>
++                            <child internal-child="accessible">
++                              <object class="AtkObject" id="divide-atkobject">
++                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|divide">Divides the values in the target cells by the values in the clipboard cells.</property>
++                              </object>
++                            </child>
++                          </object>
++                          <packing>
++                            <property name="left-attach">1</property>
++                            <property name="top-attach">1</property>
+                           </packing>
+                         </child>
+                       </object>
+                     </child>
+                     <child type="label">
+-                      <object class="GtkLabel" id="label4">
++                      <object class="GtkLabel" id="label2">
+                         <property name="visible">True</property>
+                         <property name="can-focus">False</property>
+-                        <property name="label" translatable="yes" context="pastespecial|label4">Shift Cells</property>
++                        <property name="label" translatable="yes" context="pastespecial|label2">Operations</property>
+                         <attributes>
+                           <attribute name="weight" value="bold"/>
+                         </attributes>
+@@ -557,8 +592,8 @@
+                 </child>
+               </object>
+               <packing>
+-                <property name="left-attach">1</property>
+-                <property name="top-attach">0</property>
++                <property name="left-attach">0</property>
++                <property name="top-attach">1</property>
+               </packing>
+             </child>
+             <child>
+@@ -577,7 +612,7 @@
+                     <property name="label-xalign">0</property>
+                     <property name="shadow-type">none</property>
+                     <child>
+-                      <!-- n-columns=1 n-rows=3 -->
++                      <!-- n-columns=2 n-rows=2 -->
+                       <object class="GtkGrid">
+                         <property name="visible">True</property>
+                         <property name="can-focus">False</property>
+@@ -600,7 +635,7 @@
+                           </object>
+                           <packing>
+                             <property name="left-attach">0</property>
+-                            <property name="top-attach">0</property>
++                            <property name="top-attach">1</property>
+                           </packing>
+                         </child>
+                         <child>
+@@ -619,7 +654,7 @@
+                           </object>
+                           <packing>
+                             <property name="left-attach">0</property>
+-                            <property name="top-attach">1</property>
++                            <property name="top-attach">0</property>
+                           </packing>
+                         </child>
+                         <child>
+@@ -638,8 +673,8 @@
+                             </child>
+                           </object>
+                           <packing>
+-                            <property name="left-attach">0</property>
+-                            <property name="top-attach">2</property>
++                            <property name="left-attach">1</property>
++                            <property name="top-attach">0</property>
+                           </packing>
+                         </child>
+                       </object>
+@@ -662,7 +697,7 @@
+                   </packing>
+                 </child>
+                 <child>
+-                  <object class="GtkFrame" id="frmOperations">
++                  <object class="GtkFrame" id="frmShift">
+                     <property name="visible">True</property>
+                     <property name="can-focus">False</property>
+                     <property name="margin-bottom">12</property>
+@@ -670,7 +705,7 @@
+                     <property name="label-xalign">0</property>
+                     <property name="shadow-type">none</property>
+                     <child>
+-                      <object class="GtkBox" id="box4">
++                      <object class="GtkBox" id="box2">
+                         <property name="visible">True</property>
+                         <property name="can-focus">False</property>
+                         <property name="margin-start">12</property>
+@@ -678,8 +713,8 @@
+                         <property name="orientation">vertical</property>
+                         <property name="spacing">3</property>
+                         <child>
+-                          <object class="GtkRadioButton" id="none">
+-                            <property name="label" translatable="yes" context="pastespecial|none">None</property>
++                          <object class="GtkRadioButton" id="no_shift">
++                            <property name="label" translatable="yes" context="pastespecial|no_shift">Don't shift</property>
+                             <property name="visible">True</property>
+                             <property name="can-focus">True</property>
+                             <property name="receives-default">False</property>
+@@ -687,8 +722,8 @@
+                             <property name="active">True</property>
+                             <property name="draw-indicator">True</property>
+                             <child internal-child="accessible">
+-                              <object class="AtkObject" id="none-atkobject">
+-                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|none">Does not apply an operation when you insert the cell range from the clipboard. The contents of the clipboard will replace existing cell contents.</property>
++                              <object class="AtkObject" id="no_shift-atkobject">
++                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|no_shift">Inserted cells replace the target cells.</property>
+                               </object>
+                             </child>
+                           </object>
+@@ -699,17 +734,17 @@
+                           </packing>
+                         </child>
+                         <child>
+-                          <object class="GtkRadioButton" id="add">
+-                            <property name="label" translatable="yes" context="pastespecial|add">Add</property>
++                          <object class="GtkRadioButton" id="move_down">
++                            <property name="label" translatable="yes" context="pastespecial|move_down">Down</property>
+                             <property name="visible">True</property>
+                             <property name="can-focus">True</property>
+                             <property name="receives-default">False</property>
+                             <property name="use-underline">True</property>
+                             <property name="draw-indicator">True</property>
+-                            <property name="group">none</property>
++                            <property name="group">no_shift</property>
+                             <child internal-child="accessible">
+-                              <object class="AtkObject" id="add-atkobject">
+-                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|add">Adds the values in the clipboard cells to the values in the target cells. Also, if the clipboard only contains comments, adds the comments to the target cells.</property>
++                              <object class="AtkObject" id="move_down-atkobject">
++                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|move_down">Target cells are shifted downward when you insert cells from the clipboard.</property>
+                               </object>
+                             </child>
+                           </object>
+@@ -720,17 +755,17 @@
+                           </packing>
+                         </child>
+                         <child>
+-                          <object class="GtkRadioButton" id="subtract">
+-                            <property name="label" translatable="yes" context="pastespecial|subtract">Subtract</property>
++                          <object class="GtkRadioButton" id="move_right">
++                            <property name="label" translatable="yes" context="pastespecial|move_right">Right</property>
+                             <property name="visible">True</property>
+                             <property name="can-focus">True</property>
+                             <property name="receives-default">False</property>
+                             <property name="use-underline">True</property>
+                             <property name="draw-indicator">True</property>
+-                            <property name="group">none</property>
++                            <property name="group">no_shift</property>
+                             <child internal-child="accessible">
+-                              <object class="AtkObject" id="subtract-atkobject">
+-                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|subtract">Subtracts the values in the clipboard cells from the values in the target cells.</property>
++                              <object class="AtkObject" id="move_right-atkobject">
++                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|move_right">Target cells are shifted to the right when you insert cells from the clipboard.</property>
+                               </object>
+                             </child>
+                           </object>
+@@ -740,55 +775,13 @@
+                             <property name="position">2</property>
+                           </packing>
+                         </child>
+-                        <child>
+-                          <object class="GtkRadioButton" id="multiply">
+-                            <property name="label" translatable="yes" context="pastespecial|multiply">Multiply</property>
+-                            <property name="visible">True</property>
+-                            <property name="can-focus">True</property>
+-                            <property name="receives-default">False</property>
+-                            <property name="use-underline">True</property>
+-                            <property name="draw-indicator">True</property>
+-                            <property name="group">none</property>
+-                            <child internal-child="accessible">
+-                              <object class="AtkObject" id="multiply-atkobject">
+-                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|multiply">Multiplies the values in the clipboard cells with the values in the target cells.</property>
+-                              </object>
+-                            </child>
+-                          </object>
+-                          <packing>
+-                            <property name="expand">False</property>
+-                            <property name="fill">True</property>
+-                            <property name="position">3</property>
+-                          </packing>
+-                        </child>
+-                        <child>
+-                          <object class="GtkRadioButton" id="divide">
+-                            <property name="label" translatable="yes" context="pastespecial|divide">Divide</property>
+-                            <property name="visible">True</property>
+-                            <property name="can-focus">True</property>
+-                            <property name="receives-default">False</property>
+-                            <property name="use-underline">True</property>
+-                            <property name="draw-indicator">True</property>
+-                            <property name="group">none</property>
+-                            <child internal-child="accessible">
+-                              <object class="AtkObject" id="divide-atkobject">
+-                                <property name="AtkObject::accessible-description" translatable="yes" context="pastespecial|extended_tip|divide">Divides the values in the target cells by the values in the clipboard cells.</property>
+-                              </object>
+-                            </child>
+-                          </object>
+-                          <packing>
+-                            <property name="expand">False</property>
+-                            <property name="fill">True</property>
+-                            <property name="position">4</property>
+-                          </packing>
+-                        </child>
+                       </object>
+                     </child>
+                     <child type="label">
+-                      <object class="GtkLabel" id="label2">
++                      <object class="GtkLabel" id="label4">
+                         <property name="visible">True</property>
+                         <property name="can-focus">False</property>
+-                        <property name="label" translatable="yes" context="pastespecial|label2">Operations</property>
++                        <property name="label" translatable="yes" context="pastespecial|label4">Shift Cells</property>
+                         <attributes>
+                           <attribute name="weight" value="bold"/>
+                         </attributes>
+@@ -803,8 +796,8 @@
+                 </child>
+               </object>
+               <packing>
+-                <property name="left-attach">2</property>
+-                <property name="top-attach">0</property>
++                <property name="left-attach">0</property>
++                <property name="top-attach">2</property>
+               </packing>
+             </child>
+           </object>
