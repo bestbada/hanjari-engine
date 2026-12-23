@@ -1,0 +1,23 @@
+diff --git a/browser/css/backstage.css b/browser/css/backstage.css
+index fd1afe2..5ad582a 100644
+--- a/browser/css/backstage.css
++++ b/browser/css/backstage.css
+@@ -110,9 +110,7 @@ body:not([data-doctype]) .backstage-view {
+ 	gap: var(--spacing-s);
+ }
+ 
+-.backstage-header-title::before {
+-	background-image: url('images/collabora-office-white.svg');
+-}
++/* 한자리: 이름 옆에 있던 Collabora Office 로고는 상표라 쓰지 않는다 */
+ 
+ .backstage-header-close {
+ 	display: inline-flex;
+@@ -139,7 +137,6 @@ body:not([data-doctype]) .backstage-view {
+ 	flex-shrink: 0;
+ }
+ 
+-.backstage-header-title::before,
+ .backstage-sidebar-back-icon::before,
+ .backstage-header-close-icon::before {
+ 	content: '';
