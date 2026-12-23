@@ -1,0 +1,14 @@
+diff --git a/browser/src/control/Control.UIManager.ts b/browser/src/control/Control.UIManager.ts
+index c91484b..563c835 100644
+--- a/browser/src/control/Control.UIManager.ts
++++ b/browser/src/control/Control.UIManager.ts
+@@ -2695,6 +2695,9 @@ class UIManager extends window.L.Control {
+ 				}
+ 				this.removeNotebookbarUI();
+ 				this.addClassicUI();
++				// 한자리: 위에서 폰 윗줄(홈·닫기)까지 지워지므로 다시 만든다
++				if (document.documentElement.classList.contains('hanjari-phone'))
++					this.notebookbar.impl._createPhoneTop();
+ 			} else {
+ 				app.socket.sendMessage('uno .uno:SidebarHide');
+ 			}
