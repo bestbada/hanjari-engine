@@ -9964,7 +9964,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Select to Begin of Line"
-msgstr "행 시작 부분까지 선택"
+msgstr "줄 시작 부분까지 선택"
 
 #. HqrLX
 #: WriterCommands.xcu
@@ -15167,3 +15167,143 @@ msgctxt ""
 "value.text"
 msgid "Text to Columns..."
 msgstr "텍스트 나누기..."
+
+#. hptqE
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:SpacePara1\n"
+"Label\n"
+"value.text"
+msgid "Line Spacing: 1"
+msgstr "줄 간격: 1"
+
+#. q8wJt
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:SpacePara15\n"
+"Label\n"
+"value.text"
+msgid "Line Spacing: 1.5"
+msgstr "줄 간격: 1.5"
+
+#. fZBzY
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:SpacePara2\n"
+"Label\n"
+"value.text"
+msgid "Line Spacing: 2"
+msgstr "줄 간격: 2"
+
+#. ih5YG
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:LineUpSel\n"
+"Label\n"
+"value.text"
+msgid "Select to Top Line"
+msgstr "위 줄까지 선택"
+
+#. CxjEJ
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:EndOfLineSel\n"
+"Label\n"
+"value.text"
+msgid "Select to End of Line"
+msgstr "줄 끝까지 선택"
+
+#. PpyJW
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoUp\n"
+"Label\n"
+"value.text"
+msgid "To Top Line"
+msgstr "위 줄로"
+
+#. wzPFD
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoDown\n"
+"Label\n"
+"value.text"
+msgid "To Line Below"
+msgstr "아래 줄로"
+
+#. CDTJM
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoToStartOfLine\n"
+"Label\n"
+"value.text"
+msgid "To Line Begin"
+msgstr "줄 시작 부분으로"
+
+#. Mgs5r
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:GoToEndOfLine\n"
+"Label\n"
+"value.text"
+msgid "To End of Line"
+msgstr "줄 끝으로"
+
+#. Awa5g
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:DelToEndOfLine\n"
+"Label\n"
+"value.text"
+msgid "Delete to End of Line"
+msgstr "줄 끝까지 삭제"
+
+#. yeEJu
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:DelToStartOfLine\n"
+"Label\n"
+"value.text"
+msgid "Delete to Start of Line"
+msgstr "줄 시작 부분까지 삭제"
+
+#. wv5mn
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:AlignRowTop\n"
+"Label\n"
+"value.text"
+msgid "Align to Top of Line"
+msgstr "줄에서 위 맞춤"
+
+#. 2aNSH
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:AlignRowBottom\n"
+"Label\n"
+"value.text"
+msgid "Align to Bottom of Line"
+msgstr "줄에서 아래 맞춤"
+
+#. ToUn4
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:AlignVerticalRowCenter\n"
+"Label\n"
+"value.text"
+msgid "Align to Vertical Center of Line"
+msgstr "줄에서 수직으로 가운데 맞춤"

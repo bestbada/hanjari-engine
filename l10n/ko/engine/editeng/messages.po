@@ -380,7 +380,7 @@ msgstr "단락의 마지막 꽉 찬 줄, 단, 페이지를 넘는 하이픈 넣�
 #: include/editeng/editrids.hrc:279
 msgctxt "RID_SVXITEMS_FORBIDDEN_RULE_ON"
 msgid "Don't apply list of forbidden characters to beginning and end of lines"
-msgstr "줄 시작이나 끝에 금지 문자 목록 적용 안 함"
+msgstr "줄 시작이나 끝에 금칙 문자 목록 적용 안 함"
 
 #. XDWmB
 #: include/editeng/editrids.hrc:304
@@ -428,3 +428,9 @@ msgstr "초기화(_R)"
 msgctxt "RID_SVXITEMS_UL_LONGDASH"
 msgid "Underline (long dashes)"
 msgstr "밑줄 (긴 파선)"
+
+#. mERAB
+#: include/editeng/editrids.hrc:278
+msgctxt "RID_SVXITEMS_FORBIDDEN_RULE_OFF"
+msgid "Apply list of forbidden characters to beginning and end of lines"
+msgstr "줄 시작이나 끝에 금칙 문자 목록 적용"

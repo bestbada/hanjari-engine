@@ -12266,3 +12266,15 @@ msgstr "단어 완성 목록에서 선택한 단어를 제거합니다."
 msgctxt "wordcompletionpage|extended_tip|WordCompletionPage"
 msgid "Stores frequently used words, and automatically completes a word after you type three letters that match the first three letters of a stored word."
 msgstr "자주 사용하는 단어를 저장하고, 저장한 단어의 처음 세 글자와 일치하는 세 글자를 입력하면 단어를 자동으로 완성합니다."
+
+#. GSXcM
+#: cui/uiconfig/ui/asiantypography.ui:21
+msgctxt "asiantypography|checkForbidList"
+msgid "Apply list of forbidden characters to the beginning and end of lines"
+msgstr "줄의 시작과 끝에 금칙 문자 목록 적용"
+
+#. XFFYD
+#: cui/uiconfig/ui/specialcharacters.ui:294
+msgctxt "specialcharacters|decimallabel"
+msgid "Decimal:"
+msgstr "10진수:"

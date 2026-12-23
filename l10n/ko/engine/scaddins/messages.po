@@ -2283,3 +2283,57 @@ msgstr "OCT2DEC"
 msgctxt "stock"
 msgid "_Reset"
 msgstr "초기화(_R)"
+
+#. 7VHBt
+#: scaddins/inc/analysis.hrc:208
+msgctxt "ANALYSIS_Bin2Oct"
+msgid "The binary number to be converted (as text)"
+msgstr "변환할 2진수(텍스트)입니다."
+
+#. zhTSU
+#: scaddins/inc/analysis.hrc:217
+msgctxt "ANALYSIS_Bin2Dec"
+msgid "The binary number to be converted (as text)"
+msgstr "변환할 2진수(텍스트)입니다."
+
+#. 4hFHM
+#: scaddins/inc/analysis.hrc:224
+msgctxt "ANALYSIS_Bin2Hex"
+msgid "The binary number to be converted (as text)"
+msgstr "변환할 2진수(텍스트)입니다."
+
+#. 5w4EQ
+#: scaddins/inc/analysis.hrc:233
+msgctxt "ANALYSIS_Oct2Bin"
+msgid "The octal number to be converted (as text)"
+msgstr "변환할 8진수(텍스트)입니다."
+
+#. zLrSk
+#: scaddins/inc/analysis.hrc:242
+msgctxt "ANALYSIS_Oct2Dec"
+msgid "The octal number to be converted (as text)"
+msgstr "변환할 8진수(텍스트)입니다."
+
+#. 4x496
+#: scaddins/inc/analysis.hrc:249
+msgctxt "ANALYSIS_Oct2Hex"
+msgid "The octal number to be converted (as text)"
+msgstr "변환할 8진수(텍스트)입니다."
+
+#. bma9X
+#: scaddins/inc/analysis.hrc:285
+msgctxt "ANALYSIS_Hex2Bin"
+msgid "The hexadecimal number to be converted (as text)"
+msgstr "변환할 16진수(텍스트)입니다."
+
+#. foYtA
+#: scaddins/inc/analysis.hrc:294
+msgctxt "ANALYSIS_Hex2Dec"
+msgid "The hexadecimal number to be converted (as text)"
+msgstr "변환할 16진수(텍스트)입니다."
+
+#. BEXPZ
+#: scaddins/inc/analysis.hrc:301
+msgctxt "ANALYSIS_Hex2Oct"
+msgid "The hexadecimal number to be converted (as text)"
+msgstr "변환할 16진수(텍스트)입니다."
