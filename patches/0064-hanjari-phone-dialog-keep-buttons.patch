@@ -1,0 +1,20 @@
+diff --git a/browser/src/control/Control.JSDialog.js b/browser/src/control/Control.JSDialog.js
+index 0ff7222..f5342bb 100644
+--- a/browser/src/control/Control.JSDialog.js
++++ b/browser/src/control/Control.JSDialog.js
+@@ -1537,6 +1537,15 @@ window.L.Control.JSDialog = window.L.Control.extend({
+ 					instance.updatePos();
+ 				}
+ 
++				// 한자리: 폰에서 긴 탭으로 바꿔 창이 화면 아래로 넘치면 다시 가운데로 옮긴다
++				if (instance.nonModal && !instance.popoutWindow
++					&& document.documentElement.classList.contains('hanjari-phone')) {
++					new ResizeObserver(() => {
++						if (instance.form.getBoundingClientRect().bottom > window.innerHeight)
++							this.centerDialogPosition(instance);
++					}).observe(instance.form);
++				}
++
+ 				// AutoPopup  will calculate popup position for Autofilter Popup
+ 				if (instance.isAutofilter && !instance.isAutoFillPreviewTooltip)
+ 					this.calculateAutoFilterPosition(instance);

@@ -1,0 +1,31 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index 318a49e..68e889e 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6377,3 +6377,26 @@ img#collab-choice-avatar {
+ 	grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)) !important;
+ 	overflow-x: hidden;
+ }
++
++/* 한자리: 폰에서 "단" 창의 미리보기와 구분선 위치 칸이 화면 밖으로 나가지 않게 한다 */
++.hanjari-phone #ColumnPage.ui-grid {
++	grid-template-columns: minmax(0, 1fr) !important;
++}
++
++.hanjari-phone #ColumnPage #grid3 {
++	display: flex;
++	flex-direction: column;
++	align-items: stretch;
++}
++
++.hanjari-phone #ColumnPage #grid1 {
++	justify-content: center;
++}
++
++.hanjari-phone #ColumnPage #grid8 {
++	grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto !important;
++}
++
++.hanjari-phone #ColumnPage #grid10 {
++	grid-template-columns: auto minmax(0, 1fr) auto auto !important;
++}
