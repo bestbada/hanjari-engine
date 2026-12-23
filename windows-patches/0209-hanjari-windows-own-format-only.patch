@@ -1,0 +1,164 @@
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+index 157c6d1..6178d03 100644
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1809,10 +1809,6 @@ html.hanjari-pc:not([data-theme='dark']) .main-nav:not(.readonly) .notebookbar-s
+ 	content: url('images/dark/lc_saveas.svg');
+ }
+ 
+-.hanjari-pc .main-nav:not(.readonly) [id^='hanjari-top-downloadas-pdf'] img {
+-	content: url('images/dark/lc_exportpdf.svg');
+-}
+-
+ .hanjari-pc .main-nav:not(.readonly) [id^='hanjari-top-print'] img {
+ 	content: url('images/dark/lc_print.svg');
+ }
+diff --git a/browser/src/control/Control.LatestUpdates.tsx b/browser/src/control/Control.LatestUpdates.tsx
+index 023e65b..b2f3359 100644
+--- a/browser/src/control/Control.LatestUpdates.tsx
++++ b/browser/src/control/Control.LatestUpdates.tsx
+@@ -474,11 +474,11 @@ namespace cool {
+         },
+         {
+           image: 'images/hanjari-intro-save.svg',
+-          title: _('Save, print and export as PDF'),
++          title: _('Save and print'),
+           subtitle: _('Everything is in the File tab'),
+           subtitleLink: null,
+           text: _(
+-            'Press Ctrl+S to save right away. The File tab also lets you save under another name, print, or export as PDF. You can open this introduction again from the Help tab.',
++            'Press Ctrl+S to save right away. The File tab also lets you save under another name or print. You can open this introduction again from the Help tab.',
+           ),
+           links: [],
+         },
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+index 655dca8..4fd158d 100644
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -1306,12 +1306,11 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 		}
+ 	},
+ 
+-	// 글머리: 무료판처럼 윗줄에 늘 보이는 다른 이름으로 저장, PDF, 인쇄
++	// 글머리: 무료판처럼 윗줄에 늘 보이는 다른 이름으로 저장, 인쇄
+ 	_getHanjariTopItems: function() {
+ 		if (!window.ThisIsTheWindowsApp) return [];
+ 		return [
+ 			['hanjari-saveas', _('Save As'), 'lc_saveas.svg', 'ZV'],
+-			['downloadas-pdf', 'PDF', 'lc_exportpdf.svg', 'ZE'],
+ 			['print', _('Print'), 'lc_print.svg', 'ZP'],
+ 		].map(([command, text, icon, combination]) => ({
+ 			'id': 'hanjari-top-' + command,
+diff --git a/browser/src/control/Control.NotebookbarDraw.js b/browser/src/control/Control.NotebookbarDraw.js
+index f90d74b..6627521 100644
+--- a/browser/src/control/Control.NotebookbarDraw.js
++++ b/browser/src/control/Control.NotebookbarDraw.js
+@@ -333,35 +333,38 @@ window.L.Control.NotebookbarDraw = window.L.Control.NotebookbarImpress.extend({
+ 			});
+ 		}
+ 
+-		content.push(
+-			{
+-				'id': 'file-exportpdf',
+-				'type': 'container',
+-				'children': [
+-					{
+-						'id': !window.ThisIsAnApp ? 'exportdirectpdf' : 'downloadas-pdf',
+-						'class': 'unoexportas',
+-						'type': 'customtoolitem',
+-						'text': _('PDF Document (.pdf)'),
+-						'command': !window.ThisIsAnApp ? 'exportdirectpdf' : 'downloadas-pdf',
+-						'inlineLabel': true,
+-						'accessibility': { focusBack: true, combination: 'EP', de: null }
+-					},
+-					{
+-						'id': 'exportpdf' ,
+-						'class': 'unoexportas',
+-						'type': 'customtoolitem',
+-						'text': _('PDF Document (.pdf) - Expert'),
+-						'command': 'exportpdf' ,
+-						'inlineLabel': true,
+-						'accessibility': { focusBack: true, combination: 'ES', de: null }
+-					},
+-				],
+-				'vertical': 'true'
+-			}
+-		);
++		// 글머리: PDF 내보내기는 유료 기능이라 아직 막아 둔다
++		if (!window.ThisIsTheWindowsApp) {
++			content.push(
++				{
++					'id': 'file-exportpdf',
++					'type': 'container',
++					'children': [
++						{
++							'id': !window.ThisIsAnApp ? 'exportdirectpdf' : 'downloadas-pdf',
++							'class': 'unoexportas',
++							'type': 'customtoolitem',
++							'text': _('PDF Document (.pdf)'),
++							'command': !window.ThisIsAnApp ? 'exportdirectpdf' : 'downloadas-pdf',
++							'inlineLabel': true,
++							'accessibility': { focusBack: true, combination: 'EP', de: null }
++						},
++						{
++							'id': 'exportpdf' ,
++							'class': 'unoexportas',
++							'type': 'customtoolitem',
++							'text': _('PDF Document (.pdf) - Expert'),
++							'command': 'exportpdf' ,
++							'inlineLabel': true,
++							'accessibility': { focusBack: true, combination: 'ES', de: null }
++						},
++					],
++					'vertical': 'true'
++				}
++			);
+ 
+-		content.push( { type: 'separator', id: 'file-exportpdf-break', orientation: 'vertical' } );
++			content.push( { type: 'separator', id: 'file-exportpdf-break', orientation: 'vertical' } );
++		}
+ 
+ 		if (!this.map['wopi'].HideRepairOption) {
+ 			content.push(
+diff --git a/windows/coda/CODA/CODA.cpp b/windows/coda/CODA/CODA.cpp
+index c0c72a2..d1a9496 100644
+--- a/windows/coda/CODA/CODA.cpp
++++ b/windows/coda/CODA/CODA.cpp
+@@ -10781,29 +10781,20 @@ static void processMessage(DocumentTab& data, wil::unique_cotaskmem_string& mess
+             const COKitDocumentType docType = loKitDoc->getDocumentType();
+             auto formats = getSaveAsFormats(docType);
+ 
+-            // The dialog starts with the name and the file type of the document. A type that
+-            // is not in the list for this kind of document is added to the end of it.
++            // 글머리: 형식 바꾸기는 유료 기능이라 아직 막아 두고, 문서의 원래 형식으로만 저장한다.
++            // 확장자가 없는 문서는 형식을 알 수 없어 목록을 그대로 둔다.
+             const std::string& currentName = data.filenameAndUri.filename;
+             const auto currentDot = currentName.find_last_of('.');
+             std::wstring currentLabel, currentPattern;
+-            size_t typeIndex = 0;
+             if (currentDot != std::string::npos && currentDot < currentName.length() - 1)
+             {
+-                const std::string extension = Util::toLower(currentName.substr(currentDot + 1));
+-                currentPattern = Util::string_to_wide_string("*." + extension);
+-                const auto match = std::find_if(formats.begin(), formats.end(),
+-                                                [&](const COMDLG_FILTERSPEC& format)
+-                                                { return currentPattern == format.pszSpec; });
+-                typeIndex = match - formats.begin();
+-                if (match == formats.end())
+-                {
+-                    currentLabel = Util::string_to_wide_string(extension);
+-                    for (wchar_t& c : currentLabel)
+-                        c = std::towupper(c);
+-                    formats.push_back({ currentLabel.c_str(), currentPattern.c_str() });
+-                }
++                currentLabel = Util::string_to_wide_string(currentName.substr(currentDot + 1));
++                currentPattern = L"*." + currentLabel;
++                for (wchar_t& c : currentLabel)
++                    c = std::towupper(c);
++                formats.assign(1, { currentLabel.c_str(), currentPattern.c_str() });
+             }
+-            auto filenameAndUri = fileSaveDialog(data.hWnd, currentName, "", formats, typeIndex);
++            auto filenameAndUri = fileSaveDialog(data.hWnd, currentName, "", formats);
+ 
+             const auto cancelled = [&data]
+             {

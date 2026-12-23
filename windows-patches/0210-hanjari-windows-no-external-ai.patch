@@ -1,0 +1,139 @@
+diff --git a/windows/coda/CODA/CODA.cpp b/windows/coda/CODA/CODA.cpp
+index d1a9496..43737b5 100644
+--- a/windows/coda/CODA/CODA.cpp
++++ b/windows/coda/CODA/CODA.cpp
+@@ -8177,6 +8177,8 @@ static void openSettingsWindow(DocumentTab& account, const std::wstring& section
+     uri.addQueryParameter("ui_theme", darkModeEnabled() ? "dark" : "light");
+     uri.addQueryParameter("lang", uiLanguage);
+     uri.addQueryParameter("show_left_nav", "true");
++    // 글머리: 외부 AI 서비스를 쓰지 않는다. 설정에서도 AI 칸을 뺀다.
++    uri.addQueryParameter("disable_ai_settings", "true");
+     uri.addQueryParameter("editor_frame", "true");
+     if (!section.empty())
+         uri.addQueryParameter("scroll_target", Util::wide_string_to_string(section));
+@@ -9277,8 +9279,7 @@ struct HttpLimits
+ };
+ 
+ // Perform a blocking HTTP request with WinHTTP. The desktop app has no COOL net
+-// stack for outbound requests, so the AI proxy and the Options dialog's model
+-// listing reach providers through this. \c authHeader, when non-empty, becomes
++// stack for outbound requests, so the account lookups go through this. \c authHeader, when non-empty, becomes
+ // the Authorization header value (e.g. "Bearer <key>").
+ HttpResult winHttpRequest(const wchar_t* verb, const std::string& url,
+                           const std::string& authHeader, const std::string& body,
+@@ -9479,80 +9480,6 @@ HttpResult winHttpGetWithinSite(const std::string& site, std::string address, in
+     LOG_WRN("A request stopped: it redirects too many times");
+     return HttpResult{ ai::HttpNoResponse, std::string(), std::string() };
+ }
+-
+-// Register the AI chat HTTP transport. AIChatSession reaches the provider
+-// through this platform hook (the Windows counterpart of Qt's
+-// registerAIHttpTransport()). onDone may run on any thread; AIChatSession hops
+-// back onto its polling thread itself.
+-void registerAIHttpTransport()
+-{
+-    ai::setHttpPostFn(
+-        [](const std::string& url, const std::string& authHeader, std::string body,
+-           int timeoutSeconds, ai::HttpDoneCallback onDone)
+-        {
+-            // Called on the document's polling thread; run the blocking WinHTTP
+-            // request on its own thread so we don't stall that thread.
+-            std::thread(
+-                [url, authHeader, body = std::move(body), timeoutSeconds,
+-                 onDone = std::move(onDone)]() mutable
+-                {
+-                    ProcUtil::setThreadName("aihttp");
+-                    const HttpResult result =
+-                        winHttpRequest(L"POST", url, authHeader, body, timeoutSeconds);
+-                    onDone(result.statusCode, std::move(result.body));
+-                })
+-                .detach();
+-        });
+-}
+-
+-// Fetch an AI provider's model list for the Options dialog. The desktop apps
+-// have no server-side proxy, so the app issues the request itself, mirroring
+-// Qt's Desktop::fetchAIModels(). The payload is {"provider","apiKey","baseUrl"};
+-// returns the provider's JSON body verbatim ({"data":[...]} or its own error
+-// JSON), or an {"error":...} JSON of our own.
+-std::string fetchAIModels(const std::string& payload)
+-{
+-    Poco::JSON::Object::Ptr obj;
+-    if (!JsonUtil::parseJSON(payload, obj))
+-        return R"({"error":"Invalid payload"})";
+-
+-    std::string provider, apiKey, baseUrl;
+-    JsonUtil::findJSONValue(obj, "provider", provider);
+-    JsonUtil::findJSONValue(obj, "apiKey", apiKey);
+-    JsonUtil::findJSONValue(obj, "baseUrl", baseUrl);
+-
+-    if (provider.empty() || apiKey.empty())
+-        return R"({"error":"Missing provider or apiKey"})";
+-
+-    if (provider != "custom")
+-    {
+-        // Keep in sync with preCannedAIProviderBaseUrl() in wsd/FileServer.cpp
+-        // and the same map in qt/Application.cpp / macos COWrapper.mm.
+-        static const std::map<std::string, std::string> preCanned = {
+-            { "openai", "https://api.openai.com" },
+-            { "groq", "https://api.groq.com/openai" },
+-            { "together", "https://api.together.xyz" },
+-            { "mistral", "https://api.mistral.ai" },
+-        };
+-        const auto it = preCanned.find(provider);
+-        if (it == preCanned.end())
+-            return R"({"error":"Unknown provider"})";
+-        baseUrl = it->second;
+-    }
+-    else if (baseUrl.empty())
+-    {
+-        return R"({"error":"Missing baseUrl for custom provider"})";
+-    }
+-
+-    if (!baseUrl.empty() && baseUrl.back() == '/')
+-        baseUrl.pop_back();
+-    baseUrl += "/v1/models";
+-
+-    const HttpResult result = winHttpRequest(L"GET", baseUrl, "Bearer " + apiKey, std::string(), 30);
+-    if (result.statusCode < 100 && result.body.empty())
+-        return R"({"error":"Failed to reach the AI provider"})";
+-    return result.body;
+-}
+ } // namespace
+ 
+ // The WinHTTP timeout of each step of a lookup: resolve, connect, send and receive.
+@@ -11033,24 +10960,6 @@ static void processMessage(DocumentTab& data, wil::unique_cotaskmem_string& mess
+         {
+             postReplyToCall(data.hWnd, data.tabId, id, Desktop::fetchSettingsConfig());
+         }
+-        else if (s.starts_with(L"FETCHAIMODELS "))
+-        {
+-            // The Options dialog asks for an AI provider's model list. This
+-            // performs a network request, so run it off the message thread and
+-            // reply asynchronously, mirroring the Qt and macOS apps.
+-            const std::string payload =
+-                Util::wide_string_to_string(s.substr(strlen("FETCHAIMODELS ")));
+-            const HWND hWnd = data.hWnd;
+-            const int tabId = data.tabId;
+-            std::thread(
+-                [payload, hWnd, tabId, id]()
+-                {
+-                    ProcUtil::setThreadName("aimodels");
+-                    const std::string result = fetchAIModels(payload);
+-                    postReplyToCall(hWnd, tabId, id, result);
+-                })
+-                .detach();
+-        }
+         else if (s.starts_with(L"GETGLOBALCOMMANDVALUES "))
+         {
+             // The engine answers once it has initialised, and under its own lock, so a thread of
+@@ -11490,9 +11399,6 @@ int APIENTRY wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int showWindowMode)
+ 
+     fakeSocketSetLoggingCallback([](const std::string& line) { LOG_TRC_NOFILE(line); });
+ 
+-    // Give AIChatSession a native HTTP transport (no server-side AI proxy here).
+-    registerAIHttpTransport();
+-
+     // The engine starts with the first document, so the documents of the emergency save are read
+     // from its profile before that. Forced read-only mode could not save them, so they stay for the
+     // next normal run.

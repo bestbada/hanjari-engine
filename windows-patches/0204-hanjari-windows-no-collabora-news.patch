@@ -1,0 +1,12 @@
+--- a/browser/src/control/backstage/CloudProviderKinds.ts
++++ b/browser/src/control/backstage/CloudProviderKinds.ts
+@@ -233,6 +233,9 @@
+ 	// the list on offer changed.
+ 	export function refreshList(): Promise<boolean> {
+ 		if (isBranded()) return Promise.resolve(false);
++		// 글머리: Collabora 서버에 접속하지 않고 들어 있는 목록만 쓴다
++		if (window.ThisIsTheWindowsApp || window.ThisIsTheQtApp)
++			return Promise.resolve(false);
+ 		const storage = pageStorage();
+ 		if (!storage) return Promise.resolve(false);
+ 		return CloudProviderList.refresh(

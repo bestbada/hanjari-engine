@@ -1,0 +1,249 @@
+diff --git a/browser/admin/src/integrator/AdminIntegratorSettings.ts b/browser/admin/src/integrator/AdminIntegratorSettings.ts
+index e176b78..02cd883 100644
+--- a/browser/admin/src/integrator/AdminIntegratorSettings.ts
++++ b/browser/admin/src/integrator/AdminIntegratorSettings.ts
+@@ -6065,8 +6065,8 @@ class SettingIframe {
+ 			}
+ 		}
+ 
+-		// Document Signing and Zotero. A document in an editor frame uses none of
+-		// these settings.
++		// Document Signing. A document in an editor frame uses none of these
++		// settings. 글머리: Zotero 칸은 만들지 않는다
+ 		if (isUserConfig && !window.editorFrame) {
+ 			if (!data) {
+ 				// On the Windows and macOS apps, signing uses the native
+@@ -6078,15 +6078,9 @@ class SettingIframe {
+ 						'doc-signing-section',
+ 						_('Document Signing'),
+ 					);
+-				this._zoteroSection = this.createEmptySection(
+-					this._zoteroSection,
+-					'zotero-section',
+-					'Zotero',
+-				);
+ 			} else {
+ 				if (!usesNativeCertStore)
+ 					this.generateDocSigningUI(this._viewSetting, settingsContainer);
+-				this.generateZoteroUI(this._viewSetting, settingsContainer);
+ 			}
+ 		}
+ 
+diff --git a/browser/src/control/Toolbar.js b/browser/src/control/Toolbar.js
+index fcd4e23..6e81d98 100644
+--- a/browser/src/control/Toolbar.js
++++ b/browser/src/control/Toolbar.js
+@@ -637,8 +637,8 @@ window.L.Map.include({
+ 		contentElement.querySelectorAll('img[alt]').forEach(function (image) {
+ 			image.alt = image.alt.toLocaleHelpString();
+ 		});
+-		// 한자리: 폰 앱에는 도움말 화면 그림을 넣지 않는다(용량). 번역한 뒤에 지워야 문단이 번역 원문과 맞는다
+-		if (window.ThisIsTheAndroidApp) {
++		// 한자리: 폰과 Windows 앱에는 도움말 화면 그림을 넣지 않는다(용량). 번역한 뒤에 지워야 문단이 번역 원문과 맞는다
++		if (window.ThisIsTheAndroidApp || window.ThisIsTheWindowsApp) {
+ 			contentElement.querySelectorAll('img[src*="images/help/"]').forEach(function (image) {
+ 				(image.closest('.screenshot') || image).remove();
+ 			});
+diff --git a/browser/src/initialization/windowsAppInitializer.ts b/browser/src/initialization/windowsAppInitializer.ts
+index 9c8c8fc..ddb5e4f 100644
+--- a/browser/src/initialization/windowsAppInitializer.ts
++++ b/browser/src/initialization/windowsAppInitializer.ts
+@@ -27,10 +27,9 @@ class WindowsAppInitializer extends AppInitializerBase {
+ 		window.ThisIsTheWindowsApp = true;
+ 		// 글머리: PC 앱에만 거는 모양(notebookbar.css)의 표시
+ 		document.documentElement.classList.add('hanjari-pc');
+-		// No server to switch translation on: the user sets a provider up
+-		// in the Options dialog, and the engine keeps the command disabled
+-		// until one is.
+-		window.translationEnabled = true;
++		// 글머리: 외부 번역과 Zotero는 쓰지 않는다. 문서 내용이 밖으로 나가지 않게 한다
++		window.translationEnabled = false;
++		window.zoteroEnabled = false;
+ 		window.postMobileMessage = function (msg: string) {
+ 			window.chrome.webview.postMessage('MSG ' + msg);
+ 		};
+diff --git a/browser/src/map/handler/Map.Settings.ts b/browser/src/map/handler/Map.Settings.ts
+index ab5a028..7495f41 100644
+--- a/browser/src/map/handler/Map.Settings.ts
++++ b/browser/src/map/handler/Map.Settings.ts
+@@ -123,11 +123,9 @@ window.L.Map.Settings = window.L.Handler.extend({
+ 		});
+ 	},
+ 
+-	// Asks the engine for the three lists that the dialog shows.
++	// 글머리: 외부 문장 검사와 외부 번역은 설정에 없으므로 묻지 않는다
+ 	askEngineForSettings: function (): void {
+ 		this.askEngineFor('.uno:SentenceCheckingPackages');
+-		this.askEngineFor('.uno:RemoteGrammarCheckers');
+-		this.askEngineFor('.uno:TranslationProviders');
+ 	},
+ 
+ 	// Resolves when the engine answers, so the dialog can wait for a late
+@@ -194,10 +192,6 @@ window.L.Map.Settings = window.L.Handler.extend({
+ 		const asked: Promise<void>[] = [];
+ 		if (!app.sentenceCheckingPackages)
+ 			asked.push(this.askEngineFor('.uno:SentenceCheckingPackages'));
+-		if (!app.remoteGrammarCheckers)
+-			asked.push(this.askEngineFor('.uno:RemoteGrammarCheckers'));
+-		if (!app.translationProviders)
+-			asked.push(this.askEngineFor('.uno:TranslationProviders'));
+ 		await Promise.all(asked);
+ 
+ 		// The page of an editor frame comes from the remote server. The Qt app and
+diff --git a/engine/linguistic/source/httprequest.cxx b/engine/linguistic/source/httprequest.cxx
+index bbc2001..540c53e 100644
+--- a/engine/linguistic/source/httprequest.cxx
++++ b/engine/linguistic/source/httprequest.cxx
+@@ -11,118 +11,28 @@
+ 
+ #include <rtl/uri.hxx>
+ #include <sal/log.hxx>
+-#include <systools/curlinit.hxx>
+ #include <boost/property_tree/json_parser.hpp>
+ #include <boost/property_tree/ptree.hpp>
+-#include <curl/curl.h>
+ 
+ #include <array>
+-#include <memory>
+ #include <sstream>
+ 
+ namespace linguistic::http
+ {
+ namespace
+ {
+-size_t writeCallback(const char* pData, size_t nSize, size_t nCount, void* pUserData)
+-{
+-    std::string* pBody = static_cast<std::string*>(pUserData);
+-    pBody->append(pData, nSize * nCount);
+-    return nSize * nCount;
+-}
+-
+-// Deleters for std::unique_ptr, so a curl handle and a header list are freed
+-// on every way out of perform().
+-struct CurlCleanup
+-{
+-    void operator()(CURL* p) const { curl_easy_cleanup(p); }
+-};
+-
+-struct SlistCleanup
+-{
+-    void operator()(curl_slist* p) const { curl_slist_free_all(p); }
+-};
+-
+-Response perform(const Request& rRequest, bool bPost)
++// 글머리: 외부 번역과 외부 문장 검사를 쓰지 않는다. 문서 내용이 나가는 길이 여기 하나라서 보내는 코드를 없앴다.
++Response refuse()
+ {
+     Response aResponse;
+-    std::unique_ptr<CURL, CurlCleanup> pCurl(curl_easy_init());
+-    if (!pCurl)
+-    {
+-        SAL_WARN("linguistic.http", "curl initialization failed");
+-        aResponse.aError = "CURL initialization failed"_ostr;
+-        return aResponse;
+-    }
+-
+-    ::InitCurl_easy(pCurl.get());
+-
+-    std::unique_ptr<curl_slist, SlistCleanup> pHeaders;
+-    if (!rRequest.aContentType.isEmpty())
+-    {
+-        const OString aHeader = "Content-Type: " + rRequest.aContentType;
+-        pHeaders.reset(curl_slist_append(pHeaders.release(), aHeader.getStr()));
+-    }
+-    for (const OString& rHeader : rRequest.aHeaders)
+-        pHeaders.reset(curl_slist_append(pHeaders.release(), rHeader.getStr()));
+-
+-    const OString aURL = OUStringToOString(rRequest.aURL, RTL_TEXTENCODING_UTF8);
+-    (void)curl_easy_setopt(pCurl.get(), CURLOPT_URL, aURL.getStr());
+-    (void)curl_easy_setopt(pCurl.get(), CURLOPT_HTTPHEADER, pHeaders.get());
+-    (void)curl_easy_setopt(pCurl.get(), CURLOPT_TIMEOUT,
+-                           static_cast<long>(rRequest.aTimeout.count()));
+-    (void)curl_easy_setopt(pCurl.get(), CURLOPT_CONNECTTIMEOUT,
+-                           static_cast<long>(rRequest.aConnectTimeout.count()));
+-    (void)curl_easy_setopt(pCurl.get(), CURLOPT_WRITEFUNCTION, writeCallback);
+-    (void)curl_easy_setopt(pCurl.get(), CURLOPT_WRITEDATA, &aResponse.aBody);
+-
+-    if (!rRequest.aUserPassword.isEmpty())
+-    {
+-        (void)curl_easy_setopt(pCurl.get(), CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+-        (void)curl_easy_setopt(pCurl.get(), CURLOPT_USERPWD, rRequest.aUserPassword.getStr());
+-    }
+-
+-    // A self-signed or otherwise unknown certificate is let through only
+-    // when the configuration says so.
+-    if (!rRequest.bVerifySSL)
+-    {
+-        (void)curl_easy_setopt(pCurl.get(), CURLOPT_SSL_VERIFYPEER, 0L);
+-        (void)curl_easy_setopt(pCurl.get(), CURLOPT_SSL_VERIFYHOST, 0L);
+-    }
+-
+-    if (bPost)
+-    {
+-        (void)curl_easy_setopt(pCurl.get(), CURLOPT_POST, 1L);
+-        (void)curl_easy_setopt(pCurl.get(), CURLOPT_POSTFIELDSIZE,
+-                               static_cast<long>(rRequest.aBody.getLength()));
+-        (void)curl_easy_setopt(pCurl.get(), CURLOPT_POSTFIELDS, rRequest.aBody.getStr());
+-    }
+-
+-    // The body of an error answer is read too: it tends to say why.
+-    const CURLcode eCode = curl_easy_perform(pCurl.get());
+-    curl_easy_getinfo(pCurl.get(), CURLINFO_RESPONSE_CODE, &aResponse.nStatus);
+-    // The callers say when a failure is worth a warning: a checker reports
+-    // a server once, not on every sentence.
+-    if (eCode != CURLE_OK)
+-    {
+-        aResponse.aError = OString(curl_easy_strerror(eCode));
+-        SAL_INFO("linguistic.http", aURL << " failed: (" << static_cast<sal_Int32>(eCode) << ") "
+-                                         << aResponse.aError << ", HTTP status "
+-                                         << aResponse.nStatus);
+-    }
+-    else if (aResponse.nStatus >= 400)
+-    {
+-        aResponse.aError = "HTTP " + OString::number(aResponse.nStatus);
+-        SAL_INFO("linguistic.http", aURL << " failed: " << aResponse.aError);
+-    }
+-    else
+-        aResponse.bOk = true;
++    aResponse.aError = "remote services are not part of this product"_ostr;
+     return aResponse;
+ }
+ }
+ 
+-Response post(const Request& rRequest) { return perform(rRequest, true); }
++Response post(const Request&) { return refuse(); }
+ 
+-Response get(const Request& rRequest) { return perform(rRequest, false); }
++Response get(const Request&) { return refuse(); }
+ 
+ OString percentEncode(std::u16string_view rText)
+ {
+diff --git a/engine/linguistic/source/translate/provider.cxx b/engine/linguistic/source/translate/provider.cxx
+index 6a8d5db..dc7446b 100644
+--- a/engine/linguistic/source/translate/provider.cxx
++++ b/engine/linguistic/source/translate/provider.cxx
+@@ -75,10 +75,7 @@ const std::vector<std::shared_ptr<TranslationProvider>>& getTranslationProviders
+ {
+     static const std::vector<std::shared_ptr<TranslationProvider>> aProviders = [] {
+         std::vector<std::shared_ptr<TranslationProvider>> aList;
+-#if HAVE_FEATURE_CURL
+-        aList.push_back(translate::createDeeplProvider());
+-        aList.push_back(translate::createLibreTranslateProvider());
+-#endif
++        // 글머리: 외부 번역(DeepL, LibreTranslate)을 쓰지 않는다
+         return aList;
+     }();
+     return aProviders;
+diff --git a/windows/coda/CODA/CODA.cpp b/windows/coda/CODA/CODA.cpp
+index 43737b5..dd47c00 100644
+--- a/windows/coda/CODA/CODA.cpp
++++ b/windows/coda/CODA/CODA.cpp
+@@ -1092,8 +1092,6 @@ static void stopServer()
+ // Each engine command whose answer is remembered, with the name of the query item for its values.
+ constexpr std::pair<std::string_view, const char*> ENGINE_SETTINGS_COMMANDS[] = {
+     { ".uno:SentenceCheckingPackages", "sentence_checking" },
+-    { ".uno:RemoteGrammarCheckers", "remote_checkers" },
+-    { ".uno:TranslationProviders", "translation_providers" },
+ };
+ 
+ static bool isEngineSettingsAnswer(std::string_view message)

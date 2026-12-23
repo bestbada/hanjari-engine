@@ -1,0 +1,231 @@
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+index 86ee888..b9e1ca4 100644
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1731,6 +1731,103 @@ html.hanjari-phone .notebookbar .ui-iconview-root {
+ 	white-space: nowrap;
+ }
+ 
++/* 글머리 PC 앱: 무료판처럼 윗줄은 어두운 청회색, 고른 탭은 도구 줄과 이어진 밝은 색 */
++.hanjari-pc {
++	--hanjari-toolbar: #f1f1f1;
++}
++
++.hanjari-pc[data-theme='dark'] {
++	--hanjari-toolbar: #262626;
++}
++
++.hanjari-pc #toolbar-wrapper.hasnotebookbar {
++	background: var(--hanjari-toolbar);
++}
++
++.hanjari-pc .main-nav.hasnotebookbar:not(.readonly) {
++	--color-main-text: #fff;
++	--color-text-darker: #fff;
++	--color-main-background: #46515c;
++	--color-background-lighter: #3c4854;
++	--color-background-darker: #5a6570;
++	--color-btn-hover-bg: #46515c;
++	background: #2e3a46;
++	color: #fff;
++}
++
++.hanjari-pc .main-nav:not(.readonly) .notebookbar-tabs-container {
++	align-self: stretch;
++}
++
++.hanjari-pc .main-nav:not(.readonly) button.ui-tab.notebookbar {
++	height: 100%;
++}
++
++.hanjari-pc .main-nav:not(.readonly) .ui-tab.notebookbar:hover {
++	background-color: #46515c;
++	box-shadow: none;
++}
++
++.hanjari-pc .main-nav:not(.readonly) .ui-tab.notebookbar:focus-visible {
++	outline: 2px solid #fff;
++	outline-offset: -2px;
++}
++
++.hanjari-pc .main-nav:not(.readonly) .ui-tab.notebookbar.contextual:not(.selected) {
++	color: #8fd3d9;
++}
++
++.hanjari-pc .main-nav:not(.readonly) .ui-tab.selected.notebookbar,
++.hanjari-pc .main-nav:not(.readonly) .ui-tab.selected.notebookbar:hover {
++	--color-text-darker: #1c1f26;
++	background-color: var(--hanjari-toolbar);
++	box-shadow: none;
++}
++
++.hanjari-pc[data-theme='dark'] .main-nav:not(.readonly) .ui-tab.selected.notebookbar {
++	--color-text-darker: #fff;
++}
++
++.hanjari-pc .main-nav:not(.readonly) .ui-tab.selected.notebookbar:focus-visible {
++	outline-color: rgb(var(--doc-type));
++}
++
++/* 윗줄 바탕이 어두우니 밝은 테마에서도 어두운 테마용 아이콘을 쓴다 */
++.hanjari-pc .main-nav:not(.readonly) .notebookbar-shortcuts-bar .unoSave img {
++	content: url('images/dark/lc_save.svg');
++}
++
++html.hanjari-pc:not([data-theme='dark']) .main-nav:not(.readonly) .notebookbar-shortcuts-bar .unoSave.savemodified .unobutton img {
++	background-image: url('images/dark/lc_savemodified.svg');
++}
++
++.hanjari-pc .main-nav:not(.readonly) .notebookbar-options-section [id^='SidebarDeck.PropertyDeck'] img {
++	content: url('images/dark/lc_sidebar.svg');
++}
++
++.hanjari-pc .main-nav:not(.readonly) [id^='hanjari-top-hanjari-saveas'] img {
++	content: url('images/dark/lc_saveas.svg');
++}
++
++.hanjari-pc .main-nav:not(.readonly) [id^='hanjari-top-downloadas-pdf'] img {
++	content: url('images/dark/lc_exportpdf.svg');
++}
++
++.hanjari-pc .main-nav:not(.readonly) [id^='hanjari-top-print'] img {
++	content: url('images/dark/lc_print.svg');
++}
++
++/* 좁은 창에서는 문서 이름 자리가 남도록 아이콘만 둔다. 이름은 풍선 도움말에 나온다 */
++@media (max-width: 1300px) {
++	.hanjari-pc .main-nav [id^='hanjari-top-'] .unolabel {
++		display: none;
++	}
++}
++
++.hanjari-pc .main-nav:not(.readonly) #closebutton {
++	filter: invert(1);
++}
++
+ /* 한자리: 폰의 문서 창을 기존 한자리처럼 보인다. 어두운 띠에 홈·문서 이름, 저장 줄, 메뉴 탭이 차례로 오고 그 아래 단추 두 줄이 온다 */
+ html.hanjari-phone {
+ 	--hanjari-bar: #2e3a46;
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+index 500f597..3361f98 100644
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -1346,6 +1346,24 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 		}
+ 	},
+ 
++	// 글머리: 무료판처럼 윗줄에 늘 보이는 다른 이름으로 저장, PDF, 인쇄
++	_getHanjariTopItems: function() {
++		if (!window.ThisIsTheWindowsApp) return [];
++		return [
++			['hanjari-saveas', _('Save As'), 'lc_saveas.svg', 'ZV'],
++			['downloadas-pdf', 'PDF', 'lc_exportpdf.svg', 'ZE'],
++			['print', _('Print'), 'lc_print.svg', 'ZP'],
++		].map(([command, text, icon, combination]) => ({
++			'id': 'hanjari-top-' + command,
++			'type': 'customtoolitem',
++			'text': text,
++			'command': command,
++			'icon': icon,
++			'inlineLabel': true,
++			'accessibility': { focusBack: true, combination: combination, de: null }
++		}));
++	},
++
+ 	buildOptionsSectionData: function(childrenArray) {
+ 		return [
+ 			{
+@@ -1355,7 +1373,7 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 					{
+ 						'id': 'optionstoolboxdown',
+ 						'type': 'toolbox',
+-						'children': childrenArray
++						'children': this._getHanjariTopItems().concat(childrenArray)
+ 					}
+ 				]
+ 			}
+diff --git a/browser/src/control/Control.UIManager.ts b/browser/src/control/Control.UIManager.ts
+index c91484b..f7ee307 100644
+--- a/browser/src/control/Control.UIManager.ts
++++ b/browser/src/control/Control.UIManager.ts
+@@ -1291,7 +1291,7 @@ class UIManager extends window.L.Control {
+ 		}
+ 
+ 		if (this.map.sidebar) {
+-			const show = this.getBooleanDocTypePref('ShowSidebar', true);
++			const show = this.isSidebarPreferred();
+ 			if (!show) {
+ 				if (this.map.sidebar.isVisible()) app.socket.sendMessage('uno .uno:SidebarHide');
+ 			} else {
+@@ -1373,7 +1373,7 @@ class UIManager extends window.L.Control {
+ 	private sidebarOpensOnLoad(): boolean {
+ 		if (!window.mode.desktopView() || window.mode.isInteractivePreview()) return false;
+ 		if (app.file.disableSidebar || this.map.isReadOnlyMode()) return false;
+-		if (!this.getBooleanDocTypePref('ShowSidebar', true)) return false;
++		if (!this.isSidebarPreferred()) return false;
+ 
+ 		return this.getBooleanDocTypePref('PropertyDeck', true)
+ 			|| !!this.storedSidebarDeckCommand();
+@@ -1426,6 +1426,15 @@ class UIManager extends window.L.Control {
+ 		return this.getBooleanDocTypePref('ShowNavigator', !isPhone && this.map.isPresentationOrDrawing());
+ 	}
+ 
++	/**
++	 * Whether the stored preference of the document type wants the sidebar open.
++	 *
++	 * 글머리: PC 앱은 무료판처럼 처음에는 닫아 둔다. 사용자가 열면 그 선택을 따른다
++	 */
++	isSidebarPreferred(): boolean {
++		return this.getBooleanDocTypePref('ShowSidebar', !window.mode.isCODesktop());
++	}
++
+ 	/**
+ 	 * Initializes the sidebar based on saved state and preferences.
+ 	 * @returns True when the engine was asked to show the sidebar.
+@@ -1436,7 +1445,7 @@ class UIManager extends window.L.Control {
+ 
+ 		// Hide the sidebar on start if saved state or UIDefault is set.
+ 		if (window.mode.desktopView() && !window.mode.isInteractivePreview()) {
+-			var showSidebar = this.getBooleanDocTypePref('ShowSidebar', true);
++			var showSidebar = this.isSidebarPreferred();
+ 			const requestSidebar = () => {
+ 				app.socket.sendMessage('uno .uno:SidebarShow');
+ 				sidebarRequested = true;
+@@ -1539,7 +1548,7 @@ class UIManager extends window.L.Control {
+ 		// value back rather than rewrite the user's own preference.
+ 		app.socket.sendMessage('uno .uno:SidebarHide');
+ 		if (this.map.sidebar) {
+-			const stored = this.getBooleanDocTypePref('ShowSidebar', true);
++			const stored = this.isSidebarPreferred();
+ 			this.map.sidebar.closeSidebar();
+ 			this.setDocTypePref('ShowSidebar', stored);
+ 		}
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+index 8b0f3bc..5c3e864 100644
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -115,6 +115,11 @@ class Dispatcher {
+ 			if (app.map.userList) app.map.userList.openDropdown();
+ 		};
+ 
++		// 글머리: 윗줄 단추. 파일 화면의 다른 이름으로 저장과 같은 명령을 보낸다
++		this.actionsMap['hanjari-saveas'] = function () {
++			app.map.sendUnoCommand('.uno:SaveAs');
++		};
++
+ 		this.actionsMap['print'] = function () {
+ 			app.map.print();
+ 		};
+diff --git a/browser/src/initialization/windowsAppInitializer.ts b/browser/src/initialization/windowsAppInitializer.ts
+index 88c0518..9c8c8fc 100644
+--- a/browser/src/initialization/windowsAppInitializer.ts
++++ b/browser/src/initialization/windowsAppInitializer.ts
+@@ -25,6 +25,8 @@ class WindowsAppInitializer extends AppInitializerBase {
+ 		super();
+ 
+ 		window.ThisIsTheWindowsApp = true;
++		// 글머리: PC 앱에만 거는 모양(notebookbar.css)의 표시
++		document.documentElement.classList.add('hanjari-pc');
+ 		// No server to switch translation on: the user sets a provider up
+ 		// in the Options dialog, and the engine keeps the command disabled
+ 		// until one is.

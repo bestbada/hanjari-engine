@@ -1,0 +1,247 @@
+diff --git a/browser/images/hanjari-intro-open.svg b/browser/images/hanjari-intro-open.svg
+new file mode 100644
+index 0000000..c6164d7
+--- /dev/null
++++ b/browser/images/hanjari-intro-open.svg
+@@ -0,0 +1,41 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 904 460" fill="none">
++<!-- 글머리 소개 그림. 직접 그림 -->
++<rect width="904" height="460" fill="#e3eff0"/>
++<rect x="110" y="90" width="200" height="280" rx="10" fill="#fff"/>
++<rect x="110" y="90" width="200" height="14" rx="7" fill="#1f6f78"/>
++<rect x="134" y="136" width="152" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="134" y="162" width="152" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="134" y="188" width="152" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="134" y="214" width="152" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="134" y="240" width="152" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="134" y="266" width="152" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="134" y="292" width="152" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="134" y="318" width="91" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="352" y="90" width="200" height="280" rx="10" fill="#fff"/>
++<rect x="352" y="90" width="200" height="14" rx="7" fill="#2e3a46"/>
++<rect x="362" y="130" width="56" height="32" fill="#cfe3e5"/>
++<rect x="422" y="130" width="56" height="32" fill="#cfe3e5"/>
++<rect x="482" y="130" width="56" height="32" fill="#cfe3e5"/>
++<rect x="362" y="166" width="56" height="32" fill="#eef1f3"/>
++<rect x="422" y="166" width="56" height="32" fill="#eef1f3"/>
++<rect x="482" y="166" width="56" height="32" fill="#eef1f3"/>
++<rect x="362" y="202" width="56" height="32" fill="#eef1f3"/>
++<rect x="422" y="202" width="56" height="32" fill="#eef1f3"/>
++<rect x="482" y="202" width="56" height="32" fill="#eef1f3"/>
++<rect x="362" y="238" width="56" height="32" fill="#eef1f3"/>
++<rect x="422" y="238" width="56" height="32" fill="#eef1f3"/>
++<rect x="482" y="238" width="56" height="32" fill="#eef1f3"/>
++<rect x="362" y="274" width="56" height="32" fill="#eef1f3"/>
++<rect x="422" y="274" width="56" height="32" fill="#eef1f3"/>
++<rect x="482" y="274" width="56" height="32" fill="#eef1f3"/>
++<rect x="362" y="310" width="56" height="32" fill="#eef1f3"/>
++<rect x="422" y="310" width="56" height="32" fill="#eef1f3"/>
++<rect x="482" y="310" width="56" height="32" fill="#eef1f3"/>
++<rect x="594" y="150" width="220" height="160" rx="10" fill="#fff"/>
++<rect x="594" y="150" width="220" height="14" rx="7" fill="#b4493a"/>
++<rect x="622" y="192" width="100" height="14" rx="7" fill="#2e3a46"/>
++<circle cx="756" cy="246" r="34" fill="#1f6f78"/>
++<rect x="622" y="226" width="84" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="622" y="248" width="84" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="622" y="270" width="50" height="8" rx="4" fill="#c9d1d6"/>
++</svg>
+diff --git a/browser/images/hanjari-intro-save.svg b/browser/images/hanjari-intro-save.svg
+new file mode 100644
+index 0000000..3e6106a
+--- /dev/null
++++ b/browser/images/hanjari-intro-save.svg
+@@ -0,0 +1,26 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 904 460" fill="none">
++<!-- 글머리 소개 그림. 직접 그림 -->
++<rect width="904" height="460" fill="#e3eff0"/>
++<rect x="180" y="80" width="230" height="300" rx="10" fill="#fff"/>
++<rect x="180" y="80" width="230" height="14" rx="7" fill="#1f6f78"/>
++<rect x="208" y="130" width="174" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="208" y="156" width="174" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="208" y="182" width="174" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="208" y="208" width="174" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="208" y="234" width="174" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="208" y="260" width="174" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="208" y="286" width="174" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="208" y="312" width="104" height="8" rx="4" fill="#c9d1d6"/>
++<path d="M446 230h70m-26-28 28 28-28 28" stroke="#1f6f78" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
++<rect x="560" y="92" width="170" height="76" rx="10" fill="#fff"/>
++<rect x="640" y="126" width="66" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="560" y="192" width="170" height="76" rx="10" fill="#fff"/>
++<rect x="640" y="226" width="66" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="560" y="292" width="170" height="76" rx="10" fill="#fff"/>
++<rect x="640" y="326" width="66" height="8" rx="4" fill="#c9d1d6"/>
++<path d="M584 112h28l8 8v28h-36z" fill="#1f6f78"/>
++<rect x="592" y="132" width="20" height="16" fill="#fff"/>
++<path d="M590 212h24v12h-24zM582 224h40v20h-40zM590 238h24v12h-24z" fill="#2e3a46"/>
++<path d="M586 308h22l12 12v28h-34z" fill="#b4493a"/>
++<path d="M594 328h18m-18 8h18" stroke="#fff" stroke-width="4"/>
++</svg>
+diff --git a/browser/images/hanjari-intro-tabs.svg b/browser/images/hanjari-intro-tabs.svg
+new file mode 100644
+index 0000000..4330613
+--- /dev/null
++++ b/browser/images/hanjari-intro-tabs.svg
+@@ -0,0 +1,31 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 904 460" fill="none">
++<!-- 글머리 소개 그림. 직접 그림 -->
++<rect width="904" height="460" fill="#e3eff0"/>
++<rect x="112" y="60" width="680" height="340" rx="12" fill="#fff"/>
++<path d="M124 60h656a12 12 0 0 1 12 12v40H112V72a12 12 0 0 1 12-12z" fill="#2e3a46"/>
++<rect x="142" y="84" width="44" height="10" rx="5" fill="#9aa6b0"/>
++<rect x="302" y="84" width="44" height="10" rx="5" fill="#9aa6b0"/>
++<rect x="384" y="84" width="44" height="10" rx="5" fill="#9aa6b0"/>
++<rect x="466" y="84" width="44" height="10" rx="5" fill="#9aa6b0"/>
++<path d="M208 72h76v40h-76z" fill="#f1f1f1"/>
++<rect x="224" y="84" width="44" height="10" rx="5" fill="#1f6f78"/>
++<rect x="112" y="112" width="680" height="72" fill="#f1f1f1"/>
++<rect x="136" y="130" width="36" height="36" rx="6" fill="#1f6f78"/>
++<rect x="188" y="130" width="36" height="36" rx="6" fill="#c9d1d6"/>
++<rect x="240" y="130" width="36" height="36" rx="6" fill="#c9d1d6"/>
++<rect x="292" y="130" width="36" height="36" rx="6" fill="#c9d1d6"/>
++<rect x="344" y="130" width="36" height="36" rx="6" fill="#1f6f78"/>
++<rect x="396" y="130" width="36" height="36" rx="6" fill="#c9d1d6"/>
++<rect x="448" y="130" width="36" height="36" rx="6" fill="#c9d1d6"/>
++<rect x="500" y="130" width="36" height="36" rx="6" fill="#c9d1d6"/>
++<rect x="552" y="130" width="36" height="36" rx="6" fill="#c9d1d6"/>
++<rect x="604" y="130" width="36" height="36" rx="6" fill="#c9d1d6"/>
++<rect x="656" y="130" width="36" height="36" rx="6" fill="#c9d1d6"/>
++<rect x="708" y="130" width="36" height="36" rx="6" fill="#c9d1d6"/>
++<rect x="232" y="226" width="440" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="232" y="252" width="440" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="232" y="278" width="440" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="232" y="304" width="440" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="232" y="330" width="440" height="8" rx="4" fill="#c9d1d6"/>
++<rect x="232" y="356" width="264" height="8" rx="4" fill="#c9d1d6"/>
++</svg>
+diff --git a/browser/src/control/Control.BackstageView.ts b/browser/src/control/Control.BackstageView.ts
+index 3318168..572f322 100644
+--- a/browser/src/control/Control.BackstageView.ts
++++ b/browser/src/control/Control.BackstageView.ts
+@@ -1283,7 +1283,8 @@ class BackstageView extends window.L.Class {
+ 
+ 	private getIntroDocsData(): TemplateData[] {
+ 		const entries: TemplateManifestEntry[] =
+-			(window as any).CODA_INTRODOCS || [];
++			// 글머리: Collabora 소개 문서는 PC 앱의 새 문서 목록에 넣지 않는다
++			window.mode.isCODesktop() ? [] : (window as any).CODA_INTRODOCS || [];
+ 		const docs: TemplateData[] = [];
+ 
+ 		entries.forEach((entry) => {
+diff --git a/browser/src/control/Control.LatestUpdates.tsx b/browser/src/control/Control.LatestUpdates.tsx
+index c2ffbd3..023e65b 100644
+--- a/browser/src/control/Control.LatestUpdates.tsx
++++ b/browser/src/control/Control.LatestUpdates.tsx
+@@ -55,7 +55,7 @@ namespace cool {
+       const uiManager = app.map.uiManager;
+       const json = uiManager._modalDialogJSON(
+         LatestUpdates.modalId,
+-        _('Latest Updates'),
++        LatestUpdates.isApp() ? _('Introduction') : _('Latest Updates'),
+         true,
+         this.buildWidgets(),
+         LatestUpdates.nextId + '-button',
+@@ -447,49 +447,40 @@ namespace cool {
+     }
+ 
+     private static appSteps(): LatestUpdatesStep[] {
+-      const product = app.util.getProductName();
+-      const community = LatestUpdates.communityUrl;
++      // 글머리: Collabora 소개와 링크 대신 우리 앱을 쓰는 법을 적는다
+       return [
+         {
+-          image: 'welcome/slide1.png',
+-          imageDark: 'welcome/slide1-dark.png',
+-          // TRANSLATORS: {0} is the name of the product, such as Collabora Office
+-          title: _('Meet {0}').replace('{0}', product),
+-          subtitle: _('Same look. Same code. Your files, your device.'),
++          image: 'images/hanjari-intro-open.svg',
++          title: _('Welcome to {productname}').replace(
++            '{productname}',
++            app.util.getProductName(),
++          ),
++          subtitle: _('Word, Excel and PowerPoint documents in one app'),
+           subtitleLink: null,
+           text: _(
+-            // TRANSLATORS: The words in square brackets are a link. Keep the brackets around
+-            // the translated words. {0} is the name of the product, such as Collabora Office.
+-            'The familiar, powerful Collabora Online experience, now running locally on Windows, macOS and Linux. ODF or DOCX, quick edits or deep dives: a clean, beautiful interface that helps you get work done without getting in the way. Check the [release notes] and learn all about the latest {0}.',
+-          ).replace('{0}', product),
+-          links: [LatestUpdates.releaseNotesUrl('collabora-office')],
++            'Open, edit and save the documents on this computer. You can keep working without an internet connection.',
++          ),
++          links: [],
+         },
+         {
+-          // CODA-Q plays the welcome slideshow here. The other apps show its picture.
+-          image: window.ThisIsTheQtApp ? null : 'welcome/welcome.svg',
+-          title: _('Presentations That Move'),
+-          subtitle: _('3D transitions and animations'),
++          image: 'images/hanjari-intro-tabs.svg',
++          title: _('The tools are in the tabs at the top'),
++          subtitle: _('Home, Insert, Draw, Layout'),
+           subtitleLink: null,
+           text: _(
+-            'Bring your slides to life with 3D transitions and object animations. Everything renders locally on your graphics card, so it stays smooth even without an internet connection.',
++            'Fonts and alignment are in Home, pictures and tables in Insert, and the pen in Draw. Select a picture or a table to see the tab for it.',
+           ),
+           links: [],
+         },
+         {
+-          image: 'welcome/slide3.png',
+-          title: _('Open Source And Community'),
+-          subtitle: _('Your files, your device'),
++          image: 'images/hanjari-intro-save.svg',
++          title: _('Save, print and export as PDF'),
++          subtitle: _('Everything is in the File tab'),
+           subtitleLink: null,
+           text: _(
+-            // TRANSLATORS: The words in square brackets are links. Keep the brackets, in the
+-            // same order. {0} is the name of the product, such as Collabora Office.
+-            '{0} is fully open source: no hidden executables, no spyware. Your documents never leave your device, unless you say so. Want to get involved? Head over to the [step-by-step instructions], help out with [translations] or [file a bug report].',
+-          ).replace('{0}', product),
+-          links: [
+-            community + 'post/build-code/',
+-            community + 'post/translate/',
+-            community + 'post/filebugs/',
+-          ],
++            'Press Ctrl+S to save right away. The File tab also lets you save under another name, print, or export as PDF. You can open this introduction again from the Help tab.',
++          ),
++          links: [],
+         },
+         ...LatestUpdates.introDocStep(),
+       ];
+diff --git a/browser/src/control/Control.NotebookbarWriter.js b/browser/src/control/Control.NotebookbarWriter.js
+index ec33bce..1ddd776 100644
+--- a/browser/src/control/Control.NotebookbarWriter.js
++++ b/browser/src/control/Control.NotebookbarWriter.js
+@@ -556,7 +556,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
+ 							{
+ 								'id': 'latestupdates',
+ 								'type': 'bigtoolitem',
+-								'text': _('Latest Updates'),
++								'text': window.mode.isCODesktop() ? _('Introduction') : _('Latest Updates'),
+ 								'command': '.uno:LatestUpdates',
+ 								'accessibility': { focusBack: true,	combination: 'LU', de: null }
+ 
+diff --git a/browser/src/map/handler/Map.Welcome.js b/browser/src/map/handler/Map.Welcome.js
+index 13c80bf..26fe7c3 100644
+--- a/browser/src/map/handler/Map.Welcome.js
++++ b/browser/src/map/handler/Map.Welcome.js
+@@ -61,14 +61,8 @@ window.L.Map.Welcome = window.L.Handler.extend({
+ 		if (!window.detect(window.features.welcomeSlideshow))
+ 			return false;
+ 
+-		let storedVersion = window.prefs.get('WSDWelcomeVersion');
+-		let currentVersion = app.socket.WSDServer.Version;
+-
+-		if(!storedVersion || storedVersion !== currentVersion) {
+-			return true;
+-		}
+-
+-		return false;
++		// 글머리: 새 소식이 아니라 쓰는 법 소개라서 판이 바뀌어도 다시 띄우지 않는다
++		return !window.prefs.get('WSDWelcomeVersion');
+ 	},
+ 
+ 	shouldWelcome: function () {

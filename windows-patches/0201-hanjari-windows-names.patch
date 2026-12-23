@@ -1,0 +1,56 @@
+diff --git a/engine/include/default.rc b/engine/include/default.rc
+index f865657..bfa713f 100644
+--- a/engine/include/default.rc
++++ b/engine/include/default.rc
+@@ -16,6 +16,8 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++// 글머리: 제품 이름이 한글이라 UTF-8로 읽게 한다.
++#pragma code_page(65001)
+ #define WIN32_LEAN_AND_MEAN
+ #include <windows.h>
+ #include "version.hrc"
+@@ -45,7 +47,7 @@ VS_VERSION_INFO VERSIONINFO
+             {
+                 // International StringTable
+                 VALUE "CompanyName",      PPS(RES_APP_VENDOR) "\0"
+-                VALUE "ProductName",      "Collabora Office\0"
++                VALUE "ProductName",      "글머리\0"
+                 VALUE "ProductVersion",   PPS(VER_LEVEL) "\0"
+                 VALUE "FileVersion",      PPS(VER_LEVEL) "\0"
+                 VALUE "OriginalFilename", PPS(ORG_NAME) "\0"
+diff --git a/windows/coda/CODA/CODA.rc b/windows/coda/CODA/CODA.rc
+index 7bb3c2a..356b51d 100644
+--- a/windows/coda/CODA/CODA.rc
++++ b/windows/coda/CODA/CODA.rc
+@@ -1,5 +1,7 @@
+ //Microsoft Visual C++ generated resource script.
+ //
++// 글머리: 제품 이름이 한글이라 UTF-8로 읽게 한다.
++#pragma code_page(65001)
+ #include <windows.h>
+ #include <commctrl.h>
+ #include "Resource.h"
+@@ -30,7 +32,7 @@ BEGIN
+     BEGIN
+         BLOCK "040904b0"
+         BEGIN
+-            VALUE "CompanyName", "Collabora Productivity Ltd."
++            VALUE "CompanyName", "고독"
+             VALUE "FileDescription", COOLWSD_PRODUCT_NAME
+             VALUE "FileVersion", COOLWSD_VERSION
+             VALUE "ProductName", COOLWSD_PRODUCT_NAME
+diff --git a/windows/coda/CODA/CrashReport.cpp b/windows/coda/CODA/CrashReport.cpp
+index 9099157..f7f7e28 100644
+--- a/windows/coda/CODA/CrashReport.cpp
++++ b/windows/coda/CODA/CrashReport.cpp
+@@ -38,7 +38,7 @@
+ // an empty one for no sending; administrators switch sending off with the "Send crash reports"
+ // policy.
+ #ifndef CODA_CRASHREPORT_URL
+-#define CODA_CRASHREPORT_URL L"https://support.collaboraoffice.com/crashreport/submit/"
++#define CODA_CRASHREPORT_URL L"" // 글머리: 충돌 기록을 밖으로 보내지 않는다
+ #endif
+ 
+ namespace

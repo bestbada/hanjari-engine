@@ -1,0 +1,112 @@
+diff --git a/browser/admin/css/adminIntegratorSettings.css b/browser/admin/css/adminIntegratorSettings.css
+index 4bfb295..cc86170 100644
+--- a/browser/admin/css/adminIntegratorSettings.css
++++ b/browser/admin/css/adminIntegratorSettings.css
+@@ -1,5 +1,5 @@
+ :root {
+-  --settings-btn-primary: var(--color-primary);
++  --settings-btn-primary: #1f6f78;
+   --settings-btn-primary-text: var(--color-main-text);
+   --settings-btn-light-text: #0e242f;
+   --settings-btn-light: var(--color-primary-lighter);
+diff --git a/browser/admin/src/integrator/AdminIntegratorSettings.ts b/browser/admin/src/integrator/AdminIntegratorSettings.ts
+index 02cd883..372ae75 100644
+--- a/browser/admin/src/integrator/AdminIntegratorSettings.ts
++++ b/browser/admin/src/integrator/AdminIntegratorSettings.ts
+@@ -4962,8 +4962,9 @@ class SettingIframe {
+ 		// nothing to a reader. Sort by the name each one is shown under, in
+ 		// the reader's own language, so the list reads the way they expect
+ 		// rather than the way a directory happened to be read back.
++		// 글머리: 한국어와 영어만 쓰므로 다른 언어의 규칙은 보이지 않는다
+ 		const packages = (window.sentenceCheckingPackages || [])
+-			.slice()
++			.filter((entry) => entry.id.startsWith('en'))
+ 			.sort((a, b) =>
+ 				(this.settingLabels[a.id] || a.id).localeCompare(
+ 					this.settingLabels[b.id] || b.id,
+diff --git a/browser/css/backstage.css b/browser/css/backstage.css
+index 4d101f2..fd6298b 100644
+--- a/browser/css/backstage.css
++++ b/browser/css/backstage.css
+@@ -1834,6 +1834,17 @@ body:not([data-doctype]) .backstage-view {
+ 	border-radius: 8px;
+ }
+ 
++/* 끝내기와 옵션에는 그림이 없으므로 정보의 그림도 빼서 줄을 맞춘다 */
++.hanjari-pc #backstage-about .backstage-sidebar-icon {
++	display: none;
++}
++
++/* 16:9 발표 서식의 미리보기가 양옆이 잘리지 않게 한다 */
++.hanjari-pc .template-thumbnail img.is-landscape {
++	object-fit: contain;
++	height: auto;
++}
++
+ .hanjari-pc .backstage-sidebar-item span {
+ 	text-align: start;
+ }
+diff --git a/browser/src/control/Control.BackstageView.ts b/browser/src/control/Control.BackstageView.ts
+index b750e2d..260a995 100644
+--- a/browser/src/control/Control.BackstageView.ts
++++ b/browser/src/control/Control.BackstageView.ts
+@@ -1260,7 +1260,8 @@ class BackstageView extends window.L.Class {
+ 
+ 	// The New view names the blank documents by their type alone.
+ 	private getNewViewBlankTemplates(): TemplateData[] {
+-		return (['writer', 'calc', 'impress', 'draw'] as TemplateType[]).map(
++		// 글머리: 그리기 문서는 새로 만들지 않는다
++		return (['writer', 'calc', 'impress'] as TemplateType[]).map(
+ 			(type) => ({
+ 				...this.getBlankTemplate(type),
+ 				name: BackstageTemplates.typeLabel(type),
+diff --git a/browser/src/control/backstage/TemplatesView.tsx b/browser/src/control/backstage/TemplatesView.tsx
+index e13d2d7..3081ab4 100644
+--- a/browser/src/control/backstage/TemplatesView.tsx
++++ b/browser/src/control/backstage/TemplatesView.tsx
+@@ -177,9 +177,9 @@ namespace BackstageTemplates {
+ 
+   export function typeLabel(type: TemplateType): string {
+     const labels: Record<TemplateType, string> = {
+-      writer: _('Text'),
+-      calc: _('Spreadsheet'),
+-      impress: _('Presentation'),
++      writer: 'Word',
++      calc: 'Excel',
++      impress: 'PowerPoint',
+       draw: _('Drawing'),
+     };
+     return labels[type];
+@@ -191,7 +191,7 @@ namespace BackstageTemplates {
+   ): HTMLElement {
+     const chips: [TemplateFilter, string][] = [
+       ['all', _('All')],
+-      ...(['writer', 'calc', 'impress', 'draw'] as TemplateType[]).map(
++      ...(['writer', 'calc', 'impress'] as TemplateType[]).map(
+         (type): [TemplateFilter, string] => [type, typeLabel(type)],
+       ),
+     ];
+diff --git a/windows/coda/CODA/CODA.cpp b/windows/coda/CODA/CODA.cpp
+index dd47c00..ac839eb 100644
+--- a/windows/coda/CODA/CODA.cpp
++++ b/windows/coda/CODA/CODA.cpp
+@@ -11317,16 +11317,11 @@ int APIENTRY wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int showWindowMode)
+     // silo-escape mechanism. Idempotent on every launch.
+     registerOdfShellExtensions();
+ 
+-    // A "LANG" environment variable is not a thing on Windows, but check
+-    // for a such anyway, for easier testing.
+-    auto langEnv = std::getenv("LANG");
+-
++    // 글머리: LANG 환경 변수는 보지 않는다. ko_KR 꼴의 값은 화면이 읽지 못해 하얀 창이 된다.
+     wchar_t bcp47[LOCALE_NAME_MAX_LENGTH];
+ 
+-    if (langEnv)
+-        uiLanguage = langEnv;
+-    else if (LCIDToLocaleName(MAKELCID(GetUserDefaultUILanguage(), SORT_DEFAULT),
+-                              bcp47, LOCALE_NAME_MAX_LENGTH, 0))
++    if (LCIDToLocaleName(MAKELCID(GetUserDefaultUILanguage(), SORT_DEFAULT),
++                         bcp47, LOCALE_NAME_MAX_LENGTH, 0))
+         uiLanguage = Util::wide_string_to_string(bcp47);
+ 
+     // Windows names Valencian ca-ES-valencia, and the UI language and the catalogs name it

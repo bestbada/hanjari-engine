@@ -1,0 +1,73 @@
+diff --git a/browser/src/control/CrashReportPrompt.ts b/browser/src/control/CrashReportPrompt.ts
+index adafec8..2fa65bb 100644
+--- a/browser/src/control/CrashReportPrompt.ts
++++ b/browser/src/control/CrashReportPrompt.ts
+@@ -85,7 +85,7 @@ namespace CrashReportPrompt {
+ 					vertical: false,
+ 					layoutstyle: 'end',
+ 					children: [
+-						{ id: closeId, type: 'pushbutton', text: _("Don't Send") },
++						{ id: closeId, type: 'pushbutton', text: status.canSend ? _("Don't Send") : _('Close') },
+ 						{
+ 							id: 'crash-report-save',
+ 							type: 'pushbutton',
+diff --git a/windows/coda/AppxManifest.xml.in b/windows/coda/AppxManifest.xml.in
+index 79f6c46..464955f 100644
+--- a/windows/coda/AppxManifest.xml.in
++++ b/windows/coda/AppxManifest.xml.in
+@@ -10,7 +10,7 @@
+   <Identity Name="%IDENTITY" Version="%VER" Publisher="CN=E9F172FF-9203-4DB8-A589-184C7A58C071" ProcessorArchitecture="%ARCH"/>
+   <Properties>
+     <DisplayName>%DISPLAYNAME</DisplayName>
+-    <PublisherDisplayName>Collabora Productivity Ltd</PublisherDisplayName>
++    <PublisherDisplayName>고독</PublisherDisplayName>
+     <Logo>Assets/logo.png</Logo>
+   </Properties>
+   <Resources>
+@@ -41,13 +41,13 @@
+              HKCU\Software\Classes by the CODA launcher. -->
+         <com:Extension Category="windows.comServer">
+           <com:ComServer>
+-            <com:SurrogateServer DisplayName="Collabora Office Thumbnail Handler">
++            <com:SurrogateServer DisplayName="글머리 Thumbnail Handler">
+               <com:Class Id="8DD6FA24-F2C1-409F-B879-61A829643EB2" Path="program\shlxthdl\shlxthdl.dll" ThreadingModel="STA"/>
+             </com:SurrogateServer>
+-            <com:SurrogateServer DisplayName="Collabora Office Property Handler">
++            <com:SurrogateServer DisplayName="글머리 Property Handler">
+               <com:Class Id="90B47FF6-F60A-43CD-9BAD-1BD9F5CA2E70" Path="program\shlxthdl\propertyhdl.dll" ThreadingModel="STA"/>
+             </com:SurrogateServer>
+-            <com:SurrogateServer DisplayName="Collabora Office ODF Filter">
++            <com:SurrogateServer DisplayName="글머리 ODF Filter">
+               <com:Class Id="DEB88601-6245-4803-81A5-13082BB738FF" Path="program\shlxthdl\odffilter.dll" ThreadingModel="STA"/>
+             </com:SurrogateServer>
+           </com:ComServer>
+diff --git a/windows/coda/CODA/CODA.cpp b/windows/coda/CODA/CODA.cpp
+index 258c5a6..052b2af 100644
+--- a/windows/coda/CODA/CODA.cpp
++++ b/windows/coda/CODA/CODA.cpp
+@@ -3659,7 +3659,7 @@ static void registerOdfShellExtensions()
+     }
+     reg += L"[HKEY_CURRENT_USER\\Software\\Classes\\CLSID\\";
+     reg += kPersistentHandlerClsid;
+-    reg += L"]\r\n@=\"Collabora Office ODF IFilter Persistent Handler\"\r\n\r\n";
++    reg += L"]\r\n@=\"Geulmeori ODF IFilter Persistent Handler\"\r\n\r\n";
+     reg += L"[HKEY_CURRENT_USER\\Software\\Classes\\CLSID\\";
+     reg += kPersistentHandlerClsid;
+     reg += L"\\PersistentAddinsRegistered\\";
+diff --git a/windows/coda/package_appx.py b/windows/coda/package_appx.py
+index 3186ad7..5af0866 100644
+--- a/windows/coda/package_appx.py
++++ b/windows/coda/package_appx.py
+@@ -260,9 +260,9 @@ def main():
+     pfx = inifile['pfx'] if 'pfx' in inifile else None
+     builddir = inifile['builddir'] if 'builddir' in inifile else None
+     outdir = inifile['outdir'] if 'outdir' in inifile else os.path.join(os.getcwd(), 'out')
+-    identity = inifile['identity'] if 'identity' in inifile else 'CollaboraProductivityLtd.CollaboraOfficeDesktop'
+-    displayname = inifile['displayname'] if 'displayname' in inifile else 'Collabora Office Desktop'
+-    exe = inifile['exe'] if 'exe' in inifile else 'Collabora Office.exe'
++    identity = inifile['identity'] if 'identity' in inifile else 'Geulmeori.Geulmeori'
++    displayname = inifile['displayname'] if 'displayname' in inifile else '글머리'
++    exe = inifile['exe'] if 'exe' in inifile else '글머리.exe'
+ 
+     parser = argparse.ArgumentParser()
+     group = parser.add_argument_group('main arguments')

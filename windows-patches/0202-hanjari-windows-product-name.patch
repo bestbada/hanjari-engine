@@ -1,0 +1,18 @@
+diff --git a/engine/postprocess/CustomTarget_registry.mk b/engine/postprocess/CustomTarget_registry.mk
+index 60ce957..f388d97 100644
+--- a/engine/postprocess/CustomTarget_registry.mk
++++ b/engine/postprocess/CustomTarget_registry.mk
+@@ -464,11 +464,12 @@ $(foreach lang,$(gb_Configuration_LANGS),$(eval $(call postprocess_lang_deps,$(l
+ # Rules
+ #
+ 
++# 글머리: PRODUCTNAME의 한글은 Windows용 make가 cp949로 읽어 깨지므로 UTF-8 바이트로 적는다.
+ postprocess_main_SED := \
+ 	-e 's,$${ABOUTBOXPRODUCTVERSION},$(LIBO_VERSION_MAJOR).$(LIBO_VERSION_MINOR).$(LIBO_VERSION_MICRO).$(LIBO_VERSION_PATCH)$(LIBO_VERSION_SUFFIX),g' \
+ 	-e 's,$${ABOUTBOXPRODUCTVERSIONSUFFIX},$(LIBO_VERSION_SUFFIX_SUFFIX),g' \
+ 	-e 's,$${OOOVENDOR},$(if $(OOO_VENDOR),$(subst $(COMMA),\x2c,$(OOO_VENDOR)),The Document Foundation),g' \
+-	-e 's,$${PRODUCTNAME},$(PRODUCTNAME),g' \
++	-e 's,$${PRODUCTNAME},\xea\xb8\x80\xeb\xa8\xb8\xeb\xa6\xac,g' \
+ 	-e 's,$${PRODUCTVERSION},$(PRODUCTVERSION),g' \
+ 	-e 's,$${PRODUCTEXTENSION},.$(LIBO_VERSION_MICRO).$(LIBO_VERSION_PATCH)$(LIBO_VERSION_SUFFIX),g' \
+ 	-e 's,$${STARTCENTER_INFO_URL},https://collaboraoffice.com,g' \
