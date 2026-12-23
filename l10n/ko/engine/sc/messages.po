@@ -22488,3 +22488,39 @@ msgstr "숫자 문자열을 가져오는 방법을 지정합니다."
 msgctxt "xmlsourcedialog|extended_tip|XMLSourceDialog"
 msgid "Import XML data in a spreadsheet."
 msgstr "스프레드시트로 XML 데이터를 가져옵니다."
+
+#. n5PAG
+#: sc/inc/globstr.hrc:428
+msgctxt "STR_UNDO_TEXTTOCOLUMNS"
+msgid "Text to Columns"
+msgstr "텍스트 나누기"
+
+#. 9RT2A
+#: sc/inc/globstr.hrc:513
+msgctxt "STR_DPFIELD_GROUP_BY_DAYS"
+msgid "Days"
+msgstr "일"
+
+#. PmsNF
+#: sc/inc/scfuncs.hrc:187
+msgctxt "SC_OPCODE_GET_DATE"
+msgid "Day"
+msgstr "일"
+
+#. 8hcDG
+#: sc/inc/scfuncs.hrc:253
+msgctxt "SC_OPCODE_WORKDAY_MS"
+msgid "Days"
+msgstr "일수"
+
+#. 5Jq8o
+#: sc/uiconfig/scalc/ui/textimportcsv.ui:405
+msgctxt "textimportcsv|comma"
+msgid "_Comma"
+msgstr "쉼표(_C)"
+
+#. A79gL
+#: sc/uiconfig/scalc/ui/textimportcsv.ui:865
+msgctxt "textimportcsv|textalttitle"
+msgid "Text to Columns"
+msgstr "텍스트 나누기"

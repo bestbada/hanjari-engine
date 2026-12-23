@@ -15157,3 +15157,13 @@ msgctxt ""
 "value.text"
 msgid "Distribute Rows Evenly"
 msgstr "행 높이를 같게"
+
+#. MbgvW
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:TextToColumns\n"
+"Label\n"
+"value.text"
+msgid "Text to Columns..."
+msgstr "텍스트 나누기..."

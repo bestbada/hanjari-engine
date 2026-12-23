@@ -2328,3 +2328,9 @@ msgstr "리걸"
 msgctxt "RID_STR_PAPERNAMES"
 msgid "Tabloid"
 msgstr "타블로이드"
+
+#. AyxGJ
+#: vcl/uiconfig/ui/printdialog.ui:529
+msgctxt "printdialog|rbAllPages"
+msgid "_All pages"
+msgstr "모든 페이지(_A)"

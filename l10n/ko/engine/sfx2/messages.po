@@ -2505,3 +2505,21 @@ msgstr "선택한 버전에 대한 전체 코멘트를 표시합니다."
 msgctxt "versionsofdialog|extended_tip|versions"
 msgid "Lists the existing versions of the current document, the date and the time they were created, the author and the associated comments."
 msgstr "현재 문서의 기존 버전, 작성한 날짜 및 시간, 작성자, 관련 코멘트를 나열합니다."
+
+#. CPwta
+#: sfx2/uiconfig/ui/versioncommentdialog.ui:103
+msgctxt "versioncommentdialog|timestamp"
+msgid "Date and time: "
+msgstr "날짜 및 시간: "
+
+#. gRBJa
+#: sfx2/uiconfig/ui/versionscmis.ui:173
+msgctxt "versionscmis|datetime"
+msgid "Date and time"
+msgstr "날짜 및 시간"
+
+#. nDGNv
+#: sfx2/uiconfig/ui/versionsofdialog.ui:278
+msgctxt "versionsofdialog|datetime"
+msgid "Date and time"
+msgstr "날짜 및 시간"

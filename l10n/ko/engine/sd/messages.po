@@ -4044,3 +4044,9 @@ msgstr "고정(_X)"
 msgctxt "headerfootertab|rb_auto"
 msgid "_Variable"
 msgstr "자동 업데이트(_V)"
+
+#. EFkVE
+#: sd/inc/strings.hrc:443
+msgctxt "STR_IMPRESS_PRINT_UI_IS_PRINT_DATE"
+msgid "~Date and time"
+msgstr "날짜 및 시간(~D)"
