@@ -1,0 +1,50 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index 54141c8..1273cf9 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6323,7 +6323,7 @@ img#collab-choice-avatar {
+ 
+ .hanjari-phone .lokdialog_container :is(.ui-listbox, .ui-combobox, .ui-edit, .spinfieldcontainer, .ui-listbox-container, .spinfield, .ui-textarea, .menubutton):not(:disabled, [disabled]) {
+ 	border-radius: 1px;
+-	background-color: var(--color-main-background);
++	background-color: var(--color-background-lighter);
+ }
+ 
+ .hanjari-phone:not([data-theme='dark']) .lokdialog_container :is(.ui-listbox, .ui-combobox, .ui-edit, .spinfieldcontainer, .spinfield):not(:disabled, [disabled], :focus) {
+@@ -6354,7 +6354,7 @@ img#collab-choice-avatar {
+ }
+ 
+ .hanjari-phone .jsdialog-container .ui-button-box-right > .ui-pushbutton-wrapper > .ui-pushbutton.jsdialog:not(.button-primary) {
+-	background-color: var(--color-main-background) !important;
++	background-color: var(--color-background-lighter) !important;
+ }
+ 
+ /* 특수 문자: 검색·글꼴·범위가 한 줄에 놓여 화면 밖으로 나갔다 */
+@@ -6482,3 +6482,27 @@ img#collab-choice-avatar {
+ 	aspect-ratio: 3 / 4;
+ 	object-fit: contain;
+ }
++
++/* 한자리: 링크 창 "문서" 탭의 고르기 단추가 화면 밖으로 나가지 않게 한다 */
++.hanjari-phone .lokdialog_container #grid5:has(> #browse) {
++	grid-template-columns: auto minmax(0, 1fr) auto !important;
++}
++
++.hanjari-phone .lokdialog_container #grid5:has(> #browse) > * {
++	min-width: 0;
++}
++
++/* 가로로 돌린 폰에서는 창이 낮아 끝까지 밀어야 확인이 보인다. 확인 줄을 창 아래에 붙인다 */
++@media (max-height: 480px) {
++	.hanjari-phone .lokdialog_container .ui-dialog-content > .root-container {
++		overflow: visible;
++	}
++
++	.hanjari-phone .lokdialog_container .ui-button-box:has(#ok-button, #cancel-button, #close-button) {
++		position: sticky;
++		bottom: -8px;
++		z-index: 2;
++		padding-block: 8px;
++		background: var(--color-background-lighter);
++	}
++}

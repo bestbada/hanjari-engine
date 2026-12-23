@@ -1,0 +1,97 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index 68e889e..54141c8 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6332,6 +6332,7 @@ img#collab-choice-avatar {
+ 
+ .hanjari-phone .jsdialog-container .ui-button-box-right {
+ 	flex: 1;
++	flex-wrap: wrap;
+ 	align-items: center;
+ 	justify-content: center;
+ 	gap: 10px;
+@@ -6400,3 +6401,84 @@ img#collab-choice-avatar {
+ .hanjari-phone #ColumnPage #grid10 {
+ 	grid-template-columns: auto minmax(0, 1fr) auto auto !important;
+ }
++
++/* 한자리: 표 속성의 열 너비 여섯 칸을 폰에서 세 칸씩 두 줄로 놓는다(한 줄이면 다섯째부터 잘린다) */
++.hanjari-phone #TableColumnPage #columnwidthsgrid {
++	grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto !important;
++}
++
++.hanjari-phone #TableColumnPage #back {
++	grid-area: 2 / 1 !important;
++}
++
++.hanjari-phone #TableColumnPage #next {
++	grid-area: 4 / 5 !important;
++}
++
++.hanjari-phone #TableColumnPage #column1 {
++	grid-area: 1 / 2 !important;
++}
++
++.hanjari-phone #TableColumnPage #width1 {
++	grid-area: 2 / 2 !important;
++}
++
++.hanjari-phone #TableColumnPage #column2 {
++	grid-area: 1 / 3 !important;
++}
++
++.hanjari-phone #TableColumnPage #width2 {
++	grid-area: 2 / 3 !important;
++}
++
++.hanjari-phone #TableColumnPage #column3 {
++	grid-area: 1 / 4 !important;
++}
++
++.hanjari-phone #TableColumnPage #width3 {
++	grid-area: 2 / 4 !important;
++}
++
++.hanjari-phone #TableColumnPage #column4 {
++	grid-area: 3 / 2 !important;
++}
++
++.hanjari-phone #TableColumnPage #width4 {
++	grid-area: 4 / 2 !important;
++}
++
++.hanjari-phone #TableColumnPage #column5 {
++	grid-area: 3 / 3 !important;
++}
++
++.hanjari-phone #TableColumnPage #width5 {
++	grid-area: 4 / 3 !important;
++}
++
++.hanjari-phone #TableColumnPage #column6 {
++	grid-area: 3 / 4 !important;
++}
++
++.hanjari-phone #TableColumnPage #width6 {
++	grid-area: 4 / 4 !important;
++}
++
++/* 글머리 기호·번호 그림 네 칸이 폰 폭에 다 보이게 줄인다 */
++.hanjari-phone .lokdialog_container .ui-grid:has(> [id^='pick_'][id$='_iconview']) {
++	grid-template-columns: minmax(0, 1fr) !important;
++}
++
++.hanjari-phone .lokdialog_container [id^='pick_'][id$='_iconview'].ui-iconview {
++	grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
++	min-width: 0 !important;
++	overflow-x: hidden;
++}
++
++.hanjari-phone .lokdialog_container [id^='pick_'][id$='_iconview'] > .ui-iconview-entry,
++.hanjari-phone .lokdialog_container [id^='pick_'][id$='_iconview'] > .ui-iconview-entry > :is(img, span) {
++	width: 100% !important;
++	min-width: 0;
++	height: auto !important;
++	aspect-ratio: 3 / 4;
++	object-fit: contain;
++}
