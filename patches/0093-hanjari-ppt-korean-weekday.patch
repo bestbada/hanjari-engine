@@ -1,0 +1,13 @@
+diff --git a/engine/editeng/source/items/flditem.cxx b/engine/editeng/source/items/flditem.cxx
+index dd6367c..6e776ca 100644
+--- a/engine/editeng/source/items/flditem.cxx
++++ b/engine/editeng/source/items/flditem.cxx
+@@ -439,7 +439,7 @@ OUString SvxDateField::GetFormatted( Date const & aDate, SvxDateFormat eFormat,
+         break;
+         case SvxDateFormat::E:
+             // The, 13. February 1996
+-            nFormatKey = rFormatter.GetFormatIndex( bKorean ? NF_DATE_DEF_NNDDMMMYY : NF_DATE_SYS_NNDMMMMYYYY, eLang );
++            nFormatKey = rFormatter.GetFormatIndex( bKorean ? NF_DATE_SYS_NNDMMMYY : NF_DATE_SYS_NNDMMMMYYYY, eLang );
+         break;
+         case SvxDateFormat::F:
+             // Tuesday, 13. February 1996

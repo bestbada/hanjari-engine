@@ -1,0 +1,52 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index 1273cf9..db7c408 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6402,6 +6402,47 @@ img#collab-choice-avatar {
+ 	grid-template-columns: auto minmax(0, 1fr) auto auto !important;
+ }
+ 
++/* 한자리: 엑셀의 유효성 검사(셀 범위), 조건부 서식, 고급 필터, 텍스트 나누기 창이 폰 폭을 넘지 않게 한다 */
++.hanjari-phone #ValidationCriteriaPage.ui-grid {
++	grid-template-columns: auto minmax(0, 1fr) !important;
++}
++
++.hanjari-phone #ValidationCriteriaPage #refgrid {
++	grid-template-columns: minmax(0, 1fr) auto !important;
++}
++
++.hanjari-phone #ConditionalFormatDialog :is(#grid, #iconparent) {
++	grid-template-columns: minmax(0, 1fr) !important;
++}
++
++.hanjari-phone #ConditionalFormatDialog #grid1 {
++	grid-template-columns: auto minmax(0, 1fr) !important;
++}
++
++.hanjari-phone #ConditionalFormatDialog #grid-cell-1-0 {
++	grid-template-columns: auto auto minmax(0, 1fr) !important;
++}
++
++.hanjari-phone #ConditionalFormatDialog #grid-cell-1-0-cell-0-2 {
++	display: flex;
++	flex-direction: column;
++	align-items: stretch;
++}
++
++.hanjari-phone #ConditionalFormatDialog #grid2 {
++	grid-template-columns: auto auto minmax(0, 1fr) !important;
++}
++
++.hanjari-phone #AdvancedFilterDialog #grid1 {
++	grid-template-columns: auto auto minmax(0, 1fr) auto !important;
++}
++
++.hanjari-phone #TextImportCsvDialog :is(#box6, #grid2, #grid5) {
++	display: flex;
++	flex-flow: row wrap;
++	gap: 6px 12px;
++}
++
+ /* 한자리: 표 속성의 열 너비 여섯 칸을 폰에서 세 칸씩 두 줄로 놓는다(한 줄이면 다섯째부터 잘린다) */
+ .hanjari-phone #TableColumnPage #columnwidthsgrid {
+ 	grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto !important;
