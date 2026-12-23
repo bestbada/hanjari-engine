@@ -1,0 +1,25 @@
+diff --git a/browser/src/app/ServerConnectionService.ts b/browser/src/app/ServerConnectionService.ts
+index 82ce21d..fa8d31e 100644
+--- a/browser/src/app/ServerConnectionService.ts
++++ b/browser/src/app/ServerConnectionService.ts
+@@ -70,6 +70,7 @@ class ServerConnectionService {
+ 	// The AI entry points depend on a configured provider, so the notebookbar
+ 	// is rebuilt when that changes its layout.
+ 	private setAIConfigured(configured: boolean) {
++		if (window.ThisIsAnApp) configured = false; // 한자리: 앱에서는 외부 AI 서비스를 쓰지 않는다.
+ 		// Undefined until the first reply lands, so compare as a boolean.
+ 		if (!!app.map.isAIConfigured === configured) return;
+ 		app.map.isAIConfigured = configured;
+diff --git a/browser/src/map/handler/Map.WOPI.js b/browser/src/map/handler/Map.WOPI.js
+index 7798dbc..9d9f0cb 100644
+--- a/browser/src/map/handler/Map.WOPI.js
++++ b/browser/src/map/handler/Map.WOPI.js
+@@ -42,7 +42,7 @@ window.L.Map.WOPI = window.L.Handler.extend({
+ 	EnableRemoteLinkPicker: false,
+ 	SupportsLinkAccess: false,
+ 	EnableRemoteAIContent: false,
+-	DisableAISettings: false,
++	DisableAISettings: !!window.ThisIsAnApp, // 한자리: 앱에서는 외부 AI 서비스를 쓰지 않는다.
+ 	IsAnonymousUser: false,
+ 	AIConfigured: false,
+ 	AIModelName: '',
