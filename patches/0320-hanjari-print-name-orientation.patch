@@ -1,0 +1,105 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 2a92d44..9574ab8 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -35,7 +35,6 @@ import android.os.Handler;
+ import android.os.SystemClock;
+ import android.preference.PreferenceManager;
+ import android.print.PrintAttributes;
+-import android.print.PrintDocumentAdapter;
+ import android.print.PrintManager;
+ import android.provider.DocumentsContract;
+ import android.provider.OpenableColumns;
+@@ -2747,8 +2746,17 @@ public class LOActivity extends AppCompatActivity {
+ 
+     private void initiatePrint(String options) {
+         PrintManager printManager = (PrintManager) getSystemService(PRINT_SERVICE);
+-        PrintDocumentAdapter printAdapter = new PrintAdapter(LOActivity.this, options);
+-        printManager.print("Document", printAdapter, new PrintAttributes.Builder().build());
++        // PDF로 저장할 때 이 이름이 파일 이름이 된다
++        String name = getFileName(false);
++        if (name == null || name.isEmpty())
++            name = "Document";
++        PrintAdapter printAdapter = new PrintAdapter(LOActivity.this, options, name);
++        // 첫 쪽이 가로인지 알아야 용지 방향을 정할 수 있어 PDF를 먼저 만든다
++        printAdapter.createPdf();
++        PrintAttributes.Builder attributes = new PrintAttributes.Builder();
++        if (printAdapter.isLandscape())
++            attributes.setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape());
++        printManager.print(name, printAdapter, attributes.build());
+     }
+ 
+     /** Send message back to the shell (for example for the cloud save). */
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/PrintAdapter.java b/android/lib/src/main/java/org/libreoffice/androidlib/PrintAdapter.java
+index d0a49a5..5ecf69e 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/PrintAdapter.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/PrintAdapter.java
+@@ -7,6 +7,7 @@
+ 
+ package org.libreoffice.androidlib;
+ 
++import android.graphics.pdf.PdfRenderer;
+ import android.os.Bundle;
+ import android.os.CancellationSignal;
+ import android.os.ParcelFileDescriptor;
+@@ -43,10 +44,12 @@ public class PrintAdapter extends PrintDocumentAdapter {
+     private LOActivity mainActivity;
+     // PDF export options in JSON that add to DEFAULT_OPTIONS or override them, or null.
+     private String extraOptions;
++    private final String name;
+ 
+-    PrintAdapter(LOActivity mainActivity, String extraOptions) {
++    PrintAdapter(LOActivity mainActivity, String extraOptions, String name) {
+         this.mainActivity = mainActivity;
+         this.extraOptions = extraOptions;
++        this.name = name;
+     }
+ 
+     private String getExportOptions() {
+@@ -68,14 +71,25 @@ public class PrintAdapter extends PrintDocumentAdapter {
+         }
+     }
+ 
+-    @Override
+-    public void onStart() {
+-        super.onStart();
+-        //Will show its own progress bar for the below task
++    void createPdf() {
+         printDocFile = new File(mainActivity.getCacheDir(), "print.pdf");
++        // 만들지 못했을 때 앞서 인쇄한 문서가 인쇄되지 않게 한다
++        printDocFile.delete();
+         mainActivity.saveAs(printDocFile.toURI().toString(), "pdf", getExportOptions(), false);
+     }
+ 
++    /** 첫 쪽이 가로인지. PDF를 읽지 못하면 false */
++    boolean isLandscape() {
++        try (ParcelFileDescriptor file = ParcelFileDescriptor.open(printDocFile, ParcelFileDescriptor.MODE_READ_ONLY);
++             PdfRenderer pdf = new PdfRenderer(file);
++             PdfRenderer.Page page = pdf.openPage(0)) {
++            return page.getWidth() > page.getHeight();
++        } catch (IOException | RuntimeException e) {
++            Log.w(TAG, "Cannot read the page size", e);
++            return false;
++        }
++    }
++
+     @Override
+     public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes,
+                          CancellationSignal cancellationSignal, LayoutResultCallback callback,
+@@ -84,7 +98,7 @@ public class PrintAdapter extends PrintDocumentAdapter {
+             callback.onLayoutCancelled();
+         } else {
+             PrintDocumentInfo.Builder builder =
+-                    new PrintDocumentInfo.Builder("finalPrint.pdf");
++                    new PrintDocumentInfo.Builder(name + ".pdf");
+             builder.setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
+                     .setPageCount(PrintDocumentInfo.PAGE_COUNT_UNKNOWN)
+                     .build();
+@@ -117,6 +131,7 @@ public class PrintAdapter extends PrintDocumentAdapter {
+             }
+         } catch (IOException e) {
+             e.printStackTrace();
++            callback.onWriteFailed(null);
+         } finally {
+             try {
+                 Objects.requireNonNull(in).close();

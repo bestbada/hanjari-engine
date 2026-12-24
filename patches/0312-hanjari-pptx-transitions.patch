@@ -1,0 +1,71 @@
+diff --git a/engine/sd/source/ui/animations/SlideTransitionPane.cxx b/engine/sd/source/ui/animations/SlideTransitionPane.cxx
+--- a/engine/sd/source/ui/animations/SlideTransitionPane.cxx
++++ b/engine/sd/source/ui/animations/SlideTransitionPane.cxx
+@@ -17,6 +17,8 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <com/sun/star/animations/TransitionSubType.hpp>
++#include <com/sun/star/animations/TransitionType.hpp>
+ #include <com/sun/star/drawing/XDrawView.hpp>
+ #include <SlideTransitionPane.hxx>
+ 
+@@ -53,6 +55,8 @@
+ #include <algorithm>
+ 
+ #include <avmedia/mediaitem.hxx>
++#include <sfx2/docfile.hxx>
++#include <sfx2/docfilt.hxx>
+ #include <sfx2/objsh.hxx>
+ 
+ using namespace ::com::sun::star;
+@@ -391,6 +395,37 @@
+     return sd::TransitionPresetPtr();
+ }
+ 
++// 한자리: pptx에 짝이 없어 저장하면 사라지는 전환 (PowerPointExport::WriteTransition 참고)
++bool lcl_isLostInPptx(const sd::TransitionPreset& rPreset)
++{
++    namespace SubType = css::animations::TransitionSubType;
++    if (rPreset.getTransition() != css::animations::TransitionType::MISCSHAPEWIPE)
++        return false;
++    switch (rPreset.getSubtype())
++    {
++        case SubType::ACROSS: // 타일
++        case SubType::CIRCLE: // 원
++        case SubType::FANOUTHORIZONTAL: // 나선
++        case SubType::TOPLEFT: // 조리개
++        case SubType::TOPRIGHT: // 아래로 틀기
++        case SubType::BOTTOMLEFT: // 3D 블라인드(세로)
++        case SubType::TOPCENTER: // 3D 블라인드(가로)
++        case SubType::RIGHTCENTER: // 노이즈
++        case SubType::BOTTOMCENTER: // 자잘하게 흩뿌리기
++            return true;
++        default:
++            return false;
++    }
++}
++
++bool lcl_isPptx(const ::sd::ViewShellBase& rBase)
++{
++    ::sd::DrawDocShell* pDocSh = rBase.GetDocShell();
++    SfxMedium* pMedium = pDocSh ? pDocSh->GetMedium() : nullptr;
++    std::shared_ptr<const SfxFilter> pFilter = pMedium ? pMedium->GetFilter() : nullptr;
++    return pFilter && pFilter->GetFilterName().startsWith(u"Impress MS PowerPoint 2007 XML");
++}
++
+ } // anonymous namespace
+ 
+ // SlideTransitionPane
+@@ -1241,8 +1276,11 @@
+ 
+     const TransitionPresetList& rPresetList = TransitionPreset::getTransitionPresetList();
+     size_t nIndex = 1;
++    const bool bPptx = lcl_isPptx(mrBase);
+     for (TransitionPresetPtr const& pPreset: rPresetList)
+     {
++        if (bPptx && lcl_isLostInPptx(*pPreset))
++            continue;
+         const OUString aLabel = pPreset->getSetLabel();
+         if (!aLabel.isEmpty())
+         {

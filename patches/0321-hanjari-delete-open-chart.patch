@@ -1,0 +1,91 @@
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -180,6 +180,7 @@
+ #include <com/sun/star/frame/ModuleManager.hpp>
+ #include <com/sun/star/frame/XDispatchProvider.hpp>
+ #include <com/sun/star/frame/XDispatchResultListener.hpp>
++#include <com/sun/star/frame/XStatusListener.hpp>
+ #include <com/sun/star/frame/XSynchronousDispatch.hpp>
+ #include <com/sun/star/frame/XStorable.hpp>
+ #include <com/sun/star/lang/Locale.hpp>
+@@ -5066,6 +5067,40 @@
+     SetLastExceptionMsg("Failed to dispatch " + rCommand + ": " + rMessage);
+     giveFailedResult(xListener, rMessage);
+ }
++
++/// 한자리: 명령이 켜져 있는지 한 번 듣는다
++class EnabledListener : public cppu::WeakImplHelper<css::frame::XStatusListener>
++{
++public:
++    bool mbEnabled = false;
++    virtual void statusChanged(const css::frame::FeatureStateEvent& rEvent) override
++    {
++        mbEnabled = rEvent.IsEnabled;
++    }
++    virtual void disposing(const css::lang::EventObject&) override {}
++};
++
++/// 한자리: 열린 차트 안에 지울 수 있는 요소가 골라져 있는지. 차트는 그때만 잘라내기를 켠다
++bool isChartPartDeletable(const KitChartHelper& rChart)
++{
++    cpo::uno::Reference<css::frame::XDispatchProvider> xProvider(rChart.GetXController(),
++                                                                 cpo::uno::UNO_QUERY);
++    if (!xProvider.is())
++        return false;
++    css::util::URL aURL;
++    aURL.Complete = u".uno:Cut"_ustr;
++    aURL.Protocol = u".uno:"_ustr;
++    aURL.Path = u"Cut"_ustr;
++    cpo::uno::Reference<css::frame::XDispatch> xDispatch
++        = xProvider->queryDispatch(aURL, OUString(), 0);
++    if (!xDispatch.is())
++        return false;
++    rtl::Reference<EnabledListener> pListener(new EnabledListener);
++    cpo::uno::Reference<css::frame::XStatusListener> xListener(pListener);
++    xDispatch->addStatusListener(xListener, aURL);
++    xDispatch->removeStatusListener(xListener, aURL);
++    return pListener->mbEnabled;
++}
+ } // anonymous namespace
+ 
+ namespace
+@@ -5525,6 +5560,38 @@
+                 xChartListener = new DispatchResultListener(
+                     pCommand, mpCallbackFlushHandlers[nView], pDocSh && pDocSh->IsModified(),
+                     mxComponent);
++            // 한자리: 차트에는 삭제 명령이 없다. 고른 요소는 Delete 키로 지우고,
++            // 지울 요소가 없으면 차트 편집을 끝내고 차트를 통째로 지운다
++            if (aCommand == ".uno:Delete")
++            {
++                bool bDone = false;
++                if (isChartPartDeletable(aChartHelper))
++                {
++                    aChartHelper.GetWindow()->KeyInput(KeyEvent(0, vcl::KeyCode(KEY_DELETE)));
++                    bDone = true;
++                }
++                else
++                {
++                    SfxViewShell* pChartView = SfxViewShell::Current();
++                    if (SfxInPlaceClient* pClient = pChartView->GetIPClient())
++                        pClient->DeactivateObject();
++                    // 차트가 골라진 채가 아니면 옆 글자가 지워지므로 그만둔다
++                    const SdrView* pDrawView = pChartView->GetDrawView();
++                    if (pDrawView && pDrawView->GetMarkedObjectList().GetMarkCount() > 0)
++                        bDone = comphelper::dispatchCommand(
++                            aCommand, pChartView->GetController(),
++                            comphelper::containerToSequence(aPropertyValuesVector));
++                }
++                if (!bDone)
++                    giveFailedResult(xChartListener, "Failed to dispatch " + aCommand);
++                else if (xChartListener.is())
++                {
++                    css::frame::DispatchResultEvent aEvent;
++                    aEvent.State = frame::DispatchResultState::SUCCESS;
++                    xChartListener->dispatchFinished(aEvent);
++                }
++                return;
++            }
+             if (!aChartHelper.Dispatch(
+                     aCommand, comphelper::containerToSequence(aPropertyValuesVector),
+                     cpo::uno::Reference<css::frame::XDispatchResultListener>(xChartListener)))

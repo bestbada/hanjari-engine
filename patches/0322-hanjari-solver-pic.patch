@@ -1,0 +1,14 @@
+diff --git a/engine/external/coinmp/ExternalProject_coinmp.mk b/engine/external/coinmp/ExternalProject_coinmp.mk
+--- a/engine/external/coinmp/ExternalProject_coinmp.mk
++++ b/engine/external/coinmp/ExternalProject_coinmp.mk
+@@ -40,8 +40,8 @@
+ 			$(if $(filter MACOSX,$(OS)),--prefix=/@.__________________________________________________OOO) \
+ 			--without-glpk \
+ 			--enable-dependency-linking F77=unavailable \
+-			'CFLAGS=$(call gb_ExternalProject_get_build_flags,coinmp) $(if $(filter FALSE,$(ASSERT_ALWAYS_ABORT)),-DNDEBUG)' \
+-			'CXXFLAGS=$(call gb_ExternalProject_get_build_flags,coinmp) $(if $(filter FALSE,$(ASSERT_ALWAYS_ABORT)),-DNDEBUG)' \
++			'CFLAGS=$(call gb_ExternalProject_get_build_flags,coinmp) $(if $(filter ANDROID,$(OS)),-fPIC) $(if $(filter FALSE,$(ASSERT_ALWAYS_ABORT)),-DNDEBUG)' \
++			'CXXFLAGS=$(call gb_ExternalProject_get_build_flags,coinmp) $(if $(filter ANDROID,$(OS)),-fPIC) $(if $(filter FALSE,$(ASSERT_ALWAYS_ABORT)),-DNDEBUG)' \
+ 			$(if $(filter LINUX,$(OS)), \
+ 				'LDFLAGS=-Wl$(COMMA)-z$(COMMA)origin \
+ 					-Wl$(COMMA)-rpath$(COMMA)\$$$$ORIGIN') \
