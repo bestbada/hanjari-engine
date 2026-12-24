@@ -22602,3 +22602,78 @@ msgstr "인쇄 영역"
 msgctxt "printareasdialog|extended_tip|PrintAreasDialog"
 msgid "Opens a dialog where you can specify the print range."
 msgstr "인쇄 영역을 지정할 수 있는 대화 상자를 엽니다."
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_COINMP_SOLVER_COMPONENT"
+msgid "%PRODUCTNAME CoinMP Linear Solver"
+msgstr "%PRODUCTNAME CoinMP 선형 해 찾기"
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_SWARM_SOLVER_COMPONENT"
+msgid "%PRODUCTNAME Swarm Non-Linear Solver (experimental)"
+msgstr "%PRODUCTNAME Swarm 비선형 해 찾기(실험)"
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_SLP_SOLVER_COMPONENT"
+msgid "Sequential Quadratic Solver (experimental)"
+msgstr "순차 이차 해 찾기(실험)"
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_PROPERTY_NONNEGATIVE"
+msgid "Assume variables as non-negative"
+msgstr "변수를 음수가 아닌 것으로 가정"
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_PROPERTY_INTEGER"
+msgid "Assume variables as integer"
+msgstr "변수를 정수로 가정"
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_PROPERTY_TIMEOUT"
+msgid "Solving time limit (seconds)"
+msgstr "해결 시간 제한(초)"
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_PROPERTY_EPSILONLEVEL"
+msgid "Epsilon level (0-3)"
+msgstr "엡실론 레벨(0-3)"
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_PROPERTY_LIMITBBDEPTH"
+msgid "Limit branch-and-bound depth"
+msgstr "분기한정법(branch-and-bound) 깊이 제한"
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_PROPERTY_ALGORITHM"
+msgid "Swarm algorithm (0 - Differential Evolution, 1 - Particle Swarm Optimization)"
+msgstr "Swarm 알고리즘(0 - 차분 진화, 1 - 입자 군집 최적화)"
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_PROPERTY_SENSITIVITY"
+msgid "Generate sensitivity report"
+msgstr "민감도 보고서 생성"
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_PROPERTY_RANDOM_SEED"
+msgid "Random seed (zero draws a fresh sequence for each run)"
+msgstr "난수 시드(0이면 실행할 때마다 새로 뽑음)"
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_ERROR_NONLINEAR"
+msgid "The model is not linear."
+msgstr "모델이 선형이 아닙니다."
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_ERROR_INFEASIBLE"
+msgid "The model is infeasible. Check limiting conditions."
+msgstr "모델의 실행 가능한 해가 없습니다. 제한 조건을 확인하십시오."
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_ERROR_UNBOUNDED"
+msgid "The model is unbounded."
+msgstr "모델이 무제한입니다."
+
+#: sc/source/solver/strings.hrc
+msgctxt "RID_ERROR_TIMEOUT"
+msgid "The time limit was reached."
+msgstr "시간 제한에 도달했습니다."

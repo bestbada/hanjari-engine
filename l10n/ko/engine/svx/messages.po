@@ -7905,3 +7905,673 @@ msgstr "너비에 맞춤"
 msgctxt "zoommenu|width"
 msgid "Page Width"
 msgstr "너비에 맞춤"
+
+#: include/svx/strings.hrc
+msgctxt "STR_EditDeletePoint"
+msgid "Delete point of %1"
+msgstr "%1의 점 삭제"
+
+#: include/svx/strings.hrc
+msgctxt "STR_EditClosePath"
+msgid "Close path of %1"
+msgstr "%1의 경로 닫기"
+
+#: include/svx/strings.hrc
+msgctxt "STR_EditOpenPath"
+msgid "Open path of %1"
+msgstr "%1의 경로 열기"
+
+#: include/svx/strings.hrc
+msgctxt "STR_EditSimplifyPath"
+msgid "Simplify path of %1"
+msgstr "%1의 경로 단순화"
+
+#: include/svx/strings.hrc
+msgctxt "STR_DiagramModelDissolveData"
+msgid "Diagram model dissolve %1"
+msgstr "다이어그램 모델 %1 해제"
+
+#: include/svx/strings.hrc
+msgctxt "SIP_SA_GLOW"
+msgid "Glow effect"
+msgstr "네온 효과"
+
+#: include/svx/strings.hrc
+msgctxt "SIP_SA_SOFTEDGE"
+msgid "Soft edge effect"
+msgstr "부드러운 가장자리 효과"
+
+#: include/svx/strings.hrc
+msgctxt "SIP_SA_REFLECTION"
+msgid "Reflection effect"
+msgstr "반사 효과"
+
+#: include/svx/strings.hrc
+msgctxt "SIP_SA_BLUR"
+msgid "Blur effect"
+msgstr "흐리게 효과"
+
+#: include/svx/strings.hrc
+msgctxt "SIP_SA_INNER_SHADOW"
+msgid "Inner shadow effect"
+msgstr "안쪽 그림자 효과"
+
+#: include/svx/strings.hrc
+msgctxt "SIP_SA_SHADOW_SKEW_X"
+msgid "Horizontal skew of shadow"
+msgstr "그림자의 가로 기울이기"
+
+#: include/svx/strings.hrc
+msgctxt "SIP_SA_SHADOW_SKEW_Y"
+msgid "Vertical skew of shadow"
+msgstr "그림자의 세로 기울이기"
+
+#: include/svx/strings.hrc
+msgctxt "SIP_SA_SHADOW_ROTATE_WITH_SHAPE"
+msgid "Rotate shadow with shape"
+msgstr "도형과 함께 그림자 회전"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_NON_PRIMITIVE_SHAPE"
+msgid "Non Primitive Shape"
+msgstr "기본 도형이 아닌 도형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_RECTANGLE"
+msgid "Rectangle"
+msgstr "직사각형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_ROUNDED_RECTANGLE"
+msgid "Rounded Rectangle"
+msgstr "둥글린 직사각형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_ELLIPSE"
+msgid "Ellipse"
+msgstr "타원"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_DIAMOND"
+msgid "Diamond"
+msgstr "다이아몬드"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_TRIANGLE"
+msgid "Triangle"
+msgstr "삼각형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_RIGHT_TRIANGLE"
+msgid "Right Triangle"
+msgstr "직각 삼각형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_PARALLELOGRAM"
+msgid "Parallelogram"
+msgstr "평행 사변형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_TRAPEZOID"
+msgid "Trapezoid"
+msgstr "사다리꼴"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_HEXAGON"
+msgid "Hexagon"
+msgstr "육각형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_OCTAGON"
+msgid "Octagon"
+msgstr "팔각형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_CROSS"
+msgid "Cross"
+msgstr "십자형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_5_POINT_STAR"
+msgid "5-Point Star"
+msgstr "5꼭짓점 별"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_RIGHT_ARROW"
+msgid "Right Arrow"
+msgstr "오른쪽 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_PENTAGON"
+msgid "Pentagon"
+msgstr "오각형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_CUBOID"
+msgid "Cuboid"
+msgstr "직육면체"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_DOORPLATE"
+msgid "Doorplate"
+msgstr "문패"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_RING"
+msgid "Ring"
+msgstr "고리형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_LINE_CALLOUT_1"
+msgid "Line Callout 1"
+msgstr "선 설명선 1"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_LINE_CALLOUT_2"
+msgid "Line Callout 2"
+msgstr "선 설명선 2"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_CHEVRON"
+msgid "Chevron"
+msgstr "갈매기형 수장"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_NO_SYMBOL"
+msgid "'No' Symbol"
+msgstr "'없음' 기호"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_8_POINT_STAR"
+msgid "8-Point Star"
+msgstr "8꼭짓점 별"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_RECTANGULAR_CALLOUT"
+msgid "Rectangular Callout"
+msgstr "사각 설명선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_ROUNDED_RECTANGULAR_CALLOUT"
+msgid "Rounded Rectangular Callout"
+msgstr "모서리가 둥근 사각 설명선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_ROUND_CALLOUT"
+msgid "Round Callout"
+msgstr "원형 설명선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FOLDED_CORNER"
+msgid "Folded Corner"
+msgstr "모서리가 접힌 도형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_LEFT_ARROW"
+msgid "Left Arrow"
+msgstr "왼쪽 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_DOWN_ARROW"
+msgid "Down Arrow"
+msgstr "아래쪽 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_UP_ARROW"
+msgid "Up Arrow"
+msgstr "위쪽 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_LEFT_AND_RIGHT_ARROW"
+msgid "Left and Right Arrow"
+msgstr "왼쪽 화살표 및 오른쪽 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_UP_AND_DOWN_ARROW"
+msgid "Up and Down Arrow"
+msgstr "위쪽 화살표 및 아래쪽 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_EXPLOSION"
+msgid "Explosion"
+msgstr "폭발"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_LIGHTNING_BOLT"
+msgid "Lightning Bolt"
+msgstr "번개"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_HEART"
+msgid "Heart"
+msgstr "하트"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_4_WAY_ARROW"
+msgid "4-Way Arrow"
+msgstr "4방향 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_LEFT_ARROW_CALLOUT"
+msgid "Left Arrow Callout"
+msgstr "왼쪽 화살표 설명선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_RIGHT_ARROW_CALLOUT"
+msgid "Right Arrow Callout"
+msgstr "오른쪽 화살표 설명선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_UP_ARROW_CALLOUT"
+msgid "Up Arrow Callout"
+msgstr "위쪽 화살표 설명선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_DOWN_ARROW_CALLOUT"
+msgid "Down Arrow Callout"
+msgstr "아래쪽 화살표 설명선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_LEFT_AND_RIGHT_ARROW_CALLOUT"
+msgid "Left and Right Arrow Callout"
+msgstr "왼쪽 화살표 및 오른쪽 화살표 설명선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_UP_AND_DOWN_ARROW_CALLOUT"
+msgid "Up and Down Arrow Callout"
+msgstr "위쪽 화살표 및 아래쪽 화살표 설명선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_4_WAY_ARROW_CALLOUT"
+msgid "4-Way Arrow Callout"
+msgstr "4방향 화살표 설명선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_SQUARE_BEVEL"
+msgid "Square Bevel"
+msgstr "빗면 사각형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_LEFT_BRACKET"
+msgid "Left Bracket"
+msgstr "왼쪽 대괄호"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_RIGHT_BRACKET"
+msgid "Right Bracket"
+msgstr "오른쪽 대괄호"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_LEFT_BRACE"
+msgid "Left Brace"
+msgstr "왼쪽 중괄호"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_RIGHT_BRACE"
+msgid "Right Brace"
+msgstr "오른쪽 중괄호"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_UP_AND_LEFT_ARROW"
+msgid "Up and Left Arrow"
+msgstr "위쪽 및 왼쪽 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_24_POINT_STAR"
+msgid "24-Point Star"
+msgstr "24꼭짓점 별"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_STRIPED_RIGHT_ARROW"
+msgid "Striped Right Arrow"
+msgstr "줄무늬가 있는 오른쪽 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_NOTCHED_RIGHT_ARROW"
+msgid "Notched Right Arrow"
+msgstr "톱니 모양의 오른쪽 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_BLOCK_ARC"
+msgid "Block Arc"
+msgstr "블록 호"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_SMILE_FACE"
+msgid "Smile Face"
+msgstr "웃는 얼굴"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_VERTICAL_SCROLL"
+msgid "Vertical Scroll"
+msgstr "세로로 말린 두루마리 모양"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_HORIZONTAL_SCROLL"
+msgid "Horizontal Scroll"
+msgstr "가로로 말린 두루마리 모양"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_CIRCULAR_ARROW"
+msgid "Circular Arrow"
+msgstr "원형 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_NOTCHED_CIRCULAR_ARROW"
+msgid "Notched Circular Arrow"
+msgstr "톱니 모양의 원형 화살표"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_CLOUD_CALLOUT"
+msgid "Cloud Callout"
+msgstr "구름 모양 설명선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_PROCESS"
+msgid "Flowchart:Process"
+msgstr "순서도: 프로세스"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_DECISION"
+msgid "Flowchart:Decision"
+msgstr "순서도: 판단"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_DATA"
+msgid "Flowchart:Data"
+msgstr "순서도: 데이터"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_PREDEFINED_PROCESS"
+msgid "Flowchart:Predefined Process"
+msgstr "순서도: 미리 정의된 프로세스"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_INTERNAL_STORAGE"
+msgid "Flowchart:Internal Storage"
+msgstr "순서도: 내부 저장소"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_DOCUMENT"
+msgid "Flowchart:Document"
+msgstr "순서도: 문서"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_MULTIDOCUMENT"
+msgid "Flowchart:Multidocument"
+msgstr "순서도: 다중 문서"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_TERMINATOR"
+msgid "Flowchart:Terminator"
+msgstr "순서도: 단말"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_PREPARATION"
+msgid "Flowchart:Preparation"
+msgstr "순서도: 준비"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_MANUAL_INPUT"
+msgid "Flowchart:Manual Input"
+msgstr "순서도: 수동 입력"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_MANUAL_OPERATION"
+msgid "Flowchart:Manual Operation"
+msgstr "순서도: 수동 작업"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_CONNECTOR"
+msgid "Flowchart:Connector"
+msgstr "순서도: 연결자"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_CARD"
+msgid "Flowchart:Card"
+msgstr "순서도: 카드"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_PUNCHED_TAPE"
+msgid "Flowchart:Punched Tape"
+msgstr "순서도: 천공 테이프"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_SUMMING_JUNCTION"
+msgid "Flowchart:Summing Junction"
+msgstr "순서도: 가산 접합"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_OR"
+msgid "Flowchart:Or"
+msgstr "순서도: 논리합"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_COLLATE"
+msgid "Flowchart:Collate"
+msgstr "순서도: 대조"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_SORT"
+msgid "Flowchart:Sort"
+msgstr "순서도: 정렬"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_EXTRACT"
+msgid "Flowchart:Extract"
+msgstr "순서도: 추출"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_MERGE"
+msgid "Flowchart:Merge"
+msgstr "순서도: 병합"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_STORED_DATA"
+msgid "Flowchart:Stored Data"
+msgstr "순서도: 저장 데이터"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_SEQUENTIAL_ACCESS"
+msgid "Flowchart:Sequential Access"
+msgstr "순서도: 순차 액세스"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_MAGNETIC_DISK"
+msgid "Flowchart:Magnetic Disk"
+msgstr "순서도: 자기 디스크"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_DIRECT_ACCESS"
+msgid "Flowchart:Direct Access Storage"
+msgstr "순서도: 직접 액세스 저장소"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_DISPLAY"
+msgid "Flowchart:Display"
+msgstr "순서도: 화면 표시"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_DELAY"
+msgid "Flowchart:Delay"
+msgstr "순서도: 지연"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_ALTERNATE_PROCESS"
+msgid "Flowchart:Alternate Process"
+msgstr "순서도: 대체 프로세스"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FLOWCHART_OFF_PAGE_CONNECTOR"
+msgid "Flowchart:Off-page Connector"
+msgstr "순서도: 페이지 외부 연결자"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_LINE_CALLOUT_3"
+msgid "Line Callout 3"
+msgstr "선 설명선 3"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_SUN"
+msgid "Sun"
+msgstr "해"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_MOON"
+msgid "Moon"
+msgstr "달"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_DOUBLE_BRACKET"
+msgid "Double Bracket"
+msgstr "양쪽 대괄호"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_DOUBLE_BRACE"
+msgid "Double Brace"
+msgstr "양쪽 중괄호"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_4_POINT_STAR"
+msgid "4-Point Star"
+msgstr "4꼭짓점 별"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_FRAME"
+msgid "Frame"
+msgstr "액자"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_OCTAGON_BEVEL"
+msgid "Octagon Bevel"
+msgstr "빗면 팔각형"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_DIAMOND_BEVEL"
+msgid "Diamond Bevel"
+msgstr "빗면 다이아몬드"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SHAPETYPE_SINUSOID"
+msgid "Sinusoid"
+msgstr "사인 곡선"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_EDIT_QRCODE"
+msgid "~Edit QR Code..."
+msgstr "QR 코드 편집(~E)..."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_EDIT_BARCODE"
+msgid "~Edit Barcode..."
+msgstr "바코드 편집(~E)..."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_EDIT_UNKNOWN_CODE"
+msgid "~Edit..."
+msgstr "편집(~E)..."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_BULLET_DESCRIPTION"
+msgid "Bullet %1"
+msgstr "글머리 기호 %1"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_NUMBERING_LIBRARY"
+msgid "Numbering Library"
+msgstr "번호 매기기 라이브러리"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_OUTLINE_LIBRARY"
+msgid "Outline Library"
+msgstr "개요 라이브러리"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_DOCUMENT_BULLET_IMAGE"
+msgid "Image"
+msgstr "그림"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_DOCUMENT_BULLET_ENTRY"
+msgid "Image %1"
+msgstr "그림 %1"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_MIN"
+msgid "Select at least %1 value(s) from '%2'."
+msgstr "'%2'에서 값을 %1개 이상 선택하십시오."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_MAX"
+msgid "Select at most %1 value(s) from '%2'."
+msgstr "'%2'에서 값을 %1개까지만 선택하십시오."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_EXCLUDED"
+msgid "'%1' cannot be combined with the current selection."
+msgstr "'%1'은(는) 지금 선택한 것과 함께 쓸 수 없습니다."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_REQUIRED"
+msgid "'%1' requires another category to be selected."
+msgstr "'%1'을(를) 쓰려면 다른 범주를 선택해야 합니다."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_FOREIGN"
+msgid "This document is labeled under policy '%1', which is not available here. You can view it, or re-label it under an available policy."
+msgstr "이 문서에는 여기에서 쓸 수 없는 '%1' 정책의 레이블이 지정되어 있습니다. 문서를 보거나, 쓸 수 있는 정책으로 레이블을 다시 지정할 수 있습니다."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_NOPOLICY"
+msgid "No security policies are available."
+msgstr "쓸 수 있는 보안 정책이 없습니다."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_TOO_MANY_GROUPS"
+msgid "Policy '%1' has %2 category groups, but this dialog can show only %3. Not shown: %4."
+msgstr "'%1' 정책에는 범주 그룹이 %2개 있지만 이 대화 상자에는 %3개만 표시할 수 있습니다. 표시되지 않음: %4."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_TOO_MANY_CATEGORIES"
+msgid "Category group '%1' has %2 categories, but this dialog can show only %3. The other %4 are not shown."
+msgstr "'%1' 범주 그룹에는 범주가 %2개 있지만 이 대화 상자에는 %3개만 표시할 수 있습니다. 나머지 %4개는 표시되지 않습니다."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_HINT_EXACTLY"
+msgid "select exactly %1"
+msgstr "정확히 %1개 선택"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_HINT_ATLEAST"
+msgid "select at least %1"
+msgstr "%1개 이상 선택"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_HINT_ATMOST"
+msgid "select at most %1"
+msgstr "%1개까지 선택"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_HINT_RANGE"
+msgid "select %1 to %2"
+msgstr "%1~%2개 선택"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_CHECKING"
+msgid "Checking whether you may set this security label…"
+msgstr "이 보안 레이블을 지정할 수 있는지 확인하는 중…"
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_REFUSED"
+msgid "You may not set this security label. The document was not changed."
+msgstr "이 보안 레이블을 지정할 권한이 없습니다. 문서는 바뀌지 않았습니다."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_NOT_CHECKED"
+msgid "The security label could not be checked, so the document was not changed. Try again later."
+msgstr "보안 레이블을 확인하지 못해 문서를 바꾸지 않았습니다. 나중에 다시 시도하십시오."
+
+#: include/svx/strings.hrc
+msgctxt "RID_SVXSTR_SECLABEL_READONLY"
+msgid "You can no longer edit this document, so its security label was not changed."
+msgstr "이 문서를 더 이상 편집할 수 없어 보안 레이블을 바꾸지 않았습니다."

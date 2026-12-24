@@ -1790,3 +1790,13 @@ msgstr "LZW 압축은 테이블 기반 조회 알고리즘을 사용해 파일�
 msgctxt "graphicexport|extended_tip|compressnone"
 msgid "Specifies that you do not wish to use compression."
 msgstr "압축을 사용하지 않도록 지정합니다."
+
+#: include/svtools/strings.hrc
+msgctxt "STR_DESCRIPTION_DUDEN"
+msgid "Duden Korrekturserver Remote Grammar Checker"
+msgstr "Duden Korrekturserver 원격 문법 검사기"
+
+#: include/svtools/strings.hrc
+msgctxt "STR_DESCRIPTION_GRAMMALECTE"
+msgid "Grammalecte Remote Grammar Checker"
+msgstr "Grammalecte 원격 문법 검사기"

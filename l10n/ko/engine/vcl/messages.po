@@ -2334,3 +2334,8 @@ msgstr "타블로이드"
 msgctxt "printdialog|rbAllPages"
 msgid "_All pages"
 msgstr "모든 페이지(_A)"
+
+#: include/vcl/tabs.hrc
+msgctxt "RID_TAB_GRADIENT_PRESETS"
+msgid "Gradient Presets"
+msgstr "그라데이션 사전 설정"

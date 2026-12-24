@@ -2523,3 +2523,77 @@ msgstr "날짜 및 시간"
 msgctxt "versionsofdialog|datetime"
 msgid "Date and time"
 msgstr "날짜 및 시간"
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_INFOBAR_LINKS_DISABLED"
+msgid "Automatic update of external links has been disabled."
+msgstr "외부 링크의 자동 업데이트가 사용 중지되었습니다."
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_INFOBAR_ALLOW_UPDATING"
+msgid "Allow updating"
+msgstr "업데이트 허용"
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_INFOBAR_ALLOW_UPDATING_TOOLTIP"
+msgid "Only allow updating if you trust this document."
+msgstr "이 문서를 신뢰하는 경우에만 업데이트를 허용하십시오."
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_INFOBAR_ALLOW_UPDATING_TOOLTIP_DISABLED"
+msgid "Active content is disabled in the security settings. It is not possible to allow updating."
+msgstr "보안 설정에서 활성 콘텐츠를 사용하지 않도록 했습니다. 업데이트를 허용할 수 없습니다."
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_PASSWD_SHOW_CHARS"
+msgid "Show characters"
+msgstr "문자 표시"
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_PASSWD_HIDE_CHARS"
+msgid "Hide characters"
+msgstr "문자 숨기기"
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_BLUETOOTH_PACKAGE_ERROR_LINUX"
+msgid ""
+"The Bluetooth transfer tool '%TOOL' could not be found on the system.\n"
+"Please install the '%PKG' package for your distribution."
+msgstr ""
+"시스템에서 블루투스 전송 도구 '%TOOL'을(를) 찾을 수 없습니다.\n"
+"사용 중인 배포판의 '%PKG' 패키지를 설치하십시오."
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_BLUETOOTH_ERROR_GENERAL"
+msgid "Failed to open %TOOL."
+msgstr "%TOOL을(를) 열지 못했습니다."
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_BLUETOOTH_SEND_ERROR"
+msgid "Sending document via Bluetooth failed."
+msgstr "블루투스로 문서를 보내지 못했습니다."
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_STYLE_EDIT_PROTECTED"
+msgid "Edit Style... (sheet protected)"
+msgstr "스타일 편집...(시트 보호됨)"
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_STYLE_DELETE_PROTECTED"
+msgid "Delete... (sheet protected)"
+msgstr "삭제...(시트 보호됨)"
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_AUTOCORRECT_SETTINGS_OF_ANOTHER_USER"
+msgid "This document runs with the AutoCorrect settings of the user who opened it first, so only they can change them here."
+msgstr "이 문서는 처음 연 사용자의 자동 고침 설정을 쓰므로 그 사용자만 여기에서 설정을 바꿀 수 있습니다."
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_AUTOCORRECT_SETTINGS_NEED_SIGN_IN"
+msgid "Sign in to change the AutoCorrect settings."
+msgstr "자동 고침 설정을 바꾸려면 로그인하십시오."
+
+#: include/sfx2/strings.hrc
+msgctxt "STR_AUTOCORRECT_DIALOG_ALREADY_OPEN"
+msgid "AutoCorrect Options is open already, possibly for someone else editing this document. Try again once it is closed."
+msgstr "자동 고침 옵션이 이미 열려 있습니다. 이 문서를 편집하는 다른 사용자가 열었을 수 있습니다. 창이 닫힌 뒤 다시 시도하십시오."
