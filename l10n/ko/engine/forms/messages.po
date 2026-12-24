@@ -109,3 +109,9 @@ msgstr "문자열 '$1'이(가) 필요한 정규식 '$2'와(과) 일치하지 않
 msgctxt "RID_STR_XFORMS_CANT_REMOVE_TYPE"
 msgid "This is a built-in type and cannot be removed."
 msgstr "내장 유형이므로 제거할 수 없습니다."
+
+#. hiEhu
+#: forms/inc/strings.hrc:27
+msgctxt "RID_STR_IMPORT_GRAPHIC"
+msgid "Insert Image"
+msgstr "그림 삽입"

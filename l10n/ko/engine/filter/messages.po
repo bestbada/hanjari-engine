@@ -112,7 +112,7 @@ msgstr "아니요(_N)"
 #: filter/uiconfig/ui/pdfgeneralpage.ui:52
 msgctxt "pdfgeneralpage|extended_tip|all"
 msgid "Exports all defined print ranges. If no print range is defined, exports the entire document."
-msgstr "정의된 모든 인쇄 범위를 내보냅니다. 정의된 인쇄 범위가 없으면 문서 전체를 내보냅니다."
+msgstr "정의된 모든 인쇄 영역을 내보냅니다. 정의된 인쇄 영역이 없으면 문서 전체를 내보냅니다."
 
 #. mFDan
 #: filter/uiconfig/ui/pdfgeneralpage.ui:64
@@ -466,7 +466,7 @@ msgstr "시트 전체 내보내기"
 #: filter/uiconfig/ui/pdfgeneralpage.ui:1015
 msgctxt "pdfgeneralpage|extended_tip|singlepagessheets"
 msgid "Ignores each sheet’s paper size, print ranges and shown/hidden status and puts every sheet (even hidden sheets) on exactly one page, which is exactly as small or large as needed to fit the whole contents of the sheet."
-msgstr "각 시트의 용지 크기, 인쇄 범위, 표시/숨김 상태를 무시하고 모든 시트(숨겨진 시트 포함)를 정확히 한 페이지에 넣습니다. 페이지 크기는 시트의 전체 내용이 들어가는 데 필요한 만큼 작아지거나 커집니다."
+msgstr "각 시트의 용지 크기, 인쇄 영역, 표시/숨김 상태를 무시하고 모든 시트(숨겨진 시트 포함)를 정확히 한 페이지에 넣습니다. 페이지 크기는 시트의 전체 내용이 들어가는 데 필요한 만큼 작아지거나 커집니다."
 
 #. Drp3w
 #: filter/uiconfig/ui/pdfgeneralpage.ui:1035
@@ -1158,7 +1158,7 @@ msgstr "모두(_A)"
 
 msgctxt "pdfgeneralpage-mobile|extended_tip|all"
 msgid "Exports all defined print ranges. If no print range is defined, exports the entire document."
-msgstr "정의된 모든 인쇄 범위를 내보냅니다. 정의된 인쇄 범위가 없으면 문서 전체를 내보냅니다."
+msgstr "정의된 모든 인쇄 영역을 내보냅니다. 정의된 인쇄 영역이 없으면 문서 전체를 내보냅니다."
 
 msgctxt "pdfgeneralpage-mobile|pagerange"
 msgid "_Pages:"
@@ -1486,7 +1486,7 @@ msgstr "시트 전체 내보내기"
 
 msgctxt "pdfgeneralpage-mobile|extended_tip|singlepagessheets"
 msgid "Ignores each sheet’s paper size, print ranges and shown/hidden status and puts every sheet (even hidden sheets) on exactly one page, which is exactly as small or large as needed to fit the whole contents of the sheet."
-msgstr "각 시트의 용지 크기, 인쇄 범위, 표시/숨김 상태를 무시하고 모든 시트(숨겨진 시트 포함)를 정확히 한 페이지에 넣습니다. 페이지 크기는 시트의 전체 내용이 들어가는 데 필요한 만큼 작아지거나 커집니다."
+msgstr "각 시트의 용지 크기, 인쇄 영역, 표시/숨김 상태를 무시하고 모든 시트(숨겨진 시트 포함)를 정확히 한 페이지에 넣습니다. 페이지 크기는 시트의 전체 내용이 들어가는 데 필요한 만큼 작아지거나 커집니다."
 
 msgctxt "pdfgeneralpage-mobile|emptypages"
 msgid "Exp_ort automatically inserted blank pages"

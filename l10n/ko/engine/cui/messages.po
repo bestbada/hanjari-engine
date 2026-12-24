@@ -1854,7 +1854,7 @@ msgstr "행을 빠르게 삽입하거나 삭제하고 싶으십니까? 원하는
 #: cui/inc/tipoftheday.hrc:93
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "To repeat rows/columns on every pages use Format ▸ Print Ranges ▸ Edit."
-msgstr "모든 페이지에 행/열을 반복하려면 서식 ▸ 인쇄 범위 ▸ 편집을 사용합니다."
+msgstr "모든 페이지에 행/열을 반복하려면 서식 ▸ 인쇄 영역 ▸ 편집을 사용합니다."
 
 #. HEdbh
 #: cui/inc/tipoftheday.hrc:94
@@ -2469,7 +2469,7 @@ msgstr "사용 가능한 명령줄 매개변수를 알고 싶으면 --help, -h �
 #: cui/inc/tipoftheday.hrc:195
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Fit your sheet or print ranges to a page with Format ▸ Page ▸ Sheet Tab ▸ Scaling Mode."
-msgstr "서식 ▸ 페이지 ▸ 시트 탭 ▸ 크기 조정 모드에서 시트나 인쇄 범위를 페이지에 맞출 수 있습니다."
+msgstr "서식 ▸ 페이지 ▸ 시트 탭 ▸ 크기 조정 모드에서 시트나 인쇄 영역을 페이지에 맞출 수 있습니다."
 
 #. KPLPC
 #: cui/inc/tipoftheday.hrc:196
@@ -2728,7 +2728,7 @@ msgstr "목록 스타일을 적용한 뒤 기본 상태로 되돌리려면 서�
 #: cui/inc/tipoftheday.hrc:237
 msgctxt "RID_CUI_TIPOFTHEDAY"
 msgid "Delete all of your printing areas in one step: select all sheets, then Format ▸ Print Ranges ▸ Clear."
-msgstr "모든 인쇄 영역을 한 번에 삭제하려면 모든 시트를 선택한 다음 서식 ▸ 인쇄 범위 ▸ 지우기를 실행합니다."
+msgstr "모든 인쇄 영역을 한 번에 삭제하려면 모든 시트를 선택한 다음 서식 ▸ 인쇄 영역 ▸ 지우기를 실행합니다."
 
 #. Cqtjg
 #: cui/inc/tipoftheday.hrc:238

@@ -7893,3 +7893,15 @@ msgstr "리걸"
 msgctxt "RID_SVXSTRARY_PAPERSIZE_DRAW"
 msgid "Tabloid"
 msgstr "타블로이드"
+
+#. 2UBAF
+#: include/svx/strings.hrc:1361
+msgctxt "RID_SVXSTR_ZOOM_PAGE_WIDTH"
+msgid "Page Width"
+msgstr "너비에 맞춤"
+
+#. gZGXQ
+#: svx/uiconfig/ui/zoommenu.ui:25
+msgctxt "zoommenu|width"
+msgid "Page Width"
+msgstr "너비에 맞춤"

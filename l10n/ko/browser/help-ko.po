@@ -1340,11 +1340,11 @@ msgstr "<span class=\"productname\">{productname}</span>는 로컬 컴퓨터나 
 
 #: html/cool-help.html%2Bdiv.div.div.p:534-5
 msgid "<span class=\"def\">Insert image:</span> Clicking on the <span class=\"ui\">Insert image</span> icon allows you to choose an image from the cloud storage's folders and shares."
-msgstr "<span class=\"def\">이미지 삽입:</span> <span class=\"ui\">이미지 삽입</span> 아이콘을 클릭하면 클라우드 저장소의 폴더와 공유 항목에서 이미지를 선택할 수 있습니다."
+msgstr "<span class=\"def\">이미지 삽입:</span> <span class=\"ui\">그림 삽입</span> 아이콘을 클릭하면 클라우드 저장소의 폴더와 공유 항목에서 이미지를 선택할 수 있습니다."
 
 #: html/cool-help.html%2Bdiv.div.div.p:535-5
 msgid "<span class=\"def\">Insert local image:</span> Choose <span class=\"ui\">Insert</span> → <span class=\"ui\">Image</span> to pick an image from your computer and insert it into the document."
-msgstr "<span class=\"def\">로컬 이미지 삽입:</span> <span class=\"ui\">삽입</span> → <span class=\"ui\">이미지</span>를 선택하여 컴퓨터에서 이미지를 고른 다음 문서에 삽입합니다."
+msgstr "<span class=\"def\">로컬 이미지 삽입:</span> <span class=\"ui\">삽입</span> → <span class=\"ui\">그림</span>을 선택하여 컴퓨터에서 이미지를 고른 다음 문서에 삽입합니다."
 
 #: html/cool-help.html%2Bdiv.div.div.p:536-5
 msgid "Images can be resized, rotated and anchored. Text can be wrapped around the image. Select the image and open the context menu. Use the images handles to resize the image with the mouse."
@@ -1928,7 +1928,7 @@ msgstr "인쇄할 데이터를 선택하려면 어떻게 합니까?"
 
 #: html/cool-help.html%2Bdiv.div.div.div.p:843-5
 msgid "Insert column and row breaks in the spreadsheet to narrow the print range. When printing, select the pages of interest."
-msgstr "스프레드시트에 열 나누기와 행 나누기를 삽입하여 인쇄 범위를 좁힙니다. 인쇄할 때 원하는 페이지를 선택합니다."
+msgstr "스프레드시트에 열 나누기와 행 나누기를 삽입하여 인쇄 영역을 좁힙니다. 인쇄할 때 원하는 페이지를 선택합니다."
 
 #: html/cool-help.html%2Bdiv.div.div.div.h4:846-5
 msgid "How can I import CSV data?"

@@ -532,13 +532,13 @@ msgstr "코멘트"
 #: sc/inc/globstr.hrc:347
 msgctxt "STR_SCATTR_PAGE_SCALETOPAGES"
 msgid "Shrink print range(s) on number of pages"
-msgstr "인쇄 범위를 페이지 수에 맞게 축소"
+msgstr "인쇄 영역을 페이지 수에 맞게 축소"
 
 #. P4CCx
 #: sc/inc/globstr.hrc:348
 msgctxt "STR_SCATTR_PAGE_SCALETO"
 msgid "Shrink print range(s) to width/height"
-msgstr "인쇄 범위를 너비/높이에 맞게 축소"
+msgstr "인쇄 영역을 너비/높이에 맞게 축소"
 
 #. y7JBD
 #: sc/inc/globstr.hrc:356
@@ -954,7 +954,7 @@ msgstr ""
 #: sc/inc/globstr.hrc:533
 msgctxt "STR_PRINT_PREVIEW_EMPTY_RANGE"
 msgid "Print Range Empty"
-msgstr "인쇄 범위가 비어 있음"
+msgstr "인쇄 영역이 비어 있음"
 
 #. FYbEV
 #: sc/inc/globstr.hrc:537
@@ -5731,7 +5731,7 @@ msgstr "이름 지정 범위 또는 이름 지정 수식의 적용 범위를 선
 #: sc/uiconfig/scalc/ui/definename.ui:253
 msgctxt "definename|extended_tip|printarea"
 msgid "Defines the area as a print range."
-msgstr "영역을 인쇄 범위로 정의합니다."
+msgstr "영역을 인쇄 영역으로 정의합니다."
 
 #. KPv69
 #: sc/uiconfig/scalc/ui/definename.ui:272
@@ -6769,7 +6769,7 @@ msgstr "참조 또는 수식 표현식을 정의할 영역의 이름을 입력�
 #: sc/uiconfig/scalc/ui/managenamesdialog.ui:369
 msgctxt "managenamesdialog|extended_tip|printrange"
 msgid "Defines the area as a print range."
-msgstr "영역을 인쇄 범위로 정의합니다."
+msgstr "영역을 인쇄 영역으로 정의합니다."
 
 #. DoQMz
 #: sc/uiconfig/scalc/ui/managenamesdialog.ui:388
@@ -7759,7 +7759,7 @@ msgstr "셀 내용이나 그리기 개체가 없는 빈 페이지를 인쇄하�
 #: sc/uiconfig/scalc/ui/optdlg.ui:141
 msgctxt "extended_tip|printCB"
 msgid "Specifies that only contents from selected sheets are printed, even if you specify a wider range in the File - Print dialog or in the Format - Print Ranges dialog. Contents from sheets that are not selected will not be printed."
-msgstr "파일 - 인쇄 대화 상자나 서식 - 인쇄 범위 대화 상자에서 더 넓은 범위를 지정하더라도 선택한 시트의 내용만 인쇄하도록 지정합니다. 선택하지 않은 시트의 내용은 인쇄되지 않습니다."
+msgstr "파일 - 인쇄 대화 상자나 서식 - 인쇄 영역 대화 상자에서 더 넓은 범위를 지정하더라도 선택한 시트의 내용만 인쇄하도록 지정합니다. 선택하지 않은 시트의 내용은 인쇄되지 않습니다."
 
 #. 63TuB
 #: sc/uiconfig/scalc/ui/optformula.ui:174
@@ -9133,13 +9133,13 @@ msgstr "인쇄물 축소/확대"
 #: sc/uiconfig/scalc/ui/sheetprintpage.ui:645
 msgctxt "sheetprintpage|comboLB_SCALEMODE"
 msgid "Shrink print range(s) to width/height"
-msgstr "너비/높이에 맞게 인쇄 범위 축소"
+msgstr "너비/높이에 맞게 인쇄 영역 축소"
 
 #. KzA6v
 #: sc/uiconfig/scalc/ui/sheetprintpage.ui:646
 msgctxt "sheetprintpage|comboLB_SCALEMODE"
 msgid "Shrink print range(s) on number of pages"
-msgstr "페이지 수에 맞게 인쇄 범위 축소"
+msgstr "페이지 수에 맞게 인쇄 영역 축소"
 
 #. AzkrF
 #: sc/uiconfig/scalc/ui/sheetprintpage.ui:650
@@ -21533,11 +21533,11 @@ msgstr "이름 있는 범위 또는 데이터베이스 범위"
 
 msgctxt "printareasdialog|edprintarea-atkobject"
 msgid "Print Range"
-msgstr "인쇄 범위"
+msgstr "인쇄 영역"
 
 msgctxt "printareasdialog|lbprintarea-atkobject"
 msgid "Print Range"
-msgstr "인쇄 범위"
+msgstr "인쇄 영역"
 
 msgctxt "printareasdialog|edrepeatrow-atkobject"
 msgid "Rows to Repeat"
@@ -22542,3 +22542,63 @@ msgstr "작거나 같음"
 msgctxt "validationcriteriapage|liststore2"
 msgid "greater than or equal to"
 msgstr "크거나 같음"
+
+#. 8MwdV
+#: sc/inc/globstr.hrc:116
+msgctxt "STR_UNDO_PRINTRANGES"
+msgid "Print range"
+msgstr "인쇄 영역"
+
+#. 2AFE8
+#: sc/inc/globstr.hrc:176
+msgctxt "STR_INVALID_TABREF_PRINT_AREA"
+msgid "Invalid sheet reference. Ensure the inserted expression is a valid print range."
+msgstr "유효하지 않은 시트 참조입니다. 삽입된 표현식이 유효한 인쇄 영역인지 확인합니다."
+
+#. 3FHKw
+#: sc/inc/strings.hrc:60
+msgctxt "STR_INSERTGRAPHIC"
+msgid "Insert Image"
+msgstr "그림 삽입"
+
+#. gZZ6g
+#: sc/uiconfig/scalc/ui/definename.ui:245
+msgctxt "definename|printarea"
+msgid "_Print range"
+msgstr "인쇄 영역(_P)"
+
+#. dGcEm
+#: sc/uiconfig/scalc/ui/managenamesdialog.ui:361
+msgctxt "managenamesdialog|printrange"
+msgid "_Print range"
+msgstr "인쇄 영역(_P)"
+
+#. bzj3c
+#: sc/uiconfig/scalc/ui/printareasdialog.ui:8
+msgctxt "printareasdialog|PrintAreasDialog"
+msgid "Edit Print Ranges"
+msgstr "인쇄 영역 편집"
+
+#. 6nt5h
+#: sc/uiconfig/scalc/ui/printareasdialog.ui:138
+msgctxt "printareasdialog|extended_tip|edprintarea"
+msgid "Allows you to modify a defined print range."
+msgstr "지정한 인쇄 영역을 수정할 수 있습니다."
+
+#. SFHa4
+#: sc/uiconfig/scalc/ui/printareasdialog.ui:159
+msgctxt "printareasdialog|extended_tip|lbprintarea"
+msgid "Allows you to modify a defined print range."
+msgstr "지정한 인쇄 영역을 수정할 수 있습니다."
+
+#. frRTf
+#: sc/uiconfig/scalc/ui/printareasdialog.ui:174
+msgctxt "printareasdialog|label1"
+msgid "Print Range"
+msgstr "인쇄 영역"
+
+#. jpB5m
+#: sc/uiconfig/scalc/ui/printareasdialog.ui:392
+msgctxt "printareasdialog|extended_tip|PrintAreasDialog"
+msgid "Opens a dialog where you can specify the print range."
+msgstr "인쇄 영역을 지정할 수 있는 대화 상자를 엽니다."

@@ -4050,3 +4050,21 @@ msgstr "자동 업데이트(_V)"
 msgctxt "STR_IMPRESS_PRINT_UI_IS_PRINT_DATE"
 msgid "~Date and time"
 msgstr "날짜 및 시간(~D)"
+
+#. 3FHKw
+#: sd/inc/strings.hrc:33
+msgctxt "STR_INSERTGRAPHIC"
+msgid "Insert Image"
+msgstr "그림 삽입"
+
+#. re2hh
+#: sd/inc/strings.hrc:256
+msgctxt "STR_INSERT_PICTURE"
+msgid "Insert Image"
+msgstr "그림 삽입"
+
+#. iFFSD
+#: sd/uiconfig/simpress/ui/sidebarslidebackground.ui:146
+msgctxt "sidebarslidebackground|button2"
+msgid "Insert Image..."
+msgstr "그림 삽입..."

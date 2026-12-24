@@ -6027,7 +6027,7 @@ msgstr "체크박스"
 
 #: src/control/Control.NotebookbarWriter.js:1774
 msgid "Page Width"
-msgstr "페이지 너비"
+msgstr "너비에 맞춤"
 
 #: src/control/Control.NotebookbarWriter.js:2377
 msgid "Spellcheck"
@@ -9930,7 +9930,7 @@ msgstr "텍스트 편집"
 
 #. VectorFormControlLayer.tsx
 msgid "Insert Image..."
-msgstr "이미지 삽입..."
+msgstr "그림 삽입..."
 
 #. VectorFormControlRenderer.tsx
 msgid "of"

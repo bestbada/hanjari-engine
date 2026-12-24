@@ -15654,3 +15654,9 @@ msgstr "왼쪽 페이지 여백에서 번호 매긴 단락의 둘째 줄부터 �
 msgctxt "tocindexpage|extended_tip|file"
 msgid "Select, create, or edit a concordance file."
 msgstr "용어 색인 파일을 선택하거나 만들거나 편집합니다."
+
+#. 5ihue
+#: sw/inc/strings.hrc:1326
+msgctxt "STR_INSERT_GRAPHIC"
+msgid "Insert Image"
+msgstr "그림 삽입"

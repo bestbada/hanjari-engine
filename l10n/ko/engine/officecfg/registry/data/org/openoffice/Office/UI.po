@@ -5884,7 +5884,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "~Image..."
-msgstr "이미지(~I)..."
+msgstr "그림(~I)..."
 
 #. S6RUU
 #: GenericCommands.xcu
@@ -15307,3 +15307,63 @@ msgctxt ""
 "value.text"
 msgid "Align to Vertical Center of Line"
 msgstr "줄에서 수직으로 가운데 맞춤"
+
+#. i6Ea2
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:DeletePrintArea\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Clear Print Ranges"
+msgstr "인쇄 영역 지우기"
+
+#. iNsyn
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:EditPrintArea\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Edit Print Ranges"
+msgstr "인쇄 영역 편집"
+
+#. RxtBq
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Commands..uno:AddPrintArea\n"
+"TooltipLabel\n"
+"value.text"
+msgid "Add Print Range"
+msgstr "인쇄 영역 추가"
+
+#. G3E3Q
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:PrintRangesMenu\n"
+"Label\n"
+"value.text"
+msgid "Prin~t Ranges"
+msgstr "인쇄 영역(~T)"
+
+#. gQ7DC
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ZoomPageWidth\n"
+"Label\n"
+"value.text"
+msgid "Page Width"
+msgstr "너비에 맞춤"
+
+#. KjduA
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:InsertGraphic\n"
+"PopupLabel\n"
+"value.text"
+msgid "Insert Image..."
+msgstr "그림 삽입..."
