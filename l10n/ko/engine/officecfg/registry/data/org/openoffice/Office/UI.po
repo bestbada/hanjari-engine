@@ -15367,3 +15367,13 @@ msgctxt ""
 "value.text"
 msgid "Insert Image..."
 msgstr "그림 삽입..."
+
+#. DfjcA
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ChangePicture\n"
+"Label\n"
+"value.text"
+msgid "Replace Image"
+msgstr "이미지 바꾸기"

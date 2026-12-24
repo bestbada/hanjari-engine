@@ -15660,3 +15660,9 @@ msgstr "용어 색인 파일을 선택하거나 만들거나 편집합니다."
 msgctxt "STR_INSERT_GRAPHIC"
 msgid "Insert Image"
 msgstr "그림 삽입"
+
+#. MbJSs
+#: sw/inc/strings.hrc:509
+msgctxt "STR_REREAD"
+msgid "Replace Image"
+msgstr "이미지 바꾸기"
