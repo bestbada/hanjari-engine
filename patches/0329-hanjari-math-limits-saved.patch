@@ -1,0 +1,938 @@
+diff --git a/engine/editeng/source/editeng/impmathedit.cxx b/engine/editeng/source/editeng/impmathedit.cxx
+index 35d0692..d1727f0 100644
+--- a/engine/editeng/source/editeng/impmathedit.cxx
++++ b/engine/editeng/source/editeng/impmathedit.cxx
+@@ -50,14 +50,6 @@ editeng::MathField lcl_withoutLive(const editeng::MathField& rField)
+     return editeng::MathField(rField.GetState(), rField.GetText());
+ }
+ 
+-/// 새로 넣는 수식. 수식 모듈이 빈 수식은 열지 못해 네모 하나를 담고, 고치기를 시작할 때 비운다
+-const OUString& lcl_getNewMathXml()
+-{
+-    static const OUString aXml
+-        = u"<m:oMath xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><m:r><m:t>\u25A1</m:t></m:r></m:oMath>"_ustr;
+-    return aXml;
+-}
+-
+ basegfx::B2DPoint lcl_toMathPoint(const MathPlace& rPlace, const Point& rDocPos)
+ {
+     return { (rDocPos.X() - rPlace.nLeft) / rPlace.fHeight,
+@@ -173,7 +165,7 @@ bool ImpEditView::StartMathEdit(const EditPaM& rField)
+     mbClickedInSelection = false;
+     mbMathEmpty = false;
+     mbMathTyping = false;
+-    if (mpMathField->GetXml() == lcl_getNewMathXml())
++    if (mpMathField->GetXml() == editeng::aNewMathXml)
+     {
+         mpMathEditor->moveTo(basegfx::B2DPoint(0, 0), false);
+         mpMathEditor->moveTo(
+@@ -207,7 +199,7 @@ void ImpEditView::ShowMathEdit(bool bTyped)
+         {
+             // 빈 수식은 담을 수 없어, 비운 것은 다음에 넣는 것과 한 번에 되돌린다
+             // 새 수식의 네모를 비운 것은 고친 것이 아니다
+-            if (aNew.GetXml() != lcl_getNewMathXml() && getImpEditEngine().IsUndoEnabled()
++            if (aNew.GetXml() != editeng::aNewMathXml && getImpEditEngine().IsUndoEnabled()
+                 && !getImpEditEngine().IsInUndo())
+                 getImpEditEngine().InsertUndo(
+                     std::make_unique<EditUndoMathField>(
+@@ -258,7 +250,7 @@ bool ImpEditView::InsertMath()
+     if (IsReadOnly())
+         return false;
+     mpEditView->InsertField(SvxFieldItem(
+-        editeng::MathField(lcl_getNewMathXml(), u"\u25A1"_ustr, COL_AUTO, nullptr),
++        editeng::MathField(editeng::aNewMathXml, u"\u25A1"_ustr, COL_AUTO, nullptr),
+         EE_FEATURE_FIELD));
+     const EditPaM aBehind(maEditSelection.Max());
+     EditPaM aField(aBehind);
+diff --git a/engine/include/editeng/MathField.hxx b/engine/include/editeng/MathField.hxx
+index 2d2db92..c27a9ad 100644
+--- a/engine/include/editeng/MathField.hxx
++++ b/engine/include/editeng/MathField.hxx
+@@ -17,6 +17,7 @@
+ #include <editeng/editengdllapi.h>
+ #include <editeng/flditem.hxx>
+ #include <editeng/svxenum.hxx>
++#include <rtl/ustring.hxx>
+ #include <sal/types.h>
+ #include <tools/color.hxx>
+ 
+@@ -31,6 +32,12 @@ namespace editeng
+ {
+ class MathField;
+ 
++/// 글머리: 아직 아무것도 치지 않은 새 수식. 화면에는 네모로 보이고 파일에는 쓰지 않는다
++inline constexpr OUString aNewMathXml
++    = u"<m:oMath xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\""
++      " xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\">"
++      "<m:r><m:t>\u25A1</m:t></m:r></m:oMath>"_ustr;
++
+ /** 글머리: 글자 높이를 1로 본 수식의 모양. 기준선의 왼쪽 끝이 (0, 0)이고 아래가 양수다.
+     글꼴 없이 그릴 수 있게 글자까지 윤곽선으로 담는다. */
+ struct MathLayout
+diff --git a/engine/include/svtools/rtfkeywd.hxx b/engine/include/svtools/rtfkeywd.hxx
+index f733d0f..27da89d 100644
+--- a/engine/include/svtools/rtfkeywd.hxx
++++ b/engine/include/svtools/rtfkeywd.hxx
+@@ -689,6 +689,7 @@
+ #define LO_STRING_SVTOOLS_RTF_MHIDETOP "\\mhideTop" // Math
+ #define OOO_STRING_SVTOOLS_RTF_MIN "\\min"
+ #define LO_STRING_SVTOOLS_RTF_MLIM "\\mlim" // Math
++#define LO_STRING_SVTOOLS_RTF_MLIMLOC "\\mlimLoc" // Math
+ #define LO_STRING_SVTOOLS_RTF_MLIMLOW "\\mlimLow" // Math
+ #define LO_STRING_SVTOOLS_RTF_MLIMUPP "\\mlimUpp" // Math
+ #define LO_STRING_SVTOOLS_RTF_MM "\\mm" // Math
+diff --git a/engine/oox/source/export/drawingml.cxx b/engine/oox/source/export/drawingml.cxx
+index a43ebf8..80689af 100644
+--- a/engine/oox/source/export/drawingml.cxx
++++ b/engine/oox/source/export/drawingml.cxx
+@@ -4498,6 +4498,11 @@ bool DrawingML::WriteMathField(const Reference<XTextRange>& rRun)
+ 
+     const editeng::MathField aMath(
+         xField->getPropertyValue(UNO_TC_PROP_NAME).get<OUString>(), OUString());
++    // 글머리: 수식을 넣고 치기 전에 저절로 저장되어도 네모가 파일에 남지 않는다
++    if (aMath.GetXml() == editeng::aNewMathXml)
++        return true;
++    if (!mbWriteMathXml)
++        return false;
+     float fHeight = 0;
+     if (GetProperty(xRunProps, u"CharHeight"_ustr))
+         mAny >>= fHeight;
+@@ -4638,9 +4643,9 @@ void DrawingML::WriteParagraph( const Reference< XTextContent >& rParagraph,
+                     aMathRuns.push_back(run);
+                     continue;
+                 }
+-                if (WriteMathField(run))
+-                    continue;
+             }
++            if (WriteMathField(run))
++                continue;
+             WriteRun(run, rbOverridingCharHeight, rnCharHeight, rXShapePropSet,
+                      bParagraphHasNoText);
+         }
+diff --git a/engine/starmath/qa/cppunit/test_mathfield.cxx b/engine/starmath/qa/cppunit/test_mathfield.cxx
+index 3c12cf9..0c5b1d6 100644
+--- a/engine/starmath/qa/cppunit/test_mathfield.cxx
++++ b/engine/starmath/qa/cppunit/test_mathfield.cxx
+@@ -12,8 +12,13 @@
+ #include <sal/config.h>
+ #include <test/bootstrapfixture.hxx>
+ 
++#include <comphelper/memorystream.hxx>
+ #include <document.hxx>
+ #include <editeng/MathField.hxx>
++#include <oox/mathml/imexport.hxx>
++#include <oox/mathml/importutils.hxx>
++#include <sax/fshelper.hxx>
++#include <ooxmlimport.hxx>
+ #include <smdll.hxx>
+ #include <sfx2/sfxmodelfactory.hxx>
+ #include <tools/color.hxx>
+@@ -26,6 +31,7 @@
+ #include <fstream>
+ #include <iostream>
+ #include <string>
++#include <utility>
+ 
+ namespace
+ {
+@@ -278,6 +284,69 @@ public:
+             CPPUNIT_ASSERT_MESSAGE(rContent.toUtf8().getStr(), !start(inlineMath(rContent)));
+     }
+ 
++    /// 명령을 슬라이드의 수식으로 쓰고 다시 읽은 명령
++    OUString saveAndRead(const OUString& rCommand)
++    {
++        m_xDocShell->SetText(rCommand);
++        const rtl::Reference<comphelper::UNOMemoryStream> xStream(new comphelper::UNOMemoryStream);
++        const auto pSerializer = std::make_shared<sax_fastparser::FastSerializerHelper>(
++            xStream->getOutputStream(), false);
++        m_xDocShell->writeFormulaOoxml(pSerializer, oox::core::ISOIEC_29500_2008,
++                                       oox::drawingml::DOCUMENT_PPTX,
++                                       oox::FormulaImExportBase::eFormulaAlign::INLINE);
++        pSerializer->endDocument();
++        cpo::uno::Sequence<sal_Int8> aBytes;
++        const sal_Int32 nLength = static_cast<sal_Int32>(xStream->getLength());
++        xStream->seek(0);
++        xStream->readBytes(aBytes, nLength);
++        auto aFormulas = oox::formulaimport::readMathXml(oox::formulaimport::replaceMathContent(
++            inlineMath(aRunA), OUString(reinterpret_cast<const char*>(aBytes.getConstArray()),
++                                        aBytes.getLength(), RTL_TEXTENCODING_UTF8)));
++        CPPUNIT_ASSERT_EQUAL(size_t(1), aFormulas.size());
++        return SmOoxmlImport(aFormulas[0]).ConvertToStarMath();
++    }
++
++    // 글머리: 한계를 _ ^로 적든 from과 to로 적든 저장하고 다시 열어도 같은 자리에 남는다
++    void testLimitsSurvive()
++    {
++        for (const OUString& rName :
++             { u"int"_ustr, u"iint"_ustr, u"iiint"_ustr, u"lint"_ustr, u"llint"_ustr,
++               u"lllint"_ustr, u"sum"_ustr, u"prod"_ustr, u"coprod"_ustr, u"maj"_ustr })
++        {
++            CPPUNIT_ASSERT_EQUAL(OUString(rName + " rsub {a} rsup {b} {x}"),
++                                 saveAndRead(rName + "_{a}^{b} x"));
++            CPPUNIT_ASSERT_EQUAL(OUString(rName + " rsub {a} {x}"), saveAndRead(rName + "_{a} x"));
++            CPPUNIT_ASSERT_EQUAL(OUString(rName + " rsup {b} {x}"), saveAndRead(rName + "^{b} x"));
++            CPPUNIT_ASSERT_EQUAL(OUString(rName + " from {a} to {b} {x}"),
++                                 saveAndRead(rName + " from{a} to{b} x"));
++        }
++        const std::pair<OUString, OUString> aCases[]
++            = { { u"int_{a}^{b} int_{c} x"_ustr, u"int rsub {a} rsup {b} {int rsub {c} {x}}"_ustr },
++                { u"int_{a} csup{b} x"_ustr, u"int csup {b} rsub {a} {x}"_ustr },
++                { u"sum_{a}^{b} csub{c} csup{d} x"_ustr,
++                  u"sum csub {c} csup {d} rsub {a} rsup {b} {x}"_ustr },
++                { u"sum from{a} {y_{b}}"_ustr, u"sum from {a} {{y} rsub {b}}"_ustr },
++                { u"sum lsub{a} x"_ustr, u"{sum {x}} lsub {a}"_ustr },
++                { u"lim_{a} x"_ustr, u"lim rsub {a} {x}"_ustr },
++                { u"lim_{a}^{b} x"_ustr, u"lim rsub {a} rsup {b} {x}"_ustr },
++                { u"lim from{a} x"_ustr, u"lim from {a} {x}"_ustr },
++                { u"lim from{a} to{b} x"_ustr, u"lim csup {b} csub {a} {x}"_ustr },
++                { u"lim csub{a}_{b} x"_ustr, u"lim csub {a} rsub {b} {x}"_ustr },
++                { u"lim x"_ustr, u"lim {x}"_ustr },
++                { u"limsup_{a} x"_ustr, u"limsup rsub {a} {x}"_ustr },
++                { u"liminf from{a} x"_ustr, u"liminf from {a} {x}"_ustr },
++                { u"x lsub{a}"_ustr, u"{x} lsub {a}"_ustr } };
++        for (const auto& [rCommand, rExpected] : aCases)
++            CPPUNIT_ASSERT_EQUAL(rExpected, saveAndRead(rCommand));
++        // 함수 이름은 글꼴 명령이 붙을 수 있어, 다시 쓴 것이 달라지지 않는지로 본다
++        for (const OUString& rCommand : { u"func max_{a} x"_ustr, u"func max csub{a} x"_ustr })
++        {
++            const OUString aRead = saveAndRead(rCommand);
++            CPPUNIT_ASSERT_MESSAGE(aRead.toUtf8().getStr(), aRead.indexOf("sub {a}") > 0);
++            CPPUNIT_ASSERT_EQUAL(aRead, saveAndRead(aRead));
++        }
++    }
++
+     void testTextColorIsNotKept()
+     {
+         const auto run = [](const OUString& rFill, const OUString& rText) -> OUString {
+@@ -353,6 +422,7 @@ public:
+     CPPUNIT_TEST(testKeepsParagraphFrame);
+     CPPUNIT_TEST(testLossyMathIsRejected);
+     CPPUNIT_TEST(testStructuresSurvive);
++    CPPUNIT_TEST(testLimitsSurvive);
+     CPPUNIT_TEST(testTextColorIsNotKept);
+     CPPUNIT_TEST(testSamples);
+     CPPUNIT_TEST_SUITE_END();
+diff --git a/engine/starmath/source/ooxmlexport.cxx b/engine/starmath/source/ooxmlexport.cxx
+index 266d8b3..c1dea25 100644
+--- a/engine/starmath/source/ooxmlexport.cxx
++++ b/engine/starmath/source/ooxmlexport.cxx
+@@ -517,13 +517,28 @@ void SmOoxmlExport::HandleRoot( const SmRootNode* pNode, int nLevel )
+ 
+ static OString mathSymbolToString( const SmNode* node )
+ {
+-    assert( node->GetType() == SmNodeType::Math || node->GetType() == SmNodeType::MathIdent );
++    assert( node->GetType() == SmNodeType::Math || node->GetType() == SmNodeType::MathIdent
++            || node->GetType() == SmNodeType::Text );
+     const SmTextNode* txtnode = static_cast< const SmTextNode* >( node );
++    // 글머리: 아랍 수학의 maj와 hadd는 글자 하나가 UTF-16 두 자리다
++    if( txtnode->GetText().getLength() == 2 )
++        return OUStringToOString( txtnode->GetText(), RTL_TEXTENCODING_UTF8 );
+     assert( txtnode->GetText().getLength() == 1 );
+     sal_Unicode chr = SmTextNode::ConvertSymbolToUnicode( txtnode->GetText()[0] );
+     return OUStringToOString( OUStringChar( chr ), RTL_TEXTENCODING_UTF8 );
+ }
+ 
++/// 글머리: 첨자 하나. 없으면 빈칸 글자를 쓴다. 빈 요소는 Word가 빈칸 상자로 보인다
++void SmOoxmlExport::WriteScript( sal_Int32 nElement, const SmNode* pScript, int nLevel )
++{
++    m_pSerializer->startElementNS( XML_m, nElement );
++    if( pScript )
++        HandleNode( pScript, nLevel + 1 );
++    else
++        HandleBlank();
++    m_pSerializer->endElementNS( XML_m, nElement );
++}
++
+ void SmOoxmlExport::HandleOperator( const SmOperNode* pNode, int nLevel )
+ {
+     SAL_INFO( "starmath.ooxml", "Operator: " << int( pNode->GetToken().eType ));
+@@ -539,66 +554,87 @@ void SmOoxmlExport::HandleOperator( const SmOperNode* pNode, int nLevel )
+         case TPROD:
+         case TCOPROD:
+         case TSUM:
++        case THADD:
+         {
+             const SmSubSupNode* subsup = pNode->GetSubNode( 0 )->GetType() == SmNodeType::SubSup
+                 ? static_cast< const SmSubSupNode* >( pNode->GetSubNode( 0 )) : nullptr;
+             const SmNode* operation = subsup != nullptr ? subsup->GetBody() : pNode->GetSubNode( 0 );
++            const auto getScript = [subsup]( SmSubSup eScript ) -> const SmNode* {
++                return subsup ? subsup->GetSubSup( eScript ) : nullptr;
++            };
++            // 글머리: m:nary의 한계는 둘뿐이다. 위아래 한계가 없으면 옆의 _ ^를, 함께 있으면 위아래만 여기에 쓴다
++            const bool bBeside = !getScript( CSUB ) && !getScript( CSUP )
++                && ( getScript( RSUB ) || getScript( RSUP ));
++            const SmNode* pLower = getScript( bBeside ? RSUB : CSUB );
++            const SmNode* pUpper = getScript( bBeside ? RSUP : CSUP );
++            const SmNode* pLeftSub = getScript( LSUB );
++            const SmNode* pLeftSup = getScript( LSUP );
++            if( pLeftSub || pLeftSup )
++            {
++                m_pSerializer->startElementNS(XML_m, XML_sPre);
++                WriteScript( XML_sub, pLeftSub, nLevel );
++                WriteScript( XML_sup, pLeftSup, nLevel );
++                m_pSerializer->startElementNS(XML_m, XML_e);
++            }
+             m_pSerializer->startElementNS(XML_m, XML_nary);
+             m_pSerializer->startElementNS(XML_m, XML_naryPr);
+             m_pSerializer->singleElementNS( XML_m, XML_chr,
+                 FSNS( XML_m, XML_val ), mathSymbolToString(operation) );
+-            if( subsup == nullptr || subsup->GetSubSup( CSUB ) == nullptr )
++            if( bBeside )
++                m_pSerializer->singleElementNS(XML_m, XML_limLoc, FSNS(XML_m, XML_val), "subSup");
++            if( !pLower )
+                 m_pSerializer->singleElementNS(XML_m, XML_subHide, FSNS(XML_m, XML_val), "1");
+-            if( subsup == nullptr || subsup->GetSubSup( CSUP ) == nullptr )
++            if( !pUpper )
+                 m_pSerializer->singleElementNS(XML_m, XML_supHide, FSNS(XML_m, XML_val), "1");
+             WriteCtrlPr( pNode );
+             m_pSerializer->endElementNS( XML_m, XML_naryPr );
+-            if( subsup == nullptr || subsup->GetSubSup( CSUB ) == nullptr )
++            if( !pLower )
+                 m_pSerializer->singleElementNS(XML_m, XML_sub);
+             else
+-            {
+-                m_pSerializer->startElementNS(XML_m, XML_sub);
+-                HandleNode( subsup->GetSubSup( CSUB ), nLevel + 1 );
+-                m_pSerializer->endElementNS( XML_m, XML_sub );
+-            }
+-            if( subsup == nullptr || subsup->GetSubSup( CSUP ) == nullptr )
++                WriteScript( XML_sub, pLower, nLevel );
++            if( !pUpper )
+                 m_pSerializer->singleElementNS(XML_m, XML_sup);
+             else
++                WriteScript( XML_sup, pUpper, nLevel );
++            m_pSerializer->startElementNS(XML_m, XML_e);
++            if( !bBeside && ( getScript( RSUB ) || getScript( RSUP )))
+             {
+-                m_pSerializer->startElementNS(XML_m, XML_sup);
+-                HandleNode( subsup->GetSubSup( CSUP ), nLevel + 1 );
+-                m_pSerializer->endElementNS( XML_m, XML_sup );
++                // 글머리: 남은 옆 첨자는 본문 앞의 빈칸에 붙인다. handleNary()가 되돌린다
++                const sal_Int32 nElement = !getScript( RSUP ) ? XML_sSub
++                    : !getScript( RSUB ) ? XML_sSup : XML_sSubSup;
++                m_pSerializer->startElementNS( XML_m, nElement );
++                WriteScript( XML_e, nullptr, nLevel );
++                if( const SmNode* pSub = getScript( RSUB ))
++                    WriteScript( XML_sub, pSub, nLevel );
++                if( const SmNode* pSup = getScript( RSUP ))
++                    WriteScript( XML_sup, pSup, nLevel );
++                m_pSerializer->endElementNS( XML_m, nElement );
+             }
+-            m_pSerializer->startElementNS(XML_m, XML_e);
+             HandleNode( pNode->GetSubNode( 1 ), nLevel + 1 ); // body
+             m_pSerializer->endElementNS( XML_m, XML_e );
+             m_pSerializer->endElementNS( XML_m, XML_nary );
++            if( pLeftSub || pLeftSup )
++            {
++                m_pSerializer->endElementNS( XML_m, XML_e );
++                m_pSerializer->endElementNS( XML_m, XML_sPre );
++            }
+             break;
+         }
+         case TLIM:
++        case TLIMSUP:
++        case TLIMINF:
++        case TNAHA:
+         {
+             const SmSubSupNode* subsup = pNode->GetSubNode( 0 )->GetType() == SmNodeType::SubSup
+                 ? static_cast< const SmSubSupNode* >( pNode->GetSubNode( 0 )) : nullptr;
+-            // 글머리: 아래에 적은 것이 없으면 Word가 빈칸 상자를 보인다
+-            const SmNode* pLimit = subsup ? subsup->GetSubSup( CSUB ) : nullptr;
+             m_pSerializer->startElementNS(XML_m, XML_func);
+             WritePropertiesElement( XML_funcPr, pNode );
+             m_pSerializer->startElementNS(XML_m, XML_fName);
+-            if( pLimit )
+-            {
+-                m_pSerializer->startElementNS(XML_m, XML_limLow);
+-                WritePropertiesElement( XML_limLowPr, pNode );
+-                m_pSerializer->startElementNS(XML_m, XML_e);
+-            }
+-            HandleNode( pNode->GetSymbol(), nLevel + 1 );
+-            if( pLimit )
+-            {
+-                m_pSerializer->endElementNS( XML_m, XML_e );
+-                m_pSerializer->startElementNS(XML_m, XML_lim);
+-                HandleNode( pLimit, nLevel + 1 );
+-                m_pSerializer->endElementNS( XML_m, XML_lim );
+-                m_pSerializer->endElementNS( XML_m, XML_limLow );
+-            }
++            // 글머리: 적은 한계가 없으면 이름만 쓴다. 빈 m:lim은 Word가 빈칸 상자로 보인다
++            if( subsup )
++                HandleSubSupScript( subsup, nLevel + 1 );
++            else
++                HandleNode( pNode->GetSymbol(), nLevel + 1 );
+             m_pSerializer->endElementNS( XML_m, XML_fName );
+             m_pSerializer->startElementNS(XML_m, XML_e);
+             HandleNode( pNode->GetSubNode( 1 ), nLevel + 1 ); // body
+@@ -670,16 +706,12 @@ void SmOoxmlExport::HandleSubSupScriptInternal( const SmSubSupNode* pNode, int n
+         m_pSerializer->endElementNS( XML_m, XML_sup );
+         m_pSerializer->endElementNS( XML_m, XML_sSup );
+     }
+-    else if(( flags & ( 1 << LSUP | 1 << LSUB )) == ( 1 << LSUP | 1 << LSUB ))
++    else if( flags & ( 1 << LSUP | 1 << LSUB )) // 글머리: 한쪽만 있어도 m:sPre에 쓴다
+     { // m:sPre
+         m_pSerializer->startElementNS(XML_m, XML_sPre);
+         WritePropertiesElement( XML_sPrePr, pNode );
+-        m_pSerializer->startElementNS(XML_m, XML_sub);
+-        HandleNode( pNode->GetSubSup( LSUB ), nLevel + 1 );
+-        m_pSerializer->endElementNS( XML_m, XML_sub );
+-        m_pSerializer->startElementNS(XML_m, XML_sup);
+-        HandleNode( pNode->GetSubSup( LSUP ), nLevel + 1 );
+-        m_pSerializer->endElementNS( XML_m, XML_sup );
++        WriteScript( XML_sub, pNode->GetSubSup( LSUB ), nLevel );
++        WriteScript( XML_sup, pNode->GetSubSup( LSUP ), nLevel );
+         m_pSerializer->startElementNS(XML_m, XML_e);
+         flags &= ~( 1 << LSUP | 1 << LSUB );
+         if( flags == 0 )
+diff --git a/engine/starmath/source/ooxmlexport.hxx b/engine/starmath/source/ooxmlexport.hxx
+index f31d079..88fc182 100644
+--- a/engine/starmath/source/ooxmlexport.hxx
++++ b/engine/starmath/source/ooxmlexport.hxx
+@@ -46,6 +46,7 @@ private:
+     void HandleBrace(const SmBraceNode* pNode, int nLevel) override;
+     void HandleVerticalBrace(const SmVerticalBraceNode* pNode, int nLevel) override;
+     void HandleBlank() override;
++    void WriteScript(sal_Int32 nElement, const SmNode* pScript, int nLevel);
+     /// True when the run properties are written out, which needs a DOCX.
+     bool WritesRunProperties() const;
+     /// 글머리: 슬라이드와 시트에서는 제 색이 있는 노드만 a:rPr에 색을 쓴다.
+diff --git a/engine/starmath/source/ooxmlimport.cxx b/engine/starmath/source/ooxmlimport.cxx
+index d0e0632..6088d79 100644
+--- a/engine/starmath/source/ooxmlimport.cxx
++++ b/engine/starmath/source/ooxmlimport.cxx
+@@ -132,6 +132,19 @@ static bool lcl_IsUnknownFunctionName( std::u16string_view sText, std::u16string
+     return !pEntry || !( pEntry->nGroup & ( TG::Function | TG::Oper ));
+ }
+ 
++// 글머리: lim처럼 인수를 받는 이름. 중괄호로 싸면 인수가 없어 해석되지 않으므로 첨자를 바로 붙인다
++static OUString lcl_GetScriptBase( const OUString& rText, bool bInFunctionName )
++{
++    if( bInFunctionName )
++    {
++        const SmTokenTableEntry* pEntry
++            = GetTokenTableEntry( OUString( o3tl::getToken( rText, 0, ' ' )));
++        if( pEntry && ( pEntry->nGroup & TG::Oper ))
++            return rText;
++    }
++    return "{" + rText + "}";
++}
++
+ // An m:sty value is p, b, i or bi, and italic when there is none. Word and StarMath both
+ // draw letters italic and a function name upright by default, so only a difference from
+ // that needs a command. A digit stays upright whatever the style says, because the
+@@ -669,8 +682,14 @@ OUString SmOoxmlImport::handleFunc()
+     m_bInFunctionName = bWasInFunctionName;
+     m_sFunctionNameStyle = sPreviousNameStyle;
+     // fix the various functions
+-    if( fname.startsWith( "lim csub {" ))
+-        fname = OUString::Concat("lim from {") + fname.subView( 10 );
++    // 글머리: from은 _ ^ csup과 함께 쓸 수 없어, 바꾼 것이 해석될 때만 바꾼다
++    const sal_Int32 nNameEnd = fname.indexOf( ' ' );
++    if( nNameEnd > 0 && fname.startsWith( "lim" ) && fname.match( " csub {", nNameEnd ))
++    {
++        const OUString sFrom = fname.replaceAt( nNameEnd, 5, u" from" );
++        if( lcl_ParsesAsExpression( getParser(), sFrom + " x" ))
++            fname = sFrom;
++    }
+     OUString ret = fname + " {" + readOMathArgInElement( M_TOKEN( e )) + "}";
+     m_rStream.ensureClosingTag( M_TOKEN( func ));
+     return ret;
+@@ -753,10 +772,50 @@ OUString SmOoxmlImport::handleM()
+     return "matrix {" + allrows + "}";
+ }
+ 
++OUString SmOoxmlImport::readNaryBody( OUString& rScripts )
++{
++    m_rStream.ensureOpeningTag( M_TOKEN( e ));
++    OUString sFirst;
++    switch( m_rStream.currentToken())
++    {
++        case OPENING( M_TOKEN( sSub )):
++            sFirst = handleSsub();
++            break;
++        case OPENING( M_TOKEN( sSup )):
++            sFirst = handleSsup();
++            break;
++        case OPENING( M_TOKEN( sSubSup )):
++            sFirst = handleSsubsup();
++            break;
++        default:
++            break;
++    }
++    // RTF에서는 빈칸 글자가 빈 것으로 읽힌다
++    for( std::u16string_view sBase : { u"{\" \"}", u"{}" } )
++    {
++        std::u16string_view sRest;
++        if( o3tl::starts_with( sFirst, sBase, &sRest )
++            && ( o3tl::starts_with( sRest, u" rsub {" ) || o3tl::starts_with( sRest, u" ^ {" )))
++        {
++            rScripts = OUString( sRest );
++            sFirst.clear();
++            break;
++        }
++    }
++    OUString ret = readOMathArg( M_TOKEN( e ));
++    m_rStream.ensureClosingTag( M_TOKEN( e ));
++    if( !sFirst.isEmpty())
++        ret = ret.isEmpty() ? sFirst : OUString( sFirst + " " + ret );
++    if( ret.getLength() == 1 && isSingleCharMathOperator( ret[0] ))
++        return "\"" + ret + "\"";
++    return lcl_AddMissingOperands( getParser(), ret );
++}
++
+ OUString SmOoxmlImport::handleNary()
+ {
+     m_rStream.ensureOpeningTag( M_TOKEN( nary ));
+-    sal_Unicode chr = 0x222b;
++    OUString sChr( u'\x222b' );
++    bool bBeside = false;
+     bool subHide = false;
+     bool supHide = false;
+     OUString sColorCommand;
+@@ -764,9 +823,16 @@ OUString SmOoxmlImport::handleNary()
+     {
+         if( XmlStream::Tag chrTag = m_rStream.checkOpeningTag( M_TOKEN( chr )))
+         {
+-            chr = chrTag.attribute( M_TOKEN( val ), chr );
++            const OUString sVal = chrTag.attribute( M_TOKEN( val ), sChr );
++            if( !sVal.isEmpty())
++                sChr = sVal;
+             m_rStream.ensureClosingTag( M_TOKEN( chr ));
+         }
++        if( XmlStream::Tag aLimLocTag = m_rStream.checkOpeningTag( M_TOKEN( limLoc )))
++        {
++            bBeside = aLimLocTag.attribute( M_TOKEN( val )) == "subSup";
++            m_rStream.ensureClosingTag( M_TOKEN( limLoc ));
++        }
+         if( XmlStream::Tag subHideTag = m_rStream.checkOpeningTag( M_TOKEN( subHide )))
+         {
+             subHide = subHideTag.attribute( M_TOKEN( val ), subHide );
+@@ -783,8 +849,11 @@ OUString SmOoxmlImport::handleNary()
+     ColorInEffect aColorInEffect( m_sColorCommandInEffect, sColorCommand );
+     OUString sub = readOMathArgInElement( M_TOKEN( sub ));
+     OUString sup = readOMathArgInElement( M_TOKEN( sup ));
+-    OUString e = readOMathArgInElement( M_TOKEN( e ));
++    OUString sScripts;
++    OUString e = readNaryBody( sScripts );
+     OUString ret;
++    sal_Int32 nIndex = 0;
++    const sal_uInt32 chr = sChr.iterateCodePoints( &nIndex );
+     switch( chr )
+     {
+         case MS_INT:
+@@ -814,15 +883,24 @@ OUString SmOoxmlImport::handleNary()
+         case MS_SUM:
+             ret = u"sum"_ustr;
+             break;
++        case MS_MAJ:
++            ret = u"maj"_ustr;
++            break;
++        case MS_HADD:
++            ret = u"hadd"_ustr;
++            break;
+         default:
+-            SAL_WARN( "starmath.ooxml", "Unknown m:nary chr \'" << OUString(chr) << "\'" );
++            SAL_WARN( "starmath.ooxml", "Unknown m:nary chr \'" << sChr << "\'" );
+             break;
+     }
++    // 글머리: 옆에 두는 한계는 _ ^이다. 첨자가 더 있으면 from과 to를 함께 쓸 수 없다
+     if( !subHide )
+-        ret += " from {" + sub + "}";
++        ret += ( bBeside ? u" rsub {"_ustr : sScripts.isEmpty() ? u" from {"_ustr : u" csub {"_ustr )
++            + sub + "}";
+     if( !supHide )
+-        ret += " to {" + sup + "}";
+-    ret += " {" + e + "}";
++        ret += ( bBeside ? u" rsup {"_ustr : sScripts.isEmpty() ? u" to {"_ustr : u" csup {"_ustr )
++            + sup + "}";
++    ret += sScripts + " {" + e + "}";
+     m_rStream.ensureClosingTag( M_TOKEN( nary ));
+     return aColorInEffect.apply( ret );
+ }
+@@ -1006,7 +1084,11 @@ OUString SmOoxmlImport::handleR()
+     if( o3tl::trim( sText ).empty())
+         sFontCommand.clear();
+     OUString sRet;
+-    if( m_bInFunctionName && !normal && !literal && scrString.isEmpty()
++    // 글머리: 두 낱말로 쓰는 이름은 그대로 두면 lim에 위 첨자를 단 것으로 해석된다
++    if( m_bInFunctionName && !normal && !literal
++        && ( sText.trim() == "lim sup" || sText.trim() == "lim inf" ))
++        sRet = sText.trim().replaceAll( " ", "" );
++    else if( m_bInFunctionName && !normal && !literal && scrString.isEmpty()
+         && lcl_IsUnknownFunctionName( sText, styString ))
+         sRet = "func " + sText.trim();
+     else if (scrString.isEmpty() && (normal || literal || isTagT))
+@@ -1065,7 +1147,17 @@ OUString SmOoxmlImport::handleSpre()
+     OUString sup = readOMathArgInElement( M_TOKEN( sup ));
+     OUString e = readOMathArgInElement( M_TOKEN( e ));
+     m_rStream.ensureClosingTag( M_TOKEN( sPre ));
+-    return "{" + e + "} lsub {" + sub + "} lsup {" + sup + "}";
++    // 글머리: 한쪽만 있는 첨자의 빈 쪽이 네모로 보이지 않게 뺀다
++    const auto isBlank = []( const OUString& rText ) -> bool {
++        return rText.isEmpty() || rText == "\" \"";
++    };
++    const bool bBothBlank = isBlank( sub ) && isBlank( sup );
++    OUString ret = lcl_GetScriptBase( e, m_bInFunctionName );
++    if( bBothBlank || !isBlank( sub ))
++        ret += " lsub {" + sub + "}";
++    if( bBothBlank || !isBlank( sup ))
++        ret += " lsup {" + sup + "}";
++    return ret;
+ }
+ 
+ OUString SmOoxmlImport::handleSsub()
+@@ -1074,7 +1166,7 @@ OUString SmOoxmlImport::handleSsub()
+     OUString e = readOMathArgInElement( M_TOKEN( e ));
+     OUString sub = readOMathArgInElement( M_TOKEN( sub ));
+     m_rStream.ensureClosingTag( M_TOKEN( sSub ));
+-    return "{" + e + "} rsub {" + sub + "}";
++    return lcl_GetScriptBase( e, m_bInFunctionName ) + " rsub {" + sub + "}";
+ }
+ 
+ OUString SmOoxmlImport::handleSsubsup()
+@@ -1084,7 +1176,7 @@ OUString SmOoxmlImport::handleSsubsup()
+     OUString sub = readOMathArgInElement( M_TOKEN( sub ));
+     OUString sup = readOMathArgInElement( M_TOKEN( sup ));
+     m_rStream.ensureClosingTag( M_TOKEN( sSubSup ));
+-    return "{" + e + "} rsub {" + sub + "} rsup {" + sup + "}";
++    return lcl_GetScriptBase( e, m_bInFunctionName ) + " rsub {" + sub + "} rsup {" + sup + "}";
+ }
+ 
+ OUString SmOoxmlImport::handleSsup()
+@@ -1095,7 +1187,7 @@ OUString SmOoxmlImport::handleSsup()
+     m_rStream.ensureClosingTag( M_TOKEN( sSup ));
+     if (sup == "'")
+         return "{" + e + "} {" + sup + "}";
+-    return "{" + e + "} ^ {" + sup + "}";
++    return lcl_GetScriptBase( e, m_bInFunctionName ) + " ^ {" + sup + "}";
+ }
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/starmath/source/ooxmlimport.hxx b/engine/starmath/source/ooxmlimport.hxx
+index fdaf592..27b3fe0 100644
+--- a/engine/starmath/source/ooxmlimport.hxx
++++ b/engine/starmath/source/ooxmlimport.hxx
+@@ -57,6 +57,8 @@ private:
+     OUString readCtrlPrStyle();
+     OUString readOMathArg( int stoptoken );
+     OUString readOMathArgInElement( int token );
++    /// 글머리: 앞이 빈칸에 붙은 첨자이면 그 첨자를 rScripts로 떼어 낸다
++    OUString readNaryBody( OUString& rScripts );
+     static OUString handleSetString(const OUString& setOUstring);
+ 
+     oox::formulaimport::XmlStream& m_rStream;
+diff --git a/engine/starmath/source/rtfexport.cxx b/engine/starmath/source/rtfexport.cxx
+index cba5f74..e2896cb 100644
+--- a/engine/starmath/source/rtfexport.cxx
++++ b/engine/starmath/source/rtfexport.cxx
+@@ -179,10 +179,13 @@ namespace
+ {
+ OString mathSymbolToString(const SmNode* node, rtl_TextEncoding nEncoding)
+ {
+-    assert(node->GetType() == SmNodeType::Math || node->GetType() == SmNodeType::MathIdent);
++    assert(node->GetType() == SmNodeType::Math || node->GetType() == SmNodeType::MathIdent
++           || node->GetType() == SmNodeType::Text);
+     auto txtnode = static_cast<const SmTextNode*>(node);
+     if (txtnode->GetText().isEmpty())
+         return {};
++    if (txtnode->GetText().getLength() == 2)
++        return msfilter::rtfutil::OutString(txtnode->GetText(), nEncoding);
+     assert(txtnode->GetText().getLength() == 1);
+     sal_Unicode chr = SmTextNode::ConvertSymbolToUnicode(txtnode->GetText()[0]);
+     OUString aValue(chr);
+@@ -190,6 +193,16 @@ OString mathSymbolToString(const SmNode* node, rtl_TextEncoding nEncoding)
+ }
+ }
+ 
++void SmRtfExport::WriteScript(std::string_view aKeyword, const SmNode* pScript, int nLevel)
++{
++    m_pBuffer->append("{").append(aKeyword).append(" ");
++    if (pScript)
++        HandleNode(pScript, nLevel + 1);
++    else
++        HandleBlank();
++    m_pBuffer->append("}");
++}
++
+ void SmRtfExport::HandleOperator(const SmOperNode* pNode, int nLevel)
+ {
+     SAL_INFO("starmath.rtf", "Operator: " << int(pNode->GetToken().eType));
+@@ -205,60 +218,81 @@ void SmRtfExport::HandleOperator(const SmOperNode* pNode, int nLevel)
+         case TPROD:
+         case TCOPROD:
+         case TSUM:
++        case THADD:
+         {
+             const SmSubSupNode* subsup
+                 = pNode->GetSubNode(0)->GetType() == SmNodeType::SubSup
+                       ? static_cast<const SmSubSupNode*>(pNode->GetSubNode(0))
+                       : nullptr;
+             const SmNode* operation = subsup ? subsup->GetBody() : pNode->GetSubNode(0);
++            const auto getScript = [subsup](SmSubSup eScript) -> const SmNode* {
++                return subsup ? subsup->GetSubSup(eScript) : nullptr;
++            };
++            // 글머리: 한계를 고르는 법은 SmOoxmlExport::HandleOperator()와 같다
++            const bool bBeside = !getScript(CSUB) && !getScript(CSUP)
++                                 && (getScript(RSUB) || getScript(RSUP));
++            const SmNode* pLower = getScript(bBeside ? RSUB : CSUB);
++            const SmNode* pUpper = getScript(bBeside ? RSUP : CSUP);
++            const SmNode* pLeftSub = getScript(LSUB);
++            const SmNode* pLeftSup = getScript(LSUP);
++            if (pLeftSub || pLeftSup)
++            {
++                m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MSPRE " ");
++                WriteScript(LO_STRING_SVTOOLS_RTF_MSUB, pLeftSub, nLevel);
++                WriteScript(LO_STRING_SVTOOLS_RTF_MSUP, pLeftSup, nLevel);
++                m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_ME " ");
++            }
+             m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MNARY " ");
+             m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MNARYPR " ");
+             m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MCHR " ");
+             m_pBuffer->append(mathSymbolToString(operation, m_nEncoding));
+             m_pBuffer->append("}"); // mchr
+-            if (!subsup || !subsup->GetSubSup(CSUB))
++            if (bBeside)
++                m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MLIMLOC " subSup}");
++            if (!pLower)
+                 m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MSUBHIDE " 1}");
+-            if (!subsup || !subsup->GetSubSup(CSUP))
++            if (!pUpper)
+                 m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MSUPHIDE " 1}");
+             m_pBuffer->append("}"); // mnaryPr
+-            if (!subsup || !subsup->GetSubSup(CSUB))
++            if (!pLower)
+                 m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MSUB " }");
+             else
+-            {
+-                m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MSUB " ");
+-                HandleNode(subsup->GetSubSup(CSUB), nLevel + 1);
+-                m_pBuffer->append("}"); // msub
+-            }
+-            if (!subsup || !subsup->GetSubSup(CSUP))
++                WriteScript(LO_STRING_SVTOOLS_RTF_MSUB, pLower, nLevel);
++            if (!pUpper)
+                 m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MSUP " }");
+             else
++                WriteScript(LO_STRING_SVTOOLS_RTF_MSUP, pUpper, nLevel);
++            m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_ME " ");
++            if (!bBeside && (getScript(RSUB) || getScript(RSUP)))
+             {
+-                m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MSUP " ");
+-                HandleNode(subsup->GetSubSup(CSUP), nLevel + 1);
+-                m_pBuffer->append("}"); // msup
++                m_pBuffer->append(!getScript(RSUP)   ? "{" LO_STRING_SVTOOLS_RTF_MSSUB " "
++                                  : !getScript(RSUB) ? "{" LO_STRING_SVTOOLS_RTF_MSSUP " "
++                                                     : "{" LO_STRING_SVTOOLS_RTF_MSSUBSUP " ");
++                WriteScript(LO_STRING_SVTOOLS_RTF_ME, nullptr, nLevel);
++                if (const SmNode* pSub = getScript(RSUB))
++                    WriteScript(LO_STRING_SVTOOLS_RTF_MSUB, pSub, nLevel);
++                if (const SmNode* pSup = getScript(RSUP))
++                    WriteScript(LO_STRING_SVTOOLS_RTF_MSUP, pSup, nLevel);
++                m_pBuffer->append("}"); // msSub, msSup or msSubSup
+             }
+-            m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_ME " ");
+             HandleNode(pNode->GetSubNode(1), nLevel + 1); // body
+             m_pBuffer->append("}"); // me
+             m_pBuffer->append("}"); // mnary
++            if (pLeftSub || pLeftSup)
++                m_pBuffer->append("}}"); // me, msPre
+             break;
+         }
+         case TLIM:
++        case TLIMSUP:
++        case TLIMINF:
++        case TNAHA:
+             m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MFUNC " ");
+             m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MFNAME " ");
+-            m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MLIMLOW " ");
+-            m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_ME " ");
+-            HandleNode(pNode->GetSymbol(), nLevel + 1);
+-            m_pBuffer->append("}"); // me
+-            m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MLIM " ");
+-            if (const SmSubSupNode* subsup
+-                = pNode->GetSubNode(0)->GetType() == SmNodeType::SubSup
+-                      ? static_cast<const SmSubSupNode*>(pNode->GetSubNode(0))
+-                      : nullptr)
+-                if (subsup->GetSubSup(CSUB))
+-                    HandleNode(subsup->GetSubSup(CSUB), nLevel + 1);
+-            m_pBuffer->append("}"); // mlim
+-            m_pBuffer->append("}"); // mlimLow
++            if (pNode->GetSubNode(0)->GetType() == SmNodeType::SubSup)
++                HandleSubSupScript(static_cast<const SmSubSupNode*>(pNode->GetSubNode(0)),
++                                   nLevel + 1);
++            else
++                HandleNode(pNode->GetSymbol(), nLevel + 1);
+             m_pBuffer->append("}"); // mfName
+             m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_ME " ");
+             HandleNode(pNode->GetSubNode(1), nLevel + 1); // body
+@@ -267,6 +301,7 @@ void SmRtfExport::HandleOperator(const SmOperNode* pNode, int nLevel)
+             break;
+         default:
+             SAL_INFO("starmath.rtf", "TODO: " << __func__ << " unhandled oper type");
++            HandleAllSubNodes(pNode, nLevel);
+             break;
+     }
+ }
+@@ -328,16 +363,12 @@ void SmRtfExport::HandleSubSupScriptInternal(const SmSubSupNode* pNode, int nLev
+         m_pBuffer->append("}"); // msup
+         m_pBuffer->append("}"); // msSup
+     }
+-    else if ((flags & (1 << LSUP | 1 << LSUB)) == (1 << LSUP | 1 << LSUB))
++    else if (flags & (1 << LSUP | 1 << LSUB))
+     {
+         // m:sPre
+         m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MSPRE " ");
+-        m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MSUB " ");
+-        HandleNode(pNode->GetSubSup(LSUB), nLevel + 1);
+-        m_pBuffer->append("}"); // msub
+-        m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MSUP " ");
+-        HandleNode(pNode->GetSubSup(LSUP), nLevel + 1);
+-        m_pBuffer->append("}"); // msup
++        WriteScript(LO_STRING_SVTOOLS_RTF_MSUB, pNode->GetSubSup(LSUB), nLevel);
++        WriteScript(LO_STRING_SVTOOLS_RTF_MSUP, pNode->GetSubSup(LSUP), nLevel);
+         m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_ME " ");
+         flags &= ~(1 << LSUP | 1 << LSUB);
+         if (flags == 0)
+diff --git a/engine/starmath/source/rtfexport.hxx b/engine/starmath/source/rtfexport.hxx
+index 72fe208..2871137 100644
+--- a/engine/starmath/source/rtfexport.hxx
++++ b/engine/starmath/source/rtfexport.hxx
+@@ -13,6 +13,8 @@
+ 
+ #include <rtl/strbuf.hxx>
+ 
++#include <string_view>
++
+ /**
+  Class implementing writing of formulas to RTF.
+  */
+@@ -34,6 +36,8 @@ private:
+     void HandleBrace(const SmBraceNode* pNode, int nLevel) override;
+     void HandleVerticalBrace(const SmVerticalBraceNode* pNode, int nLevel) override;
+     void HandleBlank() override;
++    /// 글머리: aKeyword 묶음에 첨자를 쓴다. 첨자가 없으면 빈칸 글자를 쓴다
++    void WriteScript(std::string_view aKeyword, const SmNode* pScript, int nLevel);
+ 
+     OStringBuffer* m_pBuffer;
+     rtl_TextEncoding m_nEncoding;
+diff --git a/engine/sw/qa/extras/rtfexport/data/hanjari-math-limits.rtf b/engine/sw/qa/extras/rtfexport/data/hanjari-math-limits.rtf
+new file mode 100644
+index 0000000..9561cb0
+--- /dev/null
++++ b/engine/sw/qa/extras/rtfexport/data/hanjari-math-limits.rtf
+@@ -0,0 +1,31 @@
++{\rtf1
++{\mmath
++{\*\moMath
++{\mnary
++{\mnaryPr
++{\mchr \u8747 ?}
++{\mlimLoc subSup}
++}
++{\msub {\mr a}}
++{\msup {\mr b}}
++{\me {\mr x}}
++}
++{\mnary
++{\mnaryPr
++{\mchr \u8721 ?}
++{\mlimLoc undOvr}
++{\msupHide 1}
++}
++{\msub {\mr c}}
++{\msup }
++{\me {\msSub {\me {\mr  }}{\msub {\mr a}}}{\mr x}}
++}
++{\mfunc
++{\mfName {\msSub {\me {\mr lim}}{\msub {\mr a}}}}
++{\me {\mr x}}
++}
++{\msPre {\msub {\mr a}}{\msup {\mr  }}{\me {\mr x}}}
++}
++}
++\par
++}
+diff --git a/engine/sw/qa/extras/rtfexport/rtfexport.cxx b/engine/sw/qa/extras/rtfexport/rtfexport.cxx
+index 39da951..41ce4c6 100644
+--- a/engine/sw/qa/extras/rtfexport/rtfexport.cxx
++++ b/engine/sw/qa/extras/rtfexport/rtfexport.cxx
+@@ -350,6 +350,22 @@ CPPUNIT_TEST_FIXTURE(Test, testMathNary)
+         u"lllint from {1} to {2} {x + 1} prod from {a} {b} sum to {2} {x}"_ustr, aActual);
+ }
+ 
++// 글머리: 옆에 단 한계가 RTF와 docx로 저장해도 남는다
++CPPUNIT_TEST_FIXTURE(Test, testMathLimitsBeside)
++{
++    auto verify = [this]() {
++        CPPUNIT_ASSERT_EQUAL(u"int rsub {a} rsup {b} {x} sum csub {c} rsub {a} {x} "
++                             "lim rsub {a} {x} {x} lsub {a}"_ustr,
++                             getFormula(getRun(getParagraph(1), 1)));
++    };
++    createSwDoc("hanjari-math-limits.rtf");
++    verify();
++    saveAndReload(TestFilter::RTF);
++    verify();
++    saveAndReload(TestFilter::DOCX);
++    verify();
++}
++
+ CPPUNIT_TEST_FIXTURE(Test, testMathLimupp)
+ {
+     auto verify = [this]() {
+diff --git a/engine/sw/source/writerfilter/rtftok/rtfcontrolwords.hxx b/engine/sw/source/writerfilter/rtftok/rtfcontrolwords.hxx
+index 97836dc..615ab68 100644
+--- a/engine/sw/source/writerfilter/rtftok/rtfcontrolwords.hxx
++++ b/engine/sw/source/writerfilter/rtftok/rtfcontrolwords.hxx
+@@ -124,6 +124,7 @@ enum class Destination
+     MSUP,
+     MSUBHIDE,
+     MSUPHIDE,
++    MLIMLOC,
+     MLIMUPP,
+     MLIMUPPPR,
+     MGROUPCHR,
+diff --git a/engine/sw/source/writerfilter/rtftok/rtfdispatchdestination.cxx b/engine/sw/source/writerfilter/rtftok/rtfdispatchdestination.cxx
+index 3003e54..8894d5f 100644
+--- a/engine/sw/source/writerfilter/rtftok/rtfdispatchdestination.cxx
++++ b/engine/sw/source/writerfilter/rtftok/rtfdispatchdestination.cxx
+@@ -572,6 +572,9 @@ RTFError RTFDocumentImpl::dispatchDestination(RTFKeyword nKeyword)
+             case RTFKeyword::MSUBHIDE:
+                 m_aStates.top().setDestination(Destination::MSUBHIDE);
+                 break;
++            case RTFKeyword::MLIMLOC:
++                m_aStates.top().setDestination(Destination::MLIMLOC);
++                break;
+             case RTFKeyword::MSUPHIDE:
+                 m_aStates.top().setDestination(Destination::MSUPHIDE);
+                 break;
+diff --git a/engine/sw/source/writerfilter/rtftok/rtfdocumentimpl.cxx b/engine/sw/source/writerfilter/rtftok/rtfdocumentimpl.cxx
+index 91da7d4..5de2707 100644
+--- a/engine/sw/source/writerfilter/rtftok/rtfdocumentimpl.cxx
++++ b/engine/sw/source/writerfilter/rtftok/rtfdocumentimpl.cxx
+@@ -1678,6 +1678,7 @@ void RTFDocumentImpl::text(OUString& rString)
+         case Destination::MENDCHR:
+         case Destination::MSUBHIDE:
+         case Destination::MSUPHIDE:
++        case Destination::MLIMLOC:
+         case Destination::MTYPE:
+         case Destination::MGROW:
+         case Destination::INDEXENTRY:
+@@ -3330,6 +3331,7 @@ RTFError RTFDocumentImpl::beforePopState(RTFParserState& rState)
+         case Destination::MENDCHR:
+         case Destination::MSUBHIDE:
+         case Destination::MSUPHIDE:
++        case Destination::MLIMLOC:
+         case Destination::MTYPE:
+         case Destination::MGROW:
+         {
+@@ -3366,6 +3368,9 @@ RTFError RTFDocumentImpl::beforePopState(RTFParserState& rState)
+                 case Destination::MSUPHIDE:
+                     nMathToken = M_TOKEN(supHide);
+                     break;
++                case Destination::MLIMLOC:
++                    nMathToken = M_TOKEN(limLoc);
++                    break;
+                 case Destination::MTYPE:
+                     nMathToken = M_TOKEN(type);
+                     break;
