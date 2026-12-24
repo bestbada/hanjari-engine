@@ -1,0 +1,40 @@
+diff --git a/engine/solenv/bin/native-code.py b/engine/solenv/bin/native-code.py
+index 1f0e20e..0676634 100755
+--- a/engine/solenv/bin/native-code.py
++++ b/engine/solenv/bin/native-code.py
+@@ -41,6 +41,15 @@ core_constructor_list = [
+     "com_sun_star_chart2_PowerScaling_get_implementation",
+     "com_sun_star_comp_chart_AreaChartType_get_implementation",
+     "com_sun_star_comp_chart_BarChartType_get_implementation",
++# 아래 여덟과 DataTable이 빠지면 문서를 열 때 새 차트와 차트의 데이터 표가 조용히 사라진다
++    "com_sun_star_comp_chart_BoxWhiskerChartType_get_implementation",
++    "com_sun_star_comp_chart_ClusteredColumnChartType_get_implementation",
++    "com_sun_star_comp_chart_FunnelChartType_get_implementation",
++    "com_sun_star_comp_chart_ParetoLineChartType_get_implementation",
++    "com_sun_star_comp_chart_RegionMapChartType_get_implementation",
++    "com_sun_star_comp_chart_SunburstChartType_get_implementation",
++    "com_sun_star_comp_chart_TreemapChartType_get_implementation",
++    "com_sun_star_comp_chart_WaterfallChartType_get_implementation",
+     "com_sun_star_comp_chart_BubbleChartType_get_implementation",
+     "com_sun_star_comp_chart_CorrelationCircleChartType_get_implementation",
+     "com_sun_star_comp_chart_CachedDataSequence_get_implementation",
+@@ -63,6 +72,7 @@ core_constructor_list = [
+     "com_sun_star_comp_chart2_ChartModel_get_implementation",
+     "com_sun_star_comp_chart2_ChartView_get_implementation",
+     "com_sun_star_comp_chart2_ConfigDefaultColorScheme_get_implementation",
++    "com_sun_star_comp_chart2_DataTable_get_implementation",
+     "com_sun_star_comp_chart2_Diagram_get_implementation",
+     "com_sun_star_comp_chart2_ErrorBar_get_implementation",
+     "com_sun_star_comp_chart2_ExponentialRegressionCurve_get_implementation",
+@@ -679,6 +689,11 @@ calc_constructor_list = [
+     ("ooo_vba_EventListener_get_implementation", "#if HAVE_FEATURE_SCRIPTING"),
+ # sc/util/scui.component
+     ("com_sun_star_sheet_CreateDialogFactoryService_get_implementation", "#if !ENABLE_FUZZERS"),
++# sc/source/solver/solver.component
++# 빠지면 해 찾기 창이 빈 엔진 목록의 첫 칸을 읽다가 앱이 죽는다. iOS는 coinmp를 빌드하지 않는다
++    ("com_sun_star_comp_Calc_CoinMPSolver_get_implementation", "#ifdef ANDROID"),
++    ("com_sun_star_comp_Calc_SLPSolver_get_implementation", "#ifdef ANDROID"),
++    ("com_sun_star_comp_Calc_SwarmSolver_get_implementation", "#ifdef ANDROID"),
+     ]
+ 
+ draw_factory_list = [
