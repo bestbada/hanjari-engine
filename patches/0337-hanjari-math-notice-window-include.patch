@@ -1,0 +1,12 @@
+diff --git a/engine/editeng/source/editeng/impmathedit.cxx b/engine/editeng/source/editeng/impmathedit.cxx
+index 891b7c4..52819da 100644
+--- a/engine/editeng/source/editeng/impmathedit.cxx
++++ b/engine/editeng/source/editeng/impmathedit.cxx
+@@ -27,6 +27,7 @@
+ #include <vcl/keycodes.hxx>
+ #include <vcl/svapp.hxx>
+ #include <vcl/weld.hxx>
++#include <vcl/window.hxx>
+ 
+ #include <cmath>
+ #include <memory>
