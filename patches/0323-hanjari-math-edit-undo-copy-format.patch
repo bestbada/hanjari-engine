@@ -1,0 +1,573 @@
+diff --git a/engine/editeng/source/editeng/editundo.cxx b/engine/editeng/source/editeng/editundo.cxx
+index acdb236..00fcdc7 100644
+--- a/engine/editeng/source/editeng/editundo.cxx
++++ b/engine/editeng/source/editeng/editundo.cxx
+@@ -78,6 +78,7 @@ bool EditUndoManager::Undo()
+     mpEditEngine->GetActiveView()->getImpl().SetEditSelection( aNewSel );
+     if (mpEditEngine->IsUpdateLayout())
+         mpEditEngine->FormatAndLayout( mpEditEngine->GetActiveView(), true );
++    mpEditEngine->GetActiveView()->getImpl().ResumeMathEdit();
+ 
+     return bDone;
+ }
+@@ -114,6 +115,7 @@ bool EditUndoManager::Redo()
+     mpEditEngine->GetActiveView()->getImpl().SetEditSelection( aNewSel );
+     if (mpEditEngine->IsUpdateLayout())
+         mpEditEngine->FormatAndLayout( mpEditEngine->GetActiveView() );
++    mpEditEngine->GetActiveView()->getImpl().ResumeMathEdit();
+ 
+     return bDone;
+ }
+@@ -344,6 +346,42 @@ bool EditUndoInsertChars::Merge( SfxUndoAction* pNextAction )
+     return false;
+ }
+ 
++EditUndoMathField::EditUndoMathField(EditEngine* pEE, const EPaM& rField, editeng::MathField aOld,
++                                     editeng::MathField aNew, const basegfx::B2DPoint& rOldCaret,
++                                     const basegfx::B2DPoint& rNewCaret, bool bContinues)
++    : EditUndo(EDITUNDO_INSERT, pEE)
++    , maField(rField)
++    , maOld(std::move(aOld))
++    , maNew(std::move(aNew))
++    , maOldCaret(rOldCaret)
++    , maNewCaret(rNewCaret)
++    , mbContinues(bContinues)
++{
++}
++
++void EditUndoMathField::Replace(const editeng::MathField& rField, const basegfx::B2DPoint& rCaret)
++{
++    ImpEditView& rView = GetEditEngine()->GetActiveView()->getImpl();
++    const EditPaM aPaM(GetEditEngine()->CreateEditPaM(maField));
++    rView.getImpEditEngine().ReplaceField(aPaM, SvxFieldItem(rField, EE_FEATURE_FIELD));
++    rView.SetMathResume(aPaM, rCaret);
++}
++
++void EditUndoMathField::Undo() { Replace(maOld, maOldCaret); }
++
++void EditUndoMathField::Redo() { Replace(maNew, maNewCaret); }
++
++bool EditUndoMathField::Merge(SfxUndoAction* pNextAction)
++{
++    auto pNext = dynamic_cast<EditUndoMathField*>(pNextAction);
++    if (!pNext || !pNext->mbContinues || !(maField == pNext->maField)
++        || !maNew.operator==(pNext->maOld))
++        return false;
++    maNew = pNext->maNew;
++    maNewCaret = pNext->maNewCaret;
++    return true;
++}
++
+ EditUndoRemoveChars::EditUndoRemoveChars(
+     EditEngine* pEE, const EPaM& rEPaM, OUString aStr) :
+     EditUndo(EDITUNDO_REMOVECHARS, pEE),
+diff --git a/engine/editeng/source/editeng/editundo.hxx b/engine/editeng/source/editeng/editundo.hxx
+index 84c2ac7..08e53e5 100644
+--- a/engine/editeng/source/editeng/editundo.hxx
++++ b/engine/editeng/source/editeng/editundo.hxx
+@@ -23,6 +23,7 @@
+ #include <editeng/editund2.hxx>
+ #include <editeng/EPaM.hxx>
+ #include <editeng/ESelection.hxx>
++#include <editeng/MathField.hxx>
+ #include <editeng/editobj.hxx>
+ #include <vector>
+ #include <memory>
+@@ -111,6 +112,32 @@ public:
+ };
+ 
+ 
++/// 글머리: 글줄 안의 수식 필드 하나를 고친 것
++class EditUndoMathField : public EditUndo
++{
++private:
++    EPaM maField;
++    editeng::MathField maOld;
++    editeng::MathField maNew;
++    basegfx::B2DPoint maOldCaret;
++    basegfx::B2DPoint maNewCaret;
++    bool mbContinues;
++
++    void Replace(const editeng::MathField& rField, const basegfx::B2DPoint& rCaret);
++
++public:
++    /// bContinues면 바로 앞의 고침과 한 번에 되돌린다
++    EditUndoMathField(EditEngine* pEE, const EPaM& rField, editeng::MathField aOld,
++                      editeng::MathField aNew, const basegfx::B2DPoint& rOldCaret,
++                      const basegfx::B2DPoint& rNewCaret, bool bContinues);
++
++    virtual void Undo() override;
++    virtual void Redo() override;
++
++    virtual bool Merge(SfxUndoAction* pNextAction) override;
++};
++
++
+ // EditUndoRemoveChars
+ 
+ class EditUndoRemoveChars : public EditUndo
+diff --git a/engine/editeng/source/editeng/editview.cxx b/engine/editeng/source/editeng/editview.cxx
+index 70a115f..6e8d271 100644
+--- a/engine/editeng/source/editeng/editview.cxx
++++ b/engine/editeng/source/editeng/editview.cxx
+@@ -341,7 +341,7 @@ ESelection EditView::GetSelection() const
+ 
+ bool EditView::HasSelection() const
+ {
+-    return getImpl().HasSelection();
++    return getImpl().HasSelection() || getImpl().HasMathSelection();
+ }
+ 
+ bool EditView::IsSelectionFullPara() const
+@@ -551,6 +551,8 @@ vcl::Cursor* EditView::GetCursor() const
+ 
+ void EditView::InsertText( const OUString& rStr, bool bSelect, bool bLOKShowSelect )
+ {
++    if (getImpl().MathInsertText(rStr))
++        return;
+ 
+     EditEngine& rEditEngine = getEditEngine();
+ 
+@@ -689,7 +691,8 @@ void EditView::SetAttribs( const SfxItemSet& rSet )
+     DBG_ASSERT(!getImpl().maEditSelection.IsInvalid(), "Blind Selection in...");
+ 
+     getImpl().DrawSelectionXOR();
+-    getEditEngine().SetAttribs( getImpl().GetEditSelection(), rSet, SetAttribsMode::WholeWord );
++    getEditEngine().SetAttribs( getImpl().BeginMathFormat(), rSet, SetAttribsMode::WholeWord );
++    getImpl().EndMathFormat();
+     if (getEditEngine().IsUpdateLayout())
+         getEditEngine().FormatAndLayout( this );
+ }
+@@ -699,7 +702,7 @@ void EditView::RemoveAttribsKeepLanguages( bool bRemoveParaAttribs )
+ 
+     getImpl().DrawSelectionXOR();
+     getEditEngine().UndoActionStart( EDITUNDO_RESETATTRIBS );
+-    EditSelection aSelection( getImpl().GetEditSelection() );
++    EditSelection aSelection( getImpl().BeginMathFormat() );
+ 
+     for (sal_uInt16 nWID = EE_ITEMS_START; nWID <= EE_ITEMS_END; ++nWID)
+     {
+@@ -709,6 +712,7 @@ void EditView::RemoveAttribsKeepLanguages( bool bRemoveParaAttribs )
+         if (!bIsLang)
+             getEditEngine().RemoveCharAttribs( aSelection, bRemoveParaAttribs, nWID );
+     }
++    getImpl().EndMathFormat();
+ 
+     getEditEngine().UndoActionEnd();
+     if (getEditEngine().IsUpdateLayout())
+@@ -725,7 +729,8 @@ void EditView::RemoveAttribs( EERemoveParaAttribsMode eMode, sal_uInt16 nWhich )
+ {
+     getImpl().DrawSelectionXOR();
+     getEditEngine().UndoActionStart( EDITUNDO_RESETATTRIBS );
+-    getEditEngine().RemoveCharAttribs( getImpl().GetEditSelection(), eMode, nWhich  );
++    getEditEngine().RemoveCharAttribs( getImpl().BeginMathFormat(), eMode, nWhich  );
++    getImpl().EndMathFormat();
+     getEditEngine().UndoActionEnd();
+     if (getEditEngine().IsUpdateLayout())
+         getEditEngine().FormatAndLayout( this );
+@@ -835,6 +840,9 @@ void EditView::SetSelectionMode( EESelectionMode eMode )
+ 
+ OUString EditView::GetSelected() const
+ {
++    // 글머리: 수식의 일부만 글로 적을 수 없어 전체를 준다. 복사할 것이 있는지 볼 때 쓰인다
++    if (getImpl().HasMathSelection())
++        return getImpl().GetMathText();
+     return getImpEditEngine().GetSelected( getImpl().GetEditSelection() );
+ }
+ 
+diff --git a/engine/editeng/source/editeng/impedit.cxx b/engine/editeng/source/editeng/impedit.cxx
+index 5ba7bc8..dee5ab8 100644
+--- a/engine/editeng/source/editeng/impedit.cxx
++++ b/engine/editeng/source/editeng/impedit.cxx
+@@ -38,6 +38,7 @@
+ #include <vcl/transfer.hxx>
+ #include <vcl/svapp.hxx>
+ #include <vcl/weldutils.hxx>
++#include <vcl/keycodes.hxx>
+ #include <vcl/window.hxx>
+ #include <sot/exchange.hxx>
+ #include <sot/formats.hxx>
+@@ -2025,6 +2026,12 @@ OUString ImpEditView::SpellIgnoreWord()
+ 
+ void ImpEditView::DeleteSelected()
+ {
++    if (HasMathSelection())
++    {
++        MathKeyInput(KeyEvent(0, vcl::KeyCode(KEY_DELETE)));
++        return;
++    }
++
+     DrawSelectionXOR();
+ 
+     getImpEditEngine().UndoActionStart( EDITUNDO_DELETE );
+@@ -2133,6 +2140,9 @@ bool ImpEditView::IsBulletArea( const Point& rPos, sal_Int32* pPara )
+ 
+ void ImpEditView::CutCopy(uno::Reference<datatransfer::clipboard::XClipboard> const & rxClipboard, bool bCut )
+ {
++    if (MathClipboard(bCut ? KeyFuncType::CUT : KeyFuncType::COPY))
++        return;
++
+     if ( !(rxClipboard.is() && HasSelection()) )
+         return;
+ 
+@@ -2166,6 +2176,9 @@ void ImpEditView::CutCopy(uno::Reference<datatransfer::clipboard::XClipboard> co
+ 
+ void ImpEditView::Paste(uno::Reference<datatransfer::clipboard::XClipboard> const & rxClipboard, bool bUseSpecial, SotClipboardFormatId format)
+ {
++    if (MathClipboard(KeyFuncType::PASTE))
++        return;
++
+     if ( !rxClipboard.is() )
+         return;
+ 
+diff --git a/engine/editeng/source/editeng/impedit.hxx b/engine/editeng/source/editeng/impedit.hxx
+index b4a0caa..0317734 100644
+--- a/engine/editeng/source/editeng/impedit.hxx
++++ b/engine/editeng/source/editeng/impedit.hxx
+@@ -40,6 +40,7 @@
+ #include <tools/fract.hxx>
+ #include <vcl/idle.hxx>
+ #include <vcl/commandevent.hxx>
++#include <vcl/keycod.hxx>
+ #include <vcl/ptrstyle.hxx>
+ 
+ #include <vcl/dndhelp.hxx>
+@@ -348,6 +349,10 @@ private:
+     std::unique_ptr<editeng::MathField> mpMathField; ///< 글에 마지막으로 넣은 것. 고치는 동안에만 있다
+     OUString maMathInput;
+     bool mbMathDrag = false;
++    bool mbMathEmpty = false; ///< 다 지워서 남은 것이 없다. 필드에는 마지막 글자가 있다
++    bool mbMathTyping = false; ///< 바로 앞의 일이 글자 넣기다
++    basegfx::B2DPoint maMathCaret; ///< 마지막으로 보인 커서의 가운데
++    std::optional<basegfx::B2DPoint> moMathResume; ///< 되돌린 수식에서 커서를 둘 곳
+ 
+     /// 고치고 있는 수식 필드의 자리. 커서나 필드가 바뀌어 그 수식이 아니면 비어 있다
+     EditPaM GetMathPaM() const;
+@@ -358,7 +363,11 @@ private:
+     /// 고칠 수 없는 수식이면 아무것도 바꾸지 않고 false
+     bool StartMathEdit(const EditPaM& rField);
+     /// 고친 것을 필드에 넣고 커서를 보인다
+-    void ShowMathEdit();
++    void ShowMathEdit(bool bTyped = false);
++    /// 글자 속성이나 글자색이 바뀐 뒤에 수식 편집기를 다시 맞춘다
++    void RestartMathEdit();
++    /// 수식 편집기가 글 대신 처리했으면 true
++    bool MathClipboard(KeyFuncType eFunction);
+     /// 고치던 수식이 이제 그 자리에 없으면 끝낸다
+     void CheckMathEdit();
+     void CloseMathModel();
+@@ -442,6 +451,19 @@ public:
+     bool IsMathEdit() const { return bool(mpMathField); }
+     /// 글머리: 수식 고치기를 끝낸다. 비워진 수식은 지우고 false
+     bool EndMathEdit();
++    // 글머리: 수식 고치기를 밖에서 다루는 것들
++    /// 수식 안에서 고른 것이 있는지
++    bool HasMathSelection() const;
++    OUString GetMathText() const { return mpMathField ? mpMathField->GetText() : OUString(); }
++    /// 글이 아니라 고치고 있는 수식에 넣었으면 true
++    bool MathInsertText(const OUString& rText);
++    /// 서식을 줄 범위. 수식 안에는 부분 서식이 없어 수식 전체다. 서식을 준 뒤에 EndMathFormat()을 부른다
++    EditSelection BeginMathFormat();
++    void EndMathFormat() { RestartMathEdit(); }
++    /// 실행 취소가 rField의 내용을 바꾼 뒤에. rCaret은 그때의 커서
++    void SetMathResume(const EditPaM& rField, const basegfx::B2DPoint& rCaret);
++    /// 실행 취소가 다 끝나고 글을 다시 배치한 뒤에
++    void ResumeMathEdit();
+ 
+     bool            PostKeyEvent( const KeyEvent& rKeyEvent, vcl::Window const * pFrameWin );
+     // Puts a selection that the text left behind back into the text, before a key reads it.
+diff --git a/engine/editeng/source/editeng/impmathedit.cxx b/engine/editeng/source/editeng/impmathedit.cxx
+index 7db8f07..b13fb03 100644
+--- a/engine/editeng/source/editeng/impmathedit.cxx
++++ b/engine/editeng/source/editeng/impmathedit.cxx
+@@ -11,6 +11,7 @@
+ // 고치는 동안 글의 커서는 수식 필드 바로 뒤에 있고, 수식 안의 자리는 수식 편집기가 안다.
+ 
+ #include "impedit.hxx"
++#include "editundo.hxx"
+ 
+ #include <com/sun/star/frame/XLoadable.hpp>
+ #include <com/sun/star/util/XCloseable.hpp>
+@@ -28,9 +29,6 @@
+ using namespace ::com::sun::star;
+ using namespace ::cpo;
+ 
+-// 실행 취소와 복사가 붙기 전에는 수식에 들어가지 않는다
+-static constexpr bool bMathEditInText = false;
+-
+ namespace
+ {
+ /// rPaM에서 시작하는 수식 필드
+@@ -130,7 +128,7 @@ EditPaM ImpEditView::FindMath(const Point& rDocPos) const
+ 
+ bool ImpEditView::StartMathEdit(const EditPaM& rField)
+ {
+-    if (!bMathEditInText || IsReadOnly() || !getImpEditEngine().IsUpdateLayout())
++    if (IsReadOnly())
+         return false;
+     getEditEngine().CheckIdleFormatter();
+     const editeng::MathField* pField = lcl_getMathField(rField);
+@@ -165,6 +163,9 @@ bool ImpEditView::StartMathEdit(const EditPaM& rField)
+     mnCursorBidiLevel = CURSOR_BIDILEVEL_DONTKNOW;
+     maExtraCursorFlags = CursorFlags();
+     mbClickedInSelection = false;
++    mbMathEmpty = false;
++    mbMathTyping = false;
++    maMathCaret = mpMathEditor->getEditState().maCaret.getCenter();
+     maMathInput.clear();
+     EditPaM aBehind(rField);
+     aBehind.SetIndex(aBehind.GetIndex() + 1);
+@@ -172,7 +173,7 @@ bool ImpEditView::StartMathEdit(const EditPaM& rField)
+     return true;
+ }
+ 
+-void ImpEditView::ShowMathEdit()
++void ImpEditView::ShowMathEdit(bool bTyped)
+ {
+     const EditPaM aPaM(GetMathPaM());
+     if (!aPaM)
+@@ -189,22 +190,126 @@ void ImpEditView::ShowMathEdit()
+                                       aState.mpLayout);
+         if (!mpMathField->operator==(aNew))
+         {
++            // 빈 수식은 담을 수 없어, 비운 것은 다음에 넣는 것과 한 번에 되돌린다
++            if (getImpEditEngine().IsUndoEnabled() && !getImpEditEngine().IsInUndo())
++                getImpEditEngine().InsertUndo(
++                    std::make_unique<EditUndoMathField>(
++                        &getEditEngine(), getImpEditEngine().CreateEPaM(aPaM),
++                        lcl_withoutLive(*mpMathField), lcl_withoutLive(aNew), maMathCaret,
++                        aState.maCaret.getCenter(), mbMathEmpty || (bTyped && mbMathTyping)),
++                    /*bTryMerge=*/true);
+             mpMathField = std::make_unique<editeng::MathField>(aNew);
+             getImpEditEngine().ReplaceField(aPaM, SvxFieldItem(aNew, EE_FEATURE_FIELD));
+             getImpEditEngine().FormatAndLayout(mpEditView);
+         }
+     }
++    mbMathEmpty = aState.mbEmpty;
++    mbMathTyping = bTyped;
++    maMathCaret = aState.maCaret.getCenter();
+     DrawSelectionXOR();
+     ShowCursor(DoAutoScroll(), true);
+ }
+ 
++void ImpEditView::RestartMathEdit()
++{
++    const EditPaM aPaM(GetMathPaM());
++    // 빈 수식을 다시 열면 지운 글자가 돌아온다
++    if (!aPaM || mbMathEmpty)
++        return;
++    const basegfx::B2DPoint aCaret(maMathCaret);
++    if (!StartMathEdit(aPaM))
++    {
++        EndMathEdit();
++        return;
++    }
++    mpMathEditor->moveTo(aCaret, false);
++    maMathCaret = mpMathEditor->getEditState().maCaret.getCenter();
++    // 골랐던 것이 풀렸다. 커서는 글을 다시 배치할 때 보인다
++    DrawSelectionXOR();
++}
++
++bool ImpEditView::HasMathSelection() const
++{
++    return mpMathField && !mpMathEditor->getEditState().maSelection.isEmpty();
++}
++
++bool ImpEditView::MathInsertText(const OUString& rText)
++{
++    CheckMathEdit();
++    if (!mpMathField)
++        return false;
++    mpMathEditor->insertText(rText);
++    ShowMathEdit();
++    return true;
++}
++
++bool ImpEditView::MathClipboard(KeyFuncType eFunction)
++{
++    CheckMathEdit();
++    if (!mpMathField)
++        return false;
++    mpMathEditor->keyInput(KeyEvent(0, vcl::KeyCode(eFunction)), GetWindow());
++    if (eFunction != KeyFuncType::COPY)
++        ShowMathEdit();
++    return true;
++}
++
++EditSelection ImpEditView::BeginMathFormat()
++{
++    CheckMathEdit();
++    if (mbMathEmpty)
++        EndMathEdit();
++    if (!mpMathField)
++        return maEditSelection;
++    const EditPaM aPaM(GetMathPaM());
++    // 서식의 실행 취소가 필드를 그대로 담아 두므로, 고치는 동안의 모양이 들어가면 안 된다
++    if (mpMathField->HasLiveLayout())
++    {
++        mpMathField = std::make_unique<editeng::MathField>(lcl_withoutLive(*mpMathField));
++        getImpEditEngine().ReplaceField(aPaM, SvxFieldItem(*mpMathField, EE_FEATURE_FIELD));
++    }
++    return EditSelection(aPaM, maEditSelection.Max());
++}
++
++void ImpEditView::SetMathResume(const EditPaM& rField, const basegfx::B2DPoint& rCaret)
++{
++    EditPaM aBehind(rField);
++    aBehind.SetIndex(aBehind.GetIndex() + 1);
++    SetEditSelection(EditSelection(aBehind));
++    moMathResume = rCaret;
++}
++
++void ImpEditView::ResumeMathEdit()
++{
++    if (!moMathResume)
++    {
++        CheckMathEdit();
++        RestartMathEdit();
++        return;
++    }
++    const basegfx::B2DPoint aCaret(*moMathResume);
++    moMathResume.reset();
++    // 고치던 필드는 되돌리면서 바뀌었다
++    mpMathField.reset();
++    mbMathEmpty = false;
++    EditPaM aField(maEditSelection.Max());
++    if (maEditSelection.HasRange() || aField.GetIndex() < 1)
++        return;
++    aField.SetIndex(aField.GetIndex() - 1);
++    if (!StartMathEdit(aField))
++        return;
++    mpMathEditor->moveTo(aCaret, false);
++    ShowMathEdit();
++}
++
+ bool ImpEditView::EndMathEdit()
+ {
+     if (!mpMathField)
+         return false;
+     const EditPaM aPaM(GetMathPaM());
+     const std::unique_ptr<editeng::MathField> pOld = std::move(mpMathField);
+-    const bool bEmpty = mpMathEditor->getEditState().mbEmpty;
++    const bool bEmpty = mbMathEmpty;
++    mbMathEmpty = false;
+     mbMathDrag = false;
+     maMathInput.clear();
+ 
+@@ -272,6 +377,7 @@ bool ImpEditView::MathKeyInput(const KeyEvent& rKeyEvent)
+         // 앞에서 오른쪽, 뒤에서 왼쪽 화살표와 백스페이스로 들어간다
+         EditPaM aField(maEditSelection.Max());
+         if (rKey.GetModifier() || HasSelection() || !aField.GetNode()
++            || !getImpEditEngine().IsUpdateLayout()
+             || (nCode != KEY_LEFT && nCode != KEY_RIGHT && nCode != KEY_BACKSPACE)
+             || (nCode != KEY_BACKSPACE
+                 && getEditEngine().IsRightToLeft(
+@@ -288,9 +394,12 @@ bool ImpEditView::MathKeyInput(const KeyEvent& rKeyEvent)
+         const double fX
+             = nCode == KEY_RIGHT ? 0 : mpMathEditor->getEditState().mpLayout->mfWidth;
+         mpMathEditor->moveTo(basegfx::B2DPoint(fX, 0), false);
+-        if (nCode == KEY_BACKSPACE)
+-            mpMathEditor->keyInput(rKeyEvent);
+         ShowMathEdit();
++        if (nCode == KEY_BACKSPACE)
++        {
++            mpMathEditor->keyInput(rKeyEvent, GetWindow());
++            ShowMathEdit();
++        }
+         return true;
+     }
+ 
+@@ -305,9 +414,9 @@ bool ImpEditView::MathKeyInput(const KeyEvent& rKeyEvent)
+         default:
+             break;
+     }
+-    if (mpMathEditor->keyInput(rKeyEvent))
++    if (mpMathEditor->keyInput(rKeyEvent, GetWindow()))
+     {
+-        ShowMathEdit();
++        ShowMathEdit(/*bTyped=*/rKeyEvent.GetCharCode() > ' ' && nCode != KEY_DELETE);
+         return true;
+     }
+     if (nCode == KEY_ESCAPE)
+@@ -398,7 +507,7 @@ bool ImpEditView::MathCommand(const CommandEvent& rCEvt)
+         case CommandEventId::EndExtTextInput:
+             mpMathEditor->insertText(maMathInput);
+             maMathInput.clear();
+-            ShowMathEdit();
++            ShowMathEdit(/*bTyped=*/true);
+             return true;
+         default:
+             return false;
+diff --git a/engine/include/editeng/MathField.hxx b/engine/include/editeng/MathField.hxx
+index c9bf5df..2d2db92 100644
+--- a/engine/include/editeng/MathField.hxx
++++ b/engine/include/editeng/MathField.hxx
+@@ -25,6 +25,7 @@
+ #include <vector>
+ 
+ class KeyEvent;
++namespace vcl { class Window; }
+ 
+ namespace editeng
+ {
+@@ -73,8 +74,9 @@ public:
+     virtual bool startEdit(const MathField& rField, Color aTextColor) = 0;
+     /// 누른 자리에서 가장 가까운 곳으로 커서를 옮긴다. bExtend면 고른 범위를 넓힌다
+     virtual void moveTo(const basegfx::B2DPoint& rPos, bool bExtend) = 0;
+-    /// 수식이 쓰지 않는 키이거나, 화살표로 더 갈 곳이 없으면 false
+-    virtual bool keyInput(const KeyEvent& rKEvt) = 0;
++    /** 수식이 쓰지 않는 키이거나, 화살표로 더 갈 곳이 없으면 false.
++        복사와 붙이기는 pWindow의 클립보드를 쓴다 */
++    virtual bool keyInput(const KeyEvent& rKEvt, vcl::Window* pWindow) = 0;
+     virtual void insertText(const OUString& rText) = 0;
+     /// StarMath 명령을 넣고 첫 빈칸을 고른다
+     virtual void insertCommand(const OUString& rCommand) = 0;
+diff --git a/engine/starmath/inc/unomodel.hxx b/engine/starmath/inc/unomodel.hxx
+index 5f58bb9..7476814 100644
+--- a/engine/starmath/inc/unomodel.hxx
++++ b/engine/starmath/inc/unomodel.hxx
+@@ -103,7 +103,7 @@ public:
+     virtual bool layoutMath(const OUString& rXml, editeng::MathLayout& rLayout) override;
+     virtual bool startEdit(const editeng::MathField& rField, Color aTextColor) override;
+     virtual void moveTo(const basegfx::B2DPoint& rPos, bool bExtend) override;
+-    virtual bool keyInput(const KeyEvent& rKEvt) override;
++    virtual bool keyInput(const KeyEvent& rKEvt, vcl::Window* pWindow) override;
+     virtual void insertText(const OUString& rText) override;
+     virtual void insertCommand(const OUString& rCommand) override;
+     virtual editeng::MathEditState getEditState() override;
+diff --git a/engine/starmath/qa/cppunit/test_mathfield.cxx b/engine/starmath/qa/cppunit/test_mathfield.cxx
+index 531c345..1327dc3 100644
+--- a/engine/starmath/qa/cppunit/test_mathfield.cxx
++++ b/engine/starmath/qa/cppunit/test_mathfield.cxx
+@@ -75,7 +75,7 @@ public:
+ 
+     bool press(sal_uInt16 nCode, sal_Unicode c = 0)
+     {
+-        return getEditor().keyInput(KeyEvent(c, vcl::KeyCode(nCode)));
++        return getEditor().keyInput(KeyEvent(c, vcl::KeyCode(nCode)), nullptr);
+     }
+ 
+     void testEditInFraction()
+diff --git a/engine/starmath/source/unomodel.cxx b/engine/starmath/source/unomodel.cxx
+index 0119e93..00a68f0 100644
+--- a/engine/starmath/source/unomodel.cxx
++++ b/engine/starmath/source/unomodel.cxx
+@@ -1439,7 +1439,7 @@ void SmModel::moveTo(const basegfx::B2DPoint& rPos, bool bExtend)
+         rCursor.SelectPlace(pNode);
+ }
+ 
+-bool SmModel::keyInput(const KeyEvent& rKEvt)
++bool SmModel::keyInput(const KeyEvent& rKEvt, vcl::Window* pWindow)
+ {
+     SolarMutexGuard aGuard;
+     if (!m_oMathEdit)
+@@ -1464,8 +1464,7 @@ bool SmModel::keyInput(const KeyEvent& rKEvt)
+         return true;
+     const bool bHadSelection = rCursor.HasSelection();
+     const MathDevice aDevice;
+-    // shortcut: 복사와 붙이기가 창의 클립보드를 모른다. 필드 편집에 복사를 붙일 때 창을 받는다
+-    if (!SmInputKey(rKEvt, rCursor, aDevice.m_rDev, nullptr))
++    if (!SmInputKey(rKEvt, rCursor, aDevice.m_rDev, pWindow))
+         return false;
+     return !bArrow || bHadSelection || !(rCursor.GetPosition() == aBefore);
+ }

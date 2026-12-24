@@ -1,0 +1,730 @@
+diff --git a/engine/include/oox/mathml/imexport.hxx b/engine/include/oox/mathml/imexport.hxx
+index ebd3739..cb09cef 100644
+--- a/engine/include/oox/mathml/imexport.hxx
++++ b/engine/include/oox/mathml/imexport.hxx
+@@ -44,13 +44,21 @@ OOX_DLLPUBLIC bool isSameMath(const OUString& rOriginal, const OUString& rNew);
+     문단의 정렬처럼 StarMath가 모르는 겉은 그대로 남는다. 바꿀 수 없으면 비어 있다 */
+ OOX_DLLPUBLIC OUString replaceMathContent(const OUString& rOriginal, const OUString& rFormula);
+ 
++/// 글머리: 저장할 때 글자색을 어디에 쓸지. Missing은 제 색이 없는 글에만, Replace는 모두
++enum class MathTextColor
++{
++    Keep,
++    Missing,
++    Replace
++};
++
+ /** 글머리: 글줄 안 수식의 원본 XML을 다시 읽어, 아는 요소만으로 저장할 XML을 만든다. 잘못되었으면 비어 있다.
+ 
+     @param nHeight 새 글자 크기(1/100pt). 0이면 원본 그대로
+-    @param bNewColor 원래의 글자색을 뺀다. 새 글자색은 돌려준 조각과 조각 사이마다 쓴다
+-    @param bEdited StarMath가 새로 쓴 수식이다. 제 색이 없는 글에만 글자색 자리를 두고, 글꼴 이름을 적는다 */
+-std::vector<OUString> rewriteMathXml(const OUString& rXml, sal_Int32 nHeight, bool bNewColor,
+-                                     bool bEdited);
++    @param eTextColor Keep이 아니면 새 글자색은 돌려준 조각과 조각 사이마다 쓴다
++    @param bEdited StarMath가 새로 쓴 수식이라 글꼴 이름을 적는다 */
++std::vector<OUString> rewriteMathXml(const OUString& rXml, sal_Int32 nHeight,
++                                     MathTextColor eTextColor, bool bEdited);
+ 
+ /** 글머리: 고칠 수식에서 글자색을 떼어, 저장할 때 테마 색까지 지금의 글자색으로 쓰게 한다. 글자색은 0199가
+     읽은 것과 같이 첫 a:rPr의 색이고, 다른 색은 남긴다. StarMath가 못 담는 색(테마 색, 그러데이션)이 남으면
+diff --git a/engine/oox/source/export/drawingml.cxx b/engine/oox/source/export/drawingml.cxx
+index acfd942..a43ebf8 100644
+--- a/engine/oox/source/export/drawingml.cxx
++++ b/engine/oox/source/export/drawingml.cxx
+@@ -4505,10 +4505,15 @@ bool DrawingML::WriteMathField(const Reference<XTextRange>& rRun)
+     if (GetProperty(xRunProps, u"CharColor"_ustr))
+         mAny >>= aColor;
+     // 크기와 색을 바꾸지 않았으면 원본의 테마 색과 조각마다의 색이 그대로 남는다. 고친 수식에는 크기가 없고
+-    // 글자색과 같은 색도 떼어 두었으므로 여기서 채운다
++    // 글자색과 같은 색도 떼어 두었으므로 여기서 채운다. 제 색을 가진 글을 언제 지키는지는 화면과 같다
++    formulaimport::MathTextColor eTextColor = formulaimport::MathTextColor::Keep;
++    if (!aMath.UsesOwnColors(aColor))
++        eTextColor = formulaimport::MathTextColor::Replace;
++    else if (aMath.IsEdited() || aMath.IsColorChanged(aColor))
++        eTextColor = formulaimport::MathTextColor::Missing;
+     const std::vector<OUString> aPieces = formulaimport::rewriteMathXml(
+         aMath.GetXml(), aMath.IsHeightChanged(fHeight) ? std::lround(fHeight * 100) : 0,
+-        aMath.IsColorChanged(aColor), aMath.IsEdited());
++        eTextColor, aMath.IsEdited());
+     if (aPieces.empty())
+         return false;
+ 
+diff --git a/engine/oox/source/mathml/imexport.cxx b/engine/oox/source/mathml/imexport.cxx
+index dc60f88..835845b 100644
+--- a/engine/oox/source/mathml/imexport.cxx
++++ b/engine/oox/source/mathml/imexport.cxx
+@@ -27,6 +27,7 @@
+ #include <rtl/character.hxx>
+ #include <rtl/ustrbuf.hxx>
+ 
++#include <algorithm>
+ #include <map>
+ #include <memory>
+ #include <optional>
+@@ -421,7 +422,7 @@ bool lcl_isMathFill(sal_Int32 nElement)
+ class MathXmlHandler : public cppu::WeakImplHelper<xml::sax::XFastDocumentHandler>
+ {
+     const sal_Int32 m_nNewHeight;
+-    const bool m_bNewColor;
++    const MathTextColor m_eTextColor;
+     const bool m_bEdited;
+     std::vector<sal_Int32> m_aOpen;
+     size_t m_nSkipDepth = 0; ///< 이 깊이부터는 저장할 XML에 옮기지 않는다
+@@ -432,14 +433,14 @@ class MathXmlHandler : public cppu::WeakImplHelper<xml::sax::XFastDocumentHandle
+ 
+     void placeColor()
+     {
+-        if (m_bNewColor || m_bEdited)
++        if (m_eTextColor != MathTextColor::Keep)
+             m_aPieces.push_back(m_aPiece.makeStringAndClear());
+         m_bColorPending = false;
+     }
+ 
+     void addRunProperties()
+     {
+-        if (!m_nNewHeight && !m_bNewColor && !m_bEdited)
++        if (!m_nNewHeight && m_eTextColor == MathTextColor::Keep)
+             return;
+         appendMathStartTag(m_aPiece, A_TOKEN(rPr), {}, false, m_nNewHeight);
+         placeColor();
+@@ -454,9 +455,9 @@ public:
+     std::vector<OUString> m_aPieces;
+     size_t m_nMaxDepth = 0;
+ 
+-    MathXmlHandler(sal_Int32 nNewHeight, bool bNewColor, bool bEdited)
++    MathXmlHandler(sal_Int32 nNewHeight, MathTextColor eTextColor, bool bEdited)
+         : m_nNewHeight(nNewHeight)
+-        , m_bNewColor(bNewColor)
++        , m_eTextColor(eTextColor)
+         , m_bEdited(bEdited)
+     {
+     }
+@@ -513,11 +514,11 @@ public:
+                 m_bHasRunProperties = true;
+             }
+             const bool bFill = nParent == A_TOKEN(rPr) && lcl_isMathFill(nElement);
+-            if (bFill && !m_bNewColor)
++            if (bFill && m_eTextColor != MathTextColor::Replace)
+                 m_bColorPending = false;
+             if (m_bColorPending && nParent == A_TOKEN(rPr) && nElement != A_TOKEN(ln))
+                 placeColor();
+-            if ((m_bNewColor && bFill)
++            if ((bFill && m_eTextColor == MathTextColor::Replace)
+                 || !appendMathStartTag(m_aPiece, nElement, xAttribs, m_aOpen.empty(), m_nNewHeight))
+                 m_nSkipDepth = m_aOpen.size() + 1;
+             else if (nElement == A_TOKEN(rPr))
+@@ -558,12 +559,13 @@ public:
+ };
+ 
+ rtl::Reference<MathXmlHandler> lcl_parseMathXml(const OUString& rXml, sal_Int32 nHeight = 0,
+-                                                bool bNewColor = false, bool bEdited = false)
++                                                MathTextColor eTextColor = MathTextColor::Keep,
++                                                bool bEdited = false)
+ {
+     // 붙여 넣기나 ODF에서도 오는 글이라, 수식으로 시작하지 않으면(DOCTYPE 따위) 읽지 않는다
+     if (!rXml.startsWith("<m:oMath"))
+         return nullptr;
+-    rtl::Reference<MathXmlHandler> xHandler(new MathXmlHandler(nHeight, bNewColor, bEdited));
++    rtl::Reference<MathXmlHandler> xHandler(new MathXmlHandler(nHeight, eTextColor, bEdited));
+     try
+     {
+         const OString aUtf8 = OUStringToOString(rXml, RTL_TEXTENCODING_UTF8);
+@@ -614,6 +616,17 @@ std::map<sal_Int32, sal_Int32> lcl_countMathStructures(const std::vector<XmlStre
+             const sal_Int32 nToken = aStream.currentToken();
+             const bool bOpening = nToken & TAG_OPENING;
+             const sal_Int32 nElement = nToken & ~(TAG_OPENING | TAG_CLOSING);
++            // 문자 위의 줄은 악센트로 적든 m:bar로 적든 같게 보인다. 빗금 분수는 m / s처럼 글로 적은 것과 같다
++            if (bOpening && nElement == M_TOKEN(chr)
++                && aStream.currentTag().attribute(M_TOKEN(val)) == u"\u0305"_ustr
++                && aCounts[M_TOKEN(acc)] > 0)
++            {
++                --aCounts[M_TOKEN(acc)];
++                ++aCounts[M_TOKEN(bar)];
++            }
++            else if (bOpening && nElement == M_TOKEN(type)
++                     && aStream.currentTag().attribute(M_TOKEN(val)) == "lin")
++                --aCounts[M_TOKEN(f)];
+             if (nPropertyDepth > 0 || getNamespace(nElement) != OOX_NS(officeMath)
+                 || TokenMap::getUnicodeTokenName(getBaseToken(nElement)).endsWith("Pr"))
+             {
+@@ -636,12 +649,14 @@ std::map<sal_Int32, sal_Int32> lcl_countMathStructures(const std::vector<XmlStre
+                 case M_TOKEN(lim):
+                 case M_TOKEN(fName):
+                 case M_TOKEN(mr):
++                case M_TOKEN(func): // lcl_getFunctionArguments()가 따로 견준다
+                     break;
+                 default:
+                     ++aCounts[nElement];
+             }
+         }
+     }
++    std::erase_if(aCounts, [](const auto& rCount) { return rCount.second == 0; });
+     return aCounts;
+ }
+ 
+@@ -666,11 +681,69 @@ OUString lcl_getComparableMathText(const OUString& rText)
+         if (c <= ' ' || c == 0xA0 || (c >= 0x2000 && c <= 0x200B) || c == 0x202F || c == 0x205F
+             || c == 0x3000)
+             continue;
+-        aText.append(c == 0x2212 ? u'-' : c);
++        // 0x305는 lcl_countMathStructures()처럼 m:bar와 같게 본다
++        if (c != 0x305)
++            aText.append(c == 0x2212 ? u'-' : c == 0x2217 ? u'*' : c);
+     }
+     return aText.makeStringAndClear();
+ }
+ 
++/// 글머리: StarMath에 담을 곳이 없지만 요소의 개수와 글로는 드러나지 않는 것
++bool lcl_hasUnsupportedMath(const std::vector<XmlStreamBuilder>& rFormulas)
++{
++    for (XmlStreamBuilder aStream : rFormulas)
++    {
++        sal_Int32 nArrayDepth = 0;
++        for (; !aStream.atEnd(); aStream.moveToNextTag())
++        {
++            const XmlStream::Tag aTag = aStream.currentTag();
++            if (aTag.token == (TAG_OPENING | M_TOKEN(eqArr)))
++                ++nArrayDepth;
++            else if (aTag.token == (TAG_CLOSING | M_TOKEN(eqArr)))
++                --nArrayDepth;
++            // 식 배열의 &는 글자가 아니라 줄을 맞추는 자리다
++            else if (aTag.token == (TAG_OPENING | M_TOKEN(t)) && nArrayDepth > 0
++                     && aTag.text.indexOf('&') >= 0)
++                return true;
++            else if (aTag.token == (TAG_OPENING | M_TOKEN(type))
++                     && aTag.attribute(M_TOKEN(val)) == "skw")
++                return true;
++        }
++    }
++    return false;
++}
++
++/// 글머리: 함수마다의 인수를 이은 글
++std::vector<OUString> lcl_getFunctionArguments(const std::vector<XmlStreamBuilder>& rFormulas)
++{
++    std::vector<OUString> aArguments;
++    for (XmlStreamBuilder aStream : rFormulas)
++    {
++        // 열린 함수마다 그 번호와, 이름을 지났는지
++        std::vector<std::pair<size_t, bool>> aOpen;
++        for (; !aStream.atEnd(); aStream.moveToNextTag())
++        {
++            const XmlStream::Tag aTag = aStream.currentTag();
++            if (aTag.token == (TAG_OPENING | M_TOKEN(func)))
++            {
++                aOpen.emplace_back(aArguments.size(), false);
++                aArguments.emplace_back();
++            }
++            else if (aOpen.empty())
++                continue;
++            else if (aTag.token == (TAG_CLOSING | M_TOKEN(func)))
++                aOpen.pop_back();
++            else if (aTag.token == (TAG_CLOSING | M_TOKEN(fName)))
++                aOpen.back().second = true;
++            else if (aTag.token == (TAG_OPENING | M_TOKEN(t)))
++                for (const auto& [nFunction, bPastName] : aOpen)
++                    if (bPastName)
++                        aArguments[nFunction] += lcl_getComparableMathText(aTag.text);
++        }
++    }
++    return aArguments;
++}
++
+ }
+ 
+ std::optional<OUString> getMathText(const OUString& rXml)
+@@ -685,8 +758,19 @@ bool isSameMath(const OUString& rOriginal, const OUString& rNew)
+ {
+     const std::vector<XmlStreamBuilder> aOriginal = readMathXml(rOriginal);
+     const std::vector<XmlStreamBuilder> aNew = readMathXml(rNew);
+-    return !aOriginal.empty() && !aNew.empty()
+-           && lcl_countMathStructures(aOriginal) == lcl_countMathStructures(aNew)
++    if (aOriginal.empty() || aNew.empty() || lcl_hasUnsupportedMath(aOriginal))
++        return false;
++    // 원본의 함수는 인수까지 같아야 한다. 글로 적은 "sin"이 함수로 늘어나는 것은 잃는 것이 없다
++    const std::vector<OUString> aNewArguments = lcl_getFunctionArguments(aNew);
++    auto it = aNewArguments.begin();
++    for (const OUString& rArgument : lcl_getFunctionArguments(aOriginal))
++    {
++        it = std::find(it, aNewArguments.end(), rArgument);
++        if (it == aNewArguments.end())
++            return false;
++        ++it;
++    }
++    return lcl_countMathStructures(aOriginal) == lcl_countMathStructures(aNew)
+            && lcl_getComparableMathText(lcl_joinMathText(aOriginal))
+                   == lcl_getComparableMathText(lcl_joinMathText(aNew));
+ }
+@@ -772,11 +856,11 @@ bool dropMathTextColor(std::vector<XmlStreamBuilder>& rFormulas, bool bAll)
+     return true;
+ }
+ 
+-std::vector<OUString> rewriteMathXml(const OUString& rXml, sal_Int32 nHeight, bool bNewColor,
+-                                     bool bEdited)
++std::vector<OUString> rewriteMathXml(const OUString& rXml, sal_Int32 nHeight,
++                                     MathTextColor eTextColor, bool bEdited)
+ {
+     const rtl::Reference<MathXmlHandler> xHandler
+-        = lcl_parseMathXml(rXml, nHeight, bNewColor, bEdited);
++        = lcl_parseMathXml(rXml, nHeight, eTextColor, bEdited);
+     if (!xHandler || xHandler->m_aFormulas.empty())
+         return {};
+     return std::move(xHandler->m_aPieces);
+diff --git a/engine/starmath/qa/cppunit/test_mathfield.cxx b/engine/starmath/qa/cppunit/test_mathfield.cxx
+index 3c65c3d..6fd3ef9 100644
+--- a/engine/starmath/qa/cppunit/test_mathfield.cxx
++++ b/engine/starmath/qa/cppunit/test_mathfield.cxx
+@@ -184,6 +184,63 @@ public:
+                               + aRunA + "</m:oMath>"));
+     }
+ 
++    // 글머리: 저장할 때 구조가 사라지지 않는 것과, StarMath에 담을 곳이 없어 고치지 못하게 두는 것
++    void testStructuresSurvive()
++    {
++        const auto run = [](const OUString& rText) -> OUString {
++            return "<m:r><m:t>" + rText + "</m:t></m:r>";
++        };
++        const auto func = [&run](const OUString& rName, const OUString& rContent) -> OUString {
++            return "<m:func><m:fName>" + rName + "</m:fName><m:e>" + rContent + "</m:e></m:func>";
++        };
++        const auto name = [](const OUString& rText) -> OUString {
++            return "<m:r><m:rPr><m:sty m:val=\"p\"/></m:rPr><m:t>" + rText + "</m:t></m:r>";
++        };
++        const auto accent = [](const OUString& rChar) -> OUString {
++            return "<m:acc><m:accPr><m:chr m:val=\"" + rChar + "\"/></m:accPr><m:e>" + aRunA
++                   + "</m:e></m:acc>";
++        };
++        const auto fraction = [](const OUString& rType) -> OUString {
++            return "<m:f><m:fPr><m:type m:val=\"" + rType + "\"/></m:fPr><m:num>" + aRunA
++                   + "</m:num><m:den>" + aRunA + "</m:den></m:f>";
++        };
++        const auto script = [&name](const OUString& rElement, const OUString& rPart,
++                                    const OUString& rName) -> OUString {
++            return "<m:" + rElement + "><m:e>" + name(rName) + "</m:e><m:" + rPart
++                   + "><m:r><m:t>2</m:t></m:r></m:" + rPart + "></m:" + rElement + ">";
++        };
++        const auto matrix = [](const OUString& rFirst) -> OUString {
++            return "<m:m><m:mr><m:e>" + rFirst + "</m:e><m:e>" + aRunA + "</m:e></m:mr></m:m>";
++        };
++        for (const OUString& rContent :
++             { func(name(u"sin"_ustr), aRunA), OUString(aRunA + "<m:r><m:t>=</m:t></m:r>"
++                   + func(name(u"cos"_ustr), aFraction) + "<m:r><m:t>+</m:t></m:r>" + aRunA),
++               func(name(u"sin"_ustr), func(name(u"cos"_ustr), aRunA)),
++               func(name(u"max"_ustr), aRunA), func(script(u"sSup"_ustr, u"sup"_ustr, u"cos"_ustr), aRunA),
++               func(script(u"sSub"_ustr, u"sub"_ustr, u"log"_ustr), aRunA),
++               func(script(u"limLow"_ustr, u"lim"_ustr, u"max"_ustr), aRunA),
++               func(name(u"lim"_ustr), aRunA), accent(u"\u0302"_ustr), accent(u"\u0305"_ustr),
++               accent(u"\u0307"_ustr), accent(u"\u20D7"_ustr), fraction(u"noBar"_ustr),
++               fraction(u"lin"_ustr), run(u"a*b"_ustr), matrix(aRunA), matrix(OUString()) })
++            CPPUNIT_ASSERT_MESSAGE(rContent.toUtf8().getStr(), start(inlineMath(rContent)));
++
++        // 고친 뒤에도 함수로 남는다
++        CPPUNIT_ASSERT(start(inlineMath(func(name(u"max"_ustr), aRunA))));
++        getEditor().insertText(u"b"_ustr);
++        CPPUNIT_ASSERT(getEditor().getEditState().maXml.indexOf("<m:func>") > 0);
++
++        const OUString aAligned = u"<m:r><m:t>a&amp;=b</m:t></m:r>"_ustr;
++        for (const OUString& rContent :
++             { fraction(u"skw"_ustr), OUString("<m:box><m:e>" + aRunA + "</m:e></m:box>"),
++               OUString("<m:nary><m:naryPr><m:chr m:val=\"\u22C3\"/></m:naryPr><m:sub>" + aRunA
++                        + "</m:sub><m:sup/><m:e>" + aRunA + "</m:e></m:nary>"),
++               OUString("<m:eqArr><m:e>" + aAligned + "</m:e><m:e>" + aAligned
++                        + "</m:e></m:eqArr>"),
++               // "sin x + 1"과 나무가 같아 어디까지가 인수인지 남지 않는다
++               func(name(u"sin"_ustr), run(u"x+1"_ustr)) })
++            CPPUNIT_ASSERT_MESSAGE(rContent.toUtf8().getStr(), !start(inlineMath(rContent)));
++    }
++
+     void testTextColorIsNotKept()
+     {
+         const auto run = [](const OUString& rFill, const OUString& rText) -> OUString {
+@@ -255,6 +312,7 @@ public:
+     CPPUNIT_TEST(testKeysAtEdges);
+     CPPUNIT_TEST(testKeepsParagraphFrame);
+     CPPUNIT_TEST(testLossyMathIsRejected);
++    CPPUNIT_TEST(testStructuresSurvive);
+     CPPUNIT_TEST(testTextColorIsNotKept);
+     CPPUNIT_TEST(testSamples);
+     CPPUNIT_TEST_SUITE_END();
+diff --git a/engine/starmath/source/ooxmlexport.cxx b/engine/starmath/source/ooxmlexport.cxx
+index 82054d3..266d8b3 100644
+--- a/engine/starmath/source/ooxmlexport.cxx
++++ b/engine/starmath/source/ooxmlexport.cxx
+@@ -184,6 +184,80 @@ static const char* lcl_GetOoxmlStyle( bool bBold, bool bItalic, const OUString&
+     return nullptr;
+ }
+ 
++// 글머리: sin, cos ^ 2, log rsub 2처럼 함수 이름이거나 이름에 첨자, 색, 글꼴만 붙은 것이면 그 이름
++static const SmNode* lcl_GetFunctionName( const SmNode* pNode )
++{
++    while( pNode )
++    {
++        if( pNode->GetType() == SmNodeType::Text )
++        {
++            // 옛 수식은 func로 기호를 적기도 한다
++            const SmTextNode* pText = static_cast<const SmTextNode*>( pNode );
++            return pText->GetFontDesc() == FNT_FUNCTION && lcl_HasLetter( pText->GetText())
++                ? pNode : nullptr;
++        }
++        if( pNode->GetType() == SmNodeType::SubSup
++            || ( pNode->GetType() == SmNodeType::Expression && pNode->GetNumSubNodes() == 1 ))
++            pNode = pNode->GetSubNode( 0 );
++        else if( pNode->GetType() == SmNodeType::Font )
++            pNode = pNode->GetSubNode( 1 );
++        else
++            break;
++    }
++    return nullptr;
++}
++
++void SmOoxmlExport::CollectLineItems( const SmNode* pNode, LineItems& rItems )
++{
++    for( size_t i = 0; i < pNode->GetNumSubNodes(); ++i )
++    {
++        const SmNode* pChild = pNode->GetSubNode( i );
++        if( !pChild )
++            continue;
++        const SmNodeType eType = pChild->GetType();
++        const bool bAfterName = !rItems.empty() && lcl_GetFunctionName( rItems.back().first );
++        // "sin x + 1"은 sin 옆에 "x + 1"이 있는 트리이므로 풀어야 x만 인수가 된다. 이름 뒤의 "- x"는
++        // "sin {- x}"로 적은 것이므로 통째로 인수다
++        if(( eType == SmNodeType::BinHor
++             && static_cast<const SmBinHorNode*>( pChild )->Symbol()->GetToken().eType != TDIVIDEBY )
++            || ( eType == SmNodeType::UnHor && !bAfterName ))
++            CollectLineItems( pChild, rItems );
++        else
++            rItems.emplace_back( pChild,
++                ( pNode->GetType() == SmNodeType::BinHor && i == 1 ) || eType == SmNodeType::Math
++                    || eType == SmNodeType::Blank || eType == SmNodeType::Error );
++    }
++}
++
++size_t SmOoxmlExport::HandleLineItem( const LineItems& rItems, size_t nItem, int nLevel )
++{
++    const SmNode* pNode = rItems[nItem].first;
++    const SmNode* pName = lcl_GetFunctionName( pNode );
++    if( !pName || nItem + 1 == rItems.size() || rItems[nItem + 1].second )
++    {
++        HandleNode( pNode, nLevel );
++        return nItem + 1;
++    }
++    m_pSerializer->startElementNS( XML_m, XML_func );
++    WritePropertiesElement( XML_funcPr, pName );
++    m_pSerializer->startElementNS( XML_m, XML_fName );
++    HandleNode( pNode, nLevel + 1 );
++    m_pSerializer->endElementNS( XML_m, XML_fName );
++    m_pSerializer->startElementNS( XML_m, XML_e );
++    nItem = HandleLineItem( rItems, nItem + 1, nLevel + 1 );
++    m_pSerializer->endElementNS( XML_m, XML_e );
++    m_pSerializer->endElementNS( XML_m, XML_func );
++    return nItem;
++}
++
++void SmOoxmlExport::HandleLine( const SmNode* pNode, int nLevel )
++{
++    LineItems aItems;
++    CollectLineItems( pNode, aItems );
++    for( size_t i = 0; i < aItems.size(); )
++        i = HandleLineItem( aItems, i, nLevel + 1 );
++}
++
+ void SmOoxmlExport::HandleVerticalStack( const SmNode* pNode, int nLevel )
+ {
+     m_pSerializer->startElementNS(XML_m, XML_eqArr);
+@@ -314,16 +388,39 @@ void SmOoxmlExport::HandleFractions( const SmNode* pNode, int nLevel, const char
+         WriteCtrlPr( pNode );
+         m_pSerializer->endElementNS( XML_m, XML_fPr );
+     }
+-    assert( pNode->GetNumSubNodes() == 3 );
++    assert( pNode->GetNumSubNodes() >= 2 );
+     m_pSerializer->startElementNS(XML_m, XML_num);
+     HandleNode( pNode->GetSubNode( 0 ), nLevel + 1 );
+     m_pSerializer->endElementNS( XML_m, XML_num );
+     m_pSerializer->startElementNS(XML_m, XML_den);
+-    HandleNode( pNode->GetSubNode( 2 ), nLevel + 1 );
++    HandleNode( pNode->GetSubNode( pNode->GetNumSubNodes() - 1 ), nLevel + 1 );
+     m_pSerializer->endElementNS( XML_m, XML_den );
+     m_pSerializer->endElementNS( XML_m, XML_f );
+ }
+ 
++// 글머리: Word와 PowerPoint가 쓰는 결합 문자. StarMath의 글자는 따로 서는 것이라 다른 악센트로 읽힌다
++static sal_Unicode lcl_GetOoxmlAccent( SmTokenType eType )
++{
++    switch( eType )
++    {
++        case TCHECK: return MS_COMBCHECK;
++        case TACUTE: return MS_COMBACUTE;
++        case TGRAVE: return MS_COMBGRAVE;
++        case TBREVE: return MS_COMBBREVE;
++        case TCIRCLE: return MS_COMBCIRCLE;
++        case TTILDE:
++        case TWIDETILDE: return MS_COMBTILDE;
++        case THAT:
++        case TWIDEHAT: return MS_COMBHAT;
++        case TDOT: return MS_COMBDOT;
++        case TDDOT: return MS_COMBDDOT;
++        case TDDDOT: return MS_DDDOT;
++        case TWIDEHARPOON: return MS_HARPOON;
++        case TBAR: return MS_COMBBAR;
++        default: return MS_VEC;
++    }
++}
++
+ void SmOoxmlExport::HandleAttribute( const SmAttributeNode* pNode, int nLevel )
+ {
+     switch( pNode->Attribute()->GetToken().eType )
+@@ -347,7 +444,8 @@ void SmOoxmlExport::HandleAttribute( const SmAttributeNode* pNode, int nLevel )
+         {
+             m_pSerializer->startElementNS(XML_m, XML_acc);
+             m_pSerializer->startElementNS(XML_m, XML_accPr);
+-            OString value = OUStringToOString(pNode->Attribute()->GetToken().cMathChar, RTL_TEXTENCODING_UTF8 );
++            OString value = OUStringToOString(
++                OUString( lcl_GetOoxmlAccent( pNode->Attribute()->GetToken().eType )), RTL_TEXTENCODING_UTF8 );
+             m_pSerializer->singleElementNS(XML_m, XML_chr, FSNS(XML_m, XML_val), value);
+             WriteCtrlPr( pNode );
+             m_pSerializer->endElementNS( XML_m, XML_accPr );
+@@ -478,29 +576,36 @@ void SmOoxmlExport::HandleOperator( const SmOperNode* pNode, int nLevel )
+             break;
+         }
+         case TLIM:
++        {
++            const SmSubSupNode* subsup = pNode->GetSubNode( 0 )->GetType() == SmNodeType::SubSup
++                ? static_cast< const SmSubSupNode* >( pNode->GetSubNode( 0 )) : nullptr;
++            // 글머리: 아래에 적은 것이 없으면 Word가 빈칸 상자를 보인다
++            const SmNode* pLimit = subsup ? subsup->GetSubSup( CSUB ) : nullptr;
+             m_pSerializer->startElementNS(XML_m, XML_func);
+             WritePropertiesElement( XML_funcPr, pNode );
+             m_pSerializer->startElementNS(XML_m, XML_fName);
+-            m_pSerializer->startElementNS(XML_m, XML_limLow);
+-            WritePropertiesElement( XML_limLowPr, pNode );
+-            m_pSerializer->startElementNS(XML_m, XML_e);
++            if( pLimit )
++            {
++                m_pSerializer->startElementNS(XML_m, XML_limLow);
++                WritePropertiesElement( XML_limLowPr, pNode );
++                m_pSerializer->startElementNS(XML_m, XML_e);
++            }
+             HandleNode( pNode->GetSymbol(), nLevel + 1 );
+-            m_pSerializer->endElementNS( XML_m, XML_e );
+-            m_pSerializer->startElementNS(XML_m, XML_lim);
+-            if( const SmSubSupNode* subsup = pNode->GetSubNode( 0 )->GetType() == SmNodeType::SubSup
+-                ? static_cast< const SmSubSupNode* >( pNode->GetSubNode( 0 )) : nullptr )
++            if( pLimit )
+             {
+-                if( subsup->GetSubSup( CSUB ) != nullptr )
+-                    HandleNode( subsup->GetSubSup( CSUB ), nLevel + 1 );
++                m_pSerializer->endElementNS( XML_m, XML_e );
++                m_pSerializer->startElementNS(XML_m, XML_lim);
++                HandleNode( pLimit, nLevel + 1 );
++                m_pSerializer->endElementNS( XML_m, XML_lim );
++                m_pSerializer->endElementNS( XML_m, XML_limLow );
+             }
+-            m_pSerializer->endElementNS( XML_m, XML_lim );
+-            m_pSerializer->endElementNS( XML_m, XML_limLow );
+             m_pSerializer->endElementNS( XML_m, XML_fName );
+             m_pSerializer->startElementNS(XML_m, XML_e);
+             HandleNode( pNode->GetSubNode( 1 ), nLevel + 1 ); // body
+             m_pSerializer->endElementNS( XML_m, XML_e );
+             m_pSerializer->endElementNS( XML_m, XML_func );
+             break;
++        }
+         default:
+             SAL_WARN("starmath.ooxml", "Unhandled operation");
+             HandleAllSubNodes( pNode, nLevel );
+diff --git a/engine/starmath/source/ooxmlexport.hxx b/engine/starmath/source/ooxmlexport.hxx
+index 2ce2731..f31d079 100644
+--- a/engine/starmath/source/ooxmlexport.hxx
++++ b/engine/starmath/source/ooxmlexport.hxx
+@@ -15,6 +15,9 @@
+ #include <oox/core/filterbase.hxx>
+ #include <oox/export/utils.hxx>
+ 
++#include <utility>
++#include <vector>
++
+ /**
+  Class implementing writing of formulas to OOXML.
+  */
+@@ -26,6 +29,12 @@ public:
+     void ConvertFromStarMath(const ::sax_fastparser::FSHelperPtr& m_pSerializer, const sal_Int8);
+ 
+ private:
++    /// 글머리: 한 줄을 늘어놓은 것과, 그것이 함수의 인수가 될 수 없는 기호인지
++    typedef std::vector<std::pair<const SmNode*, bool>> LineItems;
++    static void CollectLineItems(const SmNode* pNode, LineItems& rItems);
++    /// 글머리: rItems[nItem]을 쓰고 다음 차례를 준다. 함수 이름이면 바로 뒤의 것과 함께 m:func로 쓴다
++    size_t HandleLineItem(const LineItems& rItems, size_t nItem, int nLevel);
++    void HandleLine(const SmNode* pNode, int nLevel) override;
+     void HandleVerticalStack(const SmNode* pNode, int nLevel) override;
+     void HandleText(const SmNode* pNode, int nLevel) override;
+     void HandleFractions(const SmNode* pNode, int nLevel, const char* type) override;
+diff --git a/engine/starmath/source/ooxmlimport.cxx b/engine/starmath/source/ooxmlimport.cxx
+index e58bf2e..cd8fc2d 100644
+--- a/engine/starmath/source/ooxmlimport.cxx
++++ b/engine/starmath/source/ooxmlimport.cxx
+@@ -119,6 +119,19 @@ static bool lcl_IsFunctionName( std::u16string_view sText )
+     return pEntry != nullptr && ( pEntry->nGroup & TG::Function );
+ }
+ 
++// 글머리: max, det처럼 곧게 쓴 함수 이름인데 StarMath가 모르는 것. func를 붙여야 변수가 아니라 함수가 된다
++static bool lcl_IsUnknownFunctionName( std::u16string_view sText, std::u16string_view sStyle )
++{
++    const std::u16string_view sName = o3tl::trim( sText );
++    if( sName.size() < 2 || ( sStyle != u"p" && sStyle != u"b" ))
++        return false;
++    for( char16_t cChar : sName )
++        if( !rtl::isAsciiAlpha( cChar ))
++            return false;
++    const SmTokenTableEntry* pEntry = GetTokenTableEntry( OUString( sName ));
++    return !pEntry || !( pEntry->nGroup & ( TG::Function | TG::Oper ));
++}
++
+ // An m:sty value is p, b, i or bi, and italic when there is none. Word and StarMath both
+ // draw letters italic and a function name upright by default, so only a difference from
+ // that needs a command. A digit stays upright whatever the style says, because the
+@@ -587,9 +600,9 @@ OUString SmOoxmlImport::handleEqArr()
+     { // there must be at least one m:e
+         if( !ret.isEmpty())
+             ret.append("#");
+-        ret.append(" "
+-            + readOMathArgInElement( M_TOKEN( e ))
+-            + " ");
++        const OUString e = readOMathArgInElement( M_TOKEN( e ));
++        // 글머리: 빈 줄을 그냥 두면 수식 전체를 읽지 못한다
++        ret.append(" " + ( e.isEmpty() ? u"{}"_ustr : e ) + " ");
+     } while( !m_rStream.atEnd() && m_rStream.findTag( OPENING( M_TOKEN( e ))));
+     m_rStream.ensureClosingTag( M_TOKEN( eqArr ));
+     return "stack {" + ret + "}";
+@@ -719,7 +732,8 @@ OUString SmOoxmlImport::handleM()
+         {
+             if( !row.isEmpty())
+                 row.append(" # ");
+-            row.append(readOMathArgInElement( M_TOKEN( e )));
++            const OUString e = readOMathArgInElement( M_TOKEN( e ));
++            row.append( e.isEmpty() ? u"{}"_ustr : e ); // 글머리: 빈 칸
+         } while( !m_rStream.atEnd() && m_rStream.findTag( OPENING( M_TOKEN( e ))));
+         if( !allrows.isEmpty())
+             allrows.append(" ## ");
+@@ -983,7 +997,10 @@ OUString SmOoxmlImport::handleR()
+     if( o3tl::trim( sText ).empty())
+         sFontCommand.clear();
+     OUString sRet;
+-    if (scrString.isEmpty() && (normal || literal || isTagT))
++    if( m_bInFunctionName && !normal && !literal && scrString.isEmpty()
++        && lcl_IsUnknownFunctionName( sText, styString ))
++        sRet = "func " + sText.trim();
++    else if (scrString.isEmpty() && (normal || literal || isTagT))
+         sRet = encloseOrEscapeLiteral(sText, normal || literal);
+     else
+         sRet = sText;
+diff --git a/engine/starmath/source/rtfexport.cxx b/engine/starmath/source/rtfexport.cxx
+index c1fdc86..cba5f74 100644
+--- a/engine/starmath/source/rtfexport.cxx
++++ b/engine/starmath/source/rtfexport.cxx
+@@ -76,12 +76,12 @@ void SmRtfExport::HandleFractions(const SmNode* pNode, int nLevel, const char* t
+         m_pBuffer->append("}"); // mtype
+         m_pBuffer->append("}"); // mfPr
+     }
+-    assert(pNode->GetNumSubNodes() == 3);
++    assert(pNode->GetNumSubNodes() >= 2);
+     m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MNUM " ");
+     HandleNode(pNode->GetSubNode(0), nLevel + 1);
+     m_pBuffer->append("}"); // mnum
+     m_pBuffer->append("{" LO_STRING_SVTOOLS_RTF_MDEN " ");
+-    HandleNode(pNode->GetSubNode(2), nLevel + 1);
++    HandleNode(pNode->GetSubNode(pNode->GetNumSubNodes() - 1), nLevel + 1);
+     m_pBuffer->append("}"); // mden
+     m_pBuffer->append("}"); // mf
+ }
+diff --git a/engine/starmath/source/wordexportbase.cxx b/engine/starmath/source/wordexportbase.cxx
+index 674f43b..c48f36e 100644
+--- a/engine/starmath/source/wordexportbase.cxx
++++ b/engine/starmath/source/wordexportbase.cxx
+@@ -70,7 +70,7 @@ void SmWordExportBase::HandleNode(const SmNode* pNode, int nLevel)
+             HandleSubSupScript(static_cast<const SmSubSupNode*>(pNode), nLevel);
+             break;
+         case SmNodeType::Expression:
+-            HandleAllSubNodes(pNode, nLevel);
++            HandleLine(pNode, nLevel);
+             break;
+         case SmNodeType::Table:
+             //Root Node, PILE equivalent, i.e. vertical stack
+@@ -82,7 +82,7 @@ void SmWordExportBase::HandleNode(const SmNode* pNode, int nLevel)
+         case SmNodeType::Line:
+         {
+             // TODO
+-            HandleAllSubNodes(pNode, nLevel);
++            HandleLine(pNode, nLevel);
+         }
+         break;
+ #if 0
+@@ -102,9 +102,20 @@ void SmWordExportBase::HandleNode(const SmNode* pNode, int nLevel)
+     }
+ }
+ 
++void SmWordExportBase::HandleLine(const SmNode* pNode, int nLevel)
++{
++    HandleAllSubNodes(pNode, nLevel);
++}
++
+ //Root Node, PILE equivalent, i.e. vertical stack
+ void SmWordExportBase::HandleTable(const SmNode* pNode, int nLevel)
+ {
++    // 글머리: 이항계수를 줄 쌓기로 쓰면 다시 읽을 때 binom이 아니다
++    if (pNode->GetToken().eType == TBINOM && pNode->GetNumSubNodes() == 2)
++    {
++        HandleFractions(pNode, nLevel, "noBar");
++        return;
++    }
+     //The root of the starmath is a table, if
+     //we convert this them each iteration of
+     //conversion from starmath to Word will
+@@ -137,7 +148,7 @@ void SmWordExportBase::HandleUnaryOperation(const SmUnHorNode* pNode, int nLevel
+     // update HandleMath() when adding new items
+     SAL_INFO("starmath.wordbase", "Unary: " << int(pNode->GetToken().eType));
+ 
+-    HandleAllSubNodes(pNode, nLevel);
++    HandleLine(pNode, nLevel);
+ }
+ 
+ void SmWordExportBase::HandleBinaryOperation(const SmBinHorNode* pNode, int nLevel)
+@@ -149,7 +160,7 @@ void SmWordExportBase::HandleBinaryOperation(const SmBinHorNode* pNode, int nLev
+         case TDIVIDEBY:
+             return HandleFractions(pNode, nLevel, "lin");
+         default:
+-            HandleAllSubNodes(pNode, nLevel);
++            HandleLine(pNode, nLevel);
+             break;
+     }
+ }
+diff --git a/engine/starmath/source/wordexportbase.hxx b/engine/starmath/source/wordexportbase.hxx
+index e5566da..5283c84 100644
+--- a/engine/starmath/source/wordexportbase.hxx
++++ b/engine/starmath/source/wordexportbase.hxx
+@@ -24,6 +24,8 @@ protected:
+     void HandleNode(const SmNode* pNode, int nLevel);
+     void HandleAllSubNodes(const SmNode* pNode, int nLevel);
+     void HandleTable(const SmNode* pNode, int nLevel);
++    /// 글머리: 한 줄에 이어지는 것들. 이름과 인수가 이웃이라 묶어 쓰려면 바꿔 정의한다
++    virtual void HandleLine(const SmNode* pNode, int nLevel);
+     virtual void HandleVerticalStack(const SmNode* pNode, int nLevel) = 0;
+     virtual void HandleText(const SmNode* pNode, int nLevel) = 0;
+     void HandleMath(const SmNode* pNode, int nLevel);
+diff --git a/engine/sw/qa/extras/ooxmlexport/ooxmlexport4.cxx b/engine/sw/qa/extras/ooxmlexport/ooxmlexport4.cxx
+index 3c28908..db182e4 100644
+--- a/engine/sw/qa/extras/ooxmlexport/ooxmlexport4.cxx
++++ b/engine/sw/qa/extras/ooxmlexport/ooxmlexport4.cxx
+@@ -722,9 +722,9 @@ CPPUNIT_TEST_FIXTURE(Test, test_Tdf115030)
+     createSwDoc("tdf115030.docx");
+     save(TestFilter::DOCX);
+     xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
+-    assertXPath(pXmlDoc, "/w:document/w:body/w:p[1]/m:oMath[1]/m:acc/m:accPr/m:chr", "val", u"\u02D9");
+-    assertXPath(pXmlDoc, "/w:document/w:body/w:p[1]/m:oMath[2]/m:acc/m:accPr/m:chr", "val", u"\u00A8");
+-    assertXPath(pXmlDoc, "/w:document/w:body/w:p[2]/m:oMathPara/m:oMath[1]/m:acc/m:accPr/m:chr", "val", u"\u02D9");
++    assertXPath(pXmlDoc, "/w:document/w:body/w:p[1]/m:oMath[1]/m:acc/m:accPr/m:chr", "val", u"\u0307");
++    assertXPath(pXmlDoc, "/w:document/w:body/w:p[1]/m:oMath[2]/m:acc/m:accPr/m:chr", "val", u"\u0308");
++    assertXPath(pXmlDoc, "/w:document/w:body/w:p[2]/m:oMathPara/m:oMath[1]/m:acc/m:accPr/m:chr", "val", u"\u0307");
+ }
+ 
+ CPPUNIT_TEST_FIXTURE(Test, test_OpeningBrace)
