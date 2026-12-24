@@ -1,0 +1,33 @@
+diff --git a/engine/sc/source/ui/docshell/docsh.cxx b/engine/sc/source/ui/docshell/docsh.cxx
+index 25ddadd..d05b2f4 100644
+--- a/engine/sc/source/ui/docshell/docsh.cxx
++++ b/engine/sc/source/ui/docshell/docsh.cxx
+@@ -3051,7 +3051,8 @@ bool ScDocShell::QuerySlotExecutable( sal_uInt16 nSlotId )
+ 
+ bool ScDocShell::PrepareClose( bool bUI )
+ {
+-    if (ScModule::get()->GetCurRefDlgId() > 0)
++    // 글머리: Kit에서는 창을 닫아도 이 번호가 남는다. 열린 창은 ScTabViewShell::PrepareClose()가 닫는다
++    if (!comphelper::COKit::isActive() && ScModule::get()->GetCurRefDlgId() > 0)
+     {
+         SfxViewFrame* pFrame = SfxViewFrame::GetFirst( this );
+         if( pFrame )
+diff --git a/engine/sc/source/ui/view/tabvwsh4.cxx b/engine/sc/source/ui/view/tabvwsh4.cxx
+index aa80eea..37416db 100644
+--- a/engine/sc/source/ui/view/tabvwsh4.cxx
++++ b/engine/sc/source/ui/view/tabvwsh4.cxx
+@@ -311,6 +311,14 @@ bool ScTabViewShell::PrepareClose(bool bUI)
+ {
+     comphelper::FlagRestorationGuard aFlagGuard(bInPrepareClose, true);
+ 
++    // 글머리: 범위를 고르는 창은 명령을 잠가 두어, 열린 채로는 보기가 닫히지 않는다
++    if (comphelper::COKit::isActive() && nCurRefDlgId
++        && GetViewFrame().GetChildWindow(nCurRefDlgId))
++    {
++        GetViewFrame().SetChildWindow(nCurRefDlgId, false);
++        GetViewFrame().GetDispatcher()->Lock(false);
++    }
++
+     // Call EnterHandler even in formula mode here,
+     // so a formula change in an embedded object isn't lost
+     // (ScDocShell::PrepareClose isn't called then).
