@@ -1,0 +1,83 @@
+diff --git a/browser/src/control/jsdialog/Definitions.MenuCommands.ts b/browser/src/control/jsdialog/Definitions.MenuCommands.ts
+index b901ecb..391eb37 100644
+--- a/browser/src/control/jsdialog/Definitions.MenuCommands.ts
++++ b/browser/src/control/jsdialog/Definitions.MenuCommands.ts
+@@ -60,7 +60,7 @@ const MenuCommands: MenuCommandsInterface = {
+ 				  'InsertTrendline', 'InsertMeanValue', 'InsertXErrorBars' , 'InsertYErrorBars', 'ResetAllDataPoints' , 'DeleteAxis',
+ 				  'InsertAxisTitle', 'InsertMinorGrid', 'InsertMajorGrid' , 'InsertAxis', 'DeleteMajorGrid' , 'DeleteMinorGrid',
+ 				  'SpellCheckIgnoreAll', 'LanguageStatus', 'SpellCheckApplySuggestion', 'PageDialog',
+-				  'CompressGraphic', 'SaveGraphic', 'GraphicDialog', 'InsertCaptionDialog', 'EditQrCode',
++				  'ChangePicture', 'CompressGraphic', 'SaveGraphic', 'GraphicDialog', 'InsertCaptionDialog', 'EditQrCode',
+ 				  'AnimationEffects', 'ExecuteAnimationEffect',
+ 				  'InsertAnnotation', 'FormatGroup', 'FormatUngroup'],
+ 
+diff --git a/engine/sc/source/ui/drawfunc/graphsh.cxx b/engine/sc/source/ui/drawfunc/graphsh.cxx
+index 17e05ab..d676550 100644
+--- a/engine/sc/source/ui/drawfunc/graphsh.cxx
++++ b/engine/sc/source/ui/drawfunc/graphsh.cxx
+@@ -19,6 +19,7 @@
+ 
+ #include <sfx2/objface.hxx>
+ #include <sfx2/bindings.hxx>
++#include <sfx2/dispatch.hxx>
+ #include <sfx2/request.hxx>
+ #include <sfx2/viewfrm.hxx>
+ #include <vcl/EnumContext.hxx>
+@@ -31,6 +32,7 @@
+ #include <comphelper/kit.hxx>
+ #include <COKit/COKit.hxx>
+ #include <sfx2/viewsh.hxx>
++#include <svl/stritem.hxx>
+ #include <svx/svxids.hrc>
+ 
+ #include <graphsh.hxx>
+@@ -348,8 +350,19 @@ void ScGraphicShell::GetSaveGraphicState(SfxItemSet &rSet)
+         rSet.DisableItem( SID_SAVE_GRAPHIC );
+ }
+ 
+-void ScGraphicShell::ExecuteChangePicture( SAL_UNUSED_PARAMETER SfxRequest& /*rReq*/)
++void ScGraphicShell::ExecuteChangePicture( SfxRequest& rReq )
+ {
++    if (comphelper::COKit::isActive())
++    {
++        // 한자리: 아래의 창은 앱에 없다. 그림 넣기가 고른 그림을 새 그림으로 바꾸므로 그 길로 보낸다.
++        SfxDispatcher& rDispatcher = GetViewData().GetDispatcher();
++        if (const SfxStringItem* pFile = rReq.GetArg<SfxStringItem>(SID_INSERT_GRAPHIC))
++            rDispatcher.ExecuteList(SID_INSERT_GRAPHIC, SfxCallMode::ASYNCHRON, { pFile });
++        else
++            rDispatcher.Execute(SID_INSERT_GRAPHIC, SfxCallMode::ASYNCHRON);
++        return;
++    }
++
+     ScDrawView* pView = GetViewData().GetScDrawView();
+     const SdrMarkList& rMarkList = pView->GetMarkedObjectList();
+ 
+diff --git a/engine/sd/source/ui/func/fuinsert.cxx b/engine/sd/source/ui/func/fuinsert.cxx
+index d678294..682fd1e 100644
+--- a/engine/sd/source/ui/func/fuinsert.cxx
++++ b/engine/sd/source/ui/func/fuinsert.cxx
+@@ -147,8 +147,10 @@ void FuInsertGraphic::DoExecute( SfxRequest& rReq )
+     }
+     // In a COKit app the picker runs natively, and the picked image arrives as a new dispatch
+     // of the command carrying FileName.
++    // 한자리: 그림 바꾸기로 고른 파일은 그림 바꾸기로 돌아와야 한다. 넣기로 돌아오면 한 장이 더 생긴다.
+     else if (sfx2::COKitFilePicker::requestAndRedispatch(
+-                 u".uno:InsertGraphic"_ustr, u"FileName"_ustr,
++                 mbReplaceExistingImage ? u".uno:ChangePicture"_ustr : u".uno:InsertGraphic"_ustr,
++                 u"FileName"_ustr,
+                  sfx2::COKitFilePicker::graphicImportFilters(), SdResId(STR_INSERTGRAPHIC)))
+     {
+         return;
+diff --git a/engine/svx/sdi/svx.sdi b/engine/svx/sdi/svx.sdi
+index e5bf672..d8cd019 100644
+--- a/engine/svx/sdi/svx.sdi
++++ b/engine/svx/sdi/svx.sdi
+@@ -4116,7 +4116,7 @@ SfxBoolItem Crop SID_OBJECT_CROP
+ ]
+ 
+ SfxVoidItem ChangePicture SID_CHANGE_PICTURE
+-()
++(SfxStringItem FileName SID_INSERT_GRAPHIC,SfxStringItem FilterName FN_PARAM_FILTER)
+ [
+     AutoUpdate = FALSE,
+     FastCall = FALSE,

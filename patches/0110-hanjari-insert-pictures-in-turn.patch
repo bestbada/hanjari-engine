@@ -1,0 +1,60 @@
+diff --git a/browser/src/map/handler/Map.FileInserter.js b/browser/src/map/handler/Map.FileInserter.js
+index 69f27ab..0318490 100644
+--- a/browser/src/map/handler/Map.FileInserter.js
++++ b/browser/src/map/handler/Map.FileInserter.js
+@@ -17,6 +17,7 @@ window.L.Map.FileInserter = window.L.Handler.extend({
+ 		this._toInsertGraphic = {};
+ 		this._toInsertMultimedia = {};
+ 		this._toInsertURL = {};
++		this._graphicQueue = [];
+ 		this._toInsertBackground = {};
+ 		this._toVideoBackground = {};
+ 		this._toVideoPoster = {};
+@@ -142,22 +143,41 @@ window.L.Map.FileInserter = window.L.Handler.extend({
+ 
+ 	// 한자리: 넣은 그림은 골라진 채라, 이어서 또 넣으면 Word와 엑셀이 앞 그림을 새 그림으로 바꿔 버린다.
+ 	// 개체가 골라져 있으면 먼저 푼다. 엔진이 푼 것을 알려 오기 전에 보내면 Word에서 그림이 안 들어간다.
++	// 큰 사진은 들어가는 데 몇 초 걸리므로, 앞 그림이 들어가 골라진 것을 본 뒤에 다음 그림을 넣는다.
+ 	_onInsertGraphic: function (e) {
++		this._graphicQueue.push(e);
++		if (this._graphicQueue.length === 1)
++			this._insertNextGraphic();
++	},
++
++	_insertNextGraphic: function () {
++		const insert = () => {
++			this._insertGraphic(this._graphicQueue[0]);
++			this._waitForGraphicSelection(true, 20000, () => {
++				this._graphicQueue.shift();
++				if (this._graphicQueue.length)
++					this._insertNextGraphic();
++			});
++		};
+ 		const control = app.sectionContainer.getSectionWithName(app.CSections.ContentControl.name);
+ 		if (app.file.textCursor.visible || !GraphicSelection.hasActiveSelection() ||
+ 		    (control && control.sectionProperties.picturePicker)) {
+-			this._insertGraphic(e);
++			insert();
+ 			return;
+ 		}
+ 		app.socket.sendMessage('resetselection');
++		this._waitForGraphicSelection(false, 10000, insert);
++	},
++
++	_waitForGraphicSelection: function (selected, limit, then) {
+ 		const started = Date.now();
+-		const insertOnceReleased = () => {
+-			if (GraphicSelection.hasActiveSelection() && Date.now() - started < 2000)
+-				setTimeout(insertOnceReleased, 50);
++		const check = () => {
++			if (GraphicSelection.hasActiveSelection() !== selected && Date.now() - started < limit)
++				setTimeout(check, 50);
+ 			else
+-				this._insertGraphic(e);
++				then();
+ 		};
+-		insertOnceReleased();
++		check();
+ 	},
+ 
+ 	_insertGraphic: function (e) {

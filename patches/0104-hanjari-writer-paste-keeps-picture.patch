@@ -1,0 +1,24 @@
+diff --git a/engine/sw/source/uibase/dochdl/swdtflvr.cxx b/engine/sw/source/uibase/dochdl/swdtflvr.cxx
+index 6ccd60e..5a5c713 100644
+--- a/engine/sw/source/uibase/dochdl/swdtflvr.cxx
++++ b/engine/sw/source/uibase/dochdl/swdtflvr.cxx
+@@ -4084,7 +4084,9 @@ bool SwTransferable::PrivatePaste(SwWrtShell& rShell, SwPasteContext* pContext,
+     bool bKillPaMs = false;
+ 
+     //Delete selected content, not at table-selection and table in Clipboard, and don't delete hovering graphics.
+-    if( rShell.HasSelection() && !( nSelection & SelectionType::TableCell) && !( nSelection & SelectionType::DrawObject))
++    // 한자리: 고른 그림 위에 붙여 넣어도 기존 한자리처럼 그 그림을 지우지 않는다.
++    const bool bKeepObject(nSelection & (SelectionType::DrawObject | SelectionType::Graphic));
++    if( rShell.HasSelection() && !( nSelection & SelectionType::TableCell) && !bKeepObject)
+     {
+         if (!(nSelection & SelectionType::NumberList))
+         {
+@@ -4111,7 +4113,7 @@ bool SwTransferable::PrivatePaste(SwWrtShell& rShell, SwPasteContext* pContext,
+             rShell.SetRetainSelection( false );
+         }
+     }
+-    if ( nSelection & SelectionType::DrawObject) //unselect hovering graphics
++    if (bKeepObject) //unselect hovering graphics
+     {
+         rShell.ResetSelect(nullptr, false, ScrollSizeMode::ScrollSizeDefault);
+     }

@@ -1,0 +1,157 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 091ff62..8f74c52 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -1301,6 +1301,14 @@ public class LOActivity extends AppCompatActivity {
+         sForegroundActivity = new WeakReference<>(this);
+     }
+ 
++    /// 한자리: 다른 앱에서 복사하고 돌아오면 붙여넣기 단추가 켜져야 한다. 초점을 얻은 뒤라야 클립보드를 읽을 수 있다.
++    @Override
++    public void onWindowFocusChanged(boolean hasFocus) {
++        super.onWindowFocusChanged(hasFocus);
++        if (hasFocus && documentLoaded)
++            postMobileMessageNative(mDocumentId, "platformclipboardstate");
++    }
++
+     @Override
+     protected void onPause() {
+         // A Save similar to an autosave
+diff --git a/engine/desktop/inc/lib/init.hxx b/engine/desktop/inc/lib/init.hxx
+index aa916a1..97ed8d9 100644
+--- a/engine/desktop/inc/lib/init.hxx
++++ b/engine/desktop/inc/lib/init.hxx
+@@ -255,6 +255,7 @@ namespace desktop {
+         void transferClipboardFromView(int nSourceViewId) override;
+         void flushClipboard() override;
+         void allowPlatformPaste() override;
++        void platformClipboardMayHaveChanged() override;
+         bool hasClipboardContents() override;
+         std::string getPartId(int nPart, int nMode) override;
+         int getPartIndex(const char* pPart, int nMode) override;
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+index 8bf717d..2548d3f 100644
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -9475,6 +9475,13 @@ void COKitDocumentImpl::allowPlatformPaste() {
+     KitClipboardFactory::allowPlatformPaste(mnDocumentId);
+ }
+ 
++void COKitDocumentImpl::platformClipboardMayHaveChanged()
++{
++    SolarMutexGuard aGuard;
++    if (auto const clipboard = KitClipboardFactory::getGlobalClipboard(); clipboard.is())
++        clipboard->notifyPlatformChange();
++}
++
+ bool COKitDocumentImpl::hasClipboardContents() {
+     comphelper::ProfileZone const zone("COKitDocumentImpl::hasClipboardContents");
+     SolarMutexGuard const guard;
+diff --git a/engine/desktop/source/lib/kitclipboard.cxx b/engine/desktop/source/lib/kitclipboard.cxx
+index d46aa59..eb022e5 100644
+--- a/engine/desktop/source/lib/kitclipboard.cxx
++++ b/engine/desktop/source/lib/kitclipboard.cxx
+@@ -442,6 +442,23 @@ void KitClipboard::allowPlatformPaste() {
+     m_platformPasteEnd = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+ }
+ 
++void KitClipboard::notifyPlatformChange()
++{
++    std::vector<Reference<datatransfer::clipboard::XClipboardListener>> listeners;
++    std::optional<COKitClipboardProvider> provider;
++    {
++        osl::MutexGuard const guard(m_aMutex);
++        provider = m_oProvider;
++        listeners = m_aListeners;
++    }
++    if (!provider || !provider->ownsClipboard || provider->ownsClipboard())
++        return;
++    datatransfer::clipboard::ClipboardEvent event;
++    event.Contents = getContents();
++    for (auto const& listener : listeners)
++        listener->changedContents(event);
++}
++
+ bool KitClipboard::holdsAsLatestCopy(
+     Reference<css::datatransfer::XTransferable> const & transferable)
+ {
+diff --git a/engine/desktop/source/lib/kitclipboard.hxx b/engine/desktop/source/lib/kitclipboard.hxx
+index fb5469e..aa5f3a6 100644
+--- a/engine/desktop/source/lib/kitclipboard.hxx
++++ b/engine/desktop/source/lib/kitclipboard.hxx
+@@ -87,6 +87,9 @@ public:
+     // included, for a short time:
+     void allowPlatformPaste();
+ 
++    // 한자리: 플랫폼이 우리 것이 아닌 내용을 갖고 있으면 듣는 쪽에 바뀌었다고 알린다.
++    void notifyPlatformChange();
++
+     // Whether a paste into the document has anything to paste (for such a clipboard, not counting
+     // the placeholder that getContents gives then):
+     bool hasContents();
+diff --git a/engine/include/COKit/COKit.hxx b/engine/include/COKit/COKit.hxx
+index 195aa23..58bbb09 100644
+--- a/engine/include/COKit/COKit.hxx
++++ b/engine/include/COKit/COKit.hxx
+@@ -1206,6 +1206,9 @@ struct COKitDocument
+     // paste that the user started (may be called on any thread, as it takes no engine lock):
+     virtual void allowPlatformPaste() = 0;
+ 
++    // 한자리: 다른 앱이 플랫폼 클립보드를 바꿨을 수 있을 때 부른다. 붙여넣기를 할 수 있는지 문서가 다시 알아본다.
++    virtual void platformClipboardMayHaveChanged() = 0;
++
+     // Whether the clipboard that a paste into this document reads offers any format:
+     virtual bool hasClipboardContents() = 0;
+ 
+diff --git a/kit/ChildSession.cpp b/kit/ChildSession.cpp
+index 6d59782..50b9c21 100644
+--- a/kit/ChildSession.cpp
++++ b/kit/ChildSession.cpp
+@@ -763,6 +763,7 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
+                tokens.equals(0, "exportas") ||
+                tokens.equals(0, "useractive") ||
+                tokens.equals(0, "userinactive") ||
++               tokens.equals(0, "platformclipboardstate") ||
+                tokens.equals(0, "viewparked") ||
+                tokens.equals(0, "windowcommand") ||
+                tokens.equals(0, "asksignaturestatus") ||
+@@ -1139,6 +1140,11 @@ bool ChildSession::_handleInput(const char *buffer, std::size_t length)
+             setIsActive(false);
+             _docManager->trimIfInactive();
+         }
++        else if (tokens.equals(0, "platformclipboardstate"))
++        {
++            getLOKitDocument()->setView(_viewId);
++            getLOKitDocument()->platformClipboardMayHaveChanged();
++        }
+         else if (tokens.equals(0, "viewparked"))
+         {
+             int value = 0;
+diff --git a/wsd/ClientSession.cpp b/wsd/ClientSession.cpp
+index 0ee5a91..724dd8a 100644
+--- a/wsd/ClientSession.cpp
++++ b/wsd/ClientSession.cpp
+@@ -3147,6 +3147,7 @@ bool ClientSession::_handleInput(const char *buffer, std::size_t length)
+              tokens.equals(0, "editwithpassword") ||
+              tokens.equals(0, "useractive") ||
+              tokens.equals(0, "userinactive") ||
++             tokens.equals(0, "platformclipboardstate") ||
+              tokens.equals(0, "paintwindow") ||
+              tokens.equals(0, "windowcommand") ||
+              tokens.equals(0, "asksignaturestatus") ||
+diff --git a/wsd/protocol.txt b/wsd/protocol.txt
+index f6582cd..e69321e 100644
+--- a/wsd/protocol.txt
++++ b/wsd/protocol.txt
+@@ -1272,6 +1272,11 @@ userinactive
+ 
+     See 'useractive'.
+ 
++platformclipboardstate
++
++    Sent by the apps when another program may have changed the system clipboard,
++    so that the engine looks again whether there is something to paste.
++
+ viewparked value=<0|1>
+ 
+     Sent by coolwsd for its own view, never by a client. value=1 says that the

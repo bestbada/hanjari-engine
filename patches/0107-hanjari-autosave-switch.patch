@@ -1,0 +1,240 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index e0d368d..406e9d4 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -84,6 +84,7 @@ import java.util.HashMap;
+ import java.util.Locale;
+ import java.util.Map;
+ import java.util.Objects;
++import java.util.UUID;
+ import java.util.concurrent.LinkedBlockingQueue;
+ import java.util.concurrent.BlockingQueue;
+ import java.util.concurrent.ExecutorService;
+@@ -130,8 +131,10 @@ public class LOActivity extends AppCompatActivity {
+     // 한자리: 저장하지 않고 닫을 때 묻는다. 엔진의 자동 저장도 원본에 쓰므로, "저장 안 함"은 아래 사본으로 되돌린다
+     /** The content the user last opened or saved, or null when there is no copy to go back to. */
+     private volatile File mUserSavedFile = null;
+-    /** An autosave wrote content to the document that the user has not saved. */
++    /** A failed save may have left the original cut short. */
+     private volatile boolean mAutosavedOver = false;
++    // 한자리: 엔진이 스스로 저장한 것은 원본에 쓰지 않고 여기에 둔다. 앱 홈의 "저장하지 못한 문서"가 이 폴더를 보여 준다
++    private volatile File mRecoveryCopy = null;
+     /** uptimeMillis() of a save the user asked for that has not finished, or 0. */
+     private volatile long mUserSaveAsked = 0;
+     private volatile boolean mCloseAfterSave = false;
+@@ -1125,15 +1128,46 @@ public class LOActivity extends AppCompatActivity {
+         mAutosavedOver = false;
+         if (old != null)
+             old.delete();
++        dropRecoveryCopy();
++    }
++
++    /** Keep what the engine saved on its own, for the case that the app goes away before the user saves. */
++    private void keepRecoveryCopy() {
++        if (!isDocEditable || mTempFile == null || mTempFile.length() == 0)
++            return;
++        try {
++            File copy = mRecoveryCopy;
++            if (copy == null) {
++                final File dir = new File(getFilesDir(), "autosave");
++                Files.createDirectories(dir.toPath());
++                // The app reads the name after the UUID, and a file name may not get longer than 255 bytes.
++                String name = getFileName(true);
++                name = name == null ? "document" : new File(name).getName();
++                final int dot = name.lastIndexOf('.');
++                String stem = dot > 0 ? name.substring(0, dot) : name;
++                if (stem.codePointCount(0, stem.length()) > 50)
++                    stem = stem.substring(0, stem.offsetByCodePoints(0, 50));
++                copy = new File(dir, UUID.randomUUID() + "_" + stem + (dot > 0 ? name.substring(dot) : ""));
++            }
++            final File part = new File(copy.getPath() + ".tmp");
++            Files.copy(mTempFile.toPath(), part.toPath(), StandardCopyOption.REPLACE_EXISTING);
++            Files.move(part.toPath(), copy.toPath(), StandardCopyOption.REPLACE_EXISTING);
++            mRecoveryCopy = copy;
++        } catch (Exception e) {
++            Log.e(TAG, "keepRecoveryCopy: " + e.getMessage());
++        }
++    }
++
++    private void dropRecoveryCopy() {
++        final File copy = mRecoveryCopy;
++        mRecoveryCopy = null;
++        if (copy != null)
++            copy.delete();
+     }
+ 
+     private void askToSaveAndClose() {
+         if (!documentLoaded || isFinishing())
+             return;
+-        if (mUserSavedFile == null) { // 되돌릴 사본이 없으면 예전처럼 저장하고 닫는다
+-            closeDocumentAndFinish();
+-            return;
+-        }
+         new AlertDialog.Builder(this)
+                 .setMessage(R.string.ask_save_before_close)
+                 .setPositiveButton(R.string.save_and_close, (dialog, which) -> {
+@@ -1150,6 +1184,7 @@ public class LOActivity extends AppCompatActivity {
+                             if (!copyBackToIntent(mTempFile))
+                                 reportSaveToFileFailed();
+                         }
++                        dropRecoveryCopy();
+                         finishAndRemoveTask();
+                     });
+                 })
+@@ -1161,17 +1196,18 @@ public class LOActivity extends AppCompatActivity {
+     private void documentSaved(String result) {
+         if (mDiscarding)
+             return;
++        final long asked = mUserSaveAsked;
++        if (asked == 0) {
++            keepRecoveryCopy();
++            return;
++        }
+         if (!copyBackToIntent(mTempFile)) {
++            keepRecoveryCopy();
+             originalNotWritten();
+             return;
+         }
+         mLeftUnsaved = false;
+ 
+-        final long asked = mUserSaveAsked;
+-        if (asked == 0) {
+-            mAutosavedOver = true;
+-            return;
+-        }
+         keepUserSaved();
+         // An autosave that was already running may finish first. It is not the save that was asked for.
+         long duration = 0;
+@@ -1201,7 +1237,7 @@ public class LOActivity extends AppCompatActivity {
+         reportSaveToFileFailed();
+         runOnUiThread(() -> {
+             if (mWebView != null)
+-                mWebView.evaluateJavascript("window.app && app.map && (app.map._unsavedByUser = true)", null);
++                mWebView.evaluateJavascript("window.app && app.map && (app.map._unsavedByUser = true, app.map.fire('hanjariautosaveoff'))", null);
+         });
+     }
+ 
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+index d515181..d428ee6 100644
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1873,6 +1873,36 @@ html.hanjari-phone {
+ 	font-weight: bold;
+ }
+ 
++/* 자동 저장 스위치. 기존 한자리의 #auto와 같은 모양 */
++#hanjari-auto i {
++	position: relative;
++	width: 32px;
++	height: 18px;
++	border-radius: 9px;
++	background: #ffffff59;
++	transition: background 0.16s;
++}
++
++#hanjari-auto i::after {
++	content: '';
++	position: absolute;
++	left: 3px;
++	top: 3px;
++	width: 12px;
++	height: 12px;
++	border-radius: 50%;
++	background: #fff;
++	transition: left 0.16s;
++}
++
++#hanjari-auto[aria-checked='true'] i {
++	background: #4fc38a;
++}
++
++#hanjari-auto[aria-checked='true'] i::after {
++	left: 17px;
++}
++
+ /* 손가락으로 누른 뒤에는 :hover가 남는다. jsdialogs.css의 마우스용 색이 덮지 않게 한다 */
+ #hanjari-top button:hover,
+ #hanjari-actions button:hover {
+@@ -1963,6 +1993,7 @@ html.hanjari-phone {
+ 	line-height: 11px;
+ }
+ 
++.hanjari-phone .main-nav.readonly #hanjari-auto,
+ .hanjari-phone .main-nav.readonly #hanjari-save {
+ 	display: none;
+ }
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+index 89d6854..f166a14 100644
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -144,6 +144,8 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 	// 한자리: 기존 한자리처럼 윗줄에 홈과 문서 이름, 그 아래에 저장 줄을 둔다. 모양은 notebookbar.css
+ 	_createPhoneTop: function() {
+ 		$('#hanjari-top, #hanjari-actions').remove();
++		this._map.off('hanjariautosaveoff', this._onAutoSaveOff, this);
++		this._map.on('hanjariautosaveoff', this._onAutoSaveOff, this);
+ 		const nav = document.querySelector('.main-nav');
+ 		const add = (parent, id, text, path, run, label) => {
+ 			const button = window.L.DomUtil.create('button', '', parent);
+@@ -170,6 +172,14 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 		const actions = window.L.DomUtil.create('div', '', nav);
+ 		actions.id = 'hanjari-actions';
+ 		add(actions, 'hanjari-save', _('Save'), 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6', () => app.dispatcher.dispatch('save'));
++		const auto = window.L.DomUtil.create('button', '', actions);
++		auto.id = 'hanjari-auto';
++		auto.type = 'button';
++		auto.setAttribute('role', 'switch');
++		auto.append(document.createElement('i'), _('AutoSave'));
++		auto.setAttribute('aria-label', _('AutoSave'));
++		auto.setAttribute('aria-checked', String(!!this._autoSaveTimer));
++		auto.addEventListener('click', () => this._setAutoSave(!this._autoSaveTimer));
+ 		// 원래 형식만 쓴다(0047). 내보낼 수 없는 형식(docm 등)이면 두 단추를 두지 않는다
+ 		const own = app.getExportFormats(this._map.getDocType())[0];
+ 		if (own) {
+@@ -179,7 +189,29 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 		add(actions, 'hanjari-print', _('Print'), 'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z', () => window.postMobileMessage('PRINT'));
+ 	},
+ 
++	// 한자리: 기존 한자리처럼 문서마다 사용자가 켤 때만 원본에 저절로 저장한다. 엔진이 스스로 하는 저장은 되살리기 사본에만 쓴다(LOActivity)
++	_setAutoSave: function(on) {
++		if (on === !!this._autoSaveTimer) return;
++		const save = () => {
++			if (this._map.isEditMode() && (this._map._unsavedByUser || app.file.modified))
++				this._map.save(true /* dontTerminateEdit */, false /* dontSaveIfUnmodified */);
++		};
++		clearInterval(this._autoSaveTimer);
++		this._autoSaveTimer = on ? setInterval(save, 30000) : null;
++		if (on) save();
++		const button = document.getElementById('hanjari-auto');
++		if (button) button.setAttribute('aria-checked', String(on));
++		this._map.uiManager.showSnackbar(on ? _('AutoSave is on. Changes are saved to the original file every 30 seconds.') : _('AutoSave is off.'));
++	},
++
++	_onAutoSaveOff: function() {
++		this._setAutoSave(false);
++	},
++
+ 	onRemove: function() {
++		clearInterval(this._autoSaveTimer);
++		this._autoSaveTimer = null;
++		this._map.off('hanjariautosaveoff', this._onAutoSaveOff, this);
+ 		$('#hanjari-top, #hanjari-actions').remove();
+ 		app.events.off('contextchange', this.onContextChange);
+ 		app.events.off('updatepermission', this._onUpdatePermissionBound);
+diff --git a/browser/src/map/Map.js b/browser/src/map/Map.js
+index 3289344..0950568 100644
+--- a/browser/src/map/Map.js
++++ b/browser/src/map/Map.js
+@@ -927,9 +927,10 @@ window.L.Map = window.L.Evented.extend({
+ 	// bar or directly in the cell. app.file.textCursor.visible mirrors the
+ 	// core's cursorvisible: message, which is set for both; the formula-bar
+ 	// checks catch a focused-but-not-yet-typed-into formula bar as well.
+-	// 한자리: 닫을 때 물을지. app.file.modified는 자동 저장으로도 꺼지므로 따로 적는다
++	// 한자리: 닫을 때 물을지. app.file.modified는 자동 저장으로도 꺼지므로 따로 적는다.
++	// 저장하는 동안 친 글은 _unsavedByUser에 안 남을 수 있어 app.file.modified도 본다
+ 	hasUnsavedChanges: function () {
+-		return !!this._unsavedByUser || (!!this._docLayer && app.isEditingCell());
++		return !!this._unsavedByUser || app.file.modified || (!!this._docLayer && app.isEditingCell());
+ 	},
+ 
+ 	acceptPendingCellEdit: function () {

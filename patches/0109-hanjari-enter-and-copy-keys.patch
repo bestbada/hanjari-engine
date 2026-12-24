@@ -1,0 +1,42 @@
+diff --git a/browser/src/layer/marker/TextInput.js b/browser/src/layer/marker/TextInput.js
+index da811cd..c099250 100644
+--- a/browser/src/layer/marker/TextInput.js
++++ b/browser/src/layer/marker/TextInput.js
+@@ -1579,7 +1579,8 @@ window.L.TextInput = window.L.Layer.extend({
+ 		else {
+ 			this._deleteHint = '';
+ 		}
+-		this._newlineHint = ev.keyCode === 13;
++		// 한자리: Ctrl+Enter, Alt+Enter는 Map.Keyboard가 보낸다. 여기 남겨 두면 다음에 친 글자가 줄바꿈으로 바뀐다.
++		this._newlineHint = ev.keyCode === 13 && !ev.ctrlKey && !ev.altKey;
+ 		this._linebreakHint = this._newlineHint && ev.shiftKey;
+ 
+ 		// In Firefox 117 up to 120 no copy/cut input event is emitted when CTRL+C/X is pressed
+diff --git a/browser/src/map/handler/Map.Keyboard.js b/browser/src/map/handler/Map.Keyboard.js
+index 1636622..5331f9f 100644
+--- a/browser/src/map/handler/Map.Keyboard.js
++++ b/browser/src/map/handler/Map.Keyboard.js
+@@ -981,8 +981,10 @@ window.L.Map.Keyboard = window.L.Handler.extend({
+ 			unoKeyCode = UNOKey.QUOTELEFT;
+ 
+ 		// 한자리: 셀에 쓰는 중에는 기존 한자리와 엑셀처럼 Alt+Enter가 줄바꿈, Ctrl+Enter가 고른 칸 채우기다. 엔진은 둘이 서로 바뀌어 있다.
++		// 쓰는 중이 아니면 엔진에서 둘 다 아무 일도 안 한다. 커서는 첫 글자보다 늦게 켜지므로 여기서 보지 않는다(보면 빨리 칠 때 앞 글이 지워진다).
+ 		if (keyCode === 13 && String(app.UI.language.fromURL).startsWith('ko') && this._map.getDocType() === 'spreadsheet' &&
+-		    app.file.textCursor.visible && (this.modifier === app.UNOModifier.ALT || this.modifier === app.UNOModifier.CTRL)) {
++		    (app.file.textCursor.visible || !GraphicSelection.hasActiveSelection()) &&
++		    (this.modifier === app.UNOModifier.ALT || this.modifier === app.UNOModifier.CTRL)) {
+ 			if (GraphicSelection.hasActiveSelection()) {
+ 				// 도형 안의 글에서는 둘 다 그냥 줄바꿈이다.
+ 				if (keyEventFn && ev.type === 'keydown') {
+@@ -1427,6 +1429,11 @@ window.L.Map.Keyboard = window.L.Handler.extend({
+ 
+ 		// Control + INSERT
+ 		if (this._isCtrlKey(e) && e.keyCode === this.keyCodes.INSERT) {
++			// 한자리: 안드로이드에서는 'copy' 이벤트가 초점을 숨은 칸에 남겨 뒤에 친 글자가 사라진다(_ignoreKeyEvent의 Shift+Delete와 같다).
++			if (window.ThisIsTheAndroidApp) {
++				e.preventDefault();
++				app.socket.sendMessage('uno .uno:Copy');
++			}
+ 			return true;
+ 		}
+ 

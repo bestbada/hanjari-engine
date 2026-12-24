@@ -1,0 +1,52 @@
+diff --git a/browser/src/control/Control.Tabs.js b/browser/src/control/Control.Tabs.js
+index bb06f9b..5ab0118 100644
+--- a/browser/src/control/Control.Tabs.js
++++ b/browser/src/control/Control.Tabs.js
+@@ -455,7 +455,7 @@ window.L.Control.Tabs = window.L.Control.extend({
+ 
+ 			const isUNO = key.startsWith('.uno:');
+ 			if (Object.prototype.hasOwnProperty.call(data, '_uno')) key = data._uno;
+-			let text = isUNO ? _UNO(key, 'spreadsheet', true) : data.text;
++			let text = isUNO && !data.text ? _UNO(key, 'spreadsheet', true) : data.text;
+ 			const checked = Object.prototype.hasOwnProperty.call(data, '_checked')
+ 				&& data._checked();
+ 			entries.push({
+diff --git a/browser/src/control/Control.FormulaBarJSDialog.js b/browser/src/control/Control.FormulaBarJSDialog.js
+index 8aeeaf3..dcbe609 100644
+--- a/browser/src/control/Control.FormulaBarJSDialog.js
++++ b/browser/src/control/Control.FormulaBarJSDialog.js
+@@ -125,7 +125,7 @@ class FormulaBar {
+ 						{
+ 							id: 'cancelformula',
+ 							type: 'customtoolitem',
+-							text: _UNO('.uno:Cancel', 'spreadsheet'),
++							text: _('Cancel'),
+ 							visible: false
+ 						}
+ 					]
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+index 89d6854..080f3e0 100644
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -1303,7 +1303,7 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 				childrenArray = [
+ 					{
+ 						'type': 'toolitem',
+-						'text': _UNO('.uno:SidebarDeck.ElementsDeck', '', true),
++						'text': _('Elements'),
+ 						'command': '.uno:SidebarDeck.ElementsDeck'
+ 					}
+ 				];
+diff --git a/browser/src/control/Control.NotebookbarImpress.js b/browser/src/control/Control.NotebookbarImpress.js
+index fd25fe7..e3e0d4e 100644
+--- a/browser/src/control/Control.NotebookbarImpress.js
++++ b/browser/src/control/Control.NotebookbarImpress.js
+@@ -2347,7 +2347,7 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 					{
+ 						'type': 'bigtoolitem',
+ 						'id': 'table-select-cell',
+-						'text': _UNO('.uno:EntireCell', 'presentation', true),
++						'text': _UNO('.uno:EntireCell', 'text', true),
+ 						'command': '.uno:EntireCell',
+ 						'accessibility': { focusBack: true,	combination: 'EC', de: null }
+ 					},
