@@ -2164,7 +2164,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Arrange"
-msgstr "정렬"
+msgstr "순서"
 
 #. EpdQH
 #: DrawImpressCommands.xcu
@@ -7114,7 +7114,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "A~rrange"
-msgstr "정렬(~R)"
+msgstr "순서(~R)"
 
 #. wxC2C
 #: GenericCommands.xcu
@@ -11474,7 +11474,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Arrange"
-msgstr "정렬"
+msgstr "순서"
 
 #. 7DFV2
 #: WriterCommands.xcu
@@ -15387,3 +15387,13 @@ msgctxt ""
 "value.text"
 msgid "Assign Macro..."
 msgstr "매크로 지정..."
+
+#. 6TUDH
+#: DrawImpressCommands.xcu
+msgctxt ""
+"DrawImpressCommands.xcu\n"
+"..DrawImpressCommands.UserInterface.Popups..uno:ArrangeMenu\n"
+"Label\n"
+"value.text"
+msgid "~Arrange"
+msgstr "순서(~A)"
