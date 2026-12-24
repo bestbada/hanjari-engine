@@ -1,0 +1,13 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 5b75759..594bbf1 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -1781,7 +1781,7 @@ public class LOActivity extends AppCompatActivity {
+         String apkFile = app.getPackageResourcePath();
+         AssetManager assetManager = app.getAssets();
+         String uiMode = (app.getResources().getBoolean(R.bool.isLargeScreen) && !isChromeOS(app)) ? "notebookbar" : "classic";
+-        String userName = PreferenceManager.getDefaultSharedPreferences(app).getString(USER_NAME_KEY, "Guest User");
++        String userName = PreferenceManager.getDefaultSharedPreferences(app).getString(USER_NAME_KEY, "익명");
+         initializeEngine(dataDir, cacheDir, apkFile, assetManager, uiMode, userName);
+     }
+ 

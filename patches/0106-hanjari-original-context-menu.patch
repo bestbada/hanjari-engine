@@ -1,0 +1,691 @@
+diff --git a/browser/Makefile.am b/browser/Makefile.am
+index 6c6d771..b837411 100644
+--- a/browser/Makefile.am
++++ b/browser/Makefile.am
+@@ -1059,6 +1059,7 @@ COOL_JS_LST =\
+ 	src/control/Notebookbar.WriterTableDesignTab.ts \
+ 	src/control/Notebookbar.HanjariDrawTab.ts \
+ 	src/control/Notebookbar.HanjariRibbon.js \
++	src/control/Control.HanjariContextMenu.js \
+ 	src/control/NotebookbarLayoutSection.tsx \
+ 	src/control/Control.Notebookbar.js \
+ 	src/control/Control.NotebookbarWriter.js \
+@@ -2150,6 +2151,7 @@ pot:
+ 		src/control/Notebookbar.WriterTableDesignTab.ts \
+ 		src/control/Notebookbar.HanjariDrawTab.ts \
+ 		src/control/Notebookbar.HanjariRibbon.js \
++		src/control/Control.HanjariContextMenu.js \
+ 		src/control/Sidebar.FromNotebookbarPanel.ts \
+ 		src/control/Control.Notebookbar.js \
+ 		src/control/Control.NotebookbarBase.ts \
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+new file mode 100644
+index 0000000..721f604
+--- /dev/null
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -0,0 +1,637 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++/*
++ * 글머리: 한국어 화면의 우클릭(폰은 길게 누르기) 메뉴를 무료판과 같은 이름과 순서로 다시 묶는다.
++ * 무료판에 없는 항목은 버리지 않고 맨 끝의 "더 보기"로 옮긴다.
++ *
++ * 표 한 줄은 '이름=명령', '|'는 나눔 선, [이름, [줄…]]은 아래 메뉴.
++ * 명령은 '.uno:'를 뺀 이름이고, 쉼표로 여럿을 적으면 엔진이 보낸 첫 번째 것을 쓴다.
++ * '!'로 시작하는 명령은 엔진이 보낸 메뉴에 있을 때만 쓴다.
++ */
++
++/* global app JSDialog */
++
++(function () {
++	const EDIT = ['잘라내기=Cut', '복사=Copy', '붙여넣기=Paste'];
++	const ORDER = [
++		'순서',
++		[
++			'맨 앞으로 보내기=!BringToFront',
++			'맨 뒤로 보내기=!SendToBack',
++			'앞으로 보내기=!ObjectForwardOne,!Forward',
++			'뒤로 보내기=!ObjectBackOne,!Backward',
++			'|',
++			'그룹=!FormatGroup',
++			'그룹 해제=!FormatUngroup',
++		],
++	];
++	const ALIGN = [
++		'정렬',
++		[
++			'왼쪽 정렬=!ObjectAlignLeft',
++			'가운데 정렬=!AlignCenter',
++			'오른쪽 정렬=!ObjectAlignRight',
++			'|',
++			'위쪽 정렬=!AlignUp',
++			'중간 정렬=!AlignMiddle',
++			'아래쪽 정렬=!AlignDown',
++			'|',
++			'수평 분포=!DistributeHorzCenter',
++			'수직 분포=!DistributeVertCenter',
++		],
++	];
++	const MERGE = [
++		'도형 병합',
++		['병합=!Merge', '빼기=!Substract', '교차=!Intersect'],
++	];
++	const WRAP = [
++		'배치 스타일',
++		[
++			'텍스트에 맞춰=!SetAnchorToChar',
++			'|',
++			'정사각형=!WrapOn',
++			'빽빽하게=!WrapContour',
++			'텍스트 앞에=!WrapThrough',
++			'상단 및 하단=!WrapOff',
++			'|',
++			'텍스트 뒤=!WrapThroughTransparencyToggle',
++			'|',
++			'둘러싸기 경계 편집=!ContourDialog',
++		],
++	];
++	const ROTATE = [
++		'회전',
++		[
++			'오른쪽으로 90도 회전=!RotateRight',
++			'왼쪽으로 90도 회전=!RotateLeft',
++			'자유 회전=!ToggleObjectRotateMode',
++			'|',
++			'좌우대칭=!FlipHorizontal,!ObjectMirrorHorizontal,!MirrorHorz',
++			'상하대칭=!FlipVertical,!ObjectMirrorVertical,!MirrorVert',
++		],
++	];
++	const LINK = [
++		'하이퍼링크=!InsertHyperlink',
++		[
++			'하이퍼링크',
++			[
++				'하이퍼링크 열기=!OpenHyperlinkOnCursor',
++				'하이퍼링크 편집=!EditHyperlink',
++				'하이퍼링크 주소 복사=!CopyHyperlinkLocation',
++				'하이퍼링크 제거=!RemoveHyperlink',
++			],
++		],
++	];
++	const NOTE = [
++		'코멘트 추가=!InsertAnnotation',
++		'코멘트 편집=!EditAnnotation',
++		'코멘트 삭제=!DeleteNote',
++	];
++	const STYLE = [
++		'스타일로 서식 지정',
++		[
++			'새 스타일 만들기=StyleNewByExample',
++			'현재 스타일 업데이트=StyleUpdateByExample',
++		],
++	];
++	const object = (last) => [
++		'누끼따기=!cutout',
++		'|',
++		...EDIT,
++		'|',
++		ORDER,
++		ALIGN,
++		MERGE,
++		WRAP,
++		ROTATE,
++		'|',
++		'캡션 삽입=!InsertCaptionDialog',
++		'매크로 지정=!AssignMacro',
++		'그림으로 저장=!SaveGraphic',
++		...LINK,
++		'|',
++		'자르기=!Crop',
++		'실제 크기=!OriginalSize',
++		'이미지 바꾸기=!ChangePicture',
++		'꼭짓점 수정=!ToggleObjectBezierMode',
++		'차트 편집=!ObjectMenue?VerbID:short=-1',
++		'|',
++		last,
++		'|',
++		...NOTE,
++	];
++	const CELL_ALIGN = [
++		'정렬',
++		[
++			'맨 위=CellVertTop',
++			'가운데=CellVertCenter',
++			'아래쪽=CellVertBottom',
++			'|',
++			'왼쪽=LeftPara',
++			'가운데=CenterPara',
++			'오른쪽=RightPara',
++			'양쪽 맞춤=JustifyPara',
++		],
++	];
++	const CLEAR = [
++		'지우기',
++		[
++			'모두=Delete?Flags:string=SVDFNTO',
++			'텍스트=Delete?Flags:string=SVDF',
++			'서식=ResetAttributes',
++			'코멘트=Delete?Flags:string=N',
++		],
++	];
++	const NUMBER = [
++		'숫자 형식',
++		[
++			'일반=NumberFormatStandard',
++			'숫자=NumberFormatDecimal',
++			'지수=NumberFormatScientific',
++			'통화=NumberFormatCurrency',
++			'날짜=NumberFormatDate',
++			'시간=NumberFormatTime',
++			'백분율=NumberFormatPercent',
++			'|',
++			'기타 형식=FormatCellDialog',
++		],
++	];
++	const CONDITION = '조건부 서식=ConditionalFormatManagerDialog';
++	const FREEZE = '창 고정=FreezePanes';
++
++	const TABLES = {
++		textText: [
++			...EDIT,
++			'|',
++			'문단 고급 설정=ParagraphDialog',
++			'|',
++			...NOTE,
++			...LINK,
++			'|',
++			STYLE,
++		],
++		textTable: [
++			...EDIT,
++			'|',
++			[
++				'선택',
++				['행=EntireRow', '열=EntireColumn', '셀=EntireCell', '표=SelectTable'],
++			],
++			[
++				'삽입',
++				[
++					'왼쪽 열=!InsertColumnsBefore',
++					'오른쪽 열=!InsertColumnsAfter',
++					'행 위=!InsertRowsBefore',
++					'행 아래=!InsertRowsAfter',
++					'|',
++					'여러 행=!InsertRowDialog',
++					'여러 열=!InsertColumnDialog',
++				],
++			],
++			['삭제', ['행=!DeleteRows', '열=!DeleteColumns', '표=!DeleteTable']],
++			'|',
++			'셀 병합=!MergeCells',
++			'셀 분할...=!SplitCell',
++			'|',
++			'행 높이 균등 분배=!DistributeRows',
++			'열 너비 균등 분배=!DistributeColumns',
++			'|',
++			CELL_ALIGN,
++			'|',
++			'캡션 삽입=!InsertCaptionDialog',
++			'표 고급 설정=!TableDialog',
++			'|',
++			...NOTE,
++			...LINK,
++			'문단 고급 설정=ParagraphDialog',
++			'|',
++			STYLE,
++		],
++		spreadsheetCell: [
++			...EDIT,
++			'|',
++			[
++				'삽입',
++				[
++					'셀을 오른쪽으로 이동=InsertCellsRight',
++					'셀을 아래로 이동=InsertCellsDown',
++					'전체 행=InsertRowsBefore',
++					'전체 열=InsertColumnsBefore',
++				],
++			],
++			[
++				'삭제',
++				[
++					'셀을 왼쪽으로 이동=DeleteCell?Flags:string=L',
++					'셀을 위로 이동=DeleteCell?Flags:string=U',
++					'전체 행=DeleteRows',
++					'전체 열=DeleteColumns',
++				],
++			],
++			CLEAR,
++			'|',
++			[
++				'정렬',
++				[
++					'오름차순=SortAscending',
++					'내림차순=SortDescending',
++					'|',
++					'정렬=DataSort',
++				],
++			],
++			[
++				'필터',
++				[
++					'자동 필터=DataFilterAutoFilter',
++					'필터 지우기=DataFilterRemoveFilter',
++				],
++			],
++			'|',
++			...NOTE,
++			'|',
++			'셀 서식=!FormatCellDialog',
++			NUMBER,
++			CONDITION,
++			'|',
++			'드롭다운 목록에서 선택=!DataSelect',
++			'이름 정의=AddName',
++			'함수 삽입=FunctionDialog',
++			'하이퍼링크=HyperlinkDialog',
++			'|',
++			FREEZE,
++		],
++		presentationText: [
++			...EDIT,
++			'|',
++			CELL_ALIGN,
++			'|',
++			'단락 고급 설정=!ParagraphDialog',
++			'|',
++			...NOTE,
++			...LINK,
++		],
++		presentationSlide: [
++			'붙여넣기=Paste',
++			'|',
++			'새 슬라이드=InsertPage',
++			'슬라이드 삭제=DeletePage',
++			'|',
++			'레이아웃 변경={SlideLayoutMenu}',
++			'슬라이드 설정=!SlideSetup',
++			'|',
++			[
++				'가이드',
++				['가이드 표시=!HelplinesVisible', '가이드에 맞추기=!HelplinesUse'],
++			],
++			[
++				'눈금선',
++				['눈금선 표시=!GridVisible', '객체를 그리드에 정렬하기=!GridUse'],
++			],
++			'자=!ShowRuler',
++		],
++	};
++	TABLES.presentationTable = TABLES.textTable.map((x) =>
++		x === STYLE || x === '문단 고급 설정=ParagraphDialog' ? '|' : x,
++	);
++	// 화면이 스스로 만드는 메뉴. 명령 자리에는 그 메뉴의 id도 쓴다
++	const HEADER = (before, after, remove, size, best, hide, show, name) => [
++		...EDIT,
++		'|',
++		name[0] + '=' + before,
++		name[1] + '=' + after,
++		'삭제=' + remove,
++		CLEAR,
++		'|',
++		'셀 서식=FormatCellDialog',
++		NUMBER,
++		CONDITION,
++		'|',
++		[
++			name[2] + ' 설정',
++			[name[2] + ' 자동 맞춤=' + best, '사용자 정의 ' + name[2] + '=' + size],
++		],
++		'숨기기=' + hide,
++		'숨기기 취소=' + show,
++		'|',
++		FREEZE,
++	];
++	const DROPDOWNS = {
++		'col-header-menu': HEADER(
++			'!InsertColumnsBefore',
++			'!InsertColumnsAfter',
++			'!DeleteColumns',
++			'!ColumnWidth',
++			'!SetOptimalColumnWidth',
++			'!HideColumn',
++			'!ShowColumn',
++			['왼쪽에 삽입', '오른쪽에 삽입', '열 너비'],
++		),
++		'row-header-menu': HEADER(
++			'!InsertRowsBefore',
++			'!InsertRowsAfter',
++			'!DeleteRows',
++			'!RowHeight',
++			'!SetOptimalRowHeight',
++			'!HideRow',
++			'!ShowRow',
++			['위에 삽입', '아래에 삽입', '행 높이'],
++		),
++		'spreadsheet-tab-menu': [
++			'삽입=!insertsheetbefore',
++			'뒤에 삽입=!insertsheetafter',
++			'삭제=!Remove',
++			'이름 바꾸기=!RenameTable',
++			'이동 또는 복사=!Move,!CopyTab',
++			'시트 복제=!DuplicateSheet',
++			'|',
++			'숨기기=!Hide',
++			'숨기기 취소=!Show',
++			'|',
++			'보호=!Protect',
++			'탭 색상=!SetTabBgColor',
++			'탭 색상 지우기=!resettabcolor',
++			'|',
++			'왼쪽으로 이동=!movesheetleft',
++			'오른쪽으로 이동=!movesheetright',
++			'모든 워크시트 선택=TableSelectAll',
++		],
++		'slide-img-menu': [
++			'복사=!copy',
++			'붙여넣기=!paste',
++			'|',
++			'새 슬라이드=!newslide',
++			'슬라이드 복제=!duplicateslide',
++			'슬라이드 삭제=!delete',
++			'슬라이드 감추기=!hideslide',
++			'슬라이드 표시=!showslide',
++			'|',
++			'레이아웃 변경=!changelayout',
++			'슬라이드 이름 바꾸기=!renameslide',
++			'슬라이드 설정=!slideproperties',
++			'|',
++			'구역 추가=!addsection',
++			'슬라이드 쇼 시작=!startfromcurrent',
++		],
++	};
++
++	const on = () => document.documentElement.lang.startsWith('ko');
++	const uno = (name) => (/^[A-Z]/.test(name) ? '.uno:' + name : name);
++	const tidy = (list) =>
++		list.filter(
++			(e, i) =>
++				e.type !== 'separator' ||
++				(i > 0 &&
++					list[i - 1].type !== 'separator' &&
++					list.slice(i).some((x) => x.type !== 'separator')),
++		);
++
++	/** 표대로 묶는다. have(명령)는 원래 메뉴의 항목, make(이름, 명령, 항목)와 group(이름, 아래)은 그 메뉴의 꼴로 만든다. */
++	function arrange(table, have, make, group) {
++		const used = new Set();
++		const lines = (rows) =>
++			tidy(
++				rows
++					.map((row) => {
++						if (row === '|')
++							return { type: 'separator', command: '', enabled: 'true' };
++						if (Array.isArray(row)) {
++							const below = lines(row[1]);
++							return below.length ? group(row[0], below) : null;
++						}
++						const at = row.indexOf('=');
++						const name = row.slice(0, at);
++						const choices = row.slice(at + 1).split(',');
++						if (choices[0][0] === '{') {
++							const menu = have(uno(choices[0].slice(1, -1)));
++							if (menu) used.add(menu.command);
++							return menu && menu.enabled !== 'false' ?
++									Object.assign({}, menu, {
++										text: name,
++										translated: true,
++										menu: menu.menu.map((m) =>
++											m.text ?
++												Object.assign({}, m, {
++													text: m.text.replace(/\(~.\)|~/g, ''),
++													translated: true,
++												})
++											:	m,
++										),
++									})
++								:	null;
++						}
++						for (const choice of choices) {
++							const command = uno(choice.replace('!', ''));
++							const item = have(command);
++							if (item) {
++								used.add(command);
++								if (item.enabled !== 'false') return make(name, command, item);
++							} else if (
++								choice[0] !== '!' &&
++								app.map.stateChangeHandler.getItemValue(command) !== 'disabled'
++							)
++								return make(name, command, null);
++						}
++						return null;
++					})
++					.filter(Boolean),
++			);
++		return { list: lines(table), used: used };
++	}
++
++	function tableOf(type, menu) {
++		const has = (name) => menu.some((m) => m.command === '.uno:' + name);
++		// 맞춤법과 자동 채우기 메뉴는 고칠 말이 먼저 나와야 하므로 엔진의 것을 그대로 둔다
++		if (
++			menu.some(
++				(m) =>
++					/SpellCheckIgnore|AutoFill\?|SpellCheckApplySuggestion/.test(
++						m.command || '',
++					) && m.enabled !== 'false',
++			)
++		)
++			return null;
++		if (has('TableInsertMenu')) return TABLES[type + 'Table'];
++		if (has('SaveGraphic'))
++			return object(
++				type === 'text' ?
++					'이미지 고급 설정=!GraphicDialog'
++				:	'이미지 고급 설정=!TransformDialog',
++			);
++		if (has('ObjectMenue?VerbID:short=-1'))
++			return object(
++				type === 'text' ?
++					'차트 고급 설정=!FrameDialog'
++				:	'차트 고급 설정=!TransformDialog',
++			);
++		if (has('FormatArea')) return object('도형 고급 설정=!TransformDialog');
++		if (type === 'spreadsheet' && has('FormatCellDialog'))
++			return TABLES.spreadsheetCell;
++		if (type === 'text' && has('ParagraphMenu')) return TABLES.textText;
++		if (type === 'presentation' && has('SlideSetup'))
++			return TABLES.presentationSlide;
++		if (type === 'presentation' && has('ParagraphDialog'))
++			return TABLES.presentationText;
++		return null;
++	}
++
++	JSDialog.HanjariContextMenu = {
++		/** 엔진이 보낸 메뉴를 무료판의 순서로 바꾼다. */
++		arrange: function (type, menu) {
++			const table = on() && menu ? tableOf(type, menu) : null;
++			if (!table) return menu;
++			const all = {};
++			const collect = (list) =>
++				list.forEach((m) => {
++					if (m.command && !all[m.command]) all[m.command] = m;
++					if (m.menu) collect(m.menu);
++				});
++			collect(menu);
++			const made = arrange(
++				table,
++				(command) => all[command],
++				(name, command, item) => ({
++					type: 'command',
++					text: name,
++					translated: true,
++					command: command,
++					enabled: 'true',
++					checktype: item && item.checktype,
++					checked: item && item.checked,
++				}),
++				(name, below) => ({
++					type: 'menu',
++					text: name,
++					translated: true,
++					command: '',
++					enabled: 'true',
++					menu: below,
++				}),
++			);
++			const rest = (list) =>
++				tidy(
++					list
++						.filter((m) => m.type === 'separator' || !made.used.has(m.command))
++						.map((m) =>
++							m.menu ? Object.assign({}, m, { menu: rest(m.menu) }) : m,
++						)
++						.filter((m) => !m.menu || m.menu.length),
++				);
++			const more = rest(menu);
++			if (more.length)
++				made.list.push(
++					{ type: 'separator', command: '', enabled: 'true' },
++					{
++						type: 'menu',
++						text: '더 보기',
++						translated: true,
++						command: '',
++						enabled: 'true',
++						menu: more,
++					},
++				);
++			return made.list;
++		},
++	};
++
++	// 열·행 머리, 시트 탭, 슬라이드 목록의 메뉴는 화면이 스스로 만들어 이 함수로 연다
++	const open = JSDialog.OpenDropdown;
++	JSDialog.OpenDropdown = function (id, anchor, entries, callback, ...rest) {
++		if (!DROPDOWNS[id] || !on())
++			return open.call(this, id, anchor, entries, callback, ...rest);
++		const have = (command) => entries.find((e) => e.id === command);
++		const added = new Set();
++		const made = arrange(
++			DROPDOWNS[id],
++			have,
++			(name, command, item) => {
++				if (item) return Object.assign({}, item, { text: name });
++				added.add(command);
++				return {
++					id: command,
++					uno: command,
++					type: 'comboboxentry',
++					text: name,
++					img: command,
++					class: command.replace(/[^a-zA-Z0-9]/g, ''),
++				};
++			},
++			(name, below) => ({
++				id: 'hj-' + name,
++				type: 'comboboxentry',
++				text: name,
++				items: below,
++			}),
++		);
++		const left = entries.filter(
++			(e) => e.type !== 'separator' && !made.used.has(e.id),
++		);
++		const list =
++			left.length ? made.list.concat({ type: 'separator' }, left) : made.list;
++		return open.call(
++			this,
++			id,
++			anchor,
++			list,
++			function (objectType, eventType, object, data, entry) {
++				if (eventType !== 'selected' || !entry || !added.has(entry.id))
++					return callback.apply(this, arguments);
++				JSDialog.CloseAllDropdowns();
++				if (!app.map._clip || !app.map._clip.filterExecCopyPaste(entry.id))
++					app.map.sendUnoCommand(entry.id);
++				app.map.focus();
++				return true;
++			},
++			...rest,
++		);
++	};
++
++	// 슬라이드 목록의 빈 곳. 엔진에는 이 자리의 메뉴가 없다
++	const EMPTY = 'hanjari-slides-menu';
++	DROPDOWNS[EMPTY] = [
++		'새 슬라이드=InsertPage',
++		'|',
++		'눈금선 표시=GridVisible',
++		'객체를 그리드에 정렬하기=GridUse',
++		'|',
++		'슬라이드 쇼 시작=Presentation',
++	];
++	document.addEventListener('contextmenu', (event) => {
++		const list = event.target.closest && event.target.closest('#slide-sorter');
++		if (
++			!list ||
++			event.target.closest('.preview-frame') ||
++			!on() ||
++			!app.map.isEditMode()
++		)
++			return;
++		event.preventDefault();
++		let anchor = document.getElementById(EMPTY + '-pos');
++		if (!anchor) {
++			anchor = document.createElement('div');
++			anchor.id = EMPTY + '-pos';
++			document.body.append(anchor);
++		}
++		anchor.style.cssText =
++			'position: fixed; z-index: 1500; left: ' +
++			event.clientX +
++			'px; top: ' +
++			event.clientY +
++			'px;';
++		JSDialog.OpenDropdown(
++			EMPTY,
++			anchor,
++			[],
++			() => false,
++			'',
++			false,
++			false,
++			true,
++		);
++	});
++})();
+diff --git a/browser/src/control/jsdialog/Control.ContextMenu.ts b/browser/src/control/jsdialog/Control.ContextMenu.ts
+index f7e0c5d..1896a49 100644
+--- a/browser/src/control/jsdialog/Control.ContextMenu.ts
++++ b/browser/src/control/jsdialog/Control.ContextMenu.ts
+@@ -173,6 +173,11 @@ class ContextMenuControl extends JSControl {
+ 		this._amendContextMenuData(obj);
+ 		this._takeTheStatesGivenHere(obj.menu);
+ 		this._appendContributedContextMenuItems(obj.menu);
++		// 한자리: 무료판의 이름과 순서로 다시 묶는다
++		obj.menu = JSDialog.HanjariContextMenu.arrange(
++			map.getDocType(),
++			obj.menu,
++		);
+ 
+ 		const contextMenu = this._createContextMenuStructure(obj);
+ 
+@@ -748,7 +753,10 @@ class ContextMenuControl extends JSControl {
+ 				// A command that isn't a UNO command carries its own display text (and
+ 				// optionally its own icon) directly, rather than one looked up from a
+ 				// UNO command name.
+-				if (item.command && !item.command.startsWith('.uno:')) {
++				if (
++					item.command &&
++					(item.translated || !item.command.startsWith('.uno:'))
++				) {
+ 					Util.ensureValue(item.text);
+ 					itemName = item.text;
+ 					contextMenu[item.command] = {
