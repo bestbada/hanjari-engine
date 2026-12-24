@@ -1,0 +1,946 @@
+diff --git a/browser/mocha_tests/HanjariMathBar.test.ts b/browser/mocha_tests/HanjariMathBar.test.ts
+index 5f9bd15..2a87dc0 100644
+--- a/browser/mocha_tests/HanjariMathBar.test.ts
++++ b/browser/mocha_tests/HanjariMathBar.test.ts
+@@ -74,6 +74,26 @@ describe('HanjariMathBar', function () {
+ 		);
+ 	});
+ 
++	it('offers the other mode only where the document tells it', function () {
++		const bar = document.createElement('div');
++		const row = document.createElement('div');
++		row.className = 'hanjari-math-groups';
++		bar.appendChild(row);
++		const savedMap = (app as any).map;
++		let state: string | undefined;
++		(app as any).map = { stateChangeHandler: { getItemValue: () => state } };
++		const shown = (now: string | undefined) => {
++			state = now;
++			HanjariMathBar.updateMode(bar);
++			return Array.from(bar.querySelectorAll('button')).map((b) => b.title);
++		};
++		nodeassert.deepStrictEqual(shown(undefined), []);
++		nodeassert.deepStrictEqual(shown('false'), ['디스플레이로 변경']);
++		nodeassert.deepStrictEqual(shown('true'), ['인라인으로 변경']);
++		nodeassert.deepStrictEqual(shown('disabled'), []);
++		(app as any).map = savedMap;
++	});
++
+ 	it('stays off the caret and inside the view', function () {
+ 		const view = { top: 100, bottom: 500 };
+ 		const spot = (phone: boolean, caret: number) =>
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index f5a0d68..2d76851 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -677,6 +677,31 @@
+ 	JSDialog.HanjariContextMenu = {
+ 		/** 엔진이 보낸 메뉴를 무료판의 순서로 바꾼다. */
+ 		arrange: function (type, menu) {
++			// Word의 수식. 기존처럼 지금 상태의 반대를 보이고, 다른 묶음에 들어가지 않게 맨 위에 둔다
++			const at = (menu || []).findIndex(
++				(m) => m.command === '.uno:HanjariMathDisplay',
++			);
++			if (at >= 0) {
++				const math = menu[at];
++				const rest = this.arrange(
++					type,
++					menu.filter((m, i) => i !== at),
++				);
++				if (math.enabled === 'false') return rest;
++				const inline = math.checked === 'true';
++				const korean = inline ? '인라인으로 변경' : '디스플레이로 변경';
++				const english = inline ? 'Change to Inline' : 'Change to Display';
++				return [
++					{
++						type: 'command',
++						text: on() ? korean : english,
++						translated: true,
++						command: math.command,
++						enabled: 'true',
++					},
++					{ type: 'separator', command: '', enabled: 'true' },
++				].concat(rest);
++			}
+ 			greyed.clear();
+ 			const table = on() && menu ? tableOf(type, menu) : null;
+ 			if (!table) return menu;
+diff --git a/browser/src/control/HanjariMathBar.ts b/browser/src/control/HanjariMathBar.ts
+index 6b195d6..23ef0de 100644
+--- a/browser/src/control/HanjariMathBar.ts
++++ b/browser/src/control/HanjariMathBar.ts
+@@ -710,11 +710,42 @@ class HanjariMathBar {
+ 		if (HanjariMathBar.bar?.contains(document.activeElement)) app.map.focus();
+ 	}
+ 
++	/// 인라인/디스플레이 단추. 상태는 Word가 수식을 열 때 보내므로 PPT와 엑셀에는 없다
++	public static updateMode(bar: HTMLElement): void {
++		const state = app.map.stateChangeHandler.getItemValue(
++			'.uno:HanjariMathDisplay',
++		);
++		const name =
++			state === 'true' ? '인라인으로 변경'
++			: state === 'false' ? '디스플레이로 변경'
++			: '';
++		const old = bar.querySelector<HTMLElement>('.hanjari-math-mode');
++		if (name === (old ? old.title : '')) return;
++		old?.remove();
++		if (!name) return;
++		const button = HanjariMathBar.button(
++			name,
++			'',
++			state === 'true' ? '↔' : '↕',
++			() => {
++				HanjariMathBar.closePanel();
++				app.map.sendUnoCommand('.uno:HanjariMathDisplay');
++				if (bar.contains(document.activeElement)) app.map.focus();
++			},
++		);
++		button.classList.add('hanjari-math-mode');
++		const label = document.createElement('span');
++		label.textContent = name;
++		button.appendChild(label);
++		bar.querySelector('.hanjari-math-groups')?.appendChild(button);
++	}
++
+ 	/// 수식 안에서 커서가 움직일 때마다 불린다
+ 	public static show(): void {
+ 		if (!app.map.isEditMode()) return;
+ 		HanjariMathBar.closePanel();
+ 		if (!HanjariMathBar.bar) HanjariMathBar.bar = HanjariMathBar.build();
++		HanjariMathBar.updateMode(HanjariMathBar.bar);
+ 		HanjariMathBar.bar.style.display = '';
+ 		HanjariMathBar.place(true);
+ 	}
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+index c56583a..e6c6ddd 100644
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -5568,6 +5568,16 @@ void COKitDocumentImpl::postUnoCommand(const char* pCommand, const char* pArgume
+         }
+     }
+ 
++    // 글머리: 수식의 인라인/디스플레이는 수식이 아니라 그것을 담은 Word 문서가 바꾸므로, 고치고 있으면 끝낸다
++    if (aCommand == ".uno:HanjariMathDisplay")
++    {
++        if (SfxInPlaceClient* pClient = pViewShell->GetIPClient())
++            pClient->DeactivateObject();
++        comphelper::dispatchCommand(aCommand, pViewShell->GetController(),
++                                    comphelper::containerToSequence(aPropertyValuesVector));
++        return;
++    }
++
+     // 글머리: PPT와 엑셀의 수식은 기존 한자리처럼 글 속에 넣는다. 고치는 글이 없으면 글상자를 먼저
+     // 만든다. 글 속에 넣지 못하면 아래에서 전처럼 개체로 넣는다
+     const COKitDocumentType eDocType = getDocumentType();
+diff --git a/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu b/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu
+index cefc504..9a89815 100644
+--- a/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu
++++ b/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu
+@@ -1999,6 +1999,14 @@
+           <value>1</value>
+         </prop>
+       </node>
++      <node oor:name=".uno:HanjariMathDisplay" oor:op="replace">
++        <prop oor:name="Label" oor:type="xs:string">
++          <value xml:lang="en-US">Change to Display</value>
++        </prop>
++        <prop oor:name="Properties" oor:type="xs:int">
++          <value>1</value>
++        </prop>
++      </node>
+       <node oor:name=".uno:DeleteTableCells" oor:op="replace">
+         <prop oor:name="Label" oor:type="xs:string">
+           <value xml:lang="en-US">Delete Cells</value>
+diff --git a/engine/sw/inc/cmdid.h b/engine/sw/inc/cmdid.h
+index f7b781a..fc3b0fd 100644
+--- a/engine/sw/inc/cmdid.h
++++ b/engine/sw/inc/cmdid.h
+@@ -498,6 +498,8 @@ class SwUINumRuleItem;
+ #define FN_GRAPHIC_ORIGINAL_SIZE     (FN_FORMAT2 + 17)
+ /* 표의 고른 칸만 지우기 */
+ #define FN_TABLE_DELETE_CELL         (FN_FORMAT2 + 18)
++/* 고른 수식을 인라인이나 디스플레이로 */
++#define FN_MATH_DISPLAY              (FN_FORMAT2 + 19)
+ 
+ #define FN_NUMBER_FORMAT                    TypedWhichId<SfxStringItem>(FN_FORMAT2 + 120) /* set Boxes/NumberFormatter */
+ #define FN_NUMBER_STANDARD                  (FN_FORMAT2 + 121)
+diff --git a/engine/sw/inc/ndole.hxx b/engine/sw/inc/ndole.hxx
+index db10f45..9602292 100644
+--- a/engine/sw/inc/ndole.hxx
++++ b/engine/sw/inc/ndole.hxx
+@@ -26,12 +26,14 @@
+ #include <optional>
+ #include "swtypes.hxx"
+ #include <com/sun/star/beans/PropertyValue.hpp>
++#include <com/sun/star/beans/XPropertySet.hpp>
+ 
+ class SvxDrawPage;
+ class SwGrfFormatColl;
+ class SwDoc;
+ class SwOLENode;
+ class SwOLEListener_Impl;
++class SwFormatAnchor;
+ namespace sfx2 { class SvBaseLink; }
+ class DeflateData;
+ 
+@@ -149,6 +151,11 @@ public:
+     bool IsInGlobalDocSection() const;
+     bool IsOLEObjectDeleted() const;
+ 
++    /// 글머리: 수식 개체의 설정(IsTextMode, Alignment). 수식이 아니거나 열지 못하면 비어 있다
++    cpo::uno::Reference<css::beans::XPropertySet> GetMathProperties() const;
++    /// 글머리: 글자처럼 놓인 개체의 앞뒤가 줄바꿈이나 문단 끝인지
++    static bool IsOnOwnLine(const SwFormatAnchor& rAnchor);
++
+     bool IsOLESizeInvalid() const   { return mbOLESizeInvalid; }
+     void SetOLESizeInvalid( bool b ){ mbOLESizeInvalid = b; }
+ 
+diff --git a/engine/sw/inc/swundo.hxx b/engine/sw/inc/swundo.hxx
+index 64517cb..0ba84bd 100644
+--- a/engine/sw/inc/swundo.hxx
++++ b/engine/sw/inc/swundo.hxx
+@@ -189,7 +189,8 @@ enum class SwUndoId
+     RENAME_TABLE = 156,
+     TABLE_STYLE = 157,
+     SECURITY_LABEL = 158,
+-    WATERMARK = 159
++    WATERMARK = 159,
++    MATH_DISPLAY = 160 // 글머리: 수식의 인라인/디스플레이
+ };
+ 
+ /// Whether a step with this id is one whose undo deletes the headers and footers that the step
+diff --git a/engine/sw/qa/uibase/wrtsh/wrtsh.cxx b/engine/sw/qa/uibase/wrtsh/wrtsh.cxx
+index 9e019c4..c3d1f4e 100644
+--- a/engine/sw/qa/uibase/wrtsh/wrtsh.cxx
++++ b/engine/sw/qa/uibase/wrtsh/wrtsh.cxx
+@@ -47,6 +47,8 @@
+ #include <textcontentcontrol.hxx>
+ #include <unotxdoc.hxx>
+ #include <fmtanchr.hxx>
++#include <frmfmt.hxx>
++#include <hintids.hxx>
+ #include <view.hxx>
+ #include <itabenum.hxx>
+ #include <frmmgr.hxx>
+@@ -1648,6 +1650,73 @@ CPPUNIT_TEST_FIXTURE(Test, testWatermarkIsOneUndoStep)
+     CPPUNIT_ASSERT_EQUAL(OUString(), getParagraph(1)->getString());
+ }
+ 
++CPPUNIT_TEST_FIXTURE(Test, testMathDisplay)
++{
++    // 글 사이에 수식이 있는 문단
++    createSwDoc();
++    SwWrtShell* pWrtShell = getSwDocShell()->GetWrtShell();
++    pWrtShell->Insert(u"a  b"_ustr);
++    auto xFactory(mxComponent.queryThrow<lang::XMultiServiceFactory>());
++    auto xMath(xFactory->createInstance(u"com.sun.star.text.TextEmbeddedObject"_ustr)
++                   .queryThrow<text::XTextContent>());
++    auto xMathProps(xMath.queryThrow<beans::XPropertySet>());
++    xMathProps->setPropertyValue(u"CLSID"_ustr,
++                                 uno::Any(u"078B7ABA-54FC-457F-8551-6147e776a997"_ustr));
++    xMathProps->setPropertyValue(u"AnchorType"_ustr,
++                                 uno::Any(text::TextContentAnchorType_AS_CHARACTER));
++    auto xText(mxComponent.queryThrow<text::XTextDocument>()->getText());
++    auto xCursor(xText->createTextCursor());
++    xCursor->gotoStart(false);
++    xCursor->goRight(2, false);
++    xText->insertTextContent(xCursor, xMath, false);
++    xMathProps->getPropertyValue(u"Model"_ustr)
++        .queryThrow<beans::XPropertySet>()
++        ->setPropertyValue(u"Formula"_ustr, uno::Any(u"{1} over {2}"_ustr));
++
++    // 수식을 고르고 문단의 글과 수식의 상태를 본다
++    auto getText = [this] {
++        selectShape(1);
++        const SwFormatAnchor& rAnchor
++            = getSwDocShell()->GetWrtShell()->GetFlyFrameFormat()->GetAnchor();
++        return rAnchor.GetAnchorNode()->GetTextNode()->GetText().replace(CH_TXTATR_BREAKWORD, '#');
++    };
++    auto isDisplay = [this] {
++        selectShape(1);
++        const std::optional<bool> oDisplay = getSwDocShell()->GetWrtShell()->IsMathDisplay();
++        CPPUNIT_ASSERT(oDisplay);
++        return *oDisplay;
++    };
++    CPPUNIT_ASSERT_EQUAL(u"a # b"_ustr, getText());
++    CPPUNIT_ASSERT(!isDisplay());
++
++    // 디스플레이로: 문단을 나누지 않고 줄바꿈으로 바꾼다
++    dispatchCommand(mxComponent, u".uno:HanjariMathDisplay"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(u"a\n#\nb"_ustr, getText());
++    CPPUNIT_ASSERT(isDisplay());
++
++    // 인라인으로, 그리고 한 번에 되돌리기와 다시 하기
++    dispatchCommand(mxComponent, u".uno:HanjariMathDisplay"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(u"a # b"_ustr, getText());
++    CPPUNIT_ASSERT(!isDisplay());
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(u"a\n#\nb"_ustr, getText());
++    CPPUNIT_ASSERT(isDisplay());
++
++    // 저장하고 다시 열어도 같다. 문단의 정렬도 그대로다
++    saveAndReload(TestFilter::DOCX);
++    CPPUNIT_ASSERT_EQUAL(u"a\n#\nb"_ustr, getText());
++    CPPUNIT_ASSERT(isDisplay());
++    CPPUNIT_ASSERT_EQUAL(sal_Int16(style::ParagraphAdjust_LEFT),
++                         getProperty<sal_Int16>(getParagraph(1), u"ParaAdjust"_ustr));
++
++    // 다시 인라인으로 바꿔 저장해도 그대로다
++    getSwDocShell()->GetWrtShell()->SetMathDisplay(false);
++    CPPUNIT_ASSERT_EQUAL(u"a # b"_ustr, getText());
++    saveAndReload(TestFilter::DOCX);
++    CPPUNIT_ASSERT_EQUAL(u"a # b"_ustr, getText());
++    CPPUNIT_ASSERT(!isDisplay());
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sw/sdi/_olesh.sdi b/engine/sw/sdi/_olesh.sdi
+index df351c0..96482e5 100644
+--- a/engine/sw/sdi/_olesh.sdi
++++ b/engine/sw/sdi/_olesh.sdi
+@@ -18,5 +18,11 @@
+ 
+ interface BaseTextOLEObject
+ {
++    // 글머리: 수식의 인라인/디스플레이
++    FN_MATH_DISPLAY
++    [
++        ExecMethod = ExecMath ;
++        StateMethod = GetMathState ;
++    ]
+ }
+ 
+diff --git a/engine/sw/sdi/swriter.sdi b/engine/sw/sdi/swriter.sdi
+index 8f59871..37291f0 100644
+--- a/engine/sw/sdi/swriter.sdi
++++ b/engine/sw/sdi/swriter.sdi
+@@ -743,6 +743,22 @@ SfxVoidItem DeleteColumns FN_TABLE_DELETE_COL
+     GroupId = SfxGroupId::Table;
+ ]
+ 
++SfxBoolItem HanjariMathDisplay FN_MATH_DISPLAY
++
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = TRUE,
++    Container = FALSE,
++
++
++    AccelConfig = TRUE,
++    MenuConfig = TRUE,
++    ToolBoxConfig = TRUE,
++    GroupId = SfxGroupId::Format;
++]
++
+ SfxVoidItem DeleteTableCells FN_TABLE_DELETE_CELL
+ ()
+ [
+diff --git a/engine/sw/source/core/inc/undoflystrattr.hxx b/engine/sw/source/core/inc/undoflystrattr.hxx
+index 0e45349..b978377 100644
+--- a/engine/sw/source/core/inc/undoflystrattr.hxx
++++ b/engine/sw/source/core/inc/undoflystrattr.hxx
+@@ -44,6 +44,22 @@ class SwUndoFlyStrAttr final : public SwUndo
+         const OUString msNewStr;
+ };
+ 
++/// 글머리: 수식 개체의 IsTextMode. 크기와 기준선은 SwOleClient가 수식의 알림을 받아 맞춘다
++class SwUndoMathDisplay final : public SwUndo
++{
++    public:
++        SwUndoMathDisplay(SwFlyFrameFormat& rFlyFrameFormat, bool bDisplay);
++
++        virtual void UndoImpl( ::sw::UndoRedoContext & ) override;
++        virtual void RedoImpl( ::sw::UndoRedoContext & ) override;
++
++        static void Set(const SwFlyFrameFormat& rFlyFrameFormat, bool bDisplay);
++
++    private:
++        SwFlyFrameFormat& m_rFlyFrameFormat;
++        const bool m_bDisplay;
++};
++
+ class SwUndoFlyDecorative final : public SwUndo
+ {
+     public:
+diff --git a/engine/sw/source/core/ole/ndole.cxx b/engine/sw/source/core/ole/ndole.cxx
+index 959a964..fae51e2 100644
+--- a/engine/sw/source/core/ole/ndole.cxx
++++ b/engine/sw/source/core/ole/ndole.cxx
+@@ -28,6 +28,7 @@
+ #include <com/sun/star/embed/XLinkageSupport.hpp>
+ #include <com/sun/star/embed/EmbedMisc.hpp>
+ #include <com/sun/star/embed/EmbedStates.hpp>
++#include <com/sun/star/util/XCloseable.hpp>
+ #include <com/sun/star/util/XModifiable.hpp>
+ #include <com/sun/star/chart2/XChartDocument.hpp>
+ #include <cppuhelper/implbase.hxx>
+@@ -46,6 +47,7 @@
+ #include <section.hxx>
+ #include <cntfrm.hxx>
+ #include <ndole.hxx>
++#include <ndtxt.hxx>
+ #include <viewsh.hxx>
+ #include <DocumentSettingManager.hxx>
+ #include <IDocumentLinksAdministration.hxx>
+@@ -299,6 +301,28 @@ SwOLENode::~SwOLENode()
+     ResetAttr(RES_PAGEDESC);
+ }
+ 
++uno::Reference<beans::XPropertySet> SwOLENode::GetMathProperties() const
++{
++    const uno::Reference<embed::XEmbeddedObject> xObj(maOLEObj.GetOleRef());
++    if (!xObj.is() || !SotExchange::IsMath(SvGlobalName(xObj->getClassID()))
++        || !svt::EmbeddedObjectRef::TryRunningState(xObj))
++        return {};
++    return uno::Reference<beans::XPropertySet>(xObj->getComponent(), uno::UNO_QUERY);
++}
++
++bool SwOLENode::IsOnOwnLine(const SwFormatAnchor& rAnchor)
++{
++    if (rAnchor.GetAnchorId() != RndStdIds::FLY_AS_CHAR || !rAnchor.GetAnchorNode())
++        return false;
++    const SwTextNode* pTextNode = rAnchor.GetAnchorNode()->GetTextNode();
++    if (!pTextNode)
++        return false;
++    const OUString& rText = pTextNode->GetText();
++    const sal_Int32 nPos = rAnchor.GetAnchorContentOffset();
++    return (nPos == 0 || rText[nPos - 1] == '\n')
++           && (nPos + 1 >= rText.getLength() || rText[nPos + 1] == '\n');
++}
++
+ const Graphic* SwOLENode::GetGraphic()
+ {
+     if ( maOLEObj.GetOleRef().is() )
+diff --git a/engine/sw/source/core/undo/undobj.cxx b/engine/sw/source/core/undo/undobj.cxx
+index 00816e4..4685248 100644
+--- a/engine/sw/source/core/undo/undobj.cxx
++++ b/engine/sw/source/core/undo/undobj.cxx
+@@ -283,6 +283,7 @@ OUString GetUndoComment(SwUndoId eId)
+             pId = STR_SPLITNODE_UNDO;
+             break;
+         case SwUndoId::INSATTR:
++        case SwUndoId::MATH_DISPLAY:
+             pId = STR_INSATTR_UNDO;
+             break;
+         case SwUndoId::SETFMTCOLL:
+diff --git a/engine/sw/source/core/undo/undoflystrattr.cxx b/engine/sw/source/core/undo/undoflystrattr.cxx
+index 0b19baa..5cc3735 100644
+--- a/engine/sw/source/core/undo/undoflystrattr.cxx
++++ b/engine/sw/source/core/undo/undoflystrattr.cxx
+@@ -18,7 +18,10 @@
+  */
+ 
+ #include <undoflystrattr.hxx>
++#include <fmtcntnt.hxx>
+ #include <frmfmt.hxx>
++#include <ndindex.hxx>
++#include <ndole.hxx>
+ #include <utility>
+ 
+ 
+@@ -88,6 +91,35 @@ SwRewriter SwUndoFlyStrAttr::GetRewriter() const
+     return aResult;
+ }
+ 
++SwUndoMathDisplay::SwUndoMathDisplay(SwFlyFrameFormat& rFlyFrameFormat, const bool bDisplay)
++    : SwUndo(SwUndoId::MATH_DISPLAY, rFlyFrameFormat.GetDoc())
++    , m_rFlyFrameFormat(rFlyFrameFormat)
++    , m_bDisplay(bDisplay)
++{
++}
++
++void SwUndoMathDisplay::Set(const SwFlyFrameFormat& rFlyFrameFormat, const bool bDisplay)
++{
++    const SwNodeIndex* pStart = rFlyFrameFormat.GetContent().GetContentIdx();
++    if (!pStart)
++        return;
++    const SwOLENode* pOLENode = SwNodeIndex(*pStart, 1).GetNode().GetOLENode();
++    if (!pOLENode)
++        return;
++    if (const cpo::uno::Reference<css::beans::XPropertySet> xMath = pOLENode->GetMathProperties())
++        xMath->setPropertyValue(u"IsTextMode"_ustr, cpo::uno::Any(!bDisplay));
++}
++
++void SwUndoMathDisplay::UndoImpl(::sw::UndoRedoContext &)
++{
++    Set(m_rFlyFrameFormat, !m_bDisplay);
++}
++
++void SwUndoMathDisplay::RedoImpl(::sw::UndoRedoContext &)
++{
++    Set(m_rFlyFrameFormat, m_bDisplay);
++}
++
+ SwUndoFlyDecorative::SwUndoFlyDecorative(SwFlyFrameFormat& rFlyFrameFormat,
+         bool const isDecorative)
+     : SwUndo(SwUndoId::FLYFRMFMT_DECORATIVE, rFlyFrameFormat.GetDoc())
+diff --git a/engine/sw/source/filter/ww8/docxattributeoutput.cxx b/engine/sw/source/filter/ww8/docxattributeoutput.cxx
+index b22f1fa..2a6f1d8 100644
+--- a/engine/sw/source/filter/ww8/docxattributeoutput.cxx
++++ b/engine/sw/source/filter/ww8/docxattributeoutput.cxx
+@@ -7098,6 +7098,22 @@ void DocxAttributeOutput::WriteFlyFrame(const ww8::Frame& rFrame)
+                                 else // left in the case of left and justified paragraph alignments
+                                     nAlign = FormulaImExportBase::eFormulaAlign::LEFT;
+                             }
++                            // 글머리: 다른 글과 같은 문단에서 한 줄을 혼자 쓰는 디스플레이 수식.
++                            // 정렬은 문단의 것이 아니라 수식의 것을 쓴다
++                            else if (SwOLENode::IsOnOwnLine(rFrameFormat.GetAnchor()))
++                            {
++                                bool bTextMode = true;
++                                sal_Int16 nHorAlign = 1; // SmHorAlign::Center
++                                if (const uno::Reference<beans::XPropertySet> xMath = rOLENd.GetMathProperties())
++                                {
++                                    xMath->getPropertyValue(u"IsTextMode"_ustr) >>= bTextMode;
++                                    xMath->getPropertyValue(u"Alignment"_ustr) >>= nHorAlign;
++                                }
++                                if (!bTextMode)
++                                    nAlign = nHorAlign == 0 ? FormulaImExportBase::eFormulaAlign::LEFT
++                                             : nHorAlign == 2 ? FormulaImExportBase::eFormulaAlign::RIGHT
++                                                              : FormulaImExportBase::eFormulaAlign::CENTER;
++                            }
+                         }
+                     }
+                     WriteOLE2Obj( pSdrObj, rOLENd, rFrame.GetLayoutSize(), dynamic_cast<const SwFlyFrameFormat*>( &rFrameFormat ), nAlign);
+diff --git a/engine/sw/source/uibase/inc/olesh.hxx b/engine/sw/source/uibase/inc/olesh.hxx
+index 9458c3a..07d2e6c 100644
+--- a/engine/sw/source/uibase/inc/olesh.hxx
++++ b/engine/sw/source/uibase/inc/olesh.hxx
+@@ -36,6 +36,9 @@ protected:
+ 
+ public:
+     SwOleShell(SwView& rView);
++
++    void ExecMath(SfxRequest& rReq);
++    void GetMathState(SfxItemSet& rSet);
+ };
+ 
+ #endif
+diff --git a/engine/sw/source/uibase/inc/wrtsh.hxx b/engine/sw/source/uibase/inc/wrtsh.hxx
+index 42fbf6e..fd151c8 100644
+--- a/engine/sw/source/uibase/inc/wrtsh.hxx
++++ b/engine/sw/source/uibase/inc/wrtsh.hxx
+@@ -365,6 +365,10 @@ typedef bool (SwWrtShell::*FNSimpleMove)();
+     bool    InsertOleObject( const svt::EmbeddedObjectRef& xObj, SwFlyFrameFormat **pFlyFrameFormat = nullptr );
+     SW_DLLPUBLIC void LaunchOLEObj(sal_Int32 nVerb = css::embed::EmbedVerbs::MS_OLEVERB_PRIMARY); // start server
+     bool    IsOLEMath();
++    /// 글머리: 고른 수식이 디스플레이인지. 바꿀 수 있는 수식을 고르지 않았으면 비어 있다
++    SW_DLLPUBLIC std::optional<bool> IsMathDisplay();
++    /// 글머리: 문단을 나누지 않고 줄바꿈과 빈칸으로 바꾼다
++    SW_DLLPUBLIC void SetMathDisplay(bool bDisplay);
+     virtual void MoveObjectIfActive( svt::EmbeddedObjectRef& xObj, const Point& rOffset ) override;
+     virtual void CalcAndSetScale( svt::EmbeddedObjectRef& xObj,
+                                   const SwRect *pFlyPrtRect = nullptr,
+diff --git a/engine/sw/source/uibase/shells/olesh.cxx b/engine/sw/source/uibase/shells/olesh.cxx
+index 13c1909..bb8423d 100644
+--- a/engine/sw/source/uibase/shells/olesh.cxx
++++ b/engine/sw/source/uibase/shells/olesh.cxx
+@@ -22,11 +22,17 @@
+ #include <view.hxx>
+ #include <frmsh.hxx>
+ #include <olesh.hxx>
++#include <cmdid.h>
++#include <wrtsh.hxx>
+ 
+ #include <sfx2/ipclient.hxx>
++#include <sfx2/request.hxx>
++#include <svl/eitem.hxx>
++#include <svl/itemset.hxx>
+ #include <sot/exchange.hxx>
+ #include <tools/globname.hxx>
+ #include <com/sun/star/embed/XEmbeddedObject.hpp>
++#include <optional>
+ 
+ #define ShellClass_SwOleShell
+ #include <sfx2/msg.hxx>
+@@ -91,6 +97,22 @@ void SwOleShell::Deactivate(bool bMDI)
+     }
+ }
+ 
++void SwOleShell::ExecMath(SfxRequest& rReq)
++{
++    SwWrtShell& rSh = GetShell();
++    if (const std::optional<bool> oDisplay = rSh.IsMathDisplay())
++        rSh.SetMathDisplay(!*oDisplay);
++    rReq.Done();
++}
++
++void SwOleShell::GetMathState(SfxItemSet& rSet)
++{
++    if (const std::optional<bool> oDisplay = GetShell().IsMathDisplay())
++        rSet.Put(SfxBoolItem(FN_MATH_DISPLAY, *oDisplay));
++    else
++        rSet.DisableItem(FN_MATH_DISPLAY);
++}
++
+ SwOleShell::SwOleShell(SwView &_rView) :
+     SwFrameShell(_rView)
+ 
+diff --git a/engine/sw/source/uibase/web/wolesh.cxx b/engine/sw/source/uibase/web/wolesh.cxx
+index 7b61c63..0d8bb7d 100644
+--- a/engine/sw/source/uibase/web/wolesh.cxx
++++ b/engine/sw/source/uibase/web/wolesh.cxx
+@@ -20,6 +20,7 @@
+ #include <sfx2/msg.hxx>
+ #include <sfx2/objface.hxx>
+ 
++#include <cmdid.h>
+ #include <view.hxx>
+ #include <wolesh.hxx>
+ 
+diff --git a/engine/sw/source/uibase/wrtsh/wrtsh1.cxx b/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
+index bc90056..602be09 100644
+--- a/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
++++ b/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
+@@ -125,7 +125,12 @@
+ #include <frmtool.hxx>
+ #include <viewopt.hxx>
+ 
++#include <IDocumentContentOperations.hxx>
+ #include <IDocumentRedlineAccess.hxx>
++#include <IDocumentState.hxx>
++#include <fmtanchr.hxx>
++#include <ndole.hxx>
++#include <undoflystrattr.hxx>
+ #include <IDocumentUndoRedo.hxx>
+ #include <UndoInsert.hxx>
+ #include <UndoCore.hxx>
+@@ -452,6 +457,19 @@ void SwWrtShell::InsertGraphic( const OUString &rPath, const OUString &rFilter,
+     EndAllAction();
+ }
+ 
++/// 글머리: 수식을 고치는 동안 뜨는 도구 모음에 지금 상태를 알린다. 고치는 동안에는 문서의 상태가 가지 않는다
++static void lcl_SendMathDisplay(SwWrtShell& rShell)
++{
++    if (!comphelper::COKit::isActive())
++        return;
++    const std::optional<bool> oDisplay = rShell.IsMathDisplay();
++    rShell.GetView().viewCallback(
++        COKitCallbackType::STATE_CHANGED,
++        !oDisplay    ? ".uno:HanjariMathDisplay=disabled"_ostr
++        : *oDisplay ? ".uno:HanjariMathDisplay=true"_ostr
++                    : ".uno:HanjariMathDisplay=false"_ostr);
++}
++
+ // Insert an OLE-Object into the CORE.
+ // if no object is transferred, then one will be created.
+ 
+@@ -549,6 +567,7 @@ void SwWrtShell::InsertObject( const svt::EmbeddedObjectRef& xRef, SvGlobalName
+                 else
+                     CalcAndSetScale( xObj );
+ 
++                lcl_SendMathDisplay(*this);
+                 //#50270# We don't need to handle error, this is handled by the
+                 //DoVerb in the SfxViewShell
+                 pClient->DoVerb(embed::EmbedVerbs::MS_OLEVERB_SHOW);
+@@ -717,6 +736,108 @@ bool SwWrtShell::IsOLEMath() {
+     return false;
+ }
+ 
++std::optional<bool> SwWrtShell::IsMathDisplay()
++{
++    if (IsMultipleFlyFramesSelected() || GetCntType() != CNT_OLE || !IsOLEMath() || HasReadonlySel()
++        || IsSelObjProtected(FlyProtectFlags::Content) != FlyProtectFlags::NONE)
++        return {};
++    const SwFrameFormat* pFormat = GetFlyFrameFormat();
++    const SwOLENode* pOLENode = GetCursor()->GetPointNode().GetOLENode();
++    if (!pFormat || !pOLENode || pFormat->GetAnchor().GetAnchorId() != RndStdIds::FLY_AS_CHAR)
++        return {};
++    const SwNode* pAnchorNode = pFormat->GetAnchor().GetAnchorNode();
++    const SwTextNode* pTextNode = pAnchorNode ? pAnchorNode->GetTextNode() : nullptr;
++    if (!pTextNode || pTextNode->IsProtect())
++        return {};
++
++    // DOCX로 저장하는 기준과 같다
++    if (pTextNode->Len() == 1)
++        return true;
++    if (!SwOLENode::IsOnOwnLine(pFormat->GetAnchor()))
++        return false;
++    bool bTextMode = false;
++    if (const uno::Reference<beans::XPropertySet> xMath = pOLENode->GetMathProperties())
++        xMath->getPropertyValue(u"IsTextMode"_ustr) >>= bTextMode;
++    return !bTextMode;
++}
++
++/// 글머리: nMath에 있는 수식의 앞이나 뒤를 줄바꿈으로, 또는 줄바꿈을 빈칸으로 바꾼다
++static void lcl_ChangeMathBreak(SwDoc& rDoc, const SwTextNode& rNode, const sal_Int32 nMath,
++                                const bool bAfter, const bool bDisplay)
++{
++    const sal_Int32 nNext = bAfter ? nMath + 1 : nMath - 1;
++    const sal_Int32 nBeyond = bAfter ? nMath + 2 : nMath - 2;
++    const sal_Int32 nLen = rNode.Len();
++    if (nNext < 0 || nNext >= nLen)
++        return; // 문단의 끝
++    const sal_Unicode cNext = rNode.GetText()[nNext];
++    if (bDisplay == (cNext == '\n'))
++        return;
++    const sal_Unicode cBeyond = nBeyond >= 0 && nBeyond < nLen ? rNode.GetText()[nBeyond] : 0;
++
++    // 변경 추적 중에 지운 글자는 문단에 남아 줄바꿈과 수식을 떼어 놓으므로 빈칸을 그대로 둔다
++    const bool bDelete
++        = !bDisplay || (cNext == ' ' && !rDoc.getIDocumentRedlineAccess().IsRedlineOn());
++    const bool bInsert = !bDelete || (cBeyond && (bDisplay || cBeyond != ' '));
++    const sal_Int32 nInsert = bDelete || bAfter ? nNext : nMath;
++
++    IDocumentContentOperations& rOperations = rDoc.getIDocumentContentOperations();
++    if (bInsert)
++        rOperations.InsertString(SwPaM(rNode, nInsert), bDisplay ? u"\n"_ustr : u" "_ustr);
++    if (bDelete)
++    {
++        const sal_Int32 nDelete = nNext + (bInsert ? 1 : 0);
++        SwPaM aPaM(rNode, nDelete, rNode, nDelete + 1);
++        rOperations.DeleteAndJoin(aPaM);
++    }
++}
++
++void SwWrtShell::SetMathDisplay(const bool bDisplay)
++{
++    const std::optional<bool> oOld = IsMathDisplay();
++    if (!oOld || *oOld == bDisplay)
++        return;
++
++    SwDoc& rDoc = *GetDoc();
++    SwFlyFrameFormat& rFormat = static_cast<SwFlyFrameFormat&>(*GetFlyFrameFormat());
++    const SwFormatAnchor& rAnchor = rFormat.GetAnchor();
++    const SwTextNode& rNode = *rAnchor.GetAnchorNode()->GetTextNode();
++    const sal_Int32 nMath = rAnchor.GetAnchorContentOffset();
++
++    // 수식의 크기가 바뀌면 이것이 알림을 받아 틀의 크기와 기준선을 맞춘다. 되돌릴 때도 같다
++    svt::EmbeddedObjectRef& xRef = GetOLEObject();
++    if (!GetView().FindIPClient(xRef.GetObject(), &GetView().GetEditWin()))
++        new SwOleClient(&GetView(), &GetView().GetEditWin(), xRef);
++
++    // 화면을 다시 놓으며 바뀌는 크기까지 한 번에 되돌린다
++    StartUndo(SwUndoId::MATH_DISPLAY);
++    StartAllAction();
++    CalcAndSetScale(xRef);
++
++    bool bTextMode = false;
++    if (const uno::Reference<beans::XPropertySet> xMath
++        = GetCursor()->GetPointNode().GetOLENode()->GetMathProperties())
++        xMath->getPropertyValue(u"IsTextMode"_ustr) >>= bTextMode;
++    if (bTextMode == bDisplay)
++    {
++        if (rDoc.GetIDocumentUndoRedo().DoesUndo())
++            rDoc.GetIDocumentUndoRedo().AppendUndo(
++                std::make_unique<SwUndoMathDisplay>(rFormat, bDisplay));
++        SwUndoMathDisplay::Set(rFormat, bDisplay);
++        rDoc.getIDocumentState().SetModified();
++    }
++
++    // 뒤를 먼저 바꿔야 수식의 자리가 그대로다
++    lcl_ChangeMathBreak(rDoc, rNode, nMath, /*bAfter=*/true, bDisplay);
++    lcl_ChangeMathBreak(rDoc, rNode, nMath, /*bAfter=*/false, bDisplay);
++    // 문단에 혼자 있는 수식은 늘 디스플레이로 읽히므로 빈칸을 둔다
++    if (!bDisplay && rNode.Len() == 1)
++        rDoc.getIDocumentContentOperations().InsertString(SwPaM(rNode, 1), u" "_ustr);
++
++    EndAllAction();
++    EndUndo(SwUndoId::MATH_DISPLAY);
++}
++
+ // The current selected OLE object will be loaded with the
+ // verb into the server.
+ void SwWrtShell::LaunchOLEObj(sal_Int32 nVerb)
+@@ -763,6 +884,7 @@ void SwWrtShell::LaunchOLEObj(sal_Int32 nVerb)
+         xOLEInit->initialize({ cpo::uno::Any(aArguments) });
+     }
+ 
++    lcl_SendMathDisplay(*this);
+     static_cast<SwOleClient*>(pCli)->SetInDoVerb( true );
+ 
+     CalcAndSetScale( xRef );
+diff --git a/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx b/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx
+index 5ab1e09..64febb8 100644
+--- a/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx
++++ b/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx
+@@ -1010,16 +1010,13 @@ void DomainMapper::lcl_attribute(Id nName, const Value & val)
+         break;
+         case NS_ooxml::LN_Value_math_ST_Jc_centerGroup:
+         case NS_ooxml::LN_Value_math_ST_Jc_center:
+-            m_pImpl->appendStarMath(val);
+-            m_pImpl->adjustLastPara(sal_Int8(style::ParagraphAdjust::ParagraphAdjust_CENTER));
++            m_pImpl->appendStarMath(val, style::ParagraphAdjust_CENTER);
+             break;
+         case NS_ooxml::LN_Value_math_ST_Jc_left:
+-            m_pImpl->appendStarMath(val);
+-            m_pImpl->adjustLastPara(sal_Int8(style::ParagraphAdjust::ParagraphAdjust_LEFT));
++            m_pImpl->appendStarMath(val, style::ParagraphAdjust_LEFT);
+             break;
+         case NS_ooxml::LN_Value_math_ST_Jc_right:
+-            m_pImpl->appendStarMath(val);
+-            m_pImpl->adjustLastPara(sal_Int8(style::ParagraphAdjust::ParagraphAdjust_RIGHT));
++            m_pImpl->appendStarMath(val, style::ParagraphAdjust_RIGHT);
+             break;
+         case NS_ooxml::LN_starmath:
+             m_pImpl->appendStarMath(val);
+diff --git a/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx b/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx
+index cfc473a..f4e1498 100644
+--- a/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx
++++ b/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx
+@@ -141,6 +141,9 @@
+ 
+ #include <docufld.hxx>
+ #include <txtfld.hxx>
++#include <fmtanchr.hxx>
++#include <frmfmt.hxx>
++#include <ndole.hxx>
+ #include <ndtxt.hxx>
+ #include <unicode/errorcode.h>
+ #include <unicode/regex.h>
+@@ -2384,7 +2387,7 @@ void DomainMapper_Impl::finishParagraph( const ParagraphPropertyMapPtr& pParaCon
+     // header/footer and not a conditional field paragraph deferred above), decide
+     // inline vs display text mode for any formulas it contains. Done here while its
+     // content flag (bParaChanged) is still valid, i.e. before it is reset below.
+-    finalizeParagraphFormulas();
++    finalizeParagraphFormulas(pParaContext);
+ 
+ #ifdef DBG_UTIL
+     TagLogger::getInstance().startElement("finishParagraph");
+@@ -3925,13 +3928,20 @@ void DomainMapper_Impl::appendOLE( const OUString& rStreamName, const std::share
+ 
+ }
+ 
+-void DomainMapper_Impl::appendStarMath( const Value& val )
++void DomainMapper_Impl::appendStarMath( const Value& val, const std::optional<style::ParagraphAdjust> oAlign )
+ {
+     uno::Reference< embed::XEmbeddedObject > formula;
+     val.getAny() >>= formula;
+     if( !formula.is() )
+         return;
+ 
++    // 글머리: 구역의 마지막 문단에서는 줄바꿈을 미뤄 두므로, 수식 뒤로 밀리지 않게 먼저 넣는다
++    while (isBreakDeferred(LINE_BREAK))
++    {
++        clearDeferredBreak(LINE_BREAK);
++        HandleLineBreak(new PropertyMap());
++    }
++
+     try
+     {
+         rtl::Reference<SwXTextEmbeddedObject> xStarMath = m_xTextDocument->createTextEmbeddedObject();
+@@ -3987,7 +3997,7 @@ void DomainMapper_Impl::appendStarMath( const Value& val )
+         // The size set above assumes display style. Remember the formula so that
+         // finalizeParagraphFormulas() can switch it to text mode (and re-fetch its
+         // size) if the finished paragraph turns out to hold more than just it.
+-        m_StreamStateStack.top().aParagraphFormulas.emplace_back(xStarMath, xInterface);
++        m_StreamStateStack.top().aParagraphFormulas.push_back({ xStarMath, xInterface, oAlign });
+     }
+     catch( const cpo::uno::Exception& )
+     {
+@@ -3995,7 +4005,7 @@ void DomainMapper_Impl::appendStarMath( const Value& val )
+     }
+ }
+ 
+-void DomainMapper_Impl::finalizeParagraphFormulas()
++void DomainMapper_Impl::finalizeParagraphFormulas(const ParagraphPropertyMapPtr& pParaContext)
+ {
+     auto aFormulas(std::move(m_StreamStateStack.top().aParagraphFormulas));
+     if (aFormulas.empty())
+@@ -4005,13 +4015,29 @@ void DomainMapper_Impl::finalizeParagraphFormulas()
+     // keeps its full size; if the paragraph has any other content (text, a shape,
+     // a second formula, ...) the formula is inline and is drawn in text mode, with
+     // reduced fraction numerators/denominators and script-style limits.
+-    const bool bInline = m_StreamStateStack.top().bParaChanged || aFormulas.size() > 1;
+-    for (const auto& [xObject, xComponent] : aFormulas)
+-    {
++    const bool bParaChanged = m_StreamStateStack.top().bParaChanged;
++    for (const auto& [xObject, xComponent, oAlign] : aFormulas)
++    {
++        // 글머리: 수식의 정렬은 문단에 다른 글이 없을 때만 문단의 정렬이 된다
++        if (oAlign && !bParaChanged && pParaContext)
++            pParaContext->Insert(PROP_PARA_ADJUST, cpo::uno::Any(sal_Int8(*oAlign)));
++        const SwFrameFormat* pFormat = xObject->GetFrameFormat();
++        const bool bOwnLine = oAlign && bParaChanged && pFormat
++                              && SwOLENode::IsOnOwnLine(pFormat->GetAnchor());
++        const bool bInline = !bOwnLine && (bParaChanged || aFormulas.size() > 1);
+         try
+         {
+             if (uno::Reference<beans::XPropertySet> xComponentProps{ xComponent, uno::UNO_QUERY })
++            {
+                 xComponentProps->setPropertyValue(u"IsTextMode"_ustr, cpo::uno::Any(bInline));
++                // 저장할 때 다시 쓴다. SmHorAlign의 값은 왼쪽 0, 가운데 1, 오른쪽 2
++                if (bOwnLine)
++                    xComponentProps->setPropertyValue(
++                        u"Alignment"_ustr,
++                        cpo::uno::Any(sal_Int16(*oAlign == style::ParagraphAdjust_LEFT    ? 0
++                                                : *oAlign == style::ParagraphAdjust_RIGHT ? 2
++                                                                                          : 1)));
++            }
+             if (auto* pFormula = dynamic_cast<oox::FormulaImExportBase*>(xComponent.get()))
+             {
+                 const Size aSize(pFormula->getFormulaSize());
+@@ -4028,12 +4054,6 @@ void DomainMapper_Impl::finalizeParagraphFormulas()
+     }
+ }
+ 
+-void DomainMapper_Impl::adjustLastPara(sal_Int8 nAlign)
+-{
+-    PropertyMapPtr pLastPara = GetTopContextOfType(dmapper::CONTEXT_PARAGRAPH);
+-    pLastPara->Insert(PROP_PARA_ADJUST, cpo::uno::Any(nAlign), true);
+-}
+-
+ static void checkAndAddPropVal(const OUString& prop, const cpo::uno::Any& val,
+                                std::vector<OUString>& props, std::vector<cpo::uno::Any>& values)
+ {
+diff --git a/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.hxx b/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.hxx
+index 83f4375..6ded810 100644
+--- a/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.hxx
++++ b/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.hxx
+@@ -24,6 +24,7 @@
+ #include <com/sun/star/text/XTextAppend.hpp>
+ #include <com/sun/star/text/XTextFrame.hpp>
+ #include <com/sun/star/xml/dom/XDocument.hpp>
++#include <com/sun/star/style/ParagraphAdjust.hpp>
+ #include <com/sun/star/style/TabStop.hpp>
+ #include <com/sun/star/container/XNameContainer.hpp>
+ #include <com/sun/star/embed/XStorage.hpp>
+@@ -253,9 +254,14 @@ struct SubstreamContext
+     /// reduced fractions/limits, vs display, i.e. full size) is decided from the
+     /// paragraph's content once it is finished: a formula that is the paragraph's
+     /// only content is a display equation, otherwise it is inline.
+-    std::vector<std::pair<rtl::Reference<SwXTextEmbeddedObject>,
+-                          cpo::uno::Reference<cpo::uno::XInterface>>>
+-        aParagraphFormulas;
++    /// 글머리: 다른 글이 있어도 앞뒤가 줄바꿈인 m:oMathPara는 디스플레이다.
++    struct ParagraphFormula
++    {
++        rtl::Reference<SwXTextEmbeddedObject> xObject;
++        cpo::uno::Reference<cpo::uno::XInterface> xComponent;
++        std::optional<css::style::ParagraphAdjust> oAlign; ///< m:oMathPara에만 있다
++    };
++    std::vector<ParagraphFormula> aParagraphFormulas;
+     /// This is a continuation of already finished paragraph - e.g., first in an index section
+     bool bRemoveThisParagraph = false;
+     bool bIsFirstParaInShape = false;
+@@ -887,11 +893,10 @@ public:
+     void appendTextPortion( const OUString& rString, const PropertyMapPtr& pPropertyMap );
+     void appendTextContent(const cpo::uno::Reference<css::text::XTextContent>&, const cpo::uno::Sequence<css::beans::PropertyValue>&);
+     void appendOLE( const OUString& rStreamName, const std::shared_ptr<OLEHandler>& pOleHandler );
+-    void appendStarMath( const Value& v);
++    void appendStarMath( const Value& v, std::optional<css::style::ParagraphAdjust> oAlign = {} );
+     /// Decides the text mode of the formulas collected for the paragraph being
+     /// finished (see SubstreamContext::aParagraphFormulas).
+-    void finalizeParagraphFormulas();
+-    void adjustLastPara(sal_Int8 nAlign);
++    void finalizeParagraphFormulas(const ParagraphPropertyMapPtr& pParaContext);
+     rtl::Reference<SwXTextSection> appendTextSectionAfter(cpo::uno::Reference<css::text::XTextRange> const & xBefore);
+ 
+     /// AutoText import: each entry is placed in the separate section
+diff --git a/engine/sw/uiconfig/swriter/popupmenu/oleobject.xml b/engine/sw/uiconfig/swriter/popupmenu/oleobject.xml
+index e4cdcb5..9045000 100644
+--- a/engine/sw/uiconfig/swriter/popupmenu/oleobject.xml
++++ b/engine/sw/uiconfig/swriter/popupmenu/oleobject.xml
+@@ -12,6 +12,8 @@
+   <menu:menuitem menu:id=".uno:Copy"/>
+   <menu:menuitem menu:id=".uno:Paste"/>
+   <menu:menuseparator/>
++  <menu:menuitem menu:id=".uno:HanjariMathDisplay"/>
++  <menu:menuseparator/>
+   <menu:menuitem menu:id=".uno:AnchorMenu"/>
+   <menu:menu menu:id=".uno:WrapMenu">
+     <menu:menupopup>
