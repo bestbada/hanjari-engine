@@ -1,0 +1,121 @@
+diff --git a/engine/editeng/source/editeng/impmathedit.cxx b/engine/editeng/source/editeng/impmathedit.cxx
+index d1727f0..891b7c4 100644
+--- a/engine/editeng/source/editeng/impmathedit.cxx
++++ b/engine/editeng/source/editeng/impmathedit.cxx
+@@ -18,13 +18,18 @@
+ #include <comphelper/diagnose_ex.hxx>
+ #include <editeng/MathField.hxx>
+ #include <editeng/editeng.hxx>
++#include <editeng/editrids.hrc>
+ #include <editeng/editview.hxx>
++#include <editeng/eerdll.hxx>
+ #include <editeng/flditem.hxx>
+ #include <vcl/commandevent.hxx>
+ #include <vcl/event.hxx>
+ #include <vcl/keycodes.hxx>
++#include <vcl/svapp.hxx>
++#include <vcl/weld.hxx>
+ 
+ #include <cmath>
++#include <memory>
+ 
+ using namespace ::com::sun::star;
+ using namespace ::cpo;
+@@ -67,6 +72,19 @@ tools::Rectangle lcl_toDocRect(const MathPlace& rPlace, const basegfx::B2DRange&
+ }
+ }
+ 
++void editeng::showMathNotEditable(weld::Window* pParent)
++{
++    // 닫히면 비므로, 떠 있는 동안 다시 눌러도 겹쳐 쌓이지 않는다
++    static std::weak_ptr<weld::MessageDialog> pShown;
++    if (!pShown.expired())
++        return;
++    std::shared_ptr<weld::MessageDialog> xInfoBox(
++        Application::CreateMessageDialog(pParent, VclMessageType::Info, VclButtonsType::Ok,
++                                         EditResId(RID_HANJARI_MATH_NOT_EDITABLE)));
++    pShown = xInfoBox;
++    xInfoBox->runAsync(xInfoBox, [](sal_Int32) {});
++}
++
+ EditPaM ImpEditView::GetMathPaM() const
+ {
+     EditPaM aPaM(maEditSelection.Max());
+@@ -513,8 +531,18 @@ bool ImpEditView::MathMouseButtonDown(const MouseEvent& rMouseEvent)
+                 aField = FindMath(aDocPos);
+         }
+         if (!aField || !rMouseEvent.IsLeft() || rMouseEvent.IsShift() || rMouseEvent.IsMod1()
+-            || rMouseEvent.IsMod2() || !StartMathEdit(aField))
++            || rMouseEvent.IsMod2())
++            return false;
++        if (!StartMathEdit(aField))
++        {
++            // 한 번 누른 것은 커서를 두거나 글을 고르려는 것일 수 있다
++            if (rMouseEvent.GetClicks() == 2 && mpMathEditor && !IsReadOnly())
++            {
++                vcl::Window* pWindow = GetWindow();
++                editeng::showMathNotEditable(pWindow ? pWindow->GetFrameWeld() : nullptr);
++            }
+             return false;
++        }
+     }
+     if (const std::optional<MathPlace> oPlace = GetMathPlace())
+         mpMathEditor->moveTo(lcl_toMathPoint(*oPlace, aDocPos), bInside && rMouseEvent.IsShift());
+diff --git a/engine/include/editeng/MathField.hxx b/engine/include/editeng/MathField.hxx
+index c27a9ad..06844bb 100644
+--- a/engine/include/editeng/MathField.hxx
++++ b/engine/include/editeng/MathField.hxx
+@@ -27,6 +27,7 @@
+ 
+ class KeyEvent;
+ namespace vcl { class Window; }
++namespace weld { class Window; }
+ 
+ namespace editeng
+ {
+@@ -65,6 +66,9 @@ struct MathEditState
+     bool mbEmpty = false; ///< 남은 글자와 구조가 없다
+ };
+ 
++/** 글머리: 고치면 내용을 잃어 열지 않은 수식이라고 알린다. 기다리지 않고 돌아온다 */
++EDITENG_DLLPUBLIC void showMathNotEditable(weld::Window* pParent);
++
+ /** 글머리: 수식 모듈이 구현한다. editeng은 수식 모듈에 기댈 수 없어 문서 서비스에서 이 형으로 찾는다. */
+ class EDITENG_DLLPUBLIC SAL_LOPLUGIN_ANNOTATE("crosscast") MathLayouter
+ {
+diff --git a/engine/include/editeng/editrids.hrc b/engine/include/editeng/editrids.hrc
+index e527836..07353a9 100644
+--- a/engine/include/editeng/editrids.hrc
++++ b/engine/include/editeng/editrids.hrc
+@@ -335,6 +335,8 @@
+ #define RID_SVXSTR_DIC_ERR_READONLY             NC_("RID_SVXSTR_DIC_ERR_READONLY", "The dictionary is read-only.")
+ #define RID_SVXSTR_DIC_ERR_NOT_OWNER            NC_("RID_SVXSTR_DIC_ERR_NOT_OWNER", "Only the user whose settings this document runs with can change the dictionaries here.")
+ 
++#define RID_HANJARI_MATH_NOT_EDITABLE           NC_("RID_HANJARI_MATH_NOT_EDITABLE", "This formula was not opened because it contains something that cannot be edited here.")
++
+ #define RID_OUTLUNDO_DEPTH                      NC_("RID_OUTLUNDO_DEPTH", "Indent")
+ #define RID_OUTLUNDO_EXPAND                     NC_("RID_OUTLUNDO_EXPAND", "Show subpoints")
+ #define RID_OUTLUNDO_COLLAPSE                   NC_("RID_OUTLUNDO_COLLAPSE", "Collapse")
+diff --git a/engine/sw/source/uibase/wrtsh/wrtsh1.cxx b/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
+index 76652e8..bc90056 100644
+--- a/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
++++ b/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
+@@ -42,6 +42,7 @@
+ #include <editeng/editeng.hxx>
+ #include <editeng/editobj.hxx>
+ #include <editeng/formatbreakitem.hxx>
++#include <editeng/MathField.hxx>
+ #include <editeng/svxacorr.hxx>
+ #include <editeng/ulspitem.hxx>
+ #include <vcl/graph.hxx>
+@@ -744,7 +745,10 @@ void SwWrtShell::LaunchOLEObj(sal_Int32 nVerb)
+         const uno::Reference<util::XCloseable> xFormula(xRef->getComponent());
+         auto* pFormula = dynamic_cast<oox::FormulaImExportBase*>(xFormula.get());
+         if (pFormula && !pFormula->isFormulaEditable())
++        {
++            editeng::showMathNotEditable(GetView().GetFrameWeld());
+             return;
++        }
+     }
+ 
+     SfxInPlaceClient* pCli = GetView().FindIPClient( xRef.GetObject(), &GetView().GetEditWin() );

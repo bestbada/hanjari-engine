@@ -1,0 +1,151 @@
+diff --git a/engine/starmath/qa/cppunit/test_mathfield.cxx b/engine/starmath/qa/cppunit/test_mathfield.cxx
+index 4e1d9c5..1555714 100644
+--- a/engine/starmath/qa/cppunit/test_mathfield.cxx
++++ b/engine/starmath/qa/cppunit/test_mathfield.cxx
+@@ -449,6 +449,19 @@ public:
+             const OUString aText = m_xDocShell->GetText();
+             CPPUNIT_ASSERT_MESSAGE(aText.toUtf8().getStr(), aText.indexOf(rExpected) >= 0);
+         }
++        // 글자로 친 예약어는 다시 읽어도 글자다
++        const std::pair<OUString, OUString> aKeywords[]
++            = { { u"+or"_ustr, u"o r"_ustr },     { u"+2IN"_ustr, u"2I N"_ustr },
++                { u"+Over"_ustr, u"O v e r"_ustr }, { u"+func"_ustr, u"f u n c"_ustr },
++                { u"+orx"_ustr, u"orx"_ustr },    { u"+sin"_ustr, u"sin"_ustr },
++                { u"+2x/3y"_ustr, u"{ { 2x } over { 3y } }"_ustr },
++                { u"^2n"_ustr, u"^ { 2n }"_ustr } };
++        for (const auto& [rTyped, rExpected] : aKeywords)
++        {
++            type(rTyped);
++            const OUString aText = m_xDocShell->GetText();
++            CPPUNIT_ASSERT_MESSAGE(aText.toUtf8().getStr(), aText.indexOf(rExpected) >= 0);
++        }
+         // 틀린 낱말은 그대로 두고, 다시 읽어도 남는다
+         type(u"\\alphab"_ustr);
+         CPPUNIT_ASSERT_EQUAL(u"\"a\\alphab\""_ustr, m_xDocShell->GetText().trim());
+diff --git a/engine/starmath/source/visitors.cxx b/engine/starmath/source/visitors.cxx
+index bbc1240..ac80fee 100644
+--- a/engine/starmath/source/visitors.cxx
++++ b/engine/starmath/source/visitors.cxx
+@@ -11,12 +11,15 @@
+ #include <sal/log.hxx>
+ #include <tools/gen.hxx>
+ #include <vcl/lineinfo.hxx>
++#include <parse5.hxx>
+ #include <visitors.hxx>
+ #include "tmpdevice.hxx"
+ #include <cursor.hxx>
+ 
+ #include <starmathdatabase.hxx>
+ 
++#include <unicode/uchar.h>
++
+ // SmDefaultingVisitor
+ 
+ void SmDefaultingVisitor::Visit( SmTableNode* pNode )
+@@ -2404,6 +2407,75 @@ OUString lcl_quoteText(const OUString& rText)
+     const OUString aEnd = rText.endsWith(u"\\") ? u" \""_ustr : u"\""_ustr;
+     return "\"" + rText.replaceAll(u"\"", u"\\\"") + aEnd;
+ }
++
++/** 글머리: or, in, over처럼 글자로 친 예약어를 o r로 띄어 쓴다. 붙여 쓰면 다시 읽을 때 명령이 된다.
++    따옴표를 쓰면 기울임을 잃는다. sin 같은 함수 이름은 읽어도 같은 글이라 그대로 둔다 */
++OUString lcl_spellOutKeywords(const OUString& rText)
++{
++    OUStringBuffer aResult;
++    for (sal_Int32 nPos = 0; nPos < rText.getLength();)
++    {
++        // 해석기처럼 이어진 글자를 한 낱말로 본다. 2or는 2와 or다
++        const sal_Int32 nStart = nPos;
++        sal_Int32 nEnd = nPos;
++        while (nPos < rText.getLength() && u_isalpha(rText.iterateCodePoints(&nPos)))
++            nEnd = nPos;
++        const OUString aWord = rText.copy(nStart, nEnd - nStart);
++        const SmTokenTableEntry* pEntry = GetTokenTableEntry(aWord);
++        if (pEntry && (pEntry->eType == TFUNC || !(pEntry->nGroup & TG::Function)))
++        {
++            for (sal_Int32 i = 0; i < aWord.getLength(); ++i)
++            {
++                if (i)
++                    aResult.append(' ');
++                aResult.append(aWord[i]);
++            }
++        }
++        else
++            aResult.append(aWord);
++        aResult.append(rText.subView(nEnd, nPos - nEnd));
++    }
++    return aResult.makeStringAndClear();
++}
++
++/// 글머리: 해석기가 한 낱말로 읽는 글인지. 2x는 2와 x로 읽힌다
++bool lcl_isSingleWord(const OUString& rText)
++{
++    for (sal_Int32 nPos = 0; nPos < rText.getLength();)
++        if (!u_isalpha(rText.iterateCodePoints(&nPos)))
++            return rText.getLength() == 1;
++    return true;
++}
++
++/// 글머리: 앞뒤의 명령이 낱말 하나만 가져가는 자리인지. 중괄호가 없으면 2x over 3y가 2 {x over 3} y가 된다
++bool lcl_isCommandOperand(const SmNode* pNode, bool bBracedByParent)
++{
++    const SmStructureNode* pParent = pNode->GetParent();
++    while (pParent && pParent->GetType() == SmNodeType::Expression
++           && pParent->GetNumSubNodes() == 1)
++        pParent = pParent->GetParent();
++    if (!pParent)
++        return false;
++    switch (pParent->GetType())
++    {
++        case SmNodeType::Font:
++            return true;
++        case SmNodeType::SubSup:
++            // 큰 연산자의 첨자에는 늘 중괄호를 쓴다
++            return !bBracedByParent
++                   && !(pParent->GetParent()
++                        && pParent->GetParent()->GetType() == SmNodeType::Oper);
++        case SmNodeType::BinVer:
++        case SmNodeType::BinDiagonal:
++        case SmNodeType::VerticalBrace:
++        case SmNodeType::Attribute:
++        case SmNodeType::Root:
++        case SmNodeType::Oper:
++            return !bBracedByParent;
++        default:
++            return false;
++    }
++}
+ }
+ 
+ void SmNodeToTextVisitor::Visit( SmTextNode* pNode )
+@@ -2420,7 +2492,17 @@ void SmNodeToTextVisitor::Visit( SmTextNode* pNode )
+                 rText.indexOf('\\') >= 0 || rText.indexOf('"') >= 0)
+                 Append(lcl_quoteText(rText));
+             else
+-                Append(rText);
++            {
++                const OUString aText = lcl_spellOutKeywords(rText);
++                const bool bBraces
++                    = !lcl_isSingleWord(aText) && pNode->GetToken().eType == TIDENT
++                      && lcl_isCommandOperand(pNode, mbKeepGroups);
++                if (bBraces)
++                    Append(u"{ ");
++                Append(aText);
++                if (bBraces)
++                    Append(u" }");
++            }
+             break;
+         case TFUNC:
+             Append(u"func ");
+@@ -2431,6 +2513,11 @@ void SmNodeToTextVisitor::Visit( SmTextNode* pNode )
+             Append( pNode->GetToken().aText );
+             break;
+         default:
++            // 글머리: sin에서 s를 지운 in도 명령이 되지 않게 함수로 적는다
++            if (const SmTokenTableEntry* pEntry = GetTokenTableEntry(pNode->GetToken().aText);
++                (pNode->GetToken().nGroup & TG::Function) && pEntry
++                && (pEntry->eType == TFUNC || !(pEntry->nGroup & TG::Function)))
++                Append(u"func ");
+             Append( pNode->GetToken().aText );
+     }
+     Separate( );
