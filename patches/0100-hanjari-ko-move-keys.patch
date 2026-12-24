@@ -1,0 +1,82 @@
+diff --git a/browser/html/cool-help.html b/browser/html/cool-help.html
+index 61febfa..159c6a8 100644
+--- a/browser/html/cool-help.html
++++ b/browser/html/cool-help.html
+@@ -74,11 +74,9 @@
+             <tr class="sub-section"> <td class="function">Select to the right word by word</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Arrow Right</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Move cursor up one line</td> <td class="shortcut"><kbd>Arrow Up</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Select lines in upwards direction</td> <td class="shortcut"><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Arrow Up</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Move cursor to beginning of the previous paragraph</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Arrow Up</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Select to beginning of paragraph</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Arrow Up</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Move cursor down one line</td> <td class="shortcut"><kbd>Arrow Down</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Select lines in downwards direction</td> <td class="shortcut"><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Arrow Down</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Move cursor to beginning of the next paragraph</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Arrow Down</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Select to end of paragraph</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Arrow Down</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Go to beginning of line</td> <td class="shortcut"><kbd>Home</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Go and select to the beginning of a line</td> <td class="shortcut"><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Home</kbd></td> </tr>
+diff --git a/browser/src/map/handler/Map.Keyboard.js b/browser/src/map/handler/Map.Keyboard.js
+index 85ef39c..1636622 100644
+--- a/browser/src/map/handler/Map.Keyboard.js
++++ b/browser/src/map/handler/Map.Keyboard.js
+@@ -351,6 +351,11 @@ window.L.Map.Keyboard = window.L.Handler.extend({
+ 			// don't handle shift+insert, shift+delete
+ 			// These are converted to 'cut', 'paste' events which are
+ 			// automatically handled by us, so avoid double-handling
++			// 한자리: 안드로이드에서는 그 이벤트가 초점을 숨은 칸에 남겨 뒤에 친 글자가 사라진다. Ctrl+X, Ctrl+V처럼 바로 보낸다.
++			if (window.ThisIsTheAndroidApp && ev.type === 'keydown' && this._map.isEditMode()) {
++				ev.preventDefault();
++				app.socket.sendMessage(ev.keyCode === this.keyCodes.DELETE ? 'uno .uno:Cut' : 'uno .uno:Paste');
++			}
+ 			return true;
+ 		}
+ 	},
+@@ -975,6 +980,21 @@ window.L.Map.Keyboard = window.L.Handler.extend({
+ 		else if (ev.key === '`')
+ 			unoKeyCode = UNOKey.QUOTELEFT;
+ 
++		// 한자리: 셀에 쓰는 중에는 기존 한자리와 엑셀처럼 Alt+Enter가 줄바꿈, Ctrl+Enter가 고른 칸 채우기다. 엔진은 둘이 서로 바뀌어 있다.
++		if (keyCode === 13 && String(app.UI.language.fromURL).startsWith('ko') && this._map.getDocType() === 'spreadsheet' &&
++		    app.file.textCursor.visible && (this.modifier === app.UNOModifier.ALT || this.modifier === app.UNOModifier.CTRL)) {
++			if (GraphicSelection.hasActiveSelection()) {
++				// 도형 안의 글에서는 둘 다 그냥 줄바꿈이다.
++				if (keyEventFn && ev.type === 'keydown') {
++					keyEventFn('input', 0, UNOKey.RETURN);
++					keyEventFn('up', 0, UNOKey.RETURN);
++				}
++				ev.preventDefault();
++				return;
++			}
++			this.modifier = this.modifier === app.UNOModifier.ALT ? app.UNOModifier.CTRL : app.UNOModifier.ALT;
++		}
++
+ 		if (this.modifier) {
+ 			unoKeyCode |= this.modifier;
+ 			if (ev.type !== 'keyup' && (this.modifier !== shift || (keyCode === this.keyCodes.SPACE && !app.file.textCursor.visible))) {
+diff --git a/browser/src/map/handler/Map.KeyboardShortcuts.ts b/browser/src/map/handler/Map.KeyboardShortcuts.ts
+index f8b361f..a2fc188 100644
+--- a/browser/src/map/handler/Map.KeyboardShortcuts.ts
++++ b/browser/src/map/handler/Map.KeyboardShortcuts.ts
+@@ -307,7 +307,7 @@ class KeyboardShortcuts {
+     /// 한자리: 언어 표가 이 문서에서 바꾸는 키. 도구 설명과 메뉴에 적는 글자를 동작과 같은 표에서 만든다.
+     /// 각 항목은 명령과 그 키들을 엔진이 쓰는 표기('Ctrl+Shift+B')로 담는다.
+     public getLanguageLabels(language: string, docType: string): Array<{ command: string, labels: string[] }> {
+-        const names: Record<number, string> = { 32: 'Space', 107: '+', 109: '-', 187: '=', 188: ',', 189: '-', 190: '.', 192: '`', 219: '[', 221: ']' };
++        const names: Record<number, string> = { 32: 'Space', 33: 'PageUp', 34: 'PageDown', 35: 'End', 38: 'Up', 40: 'Down', 107: '+', 109: '-', 187: '=', 188: ',', 189: '-', 190: '.', 192: '`', 219: '[', 221: ']' };
+         const own = (this.definitions.get(language.split('-')[0]) || []).filter((d) => !d.docType || d.docType === docType);
+         return own.map((d) => {
+             const codes = ([] as number[]).concat(d.keyCode as any || []);
+@@ -653,6 +653,14 @@ keyboardShortcuts.definitions.set('ko', new Array<ShortcutDescriptor>(
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, key: 'M', unoAction: '.uno:DecrementIndent' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, key: 'P', unoAction: '.uno:InsertPageNumberField' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: [56, 104], unoAction: '.uno:ControlCodes' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, keyCode: 33, unoAction: '.uno:GoToStartOfPrevPage' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 33, unoAction: '.uno:GoToStartOfPrevPageSel' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, keyCode: 34, unoAction: '.uno:GoToStartOfNextPage' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 34, unoAction: '.uno:GoToStartOfNextPageSel' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 38, unoAction: '.uno:GoUp', condition: () => app.file.textCursor.visible }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 40, unoAction: '.uno:GoDown', condition: () => app.file.textCursor.visible }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', keyCode: 35, unoAction: '.uno:GoRightToEndOfData', condition: () => !app.file.textCursor.visible }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.SHIFT, keyCode: 35, unoAction: '.uno:GoRightToEndOfDataSel', condition: () => !app.file.textCursor.visible }),
+ 
+     // Calc.
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 109, dispatchAction: 'zoomout' }),

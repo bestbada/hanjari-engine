@@ -1,0 +1,41 @@
+diff --git a/browser/src/map/handler/Map.FileInserter.js b/browser/src/map/handler/Map.FileInserter.js
+index 75a3c71..69f27ab 100644
+--- a/browser/src/map/handler/Map.FileInserter.js
++++ b/browser/src/map/handler/Map.FileInserter.js
+@@ -3,7 +3,7 @@
+  * window.L.Map.FileInserter is handling the fileInserter action
+  */
+ 
+-/* global app _ Uint8Array errorMessages */
++/* global app _ Uint8Array errorMessages GraphicSelection */
+ 
+ window.L.Map.mergeOptions({
+ 	fileInserter: true
+@@ -140,7 +140,27 @@ window.L.Map.FileInserter = window.L.Handler.extend({
+ 			this._filePickerRequestId = null;
+ 	},
+ 
++	// 한자리: 넣은 그림은 골라진 채라, 이어서 또 넣으면 Word와 엑셀이 앞 그림을 새 그림으로 바꿔 버린다.
++	// 개체가 골라져 있으면 먼저 푼다. 엔진이 푼 것을 알려 오기 전에 보내면 Word에서 그림이 안 들어간다.
+ 	_onInsertGraphic: function (e) {
++		const control = app.sectionContainer.getSectionWithName(app.CSections.ContentControl.name);
++		if (app.file.textCursor.visible || !GraphicSelection.hasActiveSelection() ||
++		    (control && control.sectionProperties.picturePicker)) {
++			this._insertGraphic(e);
++			return;
++		}
++		app.socket.sendMessage('resetselection');
++		const started = Date.now();
++		const insertOnceReleased = () => {
++			if (GraphicSelection.hasActiveSelection() && Date.now() - started < 2000)
++				setTimeout(insertOnceReleased, 50);
++			else
++				this._insertGraphic(e);
++		};
++		insertOnceReleased();
++	},
++
++	_insertGraphic: function (e) {
+ 		if (!this._childId) {
+ 			app.socket.sendMessage('getchildid');
+ 			this._toInsertGraphic[Date.now()] = e.file;

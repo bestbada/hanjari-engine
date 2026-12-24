@@ -1,0 +1,274 @@
+diff --git a/browser/html/cool-help.html b/browser/html/cool-help.html
+index a3180ee..61febfa 100644
+--- a/browser/html/cool-help.html
++++ b/browser/html/cool-help.html
+@@ -17,7 +17,6 @@
+             <tr class="sub-section" data-uno=".uno:Cut"> <td class="function">Cut</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section"> <td class="function">Copy</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>C</kbd>,<br/><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Insert</kbd></td></tr>
+             <tr class="sub-section"> <td class="function">Paste as unformatted text</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>V</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Paste special</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Alt</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>V</kbd></td> </tr>
+             <tr class="sub-section coda-only"> <td class="function">Open</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>O</kbd></td> </tr>
+             <tr class="sub-section online-only" data-uno=".uno:Print"> <td class="function">Print (Download as PDF)</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section coda-only" data-uno=".uno:Print"> <td class="function">Print</td> <td class="shortcut"></td> </tr>
+@@ -26,7 +25,7 @@
+             <tr class="sub-section" data-uno=".uno:KeyboardShortcuts"> <td class="function">Display the Keyboard shortcuts help</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:Navigator"> <td class="function">Show or hide the Navigation panel</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:Sidebar"> <td class="function">Show or hide the sidebar</td> <td class="shortcut"></td> </tr>
+-            <tr class="sub-section"> <td class="function">Focus to notebookbar menu</td> <td class="shortcut"><kbd>Alt</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>F1</kbd></td> </tr>
++            <tr class="sub-section"> <td class="function">Focus to notebookbar menu</td> <td class="shortcut"><kbd>Alt</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>F1</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Focus to document from menu</td> <td class="shortcut"><kbd>ESC</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Focus to selected comment's menu</td> <td class="shortcut"><kbd>Alt</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>C</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Open the context menu at the cursor or the selected cell</td> <td class="shortcut"><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>F10</kbd></td> </tr>
+@@ -55,12 +54,10 @@
+             <tr class="sub-section" data-uno=".uno:AlignLeft"> <td class="function">Align Left</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:AlignRight"> <td class="function">Align Right</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:AlignBlock"> <td class="function">Justify</td> <td class="shortcut"></td> </tr>
+-            <tr class="sub-section"> <td class="function">Apply Default paragraph style</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>0</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Apply Heading 1 paragraph style</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>1</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Apply Heading 2 paragraph style</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>2</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Apply Heading 3 paragraph style</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>3</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Apply Heading 4 paragraph style</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>4</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Apply Heading 5 paragraph style</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>5</kbd></td> </tr>
+         </table>
+       </div>
+       <div class="section">
+@@ -92,10 +89,8 @@
+             <tr class="sub-section"> <td class="function">Go to end of document</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>End</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Go and select text to end of document</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>End</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Move the view up one page</td> <td class="shortcut"><kbd>PageUp</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Switch cursor between text and header</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>PageUp</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Extend the selection up one page</td> <td class="shortcut"><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>PageUp</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Move the view down one page</td> <td class="shortcut"><kbd>PageDown</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Switch cursor between text and footer</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>PageDown</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Extend the selection down one page</td> <td class="shortcut"><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>PageDown</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Delete to beginning of word</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Backspace</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Delete to end of word</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Del</kbd></td> </tr>
+@@ -129,7 +124,6 @@
+             <tr class="sub-section" data-uno=".uno:InsertEndnote"> <td class="function">Insert endnote</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:InsertAnnotation"> <td class="function">Insert comment</td> <td class="shortcut"></td> </tr>
+             <!-- <tr class="sub-section"> <td class="function">Calculates the selected text and copies the result to the clipboard.</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span>Plus Key(+)</td> </tr> -->
+-            <tr class="sub-section" data-uno=".uno:InsertSoftHyphen"> <td class="function">Insert soft hyphen</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:InsertHardHyphen"> <td class="function">Insert non-breaking hyphen</td> <td class="shortcut"></td> </tr>
+             <!-- <tr class="sub-section"> <td class="function">Run macro field</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span>* (on numeric keypad)</td> </tr> -->
+             <tr class="sub-section" data-uno=".uno:InsertNonBreakingSpace"> <td class="function">Insert non-breaking space</td> <td class="shortcut"></td> </tr>
+@@ -159,13 +153,9 @@
+             <tr class="sub-section"> <td class="function">Moves the cursor to the right edge of the current data range. If the column to the right of the cell that contains the cursor is empty, the cursor moves to the next column to the right that contains data.</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Right Arrow</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Moves the cursor to the top edge of the current data range. If the row above the cell that contains the cursor is empty, the cursor moves up to the next row that contains data.</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Up Arrow</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Moves the cursor to the bottom edge of the current data range. If the row below the cell that contains the cursor is empty, the cursor moves down to the next row that contains data.</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Down Arrow</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Go to next sheet.</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Alt</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Page Down</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Go to previous sheet.</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Alt</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Page Up</kbd></td> </tr>
++            <tr class="sub-section"> <td class="function">Go to next sheet.</td> <td class="shortcut"><kbd>Alt</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Page Down</kbd></td> </tr>
++            <tr class="sub-section"> <td class="function">Go to previous sheet.</td> <td class="shortcut"><kbd>Alt</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Page Up</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Selects all cells containing data from the current cell to the end of the continuous range of data cells, in the direction of the arrow pressed. If used to select rows and columns together, a rectangular cell range is selected.</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Arrow</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Moves one sheet to the left.</td> <td class="shortcut"><kbd>Alt</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Page Up</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Moves one screen page to the right.</td> <td class="shortcut"><kbd>Alt</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Page Down</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Adds the previous sheet to the current selection of sheets. If all the sheets in a spreadsheet are selected, this shortcut key combination only selects the previous sheet. Makes the previous sheet the current sheet.</td> <td class="shortcut"><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Page Up</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Adds the next sheet to the current selection of sheets. If all the sheets in a spreadsheet are selected, this shortcut key combination only selects the next sheet. Makes the next sheet the current sheet.</td> <td class="shortcut"><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Page Down</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Selects the entire column of the current cell.</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Space</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Selects the entire row of the current cell.</td> <td class="shortcut"><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Space</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Opens the context menu of the focused sheet tab (insert, rename, delete, hide, move, and more).</td> <td class="shortcut"><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>F10</kbd></td> </tr>
+@@ -173,8 +163,8 @@
+             <tr class="sub-section"> <td class="function">With a whole column or row selected, opens the matching column or row header context menu (insert, delete, width or height, hide, and more).</td> <td class="shortcut"><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>F10</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">where (*) is the multiplication sign on the numeric key pad. Selects the data range that contains the cursor. A range is a contiguous cell range that contains data and is bounded by empty row and columns.</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>*</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">where (/) is the division sign on the numeric key pad. Selects the matrix formula range that contains the cursor.</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>/</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Insert cells (as in menu Insert - Cells)</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Plus key</kbd></td> </tr>
+-            <tr class="sub-section"> <td class="function">Delete cells (as in menu Edit - Delete Cells)</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Minus key</kbd></td> </tr>
++            <tr class="sub-section"> <td class="function">Insert cells (as in menu Insert - Cells)</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Plus key</kbd></td> </tr>
++            <tr class="sub-section"> <td class="function">Delete cells (as in menu Edit - Delete Cells)</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>Minus key</kbd></td> </tr>
+         </table>
+       </div>
+       <div class="section">
+@@ -184,13 +174,10 @@
+             <tr class="sub-section" data-uno=".uno:Italic"> <td class="function">Italic</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:Underline"> <td class="function">Underline</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:Strikeout"> <td class="function">Strikethrough</td> <td class="shortcut"></td> </tr>
+-            <tr class="sub-section" data-uno=".uno:ResetAttributes"> <td class="function">Remove direct formatting</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:InsertAnnotation"> <td class="function">Insert comment</td> <td class="shortcut"></td> </tr>
+-            <tr class="sub-section"> <td class="function">Display comment</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>F1</kbd></td> </tr>
+             <tr class="sub-section"> <td class="function">Fill Down</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>D</kbd></td> </tr>
+             <tr class="sub-section" data-uno=".uno:SelectAll"> <td class="function">Select All</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:AlignHorizontalCenter"> <td class="function">Align Center</td> <td class="shortcut"></td> </tr>
+-            <tr class="sub-section" data-uno=".uno:AlignLeft"> <td class="function">Align Left</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:AlignRight"> <td class="function">Align Right</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section" data-uno=".uno:AlignBlock"> <td class="function">Justify</td> <td class="shortcut"></td> </tr>
+             <tr class="sub-section"> <td class="function">Set Optimal Column Width</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>3</kbd></td> </tr>
+@@ -205,7 +192,7 @@
+       <div class="section">
+         <h2 class="section-header">Insert</h2>
+         <table class="help">
+-            <tr class="sub-section"> <td class="function">Insert date</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>;</kbd>&nbsp;or&nbsp;<kbd>,</kbd></td></tr>
++            <tr class="sub-section"> <td class="function">Insert date</td> <td class="shortcut"><kbd>Ctrl</kbd><span class="kbd--plus" aria-hidden="true">+</span><kbd>;</kbd></td></tr>
+         </table>
+       </div>
+     </div>
+diff --git a/browser/mocha_tests/Shortcuts.test.ts b/browser/mocha_tests/Shortcuts.test.ts
+index aaca6d1..2215d19 100644
+--- a/browser/mocha_tests/Shortcuts.test.ts
++++ b/browser/mocha_tests/Shortcuts.test.ts
+@@ -215,4 +215,33 @@ describe('KeyboardShortcuts', function () {
+ 			nodeassert.deepStrictEqual(sent, ['.uno:Bold']);
+ 		});
+ 	});
++
++	// 한자리: 한국어 단축키 표가 적는 글자
++	describe('getLanguageLabels()', function () {
++		const labels = (docType: string) => {
++			const found: Record<string, string[]> = {};
++			for (const entry of (
++				window as any
++			).KeyboardShortcuts.getLanguageLabels('ko-KR', docType))
++				found[entry.command] = entry.labels;
++			return found;
++		};
++
++		it('writes the keys the way the engine does', function () {
++			const calc = labels('spreadsheet');
++			nodeassert.deepStrictEqual(calc['.uno:DeleteCell'], [
++				'Ctrl+Shift+-',
++				'Ctrl+Shift+-',
++			]);
++			nodeassert.deepStrictEqual(calc['.uno:SuperScript'], ['Ctrl+,']);
++			nodeassert.deepStrictEqual(calc['.uno:SelectColumn'], ['Ctrl+Space']);
++		});
++
++		it('keeps to the document type', function () {
++			nodeassert.strictEqual(labels('text')['.uno:DeleteCell'], undefined);
++			nodeassert.deepStrictEqual(labels('text')['.uno:ControlCodes'], [
++				'Ctrl+Shift+8',
++			]);
++		});
++	});
+ });
+diff --git a/browser/src/control/jsdialog/Util.Shortcuts.ts b/browser/src/control/jsdialog/Util.Shortcuts.ts
+index 6bd01e2..c24cdd3 100644
+--- a/browser/src/control/jsdialog/Util.Shortcuts.ts
++++ b/browser/src/control/jsdialog/Util.Shortcuts.ts
+@@ -79,6 +79,25 @@ class ShortcutsUtil {
+ 			}
+ 		}
+ 
++		// 한자리: 한국어 단축키 표(Map.KeyboardShortcuts.ts)가 가져간 키는 엔진 명령에서 지우고 새 키를 적는다.
++		if (app.UI?.language?.fromURL?.startsWith('ko')) {
++			const own: { command: string; labels: string[] }[] = (
++				window as any
++			).KeyboardShortcuts.getLanguageLabels('ko', docType);
++			const taken = new Set(own.flatMap((entry) => entry.labels));
++			for (const [command, shortcut] of shortcutMap) {
++				if (taken.has(shortcut)) shortcutMap.set(command, '');
++			}
++			// 엔진 표에는 있지만 엑셀에서 눌러도 듣지 않는 키
++			if (docType === 'spreadsheet') {
++				shortcutMap.set('.uno:SelectAll', 'Ctrl+A');
++				shortcutMap.set('.uno:ResetAttributes', '');
++			}
++			for (const { command, labels } of own) {
++				shortcutMap.set(UNO_ALIASES[command] || command, labels[0]);
++			}
++		}
++
+ 		// Aliases: non-UNO IDs that resolve to a UNO command's shortcut.
+ 		for (const [alias, unoCmd] of Object.entries(UNO_ALIASES)) {
+ 			const shortcut = shortcutMap.get(unoCmd);
+diff --git a/browser/src/map/handler/Map.KeyboardShortcuts.ts b/browser/src/map/handler/Map.KeyboardShortcuts.ts
+index 8e24b5b..f8b361f 100644
+--- a/browser/src/map/handler/Map.KeyboardShortcuts.ts
++++ b/browser/src/map/handler/Map.KeyboardShortcuts.ts
+@@ -304,6 +304,20 @@ class KeyboardShortcuts {
+         return false;
+     }
+ 
++    /// 한자리: 언어 표가 이 문서에서 바꾸는 키. 도구 설명과 메뉴에 적는 글자를 동작과 같은 표에서 만든다.
++    /// 각 항목은 명령과 그 키들을 엔진이 쓰는 표기('Ctrl+Shift+B')로 담는다.
++    public getLanguageLabels(language: string, docType: string): Array<{ command: string, labels: string[] }> {
++        const names: Record<number, string> = { 32: 'Space', 107: '+', 109: '-', 187: '=', 188: ',', 189: '-', 190: '.', 192: '`', 219: '[', 221: ']' };
++        const own = (this.definitions.get(language.split('-')[0]) || []).filter((d) => !d.docType || d.docType === docType);
++        return own.map((d) => {
++            const codes = ([] as number[]).concat(d.keyCode as any || []);
++            const keys = d.key ? [d.key.length === 1 ? d.key.toUpperCase() : d.key] :
++                codes.filter((code) => code < 96 || names[code]).map((code) => names[code] || String.fromCharCode(code));
++            const prefix = (d.modifier & Mod.CTRL ? 'Ctrl+' : '') + (d.modifier & Mod.ALT ? 'Alt+' : '') + (d.modifier & Mod.SHIFT ? 'Shift+' : '');
++            return { command: d.unoAction || d.dispatchAction || '', labels: keys.map((key) => prefix + key) };
++        });
++    }
++
+     // has to be called before use
+     public initialize(map: any) {
+         this.map = map;
+@@ -608,4 +622,77 @@ keyboardShortcuts.definitions.set('da', new Array<ShortcutDescriptor>(
+     new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, key: 'b', dispatchAction: 'home-search' }),
+ ));
+ 
++// 한자리: 기존 한자리와 뜻이 다르거나 없는 단축키를 기존대로 맞춘다. 한국어 표를 먼저 보므로 엔진의 표는 그대로 둔다.
++// 기호 키는 한글 자판에서도 듣도록 keyCode로 잡는다(188 ',', 190 '.', 187 '=', 189 '-', 219 '[', 221 ']', 192 '`', 107·109 숫자판 +·-).
++keyboardShortcuts.definitions.set('ko', new Array<ShortcutDescriptor>(
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, key: '0', dispatchAction: 'zoomreset' }),
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, keyCode: [187, 107], dispatchAction: 'zoomin' }),
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, keyCode: 189, dispatchAction: 'zoomout' }),
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, key: '5', unoAction: '.uno:Strikeout' }),
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, keyCode: 190, unoAction: '.uno:SubScript' }),
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, keyCode: 188, unoAction: '.uno:SuperScript' }),
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, key: 'h', unoAction: '.uno:SearchDialog' }),
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.ALT, key: 'h', dispatchAction: 'insertcomment', viewType: ViewType.Edit }),
++
++    // Writer.
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 109, unoAction: '.uno:InsertText?Text:string=–' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, keyCode: 109, unoAction: '.uno:InsertText?Text:string=—' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'g', unoAction: '.uno:InsertText?Text:string=©' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'e', unoAction: '.uno:InsertText?Text:string=€' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'r', unoAction: '.uno:InsertText?Text:string=®' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 't', unoAction: '.uno:InsertText?Text:string=™' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, keyCode: 190, unoAction: '.uno:InsertText?Text:string=…' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'c', unoAction: '.uno:FormatPaintbrush' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'f', unoAction: '.uno:InsertFootnote' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.ALT, key: '1', unoAction: '.uno:StyleApply?Style:string=Heading%201&FamilyName:string=ParagraphStyles' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.ALT, key: '2', unoAction: '.uno:StyleApply?Style:string=Heading%202&FamilyName:string=ParagraphStyles' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.ALT, key: '3', unoAction: '.uno:StyleApply?Style:string=Heading%203&FamilyName:string=ParagraphStyles' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.ALT, key: 'x', unoAction: '.uno:UnicodeNotationToggle' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 32, unoAction: '.uno:ResetAttributes' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL, key: 'm', unoAction: '.uno:IncrementIndent' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, key: 'M', unoAction: '.uno:DecrementIndent' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, key: 'P', unoAction: '.uno:InsertPageNumberField' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: [56, 104], unoAction: '.uno:ControlCodes' }),
++
++    // Calc.
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 109, dispatchAction: 'zoomout' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: [187, 107], unoAction: '.uno:InsertCell' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: [189, 109], unoAction: '.uno:DeleteCell' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 221, unoAction: '.uno:Grow' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 219, unoAction: '.uno:Shrink' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 192, unoAction: '.uno:ToggleFormula' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, key: 'l', unoAction: '.uno:InsertCalcTable' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, key: 'r', unoAction: '.uno:TableTotalRow' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 32, unoAction: '.uno:SelectColumn' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.ALT, keyCode: 187, unoAction: '.uno:AutoSum' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.ALT, key: 'PageUp', unoAction: '.uno:JumpToPrevTable', showViewModeAttention: false }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.ALT, key: 'PageDown', unoAction: '.uno:JumpToNextTable', showViewModeAttention: false }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.SHIFT, key: 'F3', unoAction: '.uno:FunctionDialog' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.SHIFT, key: 'F9', unoAction: '.uno:Calculate' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', key: 'F4', dispatchAction: 'togglerelative', viewType: ViewType.Edit }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 192, unoAction: '.uno:NumberFormatStandard' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 49, unoAction: '.uno:NumberFormatDecimal' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 50, unoAction: '.uno:NumberFormatTime' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 51, unoAction: '.uno:NumberFormatDate' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 52, unoAction: '.uno:NumberFormatCurrency' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 53, unoAction: '.uno:NumberFormatPercent' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 54, unoAction: '.uno:NumberFormatScientific' }),
++
++    // Impress.
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'c', unoAction: '.uno:FormatPaintbrush' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'e', unoAction: '.uno:InsertText?Text:string=€' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 189, unoAction: '.uno:InsertText?Text:string=–' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 32, unoAction: '.uno:ResetAttributes' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL, key: 'm', dispatchAction: 'insertpage', viewType: ViewType.Edit,
++        condition: () => !app.file.textCursor.visible }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL, key: 'm', unoAction: '.uno:IncrementIndent',
++        condition: () => app.file.textCursor.visible }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, key: 'M', unoAction: '.uno:DecrementIndent' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL, key: 'd', dispatchAction: 'duplicatepage', viewType: ViewType.Edit,
++        condition: () => app.map.keyboard._slideSorterFocused() }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL, key: 'g', unoAction: '.uno:FormatGroup' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, key: 'G', unoAction: '.uno:FormatUngroup' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL, key: 'F5', dispatchAction: 'presentation' }),
++));
++
+ window.KeyboardShortcuts = keyboardShortcuts;
