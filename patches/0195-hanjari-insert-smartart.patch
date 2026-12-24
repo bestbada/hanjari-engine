@@ -2537,7 +2537,7 @@ index df1ad2f..b880f23 100644
  #include <ChartRangeSelectionListener.hxx>
  #include <gridwin.hxx>
  #include <undomanager.hxx>
-@@ -434,6 +435,24 @@ void ScTabViewShell::ExecDrawIns(SfxRequest& rReq)
+@@ -434,6 +435,22 @@ void ScTabViewShell::ExecDrawIns(SfxRequest& rReq)
              FuInsertOLE(*this, pWin, pView, rModel, rReq);
              break;
  
@@ -2554,15 +2554,13 @@ index df1ad2f..b880f23 100644
 +                    ScDrawLayer::SetCellAnchoredFromPosition(*pObj, rDoc, nTab, true);
 +                    rReq.Done();
 +                }
-+                else
-+                    rReq.Ignore();
 +            }
 +            break;
 +
          case SID_INSERT_SIGNATURELINE:
          case SID_EDIT_SIGNATURELINE:
              {
-@@ -640,6 +659,7 @@ void ScTabViewShell::GetDrawInsState(SfxItemSet &rSet)
+@@ -640,6 +657,7 @@ void ScTabViewShell::GetDrawInsState(SfxItemSet &rSet)
                  break;
  
              case SID_INSERT_AVMEDIA:
@@ -2604,7 +2602,7 @@ diff --git a/engine/sd/source/ui/view/drviews2.cxx b/engine/sd/source/ui/view/dr
 index b0ca91b..257b46c 100644
 --- a/engine/sd/source/ui/view/drviews2.cxx
 +++ b/engine/sd/source/ui/view/drviews2.cxx
-@@ -6170,6 +6170,21 @@ void DrawViewShell::FuTemporary(SfxRequest& rReq)
+@@ -6170,6 +6170,19 @@ void DrawViewShell::FuTemporary(SfxRequest& rReq)
          }
          break;
  
@@ -2617,8 +2615,6 @@ index b0ca91b..257b46c 100644
 +                             (aPage.Height() - aSize.Height()) / 2);
 +            if (mpDrawView->InsertSmartArt(rReq, ::tools::Rectangle(aPos, aSize)))
 +                rReq.Done();
-+            else
-+                rReq.Ignore();
 +            Cancel();
 +        }
 +        break;
@@ -3231,7 +3227,7 @@ index c539d12..b56a7fc 100644
  #include <svx/svdview.hxx>
  #include <osl/diagnose.h>
  #include <fchrfmt.hxx>
-@@ -63,6 +71,53 @@ void SwView::ExecDlgExt(SfxRequest& rReq)
+@@ -63,6 +71,52 @@ void SwView::ExecDlgExt(SfxRequest& rReq)
              });
              break;
          }
@@ -3278,7 +3274,6 @@ index c539d12..b56a7fc 100644
 +                    rSh.Undo();
 +                    rSh.GetIDocumentUndoRedo().ClearRedo();
 +                }
-+                rReq.Ignore();
 +            }
 +            break;
 +        }

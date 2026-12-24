@@ -23,7 +23,7 @@ diff --git a/engine/sw/source/uibase/dbui/filemailmerge.cxx b/engine/sw/source/u
  #include <com/sun/star/lang/XMultiServiceFactory.hpp>
  #include <com/sun/star/sheet/XCellRangeAddressable.hpp>
  #include <com/sun/star/sheet/XSpreadsheet.hpp>
-@@ -21,26 +22,41 @@
+@@ -21,27 +22,42 @@
  #include <com/sun/star/ui/dialogs/TemplateDescription.hpp>
  
  #include <comphelper/diagnose_ex.hxx>
@@ -31,6 +31,7 @@ diff --git a/engine/sw/source/uibase/dbui/filemailmerge.cxx b/engine/sw/source/u
  #include <comphelper/processfactory.hxx>
 +#include <comphelper/propertyvalue.hxx>
 +#include <comphelper/scopeguard.hxx>
+ #include <sfx2/app.hxx>
  #include <sfx2/docfile.hxx>
  #include <sfx2/fcontnr.hxx>
  #include <sfx2/filedlghelper.hxx>

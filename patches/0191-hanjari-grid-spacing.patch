@@ -675,15 +675,16 @@ index 0350e8e..d56fb3f 100644
  #include <app.hrc>
  
  #include <comphelper/kit.hxx>
-@@ -39,6 +45,7 @@
+@@ -39,6 +45,8 @@
  #include <sdmod.hxx>
  #include <optsitem.hxx>
  #include <FrameView.hxx>
 +#include <HanjariViewProps.hxx>
++#include <ViewShellBase.hxx>
  #include <drawview.hxx>
  
  namespace sd {
-@@ -232,7 +239,15 @@ void DrawViewShell::ExecOptionsBar( SfxRequest& rReq )
+@@ -232,7 +240,15 @@ void DrawViewShell::ExecOptionsBar( SfxRequest& rReq )
      // SfxGetpApp()->SaveConfiguration();
      WriteFrameViewData();
  
@@ -699,7 +700,7 @@ index 0350e8e..d56fb3f 100644
      ReadFrameViewData( mpFrameView );
  
      Invalidate( nSlot );
-@@ -240,6 +255,62 @@ void DrawViewShell::ExecOptionsBar( SfxRequest& rReq )
+@@ -240,6 +256,62 @@ void DrawViewShell::ExecOptionsBar( SfxRequest& rReq )
  
  }
  

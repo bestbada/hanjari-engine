@@ -1095,10 +1095,11 @@ index 1dced1b..e18a85e 100644
  #include <memory>
  #include <set>
  #include <unordered_map>
-@@ -17,20 +20,28 @@
+@@ -17,20 +20,29 @@
  #include <basegfx/matrix/b2dhommatrixtools.hxx>
  #include <basegfx/polygon/b2dpolygontools.hxx>
  #include <basegfx/polygon/b2dpolypolygon.hxx>
++#include <COKit/COKitTypes.hxx>
 +#include <comphelper/kit.hxx>
  #include <comphelper/sequenceashashmap.hxx>
  #include <docmodel/theme/ColorSet.hxx>
@@ -1124,7 +1125,7 @@ index 1dced1b..e18a85e 100644
  #include <svx/xfillit0.hxx>
  #include <svx/xflclit.hxx>
  #include <svx/xlnclit.hxx>
-@@ -44,8 +55,15 @@
+@@ -44,8 +56,15 @@
  #include <dbdocfun.hxx>
  #include <docsh.hxx>
  #include <document.hxx>
@@ -1140,7 +1141,7 @@ index 1dced1b..e18a85e 100644
  #include <drawview.hxx>
  #include <drwlayer.hxx>
  #include <filterentries.hxx>
-@@ -115,15 +133,17 @@ struct Source
+@@ -115,15 +134,17 @@ struct Source
      bool isValid() const { return mpTable || !maPivots.empty(); }
  };
  
@@ -1161,7 +1162,7 @@ index 1dced1b..e18a85e 100644
      // 저장할 때처럼 같은 시트의 표가 먼저다(시트를 복사하면 같은 이름이 둘이다)
      const SCTAB nTab = static_cast<SCTAB>(pPage->GetPageNum());
      for (const auto& rxTable : rDoc.GetDBCollection()->getNamedDBs())
-@@ -240,8 +260,146 @@ std::vector<Item> getTableItems(ScDocument& rDoc, const ScDBData& rTable, SCCOL
+@@ -240,8 +261,146 @@ std::vector<Item> getTableItems(ScDocument& rDoc, const ScDBData& rTable, SCCOL
      return aItems;
  }
  
@@ -1309,7 +1310,7 @@ index 1dced1b..e18a85e 100644
      std::vector<Item> aItems;
      for (tools::Long nDim = 0, nCount = rPivot.GetDimCount(); nDim < nCount; ++nDim)
      {
-@@ -252,11 +410,11 @@ std::vector<Item> getPivotItems(ScDPObject& rPivot, const OUString& rField)
+@@ -252,11 +411,11 @@ std::vector<Item> getPivotItems(ScDPObject& rPivot, const OUString& rField)
          rPivot.GetMembers(nDim, rPivot.GetUsedHierarchy(nDim), aMembers);
          for (const ScDPLabelData::Member& rMember : aMembers)
          {
@@ -1322,7 +1323,7 @@ index 1dced1b..e18a85e 100644
              aItems.push_back(aItem);
          }
          break;
-@@ -264,19 +422,68 @@ std::vector<Item> getPivotItems(ScDPObject& rPivot, const OUString& rField)
+@@ -264,19 +423,68 @@ std::vector<Item> getPivotItems(ScDPObject& rPivot, const OUString& rField)
      return aItems;
  }
  
@@ -1397,7 +1398,7 @@ index 1dced1b..e18a85e 100644
      else if (rCache.maCrossFilter.isEmpty() || rCache.maCrossFilter == "showItemsWithDataAtTop")
          std::stable_partition(aItems.begin(), aItems.end(),
                                [](const Item& rItem) { return rItem.mbHasData; });
-@@ -514,8 +721,7 @@ drawinglayer::primitive2d::Primitive2DContainer createPrimitives(ScDocument& rDo
+@@ -514,8 +722,7 @@ drawinglayer::primitive2d::Primitive2DContainer createPrimitives(ScDocument& rDo
                                                                   const SdrObject& rObj)
  {
      const comphelper::SequenceAsHashMap aProps = getProps(rObj);
@@ -1407,7 +1408,7 @@ index 1dced1b..e18a85e 100644
      const tools::Rectangle& rRect = rObj.GetSnapRect();
      if (!aSource.isValid() || rRect.IsEmpty())
          return drawinglayer::primitive2d::Primitive2DContainer();
-@@ -633,8 +839,11 @@ void filterPivots(ScTabViewShell& rViewShell, const Source& rSource,
+@@ -633,8 +840,11 @@ void filterPivots(ScTabViewShell& rViewShell, const Source& rSource,
      std::unordered_map<OUString, bool> aVisible;
      for (const Item& rItem : rItems)
          aVisible.emplace(rItem.maName, rItem.mbSelected);
@@ -1420,7 +1421,7 @@ index 1dced1b..e18a85e 100644
      enterListAction(rViewShell, ScResId(STR_UNDO_QUERY));
      // 이어진 피벗의 거른 상태가 서로 다르면 저장되지 않으므로 모두 같게 한다
      for (ScDPObject* pPivot : rSource.maPivots)
-@@ -742,11 +951,30 @@ OUString makeCacheName(ScDocument& rDoc, const OUString& rField)
+@@ -742,11 +952,30 @@ OUString makeCacheName(ScDocument& rDoc, const OUString& rField)
      return aName;
  }
  
@@ -1452,7 +1453,7 @@ index 1dced1b..e18a85e 100644
      ScSlicerCache aCache;
      if (rTarget.mpTable)
          aCache.mnCol = getArea(*rTarget.mpTable).aStart.Col() + static_cast<SCCOL>(nField);
-@@ -754,28 +982,19 @@ OUString ensureCache(ScDocShell& rDocSh, const Target& rTarget, size_t nField,
+@@ -754,28 +983,19 @@ OUString ensureCache(ScDocShell& rDocSh, const Target& rTarget, size_t nField,
          aCache.maField = rField;
      std::vector<ScSlicerCache> aCaches = rTarget.mpTable ? rTarget.mpTable->GetSlicerCaches()
                                                           : rTarget.mpPivot->GetSlicerCaches();
@@ -1494,7 +1495,7 @@ index 1dced1b..e18a85e 100644
  }
  
  void insertSlicers(ScTabViewShell& rViewShell, const Target& rTarget,
-@@ -824,6 +1043,158 @@ void insertSlicers(ScTabViewShell& rViewShell, const Target& rTarget,
+@@ -824,6 +1044,158 @@ void insertSlicers(ScTabViewShell& rViewShell, const Target& rTarget,
      rDocSh.SetDrawModified();
  }
  
@@ -1653,7 +1654,7 @@ index 1dced1b..e18a85e 100644
  /// 중복 제거 창의 체크 목록만 쓴다. 새 .ui의 등록과 번역이 필요 없다
  class InsertDialog final : public weld::GenericDialogController
  {
-@@ -868,8 +1239,290 @@ public:
+@@ -868,8 +1240,290 @@ public:
          return aPicked;
      }
  };
@@ -1944,7 +1945,7 @@ index 1dced1b..e18a85e 100644
  void Redirector::createRedirectedPrimitive2DSequence(
      const sdr::contact::ViewObjectContact& rOriginal,
      const sdr::contact::DisplayInfo& rDisplayInfo,
-@@ -890,17 +1543,14 @@ void Redirector::createRedirectedPrimitive2DSequence(
+@@ -890,17 +1544,14 @@ void Redirector::createRedirectedPrimitive2DSequence(
  
  bool IsLive(ScDocument& rDoc, const SdrObject& rObj)
  {
@@ -1964,7 +1965,7 @@ index 1dced1b..e18a85e 100644
      if (!aSource.isValid() || !rObj.GetSnapRect().Contains(rPos))
          return aHit;
  
-@@ -914,9 +1564,13 @@ Hit HitTest(ScDocument& rDoc, const SdrObject& rObj, const Point& rPos)
+@@ -914,9 +1565,13 @@ Hit HitTest(ScDocument& rDoc, const SdrObject& rObj, const Point& rPos)
          aHit.meKind = Hit::Kind::Up;
      else if (aLayout.maDown.Contains(rPos))
          aHit.meKind = Hit::Kind::Down;
@@ -1980,7 +1981,7 @@ index 1dced1b..e18a85e 100644
      else
      {
          for (size_t i = aLayout.firstItem(); i < aLayout.endItem(nItems); ++i)
-@@ -938,8 +1592,7 @@ void Execute(ScTabViewShell& rViewShell, SdrObject& rObj, const Hit& rDown, cons
+@@ -938,8 +1593,7 @@ void Execute(ScTabViewShell& rViewShell, SdrObject& rObj, const Hit& rDown, cons
      ScDocShell& rDocSh = *rViewShell.GetViewData().GetDocShell();
      ScDocument& rDoc = rDocSh.GetDocument();
      comphelper::SequenceAsHashMap aProps = getProps(rObj);
@@ -1990,7 +1991,7 @@ index 1dced1b..e18a85e 100644
      if (!aSource.isValid() || rDown.meKind != rUp.meKind)
          return;
  
-@@ -969,43 +1622,201 @@ void Execute(ScTabViewShell& rViewShell, SdrObject& rObj, const Hit& rDown, cons
+@@ -969,43 +1623,201 @@ void Execute(ScTabViewShell& rViewShell, SdrObject& rObj, const Hit& rDown, cons
          return;
      }
  
@@ -2207,7 +2208,7 @@ index 1dced1b..e18a85e 100644
          return;
  
      // 슬라이서가 없는 문서는 여기서 끝난다
-@@ -1013,7 +1824,8 @@ void Invalidate(ScDocument& rDoc, ScRangeList& rRanges)
+@@ -1013,7 +1825,8 @@ void Invalidate(ScDocument& rDoc, ScRangeList& rRanges)
      const auto collect = [&](const ScRange& rArea, const std::vector<ScSlicerCache>& rCaches) {
          if (!rCaches.empty() && rRanges.Intersects(rArea))
              for (const ScSlicerCache& rCache : rCaches)
@@ -2217,7 +2218,7 @@ index 1dced1b..e18a85e 100644
      };
      for (const auto& rxTable : rDoc.GetDBCollection()->getNamedDBs())
          collect(getArea(*rxTable), rxTable->GetSlicerCaches());
-@@ -1025,13 +1837,17 @@ void Invalidate(ScDocument& rDoc, ScRangeList& rRanges)
+@@ -1025,13 +1838,17 @@ void Invalidate(ScDocument& rDoc, ScRangeList& rRanges)
      }
      if (aNames.empty())
          return;
@@ -2237,7 +2238,7 @@ index 1dced1b..e18a85e 100644
              const OUString aCache
                  = getProps(*pObj).getUnpackedValueOrDefault(u"Cache"_ustr, OUString());
              if (aCache.isEmpty() || !aNames.contains(ScGlobal::getCharClass().uppercase(aCache)))
-@@ -1042,6 +1858,39 @@ void Invalidate(ScDocument& rDoc, ScRangeList& rRanges)
+@@ -1042,6 +1859,39 @@ void Invalidate(ScDocument& rDoc, ScRangeList& rRanges)
      }
  }
  
@@ -2399,7 +2400,7 @@ index 4ff1aea..1b1d9c8 100644
 +                sdr::contact::ViewObjectContactRedirector* pSlicers
 +                    = pDrawLayer ? pDrawLayer->GetObjectRedirector() : nullptr;
 +                if (mpViewShell && pDrawLayer && nLayer == SC_LAYER_FRONT)
-+                    sc::slicer::NotifyList(*mpViewShell, *mpDoc, nTab);
++                    sc::slicer::NotifyList(*mpViewShell, *mpDoc, mnTab);
                  assert(nullptr != mpOriginalTargetDevice && "mpOriginalTargetDevice *must* be set when constructing ScOutputData (!)");
                  if (nullptr != pPageView->FindPageWindow(*mpOriginalTargetDevice))
                  {

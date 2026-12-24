@@ -143,7 +143,7 @@ index c50812b..539c3b8 100644
 +            && (aTargetName != "hyperlink" || !rRelation.mbExternal))
 +        {
 +            // 본문이 쓰지 않는 관계만 빼고 옮길 수 있다
-+            if (aXml.indexOf("\"" + OUStringToOString(rId, RTL_TEXTENCODING_UTF8) + "\"") >= 0)
++            if (aXml.indexOf(OString("\"" + OUStringToOString(rId, RTL_TEXTENCODING_UTF8) + "\"")) >= 0)
 +                return {};
 +            continue;
 +        }

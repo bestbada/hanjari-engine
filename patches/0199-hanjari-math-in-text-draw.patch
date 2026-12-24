@@ -1148,7 +1148,7 @@ index 6c6da9f0..970de15f 100644
 +            {
 +                // StarMath로 옮길 때 검은색은 자동색이 되어, 다른 색 글자와 섞이면 그 색으로 보인다
 +                XmlStream::AttributeList aBlack;
-+                aBlack[XML_val] = "000001";
++                aBlack[XML_val] = u"000001"_ustr;
 +                m_aFormulas.back().appendOpeningTag(nElement, aBlack);
 +            }
 +            else
