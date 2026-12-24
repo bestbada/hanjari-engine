@@ -15397,3 +15397,57 @@ msgctxt ""
 "value.text"
 msgid "~Arrange"
 msgstr "순서(~A)"
+
+#: MathCommands.xcu
+msgctxt ""
+"MathCommands.xcu\n"
+"..MathCommands.UserInterface.Commands..uno:HanjariMathBreak\n"
+"Label\n"
+"value.text"
+msgid "Insert manual break"
+msgstr "나누기 삽입"
+
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:HanjariMathDisplay\n"
+"Label\n"
+"value.text"
+msgid "Change to Display"
+msgstr "디스플레이로 변경"
+
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:DeleteTableCells\n"
+"Label\n"
+"value.text"
+msgid "Delete Cells"
+msgstr "셀 삭제"
+
+#: WriterCommands.xcu
+msgctxt ""
+"WriterCommands.xcu\n"
+"..WriterCommands.UserInterface.Commands..uno:DeleteTableCells\n"
+"ContextLabel\n"
+"value.text"
+msgid "~Cells"
+msgstr "셀(~C)"
+
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:TextdirectionBottomToTop\n"
+"Label\n"
+"value.text"
+msgid "Text direction from bottom to top"
+msgstr "텍스트 위로 회전"
+
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:CustomAnimationTab\n"
+"Label\n"
+"value.text"
+msgid "Animation"
+msgstr "애니메이션"
