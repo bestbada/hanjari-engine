@@ -1760,7 +1760,7 @@ msgstr "코멘트"
 
 #: src/canvas/sections/CommentSection.ts:588
 msgid "Press Ctrl + Enter to post"
-msgstr "게시하려면 Ctrl + Enter를 누르십시오"
+msgstr "저장하려면 Ctrl + Enter를 누르십시오"
 
 #: src/canvas/sections/CommentSection.ts:606
 msgid "Reply to {0}"
@@ -1832,7 +1832,7 @@ msgstr "탐색기에 표시"
 
 #: src/canvas/sections/CommentSection.ts:1841
 msgid "Press Ctrl + Enter to post, or %1 to discard"
-msgstr "게시하려면 Ctrl + Enter를, 버리려면 %1을 누르십시오"
+msgstr "저장하려면 Ctrl + Enter를, 버리려면 %1을 누르십시오"
 
 #: src/canvas/sections/CommentSection.ts:1870 src/canvas/sections/CommentSection.ts:1875 src/control/Control.SaveState.tsx:160
 msgid "Saved"
