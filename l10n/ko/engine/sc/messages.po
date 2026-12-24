@@ -22707,3 +22707,27 @@ msgstr "서식(_M)"
 msgctxt "formatcellsdialog|FormatCellsDialog"
 msgid "Format Cells"
 msgstr "셀 서식"
+
+#. EhGCw
+#: sc/uiconfig/scalc/ui/sortwarning.ui:8
+msgctxt "sortwarning|SortWarning"
+msgid "Sort Range"
+msgstr "정렬"
+
+#. xkiEF
+#: sc/uiconfig/scalc/ui/sortwarning.ui:24
+msgctxt "sortwarning|extend"
+msgid "_Extend selection"
+msgstr "확장 및 정렬(_E)"
+
+#. RoX99
+#: sc/uiconfig/scalc/ui/sortwarning.ui:40
+msgctxt "sortwarning|current"
+msgid "Current selection"
+msgstr "정렬 선택"
+
+#. 3FDa4
+#: sc/uiconfig/scalc/ui/sortwarning.ui:80
+msgctxt "sortwarning|sorttext"
+msgid "The cells next to the current selection also contain data. Do you want to extend the sort range to %1, or sort the currently selected range, %2?"
+msgstr "선택 영역 옆의 데이터는 정렬되지 않습니다. 인접한 데이터를 포함하도록 선택 영역을 %1(으)로 확장하시겠습니까, 아니면 현재 선택된 셀(%2)만 정렬할까요?"
