@@ -22731,3 +22731,9 @@ msgstr "정렬 선택"
 msgctxt "sortwarning|sorttext"
 msgid "The cells next to the current selection also contain data. Do you want to extend the sort range to %1, or sort the currently selected range, %2?"
 msgstr "선택 영역 옆의 데이터는 정렬되지 않습니다. 인접한 데이터를 포함하도록 선택 영역을 %1(으)로 확장하시겠습니까, 아니면 현재 선택된 셀(%2)만 정렬할까요?"
+
+#. S7sk9
+#: sc/inc/globstr.hrc:157
+msgctxt "STR_PIVOT_GROUP"
+msgid "Group"
+msgstr "그룹"
