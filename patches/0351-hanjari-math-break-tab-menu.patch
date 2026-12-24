@@ -1,0 +1,454 @@
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index 2d76851..d91b58e 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -674,13 +674,23 @@
+ 		return null;
+ 	}
+ 
++	// 수식의 켜고 끄는 명령. 꺼져 있을 때와 켜져 있을 때의 이름(한국어, 영어)
++	const MATH = {
++		'.uno:HanjariMathDisplay': [
++			['디스플레이로 변경', 'Change to Display'],
++			['인라인으로 변경', 'Change to Inline'],
++		],
++		'.uno:HanjariMathBreak': [
++			['나누기 삽입', 'Insert manual break'],
++			['나누기 삭제', 'Delete manual break'],
++		],
++	};
++
+ 	JSDialog.HanjariContextMenu = {
+ 		/** 엔진이 보낸 메뉴를 무료판의 순서로 바꾼다. */
+ 		arrange: function (type, menu) {
+ 			// Word의 수식. 기존처럼 지금 상태의 반대를 보이고, 다른 묶음에 들어가지 않게 맨 위에 둔다
+-			const at = (menu || []).findIndex(
+-				(m) => m.command === '.uno:HanjariMathDisplay',
+-			);
++			const at = (menu || []).findIndex((m) => MATH[m.command]);
+ 			if (at >= 0) {
+ 				const math = menu[at];
+ 				const rest = this.arrange(
+@@ -688,13 +698,11 @@
+ 					menu.filter((m, i) => i !== at),
+ 				);
+ 				if (math.enabled === 'false') return rest;
+-				const inline = math.checked === 'true';
+-				const korean = inline ? '인라인으로 변경' : '디스플레이로 변경';
+-				const english = inline ? 'Change to Inline' : 'Change to Display';
++				const names = MATH[math.command][math.checked === 'true' ? 1 : 0];
+ 				return [
+ 					{
+ 						type: 'command',
+-						text: on() ? korean : english,
++						text: names[on() ? 0 : 1],
+ 						translated: true,
+ 						command: math.command,
+ 						enabled: 'true',
+diff --git a/engine/officecfg/registry/data/org/openoffice/Office/UI/MathCommands.xcu b/engine/officecfg/registry/data/org/openoffice/Office/UI/MathCommands.xcu
+index f760d78..bddd3ab 100644
+--- a/engine/officecfg/registry/data/org/openoffice/Office/UI/MathCommands.xcu
++++ b/engine/officecfg/registry/data/org/openoffice/Office/UI/MathCommands.xcu
+@@ -33,6 +33,14 @@
+           <value xml:lang="en-US">~Text Mode</value>
+         </prop>
+       </node>
++      <node oor:name=".uno:HanjariMathBreak" oor:op="replace">
++        <prop oor:name="Label" oor:type="xs:string">
++          <value xml:lang="en-US">Insert manual break</value>
++        </prop>
++        <prop oor:name="Properties" oor:type="xs:int">
++          <value>1</value>
++        </prop>
++      </node>
+       <node oor:name=".uno:ImportFormula" oor:op="replace">
+         <prop oor:name="Label" oor:type="xs:string">
+           <value xml:lang="en-US">~Import Formula...</value>
+diff --git a/engine/starmath/inc/cursor.hxx b/engine/starmath/inc/cursor.hxx
+index 62bd62a..ae4c0d1 100644
+--- a/engine/starmath/inc/cursor.hxx
++++ b/engine/starmath/inc/cursor.hxx
+@@ -12,6 +12,7 @@
+ #include "caret.hxx"
+ 
+ #include <list>
++#include <optional>
+ #include <vector>
+ 
+ /** Factor to multiple the squared horizontal distance with
+@@ -158,8 +159,25 @@ public:
+      *
+      * @remarks If the caret is placed in a subline of a command that doesn't support
+      *          this operator the method returns FALSE, and doesn't do anything.
++     *
++     * 글머리: bBreak면 맨 위 줄을 Word의 강제 줄바꿈으로 나눈다.
+      */
+-    bool InsertRow();
++    bool InsertRow(bool bBreak = false);
++
++    /** 글머리: 커서의 바로 뒤나 앞에 있는 연산자에 강제 줄바꿈이 걸려 있는지
++     *
++     * @returns 그런 연산자가 없거나 그 앞에서 줄을 나눌 수 없으면 비어 있다
++     */
++    std::optional<bool> HasBreak() const;
++
++    /** 글머리: 커서 옆의 연산자 앞에 강제 줄바꿈을 넣거나, 있으면 뺀다 */
++    void ToggleBreak();
++
++    /** 글머리: 커서 옆의 강제 줄바꿈을 첫 줄의 다음(bNext) 또는 앞 연산자에 맞춘다
++     *
++     * @returns 커서 옆에 강제 줄바꿈이 없으면 거짓
++     */
++    bool ShiftBreak(bool bNext);
+ 
+     /** Insert a fraction, use selection as numerator
+      *
+@@ -239,6 +257,9 @@ private:
+      */
+     static bool IsLineCompositionNode(SmNode const* pNode);
+ 
++    /** 글머리: 커서의 바로 뒤, 없으면 앞에 있는 맨 위 줄의 연산자. 인라인 수식이면 없다 */
++    const SmNode* GetOperatorAtCaret(size_t& rLine) const;
++
+     /** 글머리: 커서 앞의 자리 nPositions개를 명령 글로 바꾼다. 실행 취소는 한 단계 */
+     void ReplaceBefore(sal_Int32 nPositions, const OUString& rCommandText);
+ 
+diff --git a/engine/starmath/inc/starmath.hrc b/engine/starmath/inc/starmath.hrc
+index 5f8aad1..be325b6 100644
+--- a/engine/starmath/inc/starmath.hrc
++++ b/engine/starmath/inc/starmath.hrc
+@@ -75,5 +75,7 @@ class SfxUInt16Item;
+ #define SID_DEFAULT_SM_SYNTAX_VERSION TypedWhichId<SfxUInt16Item>(SID_SMA_START + 130)
+ #define SID_INLINE_EDIT_ENABLE      TypedWhichId<SfxBoolItem>(SID_SMA_START + 131)
+ #define SID_SAVE_FORMULA            (SID_SMA_START + 132)
++/* 글머리: 연산자 앞의 강제 줄바꿈 */
++#define SID_MATH_BREAK              (SID_SMA_START + 133)
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/starmath/qa/cppunit/test_cursor.cxx b/engine/starmath/qa/cppunit/test_cursor.cxx
+index 2d04682..088b4d5 100644
+--- a/engine/starmath/qa/cppunit/test_cursor.cxx
++++ b/engine/starmath/qa/cppunit/test_cursor.cxx
+@@ -20,6 +20,8 @@
+ #include <parse5.hxx>
+ 
+ #include <memory>
++#include <optional>
++#include <vector>
+ 
+ typedef rtl::Reference<SmDocShell> SmDocShellRef;
+ 
+@@ -47,6 +49,7 @@ public:
+     void testSelectPlaceAloneInLine();
+     void testSelectPlaceOperatorReplacesIt();
+     void testEditKeepsFontNodes();
++    void testManualBreak();
+ 
+     CPPUNIT_TEST_SUITE(Test);
+     CPPUNIT_TEST(testCopyPaste);
+@@ -63,6 +66,7 @@ public:
+     CPPUNIT_TEST(testSelectPlaceAloneInLine);
+     CPPUNIT_TEST(testSelectPlaceOperatorReplacesIt);
+     CPPUNIT_TEST(testEditKeepsFontNodes);
++    CPPUNIT_TEST(testManualBreak);
+     CPPUNIT_TEST_SUITE_END();
+ 
+ private:
+@@ -413,6 +417,79 @@ void Test::testEditKeepsFontNodes()
+     CPPUNIT_ASSERT_EQUAL(u"b"_ustr, getText());
+ }
+ 
++void Test::testManualBreak()
++{
++    SmFormat aFormat(xDocShRef->GetFormat());
++    aFormat.SetTextmode(false);
++    xDocShRef->SetFormat(aFormat);
++    ScopedVclPtrInstance<VirtualDevice> pOutputDevice;
++    auto xTree = SmParser5().Parse(u"a = b + c = d"_ustr);
++    xTree->Prepare(aFormat, *xDocShRef, 0);
++    SmCursor aCursor(xTree.get(), xDocShRef.get());
++    const auto getText = [this] {
++        return xDocShRef->GetText().replaceAll(u" ", u"").replaceAll(u"{", u"").replaceAll(u"}", u"");
++    };
++    // 강제 줄바꿈이 걸린 연산자의 왼쪽 끝과 첫 줄에 있는 것들
++    std::vector<const SmNode*> aFirst;
++    const auto getLeft = [&] {
++        xTree->Prepare(aFormat, *xDocShRef, 0);
++        xTree->Arrange(*pOutputDevice, aFormat);
++        aFirst.clear();
++        SmTableNode::CollectLine(xTree->GetSubNode(0), aFirst);
++        const SmNode* pOperator = xTree->GetBreakOperator(1);
++        CPPUNIT_ASSERT(pOperator);
++        CPPUNIT_ASSERT_GREATER(xTree->GetSubNode(0)->GetBottom(), pOperator->GetBottom());
++        return pOperator->GetLeft();
++    };
++
++    // 글의 끝에서는 줄을 나눌 수 없고, 둘째 = 앞에서는 된다
++    CPPUNIT_ASSERT(!aCursor.HasBreak().has_value());
++    CPPUNIT_ASSERT(!aCursor.ShiftBreak(true));
++    for (int i = 0; i < 5; ++i)
++        aCursor.Move(pOutputDevice, MoveRight);
++    CPPUNIT_ASSERT(aCursor.HasBreak() == std::optional<bool>(false));
++    CPPUNIT_ASSERT(!aCursor.ShiftBreak(true));
++    aCursor.ToggleBreak();
++    CPPUNIT_ASSERT(aCursor.HasBreak() == std::optional<bool>(true));
++    CPPUNIT_ASSERT_EQUAL(u"a=b+cnewline%%brk\n=d"_ustr, getText());
++    tools::Long nLeft = getLeft();
++    CPPUNIT_ASSERT_LESS(aFirst[1]->GetLeft(), nLeft);
++
++    // 첫 줄의 연산자는 둘이므로 그 뒤로는 늘지 않는다
++    CPPUNIT_ASSERT(aCursor.ShiftBreak(true));
++    nLeft = getLeft();
++    CPPUNIT_ASSERT_EQUAL(aFirst[1]->GetLeft(), nLeft);
++    CPPUNIT_ASSERT(aCursor.ShiftBreak(true));
++    CPPUNIT_ASSERT(aCursor.ShiftBreak(true));
++    nLeft = getLeft();
++    CPPUNIT_ASSERT_EQUAL(aFirst[3]->GetLeft(), nLeft);
++    CPPUNIT_ASSERT_EQUAL(u"a=b+cnewline%%brk2\n=d"_ustr, getText());
++
++    // 줄을 고쳐도 표시가 남고, 쓴 글을 다시 읽어도 같다
++    aCursor.Move(pOutputDevice, MoveRight);
++    aCursor.InsertText(u"x"_ustr);
++    CPPUNIT_ASSERT_EQUAL(u"a=b+cnewline%%brk2\n=xd"_ustr, getText());
++    CPPUNIT_ASSERT_EQUAL(sal_Int32(2), SmParser5().Parse(xDocShRef->GetText())->GetBreak(1));
++    // 보통 주석은 강제 줄바꿈이 아니다
++    CPPUNIT_ASSERT_EQUAL(sal_Int32(-1),
++                         SmParser5().Parse(u"a newline %%brk 2x\n+ b"_ustr)->GetBreak(1));
++
++    // 연산자의 바로 뒤에서도 되고, 빼면 한 줄로 돌아간다
++    aCursor.Move(pOutputDevice, MoveLeft);
++    CPPUNIT_ASSERT(aCursor.ShiftBreak(false));
++    CPPUNIT_ASSERT(aCursor.ShiftBreak(false));
++    CPPUNIT_ASSERT(aCursor.ShiftBreak(false));
++    CPPUNIT_ASSERT_EQUAL(u"a=b+cnewline%%brk\n=xd"_ustr, getText());
++    aCursor.ToggleBreak();
++    CPPUNIT_ASSERT_EQUAL(u"a=b+c=xd"_ustr, getText());
++
++    // 인라인 수식에는 강제 줄바꿈이 없다
++    CPPUNIT_ASSERT(aCursor.HasBreak() == std::optional<bool>(false));
++    aFormat.SetTextmode(true);
++    xDocShRef->SetFormat(aFormat);
++    CPPUNIT_ASSERT(!aCursor.HasBreak().has_value());
++}
++
+ CPPUNIT_TEST_SUITE_REGISTRATION(Test);
+ }
+ 
+diff --git a/engine/starmath/sdi/smath.sdi b/engine/starmath/sdi/smath.sdi
+index 4b995e6..9cfb6f4 100644
+--- a/engine/starmath/sdi/smath.sdi
++++ b/engine/starmath/sdi/smath.sdi
+@@ -455,6 +455,23 @@ SfxBoolItem Textmode SID_TEXTMODE
+ ]
+ 
+ 
++SfxBoolItem HanjariMathBreak SID_MATH_BREAK
++
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = TRUE,
++    Container = FALSE,
++
++
++    AccelConfig = TRUE,
++    MenuConfig = TRUE,
++    ToolBoxConfig = TRUE,
++    GroupId = SfxGroupId::Insert;
++]
++
++
+ SfxStringItem TextStatus SID_TEXTSTATUS
+ 
+ [
+diff --git a/engine/starmath/sdi/smslots.sdi b/engine/starmath/sdi/smslots.sdi
+index b9b942c..2aaf49d 100644
+--- a/engine/starmath/sdi/smslots.sdi
++++ b/engine/starmath/sdi/smslots.sdi
+@@ -298,6 +298,12 @@ interface FormulaView
+         ExecMethod = Execute ;
+         StateMethod = GetState ;
+     ]
++    // 글머리
++    SID_MATH_BREAK
++    [
++        ExecMethod = Execute ;
++        StateMethod = GetState ;
++    ]
+ }
+ 
+ shell SmViewShell
+diff --git a/engine/starmath/source/cursor.cxx b/engine/starmath/source/cursor.cxx
+index 780b992..2f525af 100644
+--- a/engine/starmath/source/cursor.cxx
++++ b/engine/starmath/source/cursor.cxx
+@@ -816,7 +816,92 @@ SmNode *SmCursor::CreateBracket(SmBracketType eBracketType, bool bIsLeft) {
+     return pRetVal;
+ }
+ 
+-bool SmCursor::InsertRow() {
++const SmNode* SmCursor::GetOperatorAtCaret(size_t& rLine) const
++{
++    if (HasSelection() || !mpPosition || mpTree->GetType() != SmNodeType::Table
++        || mpDocShell->GetFormat().IsTextmode())
++        return nullptr;
++    const SmCaretPos& rPos = mpPosition->CaretPos;
++    SmNode* pLine = FindTopMostNodeInLine(rPos.pSelectedNode);
++    // 색 명령 안에서는 줄을 나눌 수 없다
++    if (pLine->GetParent() != mpTree)
++        return nullptr;
++    rLine = static_cast<SmTableNode*>(mpTree)->IndexOfSubNode(pLine);
++    std::vector<const SmNode*> aItems;
++    SmTableNode::CollectLine(pLine, aItems);
++    size_t nNext = 0;
++    if (rPos.pSelectedNode != pLine)
++    {
++        const auto it = std::find(aItems.begin(), aItems.end(), rPos.pSelectedNode);
++        if (it == aItems.end())
++            return nullptr;
++        if (rPos.nIndex > 0 && (*it)->GetType() == SmNodeType::Text
++            && rPos.nIndex < static_cast<const SmTextNode*>(*it)->GetText().getLength())
++            return nullptr;
++        nNext = it - aItems.begin() + (rPos.nIndex > 0 ? 1 : 0);
++    }
++    if (nNext < aItems.size() && SmTableNode::IsBreakable(aItems[nNext]))
++        return aItems[nNext];
++    return nNext > 0 && SmTableNode::IsBreakable(aItems[nNext - 1]) ? aItems[nNext - 1] : nullptr;
++}
++
++std::optional<bool> SmCursor::HasBreak() const
++{
++    size_t nLine = 0;
++    const SmNode* pOperator = GetOperatorAtCaret(nLine);
++    if (!pOperator)
++        return std::nullopt;
++    const SmTableNode* pTable = static_cast<const SmTableNode*>(mpTree);
++    if (pTable->GetBreakOperator(nLine) == pOperator)
++        return true;
++    std::vector<const SmNode*> aItems;
++    SmTableNode::CollectLine(pTable->GetSubNode(nLine), aItems);
++    // 줄의 맨 앞에는 나눌 것이 없다
++    if (aItems.front() == pOperator)
++        return std::nullopt;
++    return false;
++}
++
++void SmCursor::ToggleBreak()
++{
++    const std::optional<bool> oBreak = HasBreak();
++    if (!oBreak)
++        return;
++    // 연산자의 바로 뒤면 앞으로 옮긴다
++    size_t nLine = 0;
++    if (mpPosition->CaretPos.pSelectedNode == GetOperatorAtCaret(nLine) && mpPosition->Left)
++        mpAnchor = mpPosition = mpPosition->Left;
++    if (*oBreak)
++        DeletePrev(nullptr);
++    else
++        InsertRow(/*bBreak=*/true);
++}
++
++bool SmCursor::ShiftBreak(bool bNext)
++{
++    size_t nLine = 0;
++    const SmNode* pOperator = GetOperatorAtCaret(nLine);
++    SmTableNode* pTable = static_cast<SmTableNode*>(mpTree);
++    if (!pOperator || pTable->GetBreakOperator(nLine) != pOperator)
++        return false;
++    std::vector<const SmNode*> aItems;
++    SmTableNode::CollectLine(pTable->GetSubNode(0), aItems);
++    // m:alnAt는 255까지다
++    const sal_Int32 nLast = std::min<size_t>(
++        255, std::count_if(aItems.begin(), aItems.end(), SmTableNode::IsBreakable));
++    const sal_Int32 nBreak = pTable->GetBreak(nLine);
++    const sal_Int32 nNew = bNext ? std::max(nBreak, std::min(nBreak + 1, nLast))
++                                 : std::max<sal_Int32>(nBreak - 1, 0);
++    if (nNew != nBreak)
++    {
++        BeginEdit();
++        pTable->SetBreak(nLine, nNew);
++        EndEdit();
++    }
++    return true;
++}
++
++bool SmCursor::InsertRow(bool bBreak) {
+     AnnotateSelection();
+ 
+     //Find line
+@@ -902,7 +987,7 @@ bool SmCursor::InsertRow() {
+ 
+         //Insert new line
+         pTable->SetSubNode(nTableIndex + 1, pNewLine.release());
+-        pTable->InsertBreak(nTableIndex + 1, -1);
++        pTable->InsertBreak(nTableIndex + 1, bBreak ? 0 : -1);
+ 
+         //Check if we need to change token type:
+         if(pTable->GetNumSubNodes() > 2 && pTable->GetToken().eType == TBINOM) {
+diff --git a/engine/starmath/source/view.cxx b/engine/starmath/source/view.cxx
+index da64ded..581e8c0 100644
+--- a/engine/starmath/source/view.cxx
++++ b/engine/starmath/source/view.cxx
+@@ -95,6 +95,8 @@
+ #include <NotebookbarElements.hxx>
+ #include <helpids.h>
+ 
++#include <optional>
++
+ // space around the edit window, in pixels
+ // fdo#69111: Increased border on the top so that the window is
+ // easier to tear off.
+@@ -787,6 +789,11 @@ bool SmInputKey(const KeyEvent& rKEvt, SmCursor& rCursor, OutputDevice& rDevice,
+             case KEY_BACKSPACE:
+                 rCursor.DeletePrev(&rDevice);
+                 break;
++            case KEY_TAB:
++                // 글머리: 기존 한자리처럼 강제 줄바꿈 뒤의 줄을 첫 줄의 연산자에 맞춘다
++                if (rCursor.ShiftBreak(!rKEvt.GetKeyCode().IsShift()))
++                    break;
++                [[fallthrough]];
+             default:
+                 return SmInputChar(rKEvt.GetCharCode(), rCursor, rDevice);
+         }
+@@ -1606,6 +1613,14 @@ void SmViewShell::Execute(SfxRequest& rReq)
+ 
+         }
+ 
++        case SID_MATH_BREAK:
++            if (IsInlineEditEnabled())
++            {
++                GetDoc()->GetCursor().ToggleBreak();
++                GetGraphicWidget().GrabFocus();
++            }
++            break;
++
+         case SID_INSERTSPECIAL:
+         {
+             const SfxStringItem& rItem = rReq.GetArgs()->Get(SID_INSERTSPECIAL);
+@@ -2027,6 +2042,13 @@ void SmViewShell::GetState(SfxItemSet &rSet)
+         case SID_ATTR_PARA_RIGHT_TO_LEFT:
+             rSet.Put(SfxBoolItem(nWh, GetDoc()->GetFormat().IsRightToLeft()));
+             break;
++        case SID_MATH_BREAK:
++            if (const std::optional<bool> oBreak
++                = IsInlineEditEnabled() ? GetDoc()->GetCursor().HasBreak() : std::nullopt)
++                rSet.Put(SfxBoolItem(nWh, *oBreak));
++            else
++                rSet.DisableItem(nWh);
++            break;
+         case SID_SAVE_FORMULA:
+             if (!pEditWin || pEditWin->IsEmpty())
+                 rSet.DisableItem(nWh);
+diff --git a/engine/starmath/uiconfig/smath/popupmenu/view.xml b/engine/starmath/uiconfig/smath/popupmenu/view.xml
+index 762b8c7..78b24b8 100644
+--- a/engine/starmath/uiconfig/smath/popupmenu/view.xml
++++ b/engine/starmath/uiconfig/smath/popupmenu/view.xml
+@@ -8,6 +8,7 @@
+  *
+ -->
+ <menu:menupopup xmlns:menu="http://openoffice.org/2001/menu">
++  <menu:menuitem menu:id=".uno:HanjariMathBreak"/>
+   <menu:menuitem menu:id=".uno:Zoom50Percent" menu:style="text"/>
+   <menu:menuitem menu:id=".uno:Zoom100Percent"/>
+   <menu:menuitem menu:id=".uno:Zoom200Percent" menu:style="text"/>

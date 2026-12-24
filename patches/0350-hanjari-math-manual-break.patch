@@ -1,0 +1,656 @@
+diff --git a/engine/oox/source/mathml/imexport.cxx b/engine/oox/source/mathml/imexport.cxx
+index 5a7b0b9..744bf48 100644
+--- a/engine/oox/source/mathml/imexport.cxx
++++ b/engine/oox/source/mathml/imexport.cxx
+@@ -803,10 +803,9 @@ bool lcl_hasUnsupportedMath(const std::vector<XmlStreamBuilder>& rFormulas)
+             else if (aTag.token == (TAG_OPENING | M_TOKEN(type))
+                      && aTag.attribute(M_TOKEN(val)) == "skw")
+                 return true;
+-            // 사용자가 넣은 줄바꿈과, 여러 줄의 연산자를 맞추는 자리
+-            else if (aTag.token == (TAG_OPENING | M_TOKEN(brk))
+-                     || (aTag.token == (TAG_OPENING | M_TOKEN(aln))
+-                         && aTag.attribute(M_TOKEN(val), true)))
++            // 여러 줄의 연산자를 맞추는 자리
++            else if (aTag.token == (TAG_OPENING | M_TOKEN(aln))
++                     && aTag.attribute(M_TOKEN(val), true))
+                 return true;
+             // 겹줄 글자 다섯 개 말고는 글자의 모양을 담지 못한다
+             else if (aTag.token == (TAG_OPENING | M_TOKEN(scr)))
+@@ -862,6 +861,24 @@ std::vector<OUString> lcl_getFunctionArguments(const std::vector<XmlStreamBuilde
+     return aArguments;
+ }
+ 
++/// 글머리: 사용자가 넣은 줄바꿈마다 맞출 자리와 그 앞의 글. 분수 안이나 m:box의 것은 새로 쓴 수식에 없다
++std::vector<std::pair<sal_Int32, OUString>>
++lcl_getMathBreaks(const std::vector<XmlStreamBuilder>& rFormulas)
++{
++    std::vector<std::pair<sal_Int32, OUString>> aBreaks;
++    OUString aText;
++    for (XmlStreamBuilder aStream : rFormulas)
++        for (; !aStream.atEnd(); aStream.moveToNextTag())
++        {
++            const XmlStream::Tag aTag = aStream.currentTag();
++            if (aTag.token == (TAG_OPENING | M_TOKEN(brk)))
++                aBreaks.emplace_back(aTag.attribute(M_TOKEN(alnAt)).toInt32(), aText);
++            else if (aTag.token == (TAG_OPENING | M_TOKEN(t)))
++                aText += lcl_getComparableMathText(aTag.text);
++        }
++    return aBreaks;
++}
++
+ }
+ 
+ std::optional<OUString> getMathText(const OUString& rXml)
+@@ -891,6 +908,7 @@ bool isSameMath(const OUString& rOriginal, const OUString& rNew)
+         ++it;
+     }
+     return lcl_countMathStructures(aOriginal) == lcl_countMathStructures(aNew)
++           && lcl_getMathBreaks(aOriginal) == lcl_getMathBreaks(aNew)
+            && lcl_getComparableMathText(lcl_joinMathText(aOriginal))
+                   == lcl_getComparableMathText(lcl_joinMathText(aNew));
+ }
+diff --git a/engine/starmath/inc/node.hxx b/engine/starmath/inc/node.hxx
+index 9c54379..0b113e6 100644
+--- a/engine/starmath/inc/node.hxx
++++ b/engine/starmath/inc/node.hxx
+@@ -70,6 +70,8 @@
+ #include <editeng/editdata.hxx>
+ #include <rtl/ustrbuf.hxx>
+ 
++#include <vector>
++
+ enum class FontAttribute {
+     None   = 0x0000,
+     Bold   = 0x0001,
+@@ -1137,6 +1139,9 @@ public:
+ class SmTableNode final : public SmStructureNode
+ {
+     tools::Long mnFormulaBaseline;
++    std::vector<sal_Int32> maBreaks;
++    /// 글머리: 첫 줄은 이미 놓였을 때, 강제 줄바꿈 뒤의 줄 nLine을 놓을 왼쪽 끝
++    tools::Long GetBreakLeft(size_t nLine, const SmNode & rOperator) const;
+ public:
+     explicit SmTableNode(const SmToken &rNodeToken)
+         : SmStructureNode(SmNodeType::Table, rNodeToken)
+@@ -1144,6 +1149,22 @@ public:
+ 
+     virtual const SmNode * GetLeftMost() const override;
+ 
++    /** 글머리: nLine이 Word의 강제 줄바꿈으로 시작하면 맞출 첫 줄 연산자의 차례, 맞추지 않으면 0.
++     * 보통 줄이면 -1. 줄의 노드는 고칠 때마다 새로 생기므로 표에 둔다
++     */
++    sal_Int32 GetBreak(size_t nLine) const { return nLine < maBreaks.size() ? maBreaks[nLine] : -1; }
++    void SetBreak(size_t nLine, sal_Int32 nBreak);
++    /// 글머리: 줄이 끼어들거나 없어지면 뒤의 표시를 옮긴다
++    void InsertBreak(size_t nLine, sal_Int32 nBreak);
++    void EraseBreak(size_t nLine);
++
++    /// 글머리: 강제 줄바꿈이 걸린 연산자. 보통 줄이거나 연산자로 시작하지 않으면 nullptr
++    const SmNode * GetBreakOperator(size_t nLine) const;
++
++    /// 글머리: 줄에 늘어선 것을 왼쪽부터. 분수나 괄호의 안은 보지 않는다
++    static void CollectLine(const SmNode * pNode, std::vector<const SmNode *> & rItems);
++    static bool IsBreakable(const SmNode * pNode);
++
+     /**
+      * Prepares the SmRect to render.
+      * @param rDev
+diff --git a/engine/starmath/qa/cppunit/test_mathfield.cxx b/engine/starmath/qa/cppunit/test_mathfield.cxx
+index 1555714..5e743c2 100644
+--- a/engine/starmath/qa/cppunit/test_mathfield.cxx
++++ b/engine/starmath/qa/cppunit/test_mathfield.cxx
+@@ -41,6 +41,9 @@ constexpr OUString aNamespaces
+ constexpr OUString aRunA = u"<m:r><m:t>a</m:t></m:r>"_ustr;
+ constexpr OUString aFraction = u"<m:f><m:num><m:r><m:t>a</m:t></m:r></m:num>"
+                                "<m:den><m:r><m:t>b</m:t></m:r></m:den></m:f>"_ustr;
++constexpr OUString aFractionWithBreak
++    = u"<m:f><m:num><m:r><m:t>a</m:t></m:r><m:r><m:rPr><m:brk/></m:rPr><m:t>=</m:t></m:r>"
++      "<m:r><m:t>a</m:t></m:r></m:num><m:den><m:r><m:t>b</m:t></m:r></m:den></m:f>"_ustr;
+ 
+ OUString inlineMath(const OUString& rContent)
+ {
+@@ -220,13 +223,16 @@ public:
+         // StarMath에는 네모 테두리가 없다
+         CPPUNIT_ASSERT(!start(inlineMath("<m:borderBox><m:e>" + aRunA + "</m:e></m:borderBox>")));
+         CPPUNIT_ASSERT(!start(u"<m:oMath><m:r>"_ustr));
+-        // 사용자가 넣은 줄바꿈, 줄을 맞추는 자리, 글자의 모양
++        // 줄을 맞추는 자리, 글자의 모양
+         for (const OUString& rProperty :
+-             { u"<m:brk m:alnAt=\"1\"/>"_ustr, u"<m:aln/>"_ustr, u"<m:scr m:val=\"script\"/>"_ustr })
++             { u"<m:aln/>"_ustr, u"<m:scr m:val=\"script\"/>"_ustr })
+             CPPUNIT_ASSERT_MESSAGE(
+                 rProperty.toUtf8().getStr(),
+                 !start(inlineMath(aRunA + "<m:r><m:rPr>" + rProperty
+                                   + "</m:rPr><m:t>=</m:t></m:r>" + aRunA)));
++        // 연산자가 아닌 것이나 분수 안의 연산자에 걸린 강제 줄바꿈
++        CPPUNIT_ASSERT(!start(inlineMath(aRunA + "<m:r><m:rPr><m:brk/></m:rPr><m:t>b</m:t></m:r>")));
++        CPPUNIT_ASSERT(!start(inlineMath(aFractionWithBreak)));
+         CPPUNIT_ASSERT(getEditor().getEditState().maXml.isEmpty());
+         // 이름 공간이 없으면 고친 조각의 색을 다시 읽을 수 없다
+         CPPUNIT_ASSERT(!start("<m:oMath xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/"
+@@ -238,8 +244,7 @@ public:
+     void testWordOriginal()
+     {
+         using namespace oox::formulaimport;
+-        const OUString aXml = inlineMath(
+-            aRunA + "<m:r><m:rPr><m:brk/></m:rPr><m:t>=</m:t></m:r>" + aRunA);
++        const OUString aXml = inlineMath(aFractionWithBreak);
+         const auto read = [this](const OUString& rXml) {
+             XmlStreamBuilder aStream = readMathXml(rXml).front();
+             const XmlStream aOriginal(aStream);
+@@ -280,6 +285,46 @@ public:
+         CPPUNIT_ASSERT(pFormula->isFormulaEditable());
+     }
+ 
++    /// 연산자 앞의 강제 줄바꿈과 맞출 자리를 읽고, 고친 뒤에도 그대로 쓴다
++    void testManualBreaks()
++    {
++        const OUString aContent
++            = u"<m:r><m:t>a</m:t></m:r><m:r><m:t>=</m:t></m:r><m:r><m:t>b</m:t></m:r>"
++              "<m:r><m:t>+</m:t></m:r><m:r><m:t>c</m:t></m:r>"
++              "<m:r><m:rPr><m:brk m:alnAt=\"1\"/></m:rPr><m:t>=</m:t></m:r><m:r><m:t>d</m:t></m:r>"
++              "<m:r><m:rPr><m:brk/></m:rPr><m:t>\u2264</m:t></m:r><m:r><m:t>e</m:t></m:r>"_ustr;
++        oox::formulaimport::XmlStreamBuilder aStream
++            = oox::formulaimport::readMathXml(inlineMath(aContent)).front();
++        m_xDocShell->readFormulaOoxml(aStream);
++        CPPUNIT_ASSERT_EQUAL(
++            u"a = b + c newline %%brk 1\n{} = d newline %%brk\n\u2264 e"_ustr,
++            m_xDocShell->GetText());
++
++        const auto getHeight = [this] {
++            const auto pLayout = getEditor().getEditState().mpLayout;
++            CPPUNIT_ASSERT(pLayout);
++            return pLayout->mfAscent + pLayout->mfDescent;
++        };
++        // 인라인에서는 한 줄, 디스플레이에서는 세 줄이다
++        CPPUNIT_ASSERT(start(inlineMath(aContent)));
++        const double fInline = getHeight();
++        CPPUNIT_ASSERT(start("<m:oMathPara" + aNamespaces + "><m:oMath>" + aContent
++                             + "</m:oMath></m:oMathPara>"));
++        CPPUNIT_ASSERT_GREATER(2 * fInline, getHeight());
++        // 한 식이므로 Enter가 줄을 더하지 않는다
++        CPPUNIT_ASSERT(press(KEY_RETURN, '\r'));
++        CPPUNIT_ASSERT(!getEditor().getEditState().mbEdited);
++        getEditor().insertText(u"x"_ustr);
++        const editeng::MathEditState aState = getEditor().getEditState();
++        CPPUNIT_ASSERT(aState.mbEdited);
++        CPPUNIT_ASSERT(aState.maXml.indexOf("<m:eqArr") < 0);
++        const sal_Int32 nFirst = aState.maXml.indexOf("<m:brk m:alnAt=\"1\"");
++        CPPUNIT_ASSERT(nFirst > 0);
++        CPPUNIT_ASSERT(aState.maXml.indexOf("<m:brk", nFirst + 1) > 0);
++        // 고친 것도 다시 고칠 수 있다
++        CPPUNIT_ASSERT(start(aState.maXml));
++    }
++
+     // 글머리: 저장할 때 구조가 사라지지 않는 것과, StarMath에 담을 곳이 없어 고치지 못하게 두는 것
+     void testStructuresSurvive()
+     {
+@@ -516,6 +561,7 @@ public:
+     CPPUNIT_TEST(testKeepsParagraphFrame);
+     CPPUNIT_TEST(testLossyMathIsRejected);
+     CPPUNIT_TEST(testWordOriginal);
++    CPPUNIT_TEST(testManualBreaks);
+     CPPUNIT_TEST(testStructuresSurvive);
+     CPPUNIT_TEST(testLimitsSurvive);
+     CPPUNIT_TEST(testTextColorIsNotKept);
+diff --git a/engine/starmath/source/cursor.cxx b/engine/starmath/source/cursor.cxx
+index 412c132..780b992 100644
+--- a/engine/starmath/source/cursor.cxx
++++ b/engine/starmath/source/cursor.cxx
+@@ -311,6 +311,7 @@ void SmCursor::DeletePrev(OutputDevice* pDev){
+                 lines[i-1] = pLineParent->GetSubNode(i);
+         }
+         pLineParent->SetSubNodes(std::move(lines));
++        static_cast<SmTableNode*>(pLineParent)->EraseBreak(nLineOffset);
+         //Rebuild graph
+         mpAnchor = nullptr;
+         mpPosition = nullptr;
+@@ -901,6 +902,7 @@ bool SmCursor::InsertRow() {
+ 
+         //Insert new line
+         pTable->SetSubNode(nTableIndex + 1, pNewLine.release());
++        pTable->InsertBreak(nTableIndex + 1, -1);
+ 
+         //Check if we need to change token type:
+         if(pTable->GetNumSubNodes() > 2 && pTable->GetToken().eType == TBINOM) {
+diff --git a/engine/starmath/source/node.cxx b/engine/starmath/source/node.cxx
+index 5584ea6..81b6b2e 100644
+--- a/engine/starmath/source/node.cxx
++++ b/engine/starmath/source/node.cxx
+@@ -22,7 +22,9 @@
+ #include <smmod.hxx>
+ #include "tmpdevice.hxx"
+ #include <algorithm>
++#include <string_view>
+ #include <utility>
++#include <vector>
+ #include <visitors.hxx>
+ #include <tools/UnitConversion.hxx>
+ #include <vcl/metric.hxx>
+@@ -514,6 +516,78 @@ void SmGraphicNode::GetAccessibleText( OUStringBuffer &rText ) const
+     rText.append(GetToken().aText);
+ }
+ 
++void SmTableNode::SetBreak(size_t nLine, sal_Int32 nBreak)
++{
++    if (nLine >= maBreaks.size())
++        maBreaks.resize(nLine + 1, -1);
++    maBreaks[nLine] = nBreak;
++}
++
++void SmTableNode::InsertBreak(size_t nLine, sal_Int32 nBreak)
++{
++    if (nLine < maBreaks.size())
++        maBreaks.insert(maBreaks.begin() + nLine, nBreak);
++    else
++        SetBreak(nLine, nBreak);
++}
++
++void SmTableNode::EraseBreak(size_t nLine)
++{
++    if (nLine < maBreaks.size())
++        maBreaks.erase(maBreaks.begin() + nLine);
++}
++
++const SmNode * SmTableNode::GetBreakOperator(size_t nLine) const
++{
++    if (nLine == 0 || GetBreak(nLine) < 0 || nLine >= GetNumSubNodes())
++        return nullptr;
++    std::vector<const SmNode *> aItems;
++    CollectLine(GetSubNode(nLine), aItems);
++    return !aItems.empty() && IsBreakable(aItems.front()) ? aItems.front() : nullptr;
++}
++
++void SmTableNode::CollectLine(const SmNode * pNode, std::vector<const SmNode *> & rItems)
++{
++    if (!pNode)
++        return;
++    switch (pNode->GetType())
++    {
++        case SmNodeType::Error: // "= c"의 앞처럼 빠진 항
++            return;
++        case SmNodeType::Font:
++            CollectLine(pNode->GetSubNode(1), rItems);
++            return;
++        case SmNodeType::BinHor:
++            // a / b는 분수로 저장한다
++            if (static_cast<const SmBinHorNode *>(pNode)->Symbol()->GetToken().eType == TDIVIDEBY)
++                break;
++            [[fallthrough]];
++        case SmNodeType::Line:
++        case SmNodeType::Expression:
++        case SmNodeType::UnHor:
++        case SmNodeType::Align:
++            for (size_t i = 0; i < pNode->GetNumSubNodes(); ++i)
++                CollectLine(pNode->GetSubNode(i), rItems);
++            return;
++        default:
++            break;
++    }
++    rItems.push_back(pNode);
++}
++
++bool SmTableNode::IsBreakable(const SmNode * pNode)
++{
++    // StarMath가 모르는 연산자는 글로 읽힌다
++    if (pNode->GetType() != SmNodeType::Math && pNode->GetType() != SmNodeType::Text)
++        return false;
++    const OUString & rText = static_cast<const SmTextNode *>(pNode)->GetText();
++    if (rText.getLength() != 1)
++        return false;
++    const sal_Unicode c = rText[0];
++    return c < 0x80 ? std::u16string_view(u"+-*<=>").find(c) != std::u16string_view::npos
++                    : c == 0xB7 || u_charType(c) == U_MATH_SYMBOL;
++}
++
+ void SmTableNode::Arrange(OutputDevice &rDev, const SmFormat &rFormat)
+     // arranges all subnodes in one column
+ {
+@@ -534,11 +608,21 @@ void SmTableNode::Arrange(OutputDevice &rDev, const SmFormat &rFormat)
+     {
+         if (nullptr != (pNode = GetSubNode(i)))
+         {   pNode->Arrange(rDev, rFormat);
+-            if ((nTmp = pNode->GetItalicWidth()) > nMaxWidth)
++            // 글머리: 강제 줄바꿈 뒤의 줄은 첫 줄에 맞추므로 첫 줄의 자리를 바꾸지 않는다
++            if ((nTmp = pNode->GetItalicWidth()) > nMaxWidth && !GetBreakOperator(i))
+                 nMaxWidth = nTmp;
+         }
+     }
+ 
++    // 글머리: 인라인 수식에서는 강제 줄바꿈을 따르지 않고 앞줄에 이어 놓는다
++    const auto isInRow = [this, &rFormat](size_t i) {
++        return rFormat.IsTextmode() && GetBreakOperator(i);
++    };
++    size_t nRows = nSize;
++    for (size_t i = 0; i < nSize; ++i)
++        if (isInRow(i))
++            --nRows;
++
+     Point  aPos;
+     SmRect::operator = (SmRect(nMaxWidth, 1));
+     for (size_t i = 0; i < nSize; ++i)
+@@ -548,14 +632,28 @@ void SmTableNode::Arrange(OutputDevice &rDev, const SmFormat &rFormat)
+             const SmNode *pCoNode   = pNode->GetLeftMost();
+             RectHorAlign  eHorAlign = pCoNode->GetRectHorAlign();
+ 
++            if (isInRow(i) && GetSubNode(i - 1))
++            {
++                pNode->MoveTo(rNodeRect.AlignTo(*GetSubNode(i - 1), RectPos::Right,
++                                                RectHorAlign::Center, RectVerAlign::Baseline));
++                ExtendBy(rNodeRect, RectCopyMBL::This);
++                continue;
++            }
++
+             aPos = rNodeRect.AlignTo(*this, RectPos::Bottom,
+                         eHorAlign, RectVerAlign::Baseline);
+             if (i)
+                 aPos.AdjustY(nDist );
++            const SmNode *pOperator = GetBreakOperator(i);
++            if (pOperator && GetSubNode(0))
++                aPos.setX(GetBreakLeft(i, *pOperator));
+             pNode->MoveTo(aPos);
+-            ExtendBy(rNodeRect, nSize > 1 ? RectCopyMBL::None : RectCopyMBL::Arg);
++            ExtendBy(rNodeRect, nRows > 1 ? RectCopyMBL::None : RectCopyMBL::Arg);
+         }
+     }
++    // 연산자 앞에 빠진 항의 자리가 첫 줄보다 왼쪽으로 나올 수 있다
++    if (!maBreaks.empty() && GetLeft() < 0)
++        Move(Point(-GetLeft(), 0));
+     // #i972#
+     if (HasBaseline())
+         mnFormulaBaseline = GetBaseline();
+@@ -572,6 +670,18 @@ void SmTableNode::Arrange(OutputDevice &rDev, const SmFormat &rFormat)
+     }
+ }
+ 
++tools::Long SmTableNode::GetBreakLeft(size_t nLine, const SmNode & rOperator) const
++{
++    const SmNode *pFirst = GetSubNode(0);
++    std::vector<const SmNode *> aOperators;
++    CollectLine(pFirst, aOperators);
++    std::erase_if(aOperators, [](const SmNode *pNode) { return !IsBreakable(pNode); });
++    const size_t nAlign = std::min<size_t>(GetBreak(nLine), aOperators.size());
++    if (nAlign == 0)
++        return pFirst->GetLeft();
++    return aOperators[nAlign - 1]->GetLeft() - (rOperator.GetLeft() - GetSubNode(nLine)->GetLeft());
++}
++
+ const SmNode * SmTableNode::GetLeftMost() const
+ {
+     return this;
+diff --git a/engine/starmath/source/ooxmlexport.cxx b/engine/starmath/source/ooxmlexport.cxx
+index 4c9ea82..100f172 100644
+--- a/engine/starmath/source/ooxmlexport.cxx
++++ b/engine/starmath/source/ooxmlexport.cxx
+@@ -272,9 +272,30 @@ void SmOoxmlExport::HandleLine( const SmNode* pNode, int nLevel )
+ 
+ void SmOoxmlExport::HandleVerticalStack( const SmNode* pNode, int nLevel )
+ {
++    int size = pNode->GetNumSubNodes();
++    // 글머리: 둘째 줄부터 모두 강제 줄바꿈이면 한 식으로 이어 쓰고 연산자에 m:brk를 단다. 보통 줄이
++    // 섞이면 OMML에는 둘을 함께 담을 곳이 없어 줄 쌓기로 쓰고 맞출 자리만 잃는다
++    if( pNode->GetType() == SmNodeType::Table )
++    {
++        const SmTableNode* pTable = static_cast<const SmTableNode*>( pNode );
++        int nLine = 1;
++        while( nLine < size && pTable->GetBreakOperator( nLine ))
++            ++nLine;
++        if( size > 1 && nLine == size && pTable->GetSubNode( 0 ))
++        {
++            for( int i = 0; i < size; ++i )
++            {
++                m_pBreakOperator = pTable->GetBreakOperator( i );
++                m_nBreak = pTable->GetBreak( i );
++                HandleNode( pTable->GetSubNode( i ), nLevel + 1 );
++            }
++            m_pBreakOperator = nullptr;
++            return;
++        }
++    }
++
+     m_pSerializer->startElementNS(XML_m, XML_eqArr);
+     WritePropertiesElement( XML_eqArrPr, pNode );
+-    int size = pNode->GetNumSubNodes();
+     for( int i = 0;
+          i < size;
+          ++i )
+@@ -294,20 +315,28 @@ void SmOoxmlExport::HandleText( const SmNode* pNode, int /*nLevel*/)
+     const bool bBold = IsBold( pNode->GetFont());
+     const bool bItalic = IsItalic( pNode->GetFont());
+     const bool bLiteral = pNode->GetToken().eType == TTEXT;
+-    if( bLiteral ) // literal text (in quotes)
+-    {
+-        m_pSerializer->startElementNS(XML_m, XML_rPr);
+-        m_pSerializer->singleElementNS(XML_m, XML_lit);
+-        m_pSerializer->singleElementNS(XML_m, XML_nor);
+-        m_pSerializer->endElementNS( XML_m, XML_rPr );
+-    }
+     // m:nor and m:sty exclude each other, so normal text keeps its bold and italic in
+     // the w:rPr
+-    else if( const char* pStyle = lcl_GetOoxmlStyle( bBold, bItalic, pTemp->GetText(),
+-                 pTemp->GetFontDesc() == FNT_FUNCTION ))
++    const char* pStyle = bLiteral ? nullptr : lcl_GetOoxmlStyle( bBold, bItalic, pTemp->GetText(),
++        pTemp->GetFontDesc() == FNT_FUNCTION );
++    if( bLiteral || pStyle || pNode == m_pBreakOperator )
+     {
+         m_pSerializer->startElementNS(XML_m, XML_rPr);
+-        m_pSerializer->singleElementNS(XML_m, XML_sty, FSNS(XML_m, XML_val), pStyle);
++        if( bLiteral ) // literal text (in quotes)
++        {
++            m_pSerializer->singleElementNS(XML_m, XML_lit);
++            m_pSerializer->singleElementNS(XML_m, XML_nor);
++        }
++        if( pStyle )
++            m_pSerializer->singleElementNS(XML_m, XML_sty, FSNS(XML_m, XML_val), pStyle);
++        if( pNode == m_pBreakOperator )
++        {
++            if( m_nBreak > 0 )
++                m_pSerializer->singleElementNS( XML_m, XML_brk,
++                    FSNS( XML_m, XML_alnAt ), OString::number( m_nBreak ));
++            else
++                m_pSerializer->singleElementNS( XML_m, XML_brk );
++        }
+         m_pSerializer->endElementNS( XML_m, XML_rPr );
+     }
+     if( WritesRunProperties())
+diff --git a/engine/starmath/source/ooxmlexport.hxx b/engine/starmath/source/ooxmlexport.hxx
+index 750130d..6533e20 100644
+--- a/engine/starmath/source/ooxmlexport.hxx
++++ b/engine/starmath/source/ooxmlexport.hxx
+@@ -65,6 +65,9 @@ private:
+     /// Writes a property element that a construct carries only to hold its control properties.
+     void WritePropertiesElement(sal_Int32 nElement, const SmNode* pNode);
+     ::sax_fastparser::FSHelperPtr m_pSerializer;
++    /// 글머리: 지금 쓰는 줄에서 m:brk를 달 연산자와 맞출 자리
++    const SmNode* m_pBreakOperator = nullptr;
++    sal_Int32 m_nBreak = 0;
+     oox::core::OoxmlVersion version;
+     /// needed to determine markup for nested run properties
+     oox::drawingml::DocumentType const m_DocumentType;
+diff --git a/engine/starmath/source/ooxmlimport.cxx b/engine/starmath/source/ooxmlimport.cxx
+index 6088d79..dc5204b 100644
+--- a/engine/starmath/source/ooxmlimport.cxx
++++ b/engine/starmath/source/ooxmlimport.cxx
+@@ -282,7 +282,7 @@ OUString SmOoxmlImport::handleStream()
+         ret.append(item);
+     }
+     m_rStream.ensureClosingTag( M_TOKEN( oMath ));
+-    OUString ret1 = lcl_AddMissingOperands( getParser(), ret.makeStringAndClear());
++    OUString ret1 = m_sLinesBefore + lcl_AddMissingOperands( getParser(), ret.makeStringAndClear());
+     // Placeholders are written out as nothing (i.e. nothing inside e.g. the <e> element),
+     // which will result in "{}" in the formula text. Fix this up.
+     OUString ret2 = ret1.replaceAll( "{}", "<?>" );
+@@ -342,8 +342,22 @@ OUString SmOoxmlImport::readOMathArg( int stoptoken )
+                 ret.append(handleNary());
+                 break;
+             case OPENING( M_TOKEN( r )):
+-                ret.append(handleR());
++            {
++                const OUString sRun = handleR();
++                // 글머리: 연산자 앞의 강제 줄바꿈은 맨 위 줄에서만 담을 수 있다. 줄마다 따로 해석되므로
++                // 앞줄도 여기서 마무리한다
++                if( stoptoken == M_TOKEN( oMath ) && m_nBreak >= 0 && !ret.isEmpty())
++                {
++                    const OUString sLine
++                        = lcl_AddMissingOperands( getParser(), ret.makeStringAndClear());
++                    m_sLinesBefore += sLine.trim() + " newline %%brk";
++                    if( m_nBreak > 0 )
++                        m_sLinesBefore += " " + OUString::number( m_nBreak );
++                    m_sLinesBefore += "\n";
++                }
++                ret.append(sRun);
+                 break;
++            }
+             case OPENING( M_TOKEN( rad )):
+                 ret.append(handleRad());
+                 break;
+@@ -985,6 +999,7 @@ OUString SmOoxmlImport::handleR()
+     OUString sColorCommand;
+     bool bTextBold = false;
+     bool bTextItalic = false;
++    m_nBreak = -1;
+     if( XmlStream::Tag rPr = m_rStream.checkOpeningTag( M_TOKEN( rPr )))
+     {
+         if( XmlStream::Tag litTag = m_rStream.checkOpeningTag( M_TOKEN( lit )))
+@@ -1007,6 +1022,13 @@ OUString SmOoxmlImport::handleR()
+             styString = styTag.attribute( M_TOKEN( val ), styString );
+             m_rStream.ensureClosingTag( M_TOKEN( sty ));
+         }
++        if( XmlStream::Tag brkTag = m_rStream.checkOpeningTag( M_TOKEN( brk )))
++        {
++            const sal_Int32 nAlign = brkTag.attribute( M_TOKEN( alnAt )).toInt32();
++            if( nAlign >= 0 && nAlign <= 255 )
++                m_nBreak = nAlign;
++            m_rStream.ensureClosingTag( M_TOKEN( brk ));
++        }
+         m_rStream.ensureClosingTag( M_TOKEN( rPr ));
+     }
+     // Word keeps the style of a whole function name in the m:ctrlPr of the function,
+diff --git a/engine/starmath/source/ooxmlimport.hxx b/engine/starmath/source/ooxmlimport.hxx
+index 27b3fe0..57e8e38 100644
+--- a/engine/starmath/source/ooxmlimport.hxx
++++ b/engine/starmath/source/ooxmlimport.hxx
+@@ -67,6 +67,10 @@ private:
+     OUString m_sColorCommandInEffect;
+     // Set while the name of a function is read
+     bool m_bInFunctionName = false;
++    // 글머리: 마지막에 읽은 m:r의 m:brk. SmTableNode::GetBreak()의 수
++    sal_Int32 m_nBreak = -1;
++    // 글머리: 강제 줄바꿈 앞에서 끝난 줄들
++    OUString m_sLinesBefore;
+     OUString m_sFunctionNameStyle;
+     // Built on first use, because constructing one creates a character classification
+     // service, and most formulas never need it.
+diff --git a/engine/starmath/source/parse5.cxx b/engine/starmath/source/parse5.cxx
+index 8490af6..cc89f02 100644
+--- a/engine/starmath/source/parse5.cxx
++++ b/engine/starmath/source/parse5.cxx
+@@ -21,6 +21,7 @@
+ #include <com/sun/star/i18n/KParseTokens.hpp>
+ #include <com/sun/star/i18n/KParseType.hpp>
+ #include <i18nlangtag/lang.h>
++#include <o3tl/string_view.hxx>
+ #include <tools/lineend.hxx>
+ #include <comphelper/configuration.hxx>
+ #include <unotools/syslocale.hxx>
+@@ -34,6 +35,7 @@
+ #include <starmathdatabase.hxx>
+ 
+ #include <stack>
++#include <string_view>
+ #include <unordered_set>
+ 
+ using namespace ::com::sun::star::i18n;
+@@ -1220,6 +1222,24 @@ SmNodeArray buildNodeArray(std::vector<std::unique_ptr<SmNode>>& rSubNodes)
+         aSubArray[i] = rSubNodes[i].release();
+     return aSubArray;
+ }
++
++// 글머리: newline 바로 뒤의 "%%brk"나 "%%brk 2"는 Word의 강제 줄바꿈(m:brk)이다. 문법에는 없는 주석이라
++// 다른 LibreOffice는 보통 줄바꿈으로 읽는다. 아니면 -1
++sal_Int32 lcl_ReadBreak(std::u16string_view aText)
++{
++    aText = aText.substr(0, aText.find('\n'));
++    while (!aText.empty() && aText.front() == ' ')
++        aText.remove_prefix(1);
++    if (!o3tl::starts_with(aText, u"%%brk", &aText))
++        return -1;
++    if (aText.empty())
++        return 0;
++    const OUString aNumber(aText.substr(1));
++    const sal_Int32 nBreak = aNumber.toInt32();
++    return aText.front() == ' ' && nBreak > 0 && nBreak <= 255
++                   && aNumber == OUString::number(nBreak)
++               ? nBreak : -1;
++}
+ } //end namespace
+ 
+ // grammar
+@@ -1230,9 +1250,11 @@ std::unique_ptr<SmTableNode> SmParser5::DoTable()
+     DepthProtect aDepthGuard(m_nParseDepth);
+ 
+     std::vector<std::unique_ptr<SmNode>> aLineArray;
++    std::vector<sal_Int32> aBreaks;
+     aLineArray.push_back(DoLine());
+     while (m_aCurToken.eType == TNEWLINE)
+     {
++        aBreaks.push_back(lcl_ReadBreak(m_aBufferString.subView(m_nBufferIndex)));
+         NextToken();
+         aLineArray.push_back(DoLine());
+     }
+@@ -1240,6 +1262,9 @@ std::unique_ptr<SmTableNode> SmParser5::DoTable()
+     std::unique_ptr<SmTableNode> xSNode(new SmTableNode(m_aCurToken));
+     xSNode->SetSelection(m_aCurESelection);
+     xSNode->SetSubNodes(buildNodeArray(aLineArray));
++    for (size_t i = 0; i < aBreaks.size(); ++i)
++        if (aBreaks[i] >= 0)
++            xSNode->SetBreak(i + 1, aBreaks[i]);
+     return xSNode;
+ }
+ 
+diff --git a/engine/starmath/source/unomodel.cxx b/engine/starmath/source/unomodel.cxx
+index dc5d78f..bada4c6 100644
+--- a/engine/starmath/source/unomodel.cxx
++++ b/engine/starmath/source/unomodel.cxx
+@@ -1390,8 +1390,10 @@ static bool lcl_isInRows(const SmNode* pNode)
+     {
+         if (pNode->GetType() == SmNodeType::Matrix)
+             return true;
++        // 줄마다 강제 줄바꿈으로 이어진 식은 한 식이고, 보통 줄을 더하면 줄바꿈을 저장할 수 없다
+         if (pNode->GetType() == SmNodeType::Table && pNode->GetNumSubNodes() > 1)
+-            return pNode->GetToken().eType != TBINOM;
++            return pNode->GetToken().eType != TBINOM
++                   && !static_cast<const SmTableNode*>(pNode)->GetBreakOperator(1);
+     }
+     return false;
+ }
+diff --git a/engine/starmath/source/visitors.cxx b/engine/starmath/source/visitors.cxx
+index ac80fee..98c49fa 100644
+--- a/engine/starmath/source/visitors.cxx
++++ b/engine/starmath/source/visitors.cxx
+@@ -1971,8 +1971,9 @@ void SmNodeToTextVisitor::Visit( SmTableNode* pNode )
+         Append(u"}");
+     } else { //Assume it's a toplevel table, containing lines
+         bool bFirst = true;
+-        for( auto pChild : *pNode )
++        for( size_t i = 0; i < pNode->GetNumSubNodes(); ++i )
+         {
++            SmNode* pChild = pNode->GetSubNode( i );
+             if(!pChild)
+                 continue;
+             if(bFirst)
+@@ -1981,6 +1982,14 @@ void SmNodeToTextVisitor::Visit( SmTableNode* pNode )
+             {
+                 Separate( );
+                 Append(u"newline");
++                // 글머리: 읽는 곳은 parse5.cxx의 lcl_ReadBreak
++                if( pNode->GetBreakOperator( i ))
++                {
++                    Append(u" %%brk");
++                    if( const sal_Int32 nBreak = pNode->GetBreak( i ))
++                        Append( Concat2View( " " + OUString::number( nBreak )));
++                    Append(u"\n");
++                }
+             }
+             Separate( );
+             pChild->Accept( this );
