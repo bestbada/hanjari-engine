@@ -10258,3 +10258,7 @@ msgstr "반복"
 #: src/control/Notebookbar.ImpressAnimationTab.ts
 msgid "Delay"
 msgstr "지연"
+
+#: src/app/Socket.ts:2184
+msgid "Protected File"
+msgstr "보호된 파일"
