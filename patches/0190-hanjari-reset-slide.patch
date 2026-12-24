@@ -1,0 +1,514 @@
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index cdb537f..2eca673 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -339,6 +339,7 @@
+ 			'슬라이드 삭제=DeletePage',
+ 			'|',
+ 			'레이아웃 변경={SlideLayoutMenu}',
++			'슬라이드 재설정=AssignLayout?Reset:bool=true',
+ 			'테마 변경=ThemeDialog',
+ 			'슬라이드 설정=!SlideSetup',
+ 			'|',
+@@ -439,6 +440,7 @@
+ 			'슬라이드 표시=!showslide',
+ 			'|',
+ 			'레이아웃 변경=!changelayout',
++			'슬라이드 재설정=AssignLayout?Reset:bool=true',
+ 			'슬라이드 이름 바꾸기=!renameslide',
+ 			'슬라이드 설정=!slideproperties',
+ 			'|',
+diff --git a/engine/sd/inc/sdpage.hxx b/engine/sd/inc/sdpage.hxx
+index 9741711..0ce6d32 100644
+--- a/engine/sd/inc/sdpage.hxx
++++ b/engine/sd/inc/sdpage.hxx
+@@ -236,6 +236,9 @@ public:
+ 
+     SD_DLLPUBLIC void SetAutoLayout(AutoLayout eLayout, bool bInit=false, bool bCreate=false);
+     AutoLayout      GetAutoLayout() const { return meAutoLayout; }
++    /** 글머리: 자리 표시자의 자리와 크기, 서식을 레이아웃의 것으로 되돌리고 없어진 자리는 다시 만든다.
++        글은 남긴다. 실행 취소는 부르는 쪽이 연 묶음에 쌓인다 */
++    SD_DLLPUBLIC void ResetToLayout();
+     void            CreateTitleAndLayout(bool bInit=false, bool bCreate=false);
+     SdrObject*      InsertAutoLayoutShape(SdrObject* pObj, PresObjKind eObjKind, bool bVertical, const ::tools::Rectangle& rRect, const OUString& rCustomPrompt, bool bInit);
+ 
+diff --git a/engine/sd/qa/unit/uiimpress.cxx b/engine/sd/qa/unit/uiimpress.cxx
+index 76383a1..276f955 100644
+--- a/engine/sd/qa/unit/uiimpress.cxx
++++ b/engine/sd/qa/unit/uiimpress.cxx
+@@ -10374,6 +10374,78 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testGrowFontSizeUndoInOneStep)
+         CPPUNIT_ASSERT_EQUAL(aOriginalHeights[i], aUndoneHeights[i]);
+ }
+ 
++// 글머리: 슬라이드 재설정은 자리 표시자를 레이아웃의 자리와 서식으로 되돌리고 글은 남긴다
++CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariResetSlide)
++{
++    // 세 자리 모두 자리와 서식을 레이아웃에서 물려받은 파일
++    createSdImpressDoc("pptx/two-content-both.pptx");
++    auto* pXImpressDocument = dynamic_cast<SdXImpressDocument*>(mxComponent.get());
++    CPPUNIT_ASSERT(pXImpressDocument);
++    sd::ViewShell* pViewShell = pXImpressDocument->GetDocShell()->GetViewShell();
++    SdPage* pPage = pViewShell->GetActualPage();
++    CPPUNIT_ASSERT_EQUAL(size_t(3), pPage->GetObjCount());
++
++    std::vector<tools::Rectangle> aRects;
++    std::vector<OUString> aTexts;
++    for (size_t i = 0; i < 3; ++i)
++    {
++        aRects.push_back(pPage->GetObj(i)->GetLogicRect());
++        aTexts.push_back(
++            pPage->GetObj(i)->GetOutlinerParaObject()->GetTextObject().GetText(0));
++    }
++    auto checkPlace = [&](size_t nObj, const tools::Rectangle& rRect) {
++        const tools::Rectangle& rNow = pPage->GetObj(nObj)->GetLogicRect();
++        CPPUNIT_ASSERT_DOUBLES_EQUAL(double(rRect.Left()), double(rNow.Left()), 5.0);
++        CPPUNIT_ASSERT_DOUBLES_EQUAL(double(rRect.Top()), double(rNow.Top()), 5.0);
++        CPPUNIT_ASSERT_DOUBLES_EQUAL(double(rRect.GetWidth()), double(rNow.GetWidth()), 5.0);
++    };
++
++    // 두 내용 칸의 자리를 서로 바꾸고 제목을 옮긴 뒤 굵게 만든다
++    pPage->GetObj(0)->SetLogicRect(tools::Rectangle(Point(100, 9000), Size(5000, 2000)));
++    pPage->GetObj(1)->SetLogicRect(aRects[2]);
++    pPage->GetObj(2)->SetLogicRect(aRects[1]);
++    pPage->GetObj(0)->SetMergedItem(SvxWeightItem(WEIGHT_BOLD, EE_CHAR_WEIGHT));
++
++    dispatchCommand(mxComponent, u".uno:AssignLayout"_ustr,
++                    { comphelper::makePropertyValue(u"Reset"_ustr, true) });
++
++    CPPUNIT_ASSERT_EQUAL(size_t(3), pPage->GetObjCount());
++    for (size_t i = 0; i < 3; ++i)
++    {
++        checkPlace(i, aRects[i]);
++        CPPUNIT_ASSERT_EQUAL(
++            aTexts[i], pPage->GetObj(i)->GetOutlinerParaObject()->GetTextObject().GetText(0));
++    }
++    CPPUNIT_ASSERT_EQUAL(WEIGHT_NORMAL,
++                         pPage->GetObj(0)->GetMergedItem(EE_CHAR_WEIGHT).GetWeight());
++
++    // 실행 취소 한 번에 모두 돌아온다
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    checkPlace(1, aRects[2]);
++    checkPlace(2, aRects[1]);
++
++    // 지운 자리는 다시 생긴다
++    pPage->RemoveObject(0);
++    dispatchCommand(mxComponent, u".uno:AssignLayout"_ustr,
++                    { comphelper::makePropertyValue(u"Reset"_ustr, true) });
++    SdrObject* pTitle = pPage->GetPresObj(PresObjKind::Title);
++    CPPUNIT_ASSERT(pTitle);
++    CPPUNIT_ASSERT(pTitle->IsEmptyPresObj());
++
++    // 레이아웃에 없는 빈 자리는 지우고, 실행 취소하면 돌아온다. 바닥글은 비어 있어도 둔다
++    pPage->CreatePresObj(PresObjKind::Outline, false,
++                         tools::Rectangle(Point(100, 100), Size(3000, 3000)));
++    pPage->CreatePresObj(PresObjKind::Footer, false,
++                         tools::Rectangle(Point(100, 9000), Size(3000, 1000)));
++    CPPUNIT_ASSERT_EQUAL(size_t(5), pPage->GetObjCount());
++    dispatchCommand(mxComponent, u".uno:AssignLayout"_ustr,
++                    { comphelper::makePropertyValue(u"Reset"_ustr, true) });
++    CPPUNIT_ASSERT_EQUAL(size_t(4), pPage->GetObjCount());
++    CPPUNIT_ASSERT(pPage->GetPresObj(PresObjKind::Footer));
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(size_t(5), pPage->GetObjCount());
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sd/sdi/sdraw.sdi b/engine/sd/sdi/sdraw.sdi
+index 342e9e4..ee7e99e 100644
+--- a/engine/sd/sdi/sdraw.sdi
++++ b/engine/sd/sdi/sdraw.sdi
+@@ -1989,7 +1989,7 @@ SfxVoidItem SetLayer SID_SETLAYER
+ ]
+ 
+ SfxVoidItem AssignLayout SID_ASSIGN_LAYOUT
+-(SfxUInt32Item WhatPage ID_VAL_WHATPAGE, SfxUInt32Item WhatLayout ID_VAL_WHATLAYOUT)
++(SfxUInt32Item WhatPage ID_VAL_WHATPAGE, SfxUInt32Item WhatLayout ID_VAL_WHATLAYOUT, SfxBoolItem Reset FN_PARAM_1)
+ [
+     AutoUpdate = FALSE,
+     FastCall = FALSE,
+diff --git a/engine/sd/source/core/sdpage.cxx b/engine/sd/source/core/sdpage.cxx
+index fc61dfa..1627921 100644
+--- a/engine/sd/source/core/sdpage.cxx
++++ b/engine/sd/source/core/sdpage.cxx
+@@ -19,18 +19,26 @@
+ 
+ #include <algorithm>
+ #include <array>
++#include <map>
++#include <optional>
++#include <vector>
+ 
++#include <basegfx/matrix/b2dhommatrixtools.hxx>
++#include <basegfx/polygon/b2dpolypolygon.hxx>
+ #include <comphelper/classids.hxx>
+ #include <comphelper/embeddedobjectcontainer.hxx>
+ #include <comphelper/kit.hxx>
+ #include <comphelper/scopeguard.hxx>
++#include <comphelper/sequenceashashmap.hxx>
+ #include <COKit/COKit.hxx>
+ 
+ #include <sfx2/kit/helper.hxx>
+ #include <sfx2/viewsh.hxx>
+ #include <vcl/svapp.hxx>
++#include <editeng/editeng.hxx>
+ #include <editeng/outliner.hxx>
+ #include <editeng/eeitem.hxx>
++#include <svx/sdgcpitm.hxx>
+ #include <svx/svdoutl.hxx>
+ #include <editeng/editdata.hxx>
+ #include <editeng/lrspitem.hxx>
+@@ -1871,6 +1879,310 @@ void SdPage::SetAutoLayout(AutoLayout eLayout, bool bInit, bool bCreate )
+     }
+ }
+ 
++namespace
++{
++/// 글머리: 레이아웃 도형에서 가져온 문단 하나의 서식. 수준마다 처음 나온 문단의 것을 쓴다
++using ParaFormats = std::map<sal_Int16, SfxItemSet>;
++
++ParaFormats lcl_getParaFormats(SdOutliner& rOutliner, const SdrObject& rLayoutObj)
++{
++    ParaFormats aFormats;
++    const OutlinerParaObject* pText = rLayoutObj.GetOutlinerParaObject();
++    if (!pText)
++        return aFormats;
++
++    rOutliner.Clear();
++    rOutliner.SetText(*pText);
++    for (sal_Int32 nPara = 0; nPara < rOutliner.GetParagraphCount(); ++nPara)
++    {
++        SfxItemSet aSet(rOutliner.GetParaAttribs(nPara));
++        aSet.Put(rOutliner.GetEditEngine().GetAttribs(nPara, 0, 1, GetAttribsFlags::CHARATTRIBS));
++        aSet.ClearItem(EE_CHAR_URL);
++        for (sal_uInt16 nWhich = EE_FEATURE_START; nWhich <= EE_FEATURE_END; ++nWhich)
++            aSet.ClearItem(nWhich);
++        aFormats.emplace(std::max<sal_Int16>(rOutliner.GetDepth(nPara), 0), aSet);
++    }
++    rOutliner.Clear();
++    return aFormats;
++}
++
++/// 글머리: 자리 표시자 하나를 레이아웃의 자리와 서식으로 되돌린다. 글과 링크, 언어는 그대로 둔다.
++/// pLayoutObj가 없으면 직접 넣은 서식만 지워 스타일의 모양이 되게 한다
++void lcl_resetToLayout(SdPage& rPage, SdrObject& rObj, const SdrObject* pLayoutObj,
++                       const ::tools::Rectangle& rRect, bool bVertical)
++{
++    SdDrawDocument& rDoc = static_cast<SdDrawDocument&>(rPage.getSdrModelFromSdrPage());
++    SfxUndoManager* pUndoManager = rDoc.GetUndoManager();
++    if (pUndoManager && pUndoManager->IsInListAction() && rPage.IsInserted())
++    {
++        SdrUndoFactory& rFactory = rDoc.GetSdrUndoFactory();
++        pUndoManager->AddUndoAction(rFactory.CreateUndoGeoObject(rObj));
++        pUndoManager->AddUndoAction(rFactory.CreateUndoAttrObject(rObj, true, true));
++        pUndoManager->AddUndoAction(std::make_unique<UndoObjectUserCall>(rObj));
++    }
++
++    basegfx::B2DHomMatrix aLayoutMatrix(basegfx::utils::createScaleTranslateB2DHomMatrix(
++        rRect.GetWidth(), rRect.GetHeight(), rRect.Left(), rRect.Top()));
++
++    const SdrObjKind eKind = rObj.GetObjIdentifier();
++    SdrTextObj* pTextObj = DynCastSdrTextObj(&rObj);
++    if (!pTextObj || eKind == SdrObjKind::Graphic || eKind == SdrObjKind::OLE2
++        || eKind == SdrObjKind::Media || eKind == SdrObjKind::Table)
++    {
++        // 내용물은 서식을 건드리지 않고 자리만 맞춘다. 그림이 찌그러지지 않게 비율을 지킨다
++        ::tools::Rectangle aRect(rRect);
++        const Size aOld(rObj.GetLogicRect().GetSize());
++        const SdrOle2Obj* pOle = dynamic_cast<const SdrOle2Obj*>(&rObj);
++        if (eKind == SdrObjKind::Table)
++            aRect.SetSize(Size(rRect.GetWidth(), aOld.Height()));
++        else if (!(pOle && pOle->IsChart()) && !rObj.IsEmptyPresObj() && aOld.Width() > 0
++                 && aOld.Height() > 0)
++        {
++            const double fScale = std::min(double(rRect.GetWidth()) / aOld.Width(),
++                                           double(rRect.GetHeight()) / aOld.Height());
++            const Size aNew(basegfx::fround<::tools::Long>(aOld.Width() * fScale),
++                            basegfx::fround<::tools::Long>(aOld.Height() * fScale));
++            aRect = ::tools::Rectangle(
++                Point(rRect.Left() + (rRect.GetWidth() - aNew.Width()) / 2,
++                      rRect.Top() + (rRect.GetHeight() - aNew.Height()) / 2),
++                aNew);
++        }
++        // 표는 돌릴 수 없어 자리만 바꾸고, 나머지는 돌린 각도까지 되돌린다
++        if (eKind == SdrObjKind::Table)
++            rObj.SetLogicRect(aRect);
++        else
++            rObj.TRSetBaseGeometry(
++                basegfx::utils::createScaleTranslateB2DHomMatrix(
++                    aRect.GetWidth(), aRect.GetHeight(), aRect.Left(), aRect.Top()),
++                basegfx::B2DPolyPolygon());
++
++        // 자르지 않은 그림과 빈 자리의 그림 표시는 원래 그림의 비율을 쓴다
++        if (eKind == SdrObjKind::Graphic)
++        {
++            const SdrGrafCropItem& rCrop = rObj.GetMergedItem(SDRATTR_GRAFCROP);
++            if (!rCrop.GetLeft() && !rCrop.GetRight() && !rCrop.GetTop() && !rCrop.GetBottom())
++                rObj.AdjustToMaxRect(rRect);
++        }
++        return;
++    }
++
++    if (pTextObj->IsVerticalWriting() != bVertical)
++        pTextObj->SetVerticalWriting(bVertical);
++
++    std::optional<OutlinerParaObject> oText;
++    if (const OutlinerParaObject* pText = rObj.GetOutlinerParaObject())
++        oText = *pText;
++    const bool bEmptyPresObj = rObj.IsEmptyPresObj();
++
++    // 도형의 서식: 레이아웃 도형에 직접 넣은 것만 남긴다. 글자 크기 맞춤과 도형 모양은 제 것을 쓴다
++    SfxItemSet aSet(rDoc.GetPool());
++    if (pLayoutObj)
++    {
++        aSet.Put(pLayoutObj->GetProperties().GetObjectItemSet());
++        for (sal_uInt16 nWhich = EE_ITEMS_START; nWhich <= EE_ITEMS_END; ++nWhich)
++            aSet.ClearItem(nWhich);
++    }
++    const SfxItemSet& rOwn = rObj.GetProperties().GetObjectItemSet();
++    for (sal_uInt16 nWhich :
++         { sal_uInt16(SDRATTR_TEXT_MINFRAMEHEIGHT), sal_uInt16(SDRATTR_TEXT_AUTOGROWHEIGHT),
++           sal_uInt16(SDRATTR_TEXT_FITTOSIZE), sal_uInt16(SDRATTR_TEXT_MINFRAMEWIDTH),
++           sal_uInt16(SDRATTR_TEXT_AUTOGROWWIDTH), sal_uInt16(SDRATTR_TEXTDIRECTION),
++           sal_uInt16(SDRATTR_CUSTOMSHAPE_ENGINE), sal_uInt16(SDRATTR_CUSTOMSHAPE_DATA),
++           sal_uInt16(SDRATTR_CUSTOMSHAPE_GEOMETRY) })
++    {
++        const SfxPoolItem* pItem = nullptr;
++        if (rOwn.GetItemState(nWhich, false, &pItem) == SfxItemState::SET)
++            aSet.Put(*pItem);
++        else
++            aSet.ClearItem(nWhich);
++    }
++    rObj.SetMergedItemSet(aSet, /*bClearAllItems=*/true);
++
++    // 자리와 크기, 돌린 각도. 높이가 글을 따라가는 틀은 여기서 가장 작은 높이도 함께 맞춰진다
++    basegfx::B2DPolyPolygon aUnused;
++    if (pLayoutObj && DynCastSdrTextObj(pLayoutObj))
++        pLayoutObj->TRGetBaseGeometry(aLayoutMatrix, aUnused);
++    rObj.TRSetBaseGeometry(aLayoutMatrix, basegfx::B2DPolyPolygon());
++
++    if (!oText)
++        return;
++
++    SdOutliner& rOutliner = *rDoc.GetInternalOutliner();
++    const ParaFormats aFormats
++        = pLayoutObj ? lcl_getParaFormats(rOutliner, *pLayoutObj) : ParaFormats();
++    rOutliner.Clear();
++    rOutliner.SetText(*oText);
++    for (sal_Int32 nPara = 0; nPara < rOutliner.GetParagraphCount(); ++nPara)
++    {
++        const sal_Int16 nDepth = rOutliner.GetDepth(nPara);
++        SfxItemSet aPara(rOutliner.GetEmptyItemSet());
++        const auto it = aFormats.find(std::max<sal_Int16>(nDepth, 0));
++        if (it != aFormats.end())
++            aPara.Put(it->second);
++        aPara.Put(SfxInt16Item(EE_PARA_OUTLLEVEL, nDepth));
++        for (sal_uInt16 nWhich = EE_CHAR_START; nWhich < EE_CHAR_URL; ++nWhich)
++        {
++            if (nWhich != EE_CHAR_LANGUAGE && nWhich != EE_CHAR_LANGUAGE_CJK
++                && nWhich != EE_CHAR_LANGUAGE_CTL)
++                rOutliner.RemoveCharAttribs(nPara, nWhich);
++        }
++        rOutliner.SetParaAttribs(nPara, aPara);
++    }
++    rObj.SetOutlinerParaObject(rOutliner.CreateParaObject());
++    rOutliner.Clear();
++    // 글을 넣으면 채운 것으로 바뀔 수 있어 빈 자리 표시를 되살린다
++    if (rObj.IsEmptyPresObj() != bEmptyPresObj)
++        rObj.SetEmptyPresObj(bEmptyPresObj);
++}
++
++/// 글머리: pptx의 자리 표시자 번호(p:ph의 idx). 없으면 -1
++sal_Int32 lcl_getPlaceholderIndex(const SdrObject& rObj)
++{
++    cpo::uno::Any aAny;
++    rObj.GetGrabBagItem(aAny);
++    return comphelper::SequenceAsHashMap(aAny).getUnpackedValueOrDefault(u"mso-ph-idx"_ustr,
++                                                                        sal_Int32(-1));
++}
++
++/// 글머리: 다시 만들어 줄 자리. 바닥글 무리는 머리글/바닥글 설정이 따로 다룬다
++bool lcl_isContentPlaceholder(PresObjKind eKind)
++{
++    return eKind == PresObjKind::Title || eKind == PresObjKind::Outline
++           || eKind == PresObjKind::Text || eKind == PresObjKind::Graphic;
++}
++}
++
++void SdPage::ResetToLayout()
++{
++    // 기존 한자리처럼 레이아웃에 자리가 없는 빈 자리 표시자는 지운다
++    const auto removeEmpty = [this](SdrObject& rObj) {
++        const PresObjKind eKind = GetPresObjKind(&rObj);
++        if (!rObj.IsEmptyPresObj() || eKind == PresObjKind::Header || eKind == PresObjKind::Footer
++            || eKind == PresObjKind::DateTime || eKind == PresObjKind::SlideNumber)
++            return;
++        SdDrawDocument& rDoc = static_cast<SdDrawDocument&>(getSdrModelFromSdrPage());
++        SfxUndoManager* pUndoManager = rDoc.GetUndoManager();
++        if (pUndoManager && pUndoManager->IsInListAction() && IsInserted())
++            pUndoManager->AddUndoAction(rDoc.GetSdrUndoFactory().CreateUndoDeleteObject(rObj));
++        RemoveObject(rObj.GetOrdNum());
++    };
++
++    if (mbMaster || mePageKind != PageKind::Standard || !TRG_HasMasterPage())
++        return;
++
++    sd::ScopeLockGuard aGuard(maLockAutoLayoutArrangement);
++    SdPage& rMaster = static_cast<SdPage&>(TRG_GetMasterPage());
++
++    // pptx는 레이아웃마다 마스터가 하나라 레이아웃의 자리 표시자가 마스터에 그대로 있다
++    std::vector<SdrObject*> aLayoutObjs;
++    std::vector<SdrObject*> aObjs;
++    for (const rtl::Reference<SdrObject>& xObj : *this)
++        if (IsPresObj(xObj.get()))
++            aObjs.push_back(xObj.get());
++    const bool bLayoutIsMaster = rMaster.GetAutoLayout() == GetAutoLayout();
++    if (bLayoutIsMaster)
++    {
++        for (const rtl::Reference<SdrObject>& xObj : rMaster)
++            if (rMaster.IsPresObj(xObj.get()))
++                aLayoutObjs.push_back(xObj.get());
++    }
++
++    if (!aLayoutObjs.empty())
++    {
++        const auto lcl_vertical = [](const SdrObject* pObj) {
++            const SdrTextObj* pText = DynCastSdrTextObj(pObj);
++            return pText && pText->IsVerticalWriting();
++        };
++        // 번호가 같은 자리를 먼저 모두 짝지은 뒤, 남은 것끼리 종류로 짝짓는다
++        for (const bool bByIndex : { true, false })
++        {
++            for (SdrObject*& rpObj : aObjs)
++            {
++                if (!rpObj)
++                    continue;
++                const sal_Int32 nIndex = lcl_getPlaceholderIndex(*rpObj);
++                const PresObjKind eKind = GetPresObjKind(rpObj);
++                const auto it = std::find_if(
++                    aLayoutObjs.begin(), aLayoutObjs.end(), [&](SdrObject* pLayoutObj) {
++                        if (bByIndex)
++                            return nIndex >= 0 && lcl_getPlaceholderIndex(*pLayoutObj) == nIndex;
++                        const PresObjKind eLayoutKind = rMaster.GetPresObjKind(pLayoutObj);
++                        return eLayoutKind == eKind
++                               || (eLayoutKind == PresObjKind::Outline
++                                   && (eKind == PresObjKind::Graphic || eKind == PresObjKind::Object
++                                       || eKind == PresObjKind::Chart
++                                       || eKind == PresObjKind::OrgChart
++                                       || eKind == PresObjKind::Table || eKind == PresObjKind::Calc
++                                       || eKind == PresObjKind::Media));
++                    });
++                if (it == aLayoutObjs.end())
++                    continue;
++                lcl_resetToLayout(*this, *rpObj, *it, (*it)->GetLogicRect(), lcl_vertical(*it));
++                aLayoutObjs.erase(it);
++                rpObj = nullptr;
++            }
++        }
++        for (SdrObject* pObj : aObjs)
++            if (pObj)
++                removeEmpty(*pObj);
++
++        if (GetAutoLayout() == AUTOLAYOUT_NONE)
++            return;
++        for (SdrObject* pLayoutObj : aLayoutObjs)
++        {
++            const PresObjKind eKind = rMaster.GetPresObjKind(pLayoutObj);
++            if (!lcl_isContentPlaceholder(eKind))
++                continue;
++            SdrObject* pNew = CreatePresObj(eKind, lcl_vertical(pLayoutObj),
++                                            pLayoutObj->GetLogicRect(),
++                                            pLayoutObj->GetCustomPromptText());
++            const sal_Int32 nIndex = lcl_getPlaceholderIndex(*pLayoutObj);
++            if (!pNew || nIndex < 0)
++                continue;
++            // 저장할 때 같은 자리로 이어지게 번호를 물려준다
++            comphelper::SequenceAsHashMap aBag;
++            aBag[u"mso-ph-idx"_ustr] <<= nIndex;
++            pNew->SetGrabBagItem(cpo::uno::Any(aBag.getAsConstPropertyValueList()));
++        }
++        return;
++    }
++
++    if (GetAutoLayout() == AUTOLAYOUT_NONE)
++    {
++        // 자리 표시자가 하나도 없는 빈 레이아웃
++        if (bLayoutIsMaster)
++            for (SdrObject* pObj : aObjs)
++                removeEmpty(*pObj);
++        return;
++    }
++
++    ::tools::Rectangle aRectangle[MAX_PRESOBJS];
++    const LayoutDescriptor& rDescriptor = GetLayoutDescriptor(GetAutoLayout());
++    CalcAutoLayoutRectangles(*this, aRectangle, enumtoString(GetAutoLayout()));
++    std::array<OUString, MAX_PRESOBJS> aPrompts;
++    GetAutoLayoutCustomPromptTexts(*this, rDescriptor, aPrompts);
++    std::array<SdrObject*, MAX_PRESOBJS> aShapes;
++    aShapes.fill(nullptr);
++    findAutoLayoutShapesImpl(*this, rDescriptor, aShapes, /*bInit=*/false, /*bSwitchLayout=*/false);
++    for (SdrObject* pObj : aObjs)
++        if (std::find(aShapes.begin(), aShapes.end(), pObj) == aShapes.end())
++            removeEmpty(*pObj);
++
++    for (int i = 0; i < MAX_PRESOBJS && rDescriptor.meKind[i] != PresObjKind::NONE; ++i)
++    {
++        if (aShapes[i])
++        {
++            lcl_resetToLayout(*this, *aShapes[i], nullptr, aRectangle[i],
++                              rDescriptor.mbVertical[i]);
++            // 다시 레이아웃을 따라 움직인다
++            aShapes[i]->SetUserCall(this);
++        }
++        else if (lcl_isContentPlaceholder(rDescriptor.meKind[i]))
++            CreatePresObj(rDescriptor.meKind[i], rDescriptor.mbVertical[i], aRectangle[i],
++                          aPrompts[i]);
++    }
++}
++
+ /*************************************************************************
+ |*
+ |* insert object
+diff --git a/engine/sd/source/ui/view/drviews2.cxx b/engine/sd/source/ui/view/drviews2.cxx
+index b0ca91b..0befb33 100644
+--- a/engine/sd/source/ui/view/drviews2.cxx
++++ b/engine/sd/source/ui/view/drviews2.cxx
+@@ -3138,7 +3138,36 @@ void DrawViewShell::FuTemporary(SfxRequest& rReq)
+                 if ( mpDrawView->IsTextEdit() )
+                     mpDrawView->SdrEndTextEdit();
+ 
+-                ::sd::ViewShell::mpImpl->AssignLayout(rReq, mePageKind);
++                // 글머리: 고른 슬라이드를 모두 레이아웃대로 되돌린다. 실행 취소는 한 번에 돌아온다
++                const SfxBoolItem* pReset = rReq.GetArg<SfxBoolItem>(FN_PARAM_1);
++                if (pReset && pReset->GetValue())
++                {
++                    if (mePageKind == PageKind::Standard && meEditMode == EditMode::Page)
++                    {
++                        const bool bUseSlideSorter
++                            = sd::slidesorter::SlideSorterViewShell::GetSlideSorter(
++                                  GetViewShellBase())
++                              != nullptr;
++                        std::vector<SdPage*> aPages;
++                        for (sal_uInt16 i = 0; i < GetDoc()->GetSdPageCount(PageKind::Standard); ++i)
++                        {
++                            SdPage* pPage = GetDoc()->GetSdPage(i, PageKind::Standard);
++                            if (pPage && (bUseSlideSorter ? IsSelected(i) : pPage->IsSelected()))
++                                aPages.push_back(pPage);
++                        }
++                        if (aPages.empty() && GetActualPage())
++                            aPages.push_back(GetActualPage());
++
++                        mpDrawView->UnmarkAll();
++                        mpDrawView->BegUndo(SdResId(STR_UNDO_MODIFY_PAGE));
++                        for (SdPage* pPage : aPages)
++                            pPage->ResetToLayout();
++                        mpDrawView->EndUndo();
++                        GetDoc()->SetChanged();
++                    }
++                }
++                else
++                    ::sd::ViewShell::mpImpl->AssignLayout(rReq, mePageKind);
+             }
+             Cancel();
+             rReq.Done ();

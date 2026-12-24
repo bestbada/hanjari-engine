@@ -1,0 +1,20 @@
+diff --git a/engine/svx/source/tbxctrls/StylesPreviewWindow.cxx b/engine/svx/source/tbxctrls/StylesPreviewWindow.cxx
+--- a/engine/svx/source/tbxctrls/StylesPreviewWindow.cxx
++++ b/engine/svx/source/tbxctrls/StylesPreviewWindow.cxx
+@@ -400,12 +400,15 @@
+         { u"기본 단락 스타일"_ustr, u"일반"_ustr },
+         { u"No Spacing"_ustr, u"간격 없음"_ustr },
+         { u"List Paragraph"_ustr, u"단락 목록"_ustr },
++        { u"Quote"_ustr, u"인용"_ustr },
++        // Word의 Strong. 엔진의 번역이 Intense Emphasis의 이름과 같아 기존 한자리의 이름을 쓴다
++        { u"강한 강조"_ustr, u"굵은 텍스트"_ustr },
+         { u"Subtle Emphasis"_ustr, u"약한 강조"_ustr },
+         { u"Intense Emphasis"_ustr, u"강한 강조"_ustr },
+         { u"Intense Quote"_ustr, u"강한 인용"_ustr },
+         { u"Subtle Reference"_ustr, u"약한 참조"_ustr },
+         { u"Intense Reference"_ustr, u"강한 참조"_ustr },
+-        { u"Book Title"_ustr, u"책 제목"_ustr },
++        { u"Book Title"_ustr, u"표제"_ustr },
+     };
+     const auto aFound = aNames.find(rName);
+     return aFound == aNames.end() ? rName : aFound->second;

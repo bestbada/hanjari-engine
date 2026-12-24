@@ -1,0 +1,734 @@
+diff --git a/engine/include/oox/ppt/presentationfragmenthandler.hxx b/engine/include/oox/ppt/presentationfragmenthandler.hxx
+index 0554eda..bcf8e75 100644
+--- a/engine/include/oox/ppt/presentationfragmenthandler.hxx
++++ b/engine/include/oox/ppt/presentationfragmenthandler.hxx
+@@ -100,6 +100,8 @@ private:
+     bool mbInSectionExtension = false;
+     /// 글머리: PowerPoint 2013부터의 안내선이 들어 있다
+     bool mbHasSlideGuides = false;
++    /// 글머리: 노트의 안내선이 들어 있다
++    bool mbHasNotesGuides = false;
+ };
+ 
+ }
+diff --git a/engine/include/oox/ppt/slidepersist.hxx b/engine/include/oox/ppt/slidepersist.hxx
+index d13da06..9d089d2 100644
+--- a/engine/include/oox/ppt/slidepersist.hxx
++++ b/engine/include/oox/ppt/slidepersist.hxx
+@@ -96,6 +96,10 @@ public:
+     bool isMasterPage() const { return mbMaster; }
+     bool isNotesPage() const { return mbNotes; }
+ 
++    /// 글머리: 방금 읽은 마스터나 레이아웃에 PowerPoint의 안내선이 들어 있다
++    void setHasGuides( bool bHasGuides ) { mbHasGuides = bHasGuides; }
++    bool hasGuides() const { return mbHasGuides; }
++
+     void setLayoutValueToken( sal_Int32 nLayoutValueToken ) { mnLayoutValueToken = nLayoutValueToken; }
+     sal_Int32 getLayoutValueToken() const { return mnLayoutValueToken; }
+     sal_Int16 getLayoutFromValueToken() const;
+@@ -153,6 +157,7 @@ private:
+     sal_Int32                                                               mnLayoutValueToken;
+     bool                                                                    mbMaster;
+     bool                                                                    mbNotes;
++    bool                                                                    mbHasGuides = false;
+ 
+     oox::drawingml::TextListStylePtr                                        maDefaultTextStylePtr;
+     oox::drawingml::TextListStylePtr                                        maTitleTextStylePtr;
+diff --git a/engine/oox/source/ppt/presentationfragmenthandler.cxx b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+index 2d2ff4a..c50812b 100644
+--- a/engine/oox/source/ppt/presentationfragmenthandler.cxx
++++ b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+@@ -479,6 +479,64 @@ void collectMasterPlaceholders(const std::vector<oox::drawingml::ShapePtr>& rSha
+ }
+ }
+ 
++/// 글머리: 부품의 p:extLst에서 이 확장을 찾아 통째로 새 문서에 옮긴다. 없으면 빈 것
++static uno::Reference<xml::dom::XDocument>
++readExtension(XmlFilterBase& rFilter, const OUString& rFragmentPath, std::u16string_view rUri)
++{
++    try
++    {
++        const uno::Reference<xml::dom::XDocument> xPart = rFilter.importFragment(rFragmentPath);
++        if (!xPart.is() || !xPart->getDocumentElement().is())
++            return nullptr;
++        for (uno::Reference<xml::dom::XNode> xList = xPart->getDocumentElement()->getFirstChild();
++             xList.is(); xList = xList->getNextSibling())
++        {
++            if (xList->getLocalName() != "extLst")
++                continue;
++            for (uno::Reference<xml::dom::XNode> xNode = xList->getFirstChild(); xNode.is();
++                 xNode = xNode->getNextSibling())
++            {
++                const uno::Reference<xml::dom::XElement> xExtension(xNode, uno::UNO_QUERY);
++                if (!xExtension.is() || xExtension->getAttribute(u"uri"_ustr) != rUri)
++                    continue;
++                const uno::Reference<xml::dom::XDocument> xDocument
++                    = xml::dom::DocumentBuilder::create(rFilter.getComponentContext())
++                          ->newDocument();
++                xDocument->appendChild(xDocument->importNode(xNode, true));
++                return xDocument;
++            }
++        }
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("oox", "readExtension");
++    }
++    return nullptr;
++}
++
++/// 글머리: 화면에 쓰지 않는 안내선을 저장할 때까지 문서에 보관한다. 마스터 페이지는 이름과 차례가
++/// 바뀌어도 그대로인 식별자로, 노트는 "Notes"로 찾는다
++static void keepMasterGuides(const XmlFilterBase& rFilter, const OUString& rPageKey,
++                             const comphelper::SequenceAsHashMap& rGuides)
++{
++    if (rPageKey.isEmpty() || rGuides.empty())
++        return;
++    try
++    {
++        uno::Reference<beans::XPropertySet> xDocProps(rFilter.getModel(), uno::UNO_QUERY_THROW);
++        comphelper::SequenceAsHashMap aGrabBag(xDocProps->getPropertyValue(u"InteropGrabBag"_ustr));
++        comphelper::SequenceAsHashMap aPerPage(aGrabBag.getValue(u"OOXMasterGuides"_ustr));
++        aPerPage[rPageKey] <<= rGuides.getAsConstPropertyValueList();
++        aGrabBag[u"OOXMasterGuides"_ustr] <<= aPerPage.getAsConstPropertyValueList();
++        xDocProps->setPropertyValue(u"InteropGrabBag"_ustr,
++                                    uno::Any(aGrabBag.getAsConstPropertyValueList()));
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("oox", "keepMasterGuides");
++    }
++}
++
+ void PresentationFragmentHandler::importMasterSlide(const Reference<frame::XModel>& xModel,
+                                                     PowerPointImport& rFilter,
+                                                     const OUString& rMasterFragmentPath)
+@@ -488,6 +546,7 @@ void PresentationFragmentHandler::importMasterSlide(const Reference<frame::XMode
+     Reference< drawing::XMasterPagesSupplier > xMPS( xModel, uno::UNO_QUERY_THROW );
+     Reference< drawing::XDrawPages > xMasterPages( xMPS->getMasterPages(), uno::UNO_SET_THROW );
+     RelationsRef xMasterRelations = rFilter.importRelations( rMasterFragmentPath );
++    uno::Reference<xml::dom::XDocument> xMasterGuides;
+ 
+     for (const OUString& aLayoutFragmentPath :
+          getLayoutFragmentPaths(rFilter, rMasterFragmentPath, *xMasterRelations))
+@@ -523,6 +582,12 @@ void PresentationFragmentHandler::importMasterSlide(const Reference<frame::XMode
+         }
+         importSlide( xMasterFragmentHandler, pMasterPersistPtr );
+ 
++        // 레이아웃마다 마스터를 다시 읽지만 안내선은 한 번만 꺼낸다
++        if (pMasterPersistPtr->hasGuides() && !xMasterGuides.is())
++            xMasterGuides = readExtension(rFilter, rMasterFragmentPath,
++                                          u"{27BBF7A9-308A-43DC-89C8-2F10F3537804}");
++        pMasterPersistPtr->setHasGuides(false);
++
+         // What the master states for itself, read before the layout adds its own shapes
+         std::vector<beans::PropertyValue> aMasterPlaceholders;
+         collectMasterPlaceholders(pMasterPersistPtr->getShapes()->getChildren(),
+@@ -550,6 +615,14 @@ void PresentationFragmentHandler::importMasterSlide(const Reference<frame::XMode
+ 
+         saveMasterPlaceholdersToGrabBag(pMasterPersistPtr->getPage(), aMasterPlaceholders);
+ 
++        comphelper::SequenceAsHashMap aGuides;
++        if (xMasterGuides.is())
++            aGuides[u"Master"_ustr] <<= xMasterGuides;
++        if (pMasterPersistPtr->hasGuides())
++            aGuides[u"Layout"_ustr] <<= readExtension(rFilter, aLayoutFragmentPath,
++                                                      u"{DCECCB84-F9BA-43D5-87BE-67443E8EF086}");
++        keepMasterGuides(rFilter, getPageIdentifier(pMasterPersistPtr->getPage()), aGuides);
++
+         oox::drawingml::ThemePtr pTheme = pMasterPersistPtr->getTheme();
+         if (pTheme)
+         {
+@@ -1257,6 +1330,21 @@ void PresentationFragmentHandler::finalizeImport()
+             saveSections();
+             if (mbHasSlideGuides)
+                 keepSlideGuides(rFilter, getFragmentPath());
++
++            comphelper::SequenceAsHashMap aNotesGuides;
++            if (mbHasNotesGuides)
++                aNotesGuides[u"List"_ustr] <<= readExtension(
++                    rFilter, getFragmentPath(), u"{2D200454-40CA-4A62-9FC3-DE9A4176ACB9}");
++            // 노트가 아직 없는 파일은 노트 마스터를 읽지 않으므로 여기서 따로 찾는다
++            if (!maNotesMasterVector.empty())
++            {
++                if (const auto xGuides = readExtension(
++                        rFilter, getFragmentPathFromRelId(maNotesMasterVector.front()),
++                        u"{620B2872-D7B9-4A21-9093-7833F8D536E1}");
++                    xGuides.is())
++                    aNotesGuides[u"Master"_ustr] <<= xGuides;
++            }
++            keepMasterGuides(rFilter, u"Notes"_ustr, aNotesGuides);
+             applyNotesPageSize(rFilter.getModel(), maNotesSize);
+             if (mbOlderCommentsRead && !mbModernCommentsRead)
+                 keepOlderCommentPart(rFilter);
+@@ -1375,6 +1463,8 @@ static void keepPresentationAttributes(const XmlFilterBase& rFilter,
+         // 글머리: [MS-PPTX] 2.3.1 Guide Extensions
+         if ( sUri == "{EFAFB233-063F-42B5-8137-9DF3F51BA10A}" )
+             mbHasSlideGuides = true;
++        else if ( sUri == "{2D200454-40CA-4A62-9FC3-DE9A4176ACB9}" )
++            mbHasNotesGuides = true;
+         return nullptr;
+     }
+     case P14_TOKEN( sectionLst ):
+diff --git a/engine/oox/source/ppt/slidefragmenthandler.cxx b/engine/oox/source/ppt/slidefragmenthandler.cxx
+index 2432169..9c0ff02 100644
+--- a/engine/oox/source/ppt/slidefragmenthandler.cxx
++++ b/engine/oox/source/ppt/slidefragmenthandler.cxx
+@@ -173,6 +173,15 @@ SlideFragmentHandler::~SlideFragmentHandler()
+             TOOLS_WARN_EXCEPTION("oox", "while importing the globally unique identifier of the page");
+         }
+         return this;
++    case PPT_TOKEN( ext ):
++    {
++        // 글머리: [MS-PPTX] Guide Extensions, 마스터와 레이아웃
++        const OUString aUri = rAttribs.getStringDefaulted( XML_uri );
++        if (aUri == "{27BBF7A9-308A-43DC-89C8-2F10F3537804}"
++            || aUri == "{DCECCB84-F9BA-43D5-87BE-67443E8EF086}")
++            mpSlidePersistPtr->setHasGuides( true );
++        return this;
++    }
+     case PPT_TOKEN( cSld ):             // CT_CommonSlideData
+         maSlideName = rAttribs.getStringDefaulted(XML_name);
+         return this;
+diff --git a/engine/sd/qa/unit/uiimpress.cxx b/engine/sd/qa/unit/uiimpress.cxx
+index 31c1fac..3232ece 100644
+--- a/engine/sd/qa/unit/uiimpress.cxx
++++ b/engine/sd/qa/unit/uiimpress.cxx
+@@ -61,6 +61,9 @@
+ #include <com/sun/star/text/VertOrientation.hpp>
+ #include <com/sun/star/text/WritingMode2.hpp>
+ #include <com/sun/star/view/XSelectionSupplier.hpp>
++#include <com/sun/star/xml/dom/XDocument.hpp>
++#include <com/sun/star/xml/dom/XElement.hpp>
++#include <com/sun/star/xml/dom/XNodeList.hpp>
+ 
+ #include <comphelper/propertysequence.hxx>
+ #include <comphelper/sequence.hxx>
+@@ -10554,6 +10557,104 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariGuides)
+     CPPUNIT_ASSERT(!getView()->IsHlplVisible());
+ }
+ 
++CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariGuideColor)
++{
++    createSdImpressDoc("pptx/master-slides.pptx");
++    auto run = [this](const OUString& rAction, sal_Int32 nValue) {
++        dispatchCommand(mxComponent, u".uno:CapturePoint"_ustr,
++                        { comphelper::makePropertyValue(u"Action"_ustr, rAction),
++                          comphelper::makePropertyValue(u"Index"_ustr, sal_Int32(0)),
++                          comphelper::makePropertyValue(u"Value"_ustr, nValue) });
++    };
++    // 빨간 안내선은 하나뿐이고 이 자리에 있다
++    auto checkRed = [this](std::u16string_view aPos) {
++        save(TestFilter::PPTX);
++        xmlDocUniquePtr pXml = parseExport(u"ppt/presentation.xml"_ustr);
++        assertXPath(pXml,
++                    "/p:presentation/p:extLst/p:ext/p15:sldGuideLst/"
++                    "p15:guide[p15:clr/a:srgbClr/@val='FF0000']",
++                    "pos", aPos);
++    };
++
++    uno::Reference<beans::XPropertySet> xModel(mxComponent, uno::UNO_QUERY_THROW);
++    const comphelper::SequenceAsHashMap aBag(xModel->getPropertyValue(u"InteropGrabBag"_ustr));
++    uno::Reference<xml::dom::XDocument> xGuides;
++    CPPUNIT_ASSERT(aBag.getValue(u"OOXSlideGuides"_ustr) >>= xGuides);
++    const uno::Reference<xml::dom::XElement> xColor(
++        xGuides
++            ->getElementsByTagNameNS(u"http://schemas.openxmlformats.org/drawingml/2006/main"_ustr,
++                                     u"srgbClr"_ustr)
++            ->item(0),
++        uno::UNO_QUERY_THROW);
++    xColor->setAttribute(u"val"_ustr, u"FF0000"_ustr);
++
++    run(u"Move"_ustr, 2540);
++    checkRed(u"576");
++    run(u"Delete"_ustr, 0);
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    checkRed(u"576");
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    checkRed(u"3840");
++}
++
++CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariMasterGuides)
++{
++    static constexpr OString aLayoutGuides
++        = "/p:sldLayout/p:extLst/p:ext[@uri='{DCECCB84-F9BA-43D5-87BE-67443E8EF086}']"
++          "/p15:sldGuideLst"_ostr;
++
++    // 레이아웃 23개 가운데 안내선은 둘에만 있다. 두 번 저장해도 그 둘에만 남는다
++    createSdImpressDoc("pptx/tdf89927.pptx");
++    for (int nRound = 0; nRound < 2; ++nRound)
++    {
++        saveAndReload(TestFilter::PPTX);
++        xmlDocUniquePtr pXml = parseExport(u"ppt/slideMasters/slideMaster1.xml"_ustr);
++        assertXPath(pXml, "/p:sldMaster/p:extLst", 1);
++        assertXPath(pXml,
++                    "/p:sldMaster/p:extLst/p:ext[@uri='{27BBF7A9-308A-43DC-89C8-2F10F3537804}']"
++                    "/p15:sldGuideLst",
++                    1);
++        const int nLayouts
++            = countXPathNodes(pXml, "/p:sldMaster/p:sldLayoutIdLst/p:sldLayoutId");
++        int nFound = 0;
++        for (int i = 1; i <= nLayouts; ++i)
++        {
++            xmlDocUniquePtr pLayout
++                = parseExport("ppt/slideLayouts/slideLayout" + OUString::number(i) + ".xml");
++            const OUString aName = getXPath(pLayout, "/p:sldLayout/p:cSld", "name");
++            const bool bExpected = aName == "Walkin" || aName == "Title Slide 3";
++            assertXPath(pLayout, aLayoutGuides, bExpected ? 1 : 0);
++            nFound += bExpected;
++        }
++        CPPUNIT_ASSERT_EQUAL(2, nFound);
++
++        // 노트의 목록은 슬라이드의 것과 섞이지 않는다
++        pXml = parseExport(u"ppt/presentation.xml"_ustr);
++        assertXPath(pXml, "/p:presentation/p:extLst", 1);
++        assertXPath(pXml,
++                    "/p:presentation/p:extLst/p:ext[@uri='{2D200454-40CA-4A62-9FC3-DE9A4176ACB9}']"
++                    "/p15:notesGuideLst/p15:guide",
++                    2);
++    }
++
++    // 슬라이드의 레이아웃을 바꿔 레이아웃이 하나 더 나와도, 읽어 온 레이아웃에만 있다
++    createSdImpressDoc("pptx/smartart-flow-line-bend.pptx");
++    dynamic_cast<SdXImpressDocument*>(mxComponent.get())
++        ->GetDoc()
++        ->GetSdPage(0, PageKind::Standard)
++        ->SetAutoLayout(AUTOLAYOUT_NONE);
++    save(TestFilter::PPTX);
++    CPPUNIT_ASSERT_EQUAL(2, countXPathNodes(parseExport(u"ppt/slideMasters/slideMaster1.xml"_ustr),
++                                            "/p:sldMaster/p:sldLayoutIdLst/p:sldLayoutId"));
++    for (int i = 1; i <= 2; ++i)
++    {
++        xmlDocUniquePtr pLayout
++            = parseExport("ppt/slideLayouts/slideLayout" + OUString::number(i) + ".xml");
++        assertXPath(pLayout, aLayoutGuides,
++                    getXPath(pLayout, "/p:sldLayout", "type") == "titleOnly" ? 1 : 0);
++    }
++}
++
+ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariGuidesInPresentation)
+ {
+     static constexpr OString aExt = "/p:presentation/p:extLst/p:ext"_ostr;
+diff --git a/engine/sd/source/filter/eppt/epptooxml.hxx b/engine/sd/source/filter/eppt/epptooxml.hxx
+index 746a56e..a067fc3 100644
+--- a/engine/sd/source/filter/eppt/epptooxml.hxx
++++ b/engine/sd/source/filter/eppt/epptooxml.hxx
+@@ -20,6 +20,7 @@
+ #pragma once
+ 
+ #include <oox/core/xmlfilterbase.hxx>
++#include <com/sun/star/xml/dom/XDocument.hpp>
+ #include <set>
+ #include <optional>
+ #include <oox/vml/vmldrawing.hxx>
+@@ -114,7 +115,14 @@ private:
+     void WritePageExtLst(const FSHelperPtr& pFS,
+                          const cpo::uno::Reference<css::beans::XPropertySet>& rXPropSet,
+                          sal_uInt32 nCreationId = 0,
+-                         const OUString& rModernCommentsRelId = OUString());
++                         const OUString& rModernCommentsRelId = OUString(),
++                         const cpo::uno::Reference<css::xml::dom::XDocument>& rxGuides = {});
++
++    /// 글머리: 가져올 때 보관한 안내선의 p:ext. rPart는 "Master", "Layout", "List"(노트 목록)
++    cpo::uno::Reference<css::xml::dom::XDocument> GetKeptGuides(const OUString& rPageKey,
++                                                                const OUString& rPart) const;
++    /// 글머리: 마스터 페이지가 문서 안에서 갖는 식별자
++    OUString GetMasterPageKey(sal_uInt32 nMasterNum);
+ 
+     /** Writes the comments of one slide into the newer comment part.
+ 
+diff --git a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+index 569b64b..4510fa6 100644
+--- a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
++++ b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+@@ -1647,37 +1647,72 @@ bool PowerPointExport::WriteSections()
+     return true;
+ }
+ 
++/// 글머리: 가져올 때 보관한 조각을 색과 이름을 잃지 않게 그대로 옮긴다
++static void lcl_writeKeptXml(const FSHelperPtr& pFS,
++                             const uno::Reference<xml::dom::XDocument>& rxDocument)
++{
++    const uno::Reference<xml::sax::XSAXSerializable> xSerializable(rxDocument,
++                                                                   uno::UNO_QUERY_THROW);
++    cpo::uno::Sequence<sal_Int8> aBytes;
++    const uno::Reference<xml::sax::XWriter> xWriter
++        = xml::sax::Writer::create(comphelper::getProcessComponentContext());
++    xWriter->setOutputStream(
++        uno::Reference<io::XOutputStream>(new comphelper::OSequenceOutputStream(aBytes)));
++    xSerializable->serialize(xWriter, uno::Sequence<beans::StringPair>());
++
++    // 앞의 <?xml ...?>는 빼고, Strict로 저장된 파일의 이름 공간은 나머지 부품과 맞춘다
++    const OString aXml(reinterpret_cast<const char*>(aBytes.getConstArray()), aBytes.getLength());
++    const sal_Int32 nEnd = aXml.indexOf("?>");
++    pFS->write(aXml.copy(nEnd < 0 ? 0 : nEnd + 2)
++                   .replaceAll("http://purl.oclc.org/ooxml/drawingml/main"_ostr,
++                               "http://schemas.openxmlformats.org/drawingml/2006/main"_ostr)
++                   .replaceAll("http://purl.oclc.org/ooxml/presentationml/main"_ostr,
++                               "http://schemas.openxmlformats.org/presentationml/2006/main"_ostr));
++}
++
++uno::Reference<xml::dom::XDocument> PowerPointExport::GetKeptGuides(const OUString& rPageKey,
++                                                                    const OUString& rPart) const
++{
++    const comphelper::SequenceAsHashMap aGrabBag(
++        mXModel->getPropertyValue(u"InteropGrabBag"_ustr));
++    const comphelper::SequenceAsHashMap aPerPage(aGrabBag.getValue(u"OOXMasterGuides"_ustr));
++    const comphelper::SequenceAsHashMap aGuides(aPerPage.getValue(rPageKey));
++    uno::Reference<xml::dom::XDocument> xDocument;
++    aGuides.getValue(rPart) >>= xDocument;
++    return xDocument;
++}
++
++OUString PowerPointExport::GetMasterPageKey(sal_uInt32 nMasterNum)
++{
++    GetEquivalentMasterPage(nMasterNum); // 처음이면 여기서 목록을 채운다
++    const SdrPage* pMaster = maMastersLayouts[nMasterNum].first;
++    return pMaster ? pMaster->GetGuid().getOUString() : OUString();
++}
++
+ void PowerPointExport::WriteSlideGuides(bool bExtLstOpen)
+ {
+-    // 글머리: 안내선 목록(p15:sldGuideLst). 색과 이름을 잃지 않도록 보관한 것을 그대로 옮긴다
++    // 글머리: 슬라이드의 안내선 목록(p15:sldGuideLst)과 노트의 것(p15:notesGuideLst)
+     const comphelper::SequenceAsHashMap aGrabBag(mXModel->getPropertyValue(u"InteropGrabBag"_ustr));
+-    uno::Reference<xml::sax::XSAXSerializable> xSerializable;
+-    if (const auto it = aGrabBag.find(u"OOXSlideGuides"_ustr); it != aGrabBag.end())
+-        xSerializable.set(it->second, uno::UNO_QUERY);
+-    if (xSerializable.is())
+-    {
+-        cpo::uno::Sequence<sal_Int8> aBytes;
+-        const uno::Reference<xml::sax::XWriter> xWriter
+-            = xml::sax::Writer::create(comphelper::getProcessComponentContext());
+-        xWriter->setOutputStream(
+-            uno::Reference<io::XOutputStream>(new comphelper::OSequenceOutputStream(aBytes)));
+-        xSerializable->serialize(xWriter, uno::Sequence<beans::StringPair>());
+-
+-        // 앞의 <?xml ...?>는 뺀다
+-        std::string_view aList(reinterpret_cast<const char*>(aBytes.getConstArray()),
+-                               aBytes.getLength());
+-        if (const size_t nEnd = aList.find("?>"); nEnd != std::string_view::npos)
+-            aList.remove_prefix(nEnd + 2);
+-
+-        if (!bExtLstOpen)
+-            mPresentationFS->startElementNS(XML_p, XML_extLst);
++    uno::Reference<xml::dom::XDocument> xGuides;
++    aGrabBag.getValue(u"OOXSlideGuides"_ustr) >>= xGuides;
++    const uno::Reference<xml::dom::XDocument> xNotesGuides
++        = GetKeptGuides(u"Notes"_ustr, u"List"_ustr);
++
++    if (!bExtLstOpen && (xGuides.is() || xNotesGuides.is()))
++    {
++        mPresentationFS->startElementNS(XML_p, XML_extLst);
+         bExtLstOpen = true;
++    }
++    if (xGuides.is())
++    {
+         // [MS-PPTX] 2.3.1 Guide Extensions
+         mPresentationFS->startElementNS(XML_p, XML_ext, XML_uri,
+                                         "{EFAFB233-063F-42B5-8137-9DF3F51BA10A}");
+-        mPresentationFS->write(aList);
++        lcl_writeKeptXml(mPresentationFS, xGuides);
+         mPresentationFS->endElementNS(XML_p, XML_ext);
+     }
++    if (xNotesGuides.is())
++        lcl_writeKeptXml(mPresentationFS, xNotesGuides);
+     if (bExtLstOpen)
+         mPresentationFS->endElementNS(XML_p, XML_extLst);
+ }
+@@ -3373,7 +3408,8 @@ void PowerPointExport::ImplWriteSlideMaster(sal_uInt32 nPageNum, Reference< XPro
+     WriteTextStyles(pFS);
+ 
+     // p:extLst is the last child of p:sldMaster.
+-    WritePageExtLst(pFS, xMasterPagePropSet);
++    WritePageExtLst(pFS, xMasterPagePropSet, 0, OUString(),
++                    GetKeptGuides(GetMasterPageKey(nPageNum), u"Master"_ustr));
+ 
+     pFS->endElementNS(XML_p, XML_sldMaster);
+ 
+@@ -3524,6 +3560,19 @@ void PowerPointExport::ImplWritePPTXLayoutWithContent(
+ 
+     WriteLayoutClrMapOvr(pFS, nMasterNum);
+ 
++    // 글머리: 한 마스터 페이지를 다른 레이아웃으로 쓰는 슬라이드가 있으면 그 레이아웃도 여기서
++    // 나온다. 안내선은 읽어 온 레이아웃에만 돌려준다
++    const OUString aPageKey = GetMasterPageKey(nMasterNum);
++    if (nOffset == maMastersLayouts[nMasterNum].second)
++    {
++        if (const auto xGuides = GetKeptGuides(aPageKey, u"Layout"_ustr); xGuides.is())
++        {
++            pFS->startElementNS(XML_p, XML_extLst);
++            lcl_writeKeptXml(pFS, xGuides);
++            pFS->endElementNS(XML_p, XML_extLst);
++        }
++    }
++
+     pFS->endElementNS(XML_p, XML_sldLayout);
+ 
+     pFS->endDocument();
+@@ -4353,7 +4402,8 @@ void PowerPointExport::WriteNotesMaster()
+ 
+     // mXDrawPage holds the notes master at this point, so its property set is queried
+     // directly. p:extLst is the last child of p:notesMaster.
+-    WritePageExtLst(pFS, Reference< XPropertySet >(mXDrawPage, UNO_QUERY));
++    WritePageExtLst(pFS, Reference< XPropertySet >(mXDrawPage, UNO_QUERY), 0, OUString(),
++                    GetKeptGuides(u"Notes"_ustr, u"Master"_ustr));
+ 
+     pFS->endElementNS(XML_p, XML_notesMaster);
+ 
+@@ -4369,7 +4419,8 @@ void PowerPointExport::WriteNotesMaster()
+ void PowerPointExport::WritePageExtLst(const FSHelperPtr& pFS,
+                                        const Reference< XPropertySet >& rXPropSet,
+                                        sal_uInt32 nCreationId,
+-                                       const OUString& rModernCommentsRelId)
++                                       const OUString& rModernCommentsRelId,
++                                       const uno::Reference<xml::dom::XDocument>& rxGuides)
+ {
+     OUString sGuid;
+     if (rXPropSet.is())
+@@ -4388,7 +4439,7 @@ void PowerPointExport::WritePageExtLst(const FSHelperPtr& pFS,
+         }
+     }
+ 
+-    if (sGuid.isEmpty() && nCreationId == 0 && rModernCommentsRelId.isEmpty())
++    if (sGuid.isEmpty() && nCreationId == 0 && rModernCommentsRelId.isEmpty() && !rxGuides.is())
+         return;
+ 
+     pFS->startElementNS(XML_p, XML_extLst);
+@@ -4414,6 +4465,8 @@ void PowerPointExport::WritePageExtLst(const FSHelperPtr& pFS,
+                              FSNS(XML_r, XML_id), rModernCommentsRelId);
+         pFS->endElementNS(XML_p, XML_ext);
+     }
++    if (rxGuides.is())
++        lcl_writeKeptXml(pFS, rxGuides);
+     pFS->endElementNS(XML_p, XML_extLst);
+ }
+ 
+diff --git a/engine/sd/source/ui/view/HanjariViewProps.cxx b/engine/sd/source/ui/view/HanjariViewProps.cxx
+index 828716f..c099438 100644
+--- a/engine/sd/source/ui/view/HanjariViewProps.cxx
++++ b/engine/sd/source/ui/view/HanjariViewProps.cxx
+@@ -65,30 +65,38 @@ constexpr sal_Int64 gnMaxSpacing = 1828800;
+ // 안내선의 자리는 1/576인치 단위로 적는다
+ constexpr double gfGuideToMm100 = 2540.0 / 576.0;
+ 
+-/// 가져오기가 문서에 보관해 둔 부분의 뿌리, 없으면 빈 것
+-uno::Reference<xml::dom::XElement> getRoot(SdXImpressDocument& rModel, const OUString& rKey)
++/// 가져오기가 문서에 보관해 둔 부분, 없으면 빈 것
++uno::Reference<xml::dom::XDocument> getPart(SdXImpressDocument& rModel, const OUString& rKey)
+ {
+     const comphelper::SequenceAsHashMap aBag(rModel.getPropertyValue(gaGrabBag));
+-    const auto it = aBag.find(rKey);
+     uno::Reference<xml::dom::XDocument> xDocument;
+-    if (it != aBag.end())
+-        it->second >>= xDocument;
++    aBag.getValue(rKey) >>= xDocument;
++    return xDocument;
++}
++
++void setPart(SdXImpressDocument& rModel, const OUString& rKey,
++             const uno::Reference<xml::dom::XDocument>& rxDocument)
++{
++    comphelper::SequenceAsHashMap aBag(rModel.getPropertyValue(gaGrabBag));
++    aBag[rKey] <<= rxDocument;
++    rModel.setPropertyValue(gaGrabBag, uno::Any(aBag.getAsConstPropertyValueList()));
++}
++
++uno::Reference<xml::dom::XElement> getRoot(SdXImpressDocument& rModel, const OUString& rKey)
++{
++    const uno::Reference<xml::dom::XDocument> xDocument = getPart(rModel, rKey);
+     if (!xDocument.is())
+         return nullptr;
+     return xDocument->getDocumentElement();
+ }
+ 
+-uno::Reference<xml::dom::XElement> createRoot(SdXImpressDocument& rModel, const OUString& rKey,
+-                                              const OUString& rNamespace, const OUString& rName)
++uno::Reference<xml::dom::XDocument> createPart(const OUString& rNamespace, const OUString& rName)
+ {
+     const uno::Reference<xml::dom::XDocument> xDocument
+         = xml::dom::DocumentBuilder::create(comphelper::getProcessComponentContext())
+               ->newDocument();
+     xDocument->appendChild(xDocument->createElementNS(rNamespace, rName));
+-    comphelper::SequenceAsHashMap aBag(rModel.getPropertyValue(gaGrabBag));
+-    aBag[rKey] <<= xDocument;
+-    rModel.setPropertyValue(gaGrabBag, uno::Any(aBag.getAsConstPropertyValueList()));
+-    return xDocument->getDocumentElement();
++    return xDocument;
+ }
+ 
+ uno::Reference<xml::dom::XElement> findChild(const uno::Reference<xml::dom::XElement>& xParent,
+@@ -149,7 +157,8 @@ bool isHorizontal(const uno::Reference<xml::dom::XElement>& xGuide)
+     return xGuide->getAttribute(u"orient"_ustr) == "horz";
+ }
+ 
+-/// 목록을 안내선에 맞춘다. 그대로인 안내선은 색과 이름까지 남도록 건드리지 않는다.
++/// 목록을 안내선에 맞춘다. 그대로인 안내선은 색과 이름까지 남도록 건드리지 않고, 옮긴 것은 자리만
++/// 고친다.
+ /// bExtended면 presentation.xml의 것([MS-PPTX] 2.4.3.3 CT_ExtendedGuide)이라 번호와 색이 더 있다
+ void writeGuides(const uno::Reference<xml::dom::XElement>& xList, const SdrHelpLineList& rGuides,
+                  bool bExtended)
+@@ -165,6 +174,7 @@ void writeGuides(const uno::Reference<xml::dom::XElement>& xList, const SdrHelpL
+         aMissing.emplace_back(bHorizontal, sal_Int32(std::lround(nPos / gfGuideToMm100)));
+     }
+ 
++    std::vector<uno::Reference<xml::dom::XElement>> aLeft; // 그 자리에 더는 없는 것
+     sal_Int64 nLastId = 0;
+     for (const uno::Reference<xml::dom::XElement>& xGuide : getGuides(xList))
+     {
+@@ -176,7 +186,20 @@ void writeGuides(const uno::Reference<xml::dom::XElement>& xList, const SdrHelpL
+         if (it != aMissing.end())
+             aMissing.erase(it);
+         else
++            aLeft.push_back(xGuide);
++    }
++    for (const uno::Reference<xml::dom::XElement>& xGuide : aLeft)
++    {
++        const auto it = std::find_if(
++            aMissing.begin(), aMissing.end(),
++            [bHorizontal = isHorizontal(xGuide)](const auto& r) { return r.first == bHorizontal; });
++        if (it == aMissing.end())
++        {
+             xList->removeChild(xGuide);
++            continue;
++        }
++        xGuide->setAttribute(u"pos"_ustr, OUString::number(it->second));
++        aMissing.erase(it);
+     }
+ 
+     const uno::Reference<xml::dom::XDocument> xDocument = xList->getOwnerDocument();
+@@ -280,7 +303,31 @@ OUString GetHanjariStoredSpacing(SdDrawDocument& rDoc)
+ 
+ namespace
+ {
+-void writeViewProps(SdDrawDocument& rDoc, const HanjariViewState& rState)
++/// 안내선을 바꾼 새 목록. 실행 취소가 지운 안내선의 색까지 되돌리도록 앞의 목록은 고치지 않는다
++uno::Reference<xml::dom::XDocument>
++changeSlideGuides(const uno::Reference<xml::dom::XDocument>& rxOld, const SdrHelpLineList& rGuides)
++{
++    try
++    {
++        uno::Reference<xml::dom::XDocument> xNew;
++        if (rxOld.is())
++            xNew.set(rxOld->cloneNode(true), uno::UNO_QUERY_THROW);
++        else if (rGuides.GetCount())
++            xNew = createPart(gaExtendedNamespace, u"p15:sldGuideLst"_ustr);
++        else
++            return nullptr;
++        writeGuides(xNew->getDocumentElement(), rGuides, /*bExtended=*/true);
++        return xNew;
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("sd", "changeSlideGuides");
++    }
++    return rxOld;
++}
++
++void writeViewProps(SdDrawDocument& rDoc, const HanjariViewState& rState,
++                    const uno::Reference<xml::dom::XDocument>& rxSlideGuides)
+ {
+     SdXImpressDocument* pModel = rDoc.GetDocSh() ? rDoc.getUnoModel() : nullptr;
+     if (!pModel)
+@@ -288,10 +335,17 @@ void writeViewProps(SdDrawDocument& rDoc, const HanjariViewState& rState)
+ 
+     try
+     {
++        setPart(*pModel, gaSlideGuides, rxSlideGuides);
++
+         uno::Reference<xml::dom::XElement> xRoot = getRoot(*pModel, gaViewProps);
+         // 보기 설정이 없던 문서(새 문서 등)
+         if (!xRoot.is())
+-            xRoot = createRoot(*pModel, gaViewProps, gaPptNamespace, u"p:viewPr"_ustr);
++        {
++            const uno::Reference<xml::dom::XDocument> xNew
++                = createPart(gaPptNamespace, u"p:viewPr"_ustr);
++            setPart(*pModel, gaViewProps, xNew);
++            xRoot = xNew->getDocumentElement();
++        }
+ 
+         if (!rState.maStoredSpacing.isEmpty())
+         {
+@@ -305,8 +359,7 @@ void writeViewProps(SdDrawDocument& rDoc, const HanjariViewState& rState)
+             xRoot->removeChild(xGrid);
+ 
+         const SdrHelpLineList& rGuides = rState.maGuides;
+-        uno::Reference<xml::dom::XElement> xExtended = getRoot(*pModel, gaSlideGuides);
+-        if (!rGuides.GetCount() && !xExtended.is()
++        if (!rGuides.GetCount()
+             && !findChild(findChild(xRoot, u"slideViewPr"), u"cSldViewPr").is())
+             return;
+ 
+@@ -342,10 +395,6 @@ void writeViewProps(SdDrawDocument& rDoc, const HanjariViewState& rState)
+         const uno::Reference<xml::dom::XElement> xList
+             = ensureChild(xCommon, u"guideLst"_ustr, {});
+         writeGuides(xList, rGuides, /*bExtended=*/false);
+-        if (!xExtended.is())
+-            xExtended = createRoot(*pModel, gaSlideGuides, gaExtendedNamespace,
+-                                   u"p15:sldGuideLst"_ustr);
+-        writeGuides(xExtended, rGuides, /*bExtended=*/true);
+     }
+     catch (const uno::Exception&)
+     {
+@@ -353,9 +402,10 @@ void writeViewProps(SdDrawDocument& rDoc, const HanjariViewState& rState)
+     }
+ }
+ 
+-void applyViewState(SdDrawDocument& rDoc, const HanjariViewState& rState)
++void applyViewState(SdDrawDocument& rDoc, const HanjariViewState& rState,
++                    const uno::Reference<xml::dom::XDocument>& rxSlideGuides)
+ {
+-    writeViewProps(rDoc, rState);
++    writeViewProps(rDoc, rState, rxSlideGuides);
+     for (SfxViewShell* pShell = SfxViewShell::GetFirst(false); pShell;
+          pShell = SfxViewShell::GetNext(*pShell, false))
+     {
+@@ -373,19 +423,26 @@ class HanjariViewUndoAction final : public SdUndoAction
+ {
+ public:
+     HanjariViewUndoAction(SdDrawDocument& rDoc, const HanjariViewState& rOld,
+-                          const HanjariViewState& rNew)
++                          const HanjariViewState& rNew,
++                          const uno::Reference<xml::dom::XDocument>& rxOldGuides,
++                          const uno::Reference<xml::dom::XDocument>& rxNewGuides)
+         : SdUndoAction(rDoc)
+         , maOld(rOld)
+         , maNew(rNew)
++        , mxOldGuides(rxOldGuides)
++        , mxNewGuides(rxNewGuides)
+     {
+         SetComment(u"눈금선과 안내선"_ustr);
+     }
+-    virtual void Undo() override { applyViewState(mrDoc, maOld); }
+-    virtual void Redo() override { applyViewState(mrDoc, maNew); }
++    virtual void Undo() override { applyViewState(mrDoc, maOld, mxOldGuides); }
++    virtual void Redo() override { applyViewState(mrDoc, maNew, mxNewGuides); }
+ 
+ private:
+     HanjariViewState maOld;
+     HanjariViewState maNew;
++    // presentation.xml에 적을 목록. 화면에 없는 색과 이름을 지닌다
++    uno::Reference<xml::dom::XDocument> mxOldGuides;
++    uno::Reference<xml::dom::XDocument> mxNewGuides;
+ };
+ }
+ 
+@@ -394,10 +451,16 @@ void ChangeHanjariViewState(SdDrawDocument& rDoc, const HanjariViewState& rOld,
+ {
+     if (rOld == rNew)
+         return;
+-    applyViewState(rDoc, rNew);
++    SdXImpressDocument* pModel = rDoc.GetDocSh() ? rDoc.getUnoModel() : nullptr;
++    const uno::Reference<xml::dom::XDocument> xOldGuides
++        = pModel ? getPart(*pModel, gaSlideGuides) : uno::Reference<xml::dom::XDocument>();
++    const uno::Reference<xml::dom::XDocument> xNewGuides
++        = rOld.maGuides == rNew.maGuides ? xOldGuides
++                                         : changeSlideGuides(xOldGuides, rNew.maGuides);
++    applyViewState(rDoc, rNew, xNewGuides);
+     if (rDoc.GetDocSh() && rDoc.GetDocSh()->GetUndoManager())
+         rDoc.GetDocSh()->GetUndoManager()->AddUndoAction(
+-            std::make_unique<HanjariViewUndoAction>(rDoc, rOld, rNew));
++            std::make_unique<HanjariViewUndoAction>(rDoc, rOld, rNew, xOldGuides, xNewGuides));
+ }
+ }
+ 

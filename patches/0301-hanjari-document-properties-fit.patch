@@ -1,0 +1,43 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index 1605eec..9c4e937 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6261,6 +6261,19 @@ img#collab-choice-avatar {
+ 		word-break: keep-all;
+ 	}
+ 
++	/* 문서 속성의 일반 탭: 체크 칸이 가운데 칸에 갇혀 글이 낱말 가운데서 끊기지 않게 한 줄을 다 쓴다 */
++	.hanjari-phone #DocumentInfoPage #checkboxesbox {
++		grid-column: 1 / -1 !important;
++	}
++
++	.hanjari-phone #DocumentInfoPage #reset {
++		grid-row: 13 !important;
++	}
++
++	.hanjari-phone #DocumentInfoPage .ui-checkbox-label {
++		word-break: keep-all;
++	}
++
+ 	/* Excel 페이지 스타일의 페이지 탭: 나란한 세 덩어리를 위아래로 쌓는다 */
+ 	.hanjari-phone .lokdialog_container .ui-grid:has(> #checkResizeAllPages) {
+ 		display: flex;
+diff --git a/engine/sfx2/source/dialog/dinfdlg.cxx b/engine/sfx2/source/dialog/dinfdlg.cxx
+index a0f0cdf..f453438 100644
+--- a/engine/sfx2/source/dialog/dinfdlg.cxx
++++ b/engine/sfx2/source/dialog/dinfdlg.cxx
+@@ -1235,9 +1235,11 @@ void SfxDocumentPage::Reset( const SfxItemSet* rSet )
+     // handle access data
+     bool bUseUserData = rInfoItem.IsUseUserData();
+     const LocaleDataWrapper& rLocaleWrapper( Application::GetSettings().GetLocaleDataWrapper() );
+-    m_xCreateValFt->set_label( ConvertDateTime_Impl( rInfoItem.getAuthor(),
+-        rInfoItem.getCreationDate(), rLocaleWrapper ) );
+-    util::DateTime aTime( rInfoItem.getModificationDate() );
++    // 글머리: 만든 날짜가 없는 파일에서 0000/00/00으로 보이지 않게 아래 두 날짜처럼 비워 둔다
++    util::DateTime aTime( rInfoItem.getCreationDate() );
++    if ( aTime.Month > 0 )
++        m_xCreateValFt->set_label( ConvertDateTime_Impl( rInfoItem.getAuthor(), aTime, rLocaleWrapper ) );
++    aTime = rInfoItem.getModificationDate();
+     if ( aTime.Month > 0 )
+         m_xChangeValFt->set_label( ConvertDateTime_Impl(
+             rInfoItem.getModifiedBy(), aTime, rLocaleWrapper ) );

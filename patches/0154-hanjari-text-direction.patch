@@ -168,7 +168,7 @@ diff --git a/engine/sd/source/ui/view/drtxtob1.cxx b/engine/sd/source/ui/view/dr
 index f6c18be..5744690 100644
 --- a/engine/sd/source/ui/view/drtxtob1.cxx
 +++ b/engine/sd/source/ui/view/drtxtob1.cxx
-@@ -20,10 +20,18 @@
+@@ -20,10 +20,19 @@
  #include <TextObjectBar.hxx>
  
  #include <svx/svxids.hrc>
@@ -178,6 +178,7 @@ index f6c18be..5744690 100644
 +#include <svx/selectioncontroller.hxx>
 +#include <svx/strings.hrc>
 +#include <svx/svdoashp.hxx>
++#include <svx/svdoutl.hxx>
 +#include <svx/svdundo.hxx>
  
  #include <editeng/eeitem.hxx>

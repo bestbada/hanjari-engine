@@ -1,0 +1,36 @@
+diff --git a/browser/images/LICENSE-hanjari-icons.md b/browser/images/LICENSE-hanjari-icons.md
+index 7164287..7c5e97a 100644
+--- a/browser/images/LICENSE-hanjari-icons.md
++++ b/browser/images/LICENSE-hanjari-icons.md
+@@ -1,6 +1,6 @@
+ # 글머리가 바꿔 넣은 아이콘의 출처와 라이선스
+ 
+-아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 199종 398개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
++아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 201종 402개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
+ 
+ - 저작권: (c) Copyright Ascensio System SIA
+ - 라이선스: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), http://creativecommons.org/licenses/by-sa/4.0/legalcode
+@@ -209,6 +209,7 @@
+ | hanjari-slide-master.svg | web-apps/apps/presentationeditor/main/resources/img/toolbar/icons.svg | btn-slide-master |
+ | hanjari-slicer.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-big-slicer |
+ | hanjari-slidesize.svg | web-apps/apps/presentationeditor/main/resources/img/toolbar/icons.svg | btn-slidesize |
++| hanjari-smartart.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-smart-art |
+ | hanjari-solver.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-solver |
+ | hanjari-sort-down.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-sort-down |
+ | hanjari-sort-up.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-sort-up |
+diff --git a/browser/images/dark/hanjari-smartart.svg b/browser/images/dark/hanjari-smartart.svg
+index 3c7bbb5..f8e58dc 100644
+--- a/browser/images/dark/hanjari-smartart.svg
++++ b/browser/images/dark/hanjari-smartart.svg
+@@ -1 +1,2 @@
+-<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#eaeaea" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><rect x="10.5" y="5.5" width="7" height="5" rx="1" stroke="#92b7f0"/><rect x="4.5" y="17.5" width="7" height="5" rx="1"/><rect x="16.5" y="17.5" width="7" height="5" rx="1"/><path d="M14 10.5V14M8 17.5V15a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v2.5"/></svg>
++<!-- (c) Ascensio System SIA, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/legalcode). Changed for Hanjari: see images/LICENSE-hanjari-icons.md. Source symbol: btn-smart-art -->
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><path d="M22.253 15.87 23.5 14l-5-7.5h-14l5 7.5-5 7.5h8" stroke="#eaeaea"/><path d="M19.5 18.5h-4m4 2h-4m7-4v6a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1" stroke="#92b7f0"/></svg>
+diff --git a/browser/images/hanjari-smartart.svg b/browser/images/hanjari-smartart.svg
+index b287e4a..6c69900 100644
+--- a/browser/images/hanjari-smartart.svg
++++ b/browser/images/hanjari-smartart.svg
+@@ -1 +1,2 @@
+-<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#383838" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><rect x="10.5" y="5.5" width="7" height="5" rx="1" stroke="#446eca"/><rect x="4.5" y="17.5" width="7" height="5" rx="1"/><rect x="16.5" y="17.5" width="7" height="5" rx="1"/><path d="M14 10.5V14M8 17.5V15a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v2.5"/></svg>
++<!-- (c) Ascensio System SIA, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/legalcode). Changed for Hanjari: see images/LICENSE-hanjari-icons.md. Source symbol: btn-smart-art -->
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><path d="M22.253 15.87 23.5 14l-5-7.5h-14l5 7.5-5 7.5h8" stroke="#383838"/><path d="M19.5 18.5h-4m4 2h-4m7-4v6a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1" stroke="#446eca"/></svg>

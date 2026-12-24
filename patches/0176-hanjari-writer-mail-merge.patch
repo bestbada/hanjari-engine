@@ -1,0 +1,1210 @@
+diff --git a/engine/sw/inc/dbfld.hxx b/engine/sw/inc/dbfld.hxx
+--- a/engine/sw/inc/dbfld.hxx
++++ b/engine/sw/inc/dbfld.hxx
+@@ -18,6 +18,8 @@
+  */
+ #pragma once
+ 
++#include <optional>
++
+ #include "swdllapi.h"
+ #include "fldbas.hxx"
+ #include "swdbdata.hxx"
+@@ -31,6 +33,9 @@
+     UIName m_sName;          ///< only used in ::GetName() !
+     OUString m_sColumn;
+     tools::Long        m_nRefCnt;
++    /// 메일 머지의 결과 미리보기: 화면에만 이 글을 보인다. 필드의 값은 그대로라 저장에는 안 들어간다.
++    std::optional<OUString> m_oPreview;
++    bool m_bHighlight = false; ///< 병합 필드 강조 표시: 화면에만 바탕을 칠한다
+ 
+ public:
+ 
+@@ -47,6 +52,11 @@
+     const OUString&     GetColumnName() const {return m_sColumn;}
+     const SwDBData& GetDBData() const {return m_aDBData;}
+ 
++    const std::optional<OUString>& GetPreview() const { return m_oPreview; }
++    void SetPreview(const std::optional<OUString>& rPreview) { m_oPreview = rPreview; }
++    bool IsHighlight() const { return m_bHighlight; }
++    void SetHighlight(bool bHighlight) { m_bHighlight = bHighlight; }
++
+     virtual void QueryValue( cpo::uno::Any& rVal, sal_uInt16 nWhich ) const override;
+     virtual void PutValue( const cpo::uno::Any& rVal, sal_uInt16 nWhich ) override;
+     virtual void UpdateFields() override {};
+diff --git a/engine/sw/Library_sw.mk b/engine/sw/Library_sw.mk
+--- a/engine/sw/Library_sw.mk
++++ b/engine/sw/Library_sw.mk
+@@ -673,6 +673,7 @@
+     sw/source/uibase/app/swwait \
+     sw/source/uibase/dbui/dbmgr \
+     sw/source/uibase/dbui/dbui \
++    sw/source/uibase/dbui/filemailmerge \
+     sw/source/uibase/dbui/maildispatcher \
+     sw/source/uibase/dbui/mailmergehelper \
+     sw/source/uibase/dbui/mmconfigitem \
+diff --git a/engine/sw/source/core/fields/dbfld.cxx b/engine/sw/source/core/fields/dbfld.cxx
+--- a/engine/sw/source/core/fields/dbfld.cxx
++++ b/engine/sw/source/core/fields/dbfld.cxx
+@@ -201,10 +201,16 @@
+     SetExpansion( rExpansion );
+ }
+ 
+-OUString SwDBField::ExpandImpl(SwRootFrame const*const) const
++OUString SwDBField::ExpandImpl(SwRootFrame const*const pLayout) const
+ {
+     if(!(GetSubType() & SwDBFieldSubType::Invisible))
++    {
++        // 저장할 때는 pLayout 없이 부르므로 미리보기 글이 파일에 들어가지 않는다
++        if (const auto& oPreview = static_cast<const SwDBFieldType*>(GetTyp())->GetPreview();
++            pLayout && oPreview)
++            return *oPreview;
+         return lcl_DBSeparatorConvert(m_aContent);
++    }
+     return OUString();
+ }
+ 
+diff --git a/engine/sw/source/core/text/porfld.cxx b/engine/sw/source/core/text/porfld.cxx
+--- a/engine/sw/source/core/text/porfld.cxx
++++ b/engine/sw/source/core/text/porfld.cxx
+@@ -69,6 +69,7 @@
+     SwFieldPortion* pClone = new SwFieldPortion(rExpand, std::move(pNewFnt));
+     pClone->SetNextOffset( m_nNextOffset );
+     pClone->m_bNoLength = m_bNoLength;
++    pClone->m_bHighlight = m_bHighlight;
+     return pClone;
+ }
+ 
+@@ -108,6 +109,7 @@
+     , m_bNoPaint( rField.m_bNoPaint)
+     , m_bReplace( rField.m_bReplace )
+     , m_bNoLength( rField.m_bNoLength )
++    , m_bHighlight(rField.m_bHighlight)
+ {
+     if ( rField.HasFont() )
+         m_pFont.reset( new SwFont( *rField.GetFont() ) );
+@@ -490,6 +492,8 @@
+     {
+         // A very liberal use of the background
+         rInf.DrawViewOpt( *this, PortionType::Field );
++        if (m_bHighlight && rInf.OnWin())
++            rInf.DrawBackground(*this);
+         SwExpandPortion::Paint( rInf );
+     }
+ }
+diff --git a/engine/sw/source/core/text/porfld.hxx b/engine/sw/source/core/text/porfld.hxx
+--- a/engine/sw/source/core/text/porfld.hxx
++++ b/engine/sw/source/core/text/porfld.hxx
+@@ -57,6 +57,7 @@
+     bool m_bReplace : 1;          // Used by SwGrfNumPortion
+     bool m_bNoLength : 1;       // HACK for meta suffix (no CH_TXTATR)
+     bool m_bContentControl = false;
++    bool m_bHighlight = false; // 메일 머지의 병합 필드 강조 표시
+ 
+     void SetFont( std::unique_ptr<SwFont> pNew ) { m_pFont = std::move(pNew); }
+     bool IsNoLength() const  { return m_bNoLength; }
+@@ -114,6 +115,7 @@
+     virtual void HandlePortion( SwPortionHandler& rPH ) const override;
+ 
+     void SetContentControl(bool bContentControl) { m_bContentControl = bContentControl; }
++    void SetHighlight(bool bHighlight) { m_bHighlight = bHighlight; }
+ 
+     void dumpAsXml(xmlTextWriterPtr pWriter, const OUString& rText,
+                    TextFrameIndex& nOffset) const override;
+diff --git a/engine/sw/source/core/text/txtfld.cxx b/engine/sw/source/core/text/txtfld.cxx
+--- a/engine/sw/source/core/text/txtfld.cxx
++++ b/engine/sw/source/core/text/txtfld.cxx
+@@ -167,6 +167,12 @@
+             if (!bName)
+             {
+                 static_cast<SwDBField*>(pField)->ChgBodyTextFlag(::lcl_IsInBody(m_pFrame));
++                if (static_cast<const SwDBFieldType*>(pField->GetTyp())->IsHighlight())
++                {
++                    auto pPortion = new SwFieldPortion(ExpandField(*pField, *this, rInf));
++                    pPortion->SetHighlight(true);
++                    return pPortion;
++                }
+             }
+             break;
+         case SwFieldIds::RefPageGet:
+diff --git a/engine/sw/source/uibase/app/apphdl.cxx b/engine/sw/source/uibase/app/apphdl.cxx
+--- a/engine/sw/source/uibase/app/apphdl.cxx
++++ b/engine/sw/source/uibase/app/apphdl.cxx
+@@ -52,6 +52,7 @@
+ #include <pview.hxx>
+ #include <srcview.hxx>
+ #include <wrtsh.hxx>
++#include <filemailmerge.hxx>
+ #include <docsh.hxx>
+ #include <cmdid.h>
+ #include <initui.hxx>
+@@ -736,14 +737,23 @@
+                 m_pModuleConfig->SetInsTableFormatNum( bWebView, bSet );
+             }
+             break;
+-#if HAVE_FEATURE_DBCONNECTIVITY && !ENABLE_FUZZERS
+         case FN_MAILMERGE_WIZARD:
+         {
++            // 앱에는 데이터 원본 창이 안 나오므로 표 파일을 바로 읽는 창을 쓴다
++            if (comphelper::COKit::isActive())
++            {
++                if (SwView* pView = GetActiveView())
++                    sw::StartFileMailMerge(*pView);
++                break;
++            }
++#if HAVE_FEATURE_DBCONNECTIVITY && !ENABLE_FUZZERS
+             // show the mailmerge wizard
+             rtl::Reference< SwMailMergeWizardExecutor > xEx( new SwMailMergeWizardExecutor );
+             xEx->ExecuteMailMergeWizard( pArgs );
++#endif
+         }
+         break;
++#if HAVE_FEATURE_DBCONNECTIVITY && !ENABLE_FUZZERS
+         case FN_MAILMERGE_FIRST_ENTRY:
+         case FN_MAILMERGE_PREV_ENTRY:
+         case FN_MAILMERGE_NEXT_ENTRY:
+diff --git a/engine/sw/source/uibase/dbui/filemailmerge.cxx b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+new file mode 100644
+--- /dev/null
++++ b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+@@ -0,0 +1,625 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++// 데이터베이스 부품 없이 표 파일(xlsx·xls·ods·csv)로 하는 메일 머지
++
++#include <filemailmerge.hxx>
++
++#include <com/sun/star/container/XIndexAccess.hpp>
++#include <com/sun/star/document/MacroExecMode.hpp>
++#include <com/sun/star/document/UpdateDocMode.hpp>
++#include <com/sun/star/lang/XMultiServiceFactory.hpp>
++#include <com/sun/star/sheet/XCellRangeAddressable.hpp>
++#include <com/sun/star/sheet/XSpreadsheet.hpp>
++#include <com/sun/star/sheet/XSpreadsheetDocument.hpp>
++#include <com/sun/star/sheet/XUsedAreaCursor.hpp>
++#include <com/sun/star/text/XText.hpp>
++#include <com/sun/star/ui/dialogs/TemplateDescription.hpp>
++
++#include <comphelper/diagnose_ex.hxx>
++#include <comphelper/processfactory.hxx>
++#include <sfx2/docfile.hxx>
++#include <sfx2/fcontnr.hxx>
++#include <sfx2/filedlghelper.hxx>
++#include <sfx2/objsh.hxx>
++#include <sfx2/sfxsids.hrc>
++#include <svl/eitem.hxx>
++#include <svl/hint.hxx>
++#include <svl/intitem.hxx>
++#include <svl/lstner.hxx>
++#include <tools/stream.hxx>
++#include <tools/urlobj.hxx>
++#include <vcl/svapp.hxx>
++#include <vcl/weld.hxx>
++
++#include <IDocumentFieldsAccess.hxx>
++#include <IDocumentState.hxx>
++#include <dbfld.hxx>
++#include <doc.hxx>
++#include <fmtfld.hxx>
++#include <swtypes.hxx>
++#include <swwait.hxx>
++#include <txtfld.hxx>
++#include <view.hxx>
++#include <wrtsh.hxx>
++
++#include <algorithm>
++#include <functional>
++#include <initializer_list>
++#include <map>
++#include <memory>
++#include <optional>
++#include <string_view>
++
++using namespace css;
++
++namespace sw
++{
++namespace
++{
++// 남이 준 파일이 터무니없이 커도 앱이 멈추지 않게 하는 한도
++constexpr sal_uInt64 MAX_TEXT_BYTES = 50 * 1024 * 1024;
++constexpr sal_Int32 MAX_COLUMNS = 256;
++constexpr sal_Int32 MAX_ROWS = 20000;
++
++/// 문서에 넣을 수 있는 글로 다듬는다. 줄바꿈은 남기고, 엔진이 표식으로 쓰는 제어 문자는 뺀다.
++OUString lcl_CleanValue(const OUString& rValue)
++{
++    OUStringBuffer aRet(rValue.getLength());
++    for (sal_Int32 i = 0; i < rValue.getLength(); ++i)
++    {
++        const sal_Unicode c = rValue[i];
++        if (c == '\r')
++        {
++            if (i + 1 >= rValue.getLength() || rValue[i + 1] != '\n')
++                aRet.append('\n');
++        }
++        else if (c >= 0x20 || c == '\n' || c == '\t')
++            aRet.append(c);
++    }
++    return aRet.makeStringAndClear();
++}
++
++bool lcl_IsBlankRow(const std::vector<OUString>& rRow)
++{
++    return std::all_of(rRow.begin(), rRow.end(),
++                       [](const OUString& rCell) { return rCell.trim().isEmpty(); });
++}
++}
++
++MergeTable MakeMergeTable(const std::vector<std::vector<OUString>>& rCells)
++{
++    MergeTable aRet;
++    const auto itHead
++        = std::find_if(rCells.begin(), rCells.end(),
++                       [](const std::vector<OUString>& rRow) { return !lcl_IsBlankRow(rRow); });
++    if (itHead == rCells.end())
++        return aRet;
++
++    size_t nColumns = 0;
++    for (auto it = itHead; it != rCells.end(); ++it)
++        nColumns = std::max(nColumns, it->size());
++
++    const auto getCell = [](const std::vector<OUString>& rRow, size_t nColumn) {
++        return nColumn < rRow.size() ? lcl_CleanValue(rRow[nColumn]) : OUString();
++    };
++
++    std::vector<size_t> aUsed;
++    for (size_t n = 0; n < nColumns; ++n)
++    {
++        if (std::all_of(itHead, rCells.end(), [&](const std::vector<OUString>& rRow) {
++                return getCell(rRow, n).trim().isEmpty();
++            }))
++            continue;
++        // 이름이 빈 열은 F와 열 번호로 부르고, 겹치는 이름에는 번호를 붙인다
++        OUString aBase = getCell(*itHead, n).replace('\n', ' ').replace('\t', ' ').trim();
++        if (aBase.isEmpty())
++            aBase = "F" + OUString::number(n + 1);
++        OUString aName = aBase;
++        const auto isTaken = [&aRet](const OUString& rName) {
++            return std::any_of(
++                aRet.aFields.begin(), aRet.aFields.end(),
++                [&rName](const OUString& rField) { return rField.equalsIgnoreAsciiCase(rName); });
++        };
++        for (sal_Int32 i = 1; isTaken(aName); ++i)
++            aName = aBase + OUString::number(i);
++        aRet.aFields.push_back(aName);
++        aUsed.push_back(n);
++    }
++
++    for (auto it = itHead + 1; it != rCells.end(); ++it)
++    {
++        if (lcl_IsBlankRow(*it))
++            continue;
++        std::vector<OUString> aRow;
++        aRow.reserve(aUsed.size());
++        for (size_t n : aUsed)
++            aRow.push_back(getCell(*it, n));
++        aRet.aRows.push_back(std::move(aRow));
++    }
++    return aRet;
++}
++
++std::vector<std::vector<OUString>> ParseSeparatedText(const OUString& rText)
++{
++    // 나누는 글자는 첫 줄의 따옴표 밖에 가장 많이 나오는 것으로 본다
++    sal_Unicode cSeparator = ',';
++    {
++        std::map<sal_Unicode, sal_Int32> aCount;
++        bool bQuoted = false;
++        for (sal_Int32 i = 0; i < rText.getLength(); ++i)
++        {
++            const sal_Unicode c = rText[i];
++            if (c == '"')
++                bQuoted = !bQuoted;
++            else if (!bQuoted && (c == '\n' || c == '\r'))
++                break;
++            else if (!bQuoted && (c == ',' || c == ';' || c == '\t'))
++                ++aCount[c];
++        }
++        for (const auto& [c, n] : aCount)
++            if (n > aCount[cSeparator])
++                cSeparator = c;
++    }
++
++    std::vector<std::vector<OUString>> aRet;
++    std::vector<OUString> aRow;
++    OUStringBuffer aCell;
++    bool bQuoted = false;
++    bool bCellStart = true;
++    const auto endCell = [&] {
++        aRow.push_back(aCell.makeStringAndClear());
++        bCellStart = true;
++    };
++    const auto endRow = [&] {
++        endCell();
++        aRet.push_back(std::move(aRow));
++        aRow.clear();
++    };
++    const sal_Int32 nLen = rText.getLength();
++    for (sal_Int32 i = 0; i < nLen; ++i)
++    {
++        const sal_Unicode c = rText[i];
++        if (bQuoted)
++        {
++            if (c != '"')
++                aCell.append(c);
++            else if (i + 1 < nLen && rText[i + 1] == '"')
++            {
++                aCell.append(c);
++                ++i;
++            }
++            else
++                bQuoted = false;
++        }
++        else if (c == '"' && bCellStart)
++        {
++            bQuoted = true;
++            bCellStart = false;
++        }
++        else if (c == cSeparator)
++            endCell();
++        else if (c == '\n' || c == '\r')
++        {
++            if (c == '\r' && i + 1 < nLen && rText[i + 1] == '\n')
++                ++i;
++            endRow();
++        }
++        else
++        {
++            aCell.append(c);
++            bCellStart = false;
++        }
++    }
++    if (!bCellStart || !aRow.empty())
++        endRow();
++    return aRet;
++}
++
++namespace
++{
++std::vector<std::vector<OUString>> lcl_ReadTextFile(const OUString& rURL)
++{
++    SvFileStream aStream(rURL, StreamMode::READ | StreamMode::SHARE_DENYNONE);
++    const sal_uInt64 nSize = aStream.TellEnd();
++    aStream.Seek(0);
++    if (aStream.GetError() != ERRCODE_NONE || nSize == 0 || nSize > MAX_TEXT_BYTES)
++        return {};
++    std::vector<char> aBytes(nSize);
++    aBytes.resize(aStream.ReadBytes(aBytes.data(), nSize));
++
++    const auto startsWith = [&aBytes](std::initializer_list<unsigned char> aMark) {
++        return aBytes.size() >= aMark.size()
++               && std::equal(aMark.begin(), aMark.end(), aBytes.begin(),
++                             [](unsigned char a, char b) { return a == static_cast<unsigned char>(b); });
++    };
++    if (startsWith({ 0xFF, 0xFE }) || startsWith({ 0xFE, 0xFF }))
++    {
++        const bool bBig = startsWith({ 0xFE, 0xFF });
++        OUStringBuffer aText(static_cast<sal_Int32>(aBytes.size() / 2));
++        for (size_t i = 2; i + 1 < aBytes.size(); i += 2)
++        {
++            const sal_uInt8 a = aBytes[i], b = aBytes[i + 1];
++            aText.append(static_cast<sal_Unicode>(bBig ? (a << 8) | b : (b << 8) | a));
++        }
++        return ParseSeparatedText(aText.makeStringAndClear());
++    }
++
++    const size_t nSkip = startsWith({ 0xEF, 0xBB, 0xBF }) ? 3 : 0;
++    const std::string_view aView(aBytes.data() + nSkip, aBytes.size() - nSkip);
++    OUString aText;
++    // UTF-8로 안 읽히면 엑셀이 한국어 Windows에서 저장한 CSV로 본다
++    if (!rtl_convertStringToUString(&aText.pData, aView.data(), aView.size(), RTL_TEXTENCODING_UTF8,
++                                    RTL_TEXTTOUNICODE_FLAGS_UNDEFINED_ERROR
++                                        | RTL_TEXTTOUNICODE_FLAGS_MBUNDEFINED_ERROR
++                                        | RTL_TEXTTOUNICODE_FLAGS_INVALID_ERROR))
++        aText = OStringToOUString(aView, RTL_TEXTENCODING_MS_949);
++    return ParseSeparatedText(aText);
++}
++
++std::vector<std::vector<OUString>> lcl_ReadCells(const uno::Reference<frame::XModel>& rModel)
++{
++    uno::Reference<sheet::XSpreadsheetDocument> xDoc(rModel, uno::UNO_QUERY_THROW);
++    uno::Reference<container::XIndexAccess> xSheets(xDoc->getSheets(), uno::UNO_QUERY_THROW);
++    uno::Reference<sheet::XSpreadsheet> xSheet(xSheets->getByIndex(0), uno::UNO_QUERY_THROW);
++    uno::Reference<sheet::XUsedAreaCursor> xCursor(xSheet->createCursor(), uno::UNO_QUERY_THROW);
++    xCursor->gotoEndOfUsedArea(false);
++    uno::Reference<sheet::XCellRangeAddressable> xEnd(xCursor, uno::UNO_QUERY_THROW);
++    const table::CellRangeAddress aEnd = xEnd->getRangeAddress();
++
++    std::vector<std::vector<OUString>> aRet;
++    sal_Int32 nBlank = 0;
++    for (sal_Int32 nRow = 0; nRow <= std::min(aEnd.EndRow, MAX_ROWS); ++nRow)
++    {
++        std::vector<OUString> aRow;
++        for (sal_Int32 nColumn = 0; nColumn <= std::min(aEnd.EndColumn, MAX_COLUMNS - 1); ++nColumn)
++        {
++            // 칸에 보이는 그대로(날짜·통화·앞자리 0)
++            uno::Reference<text::XText> xCell(xSheet->getCellByPosition(nColumn, nRow),
++                                              uno::UNO_QUERY_THROW);
++            aRow.push_back(xCell->getString());
++        }
++        // 서식만 있는 빈 줄이 끝없이 이어지는 파일
++        nBlank = lcl_IsBlankRow(aRow) ? nBlank + 1 : 0;
++        if (nBlank > 1000)
++            break;
++        aRet.push_back(std::move(aRow));
++    }
++    return aRet;
++}
++
++std::vector<std::vector<OUString>> lcl_ReadSpreadsheet(const OUString& rURL)
++{
++    auto pSet = std::make_shared<SfxAllItemSet>(SfxGetpApp()->GetPool());
++    pSet->Put(SfxBoolItem(SID_DOC_READONLY, true));
++    pSet->Put(SfxUInt16Item(SID_MACROEXECMODE, document::MacroExecMode::NEVER_EXECUTE));
++    pSet->Put(SfxUInt16Item(SID_UPDATEDOCMODE, document::UpdateDocMode::NO_UPDATE));
++    auto pMedium = std::make_unique<SfxMedium>(rURL, StreamMode::READ | StreamMode::SHARE_DENYNONE,
++                                               nullptr, pSet);
++    // 암호를 묻는 창이 뜨면 이 명령이 끝나지 않으므로 묻지 않고 실패로 둔다
++    pMedium->UseInteractionHandler(false);
++
++    std::shared_ptr<const SfxFilter> pFilter;
++    SfxFilterMatcher aMatcher(u"scalc"_ustr);
++    if (aMatcher.GuessFilter(*pMedium, pFilter) != ERRCODE_NONE || !pFilter)
++        return {};
++    pMedium->SetFilter(pFilter);
++
++    uno::Reference<frame::XModel> xModel(
++        comphelper::getProcessServiceFactory()->createInstance(
++            u"com.sun.star.sheet.SpreadsheetDocument"_ustr),
++        uno::UNO_QUERY);
++    SfxObjectShellRef xShell(SfxObjectShell::GetShellFromComponent(xModel));
++    if (!xShell.is())
++        return {};
++
++    std::vector<std::vector<OUString>> aRet;
++    try
++    {
++        if (xShell->DoLoad(pMedium.release())
++            && xShell->GetErrorIgnoreWarning() == ERRCODE_NONE)
++            aRet = lcl_ReadCells(xModel);
++    }
++    catch (const cpo::uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("sw", "mail merge: cannot read the recipient list");
++        aRet.clear();
++    }
++    xShell->DoClose();
++    return aRet;
++}
++
++MergeTable lcl_ReadTable(const OUString& rURL)
++{
++    const OUString aExtension = INetURLObject(rURL).getExtension().toAsciiLowerCase();
++    const bool bText = aExtension == "csv" || aExtension == "txt" || aExtension == "tsv";
++    return MakeMergeTable(bText ? lcl_ReadTextFile(rURL) : lcl_ReadSpreadsheet(rURL));
++}
++
++void lcl_ForEachMergeField(SwDoc& rDoc, const std::function<void(SwDBFieldType&)>& rCall)
++{
++    for (const auto& pType : *rDoc.getIDocumentFieldsAccess().GetFieldTypes())
++    {
++        if (pType->Which() == SwFieldIds::Database)
++            rCall(static_cast<SwDBFieldType&>(*pType));
++    }
++}
++
++/// 필드가 화면에 보이는 모양만 다시 그린다. 문서는 고친 것이 되지 않고 실행 취소에도 안 쌓인다.
++void lcl_RedrawMergeFields(SwWrtShell& rShell)
++{
++    SwDoc& rDoc = *rShell.GetDoc();
++    const bool bModified = rDoc.getIDocumentState().IsModified();
++    rShell.StartAllAction();
++    lcl_ForEachMergeField(rDoc, [](SwDBFieldType& rType) {
++        std::vector<SwFormatField*> aFormats;
++        rType.GatherFields(aFormats);
++        for (SwFormatField* pFormat : aFormats)
++            pFormat->GetTextField()->ExpandTextField(true);
++    });
++    rShell.EndAllAction();
++    if (!bModified && rDoc.getIDocumentState().IsModified())
++        rDoc.getIDocumentState().ResetModified();
++}
++
++class FileMailMergeDlg final : public weld::GenericDialogController, public SfxListener
++{
++    SwView* m_pView; ///< 문서 창이 먼저 닫히면 비운다
++    rtl::Reference<SwDoc> m_xDoc;
++    MergeTable m_aTable;
++    std::unique_ptr<sfx2::FileDialogHelper> m_xFileDialog;
++
++    std::unique_ptr<weld::Label> m_xSource;
++    std::unique_ptr<weld::Button> m_xBrowse;
++    std::unique_ptr<weld::ComboBox> m_xFields;
++    std::unique_ptr<weld::Button> m_xInsert;
++    std::unique_ptr<weld::CheckButton> m_xHighlight;
++    std::unique_ptr<weld::CheckButton> m_xPreview;
++    std::unique_ptr<weld::Button> m_xFirst;
++    std::unique_ptr<weld::Button> m_xPrevious;
++    std::unique_ptr<weld::SpinButton> m_xRecord;
++    std::unique_ptr<weld::Button> m_xNext;
++    std::unique_ptr<weld::Button> m_xLast;
++
++    DECL_LINK(BrowseHdl, weld::Button&, void);
++    DECL_LINK(FilePickedHdl, sfx2::FileDialogHelper*, void);
++    DECL_LINK(InsertHdl, weld::Button&, void);
++    DECL_LINK(ToggleHdl, weld::Toggleable&, void);
++    DECL_LINK(MoveHdl, weld::Button&, void);
++    DECL_LINK(RecordHdl, weld::SpinButton&, void);
++
++    virtual void Notify(SfxBroadcaster& rBC, const SfxHint& rHint) override;
++
++    void ShowMessage(const OUString& rText);
++    void LoadTable(const OUString& rURL);
++    void UpdateControls();
++    void ApplyToDocument();
++    void ClearDocument();
++
++public:
++    explicit FileMailMergeDlg(SwView& rView);
++    virtual ~FileMailMergeDlg() override;
++
++    void Browse();
++};
++
++FileMailMergeDlg::FileMailMergeDlg(SwView& rView)
++    : GenericDialogController(rView.GetFrameWeld(), u"modules/swriter/ui/mailmergefile.ui"_ustr,
++                              u"MailMergeFileDialog"_ustr)
++    , m_pView(&rView)
++    , m_xDoc(rView.GetWrtShell().GetDoc())
++    , m_xSource(m_xBuilder->weld_label(u"source"_ustr))
++    , m_xBrowse(m_xBuilder->weld_button(u"browse"_ustr))
++    , m_xFields(m_xBuilder->weld_combo_box(u"fields"_ustr))
++    , m_xInsert(m_xBuilder->weld_button(u"insert"_ustr))
++    , m_xHighlight(m_xBuilder->weld_check_button(u"highlight"_ustr))
++    , m_xPreview(m_xBuilder->weld_check_button(u"preview"_ustr))
++    , m_xFirst(m_xBuilder->weld_button(u"first"_ustr))
++    , m_xPrevious(m_xBuilder->weld_button(u"previous"_ustr))
++    , m_xRecord(m_xBuilder->weld_spin_button(u"record"_ustr))
++    , m_xNext(m_xBuilder->weld_button(u"next"_ustr))
++    , m_xLast(m_xBuilder->weld_button(u"last"_ustr))
++{
++    StartListening(rView);
++    m_xBrowse->connect_clicked(LINK(this, FileMailMergeDlg, BrowseHdl));
++    m_xInsert->connect_clicked(LINK(this, FileMailMergeDlg, InsertHdl));
++    m_xHighlight->connect_toggled(LINK(this, FileMailMergeDlg, ToggleHdl));
++    m_xPreview->connect_toggled(LINK(this, FileMailMergeDlg, ToggleHdl));
++    for (weld::Button* pButton : { m_xFirst.get(), m_xPrevious.get(), m_xNext.get(), m_xLast.get() })
++        pButton->connect_clicked(LINK(this, FileMailMergeDlg, MoveHdl));
++    m_xRecord->connect_value_changed(LINK(this, FileMailMergeDlg, RecordHdl));
++    UpdateControls();
++}
++
++FileMailMergeDlg::~FileMailMergeDlg() { ClearDocument(); }
++
++void FileMailMergeDlg::Notify(SfxBroadcaster&, const SfxHint& rHint)
++{
++    if (rHint.GetId() != SfxHintId::Dying || !m_pView)
++        return;
++    // 문서 창이 닫히는 중이라 다시 그리지는 않는다
++    m_pView = nullptr;
++    ClearDocument();
++    m_xDoc.clear();
++}
++
++void FileMailMergeDlg::ClearDocument()
++{
++    if (!m_xDoc)
++        return;
++    lcl_ForEachMergeField(*m_xDoc, [](SwDBFieldType& rType) {
++        rType.SetPreview(std::nullopt);
++        rType.SetHighlight(false);
++    });
++    if (m_pView)
++        lcl_RedrawMergeFields(m_pView->GetWrtShell());
++}
++
++void FileMailMergeDlg::ShowMessage(const OUString& rText)
++{
++    std::shared_ptr<weld::MessageDialog> xBox(Application::CreateMessageDialog(
++        m_xDialog.get(), VclMessageType::Warning, VclButtonsType::Ok, rText));
++    xBox->runAsync(xBox, [](sal_Int32) {});
++}
++
++void FileMailMergeDlg::UpdateControls()
++{
++    const bool bTable = !m_aTable.aRows.empty();
++    m_xFields->set_sensitive(bTable);
++    m_xInsert->set_sensitive(bTable);
++    m_xHighlight->set_sensitive(bTable);
++    m_xPreview->set_sensitive(bTable);
++    const bool bPreview = bTable && m_xPreview->get_active();
++    const sal_Int64 nRecord = m_xRecord->get_value();
++    const sal_Int64 nCount = m_aTable.aRows.size();
++    m_xRecord->set_sensitive(bPreview);
++    m_xFirst->set_sensitive(bPreview && nRecord > 1);
++    m_xPrevious->set_sensitive(bPreview && nRecord > 1);
++    m_xNext->set_sensitive(bPreview && nRecord < nCount);
++    m_xLast->set_sensitive(bPreview && nRecord < nCount);
++}
++
++void FileMailMergeDlg::ApplyToDocument()
++{
++    UpdateControls();
++    if (!m_pView || m_aTable.aRows.empty())
++        return;
++    const bool bHighlight = m_xHighlight->get_active();
++    const std::vector<OUString>* pRow = nullptr;
++    if (m_xPreview->get_active())
++        pRow = &m_aTable.aRows[std::clamp<sal_Int64>(m_xRecord->get_value(), 1,
++                                                    m_aTable.aRows.size())
++                              - 1];
++    lcl_ForEachMergeField(*m_xDoc, [&](SwDBFieldType& rType) {
++        rType.SetHighlight(bHighlight);
++        std::optional<OUString> oPreview;
++        for (size_t n = 0; pRow && n < m_aTable.aFields.size(); ++n)
++        {
++            // 필드 하나는 화면에서 한 줄로 이어 그리므로 줄바꿈은 병합한 결과에만 나온다
++            if (m_aTable.aFields[n].equalsIgnoreAsciiCase(rType.GetColumnName()))
++            {
++                oPreview = (*pRow)[n].replace('\n', ' ');
++                break;
++            }
++        }
++        rType.SetPreview(oPreview);
++    });
++    lcl_RedrawMergeFields(m_pView->GetWrtShell());
++}
++
++void FileMailMergeDlg::LoadTable(const OUString& rURL)
++{
++    MergeTable aTable;
++    {
++        SwWait aWait(*m_pView->GetDocShell(), true);
++        aTable = lcl_ReadTable(rURL);
++    }
++    if (aTable.aRows.empty())
++    {
++        ShowMessage(u"받는 사람 목록을 읽지 못했습니다. 첫 줄에 필드 이름이 있고 그 아래에 "
++                    "받는 사람이 있는 Excel 또는 CSV 파일을 고르세요. 암호가 걸린 파일은 읽을 수 "
++                    "없습니다."_ustr);
++        return;
++    }
++    m_aTable = std::move(aTable);
++
++    const INetURLObject aURL(rURL);
++    m_xSource->set_label(aURL.getName(INetURLObject::LAST_SEGMENT, true,
++                                      INetURLObject::DecodeMechanism::WithCharset)
++                         + " (" + OUString::number(m_aTable.aRows.size()) + u"명)");
++    m_xFields->clear();
++    for (const OUString& rField : m_aTable.aFields)
++        m_xFields->append_text(rField);
++    m_xFields->set_active(0);
++    m_xRecord->set_range(1, m_aTable.aRows.size());
++    m_xRecord->set_value(1);
++    ApplyToDocument();
++}
++
++IMPL_LINK_NOARG(FileMailMergeDlg, BrowseHdl, weld::Button&, void) { Browse(); }
++
++void FileMailMergeDlg::Browse()
++{
++    if (!m_pView)
++        return;
++    m_xFileDialog = std::make_unique<sfx2::FileDialogHelper>(
++        ui::dialogs::TemplateDescription::FILEOPEN_SIMPLE, FileDialogFlags::Insert, u"scalc"_ustr,
++        SfxFilterFlags::NONE, SfxFilterFlags::NONE, m_xDialog.get());
++    m_xFileDialog->SetContext(sfx2::FileDialogHelper::InsertDoc);
++    m_xFileDialog->StartExecuteModal(LINK(this, FileMailMergeDlg, FilePickedHdl));
++}
++
++IMPL_LINK(FileMailMergeDlg, FilePickedHdl, sfx2::FileDialogHelper*, pDialog, void)
++{
++    if (!m_pView)
++        return;
++    if (pDialog->GetError() != ERRCODE_NONE)
++    {
++        // 처음부터 고르지 않았으면 빈 창을 남기지 않는다
++        if (m_aTable.aRows.empty())
++            m_xDialog->response(RET_CANCEL);
++        return;
++    }
++    const cpo::uno::Sequence<OUString> aFiles = pDialog->GetSelectedFiles();
++    if (aFiles.hasElements())
++        LoadTable(aFiles[0]);
++}
++
++IMPL_LINK_NOARG(FileMailMergeDlg, InsertHdl, weld::Button&, void)
++{
++    if (!m_pView || m_xFields->get_active() == -1)
++        return;
++    SwWrtShell& rShell = m_pView->GetWrtShell();
++    if (rShell.HasReadonlySel())
++        return;
++    const OUString aName = m_xFields->get_active_text();
++    auto pType = static_cast<SwDBFieldType*>(
++        rShell.InsertFieldType(SwDBFieldType(rShell.GetDoc(), aName, SwDBData())));
++    SwDBField aField(pType);
++    aField.SetExpansion(u"«"_ustr + aName + u"»"_ustr);
++    aField.SetInitialized();
++    rShell.InsertField2(aField);
++    ApplyToDocument();
++}
++
++IMPL_LINK_NOARG(FileMailMergeDlg, ToggleHdl, weld::Toggleable&, void) { ApplyToDocument(); }
++
++IMPL_LINK_NOARG(FileMailMergeDlg, RecordHdl, weld::SpinButton&, void) { ApplyToDocument(); }
++
++IMPL_LINK(FileMailMergeDlg, MoveHdl, weld::Button&, rButton, void)
++{
++    const sal_Int64 nLast = m_aTable.aRows.size();
++    sal_Int64 nRecord = m_xRecord->get_value();
++    if (&rButton == m_xFirst.get())
++        nRecord = 1;
++    else if (&rButton == m_xLast.get())
++        nRecord = nLast;
++    else
++        nRecord += &rButton == m_xNext.get() ? 1 : -1;
++    m_xRecord->set_value(std::clamp<sal_Int64>(nRecord, 1, nLast));
++    ApplyToDocument();
++}
++
++}
++
++void StartFileMailMerge(SwView& rView)
++{
++    // 창이 이미 떠 있으면 파일만 다시 고른다
++    static std::map<const SwView*, std::weak_ptr<FileMailMergeDlg>> aOpen;
++    std::erase_if(aOpen, [](const auto& rEntry) { return rEntry.second.expired(); });
++    std::shared_ptr<FileMailMergeDlg> xDialog = aOpen[&rView].lock();
++    if (!xDialog)
++    {
++        xDialog = std::make_shared<FileMailMergeDlg>(rView);
++        aOpen[&rView] = xDialog;
++        weld::DialogController::runAsync(xDialog, [](sal_Int32) {});
++    }
++    xDialog->Browse();
++}
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sw/source/uibase/inc/filemailmerge.hxx b/engine/sw/source/uibase/inc/filemailmerge.hxx
+new file mode 100644
+--- /dev/null
++++ b/engine/sw/source/uibase/inc/filemailmerge.hxx
+@@ -0,0 +1,35 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#pragma once
++
++#include <rtl/ustring.hxx>
++
++#include <vector>
++
++class SwView;
++
++namespace sw
++{
++/// 받는 사람 목록. 줄마다 칸 수는 aFields와 같다.
++struct MergeTable
++{
++    std::vector<OUString> aFields;
++    std::vector<std::vector<OUString>> aRows;
++};
++
++/// 첫 줄을 필드 이름으로, 나머지를 레코드로 정리한다. 빈 열과 빈 줄은 버린다.
++MergeTable MakeMergeTable(const std::vector<std::vector<OUString>>& rCells);
++
++/// 쉼표(또는 세미콜론, 탭)로 나눈 글을 칸으로 나눈다.
++std::vector<std::vector<OUString>> ParseSeparatedText(const OUString& rText);
++
++/// 표 파일을 고르게 하고 메일 머지 창을 연다.
++void StartFileMailMerge(SwView& rView);
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sw/UIConfig_swriter.mk b/engine/sw/UIConfig_swriter.mk
+--- a/engine/sw/UIConfig_swriter.mk
++++ b/engine/sw/UIConfig_swriter.mk
+@@ -203,6 +203,7 @@
+ 	sw/uiconfig/swriter/ui/linenumbering \
+ 	sw/uiconfig/swriter/ui/mailconfigpage \
+ 	sw/uiconfig/swriter/ui/mailmergedialog \
++	sw/uiconfig/swriter/ui/mailmergefile \
+ 	sw/uiconfig/swriter/ui/mergeconnectdialog \
+ 	sw/uiconfig/swriter/ui/mergetabledialog \
+ 	sw/uiconfig/swriter/ui/newuserindexdialog \
+diff --git a/engine/sw/uiconfig/swriter/ui/mailmergefile.ui b/engine/sw/uiconfig/swriter/ui/mailmergefile.ui
+new file mode 100644
+--- /dev/null
++++ b/engine/sw/uiconfig/swriter/ui/mailmergefile.ui
+@@ -0,0 +1,282 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<interface domain="sw">
++  <requires lib="gtk+" version="3.24"/>
++  <object class="GtkAdjustment" id="adjustment1">
++    <property name="lower">1</property>
++    <property name="upper">1</property>
++    <property name="value">1</property>
++    <property name="step-increment">1</property>
++    <property name="page-increment">10</property>
++  </object>
++  <object class="GtkDialog" id="MailMergeFileDialog">
++    <property name="can-focus">False</property>
++    <property name="border-width">6</property>
++    <property name="title">메일 머지</property>
++    <property name="default-width">0</property>
++    <property name="default-height">0</property>
++    <property name="destroy-with-parent">True</property>
++    <property name="type-hint">dialog</property>
++    <child internal-child="vbox">
++      <object class="GtkBox" id="dialog-vbox1">
++        <property name="can-focus">False</property>
++        <property name="orientation">vertical</property>
++        <property name="spacing">12</property>
++        <child internal-child="action_area">
++          <object class="GtkButtonBox" id="dialog-action_area1">
++            <property name="can-focus">False</property>
++            <property name="layout-style">end</property>
++            <child>
++              <object class="GtkButton" id="close">
++                <property name="label">닫기</property>
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="receives-default">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">0</property>
++              </packing>
++            </child>
++          </object>
++          <packing>
++            <property name="expand">False</property>
++            <property name="fill">True</property>
++            <property name="pack-type">end</property>
++            <property name="position">0</property>
++          </packing>
++        </child>
++        <child>
++          <object class="GtkBox" id="content">
++            <property name="visible">True</property>
++            <property name="can-focus">False</property>
++            <property name="orientation">vertical</property>
++            <property name="spacing">6</property>
++            <child>
++              <object class="GtkBox" id="sourcebox">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="spacing">6</property>
++                <child>
++                  <object class="GtkLabel" id="source">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">받는 사람 목록이 없습니다</property>
++                    <property name="xalign">0</property>
++                  </object>
++                  <packing>
++                    <property name="expand">True</property>
++                    <property name="fill">True</property>
++                    <property name="position">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkButton" id="browse">
++                    <property name="label">파일 선택...</property>
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="receives-default">True</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">1</property>
++                  </packing>
++                </child>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">0</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkBox" id="fieldbox">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="spacing">6</property>
++                <child>
++                  <object class="GtkComboBoxText" id="fields">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="hexpand">True</property>
++                    <child internal-child="accessible">
++                      <object class="AtkObject" id="fields-atkobject">
++                        <property name="AtkObject::accessible-name">병합 필드</property>
++                      </object>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">True</property>
++                    <property name="fill">True</property>
++                    <property name="position">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkButton" id="insert">
++                    <property name="label">병합 필드 삽입</property>
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="receives-default">True</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">1</property>
++                  </packing>
++                </child>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">1</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkCheckButton" id="highlight">
++                <property name="label">병합 필드 강조 표시</property>
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="receives-default">False</property>
++                <property name="draw-indicator">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">2</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkCheckButton" id="preview">
++                <property name="label">결과 미리보기</property>
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="receives-default">False</property>
++                <property name="draw-indicator">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">3</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkBox" id="recordbox">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="spacing">6</property>
++                <child>
++                  <object class="GtkButton" id="first">
++                    <property name="label">«</property>
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="receives-default">True</property>
++                    <property name="tooltip-text">처음 레코드로</property>
++                    <child internal-child="accessible">
++                      <object class="AtkObject" id="first-atkobject">
++                        <property name="AtkObject::accessible-name">처음 레코드로</property>
++                      </object>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkButton" id="previous">
++                    <property name="label">‹</property>
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="receives-default">True</property>
++                    <property name="tooltip-text">이전 레코드로</property>
++                    <child internal-child="accessible">
++                      <object class="AtkObject" id="previous-atkobject">
++                        <property name="AtkObject::accessible-name">이전 레코드로</property>
++                      </object>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">1</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkSpinButton" id="record">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="activates-default">False</property>
++                    <property name="adjustment">adjustment1</property>
++                    <child internal-child="accessible">
++                      <object class="AtkObject" id="record-atkobject">
++                        <property name="AtkObject::accessible-name">미리 볼 레코드</property>
++                      </object>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkButton" id="next">
++                    <property name="label">›</property>
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="receives-default">True</property>
++                    <property name="tooltip-text">다음 레코드로</property>
++                    <child internal-child="accessible">
++                      <object class="AtkObject" id="next-atkobject">
++                        <property name="AtkObject::accessible-name">다음 레코드로</property>
++                      </object>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">3</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkButton" id="last">
++                    <property name="label">»</property>
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="receives-default">True</property>
++                    <property name="tooltip-text">마지막 레코드로</property>
++                    <child internal-child="accessible">
++                      <object class="AtkObject" id="last-atkobject">
++                        <property name="AtkObject::accessible-name">마지막 레코드로</property>
++                      </object>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">4</property>
++                  </packing>
++                </child>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">4</property>
++              </packing>
++            </child>
++          </object>
++          <packing>
++            <property name="expand">False</property>
++            <property name="fill">True</property>
++            <property name="position">1</property>
++          </packing>
++        </child>
++      </object>
++    </child>
++    <action-widgets>
++      <action-widget response="-7">close</action-widget>
++    </action-widgets>
++  </object>
++</interface>
+diff --git a/engine/vcl/jsdialog/enabled.cxx b/engine/vcl/jsdialog/enabled.cxx
+--- a/engine/vcl/jsdialog/enabled.cxx
++++ b/engine/vcl/jsdialog/enabled.cxx
+@@ -317,6 +317,7 @@
+         { u"modules/swriter/ui/inserttable.ui" },
+         { u"modules/swriter/ui/insertsectiondialog.ui" },
+         { u"modules/swriter/ui/linenumbering.ui" },
++        { u"modules/swriter/ui/mailmergefile.ui" },
+         { u"modules/swriter/ui/newuserindexdialog.ui" },
+         { u"modules/swriter/ui/numberingnamedialog.ui" },
+         { u"modules/swriter/ui/numparapage.ui" },
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+index 617601a..8d6f6c7 100644
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -94,6 +94,9 @@ html:root { --color-primary: #1f6f78; --color-primary-rgb: 31, 111, 120; --color
+ /* 창의 목록에서 고른 줄은 기존처럼 회색에 흰 글씨 */
+ .ui-treeview-entry.selected { background-color: #7d858c; border-color: #7d858c; }
+ :where(.ui-treeview:not(.disabled)) .ui-treeview-entry.selected:not(:hover) { color: #fff; }
++/* 폰: 메일 머지 창이 문서를 다 가리면 미리보기를 볼 수 없으므로 화면 아래에 낮게 붙인다 */
++html.hanjari-phone .jsdialog-window:has(#MailMergeFileDialog) { position: fixed; inset: auto 0 0 0; margin: 0 !important; }
++html.hanjari-phone .jsdialog-window:has(#MailMergeFileDialog) .jsdialog-container { box-sizing: border-box; width: 100%; min-width: 0; max-height: 45vh; overflow-y: auto; }
+ /* 세로 눈금자의 길이를 화면 너비로만 잡아, 세로로 든 폰에서는 중간에서 끊긴다 */
+ .cool-ruler.vruler { width: max(100vw, 100vh); }
+ /* 엑셀: 그리기 안내 띠가 위에 있으면 열 머리와 1·2행을 가리고, 더 밀어 내릴 수 없어 거기에는 그리지 못한다 */
+diff --git a/browser/images/LICENSE-hanjari-icons.md b/browser/images/LICENSE-hanjari-icons.md
+index df36afa..c2a1759 100644
+--- a/browser/images/LICENSE-hanjari-icons.md
++++ b/browser/images/LICENSE-hanjari-icons.md
+@@ -1,6 +1,6 @@
+ # 글머리가 바꿔 넣은 아이콘의 출처와 라이선스
+ 
+-아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 197종 394개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
++아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 198종 396개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
+ 
+ - 저작권: (c) Copyright Ascensio System SIA
+ - 라이선스: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), http://creativecommons.org/licenses/by-sa/4.0/legalcode
+@@ -167,6 +167,7 @@
+ | hanjari-logic.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-logic |
+ | hanjari-lookup.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-lookup |
+ | hanjari-ltr.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-ltr |
++| hanjari-mailmerge.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-mailmerge |
+ | hanjari-merge-and-center.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-merge-and-center |
+ | hanjari-merge-shapes.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-merge-shapes |
+ | hanjari-multilevels.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-multilevels |
+diff --git a/browser/images/dark/hanjari-mailmerge.svg b/browser/images/dark/hanjari-mailmerge.svg
+new file mode 100644
+index 0000000..c1b453c
+--- /dev/null
++++ b/browser/images/dark/hanjari-mailmerge.svg
+@@ -0,0 +1,2 @@
++<!-- (c) Ascensio System SIA, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/legalcode). Changed for Hanjari: see images/LICENSE-hanjari-icons.md. Source symbol: btn-mailmerge -->
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#eaeaea" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m7.5 8.5-1.704 1.707a1 1 0 0 0-.292.707v6.582a1 1 0 0 0 1 1h10.992a1 1 0 0 0 1-1v-6.582a1 1 0 0 0-.292-.707L16.5 8.5m-9 0v-2a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v2m-9 0v3.351m9-3.351v3.357m0 0-4.45 2.533a.1.1 0 0 1-.1 0L7.5 11.85m9 .006 1.764-1.004m-12.65-.077L7.5 11.85m2-3.351h5m-5 2h3" stroke="#eaeaea"/></svg>
+diff --git a/browser/images/hanjari-mailmerge.svg b/browser/images/hanjari-mailmerge.svg
+new file mode 100644
+index 0000000..0905693
+--- /dev/null
++++ b/browser/images/hanjari-mailmerge.svg
+@@ -0,0 +1,2 @@
++<!-- (c) Ascensio System SIA, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/legalcode). Changed for Hanjari: see images/LICENSE-hanjari-icons.md. Source symbol: btn-mailmerge -->
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#383838" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m7.5 8.5-1.704 1.707a1 1 0 0 0-.292.707v6.582a1 1 0 0 0 1 1h10.992a1 1 0 0 0 1-1v-6.582a1 1 0 0 0-.292-.707L16.5 8.5m-9 0v-2a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v2m-9 0v3.351m9-3.351v3.357m0 0-4.45 2.533a.1.1 0 0 1-.1 0L7.5 11.85m9 .006 1.764-1.004m-12.65-.077L7.5 11.85m2-3.351h5m-5 2h3" stroke="#383838"/></svg>
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index b75ef57..d9613f5 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -684,6 +684,11 @@
+ 						item('combine', '결합', '.uno:MergeDocuments', 'combine'),
+ 					],
+ 				},
++				{
++					big: [
++						item('mailmerge', '메일 머지', '.uno:MailMergeWizard', 'mailmerge'),
++					],
++				},
+ 			],
+ 			View: [
+ 				{ big: ['view-navigator=제목@big-menu-navigation'] },

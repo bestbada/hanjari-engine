@@ -1,0 +1,1995 @@
+diff --git a/engine/include/oox/export/shapes.hxx b/engine/include/oox/export/shapes.hxx
+index c7af57d..c306830 100644
+--- a/engine/include/oox/export/shapes.hxx
++++ b/engine/include/oox/export/shapes.hxx
+@@ -175,7 +175,9 @@ public:
+      * @param xShape    The shape to export as DrawingML.
+      * @return   <tt>*this</tt>
+      */
+-    ShapeExport&       WriteShape( const cpo::uno::Reference< css::drawing::XShape >& xShape );
++    // 글머리: 시트가 묶음 안의 슬라이서도 따로 쓸 수 있게 가상으로 둔다
++    virtual ShapeExport&
++                        WriteShape( const cpo::uno::Reference< css::drawing::XShape >& xShape );
+     /** @param bText false writes the body properties and an empty paragraph, for a shape whose
+         text belongs to the application rather than to the file - a placeholder's prompt.
+         @param aStatedText words the document stated for this area, which take the place of that
+diff --git a/engine/sc/inc/dpcache.hxx b/engine/sc/inc/dpcache.hxx
+index 8c3947e..8663b42 100644
+--- a/engine/sc/inc/dpcache.hxx
++++ b/engine/sc/inc/dpcache.hxx
+@@ -184,6 +184,8 @@ public:
+     void ResetGroupItems(tools::Long nDim, const ScDPNumGroupInfo& rNumInfo, sal_Int32 nGroupType);
+     SCROW SetGroupItem(tools::Long nDim, const ScDPItemData& rData);
+     SC_DLLPUBLIC void GetGroupDimMemberIds(tools::Long nDim, std::vector<SCROW>& rIds) const;
++    /** 글머리: 묶은 필드의 항목 이름을 엑셀이 groupItems에 적는 차례로 돌려준다 */
++    SC_DLLPUBLIC std::vector<OUString> GetGroupItemNames(tools::Long nDim) const;
+     void ClearGroupFields();
+     void ClearAllFields();
+     SC_DLLPUBLIC const ScDPNumGroupInfo* GetNumGroupInfo(tools::Long nDim) const;
+diff --git a/engine/sc/inc/dpobject.hxx b/engine/sc/inc/dpobject.hxx
+index 7e9e31d..ab3eb28 100644
+--- a/engine/sc/inc/dpobject.hxx
++++ b/engine/sc/inc/dpobject.hxx
+@@ -238,6 +238,8 @@ public:
+ 
+     static OUString GetFormattedString(const ScDPTableData* pTableData, tools::Long nDimension, const double fValue);
+     SC_DLLPUBLIC OUString GetFormattedString( std::u16string_view rDimName, const double fValue );
++    /** 글머리: 원본 필드나 묶은 필드의 캐시 번호, 없으면 -1 */
++    SC_DLLPUBLIC tools::Long GetCacheFieldIndex( std::u16string_view rDimName );
+ 
+     double GetPivotData(
+         const OUString& rDataFieldName,
+diff --git a/engine/sc/qa/unit/data/xlsx/pivot-slicer-more.xlsx b/engine/sc/qa/unit/data/xlsx/pivot-slicer-more.xlsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..1a5d3c8e86f7c06d152655463b09dc87f0f319a5
+GIT binary patch
+literal 8569
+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
+Z+sjMCfEsKN5a^)aLy%{1BK-O7e*m<%UJd{N
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sc/qa/unit/subsequent_export_test2.cxx b/engine/sc/qa/unit/subsequent_export_test2.cxx
+index 783ae5e..cd2eddb 100644
+--- a/engine/sc/qa/unit/subsequent_export_test2.cxx
++++ b/engine/sc/qa/unit/subsequent_export_test2.cxx
+@@ -2590,6 +2590,78 @@ CPPUNIT_TEST_FIXTURE(ScExportTest2, testPivotSlicerXLSX)
+     }
+ }
+ 
++// 글머리: 묶음 안의 슬라이서, 사용자 정의 스타일, 숫자 묶음 필드의 슬라이서도 남아야 한다
++CPPUNIT_TEST_FIXTURE(ScExportTest2, testPivotSlicerMoreXLSX)
++{
++    // City는 Portland와 Seattle만, Age(1~20을 5씩)는 11-15만 뺀다. 남는 것은 Seattle(10)이다
++    createScDoc("xlsx/pivot-slicer-more.xlsx");
++    const auto check = [this]() {
++        ScDPObject& rPivot = (*getScDoc()->GetDPCollection())[0];
++        const ScAddress aPos
++            = rPivot.GetOutputRangeByType(sheet::DataPilotOutputRangeType::RESULT).aStart;
++        CPPUNIT_ASSERT_EQUAL(10.0, getScDoc()->GetValue(aPos));
++    };
++    for (int i = 0; i < 2; ++i)
++    {
++        check();
++        saveAndReload(TestFilter::XLSX);
++
++        xmlDocUniquePtr pWorkbook = parseExport(u"xl/workbook.xml"_ustr);
++        assertXPath(pWorkbook, "//x14:slicerCaches/x14:slicerCache", 3);
++        xmlDocUniquePtr pDrawing = parseExport(u"xl/drawings/drawing1.xml"_ustr);
++        assertXPath(pDrawing, "//xdr:grpSp//mc:Choice[@Requires='a14']/xdr:graphicFrame", 2);
++        assertXPath(pDrawing, "//xdr:grpSp//mc:Fallback/xdr:sp", 2);
++        assertXPath(pDrawing, "//xdr:grpSp//xdr:graphicFrame/xdr:xfrm/a:ext[@cx='0']", 0);
++        assertXPath(pDrawing, "//mc:Choice[@Requires='a14']/xdr:graphicFrame", 3);
++        xmlDocUniquePtr pStyles = parseExport(u"xl/styles.xml"_ustr);
++        assertXPath(pStyles, "//x14:slicerStyle", 1);
++        assertXPath(pStyles, "//x14:slicerStyleElement", "type", u"selectedItemWithData");
++        assertXPath(pStyles, "//x14:dxfs/x:dxf/x:fill/x:patternFill/x:bgColor", "rgb",
++                    u"FF00FF00");
++        assertXPath(pStyles, "//x:tableStyle[@table='0']/x:tableStyleElement", 2);
++        xmlDocUniquePtr pPivotCache = parseExport(u"xl/pivotCache/pivotCacheDefinition1.xml"_ustr);
++        assertXPath(pPivotCache, "//x:fieldGroup/x:rangePr", "groupInterval", u"5");
++        assertXPath(pPivotCache, "//x:fieldGroup/x:groupItems/x:s", 6);
++        xmlDocUniquePtr pPivot = parseExport(u"xl/pivotTables/pivotTable1.xml"_ustr);
++        assertXPath(pPivot, "//x:pivotField[4]/x:items/x:item[@h='1']", "x", u"3");
++    }
++
++    // 슬라이서를 다 지워도 다시 열었을 때 숫자가 같아야 한다
++    getScDoc()->GetDrawLayer()->GetPage(0)->ClearSdrObjList();
++    saveAndReload(TestFilter::XLSX);
++    check();
++    saveAndReload(TestFilter::XLSX);
++    check();
++    xmlDocUniquePtr pWorkbook = parseExport(u"xl/workbook.xml"_ustr);
++    assertXPath(pWorkbook, "//x14:slicerCaches", 0);
++}
++
++// 글머리: 머리글을 끈 표의 슬라이서는 엑셀이 모르게 남겼다가 머리글을 켜면 되돌린다
++CPPUNIT_TEST_FIXTURE(ScExportTest2, testHeaderlessTableSlicerXLSX)
++{
++    createScDoc("xlsx/table-slicer.xlsx");
++    const auto getTable
++        = [this]() { return getScDoc()->GetDBCollection()->getNamedDBs().begin()->get(); };
++    getTable()->SetHeader(false);
++    for (int i = 0; i < 2; ++i)
++    {
++        saveAndReload(TestFilter::XLSX);
++        CPPUNIT_ASSERT_EQUAL(size_t(1), getTable()->GetSlicerCaches().size());
++        xmlDocUniquePtr pWorkbook = parseExport(u"xl/workbook.xml"_ustr);
++        assertXPath(pWorkbook, "//x15:slicerCaches", 0);
++        assertXPath(pWorkbook, "//x:definedName[@name='Slicer_fruit']", 0);
++        xmlDocUniquePtr pDrawing = parseExport(u"xl/drawings/drawing1.xml"_ustr);
++        assertXPath(pDrawing, "//mc:Choice[@Requires='loext']/xdr:graphicFrame", 1);
++        assertXPath(pDrawing, "//mc:Fallback/xdr:sp", 1);
++    }
++    getTable()->SetHeader(true);
++    save(TestFilter::XLSX);
++    xmlDocUniquePtr pWorkbook = parseExport(u"xl/workbook.xml"_ustr);
++    assertXPath(pWorkbook, "//x15:slicerCaches/x14:slicerCache", 1);
++    xmlDocUniquePtr pDrawing = parseExport(u"xl/drawings/drawing1.xml"_ustr);
++    assertXPath(pDrawing, "//mc:Choice[@Requires='sle15']/xdr:graphicFrame", 1);
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/core/data/dpcache.cxx b/engine/sc/source/core/data/dpcache.cxx
+index 8ad68cf..5631d70 100644
+--- a/engine/sc/source/core/data/dpcache.cxx
++++ b/engine/sc/source/core/data/dpcache.cxx
+@@ -1561,6 +1561,23 @@ void ScDPCache::GetGroupDimMemberIds(tools::Long nDim, std::vector<SCROW>& rIds)
+     }
+ }
+ 
++std::vector<OUString> ScDPCache::GetGroupItemNames(tools::Long nDim) const
++{
++    std::vector<OUString> aNames;
++    const GroupItems* pGroup = GetGroupItems(nDim);
++    if (!pGroup)
++        return aNames;
++
++    ScDPItemDataVec aItems(pGroup->maItems);
++    // 글머리: 날짜와 숫자 묶음은 시작 앞, 묶음들, 끝 뒤의 차례다. 직접 묶은 필드는 있는 차례 그대로다
++    if (std::all_of(aItems.begin(), aItems.end(), [](const ScDPItemData& r) {
++            return r.GetType() == ScDPItemData::GroupValue || r.GetType() == ScDPItemData::RangeStart; }))
++        std::sort(aItems.begin(), aItems.end());
++    for (const ScDPItemData& rItem : aItems)
++        aNames.push_back(GetFormattedString(nDim, rItem, false));
++    return aNames;
++}
++
+ namespace {
+ 
+ struct ClearGroupItems
+diff --git a/engine/sc/source/core/data/dpgroup.cxx b/engine/sc/source/core/data/dpgroup.cxx
+index 18a61dc..06d9cd6 100644
+--- a/engine/sc/source/core/data/dpgroup.cxx
++++ b/engine/sc/source/core/data/dpgroup.cxx
+@@ -36,6 +36,7 @@
+ #include <utility>
+ #include <vector>
+ #include <algorithm>
++#include <limits>
+ 
+ using namespace ::com::sun::star;
+ using ::cpo::uno::Any;
+@@ -64,38 +65,16 @@ ScDPGroupNumFilter::ScDPGroupNumFilter( std::vector<ScDPItemData>&& rValues, con
+ 
+ bool ScDPGroupNumFilter::match(const ScDPItemData& rCellData) const
+ {
+-    if (rCellData.GetType() != ScDPItemData::Value)
+-        return false;
+-
+-    for (const auto& rValue : maValues)
++    // 글머리: 화면의 묶음과 같은 셈으로 거른다. 숫자가 아닌 칸은 엑셀처럼 첫 항목("<시작 또는 빈칸")에 든다
++    double fGroup = -std::numeric_limits<double>::infinity();
++    if (rCellData.GetType() == ScDPItemData::Value)
+     {
+-        double fVal = rValue.GetValue();
+-        if (std::isinf(fVal))
+-        {
+-            if (std::signbit(fVal))
+-            {
+-                // Less than the min value.
+-                if (rCellData.GetValue() < maNumInfo.mfStart)
+-                    return true;
+-            }
+-
+-            // Greater than the max value.
+-            if (maNumInfo.mfEnd < rCellData.GetValue())
+-                return true;
+-
+-            continue;
+-        }
+-
+-        double low = fVal;
+-        double high = low + maNumInfo.mfStep;
+-        if (maNumInfo.mbIntegerOnly)
+-            high += 1.0;
+-
+-        if (low <= rCellData.GetValue() && rCellData.GetValue() < high)
+-            return true;
++        fGroup = ScDPUtil::getNumGroupStartValue(rCellData.GetValue(), maNumInfo);
++        if (fGroup > maNumInfo.mfEnd)
++            fGroup = std::numeric_limits<double>::infinity();
+     }
+-
+-    return false;
++    return std::any_of(maValues.begin(), maValues.end(), [fGroup](const ScDPItemData& rValue) {
++        return rtl::math::approxEqual(rValue.GetValue(), fGroup); });
+ }
+ 
+ std::vector<ScDPItemData> ScDPGroupNumFilter::getMatchValues() const
+@@ -136,8 +115,11 @@ bool ScDPGroupDateFilter::match( const ScDPItemData & rCellData ) const
+     using ::rtl::math::approxFloor;
+     using ::rtl::math::approxEqual;
+ 
++    // 글머리: 날짜가 아닌 칸은 엑셀처럼 첫 항목에 든다
+     if ( !rCellData.IsValue() )
+-        return false;
++        return std::any_of(maValues.begin(), maValues.end(), [](const ScDPItemData& rValue) {
++            return rValue.GetType() == ScDPItemData::GroupValue
++                   && rValue.GetGroupValue().mnValue == ScDPItemData::DateFirst; });
+ 
+     for (const ScDPItemData& rValue : maValues)
+     {
+@@ -806,6 +788,10 @@ void ScDPGroupTableData::ModifyFilterCriteria(std::vector<ScDPFilteredCache::Cri
+ 
+                     pGrpItem->FillGroupFilter(*pGrpFilter);
+                 }
++                // 글머리: 어느 묶음에도 들지 않은 항목은 자기 이름으로 거른다
++                for (const ScDPItemData& rValue : aMatchValues)
++                    if (!pGrpDim->GetGroupForName(rValue))
++                        pGrpFilter->addMatchItem(rValue);
+ 
+                 aNewCriteria.push_back(std::move(aCri));
+             }
+diff --git a/engine/sc/source/core/data/dpobject.cxx b/engine/sc/source/core/data/dpobject.cxx
+index 9f82589..49e3fb1 100644
+--- a/engine/sc/source/core/data/dpobject.cxx
++++ b/engine/sc/source/core/data/dpobject.cxx
+@@ -1629,6 +1629,16 @@ OUString ScDPObject::GetFormattedString(std::u16string_view rDimName, const doub
+     return GetFormattedString(pTableData, nDim, fValue);
+ }
+ 
++tools::Long ScDPObject::GetCacheFieldIndex(std::u16string_view rDimName)
++{
++    ScDPTableData* pTableData = GetTableData();
++    const tools::Long nCount = pTableData ? pTableData->GetColumnCount() - pTableData->GetCalculatedColumnCount() : 0;
++    for (tools::Long nDim = 0; nDim < nCount; ++nDim)
++        if (pTableData->getDimensionName(nDim) == rDimName)
++            return nDim;
++    return -1;
++}
++
+ 
+ namespace {
+ 
+diff --git a/engine/sc/source/filter/excel/xedbdata.cxx b/engine/sc/source/filter/excel/xedbdata.cxx
+index ffb401d..992aaa2 100644
+--- a/engine/sc/source/filter/excel/xedbdata.cxx
++++ b/engine/sc/source/filter/excel/xedbdata.cxx
+@@ -17,16 +17,20 @@
+ #include <tablestyle.hxx>
+ #include <xelink.hxx>
+ #include <xename.hxx>
++#include <tablestyle.hxx>
+ #include <xepivotxml.hxx>
+ #include <com/sun/star/beans/PropertyValue.hpp>
++#include <comphelper/xmlencode.hxx>
+ #include <oox/export/utils.hxx>
+ #include <oox/token/namespaces.hxx>
+ #include <sax/fastattribs.hxx>
++#include <svx/svditer.hxx>
+ #include <svx/svdobj.hxx>
+ #include <svx/svdpage.hxx>
+ #include <unotools/charclass.hxx>
+ 
+ #include <algorithm>
++#include <functional>
+ #include <set>
+ 
+ using namespace oox;
+@@ -171,10 +175,11 @@ void XclExpTablesManager::Initialize()
+         }
+         it->second->AppendTable( pDBData, ++nTableId);
+ 
+-        // 글머리: Excel이 받지 않는 표(머리글이나 자료 줄이 없는 표)의 슬라이서는 저장하지 않는다
+-        if (GetBiff() != EXC_BIFF8 || GetOutput() == EXC_OUTPUT_BINARY || !pDBData->HasHeader()
++        // 글머리: 자료 줄이 없는 표는 저장되지 않으므로 슬라이서도 저장하지 않는다
++        const bool bHeader = pDBData->HasHeader();
++        if (GetBiff() != EXC_BIFF8 || GetOutput() == EXC_OUTPUT_BINARY
+             || !GetTabInfo().IsExportTab(nTab)
+-            || aRange.aEnd.Row() - aRange.aStart.Row() + 1 < (pDBData->HasTotals() ? 3 : 2))
++            || aRange.aEnd.Row() - aRange.aStart.Row() + 1 < (bHeader ? 1 : 0) + (pDBData->HasTotals() ? 1 : 0) + 1)
+             continue;
+         const std::vector<OUString>& rColNames = pDBData->GetTableColumnNames();
+         for (const ScSlicerCache& rCache : pDBData->GetSlicerCaches())
+@@ -182,7 +187,8 @@ void XclExpTablesManager::Initialize()
+             const sal_Int32 nCol = rCache.mnCol - aRange.aStart.Col();
+             if (nCol >= 0 && rCache.mnCol <= aRange.aEnd.Col()
+                 && static_cast<size_t>(nCol) < rColNames.size() && !rColNames[nCol].isEmpty())
+-                maSlicerCaches.push_back({ rCache, OUString(), rColNames[nCol], nTab, nTableId, nCol + 1 });
++                maSlicerCaches.push_back({ .maData = rCache, .maName = {}, .maSourceName = rColNames[nCol],
++                    .mnTab = nTab, .mnTableId = nTableId, .mnColumnId = nCol + 1, .mbKept = !bHeader });
+         }
+     }
+ }
+@@ -200,11 +206,16 @@ void XclExpTablesManager::AddPivotSlicerCaches()
+             continue;
+         for (const ScSlicerCache& rSlicer : rPivot.GetSlicerCaches())
+         {
++            // 이름이 빈 것은 슬라이서 없이 거르기만 남은 필드다
++            if (rSlicer.maName.isEmpty())
++                continue;
+             XclExpSlicerCache aNew{ rSlicer, OUString(), rSlicer.maField, aPivot.first, 0, 0 };
+             if (GetTabInfo().IsExportTab( aPivot.first ) && !aPivot.second.isEmpty())
+                 aNew.maItems = GetXmlPivotTableManager().GetSlicerItems( rPivot, rSlicer.maField, aNew.mnPivotCacheId );
+-            if (aNew.maItems.empty())
++            // 피벗이 저장되지 않거나 필드가 없어졌으면 이을 것이 없다
++            if (aNew.mnPivotCacheId <= 0 || rPivot.GetCacheFieldIndex( rSlicer.maField ) < 0)
+                 continue;
++            aNew.mbKept = aNew.maItems.empty();
+             // 글머리: 한 캐시에 이은 피벗들의 거른 상태가 다르면 엑셀이 복구를 물을 수 있어 같은 것끼리 캐시를 나눈다
+             const OUString aUpperName = rCharClass.uppercase( rSlicer.maName );
+             auto it = std::find_if( maSlicerCaches.begin(), maSlicerCaches.end(), [&]( const XclExpSlicerCache& r ) {
+@@ -242,9 +253,11 @@ void XclExpTablesManager::InitializeSlicers()
+     for (SCTAB nTab = 0, nTabCount = GetDoc().GetTableCount(); nTab < nTabCount; ++nTab)
+     {
+         const SdrPage* pPage = GetTabInfo().IsExportTab( nTab ) ? pDrawLayer->GetPage( static_cast<sal_uInt16>(nTab) ) : nullptr;
+-        for (size_t i = 0, nCount = pPage ? pPage->GetObjCount() : 0; i < nCount; ++i)
++        if (!pPage)
++            continue;
++        for (SdrObjListIter aIter( pPage, SdrIterMode::DeepNoGroups ); aIter.IsMore();)
+         {
+-            const SdrObject* pObj = pPage->GetObj( i );
++            const SdrObject* pObj = aIter.Next();
+             XclExpSlicer aSlicer;
+             aSlicer.maProps << lcl_GetSlicerProps( *pObj );
+             const OUString aCache = aSlicer.maProps.getUnpackedValueOrDefault( u"Cache"_ustr, OUString() );
+@@ -278,7 +291,7 @@ void XclExpTablesManager::InitializeSlicers()
+             {
+                 const OUString aTry = nTry ? rCache.maData.maName + OUString::number( ++nSuffix ) : rCache.maData.maName;
+                 if (aTry.getLength() <= 255 && !aCacheNames.contains( rCharClass.uppercase( aTry ) )
+-                    && GetNameManager().InsertSlicerName( aTry ))
++                    && (rCache.mbKept || GetNameManager().InsertSlicerName( aTry )))
+                 {
+                     aCacheNames.insert( rCharClass.uppercase( aTry ) );
+                     rCache.maName = aTry;
+@@ -291,7 +304,22 @@ void XclExpTablesManager::InitializeSlicers()
+             while (!aSlicerNames.insert( rCharClass.uppercase( aSlicer.maName ) ).second)
+                 aSlicer.maName = aName + " " + OUString::number( ++nSuffix );
+             aSlicer.mnCache = nCache;
+-            maSlicers.emplace( std::pair( nTab, pObj->GetOrdNum() ), std::move( aSlicer ) );
++            aSlicer.mnTab = nTab;
++            aSlicer.mpObj = pObj;
++
++            cpo::uno::Sequence<css::beans::PropertyValue> aElements
++                = aSlicer.maProps.getUnpackedValueOrDefault( u"StyleElements"_ustr, cpo::uno::Sequence<css::beans::PropertyValue>() );
++            if (aElements.hasElements())
++            {
++                const OUString aStyle = aSlicer.maProps.getUnpackedValueOrDefault( u"Style"_ustr, OUString() );
++                const ScTableStyles* pTableStyles = GetDoc().GetTableStyles();
++                // 다른 문서에서 붙여 넣은 것이 이 문서의 표 스타일과 이름이 같으면 기본 모양으로 둔다
++                if (aStyle.isEmpty() || (pTableStyles && pTableStyles->GetTableStyle( aStyle )))
++                    aSlicer.maProps[u"Style"_ustr] <<= OUString();
++                else
++                    maSlicerStyles.try_emplace( rCharClass.uppercase( aStyle ), aStyle, aElements );
++            }
++            maSlicers.push_back( std::move( aSlicer ) );
+         }
+     }
+ }
+@@ -301,40 +329,41 @@ bool XclExpTablesManager::IsSlicer( const SdrObject& rObj )
+     return lcl_GetSlicerProps( rObj ).hasElements();
+ }
+ 
+-OUString XclExpTablesManager::TakeSlicerName( SCTAB nTab, const SdrObject& rObj, bool& rbPivot )
++OUString XclExpTablesManager::TakeSlicerName( const SdrObject& rObj, XclExpSlicerKind& reKind )
+ {
+-    auto it = maSlicers.find( { nTab, rObj.GetOrdNum() } );
++    auto it = std::find_if( maSlicers.begin(), maSlicers.end(), [&rObj]( const XclExpSlicer& r ) { return r.mpObj == &rObj; } );
+     if (it == maSlicers.end())
+         return OUString();
+-    it->second.mbSaved = true;
+-    rbPivot = !maSlicerCaches[it->second.mnCache].maPivots.empty();
+-    return it->second.maName;
++    it->mbSaved = true;
++    reKind = maSlicerCaches[it->mnCache].GetKind();
++    return it->maName;
+ }
+ 
+ bool XclExpTablesManager::HasSlicers( SCTAB nTab ) const
+ {
+-    auto it = maSlicers.lower_bound( { nTab, 0 } );
+-    return it != maSlicers.end() && it->first.first == nTab;
++    return std::any_of( maSlicers.begin(), maSlicers.end(), [nTab]( const XclExpSlicer& r ) { return r.mnTab == nTab; } );
+ }
+ 
+-void XclExpTablesManager::SaveSlicersXml( XclExpXmlStream& rStrm, SCTAB nTab, bool bPivot )
++void XclExpTablesManager::SaveSlicersXml( XclExpXmlStream& rStrm, SCTAB nTab, XclExpSlicerKind eKind )
+ {
++    const bool bKept = eKind == XclExpSlicerKind::Kept;
++    const bool bPivot = eKind == XclExpSlicerKind::Pivot;
+     sax_fastparser::FSHelperPtr pSlicers;
+     OUString aRelId;
+-    for (auto it = maSlicers.lower_bound( { nTab, 0 } ); it != maSlicers.end() && it->first.first == nTab; ++it)
++    for (const XclExpSlicer& rSlicer : maSlicers)
+     {
+-        const XclExpSlicer& rSlicer = it->second;
+-        if (!rSlicer.mbSaved || maSlicerCaches[rSlicer.mnCache].maPivots.empty() == bPivot)
++        if (rSlicer.mnTab != nTab || !rSlicer.mbSaved || maSlicerCaches[rSlicer.mnCache].GetKind() != eKind)
+             continue;
+         if (!pSlicers)
+         {
+-            // 표와 피벗의 슬라이서는 부품이 따로여야 하고 번호가 겹치면 안 된다
+-            const sal_Int32 nPart = nTab + 1 + (bPivot ? GetDoc().GetTableCount() : 0);
++            // 종류마다 부품이 따로여야 하고 번호가 겹치면 안 된다
++            const sal_Int32 nPart = nTab + 1 + GetDoc().GetTableCount() * static_cast<sal_Int32>(eKind);
+             pSlicers = rStrm.CreateOutputStream(
+                 XclXmlUtils::GetStreamName( "xl/slicers/", "slicer", nPart ),
+                 XclXmlUtils::GetStreamName( "../slicers/", "slicer", nPart ),
+-                rStrm.GetCurrentStream()->getOutputStream(), "application/vnd.ms-excel.slicer+xml",
+-                u"http://schemas.microsoft.com/office/2007/relationships/slicer"_ustr, &aRelId );
++                rStrm.GetCurrentStream()->getOutputStream(), bKept ? "application/xml" : "application/vnd.ms-excel.slicer+xml",
++                bKept ? u"http://schemas.libreoffice.org/office/relationships/slicer"_ustr
++                      : u"http://schemas.microsoft.com/office/2007/relationships/slicer"_ustr, &aRelId );
+             pSlicers->startElement( XML_slicers, XML_xmlns, rStrm.getNamespaceURL( OOX_NS( xls14Lst ) ) );
+         }
+         maSlicerCaches[rSlicer.mnCache].mbSaved = true;
+@@ -353,6 +382,9 @@ void XclExpTablesManager::SaveSlicersXml( XclExpXmlStream& rStrm, SCTAB nTab, bo
+     if (!pSlicers)
+         return;
+     pSlicers->endElement( XML_slicers );
++    // 읽을 때는 관계만 보면 되고, 확장 요소가 없어야 엑셀이 슬라이서로 여기지 않는다
++    if (bKept)
++        return;
+ 
+     sax_fastparser::FSHelperPtr& pWorksheet = rStrm.GetCurrentStream();
+     pWorksheet->startElement( XML_ext,
+@@ -394,7 +426,7 @@ static void lcl_SavePivotSlicerCache( const sax_fastparser::FSHelperPtr& pCache,
+ 
+ void XclExpTablesManager::SaveSlicerCachesXml( XclExpXmlStream& rStrm )
+ {
+-    std::vector<OUString> aRelIds[2]; // 표, 피벗
++    std::map<XclExpSlicerKind, std::vector<OUString>> aRelIds;
+     sal_Int32 nPart = 0;
+     for (const XclExpSlicerCache& rCache : maSlicerCaches)
+     {
+@@ -405,9 +437,11 @@ void XclExpTablesManager::SaveSlicerCachesXml( XclExpXmlStream& rStrm )
+         sax_fastparser::FSHelperPtr pCache = rStrm.CreateOutputStream(
+             XclXmlUtils::GetStreamName( "xl/slicerCaches/", "slicerCache", nPart ),
+             XclXmlUtils::GetStreamName( "slicerCaches/", "slicerCache", nPart ),
+-            rStrm.GetCurrentStream()->getOutputStream(), "application/vnd.ms-excel.slicerCache+xml",
+-            u"http://schemas.microsoft.com/office/2007/relationships/slicerCache"_ustr,
+-            &aRelIds[bPivot].emplace_back() );
++            rStrm.GetCurrentStream()->getOutputStream(),
++            rCache.mbKept ? "application/xml" : "application/vnd.ms-excel.slicerCache+xml",
++            rCache.mbKept ? u"http://schemas.libreoffice.org/office/relationships/slicerCache"_ustr
++                          : u"http://schemas.microsoft.com/office/2007/relationships/slicerCache"_ustr,
++            &aRelIds[rCache.GetKind()].emplace_back() );
+         pCache->startElement( XML_slicerCacheDefinition,
+             XML_xmlns, rStrm.getNamespaceURL( OOX_NS( xls14Lst ) ),
+             FSNS( XML_xmlns, XML_x ), rStrm.getNamespaceURL( OOX_NS( xls ) ),
+@@ -444,23 +478,117 @@ void XclExpTablesManager::SaveSlicerCachesXml( XclExpXmlStream& rStrm )
+     }
+ 
+     sax_fastparser::FSHelperPtr& pWorkbook = rStrm.GetCurrentStream();
+-    for (const bool bPivot : { true, false })
++    for (const XclExpSlicerKind eKind : { XclExpSlicerKind::Pivot, XclExpSlicerKind::Table })
+     {
+-        if (aRelIds[bPivot].empty())
++        if (aRelIds[eKind].empty())
+             continue;
++        const bool bPivot = eKind == XclExpSlicerKind::Pivot;
+         const sal_Int32 nList = bPivot ? FSNS( XML_x14, XML_slicerCaches ) : FSNS( XML_x15, XML_slicerCaches );
+         pWorkbook->startElement( XML_ext,
+             FSNS( XML_xmlns, XML_x15 ), rStrm.getNamespaceURL( OOX_NS( x15 ) ),
+             FSNS( XML_xmlns, XML_x14 ), rStrm.getNamespaceURL( OOX_NS( xls14Lst ) ),
+             XML_uri, bPivot ? "{BBE1A952-AA13-448e-AADC-164F8A28A991}" : "{46BE6895-7355-4a93-B00E-2C351335B9C9}" );
+         pWorkbook->startElement( nList );
+-        for (const OUString& rRelId : aRelIds[bPivot])
++        for (const OUString& rRelId : aRelIds[eKind])
+             pWorkbook->singleElement( FSNS( XML_x14, XML_slicerCache ), FSNS( XML_r, XML_id ), rRelId );
+         pWorkbook->endElement( nList );
+         pWorkbook->endElement( XML_ext );
+     }
+ }
+ 
++/// 엑셀은 항목 여덟 가지만 슬라이서 스타일에, 나머지(wholeTable, headerRow)는 이름이 같은 표 스타일에 둔다
++static bool lcl_IsItemStyle( const css::beans::PropertyValue& rElement )
++{
++    return rElement.Name.endsWith( "Data" );
++}
++
++size_t XclExpTablesManager::GetSlicerDxfCount() const
++{
++    size_t nCount = 0;
++    for (const auto& [rKey, rStyle] : maSlicerStyles)
++        nCount += std::count_if( rStyle.second.begin(), rStyle.second.end(), std::not_fn( lcl_IsItemStyle ) );
++    return nCount;
++}
++
++static void lcl_SaveDxf( const sax_fastparser::FSHelperPtr& pStyles, const css::beans::PropertyValue& rElement )
++{
++    OUString aXml;
++    rElement.Value >>= aXml;
++    pStyles->startElement( XML_dxf );
++    pStyles->write( aXml );
++    pStyles->endElement( XML_dxf );
++}
++
++void XclExpTablesManager::SaveSlicerDxfsXml( XclExpXmlStream& rStrm ) const
++{
++    for (const auto& [rKey, rStyle] : maSlicerStyles)
++        for (const css::beans::PropertyValue& rElement : rStyle.second)
++            if (!lcl_IsItemStyle( rElement ))
++                lcl_SaveDxf( rStrm.GetCurrentStream(), rElement );
++}
++
++void XclExpTablesManager::SaveSlicerTableStylesXml( XclExpXmlStream& rStrm, size_t nFirstDxf ) const
++{
++    sax_fastparser::FSHelperPtr& pStyles = rStrm.GetCurrentStream();
++    for (const auto& [rKey, rStyle] : maSlicerStyles)
++    {
++        pStyles->startElement( XML_tableStyle, XML_name, rStyle.first, XML_pivot, "0", XML_table, "0", XML_count,
++            OString::number( std::count_if( rStyle.second.begin(), rStyle.second.end(), std::not_fn( lcl_IsItemStyle ) ) ) );
++        for (const css::beans::PropertyValue& rElement : rStyle.second)
++            if (!lcl_IsItemStyle( rElement ))
++                pStyles->singleElement( XML_tableStyleElement, XML_type, rElement.Name, XML_dxfId, OString::number( nFirstDxf++ ) );
++        pStyles->endElement( XML_tableStyle );
++    }
++}
++
++void XclExpTablesManager::SaveSlicerStylesXml( XclExpXmlStream& rStrm ) const
++{
++    if (maSlicerStyles.empty())
++        return;
++
++    sax_fastparser::FSHelperPtr& pStyles = rStrm.GetCurrentStream();
++    const auto startExt = [&]( const char* pUri ) {
++        pStyles->startElement( XML_ext, FSNS( XML_xmlns, XML_x14 ), rStrm.getNamespaceURL( OOX_NS( xls14Lst ) ), XML_uri, pUri );
++    };
++    pStyles->startElement( XML_extLst );
++    OUStringBuffer aList; // slicerStyle의 이름들은 토큰이 없어 글로 만든다
++    sal_Int32 nDxf = 0;
++    for (const auto& [rKey, rStyle] : maSlicerStyles)
++    {
++        const sal_Int32 nBefore = nDxf;
++        aList.append( "<x14:slicerStyle name=\"" + comphelper::string::encodeForXml( rStyle.first ) + "\">" );
++        for (const css::beans::PropertyValue& rElement : rStyle.second)
++        {
++            if (!lcl_IsItemStyle( rElement ))
++                continue;
++            if (nDxf == nBefore)
++                aList.append( "<x14:slicerStyleElements>" );
++            aList.append( "<x14:slicerStyleElement type=\"" + comphelper::string::encodeForXml( rElement.Name )
++                          + "\" dxfId=\"" + OUString::number( nDxf++ ) + "\"/>" );
++        }
++        if (nDxf != nBefore)
++            aList.append( "</x14:slicerStyleElements>" );
++        aList.append( "</x14:slicerStyle>" );
++    }
++    if (nDxf > 0)
++    {
++        startExt( "{46F421CA-312F-682f-3DD2-61675219B42D}" );
++        pStyles->startElement( FSNS( XML_x14, XML_dxfs ), XML_count, OString::number( nDxf ) );
++        for (const auto& [rKey, rStyle] : maSlicerStyles)
++            for (const css::beans::PropertyValue& rElement : rStyle.second)
++                if (lcl_IsItemStyle( rElement ))
++                    lcl_SaveDxf( pStyles, rElement );
++        pStyles->endElement( FSNS( XML_x14, XML_dxfs ) );
++        pStyles->endElement( XML_ext );
++    }
++    startExt( "{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}" );
++    pStyles->write( u"<x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\">" );
++    pStyles->write( aList.makeStringAndClear() );
++    pStyles->write( u"</x14:slicerStyles>" );
++    pStyles->endElement( XML_ext );
++    pStyles->endElement( XML_extLst );
++}
++
+ rtl::Reference< XclExpTables > XclExpTablesManager::GetTablesBySheet( SCTAB nTab )
+ {
+     TablesMapType::iterator it = maTablesMap.find(nTab);
+diff --git a/engine/sc/source/filter/excel/xeextlst.cxx b/engine/sc/source/filter/excel/xeextlst.cxx
+index 23a35a5..5154b15 100644
+--- a/engine/sc/source/filter/excel/xeextlst.cxx
++++ b/engine/sc/source/filter/excel/xeextlst.cxx
+@@ -565,8 +565,8 @@ void XclExpExtSlicer::SaveXml( XclExpXmlStream& rStrm )
+ {
+     if (moTab)
+     {
+-        GetTablesManager().SaveSlicersXml( rStrm, *moTab, true );
+-        GetTablesManager().SaveSlicersXml( rStrm, *moTab, false );
++        for (const XclExpSlicerKind eKind : { XclExpSlicerKind::Pivot, XclExpSlicerKind::Table, XclExpSlicerKind::Kept })
++            GetTablesManager().SaveSlicersXml( rStrm, *moTab, eKind );
+     }
+     else
+         GetTablesManager().SaveSlicerCachesXml( rStrm );
+diff --git a/engine/sc/source/filter/excel/xepivotxml.cxx b/engine/sc/source/filter/excel/xepivotxml.cxx
+index 54d24ad..e9610a9 100644
+--- a/engine/sc/source/filter/excel/xepivotxml.cxx
++++ b/engine/sc/source/filter/excel/xepivotxml.cxx
+@@ -183,14 +183,39 @@ void savePivotFieldRepeatItemLabelsXml( XclExpXmlStream& rStrm )
+     pPivotStrm->endElement(XML_extLst);
+ }
+ 
++bool lcl_HasSlicer( const ScDPCache& rCache )
++{
++    const auto& rPivots = rCache.GetAllReferences();
++    return std::any_of(rPivots.begin(), rPivots.end(),
++                       [](const ScDPObject* pPivot) { return !pPivot->GetSlicerCaches().empty(); });
++}
++
++/** 글머리: 그 자리에서 숫자나 며칠씩으로 묶은 필드. 슬라이서가 있을 때만 묶음째 저장하고, 없으면 전처럼 둔다 */
++bool lcl_IsSavedNumGroup( const ScDPCache& rCache, size_t nField )
++{
++    const ScDPNumGroupInfo* pGroup = nField < rCache.GetFieldCount() ? rCache.GetNumGroupInfo(nField) : nullptr;
++    return pGroup && pGroup->mbEnable && !rCache.GetGroupType(nField) && lcl_HasSlicer(rCache);
++}
++
++/** 글머리: 피벗 캐시에 적는 차례대로의 항목 이름 */
++std::vector<OUString> lcl_GetCacheItemNames( ScDPObject& rDPObj, const ScDPCache& rCache, size_t nField )
++{
++    if (nField >= rCache.GetFieldCount() || rCache.GetGroupType(nField) || lcl_IsSavedNumGroup(rCache, nField))
++        return rCache.GetGroupItemNames(nField);
++
++    const OUString aFieldName = rCache.GetDimensionName(nField);
++    std::vector<OUString> aNames;
++    for (const ScDPItemData& rItem : rCache.GetDimMemberValues(nField))
++        aNames.push_back(rItem.HasStringData() || rItem.IsEmpty()
++            ? rItem.GetString() : rDPObj.GetFormattedString(aFieldName, rItem.GetValue()));
++    return aNames;
++}
++
+ /** 글머리: 슬라이서를 이은 필드의 캐시 항목마다 보이는지. 짝이 안 맞거나 다 숨겼으면 빈 목록 */
+ std::vector<bool> lcl_GetSlicerItems( ScDPObject& rDPObj, const ScDPCache& rCache, tools::Long nField )
+ {
+     std::vector<bool> aItems;
+-    if (nField < 0 || nField >= static_cast<tools::Long>(rCache.GetFieldCount()) || rCache.GetGroupType(nField))
+-        return aItems;
+-    const ScDPNumGroupInfo* pGroup = rCache.GetNumGroupInfo(nField);
+-    if (pGroup && pGroup->mbEnable)
++    if (nField < 0 || nField >= static_cast<tools::Long>(rCache.GetFieldCount() + rCache.GetGroupFieldCount()))
+         return aItems;
+ 
+     std::vector<ScDPLabelData::Member> aMembers;
+@@ -199,12 +224,9 @@ std::vector<bool> lcl_GetSlicerItems( ScDPObject& rDPObj, const ScDPCache& rCach
+     for (const auto& rMember : aMembers)
+         aVisible.emplace(rMember.maName, rMember.mbVisible);
+ 
+-    const OUString aFieldName = rCache.GetDimensionName(nField);
+     bool bAnyVisible = false;
+-    for (const ScDPItemData& rItem : rCache.GetDimMemberValues(nField))
++    for (const OUString& aName : lcl_GetCacheItemNames(rDPObj, rCache, nField))
+     {
+-        const OUString aName = rItem.HasStringData() || rItem.IsEmpty()
+-            ? rItem.GetString() : rDPObj.GetFormattedString(aFieldName, rItem.GetValue());
+         // 서식이 같아 이름이 겹치는 항목은 축에 쓸 때 숨긴 것으로 나가므로 믿을 수 없다
+         const auto aNode = aVisible.extract(aName);
+         if (aNode.empty())
+@@ -347,41 +369,6 @@ OUString GetExcelFormattedDate( double fSerialDateTime, const SvNumberFormatter&
+     ::sax::Converter::convertDateTime(sBuf, aUDateTime, nullptr, true);
+     return sBuf.makeStringAndClear();
+ }
+-
+-// Excel seems to expect different order of group item values; we need to rearrange elements
+-// to output "<date1" first, then elements, then ">date2" last.
+-// Since ScDPItemData::DateFirst is -1, ScDPItemData::DateLast is 10000, and other date group
+-// items would fit between those in order (like 0 = Jan, 1 = Feb, etc.), we can simply sort
+-// the items by value.
+-std::vector<OUString> SortGroupItems(const ScDPCache& rCache, tools::Long nDim)
+-{
+-    struct ItemData
+-    {
+-        sal_Int32 nVal;
+-        const ScDPItemData* pData;
+-    };
+-    std::vector<ItemData> aDataToSort;
+-    ScfInt32Vec aGIIds;
+-    rCache.GetGroupDimMemberIds(nDim, aGIIds);
+-    for (sal_Int32 id : aGIIds)
+-    {
+-        const ScDPItemData* pGIData = rCache.GetItemDataById(nDim, id);
+-        if (pGIData->GetType() == ScDPItemData::GroupValue)
+-        {
+-            auto aGroupVal = pGIData->GetGroupValue();
+-            aDataToSort.push_back({ aGroupVal.mnValue, pGIData });
+-        }
+-    }
+-    std::sort(aDataToSort.begin(), aDataToSort.end(),
+-              [](const ItemData& a, const ItemData& b) { return a.nVal < b.nVal; });
+-
+-    std::vector<OUString> aSortedResult;
+-    for (const auto& el : aDataToSort)
+-    {
+-        aSortedResult.push_back(rCache.GetFormattedString(nDim, *el.pData, false));
+-    }
+-    return aSortedResult;
+-}
+ } // namespace
+ 
+ void XclExpXmlPivotCaches::SavePivotCacheXml( XclExpXmlStream& rStrm, const Entry& rEntry, sal_Int32 nCounter )
+@@ -404,9 +391,7 @@ void XclExpXmlPivotCaches::SavePivotCacheXml( XclExpXmlStream& rStrm, const Entr
+     savePivotCacheRecordsXml(rStrm, rCache);
+     rStrm.PopStream();
+ 
+-    const auto& rPivots = rCache.GetAllReferences();
+-    const bool bSlicer = std::any_of(rPivots.begin(), rPivots.end(),
+-        [](const ScDPObject* pPivot) { return !pPivot->GetSlicerCaches().empty(); });
++    const bool bSlicer = lcl_HasSlicer(rCache);
+     pDefStrm->startElement(XML_pivotCacheDefinition,
+         XML_xmlns, rStrm.getNamespaceURL(OOX_NS(xls)).toUtf8(),
+         FSNS(XML_xmlns, XML_r), rStrm.getNamespaceURL(OOX_NS(officeRel)).toUtf8(),
+@@ -490,7 +475,8 @@ void XclExpXmlPivotCaches::SavePivotCacheXml( XclExpXmlStream& rStrm, const Entr
+     auto WriteFieldGroup = [&rCache, pDefStrm, &GetClampedDate](size_t i, size_t base)
+     {
+         const sal_Int32 nDatePart = rCache.GetGroupType(i);
+-        if (!nDatePart)
++        const bool bNumGroup = lcl_IsSavedNumGroup(rCache, i);
++        if (!nDatePart && !bNumGroup)
+             return;
+         OString sGroupBy;
+         switch (nDatePart)
+@@ -524,16 +510,34 @@ void XclExpXmlPivotCaches::SavePivotCacheXml( XclExpXmlStream& rStrm, const Entr
+         // rangePr element
+         const ScDPNumGroupInfo* pGI = rCache.GetNumGroupInfo(i);
+         auto pGroupAttList = sax_fastparser::FastSerializerHelper::createAttrList();
+-        pGroupAttList->add(XML_groupBy, sGroupBy);
+-        // Possible TODO: find out when to write autoStart attribute for years grouping
+-        pGroupAttList->add(XML_startDate, GetClampedDate(pGI->mfStart, MIN_DATE).toUtf8());
+-        pGroupAttList->add(XML_endDate, GetClampedDate(pGI->mfEnd, MAX_DATE).toUtf8());
++        if (bNumGroup)
++        {
++            if (!pGI->mbAutoStart)
++                pGroupAttList->add(XML_autoStart, ToPsz10(false));
++            if (!pGI->mbAutoEnd)
++                pGroupAttList->add(XML_autoEnd, ToPsz10(false));
++            if (pGI->mbDateValues)
++                sGroupBy = "days"_ostr;
++        }
++        if (!sGroupBy.isEmpty())
++            pGroupAttList->add(XML_groupBy, sGroupBy);
++        if (bNumGroup && !pGI->mbDateValues)
++        {
++            pGroupAttList->add(XML_startNum, OString::number(pGI->mfStart));
++            pGroupAttList->add(XML_endNum, OString::number(pGI->mfEnd));
++        }
++        else
++        {
++            // Possible TODO: find out when to write autoStart attribute for years grouping
++            pGroupAttList->add(XML_startDate, GetClampedDate(pGI->mfStart, MIN_DATE).toUtf8());
++            pGroupAttList->add(XML_endDate, GetClampedDate(pGI->mfEnd, MAX_DATE).toUtf8());
++        }
+         if (pGI->mfStep)
+             pGroupAttList->add(XML_groupInterval, OString::number(pGI->mfStep));
+         pDefStrm->singleElement(XML_rangePr, pGroupAttList);
+ 
+         // groupItems element
+-        auto aElemVec = SortGroupItems(rCache, i);
++        const std::vector<OUString> aElemVec = rCache.GetGroupItemNames(i);
+         pDefStrm->startElement(XML_groupItems, XML_count, OString::number(aElemVec.size()));
+         for (const auto& sElem : aElemVec)
+         {
+@@ -720,7 +724,7 @@ void XclExpXmlPivotCaches::SavePivotCacheXml( XclExpXmlStream& rStrm, const Entr
+         // Only write this when WriteFieldGroup didn't already emit a <fieldGroup> element
+         // (i.e. when the source field has no date grouping).
+         auto itPar = aBaseToGroupFieldIdx.find(static_cast<SCCOL>(i));
+-        if (itPar != aBaseToGroupFieldIdx.end() && !rCache.GetGroupType(i))
++        if (itPar != aBaseToGroupFieldIdx.end() && !rCache.GetGroupType(i) && !lcl_IsSavedNumGroup(rCache, i))
+             pDefStrm->singleElement(XML_fieldGroup, XML_par, OString::number(itPar->second));
+ 
+         pDefStrm->endElement(XML_cacheField);
+@@ -988,7 +992,7 @@ std::vector<bool> XclExpXmlPivotTableManager::GetSlicerItems( ScDPObject& rDPObj
+     if (!pEntry)
+         return {};
+     rCacheId = it->second;
+-    return lcl_GetSlicerItems(rDPObj, *pEntry->mpCache, pEntry->mpCache->GetDimensionIndex(rField));
++    return lcl_GetSlicerItems(rDPObj, *pEntry->mpCache, rDPObj.GetCacheFieldIndex(rField));
+ }
+ 
+ XclExpXmlPivotTables::Entry::Entry( const ScDPObject* pTable, sal_Int32 nCacheId, sal_Int32 nPivotId ) :
+@@ -1479,6 +1483,7 @@ void XclExpXmlPivotTables::SavePivotTableXml( XclExpXmlStream& rStrm, const ScDP
+     pPivotStrm->startElement(XML_pivotFields,
+         XML_count, OString::number(static_cast<tools::Long>(aCachedDims.size())));
+ 
++    std::map<size_t, std::vector<OUString>> aHiddenItems; // 축에 없이 슬라이서가 거르는 필드별
+     for (size_t i = 0; i < nFieldCount; ++i)
+     {
+         const ScDPSaveDimension* pDim = aCachedDims[i];
+@@ -1503,6 +1508,15 @@ void XclExpXmlPivotTables::SavePivotTableXml( XclExpXmlStream& rStrm, const ScDP
+         const bool bSlicerField = lcl_IsSlicerField(rDPObj, pDim->GetName());
+         const std::vector<bool> aSlicerItems
+             = bSlicerField ? lcl_GetSlicerItems(rDPObjectModifiable, rCache, i) : std::vector<bool>();
++        if (bSlicerField && (eOrient == sheet::DataPilotFieldOrientation_HIDDEN
++                             || eOrient == sheet::DataPilotFieldOrientation_DATA))
++        {
++            std::vector<ScDPLabelData::Member> aMembers;
++            rDPObjectModifiable.GetMembers(i, rDPObjectModifiable.GetUsedHierarchy(i), aMembers);
++            for (const auto& rMember : aMembers)
++                if (!rMember.mbVisible)
++                    aHiddenItems[i].push_back(rMember.maName);
++        }
+ 
+         if (eOrient == sheet::DataPilotFieldOrientation_HIDDEN)
+         {
+@@ -1548,37 +1562,7 @@ void XclExpXmlPivotTables::SavePivotTableXml( XclExpXmlStream& rStrm, const ScDP
+             rDPObjectModifiable.GetMembers(i, rDPObjectModifiable.GetUsedHierarchy(i), aMembers);
+         }
+ 
+-        std::vector<OUString> aCacheFieldItems;
+-        if (i < rCache.GetFieldCount() && !rCache.GetGroupType(i))
+-        {
+-            for (const auto& it : rCache.GetDimMemberValues(i))
+-            {
+-                OUString sFormattedName;
+-                if (it.HasStringData() || it.IsEmpty())
+-                    sFormattedName = it.GetString();
+-                else
+-                    sFormattedName = const_cast<ScDPObject&>(rDPObj).GetFormattedString(
+-                        pDim->GetName(), it.GetValue());
+-                aCacheFieldItems.push_back(sFormattedName);
+-            }
+-        }
+-        else if (i >= rCache.GetFieldCount() && !rCache.GetGroupType(i))
+-        {
+-            // Discrete (manual) group field: items are plain strings, not GroupValue.
+-            // SortGroupItems only handles date groups, so get items via member IDs.
+-            ScfInt32Vec aGIIds;
+-            rCache.GetGroupDimMemberIds(i, aGIIds);
+-            for (sal_Int32 nId : aGIIds)
+-            {
+-                const ScDPItemData* pData = rCache.GetItemDataById(i, nId);
+-                if (pData)
+-                    aCacheFieldItems.push_back(rCache.GetFormattedString(i, *pData, false));
+-            }
+-        }
+-        else
+-        {
+-            aCacheFieldItems = SortGroupItems(rCache, i);
+-        }
++        const std::vector<OUString> aCacheFieldItems = lcl_GetCacheItemNames(rDPObjectModifiable, rCache, i);
+ 
+         if (eOrient == sheet::DataPilotFieldOrientation_ROW)
+             aRowMemberResultData.initLookupFor(pDim->GetName());
+@@ -1841,6 +1825,24 @@ void XclExpXmlPivotTables::SavePivotTableXml( XclExpXmlStream& rStrm, const ScDP
+         CREATE_OFFICEDOC_RELATION_TYPE("pivotCacheDefinition"),
+         aBuf);
+ 
++    // 글머리: 축에 없는 필드의 숨긴 항목은 슬라이서가 있어야 거르는 뜻이 된다. 슬라이서가 없어져도 다시 열 때 숫자가 같게 따로 적는다
++    if (!aHiddenItems.empty())
++    {
++        pPivotStrm->startElement(XML_extLst);
++        pPivotStrm->startElement(XML_ext,
++            FSNS(XML_xmlns, XML_loext), rStrm.getNamespaceURL(OOX_NS(loext)),
++            XML_uri, "{EEFE7288-D8A0-4A6A-BBEE-F3DAB7D76312}");
++        for (const auto& [nField, rNames] : aHiddenItems)
++        {
++            pPivotStrm->startElementNS(XML_loext, XML_pivotField, XML_fld, OString::number(nField));
++            for (const OUString& rName : rNames)
++                pPivotStrm->singleElementNS(XML_loext, XML_item, XML_v, rName);
++            pPivotStrm->endElementNS(XML_loext, XML_pivotField);
++        }
++        pPivotStrm->endElement(XML_ext);
++        pPivotStrm->endElement(XML_extLst);
++    }
++
+     pPivotStrm->endElement(XML_pivotTableDefinition);
+ }
+ 
+diff --git a/engine/sc/source/filter/excel/xestyle.cxx b/engine/sc/source/filter/excel/xestyle.cxx
+index b5f35cc..4fa7740 100644
+--- a/engine/sc/source/filter/excel/xestyle.cxx
++++ b/engine/sc/source/filter/excel/xestyle.cxx
+@@ -46,6 +46,7 @@
+ #include <attrib.hxx>
+ #include <globstr.hrc>
+ #include <scresid.hxx>
++#include <xedbdata.hxx>
+ #include <xestring.hxx>
+ #include <xltools.hxx>
+ #include <conditio.hxx>
+@@ -3351,16 +3352,19 @@ void XclExpDxfs::addColor(Color aColor)
+ 
+ void XclExpDxfs::SaveXml( XclExpXmlStream& rStrm )
+ {
+-    if(maDxf.empty())
++    // 글머리: 사용자 정의 슬라이서 스타일의 서식은 맨 뒤에 붙인다
++    const size_t nCount = maDxf.size() + GetTablesManager().GetSlicerDxfCount();
++    if(!nCount)
+         return;
+ 
+     sax_fastparser::FSHelperPtr& rStyleSheet = rStrm.GetCurrentStream();
+-    rStyleSheet->startElement(XML_dxfs, XML_count, OString::number(maDxf.size()));
++    rStyleSheet->startElement(XML_dxfs, XML_count, OString::number(nCount));
+ 
+     for ( auto& rxDxf : maDxf )
+     {
+         rxDxf->SaveXml( rStrm );
+     }
++    GetTablesManager().SaveSlicerDxfsXml( rStrm );
+ 
+     rStyleSheet->endElement( XML_dxfs );
+ }
+@@ -3525,7 +3529,8 @@ void XclExpXmlTableStyles::SaveXml( XclExpXmlStream& rStrm )
+     // is still the built-in one, write nothing, matching the previous output.
+     const bool bNonBuiltInDefault
+         = !aDefaultStyle.isEmpty() && aDefaultStyle != u"TableStyleMedium2";
+-    if (maTableStyles.empty() && !bNonBuiltInDefault)
++    const size_t nSlicerStyles = GetTablesManager().GetSlicerStyleCount();
++    if (maTableStyles.empty() && !bNonBuiltInDefault && !nSlicerStyles)
+         return;
+ 
+     // Only emit the attribute for a changed default, so the built-in case keeps
+@@ -3534,12 +3539,13 @@ void XclExpXmlTableStyles::SaveXml( XclExpXmlStream& rStrm )
+         = bNonBuiltInDefault ? std::optional<OString>(aDefaultStyle.toUtf8()) : std::nullopt;
+ 
+     rStyleSheet->startElement( XML_tableStyles,
+-                               XML_count, OString::number(maTableStyles.size()),
++                               XML_count, OString::number(maTableStyles.size() + nSlicerStyles),
+                                XML_defaultTableStyle, aDefaultAttr );
+     for (auto& rTableStyleElement : maTableStyles)
+     {
+         rTableStyleElement->SaveXml(rStrm);
+     }
++    GetTablesManager().SaveSlicerTableStylesXml( rStrm, GetDxfs().GetCount() );
+     rStyleSheet->endElement( XML_tableStyles );
+ }
+ 
+@@ -3598,6 +3604,7 @@ void XclExpXmlStyleSheet::SaveXml( XclExpXmlStream& rStrm )
+     CreateRecord( EXC_ID_DXFS )->SaveXml( rStrm );
+     CreateRecord( EXC_ID_TABLESTYLES )->SaveXml( rStrm );
+     CreateRecord( EXC_ID_PALETTE )->SaveXml( rStrm );
++    GetTablesManager().SaveSlicerStylesXml( rStrm );
+ 
+     aStyleSheet->endElement( XML_styleSheet );
+ 
+diff --git a/engine/sc/source/filter/inc/drawingfragment.hxx b/engine/sc/source/filter/inc/drawingfragment.hxx
+index 44d80f2..7082b5f 100644
+--- a/engine/sc/source/filter/inc/drawingfragment.hxx
++++ b/engine/sc/source/filter/inc/drawingfragment.hxx
+@@ -62,12 +62,15 @@ public:
+                             const AttributeList& rAttribs,
+                             const OUString& rServiceName );
+ 
++    void                setSlicerName( const OUString& rName ) { maSlicerName = rName; }
++
+ private:
+     virtual void        finalizeXShape(
+                             ::oox::core::XmlFilterBase& rFilter,
+                             const cpo::uno::Reference< css::drawing::XShapes >& rxShapes ) override;
+ 
+     OUString     maMacroName;
++    OUString     maSlicerName;  /// 글머리: 이 도형이 대신 보이는 묶음 안 슬라이서
+ };
+ 
+ /** Context handler for creation of shapes embedded in group shapes. */
+@@ -95,6 +98,13 @@ private:
+                         onCreateContext(
+                             sal_Int32 nElement,
+                             const ::oox::AttributeList& rAttribs ) override;
++    virtual void        onEndElement() override;
++    virtual bool        prepareMceContext( sal_Int32 nElement, const AttributeList& rAttribs ) override;
++    ::oox::core::ContextHandlerRef
++                        createChildContext( sal_Int32 nElement, const ::oox::AttributeList& rAttribs );
++
++    OUString            maSlicerName;           /// 글머리: 읽던 Choice에 든 슬라이서의 이름
++    bool                mbSlicerChoice = false; /// 글머리: 슬라이서의 Choice를 읽는 중
+ };
+ 
+ /** Fragment handler for a complete sheet drawing. */
+diff --git a/engine/sc/source/filter/inc/pivottablebuffer.hxx b/engine/sc/source/filter/inc/pivottablebuffer.hxx
+index 3579cf4..3b7819a 100644
+--- a/engine/sc/source/filter/inc/pivottablebuffer.hxx
++++ b/engine/sc/source/filter/inc/pivottablebuffer.hxx
+@@ -176,6 +176,9 @@ private:
+     /** Converts dimension and other settings for row, column, page, or hidden fields. */
+     rtl::Reference< ScDataPilotFieldObj >
+                         convertRowColPageField( sal_Int32 nAxis );
++    /** 글머리: 캐시 항목의 Calc 이름. 슬라이서를 이은 묶은 필드는 번호로 찾는다 */
++    OUString            getItemName( const ScDPSaveDimension& rSaveDim,
++                            const PivotCacheItem& rItem, sal_Int32 nCacheItem ) const;
+ 
+     /** Resolves calculated field info from cache.
+         Returns field name and whether this is a calculated field. */
+@@ -327,6 +330,10 @@ public:
+     /** Reads the settings of a field located in the data dimension from the PTDATAFIELD record. */
+     void                importPTDataField( SequenceInputStream& rStrm );
+ 
++    /** 글머리: 슬라이서가 없어도 거를, 축에 없는 필드와 그 숨긴 항목을 읽는다 */
++    void                importHiddenItems( const AttributeList& rAttribs );
++    void                importHiddenItem( const AttributeList& rAttribs );
++
+     /** Creates and returns a new pivot table field. */
+     PivotTableField&    createTableField();
+     /** Creates and returns a new pivot table filter. */
+@@ -365,6 +372,11 @@ public:
+     /** Returns the source column index of the pivot field with the passed index, or -1. */
+     sal_Int32           getCacheDatabaseIndex( sal_Int32 nFieldIdx ) const;
+ 
++    /** 글머리: 슬라이서가 거르는 필드(Calc 이름)인지 */
++    bool                isSlicerField( const OUString& rDPFieldName ) const;
++    /** 글머리: 슬라이서를 이은 날짜·숫자 묶음의 항목 이름을 캐시 번호 차례로, 없으면 nullptr */
++    const std::vector< OUString >* getGroupItemNames( const OUString& rDPFieldName ) const;
++
+     ScDPObject* getDPObject() { return mpDPObject; }
+     sc::PivotTableStyleInfo& getStyleInfo() { return maStyleInfo; }
+ private:
+@@ -382,6 +394,9 @@ private:
+     /** Returns a pivot table field by its index. */
+     PivotTableField*    getTableField( sal_Int32 nFieldIdx );
+ 
++    /** 글머리: 이 피벗을 거르는 슬라이서 캐시를 모으고, 묶은 필드의 항목 이름을 마련한다 */
++    void                prepareSlicerCaches();
++
+     /** Reads a field index for the row or column dimension. */
+     static void         importField( IndexVector& orFields, const AttributeList& rAttribs );
+     /** Reads an array of field indexes for the row or column dimension. */
+@@ -403,6 +418,9 @@ private:
+     rtl::Reference< ScDataPilotDescriptorBase > // css::sheet::XDataPilotDescriptor
+                           mxDPDescriptor;     /// Descriptor of the DataPilot object.
+     sc::PivotTableStyleInfo maStyleInfo;
++    std::vector< ScSlicerCache > maSlicerCaches; /// 필드 이름은 Calc의 것
++    std::map< OUString, std::vector< OUString > > maGroupItemNames; /// Calc 필드 이름별
++    std::vector< std::pair< sal_Int32, std::vector< OUString > > > maHiddenItems; /// 필드 번호와 숨긴 항목 이름
+ };
+ 
+ class PivotTableBuffer : public WorkbookHelper
+diff --git a/engine/sc/source/filter/inc/tablebuffer.hxx b/engine/sc/source/filter/inc/tablebuffer.hxx
+index 6b92d8a..dc0f75a 100644
+--- a/engine/sc/source/filter/inc/tablebuffer.hxx
++++ b/engine/sc/source/filter/inc/tablebuffer.hxx
+@@ -139,6 +139,8 @@ public:
+ 
+     /** 글머리: 슬라이서 보기 하나를 읽어 둔다 */
+     void                importSlicer( const AttributeList& rAttribs );
++    /** 글머리: 사용자 정의 스타일을 쓰는 슬라이서에 스타일의 내용을 달고, 없는 스타일의 이름은 지운다 */
++    void                finalizeSlicerStyles( const OUString& rStylesPath );
+     void                insertSlicerCache( const ScSlicerCache& rCache, sal_Int32 nTableId, sal_Int32 nColumnId );
+     /** 글머리: 피벗에 이어 붙인 캐시. 이 캐시를 쓰는 슬라이서를 살린다 */
+     void                insertPivotSlicerCache( const OUString& rName );
+diff --git a/engine/sc/source/filter/inc/xedbdata.hxx b/engine/sc/source/filter/inc/xedbdata.hxx
+index 2aada54..c947211 100644
+--- a/engine/sc/source/filter/inc/xedbdata.hxx
++++ b/engine/sc/source/filter/inc/xedbdata.hxx
+@@ -22,6 +22,7 @@
+ #include "xeroot.hxx"
+ #include "xerecord.hxx"
+ 
++#include <com/sun/star/beans/PropertyValue.hpp>
+ #include <comphelper/sequenceashashmap.hxx>
+ #include <dbdata.hxx>
+ 
+@@ -30,6 +31,9 @@
+ 
+ class SdrObject;
+ 
++/** 글머리: 슬라이서가 거르는 것. Kept는 엑셀이 받지 않는 상태라 우리만 읽게 남긴 것이다 */
++enum class XclExpSlicerKind { Table, Pivot, Kept };
++
+ /** 글머리: 새로 매긴 표 번호와 열 번호에 맞춘 슬라이서 캐시 */
+ struct XclExpSlicerCache
+ {
+@@ -43,11 +47,19 @@ struct XclExpSlicerCache
+     sal_Int32       mnPivotCacheId = 0; /// 피벗 슬라이서만: 피벗 캐시 번호
+     std::vector< std::pair< SCTAB, OUString > > maPivots = {}; /// 거르는 피벗들, 비면 표 슬라이서
+     std::vector< bool > maItems = {};   /// 피벗 캐시 항목 차례대로 골랐는지
++    bool            mbKept = false;     /// 머리글을 끈 표, 항목을 맞출 수 없는 피벗
++
++    XclExpSlicerKind    GetKind() const
++    {
++        return mbKept ? XclExpSlicerKind::Kept : maPivots.empty() ? XclExpSlicerKind::Table : XclExpSlicerKind::Pivot;
++    }
+ };
+ 
+ /** 글머리: 저장할 슬라이서 보기 하나 */
+ struct XclExpSlicer
+ {
++    SCTAB           mnTab = 0;
++    const SdrObject* mpObj = nullptr;   /// 저장하는 동안만 쓴다
+     OUString        maName;             /// 통합 문서에서 하나뿐인 이름
+     size_t          mnCache = 0;         /// maSlicerCaches의 자리
+     comphelper::SequenceAsHashMap maProps;
+@@ -94,19 +106,28 @@ public:
+     /** 글머리: 읽을 때 슬라이서 설정을 달아 둔 도형인지 */
+     static bool         IsSlicer( const SdrObject& rObj );
+     /** 글머리: 저장할 수 있는 슬라이서면 "썼음"으로 표시하고 저장할 이름을 돌려준다, 아니면 빈 글 */
+-    OUString            TakeSlicerName( SCTAB nTab, const SdrObject& rObj, bool& rbPivot );
++    OUString            TakeSlicerName( const SdrObject& rObj, XclExpSlicerKind& reKind );
+     bool                HasSlicers( SCTAB nTab ) const;
+     bool                HasSlicers() const { return !maSlicers.empty(); }
+-    /** 글머리: 시트의 표 또는 피벗 슬라이서 부품과 그 확장 요소를 쓴다 */
+-    void                SaveSlicersXml( XclExpXmlStream& rStrm, SCTAB nTab, bool bPivot );
++    /** 글머리: 시트의 한 종류 슬라이서 부품과 그 확장 요소를 쓴다 */
++    void                SaveSlicersXml( XclExpXmlStream& rStrm, SCTAB nTab, XclExpSlicerKind eKind );
+     /** 글머리: 슬라이서 캐시 부품들과 통합 문서의 확장 요소를 쓴다 */
+     void                SaveSlicerCachesXml( XclExpXmlStream& rStrm );
+ 
++    /** 글머리: 사용자 정의 슬라이서 스타일. 머리글과 전체는 표 스타일에, 항목들은 확장 요소에 적는다 */
++    size_t              GetSlicerStyleCount() const { return maSlicerStyles.size(); }
++    size_t              GetSlicerDxfCount() const;
++    void                SaveSlicerDxfsXml( XclExpXmlStream& rStrm ) const;
++    void                SaveSlicerTableStylesXml( XclExpXmlStream& rStrm, size_t nFirstDxf ) const;
++    void                SaveSlicerStylesXml( XclExpXmlStream& rStrm ) const;
++
+ private:
+     void                AddPivotSlicerCaches();
+ 
+     std::vector< XclExpSlicerCache > maSlicerCaches;
+-    std::map< std::pair< SCTAB, sal_uInt32 >, XclExpSlicer > maSlicers; /// 시트와 도형 차례별
++    std::vector< XclExpSlicer > maSlicers;
++    /// 대문자 이름별로 이름과 요소들(이름은 요소의 종류, 값은 dxf의 속 XML)
++    std::map< OUString, std::pair< OUString, cpo::uno::Sequence< css::beans::PropertyValue > > > maSlicerStyles;
+ 
+     typedef ::std::map< SCTAB, rtl::Reference< XclExpTables > > TablesMapType;
+     TablesMapType maTablesMap;
+diff --git a/engine/sc/source/filter/inc/xestyle.hxx b/engine/sc/source/filter/inc/xestyle.hxx
+index 3869c84..a04ae9e 100644
+--- a/engine/sc/source/filter/inc/xestyle.hxx
++++ b/engine/sc/source/filter/inc/xestyle.hxx
+@@ -782,6 +782,7 @@ public:
+     sal_Int32 GetDxfId(const OUString& rName) const;
+     sal_Int32 GetDxfIdForPattern(ScPatternAttr* pPattern) const;
+     sal_Int32 GetDxfByColor(Color aColor) const;
++    size_t GetCount() const { return maDxf.size(); }
+     void addColor(Color aColor);
+     sal_Int32 fillFromPattern(const ScPatternAttr* pPattern);
+ 
+diff --git a/engine/sc/source/filter/oox/drawingfragment.cxx b/engine/sc/source/filter/oox/drawingfragment.cxx
+index 21f09a9..3c8fdf9 100644
+--- a/engine/sc/source/filter/oox/drawingfragment.cxx
++++ b/engine/sc/source/filter/oox/drawingfragment.cxx
+@@ -60,6 +60,7 @@
+ #include <tablebuffer.hxx>
+ #include <themebuffer.hxx>
+ #include <worksheetbuffer.hxx>
++#include <utility>
+ 
+ namespace oox::xls {
+ 
+@@ -101,6 +102,27 @@ void ShapeMacroAttacher::attachMacro( const OUString& rMacroUrl )
+     }
+ }
+ 
++/// 글머리: 저장할 때 다시 슬라이서로 쓰도록 설정을 도형에 달아 둔다
++static void lcl_setSlicerProps( const Reference< XShape >& rxShape, const Sequence< PropertyValue >& rSlicer )
++{
++    SdrObject* pObj = SdrObject::getSdrObjectFromXShape( rxShape );
++    if( !pObj )
++        return;
++    Any aGrabBag;
++    pObj->GetGrabBagItem( aGrabBag );
++    Sequence< PropertyValue > aProperties;
++    aGrabBag >>= aProperties;
++    pObj->SetGrabBagItem( Any( comphelper::concatSequences( aProperties,
++        Sequence< PropertyValue >{ comphelper::makePropertyValue( u"mso-slicer"_ustr, rSlicer ) } ) ) );
++}
++
++/// 글머리: 화면에 보일 도형을 Fallback에서 만들 슬라이서의 Choice인지. a14는 수식 확인을 거친다
++static bool lcl_isSlicerChoice( const AttributeList& rAttribs )
++{
++    const OUString aRequires = rAttribs.getStringDefaulted( XML_Requires );
++    return aRequires == "sle15" || aRequires == "loext";
++}
++
+ Shape::Shape( const WorksheetHelper& rHelper, const AttributeList& rAttribs, const OUString& rServiceName ) :
+     ::oox::drawingml::Shape( rServiceName ),
+     WorksheetHelper( rHelper )
+@@ -127,6 +149,9 @@ void Shape::finalizeXShape( XmlFilterBase& rFilter, const Reference< XShapes >&
+         if ( pObj )
+             pObj->setHyperlink(sURL);
+     }
++    if( !maSlicerName.isEmpty() )
++        if( const Sequence< PropertyValue >* pSlicer = getTables().getSlicer( maSlicerName ) )
++            lcl_setSlicerProps( mxShape, *pSlicer );
+ }
+ 
+ GroupShapeContext::GroupShapeContext( const FragmentHandler2& rParent,
+@@ -198,6 +223,34 @@ GroupShapeContext::GroupShapeContext( const FragmentHandler2& rParent,
+ 
+ ContextHandlerRef GroupShapeContext::onCreateContext(
+         sal_Int32 nElement, const AttributeList& rAttribs )
++{
++    // 여기로 오는 graphicFrame은 도형으로 만들지 않는 Choice에 든 것뿐이다
++    switch( getCurrentElement() )
++    {
++        case XDR_TOKEN( graphicFrame ):
++            return nElement == A_TOKEN( graphic ) ? this : nullptr;
++        case A_TOKEN( graphic ):
++            return nElement == A_TOKEN( graphicData ) ? this : nullptr;
++        case A_TOKEN( graphicData ):
++            if( nElement == SLE_TOKEN( slicer ) )
++                maSlicerName = rAttribs.getXString( XML_name, OUString() );
++            return nullptr;
++    }
++    if( (mbSlicerChoice && getCurrentElementWithMce() == MCE_TOKEN( Choice ))
++        || (nElement == XDR_TOKEN( graphicFrame ) && rejectMathChoice( false )) )
++        return nElement == XDR_TOKEN( graphicFrame ) ? this : nullptr;
++
++    const size_t nChildren = mpGroupShapePtr->getChildren().size();
++    ContextHandlerRef xContext = createChildContext( nElement, rAttribs );
++    if( !maSlicerName.isEmpty() && mpGroupShapePtr->getChildren().size() > nChildren
++        && getCurrentElementWithMce() == MCE_TOKEN( Fallback ) )
++        if( auto pShape = dynamic_cast< Shape* >( mpGroupShapePtr->getChildren().back().get() ) )
++            pShape->setSlicerName( std::exchange( maSlicerName, OUString() ) );
++    return xContext;
++}
++
++ContextHandlerRef GroupShapeContext::createChildContext(
++        sal_Int32 nElement, const AttributeList& rAttribs )
+ {
+     if( rejectMathChoice( nElement == XDR_TOKEN( sp ) ) )
+         return nullptr;
+@@ -209,6 +262,26 @@ ContextHandlerRef GroupShapeContext::onCreateContext(
+     return xContext ? xContext : ShapeGroupContext::onCreateContext( nElement, rAttribs );
+ }
+ 
++void GroupShapeContext::onEndElement()
++{
++    if( getCurrentElementWithMce() == MCE_TOKEN( Choice ) )
++        mbSlicerChoice = false;
++    else if( getCurrentElementWithMce() == MCE_TOKEN( AlternateContent ) )
++        maSlicerName.clear();
++    ShapeGroupContext::onEndElement();
++}
++
++bool GroupShapeContext::prepareMceContext( sal_Int32 nElement, const AttributeList& rAttribs )
++{
++    if( nElement == MCE_TOKEN( Choice ) && !isMCEStateEmpty() && getMCEState() == MCE_STATE::Started
++        && lcl_isSlicerChoice( rAttribs ) )
++    {
++        mbSlicerChoice = true;
++        return true;
++    }
++    return ShapeGroupContext::prepareMceContext( nElement, rAttribs );
++}
++
+ DrawingFragment::DrawingFragment( const WorksheetHelper& rHelper, const OUString& rFragmentPath ) :
+     WorksheetFragmentBase( rHelper, rFragmentPath ),
+     mxDrawPage( rHelper.getDrawPage() )
+@@ -303,7 +376,7 @@ bool DrawingFragment::prepareMceContext( sal_Int32 nElement, const AttributeList
+     // 글머리: 슬라이서의 Choice에서는 이름만 읽고, 화면에 보일 도형은 이어지는 Fallback에서 만든다
+     if( nElement == MCE_TOKEN( Choice ) && mxAnchor && !mbSlicerChoice && !isMCEStateEmpty()
+         && getMCEState() == MCE_STATE::Started
+-        && rAttribs.getStringDefaulted( XML_Requires ) == "sle15" )
++        && lcl_isSlicerChoice( rAttribs ) )
+     {
+         mbSlicerChoice = true;
+         return true;
+@@ -487,15 +560,8 @@ void DrawingFragment::onEndElement()
+                         aBoxProps.setProperty( PROP_FillColor, COL_WHITE );
+                         aBoxProps.setProperty( PROP_LineStyle, LineStyle_SOLID );
+                     }
+-                    if( SdrObject* pObj = pSlicer ? SdrObject::getSdrObjectFromXShape( mxShape->getXShape() ) : nullptr )
+-                    {
+-                        Any aGrabBag;
+-                        pObj->GetGrabBagItem( aGrabBag );
+-                        Sequence< PropertyValue > aProperties;
+-                        aGrabBag >>= aProperties;
+-                        pObj->SetGrabBagItem( Any( comphelper::concatSequences( aProperties,
+-                            Sequence< PropertyValue >{ comphelper::makePropertyValue( u"mso-slicer"_ustr, *pSlicer ) } ) ) );
+-                    }
++                    if( pSlicer )
++                        lcl_setSlicerProps( mxShape->getXShape(), *pSlicer );
+ 
+                     /*  Collect all shape positions in the WorksheetHelper base
+                         class. But first, scale EMUs to 1/100 mm. */
+diff --git a/engine/sc/source/filter/oox/pivottablebuffer.cxx b/engine/sc/source/filter/oox/pivottablebuffer.cxx
+index f9e3684..cb888c1 100644
+--- a/engine/sc/source/filter/oox/pivottablebuffer.cxx
++++ b/engine/sc/source/filter/oox/pivottablebuffer.cxx
+@@ -24,6 +24,7 @@
+ #include <com/sun/star/container/XNameAccess.hpp>
+ #include <com/sun/star/sheet/CellFlags.hpp>
+ #include <com/sun/star/sheet/DataPilotFieldAutoShowInfo.hpp>
++#include <com/sun/star/sheet/DataPilotFieldGroupBy.hpp>
+ #include <com/sun/star/sheet/DataPilotFieldLayoutInfo.hpp>
+ #include <com/sun/star/sheet/DataPilotFieldLayoutMode.hpp>
+ #include <com/sun/star/sheet/DataPilotFieldOrientation.hpp>
+@@ -684,8 +685,9 @@ void PivotTableField::convertPageField( const PTPageFieldModel& rPageField )
+         {
+             ScDPObject* pDPObj = mrPivotTable.getDPObject();
+             ScDPSaveData* pSaveData = pDPObj->GetSaveData();
+-            ScDPSaveDimension* pDim = pSaveData->GetDimensionByName(pCacheField->getName());
+-            OUString aSelectedPage = pSharedItem->getFormattedName(*pDim, pDPObj, Date( getWorkbookSettings().getNullDate()));
++            ScDPSaveDimension* pDim = pSaveData->GetDimensionByName(
++                mrPivotTable.isSlicerField( maDPFieldName ) ? maDPFieldName : pCacheField->getName());
++            OUString aSelectedPage = getItemName( *pDim, *pSharedItem, nCacheItem );
+             aPropSet.setProperty( PROP_SelectedPage, aSelectedPage );
+         }
+     }
+@@ -901,7 +903,9 @@ rtl::Reference< ScDataPilotFieldObj > PivotTableField::convertRowColPageField( s
+             if (const PivotCacheField* pCacheField = mrPivotTable.getCacheField(mnFieldIndex))
+             {
+                 ScDPSaveData* pSaveData = pDPObj->GetSaveData();
+-                ScDPSaveDimension* pDim = pSaveData->GetDimensionByName(pCacheField->getName());
++                // 글머리: Calc가 새로 이름 지은 묶음 필드도 슬라이서가 거르면 숨긴 항목을 읽는다
++                ScDPSaveDimension* pDim = pSaveData->GetDimensionByName(
++                    mrPivotTable.isSlicerField( maDPFieldName ) ? maDPFieldName : pCacheField->getName());
+                 SAL_WARN_IF(!pDim, "sc.filter", "PivotTableField::convertRowColPageField - no Dimension found for: " << pCacheField->getName());
+ 
+                 if (pDim) try
+@@ -917,7 +921,7 @@ rtl::Reference< ScDataPilotFieldObj > PivotTableField::convertRowColPageField( s
+ 
+                         try
+                         {
+-                            ScDPSaveMember* pMem = pDim->GetMemberByName(pSharedItem->getFormattedName(*pDim, pDPObj, Date( getWorkbookSettings().getNullDate())));
++                            ScDPSaveMember* pMem = pDim->GetMemberByName(getItemName(*pDim, *pSharedItem, rItem.mnCacheItem));
+                             pMem->SetShowDetails(rItem.mbShowDetails);
+                             pMem->SetIsVisible(!rItem.mbHidden);
+                         }
+@@ -934,6 +938,14 @@ rtl::Reference< ScDataPilotFieldObj > PivotTableField::convertRowColPageField( s
+     return xDPField;
+ }
+ 
++OUString PivotTableField::getItemName( const ScDPSaveDimension& rSaveDim, const PivotCacheItem& rItem, sal_Int32 nCacheItem ) const
++{
++    if( const std::vector< OUString >* pNames = mrPivotTable.getGroupItemNames( maDPFieldName ) )
++        if( nCacheItem >= 0 && o3tl::make_unsigned( nCacheItem ) < pNames->size() )
++            return (*pNames)[ nCacheItem ];
++    return rItem.getFormattedName( rSaveDim, mrPivotTable.getDPObject(), Date( getWorkbookSettings().getNullDate() ) );
++}
++
+ PTFilterModel::PTFilterModel() :
+     mfValue( 0.0 ),
+     mnField( -1 ),
+@@ -1333,6 +1345,16 @@ void PivotTable::importPTDataField( SequenceInputStream& rStrm )
+     maDataFields.push_back( aModel );
+ }
+ 
++void PivotTable::importHiddenItems( const AttributeList& rAttribs )
++{
++    maHiddenItems.emplace_back( rAttribs.getInteger( XML_fld, -1 ), std::vector< OUString >() );
++}
++
++void PivotTable::importHiddenItem( const AttributeList& rAttribs )
++{
++    maHiddenItems.back().second.push_back( rAttribs.getXString( XML_v, OUString() ) );
++}
++
+ PivotTableField& PivotTable::createTableField()
+ {
+     sal_Int32 nFieldIndex = static_cast< sal_Int32 >( maFields.size() );
+@@ -1415,6 +1437,7 @@ void PivotTable::finalizeImport()
+         mpDPObject->SetHeaderLayout(maDefModel.mbGridDropZones);
+         // finalize all fields, this finds field names and creates grouping fields
+         finalizeFieldsImport();
++        prepareSlicerCaches();
+ 
+         // all row fields
+         for( const auto& rRowField : maRowFields )
+@@ -1444,6 +1467,12 @@ void PivotTable::finalizeImport()
+                 rxField->convertHiddenField();
+             ++nIndex;
+         }
++        for( const auto& [ nField, rNames ] : maHiddenItems )
++            if( PivotTableField* pField = aVisFields.contains( nField ) ? nullptr : getTableField( nField ) )
++                if( isSlicerField( pField->getDPFieldName() ) )
++                    for( const OUString& rName : rNames )
++                        mpDPObject->GetSaveData()->GetDimensionByName( pField->getDPFieldName() )
++                            ->GetMemberByName( rName )->SetIsVisible( false );
+ 
+         // all data fields
+         for( auto& rDataField : maDataFields )
+@@ -1474,25 +1503,16 @@ void PivotTable::finalizeImport()
+         // set the pivot table style info
+         mpDPObject->setStyleInfo(std::move(maStyleInfo));
+ 
+-        // 글머리: 묶거나 계산한 필드는 항목 번호를 믿을 수 없어 슬라이서를 잇지 않는다
+-        std::vector< ScSlicerCache > aSlicerCaches = getPivotTables().getSlicerCaches(
+-            static_cast< sal_Int16 >( maLocationModel.maRange.aStart.Tab() ), maDefModel.maName );
+-        std::erase_if( aSlicerCaches, [this]( const ScSlicerCache& rCache ) {
+-            for( sal_Int32 nField = 0; const PivotCacheField* pField = getCacheField( nField ); ++nField )
+-                if( pField->getName() == rCache.maField )
+-                    return !pField->isDatabaseField() || pField->hasDateGrouping()
+-                           || pField->hasNumericGrouping() || pField->hasGroupItems();
+-            return true;
+-        } );
+-        mpDPObject->SetSlicerCaches( std::vector< ScSlicerCache >( aSlicerCaches ) );
++        mpDPObject->SetSlicerCaches( std::vector< ScSlicerCache >( maSlicerCaches ) );
+ 
+         // insert the DataPilot table into the sheet
+         ScDocument& rDoc = getDocImport().getDoc();
+         rDoc.SetImportingXML(true);
+         xDPTables->insertNewByName( maDefModel.maName, aPos, mxDPDescriptor );
+         rDoc.SetImportingXML(false);
+-        for( const ScSlicerCache& rCache : aSlicerCaches )
+-            getTables().insertPivotSlicerCache( rCache.maName );
++        for( const ScSlicerCache& rCache : maSlicerCaches )
++            if( !rCache.maName.isEmpty() )
++                getTables().insertPivotSlicerCache( rCache.maName );
+     }
+     catch( cpo::uno::Exception& )
+     {
+@@ -1602,8 +1622,75 @@ sal_Int32 PivotTable::getCacheDatabaseIndex( sal_Int32 nFieldIdx ) const
+     return mpPivotCache ? mpPivotCache->getCacheDatabaseIndex( nFieldIdx ) : -1;
+ }
+ 
++bool PivotTable::isSlicerField( const OUString& rDPFieldName ) const
++{
++    return !rDPFieldName.isEmpty() && std::any_of( maSlicerCaches.begin(), maSlicerCaches.end(),
++        [&]( const ScSlicerCache& rCache ) { return rCache.maField == rDPFieldName; } );
++}
++
++const std::vector< OUString >* PivotTable::getGroupItemNames( const OUString& rDPFieldName ) const
++{
++    const auto it = maGroupItemNames.find( rDPFieldName );
++    return it == maGroupItemNames.end() ? nullptr : &it->second;
++}
++
+ // private --------------------------------------------------------------------
+ 
++void PivotTable::prepareSlicerCaches()
++{
++    // 글머리: 도형 없이 거르기만 남은 필드는 이름이 빈 캐시로 둔다. 끝에 넣으므로 슬라이서가 있으면 그쪽이 먼저다
++    std::vector< std::pair< sal_Int32, ScSlicerCache > > aCaches;
++    for( ScSlicerCache& rCache : getPivotTables().getSlicerCaches(
++            static_cast< sal_Int16 >( maLocationModel.maRange.aStart.Tab() ), maDefModel.maName ) )
++        for( sal_Int32 nField = 0; const PivotCacheField* pField = getCacheField( nField ); ++nField )
++            if( pField->getName() == rCache.maField )
++            {
++                aCaches.emplace_back( nField, std::move( rCache ) );
++                break;
++            }
++    for( const auto& rHidden : maHiddenItems )
++        aCaches.emplace_back( rHidden.first, ScSlicerCache() );
++
++    const ScDPCache* pCache = nullptr;
++    for( auto& [ nField, rCache ] : aCaches )
++    {
++        const PivotCacheField* pCacheField = getCacheField( nField );
++        const PivotTableField* pTableField = maFields.get( nField ).get();
++        // 계산 필드에는 고를 항목이 없고, 이름이 없으면 Calc가 그 묶음을 만들지 못한 것이다
++        if( !pCacheField || !pTableField || pTableField->getDPFieldName().isEmpty()
++            || (!pCacheField->isDatabaseField() && !pCacheField->hasGroupItems()) )
++            continue;
++        rCache.maField = pTableField->getDPFieldName();
++        if( rCache.maName.isEmpty() && isSlicerField( rCache.maField ) )
++            continue;
++
++        if( pCacheField->hasDateGrouping() || pCacheField->hasNumericGrouping() )
++        {
++            // 묶음 항목의 글은 파일을 만든 언어를 따르므로 차례로 맞춘다
++            const ScSheetSourceDesc* pDesc = mpDPObject->GetSheetDesc();
++            const ScDPSaveData* pSaveData = mpDPObject->GetSaveData();
++            if( !pCache && pDesc && pSaveData )
++                pCache = pDesc->CreateCache( pSaveData->GetExistingDimensionData(), pSaveData->GetExistingDimCalcData() );
++            const tools::Long nDim = pCache ? mpDPObject->GetCacheFieldIndex( rCache.maField ) : -1;
++            std::vector< OUString > aNames, aFileNames;
++            if( nDim >= 0 )
++                aNames = pCache->GetGroupItemNames( nDim );
++            pCacheField->getCacheItemNames( aFileNames );
++            if( aNames.size() < 2 || aFileNames.size() < 2 )
++                continue;
++            // 연도는 파일과 Calc의 첫 해가 다를 수 있지만 글이 어디서나 같다
++            if( pCache->GetGroupType( nDim ) == DataPilotFieldGroupBy::YEARS || aNames.size() != aFileNames.size() )
++            {
++                aFileNames.front() = aNames.front();
++                aFileNames.back() = aNames.back();
++                aNames.swap( aFileNames );
++            }
++            maGroupItemNames[ rCache.maField ] = std::move( aNames );
++        }
++        maSlicerCaches.push_back( std::move( rCache ) );
++    }
++}
++
+ PivotTableField* PivotTable::getTableField( sal_Int32 nFieldIdx )
+ {
+     return (nFieldIdx == OOX_PT_DATALAYOUTFIELD) ? &maDataField : maFields.get( nFieldIdx ).get();
+diff --git a/engine/sc/source/filter/oox/pivottablefragment.cxx b/engine/sc/source/filter/oox/pivottablefragment.cxx
+index 469c67b..565f57b 100644
+--- a/engine/sc/source/filter/oox/pivottablefragment.cxx
++++ b/engine/sc/source/filter/oox/pivottablefragment.cxx
+@@ -190,6 +190,7 @@ ContextHandlerRef PivotTableFragment::onCreateContext( sal_Int32 nElement, const
+                 case XLS_TOKEN(dataFields):
+                 case XLS_TOKEN(filters):
+                 case XLS_TOKEN(formats):
++                case XLS_TOKEN(extLst):
+                     return this;
+                 case XLS_TOKEN(pivotTableStyleInfo):
+                 {
+@@ -231,6 +232,21 @@ ContextHandlerRef PivotTableFragment::onCreateContext( sal_Int32 nElement, const
+             if (nElement == XLS_TOKEN(format))
+                 return new PivotTableFormatContext(*this, mrPivotTable.createFormat());
+         break;
++
++        // 글머리: 슬라이서 없이도 거를, 축에 없는 필드
++        case XLS_TOKEN( extLst ):
++            if( nElement == XLS_TOKEN( ext ) ) return this;
++        break;
++        case XLS_TOKEN( ext ):
++            if( nElement == LOEXT_TOKEN( pivotField ) )
++            {
++                mrPivotTable.importHiddenItems( rAttribs );
++                return this;
++            }
++        break;
++        case LOEXT_TOKEN( pivotField ):
++            if( nElement == LOEXT_TOKEN( item ) ) mrPivotTable.importHiddenItem( rAttribs );
++        break;
+     }
+     return nullptr;
+ }
+diff --git a/engine/sc/source/filter/oox/tablebuffer.cxx b/engine/sc/source/filter/oox/tablebuffer.cxx
+index f132781..cdbfb3b 100644
+--- a/engine/sc/source/filter/oox/tablebuffer.cxx
++++ b/engine/sc/source/filter/oox/tablebuffer.cxx
+@@ -23,8 +23,15 @@
+ #include <com/sun/star/sheet/XDatabaseRange.hpp>
+ #include <com/sun/star/sheet/XDatabaseRanges.hpp>
+ #include <com/sun/star/sheet/XSpreadsheetDocument.hpp>
++#include <com/sun/star/xml/dom/NodeType.hpp>
++#include <com/sun/star/xml/dom/XDocument.hpp>
++#include <com/sun/star/xml/dom/XElement.hpp>
++#include <com/sun/star/xml/dom/XNamedNodeMap.hpp>
+ #include <comphelper/propertyvalue.hxx>
++#include <comphelper/sequence.hxx>
+ #include <comphelper/sequenceashashmap.hxx>
++#include <comphelper/xmlencode.hxx>
++#include <oox/core/xmlfilterbase.hxx>
+ #include <osl/diagnose.h>
+ #include <sal/log.hxx>
+ #include <oox/helper/attributelist.hxx>
+@@ -275,6 +282,127 @@ TableRef TableBuffer::getTable( const OUString& rDispName ) const
+     return maNameTables.get( rDispName );
+ }
+ 
++/// 글머리: 이름으로 자식 요소를 찾는다. 이름이 비면 nIndex번째 요소
++static Reference< css::xml::dom::XNode > lcl_getChild( const Reference< css::xml::dom::XNode >& rxParent,
++    std::u16string_view rName, sal_Int32 nIndex = 0 )
++{
++    for( Reference< css::xml::dom::XNode > xNode = rxParent.is() ? rxParent->getFirstChild() : nullptr; xNode.is(); xNode = xNode->getNextSibling() )
++        if( xNode->getNodeType() == css::xml::dom::NodeType_ELEMENT_NODE
++            && (rName.empty() || xNode->getLocalName() == rName) && nIndex-- == 0 )
++            return xNode;
++    return nullptr;
++}
++
++static OUString lcl_getAttribute( const Reference< css::xml::dom::XNode >& rxNode, const OUString& rName )
++{
++    Reference< css::xml::dom::XElement > xElement( rxNode, UNO_QUERY );
++    return xElement.is() ? xElement->getAttribute( rName ) : OUString();
++}
++
++static Reference< css::xml::dom::XNode > lcl_findStyle( const Reference< css::xml::dom::XNode >& rxStyles, std::u16string_view rName )
++{
++    for( sal_Int32 i = 0; const Reference< css::xml::dom::XNode > xStyle = lcl_getChild( rxStyles, u"", i ); ++i )
++        if( lcl_getAttribute( xStyle, u"name"_ustr ) == rName )
++            return xStyle;
++    return nullptr;
++}
++
++/// 글머리: 서식(dxf)의 속을 그대로 글로 옮긴다. 이름공간이 붙은 속성과 확장은 뺀다
++static void lcl_writeChildren( OUStringBuffer& rBuffer, const Reference< css::xml::dom::XNode >& rxParent )
++{
++    for( Reference< css::xml::dom::XNode > xNode = rxParent->getFirstChild(); xNode.is(); xNode = xNode->getNextSibling() )
++    {
++        const OUString aName = xNode->getNodeType() == css::xml::dom::NodeType_ELEMENT_NODE ? xNode->getLocalName() : OUString();
++        if( aName.isEmpty() || aName == "extLst" )
++            continue;
++        rBuffer.append( "<" + aName );
++        const Reference< css::xml::dom::XNamedNodeMap > xAttribs = xNode->getAttributes();
++        for( sal_Int32 i = 0, nCount = xAttribs.is() ? xAttribs->getLength() : 0; i < nCount; ++i )
++        {
++            const Reference< css::xml::dom::XNode > xAttrib = xAttribs->item( i );
++            if( xAttrib->getNamespaceURI().isEmpty() )
++                rBuffer.append( " " + xAttrib->getLocalName() + "=\""
++                                + comphelper::string::encodeForXml( xAttrib->getNodeValue() ) + "\"" );
++        }
++        rBuffer.append( ">" );
++        lcl_writeChildren( rBuffer, xNode );
++        rBuffer.append( "</" + aName + ">" );
++    }
++}
++
++/// 글머리: 스타일 요소들을 (종류, 서식의 속 XML)로 모은다
++static void lcl_readStyleElements( std::vector< css::beans::PropertyValue >& rElements,
++    const Reference< css::xml::dom::XNode >& rxStyle, const Reference< css::xml::dom::XNode >& rxDxfs )
++{
++    for( sal_Int32 i = 0; const Reference< css::xml::dom::XNode > xElement = lcl_getChild( rxStyle, u"", i ); ++i )
++    {
++        const OUString aType = lcl_getAttribute( xElement, u"type"_ustr );
++        const OUString aDxfId = lcl_getAttribute( xElement, u"dxfId"_ustr );
++        const Reference< css::xml::dom::XNode > xDxf = aDxfId.isEmpty() ? nullptr : lcl_getChild( rxDxfs, u"", aDxfId.toInt32() );
++        if( aType.isEmpty() || !xDxf.is() )
++            continue;
++        OUStringBuffer aXml;
++        lcl_writeChildren( aXml, xDxf );
++        rElements.push_back( comphelper::makePropertyValue( aType, aXml.makeStringAndClear() ) );
++    }
++}
++
++void TableBuffer::finalizeSlicerStyles( const OUString& rStylesPath )
++{
++    static constexpr std::u16string_view aBuiltIn[] = {
++        u"SlicerStyleLight1", u"SlicerStyleLight2", u"SlicerStyleLight3", u"SlicerStyleLight4",
++        u"SlicerStyleLight5", u"SlicerStyleLight6", u"SlicerStyleOther1", u"SlicerStyleOther2",
++        u"SlicerStyleDark1",  u"SlicerStyleDark2",  u"SlicerStyleDark3",  u"SlicerStyleDark4",
++        u"SlicerStyleDark5",  u"SlicerStyleDark6" };
++    std::map< OUString, std::vector< css::beans::PropertyValue > > aStyles; // 쓰이는 사용자 정의 스타일
++    for( auto& [ rKey, rSlicer ] : maSlicers )
++    {
++        const OUString aStyle = comphelper::SequenceAsHashMap( rSlicer ).getUnpackedValueOrDefault( u"Style"_ustr, OUString() );
++        if( !aStyle.isEmpty() && std::find( std::begin( aBuiltIn ), std::end( aBuiltIn ), std::u16string_view( aStyle ) ) == std::end( aBuiltIn ) )
++            aStyles[ aStyle ];
++    }
++    if( aStyles.empty() )
++        return;
++
++    const Reference< css::xml::dom::XDocument > xDocument = getOoxFilter().importFragment( rStylesPath );
++    const Reference< css::xml::dom::XNode > xRoot = lcl_getChild( xDocument, u"styleSheet" );
++    const Reference< css::xml::dom::XNode > xExtLst = lcl_getChild( xRoot, u"extLst" );
++    Reference< css::xml::dom::XNode > xItemDxfs, xSlicerStyles;
++    for( sal_Int32 i = 0; const Reference< css::xml::dom::XNode > xExt = lcl_getChild( xExtLst, u"ext", i ); ++i )
++    {
++        const OUString aUri = lcl_getAttribute( xExt, u"uri"_ustr );
++        if( aUri.equalsIgnoreAsciiCase( "{46F421CA-312F-682f-3DD2-61675219B42D}" ) )
++            xItemDxfs = lcl_getChild( xExt, u"dxfs" );
++        else if( aUri.equalsIgnoreAsciiCase( "{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}" ) )
++            xSlicerStyles = lcl_getChild( xExt, u"slicerStyles" );
++    }
++    const Reference< css::xml::dom::XNode > xTableStyles = lcl_getChild( xRoot, u"tableStyles" );
++    for( auto& [ rName, rElements ] : aStyles )
++    {
++        const Reference< css::xml::dom::XNode > xSlicerStyle = lcl_findStyle( xSlicerStyles, rName );
++        const Reference< css::xml::dom::XNode > xTableStyle = lcl_findStyle( xTableStyles, rName );
++        // 표에도 쓰는 스타일이면 표 스타일로 따로 저장되므로 겹쳐 쓰지 않는다
++        const OUString aForTable = lcl_getAttribute( xTableStyle, u"table"_ustr );
++        if( !xSlicerStyle.is() || (aForTable != "0" && aForTable != "false") )
++            continue;
++        lcl_readStyleElements( rElements, xTableStyle, lcl_getChild( xRoot, u"dxfs" ) );
++        lcl_readStyleElements( rElements, lcl_getChild( xSlicerStyle, u"slicerStyleElements" ), xItemDxfs );
++    }
++
++    for( auto& [ rKey, rSlicer ] : maSlicers )
++    {
++        comphelper::SequenceAsHashMap aProps( rSlicer );
++        const auto it = aStyles.find( aProps.getUnpackedValueOrDefault( u"Style"_ustr, OUString() ) );
++        if( it == aStyles.end() )
++            continue;
++        if( it->second.empty() )
++            aProps[ u"Style"_ustr ] <<= OUString();
++        else
++            aProps[ u"StyleElements"_ustr ] <<= comphelper::containerToSequence( it->second );
++        rSlicer = aProps.getAsConstPropertyValueList();
++    }
++}
++
+ void TableBuffer::importSlicer( const AttributeList& rAttribs )
+ {
+     const OUString aName = rAttribs.getXString( XML_name, OUString() );
+@@ -286,15 +414,7 @@ void TableBuffer::importSlicer( const AttributeList& rAttribs )
+ 
+     const sal_uInt32 nColumns = rAttribs.getUnsigned( XML_columnCount, 1 );
+     const sal_uInt32 nRowHeight = rAttribs.getUnsigned( XML_rowHeight, 0 );
+-    // 글머리: 사용자 정의 슬라이서 스타일은 저장하지 않으므로 이름도 남기지 않는다(기본 모양이 된다)
+-    static constexpr std::u16string_view aStyles[] = {
+-        u"SlicerStyleLight1", u"SlicerStyleLight2", u"SlicerStyleLight3", u"SlicerStyleLight4",
+-        u"SlicerStyleLight5", u"SlicerStyleLight6", u"SlicerStyleOther1", u"SlicerStyleOther2",
+-        u"SlicerStyleDark1",  u"SlicerStyleDark2",  u"SlicerStyleDark3",  u"SlicerStyleDark4",
+-        u"SlicerStyleDark5",  u"SlicerStyleDark6" };
+-    OUString aStyle = rAttribs.getXString( XML_style, OUString() );
+-    if( std::find( std::begin( aStyles ), std::end( aStyles ), std::u16string_view( aStyle ) ) == std::end( aStyles ) )
+-        aStyle.clear();
++    const OUString aStyle = rAttribs.getXString( XML_style, OUString() );
+ 
+     maSlicers.try_emplace( ScGlobal::getCharClass().uppercase( aName ),
+         Sequence< css::beans::PropertyValue >{
+diff --git a/engine/sc/source/filter/oox/tablefragment.cxx b/engine/sc/source/filter/oox/tablefragment.cxx
+index 6b37dae..fafc957 100644
+--- a/engine/sc/source/filter/oox/tablefragment.cxx
++++ b/engine/sc/source/filter/oox/tablefragment.cxx
+@@ -108,10 +108,12 @@ SlicerFragment::SlicerFragment( const WorkbookHelper& rHelper, const OUString& r
+ void SlicerFragment::importParts( WorkbookHelper& rHelper, const Relations& rRelations, std::u16string_view rType )
+ {
+     const OUString aType = OUString::Concat( u"http://schemas.microsoft.com/office/2007/relationships/" ) + rType;
++    // 엑셀이 받지 않는 상태라 우리만 읽게 저장해 둔 것
++    const OUString aKeptType = OUString::Concat( u"http://schemas.libreoffice.org/office/relationships/" ) + rType;
+     std::set< OUString > aDone;
+     for( const auto& rEntry : rRelations )
+     {
+-        if( rEntry.second.maType != aType )
++        if( rEntry.second.maType != aType && rEntry.second.maType != aKeptType )
+             continue;
+         // 바깥을 가리키는 관계는 빈 경로가 된다
+         const OUString aPath = rRelations.getFragmentPathFromRelation( rEntry.second );
+diff --git a/engine/sc/source/filter/oox/workbookfragment.cxx b/engine/sc/source/filter/oox/workbookfragment.cxx
+index df4dc04..f190769 100644
+--- a/engine/sc/source/filter/oox/workbookfragment.cxx
++++ b/engine/sc/source/filter/oox/workbookfragment.cxx
+@@ -563,6 +563,7 @@ void WorkbookFragment::finalizeImport()
+     getTables().finalizeImport();
+     getTables().applyTableColumns();
+     SlicerFragment::importParts( *this, getRelations(), u"slicerCache" );
++    getTables().finalizeSlicerStyles( getFragmentPathFromFirstTypeFromOfficeDoc( u"styles" ) );
+     getDefinedNames().finalizeImport();
+     // open the VBA project storage
+     OUString aVbaFragmentPath = getFragmentPathFromFirstType( CREATE_MSOFFICE_RELATION_TYPE( "vbaProject" ) );
+diff --git a/engine/sc/source/filter/xcl97/xcl97rec.cxx b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+index d117e05..a2e8f01 100644
+--- a/engine/sc/source/filter/xcl97/xcl97rec.cxx
++++ b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+@@ -1428,7 +1428,7 @@ sal_Int32 ScURLTransformer::getExternalLinkIndex(const OUString& rUrl) const
+ 
+ namespace {
+ 
+-/// 글머리: 엑셀 묶음에는 개체 자료를 담을 자리가 없어 시트에 따로 쓴 개체를 묶음에서 뺀다
++/// 글머리: 엑셀 묶음에는 개체 자료를 담을 자리가 없어 시트에 따로 쓴 개체를 묶음에서 뺀다. 슬라이서는 묶음 안에서도 슬라이서로 쓴다
+ class ScShapeExport : public ShapeExport
+ {
+     XclExpXmlStream& mrStrm;
+@@ -1453,6 +1453,65 @@ public:
+         }
+         return ShapeExport::WriteOLE2Shape( xShape );
+     }
++
++    ShapeExport& WriteShape( const Reference< XShape >& xShape ) override
++    {
++        const SdrObject* pObj = SdrObject::getSdrObjectFromXShape( xShape );
++        XclExpSlicerKind eKind = XclExpSlicerKind::Table;
++        const OUString aName = pObj && XclExpTablesManager::IsSlicer( *pObj )
++            ? mrStrm.GetRoot().GetTablesManager().TakeSlicerName( *pObj, eKind ) : OUString();
++        if( aName.isEmpty() )
++            return ShapeExport::WriteShape( xShape );
++
++        static constexpr OString aSlicerNS = "http://schemas.microsoft.com/office/drawing/2010/slicer"_ostr;
++        sax_fastparser::FSHelperPtr pDrawing = GetFS();
++        pDrawing->startElement( FSNS( XML_mc, XML_AlternateContent ),
++            FSNS( XML_xmlns, XML_mc ), mrStrm.getNamespaceURL( OOX_NS( mce ) ) );
++        // 피벗 슬라이서는 Excel 2010, 표 슬라이서는 Excel 2013부터 있다. 엑셀이 받지 않는 것은 Fallback의 도형만 보인다
++        switch( eKind )
++        {
++            case XclExpSlicerKind::Pivot:
++                pDrawing->startElement( FSNS( XML_mc, XML_Choice ),
++                    FSNS( XML_xmlns, XML_a14 ), "http://schemas.microsoft.com/office/drawing/2010/main", XML_Requires, "a14" );
++                break;
++            case XclExpSlicerKind::Table:
++                pDrawing->startElement( FSNS( XML_mc, XML_Choice ),
++                    FSNS( XML_xmlns, XML_sle15 ), "http://schemas.microsoft.com/office/drawing/2012/slicer", XML_Requires, "sle15" );
++                break;
++            case XclExpSlicerKind::Kept:
++                pDrawing->startElement( FSNS( XML_mc, XML_Choice ),
++                    FSNS( XML_xmlns, XML_loext ), mrStrm.getNamespaceURL( OOX_NS( loext ) ), XML_Requires, "loext" );
++                break;
++        }
++        pDrawing->startElement( FSNS( XML_xdr, XML_graphicFrame ), XML_macro, "" );
++        pDrawing->startElement( FSNS( XML_xdr, XML_nvGraphicFramePr ) );
++        pDrawing->singleElement( FSNS( XML_xdr, XML_cNvPr ),
++            XML_id, OString::number( mrStrm.GetUniqueId() ), XML_name, aName );
++        pDrawing->singleElement( FSNS( XML_xdr, XML_cNvGraphicFramePr ) );
++        pDrawing->endElement( FSNS( XML_xdr, XML_nvGraphicFramePr ) );
++        if( pObj->getParentSdrObjectFromSdrObject() )
++            WriteShapeTransformation( xShape, XML_xdr, false, false, true ); // 묶음 안에서는 앵커가 자리를 정하지 않는다
++        else
++        {
++            pDrawing->startElement( FSNS( XML_xdr, XML_xfrm ) );
++            pDrawing->singleElement( FSNS( XML_a, XML_off ), XML_x, "0", XML_y, "0" );
++            pDrawing->singleElement( FSNS( XML_a, XML_ext ), XML_cx, "0", XML_cy, "0" );
++            pDrawing->endElement( FSNS( XML_xdr, XML_xfrm ) );
++        }
++        pDrawing->startElement( FSNS( XML_a, XML_graphic ) );
++        pDrawing->startElement( FSNS( XML_a, XML_graphicData ), XML_uri, aSlicerNS );
++        pDrawing->singleElement( FSNS( XML_sle, XML_slicer ),
++            FSNS( XML_xmlns, XML_sle ), aSlicerNS, XML_name, aName );
++        pDrawing->endElement( FSNS( XML_a, XML_graphicData ) );
++        pDrawing->endElement( FSNS( XML_a, XML_graphic ) );
++        pDrawing->endElement( FSNS( XML_xdr, XML_graphicFrame ) );
++        pDrawing->endElement( FSNS( XML_mc, XML_Choice ) );
++        pDrawing->startElement( FSNS( XML_mc, XML_Fallback ) );
++        ShapeExport::WriteShape( xShape );
++        pDrawing->endElement( FSNS( XML_mc, XML_Fallback ) );
++        pDrawing->endElement( FSNS( XML_mc, XML_AlternateContent ) );
++        return *this;
++    }
+ };
+ 
+ }
+@@ -1490,14 +1549,10 @@ void XclObjAny::SaveXml( XclExpXmlStream& rStrm )
+     }
+ 
+     // 글머리: 이어진 표나 열이 없어진 슬라이서는 엑셀에서처럼 도형째 뺀다
+-    OUString aSlicerName;
+-    bool bPivotSlicer = false;
+-    if (pObject && XclExpTablesManager::IsSlicer(*pObject))
+-    {
+-        aSlicerName = rStrm.GetRoot().GetTablesManager().TakeSlicerName(mnScTab, *pObject, bPivotSlicer);
+-        if (aSlicerName.isEmpty())
+-            return;
+-    }
++    XclExpSlicerKind eSlicerKind = XclExpSlicerKind::Table;
++    if (pObject && XclExpTablesManager::IsSlicer(*pObject)
++        && rStrm.GetRoot().GetTablesManager().TakeSlicerName(*pObject, eSlicerKind).isEmpty())
++        return;
+ 
+     sax_fastparser::FSHelperPtr pDrawing = rStrm.GetCurrentStream();
+ 
+@@ -1539,51 +1594,10 @@ void XclObjAny::SaveXml( XclExpXmlStream& rStrm )
+             }
+         }
+ 
+-        if (!aSlicerName.isEmpty())
+-        {
+-            static constexpr OString aSlicerNS = "http://schemas.microsoft.com/office/drawing/2010/slicer"_ostr;
+-            pDrawing->startElement(FSNS(XML_mc, XML_AlternateContent),
+-                FSNS(XML_xmlns, XML_mc), rStrm.getNamespaceURL(OOX_NS(mce)));
+-            // 피벗 슬라이서는 Excel 2010, 표 슬라이서는 Excel 2013부터 있다
+-            if (bPivotSlicer)
+-                pDrawing->startElement(FSNS(XML_mc, XML_Choice),
+-                    FSNS(XML_xmlns, XML_a14), "http://schemas.microsoft.com/office/drawing/2010/main",
+-                    XML_Requires, "a14");
+-            else
+-                pDrawing->startElement(FSNS(XML_mc, XML_Choice),
+-                    FSNS(XML_xmlns, XML_sle15), "http://schemas.microsoft.com/office/drawing/2012/slicer",
+-                    XML_Requires, "sle15");
+-            pDrawing->startElement(FSNS(XML_xdr, XML_graphicFrame), XML_macro, "");
+-            pDrawing->startElement(FSNS(XML_xdr, XML_nvGraphicFramePr));
+-            pDrawing->singleElement(FSNS(XML_xdr, XML_cNvPr),
+-                XML_id, OString::number(rStrm.GetUniqueId()), XML_name, aSlicerName);
+-            pDrawing->singleElement(FSNS(XML_xdr, XML_cNvGraphicFramePr));
+-            pDrawing->endElement(FSNS(XML_xdr, XML_nvGraphicFramePr));
+-            pDrawing->startElement(FSNS(XML_xdr, XML_xfrm));
+-            pDrawing->singleElement(FSNS(XML_a, XML_off), XML_x, "0", XML_y, "0");
+-            pDrawing->singleElement(FSNS(XML_a, XML_ext), XML_cx, "0", XML_cy, "0");
+-            pDrawing->endElement(FSNS(XML_xdr, XML_xfrm));
+-            pDrawing->startElement(FSNS(XML_a, XML_graphic));
+-            pDrawing->startElement(FSNS(XML_a, XML_graphicData), XML_uri, aSlicerNS);
+-            pDrawing->singleElement(FSNS(XML_sle, XML_slicer),
+-                FSNS(XML_xmlns, XML_sle), aSlicerNS, XML_name, aSlicerName);
+-            pDrawing->endElement(FSNS(XML_a, XML_graphicData));
+-            pDrawing->endElement(FSNS(XML_a, XML_graphic));
+-            pDrawing->endElement(FSNS(XML_xdr, XML_graphicFrame));
+-            pDrawing->endElement(FSNS(XML_mc, XML_Choice));
+-            pDrawing->startElement(FSNS(XML_mc, XML_Fallback));
+-        }
+-
+         if (bWriteAsShape)
+         {
+             aDML.WriteShape( mxShape );
+         }
+-
+-        if (!aSlicerName.isEmpty())
+-        {
+-            pDrawing->endElement(FSNS(XML_mc, XML_Fallback));
+-            pDrawing->endElement(FSNS(XML_mc, XML_AlternateContent));
+-        }
+     }
+ 
+     pDrawing->singleElement( FSNS( XML_xdr, XML_clientData)

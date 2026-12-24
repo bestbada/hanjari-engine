@@ -1,0 +1,629 @@
+diff --git a/engine/sw/source/filter/ww8/docxexport.cxx b/engine/sw/source/filter/ww8/docxexport.cxx
+--- a/engine/sw/source/filter/ww8/docxexport.cxx
++++ b/engine/sw/source/filter/ww8/docxexport.cxx
+@@ -1340,7 +1340,9 @@
+ void DocxExport::WriteSettings()
+ {
+     SwViewShell *pViewShell(m_rDoc.getIDocumentLayoutAccess().GetCurrentViewShell());
+-    if( !pViewShell && !m_aSettings.hasData() && !m_pAttrOutput->HasFootnotes() && !m_pAttrOutput->HasEndnotes())
++    // 메일 머지의 결과는 화면 없이 저장한다. 설정이 빠지면 Word가 옛 호환 모드로 연다.
++    if( !pViewShell && !m_aSettings.hasData() && !m_pAttrOutput->HasFootnotes() && !m_pAttrOutput->HasEndnotes()
++        && !m_rDoc.IsInMailMerge() )
+         return;
+ 
+     SwDocShell* pDocShell = m_rDoc.GetDocShell();
+diff --git a/engine/sw/source/uibase/dbui/filemailmerge.cxx b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+--- a/engine/sw/source/uibase/dbui/filemailmerge.cxx
++++ b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+@@ -12,6 +12,7 @@
+ #include <com/sun/star/container/XIndexAccess.hpp>
+ #include <com/sun/star/document/MacroExecMode.hpp>
+ #include <com/sun/star/document/UpdateDocMode.hpp>
++#include <com/sun/star/frame/XStorable.hpp>
+ #include <com/sun/star/lang/XMultiServiceFactory.hpp>
+ #include <com/sun/star/sheet/XCellRangeAddressable.hpp>
+ #include <com/sun/star/sheet/XSpreadsheet.hpp>
+@@ -21,26 +22,41 @@
+ #include <com/sun/star/ui/dialogs/TemplateDescription.hpp>
+ 
+ #include <comphelper/diagnose_ex.hxx>
++#include <comphelper/kit.hxx>
+ #include <comphelper/processfactory.hxx>
++#include <comphelper/propertyvalue.hxx>
++#include <comphelper/scopeguard.hxx>
+ #include <sfx2/docfile.hxx>
+ #include <sfx2/fcontnr.hxx>
+ #include <sfx2/filedlghelper.hxx>
++#include <sfx2/kit/helper.hxx>
+ #include <sfx2/objsh.hxx>
+ #include <sfx2/sfxsids.hrc>
++#include <sfx2/viewfrm.hxx>
+ #include <svl/eitem.hxx>
+ #include <svl/hint.hxx>
+ #include <svl/intitem.hxx>
+ #include <svl/lstner.hxx>
+ #include <tools/stream.hxx>
+ #include <tools/urlobj.hxx>
++#include <unotools/tempfile.hxx>
+ #include <vcl/svapp.hxx>
+ #include <vcl/weld.hxx>
+ 
++#include <IDocumentContentOperations.hxx>
+ #include <IDocumentFieldsAccess.hxx>
+ #include <IDocumentState.hxx>
++#include <IDocumentUndoRedo.hxx>
+ #include <dbfld.hxx>
+ #include <doc.hxx>
++#include <docsh.hxx>
+ #include <fmtfld.hxx>
++#include <fmtpdsc.hxx>
++#include <frmfmt.hxx>
++#include <ndtxt.hxx>
++#include <pagedesc.hxx>
++#include <pam.hxx>
++#include <swtable.hxx>
+ #include <swtypes.hxx>
+ #include <swwait.hxx>
+ #include <txtfld.hxx>
+@@ -65,6 +81,8 @@
+ constexpr sal_uInt64 MAX_TEXT_BYTES = 50 * 1024 * 1024;
+ constexpr sal_Int32 MAX_COLUMNS = 256;
+ constexpr sal_Int32 MAX_ROWS = 20000;
++// 기존 한자리와 같다. 결과 문서 하나에 모두 들어가므로 램도 이만큼으로 묶인다.
++constexpr sal_Int64 MAX_MERGED = 100;
+ 
+ /// 문서에 넣을 수 있는 글로 다듬는다. 줄바꿈은 남기고, 엔진이 표식으로 쓰는 제어 문자는 뺀다.
+ OUString lcl_CleanValue(const OUString& rValue)
+@@ -349,6 +367,158 @@
+     }
+ }
+ 
++/// 받는 사람 목록에서 이 필드의 열을 찾는다. 없으면 -1.
++sal_Int32 lcl_FindColumn(const MergeTable& rTable, const SwDBFieldType& rType)
++{
++    for (size_t n = 0; n < rTable.aFields.size(); ++n)
++        if (rTable.aFields[n].equalsIgnoreAsciiCase(rType.GetColumnName()))
++            return n;
++    return -1;
++}
++
++/// 아직 필드로 남아 있는 병합 필드를 이 레코드의 글로 바꾼다. 목록에 없는 필드는 그대로 둔다.
++void lcl_FillFields(SwDoc& rDoc, const MergeTable& rTable, const std::vector<OUString>& rRow)
++{
++    // 필드를 지우면 필드 종류도 사라질 수 있으므로 먼저 모두 모은다
++    std::vector<std::pair<const SwTextField*, sal_Int32>> aFound;
++    lcl_ForEachMergeField(rDoc, [&](SwDBFieldType& rType) {
++        const sal_Int32 nColumn = lcl_FindColumn(rTable, rType);
++        if (nColumn == -1)
++            return;
++        std::vector<SwFormatField*> aFormats;
++        rType.GatherFields(aFormats);
++        for (const SwFormatField* pFormat : aFormats)
++            aFound.emplace_back(pFormat->GetTextField(), nColumn);
++    });
++
++    IDocumentContentOperations& rContent = rDoc.getIDocumentContentOperations();
++    for (const auto& [pField, nColumn] : aFound)
++    {
++        SwPaM aInsertPam(*pField->GetpTextNode(), pField->GetStart());
++        aInsertPam.SetMark();
++        aInsertPam.Move();
++        if (rRow[nColumn].isEmpty())
++        {
++            rContent.DeleteAndJoin(aInsertPam);
++            continue;
++        }
++        // 필드의 서식이 남도록 글을 필드 뒤에 먼저 넣고 필드를 지운다(SwDoc::ConvertFieldsToText와 같은 차례)
++        SwPaM aDeletePam(*aInsertPam.GetMark(), *aInsertPam.GetPoint());
++        aDeletePam.Move(fnMoveBackward);
++        aInsertPam.DeleteMark();
++        rContent.InsertString(aInsertPam, rRow[nColumn]);
++        aDeletePam.Move();
++        rContent.DeleteAndJoin(aDeletePam);
++    }
++}
++
++bool lcl_HasFieldInHeaderFooter(SwDoc& rDoc)
++{
++    bool bRet = false;
++    lcl_ForEachMergeField(rDoc, [&](SwDBFieldType& rType) {
++        std::vector<SwFormatField*> aFormats;
++        rType.GatherFields(aFormats);
++        for (const SwFormatField* pFormat : aFormats)
++            bRet = bRet || rDoc.IsInHeaderFooter(*pFormat->GetTextField()->GetpTextNode());
++    });
++    return bRet;
++}
++
++/// 방금 붙인 레코드가 새 쪽, 새 쪽 번호로 시작하게 한다. 머리말에 병합 필드가 있으면 레코드마다
++/// 쪽 스타일을 따로 만들어 머리말의 값이 서로 달라지게 한다.
++void lcl_StartRecordOnNewPage(SwDoc& rSource, SwDoc& rTarget, const SwNodeIndex& rStart,
++                              bool bOwnHeaders)
++{
++    std::map<const SwPageDesc*, SwPageDesc*> aCopies;
++    const std::function<SwPageDesc*(const SwPageDesc&)> getCopy
++        = [&](const SwPageDesc& rDesc) -> SwPageDesc* {
++        if (const auto it = aCopies.find(&rDesc); it != aCopies.end())
++            return it->second;
++        UIName aName;
++        for (size_t n = rTarget.GetPageDescCnt();; ++n)
++        {
++            aName = UIName(rDesc.GetName().toString() + " " + OUString::number(n));
++            if (!rTarget.FindPageDesc(aName))
++                break;
++        }
++        SwPageDesc* pCopy = rTarget.MakePageDesc(aName);
++        aCopies[&rDesc] = pCopy; // 다음 스타일이 서로를 가리킬 수 있어 먼저 적어 둔다
++        rTarget.CopyPageDesc(rDesc, *pCopy, false);
++        pCopy->SetFollow(rDesc.GetFollow() == &rDesc ? pCopy : getCopy(*rDesc.GetFollow()));
++        return pCopy;
++    };
++
++    bool bFirst = true;
++    for (SwNodeIndex aIdx(rStart); aIdx < rTarget.GetNodes().GetEndOfContent(); ++aIdx)
++    {
++        SwTextNode* pText = aIdx.GetNode().GetTextNode();
++        SwTableNode* pTable = aIdx.GetNode().GetTableNode();
++        if (!pText && !pTable)
++            continue;
++        SwFrameFormat* pTableFormat = pTable ? pTable->GetTable().GetFrameFormat() : nullptr;
++        const SfxItemSet& rSet
++            = pText ? static_cast<const SfxItemSet&>(pText->GetSwAttrSet()) : pTableFormat->GetAttrSet();
++        const SwFormatPageDesc* pOld = rSet.GetItemIfSet(RES_PAGEDESC, false);
++
++        const SwPageDesc* pDesc = nullptr; // 원본 문서의 쪽 스타일
++        if (pOld && pOld->GetPageDesc())
++            pDesc = rSource.FindPageDesc(pOld->GetPageDesc()->GetName());
++        else if (bFirst)
++        {
++            const SwNodes& rNodes = rSource.GetNodes();
++            pDesc = rNodes[rNodes.GetEndOfExtras().GetIndex() + SwNodeOffset(2)]->FindPageDesc();
++            if (!pDesc)
++                pDesc = &rSource.GetPageDesc(0);
++        }
++        if (pDesc && (bFirst || bOwnHeaders))
++        {
++            SwFormatPageDesc aNew(bOwnHeaders ? getCopy(*pDesc)
++                                              : rTarget.FindPageDesc(pDesc->GetName()));
++            if (pOld && pOld->GetNumOffset())
++                aNew.SetNumOffset(pOld->GetNumOffset());
++            else if (bFirst)
++                aNew.SetNumOffset(1);
++            if (pText)
++                pText->SetAttr(aNew);
++            else
++                pTableFormat->SetFormatAttr(aNew);
++        }
++        bFirst = false;
++        if (!bOwnHeaders)
++            break;
++        if (pTable)
++            aIdx = *pTable->EndOfSectionNode(); // 표 안의 문단은 쪽을 나누지 못한다
++    }
++}
++
++/// 원본 문서는 건드리지 않고, 레코드마다 사본을 이어 붙인 새 문서를 만든다.
++rtl::Reference<SfxObjectShell> lcl_Merge(SwWrtShell& rShell, const MergeTable& rTable,
++                                         size_t nFrom, size_t nTo)
++{
++    SwDoc& rSource = *rShell.GetDoc();
++    rtl::Reference<SfxObjectShell> xShell = rSource.CreateCopy(true, true);
++    SwDoc& rTarget = *static_cast<SwDocShell*>(xShell.get())->GetDoc();
++    rTarget.GetIDocumentUndoRedo().DoUndo(false);
++    rTarget.SetInMailMerge(true);
++    rTarget.ReplaceDocumentProperties(rSource);
++
++    const bool bOwnHeaders = lcl_HasFieldInHeaderFooter(rSource);
++    // 쪽에 고정한 그림의 자리. 레코드는 늘 홀수 쪽에서 시작한다.
++    int nPages = 0;
++    const int nSourcePages = (rShell.GetPageCnt() + 1) / 2 * 2;
++    for (size_t n = nFrom; n <= nTo; ++n)
++    {
++        const bool bFirst = n == nFrom;
++        const SwNodeIndex aStart
++            = rTarget.AppendDoc(rSource, 0, /*bDeletePrevious=*/bFirst, nPages, n - nFrom + 1);
++        if (!bFirst)
++            lcl_StartRecordOnNewPage(rSource, rTarget, aStart, bOwnHeaders);
++        lcl_FillFields(rTarget, rTable, rTable.aRows[n]);
++        nPages += nSourcePages;
++    }
++    return xShell;
++}
++
+ /// 필드가 화면에 보이는 모양만 다시 그린다. 문서는 고친 것이 되지 않고 실행 취소에도 안 쌓인다.
+ void lcl_RedrawMergeFields(SwWrtShell& rShell)
+ {
+@@ -384,6 +554,17 @@
+     std::unique_ptr<weld::SpinButton> m_xRecord;
+     std::unique_ptr<weld::Button> m_xNext;
+     std::unique_ptr<weld::Button> m_xLast;
++    std::unique_ptr<weld::ComboBox> m_xFormat;
++    std::unique_ptr<weld::RadioButton> m_xAll;
++    std::unique_ptr<weld::RadioButton> m_xCurrent;
++    std::unique_ptr<weld::RadioButton> m_xRange;
++    std::unique_ptr<weld::SpinButton> m_xFrom;
++    std::unique_ptr<weld::SpinButton> m_xTo;
++    std::unique_ptr<weld::Button> m_xMerge;
++
++    /// 병합한 파일이 든 폴더. 받는 사람의 개인정보라 다시 병합하거나 창을 닫으면 지운다.
++    std::unique_ptr<utl::TempFileNamed> m_xFolder;
++    bool m_bMerging = false;
+ 
+     DECL_LINK(BrowseHdl, weld::Button&, void);
+     DECL_LINK(FilePickedHdl, sfx2::FileDialogHelper*, void);
+@@ -391,6 +572,8 @@
+     DECL_LINK(ToggleHdl, weld::Toggleable&, void);
+     DECL_LINK(MoveHdl, weld::Button&, void);
+     DECL_LINK(RecordHdl, weld::SpinButton&, void);
++    DECL_LINK(RangeHdl, weld::Toggleable&, void);
++    DECL_LINK(MergeHdl, weld::Button&, void);
+ 
+     virtual void Notify(SfxBroadcaster& rBC, const SfxHint& rHint) override;
+ 
+@@ -399,6 +582,7 @@
+     void UpdateControls();
+     void ApplyToDocument();
+     void ClearDocument();
++    void Merge(size_t nFrom, size_t nTo);
+ 
+ public:
+     explicit FileMailMergeDlg(SwView& rView);
+@@ -423,6 +607,13 @@
+     , m_xRecord(m_xBuilder->weld_spin_button(u"record"_ustr))
+     , m_xNext(m_xBuilder->weld_button(u"next"_ustr))
+     , m_xLast(m_xBuilder->weld_button(u"last"_ustr))
++    , m_xFormat(m_xBuilder->weld_combo_box(u"format"_ustr))
++    , m_xAll(m_xBuilder->weld_radio_button(u"all"_ustr))
++    , m_xCurrent(m_xBuilder->weld_radio_button(u"current"_ustr))
++    , m_xRange(m_xBuilder->weld_radio_button(u"range"_ustr))
++    , m_xFrom(m_xBuilder->weld_spin_button(u"from"_ustr))
++    , m_xTo(m_xBuilder->weld_spin_button(u"to"_ustr))
++    , m_xMerge(m_xBuilder->weld_button(u"merge"_ustr))
+ {
+     StartListening(rView);
+     m_xBrowse->connect_clicked(LINK(this, FileMailMergeDlg, BrowseHdl));
+@@ -432,6 +623,8 @@
+     for (weld::Button* pButton : { m_xFirst.get(), m_xPrevious.get(), m_xNext.get(), m_xLast.get() })
+         pButton->connect_clicked(LINK(this, FileMailMergeDlg, MoveHdl));
+     m_xRecord->connect_value_changed(LINK(this, FileMailMergeDlg, RecordHdl));
++    m_xRange->connect_toggled(LINK(this, FileMailMergeDlg, RangeHdl));
++    m_xMerge->connect_clicked(LINK(this, FileMailMergeDlg, MergeHdl));
+     UpdateControls();
+ }
+ 
+@@ -473,14 +666,20 @@
+     m_xInsert->set_sensitive(bTable);
+     m_xHighlight->set_sensitive(bTable);
+     m_xPreview->set_sensitive(bTable);
+-    const bool bPreview = bTable && m_xPreview->get_active();
+     const sal_Int64 nRecord = m_xRecord->get_value();
+     const sal_Int64 nCount = m_aTable.aRows.size();
+-    m_xRecord->set_sensitive(bPreview);
+-    m_xFirst->set_sensitive(bPreview && nRecord > 1);
+-    m_xPrevious->set_sensitive(bPreview && nRecord > 1);
+-    m_xNext->set_sensitive(bPreview && nRecord < nCount);
+-    m_xLast->set_sensitive(bPreview && nRecord < nCount);
++    m_xRecord->set_sensitive(bTable);
++    m_xFirst->set_sensitive(bTable && nRecord > 1);
++    m_xPrevious->set_sensitive(bTable && nRecord > 1);
++    m_xNext->set_sensitive(bTable && nRecord < nCount);
++    m_xLast->set_sensitive(bTable && nRecord < nCount);
++    m_xFormat->set_sensitive(bTable);
++    m_xAll->set_sensitive(bTable);
++    m_xCurrent->set_sensitive(bTable);
++    m_xRange->set_sensitive(bTable);
++    m_xFrom->set_sensitive(bTable && m_xRange->get_active());
++    m_xTo->set_sensitive(bTable && m_xRange->get_active());
++    m_xMerge->set_sensitive(bTable);
+ }
+ 
+ void FileMailMergeDlg::ApplyToDocument()
+@@ -497,15 +696,9 @@
+     lcl_ForEachMergeField(*m_xDoc, [&](SwDBFieldType& rType) {
+         rType.SetHighlight(bHighlight);
+         std::optional<OUString> oPreview;
+-        for (size_t n = 0; pRow && n < m_aTable.aFields.size(); ++n)
+-        {
+-            // 필드 하나는 화면에서 한 줄로 이어 그리므로 줄바꿈은 병합한 결과에만 나온다
+-            if (m_aTable.aFields[n].equalsIgnoreAsciiCase(rType.GetColumnName()))
+-            {
+-                oPreview = (*pRow)[n].replace('\n', ' ');
+-                break;
+-            }
+-        }
++        // 필드 하나는 화면에서 한 줄로 이어 그리므로 줄바꿈은 병합한 결과에만 나온다
++        if (const sal_Int32 nColumn = lcl_FindColumn(m_aTable, rType); pRow && nColumn != -1)
++            oPreview = (*pRow)[nColumn].replace('\n', ' ');
+         rType.SetPreview(oPreview);
+     });
+     lcl_RedrawMergeFields(m_pView->GetWrtShell());
+@@ -535,8 +728,12 @@
+     for (const OUString& rField : m_aTable.aFields)
+         m_xFields->append_text(rField);
+     m_xFields->set_active(0);
+-    m_xRecord->set_range(1, m_aTable.aRows.size());
+-    m_xRecord->set_value(1);
++    for (weld::SpinButton* pSpin : { m_xRecord.get(), m_xFrom.get(), m_xTo.get() })
++    {
++        pSpin->set_range(1, m_aTable.aRows.size());
++        pSpin->set_value(1);
++    }
++    m_xTo->set_value(m_aTable.aRows.size());
+     ApplyToDocument();
+ }
+ 
+@@ -590,6 +787,102 @@
+ 
+ IMPL_LINK_NOARG(FileMailMergeDlg, RecordHdl, weld::SpinButton&, void) { ApplyToDocument(); }
+ 
++IMPL_LINK_NOARG(FileMailMergeDlg, RangeHdl, weld::Toggleable&, void) { UpdateControls(); }
++
++IMPL_LINK_NOARG(FileMailMergeDlg, MergeHdl, weld::Button&, void)
++{
++    if (!m_pView || m_aTable.aRows.empty() || m_bMerging)
++        return;
++    const sal_Int64 nCount = m_aTable.aRows.size();
++    sal_Int64 nFrom = 1;
++    sal_Int64 nTo = nCount;
++    if (m_xCurrent->get_active())
++        nFrom = nTo = std::clamp<sal_Int64>(m_xRecord->get_value(), 1, nCount);
++    else if (m_xRange->get_active())
++    {
++        nFrom = std::clamp<sal_Int64>(m_xFrom->get_value(), 1, nCount);
++        nTo = std::clamp<sal_Int64>(m_xTo->get_value(), 1, nCount);
++        if (nFrom > nTo)
++        {
++            ShowMessage(u"시작 레코드는 마지막 레코드보다 클 수 없습니다."_ustr);
++            return;
++        }
++    }
++    if (nTo - nFrom >= MAX_MERGED)
++    {
++        ShowMessage(u"한 번에 100명까지 병합할 수 있습니다. 시작과 마지막 레코드를 정해 나누어 "
++                    "병합하세요."_ustr);
++        return;
++    }
++    Merge(nFrom - 1, nTo - 1);
++}
++
++void FileMailMergeDlg::Merge(size_t nFrom, size_t nTo)
++{
++    // 저장하는 동안 진행 표시가 다른 일을 처리해 이 단추가 또 눌릴 수 있다
++    m_bMerging = true;
++    const comphelper::ScopeGuard aMergingGuard([this] { m_bMerging = false; });
++
++    const bool bPdf = m_xFormat->get_active() == 0;
++    const int nKitView = KitHelper::getCurrentView();
++    SwView& rView = *m_pView;
++    m_xFolder.reset();
++    rtl::Reference<SfxObjectShell> xMerged;
++    OUString aURL;
++    try
++    {
++        SwWait aWait(*rView.GetDocShell(), true);
++        xMerged = lcl_Merge(rView.GetWrtShell(), m_aTable, nFrom, nTo);
++        // PDF는 쪽 배치가 있어야 만들 수 있다. docx는 화면 없이 저장한다.
++        if (bPdf)
++        {
++            // 새 화면은 지금 문서 번호를 물려받아 "같은 문서의 다른 사용자"가 된다. 숨은 화면의 커서가
++            // 사용자에게 보이지 않게, 0부터 세는 문서 번호와 겹치지 않는 번호를 준다.
++            const ViewShellDocId nDocId = comphelper::COKit::getDocId();
++            const comphelper::ScopeGuard aDocIdGuard(
++                [nDocId] { comphelper::COKit::setDocId(nDocId); });
++            comphelper::COKit::setDocId(ViewShellDocId(SAL_MAX_INT32));
++            if (!SfxViewFrame::LoadHiddenDocument(*xMerged, SFX_INTERFACE_NONE))
++                throw cpo::uno::RuntimeException(u"no view for the merged document"_ustr);
++        }
++
++        m_xFolder = std::make_unique<utl::TempFileNamed>(nullptr, /*bDirectory=*/true);
++        m_xFolder->EnableKillingFile();
++        // 앱의 저장 창이 이 이름을 보여 준다
++        OUString aName = rView.GetDocShell()->GetTitle(SFX_TITLE_APINAME);
++        if (const sal_Int32 nDot = aName.lastIndexOf('.'); nDot > 0)
++            aName = aName.copy(0, nDot);
++        aName += bPdf ? u"-병합.pdf"_ustr : u"-병합.docx"_ustr;
++        INetURLObject aTarget(m_xFolder->GetURL());
++        aTarget.setFinalSlash();
++        aTarget.insertName(aName, false, INetURLObject::LAST_SEGMENT,
++                           INetURLObject::EncodeMechanism::All);
++        aURL = aTarget.GetMainURL(INetURLObject::DecodeMechanism::NONE);
++
++        uno::Reference<frame::XStorable> xStorable(xMerged->GetModel(), uno::UNO_QUERY_THROW);
++        xStorable->storeToURL(
++            aURL, { comphelper::makePropertyValue(
++                      u"FilterName"_ustr,
++                      bPdf ? u"writer_pdf_Export"_ustr : u"MS Word 2007 XML"_ustr) });
++    }
++    catch (const cpo::uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("sw", "mail merge failed");
++        aURL.clear();
++        m_xFolder.reset();
++    }
++    if (xMerged.is())
++        xMerged->DoClose();
++    // 숨은 화면이 지금 화면 자리를 가져갔을 수 있다
++    if (nKitView >= 0 && KitHelper::getCurrentView() != nKitView)
++        KitHelper::setView(nKitView);
++
++    if (aURL.isEmpty())
++        ShowMessage(u"병합하지 못했습니다."_ustr);
++    else if (m_pView)
++        m_pView->viewCallback(COKitCallbackType::EXPORT_FILE, aURL.toUtf8());
++}
++
+ IMPL_LINK(FileMailMergeDlg, MoveHdl, weld::Button&, rButton, void)
+ {
+     const sal_Int64 nLast = m_aTable.aRows.size();
+diff --git a/engine/sw/uiconfig/swriter/ui/mailmergefile.ui b/engine/sw/uiconfig/swriter/ui/mailmergefile.ui
+--- a/engine/sw/uiconfig/swriter/ui/mailmergefile.ui
++++ b/engine/sw/uiconfig/swriter/ui/mailmergefile.ui
+@@ -8,6 +8,20 @@
+     <property name="step-increment">1</property>
+     <property name="page-increment">10</property>
+   </object>
++  <object class="GtkAdjustment" id="adjustment2">
++    <property name="lower">1</property>
++    <property name="upper">1</property>
++    <property name="value">1</property>
++    <property name="step-increment">1</property>
++    <property name="page-increment">10</property>
++  </object>
++  <object class="GtkAdjustment" id="adjustment3">
++    <property name="lower">1</property>
++    <property name="upper">1</property>
++    <property name="value">1</property>
++    <property name="step-increment">1</property>
++    <property name="page-increment">10</property>
++  </object>
+   <object class="GtkDialog" id="MailMergeFileDialog">
+     <property name="can-focus">False</property>
+     <property name="border-width">6</property>
+@@ -266,6 +280,147 @@
+                 <property name="position">4</property>
+               </packing>
+             </child>
++            <child>
++              <object class="GtkRadioButton" id="all">
++                <property name="label">모든 레코드</property>
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="receives-default">False</property>
++                <property name="active">True</property>
++                <property name="draw-indicator">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">5</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkRadioButton" id="current">
++                <property name="label">현재 레코드</property>
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="receives-default">False</property>
++                <property name="active">False</property>
++                <property name="draw-indicator">True</property>
++                <property name="group">all</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">6</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkBox" id="rangebox">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="spacing">6</property>
++            <child>
++              <object class="GtkRadioButton" id="range">
++                <property name="label">시작과 마지막 레코드</property>
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="receives-default">False</property>
++                <property name="active">False</property>
++                <property name="draw-indicator">True</property>
++                <property name="group">all</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">0</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkSpinButton" id="from">
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="activates-default">False</property>
++                <property name="adjustment">adjustment2</property>
++                <child internal-child="accessible">
++                  <object class="AtkObject" id="from-atkobject">
++                    <property name="AtkObject::accessible-name">시작 레코드</property>
++                  </object>
++                </child>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">1</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkSpinButton" id="to">
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="activates-default">False</property>
++                <property name="adjustment">adjustment3</property>
++                <child internal-child="accessible">
++                  <object class="AtkObject" id="to-atkobject">
++                    <property name="AtkObject::accessible-name">마지막 레코드</property>
++                  </object>
++                </child>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">2</property>
++              </packing>
++            </child>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">7</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkBox" id="mergebox">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="spacing">6</property>
++            <child>
++              <object class="GtkComboBoxText" id="format">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="active">0</property>
++                <items>
++                  <item>PDF</item>
++                  <item>Docx</item>
++                </items>
++                <child internal-child="accessible">
++                  <object class="AtkObject" id="format-atkobject">
++                    <property name="AtkObject::accessible-name">병합 대상</property>
++                  </object>
++                </child>
++              </object>
++              <packing>
++                <property name="expand">True</property>
++                <property name="fill">True</property>
++                <property name="position">0</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkButton" id="merge">
++                <property name="label">병합</property>
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="receives-default">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">1</property>
++              </packing>
++            </child>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">8</property>
++              </packing>
++            </child>
+           </object>
+           <packing>
+             <property name="expand">False</property>

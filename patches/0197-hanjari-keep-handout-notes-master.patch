@@ -1,0 +1,768 @@
+diff --git a/engine/oox/source/ppt/presentationfragmenthandler.cxx b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+index c50812b..539c3b8 100644
+--- a/engine/oox/source/ppt/presentationfragmenthandler.cxx
++++ b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+@@ -19,10 +19,13 @@
+ 
+ #include <sal/config.h>
+ 
++#include <algorithm>
++#include <map>
+ #include <unordered_set>
+ 
+ #include <comphelper/anytostring.hxx>
+ #include <comphelper/propertyvalue.hxx>
++#include <comphelper/seqstream.hxx>
+ #include <comphelper/sequence.hxx>
+ #include <comphelper/sequenceashashmap.hxx>
+ #include <o3tl/string_view.hxx>
+@@ -50,8 +53,11 @@
+ #include <com/sun/star/text/XTextField.hpp>
+ #include <com/sun/star/xml/dom/DocumentBuilder.hpp>
+ #include <com/sun/star/xml/dom/XDocument.hpp>
++#include <com/sun/star/xml/dom/XDocumentType.hpp>
+ #include <com/sun/star/xml/dom/XNodeList.hpp>
++#include <com/sun/star/xml/sax/Writer.hpp>
+ #include <com/sun/star/xml/sax/XFastSAXSerializable.hpp>
++#include <com/sun/star/xml/sax/XSAXSerializable.hpp>
+ #include <com/sun/star/presentation/XPresentationPage.hpp>
+ #include <com/sun/star/task/XStatusIndicator.hpp>
+ #include <com/sun/star/presentation/XCustomPresentationSupplier.hpp>
+@@ -1282,6 +1288,191 @@ static void keepSlideGuides(XmlFilterBase& rFilter, const OUString& rFragmentPat
+     }
+ }
+ 
++/// 글머리: 표준 관계(예전 것과 Strict)의 종류 이름. 다른 관계이면 비어 있다
++static OUString getOfficeRelationName(const OUString& rType)
++{
++    OUString aName;
++    if (!rType.startsWith("http://schemas.openxmlformats.org/officeDocument/2006/relationships/",
++                          &aName))
++        rType.startsWith("http://purl.oclc.org/ooxml/officeDocument/relationships/", &aName);
++    return aName;
++}
++
++/// 글머리: 파일에 적힌 경로는 믿지 않는다. ppt/ 아래의 평범한 이름만 연다
++static bool isPlainPartPath(std::u16string_view rPath)
++{
++    if (!o3tl::starts_with(rPath, u"ppt/")
++        || rPath.find_first_of(u"\\:%") != std::u16string_view::npos)
++        return false;
++    sal_Int32 nPos = 0;
++    do
++    {
++        const std::u16string_view aSegment = o3tl::getToken(rPath, 0, '/', nPos);
++        if (aSegment.empty() || aSegment[0] == '.')
++            return false;
++    } while (nPos >= 0);
++    return true;
++}
++
++/** 글머리: 부품 하나와 거기에 필요한 테마, 그림을 읽는다.
++
++    rName은 부품의 종류(관계의 이름)이고, nBudget은 더 읽어도 되는 바이트 수다. 그대로 다시 쓸 수
++    없으면(실행되는 개체를 쓰거나 너무 크거나 경로가 이상하면) 빈 값을 돌려준다. 일부만 남기면
++    PowerPoint가 열지 못하는 파일이 되기 때문이다 */
++static comphelper::SequenceAsHashMap readWholePart(XmlFilterBase& rFilter, const OUString& rPath,
++                                                   const OUString& rName, sal_Int32& nBudget)
++{
++    static const std::map<OUString, OUString> aImageTypes{
++        { u"png"_ustr, u"image/png"_ustr },      { u"jpg"_ustr, u"image/jpeg"_ustr },
++        { u"jpeg"_ustr, u"image/jpeg"_ustr },    { u"gif"_ustr, u"image/gif"_ustr },
++        { u"bmp"_ustr, u"image/bmp"_ustr },      { u"tif"_ustr, u"image/tiff"_ustr },
++        { u"tiff"_ustr, u"image/tiff"_ustr },    { u"emf"_ustr, u"image/x-emf"_ustr },
++        { u"wmf"_ustr, u"image/x-wmf"_ustr },    { u"svg"_ustr, u"image/svg+xml"_ustr }
++    };
++    static constexpr sal_Int32 nMaxPartSize = 16 * 1024 * 1024;
++
++    if (!isPlainPartPath(rPath))
++        return {};
++    const uno::Reference<io::XInputStream> xInput = rFilter.openInputStream(rPath);
++    if (!xInput.is())
++        return {};
++    const sal_Int32 nLimit = std::min(nMaxPartSize, nBudget);
++    uno::Sequence<sal_Int8> aData;
++    const sal_Int32 nRead = xInput->readBytes(aData, nLimit + 1);
++    if (nRead <= 0 || nRead > nLimit)
++        return {};
++    nBudget -= nRead;
++
++    comphelper::SequenceAsHashMap aPart;
++    aPart[u"Name"_ustr] <<= rName;
++    if (rName == "image")
++    {
++        const OUString aExtension = rPath.copy(rPath.lastIndexOf('.') + 1).toAsciiLowerCase();
++        const auto aType = aImageTypes.find(aExtension);
++        if (aType == aImageTypes.end())
++            return {};
++        aPart[u"Extension"_ustr] <<= aExtension;
++        aPart[u"MediaType"_ustr] <<= aType->second;
++        aPart[u"Data"_ustr] <<= aData;
++        return aPart;
++    }
++
++    const uno::Reference<xml::dom::XDocument> xDocument
++        = xml::dom::DocumentBuilder::create(rFilter.getComponentContext())
++              ->parse(new comphelper::SequenceInputStream(aData));
++    if (!xDocument.is() || xDocument->getDoctype().is())
++        return {};
++    uno::Sequence<sal_Int8> aBytes;
++    const uno::Reference<xml::sax::XWriter> xWriter
++        = xml::sax::Writer::create(rFilter.getComponentContext());
++    xWriter->setOutputStream(new comphelper::OSequenceOutputStream(aBytes));
++    uno::Reference<xml::sax::XSAXSerializable>(xDocument, uno::UNO_QUERY_THROW)
++        ->serialize(xWriter, uno::Sequence<beans::StringPair>());
++    // Strict로 저장된 파일의 이름 공간은 엔진이 쓰는 나머지 부품과 맞춘다
++    const OString aXml
++        = OString(reinterpret_cast<const char*>(aBytes.getConstArray()), aBytes.getLength())
++              .replaceAll("http://purl.oclc.org/ooxml/drawingml/main"_ostr,
++                          "http://schemas.openxmlformats.org/drawingml/2006/main"_ostr)
++              .replaceAll("http://purl.oclc.org/ooxml/presentationml/main"_ostr,
++                          "http://schemas.openxmlformats.org/presentationml/2006/main"_ostr)
++              .replaceAll(
++                  "http://purl.oclc.org/ooxml/officeDocument/relationships"_ostr,
++                  "http://schemas.openxmlformats.org/officeDocument/2006/relationships"_ostr);
++
++    // 누르면 매크로나 프로그램, 개체를 실행하는 동작
++    const OString aLower = aXml.toAsciiLowerCase();
++    for (const auto& rAction :
++         { "ppaction://macro"_ostr, "ppaction://program"_ostr, "ppaction://ole"_ostr })
++    {
++        if (aLower.indexOf(rAction) >= 0)
++            return {};
++    }
++
++    bool bHasTheme = rName == "theme";
++    std::vector<beans::PropertyValue> aRelations;
++    const RelationsRef xRelations = rFilter.importRelations(rPath);
++    for (const auto& [rId, rRelation] : *xRelations)
++    {
++        const OUString aTargetName = getOfficeRelationName(rRelation.maType);
++        const bool bTheme = aTargetName == "theme" && rName != "theme" && !rRelation.mbExternal;
++        if (!bTheme && aTargetName != "image"
++            && (aTargetName != "hyperlink" || !rRelation.mbExternal))
++        {
++            // 본문이 쓰지 않는 관계만 빼고 옮길 수 있다
++            if (aXml.indexOf("\"" + OUStringToOString(rId, RTL_TEXTENCODING_UTF8) + "\"") >= 0)
++                return {};
++            continue;
++        }
++
++        comphelper::SequenceAsHashMap aTarget;
++        if (rRelation.mbExternal)
++        {
++            aTarget[u"Name"_ustr] <<= aTargetName;
++            aTarget[u"Target"_ustr] <<= rRelation.maTarget;
++        }
++        else
++            aTarget = readWholePart(rFilter, xRelations->getFragmentPathFromRelation(rRelation),
++                                    aTargetName, nBudget);
++        if (aTarget.empty())
++            return {};
++        bHasTheme |= bTheme;
++        aRelations.push_back(
++            comphelper::makePropertyValue(rId, aTarget.getAsConstPropertyValueList()));
++    }
++    if (!bHasTheme)
++        return {};
++
++    aPart[u"MediaType"_ustr]
++        <<= rName == "theme"
++                ? u"application/vnd.openxmlformats-officedocument.theme+xml"_ustr
++                : OUString("application/vnd.openxmlformats-officedocument.presentationml." + rName
++                           + "+xml");
++    aPart[u"Data"_ustr] <<= uno::Sequence<sal_Int8>(
++        reinterpret_cast<const sal_Int8*>(aXml.getStr()), aXml.getLength());
++    aPart[u"Relations"_ustr] <<= comphelper::containerToSequence(aRelations);
++    return aPart;
++}
++
++/// 글머리: 화면에서 고칠 수 없는 유인물 마스터와, 노트가 없으면 저장되지 않는 노트 마스터를
++/// 저장할 때까지 문서에 통째로 보관한다
++static void keepWholeMasters(XmlFilterBase& rFilter, const Relations& rRelations)
++{
++    sal_Int32 nBudget = 32 * 1024 * 1024;
++    comphelper::SequenceAsHashMap aMasters;
++    for (const OUString& rName : { u"notesMaster"_ustr, u"handoutMaster"_ustr })
++    {
++        try
++        {
++            const OUString aPath = rRelations.getFragmentPathFromFirstTypeFromOfficeDoc(rName);
++            if (aPath.isEmpty())
++                continue;
++            const comphelper::SequenceAsHashMap aPart
++                = readWholePart(rFilter, aPath, rName, nBudget);
++            SAL_WARN_IF(aPart.empty(), "oox", "keepWholeMasters: not kept: " << aPath);
++            if (!aPart.empty())
++                aMasters[rName] <<= aPart.getAsConstPropertyValueList();
++        }
++        catch (const uno::Exception&)
++        {
++            TOOLS_WARN_EXCEPTION("oox", "keepWholeMasters");
++        }
++    }
++    if (aMasters.empty())
++        return;
++    try
++    {
++        uno::Reference<beans::XPropertySet> xDocProps(rFilter.getModel(), uno::UNO_QUERY_THROW);
++        comphelper::SequenceAsHashMap aGrabBag(xDocProps->getPropertyValue(u"InteropGrabBag"_ustr));
++        aGrabBag[u"OOXWholeMasters"_ustr] <<= aMasters.getAsConstPropertyValueList();
++        xDocProps->setPropertyValue(u"InteropGrabBag"_ustr,
++                                    uno::Any(aGrabBag.getAsConstPropertyValueList()));
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("oox", "keepWholeMasters");
++    }
++}
++
+ void PresentationFragmentHandler::finalizeImport()
+ {
+     PowerPointImport& rFilter = dynamic_cast< PowerPointImport& >( getFilter() );
+@@ -1358,6 +1549,8 @@ void PresentationFragmentHandler::finalizeImport()
+             rxStatusIndicator->end();
+     }
+ 
++    keepWholeMasters(rFilter, getRelations());
++
+     // open the VBA project storage
+     OUString aVbaFragmentPath = getFragmentPathFromFirstType(CREATE_MSOFFICE_RELATION_TYPE("vbaProject"));
+     if (!aVbaFragmentPath.isEmpty())
+diff --git a/engine/sd/qa/unit/data/pptx/hanjari-whole-masters-bad.pptx b/engine/sd/qa/unit/data/pptx/hanjari-whole-masters-bad.pptx
+new file mode 100644
+index 0000000000000000000000000000000000000000..f681c51ed6b9b7884775cb472a33395ef23348df
+GIT binary patch
+literal 11206
+zcmeHNWmHvNx28)<X{1BCQ$p$Pl#uT3?ru<!?oR0r2@#|l>29S%K=2;K_XE!Bd++`J
+z-SLeJ<D4_r9%Dayt~sBz_A}?2GUDJ6s30I9Fn|vsNPkNtjw2`t2m)Y;0=S~aZ)stt
+zZ(*mY;B2LD`<m9t+^qjyuSGjOvf$ZONVl2*d{tp#NNZ-KqFO^bzE-m6@&sKcRNI0h
+z9}gT%q72`-WOljXE_bly>XK7|UYXY{Y!>kdk}C;Fza+IC_M6Bp+p`FW0VZ4~V`c$8
+z$cQju<&Lc$pGQ`&8iVxaXI#Z_2YDDUupePNK8dDUFYl8#!TPB~F~nQyC|*B|SG9M+
+z=NlFf8C6z)+&20oPCN=Ho4AdC>XnnAp9&SEA>P>*UzaQGTsVJF^bTGe><-5lo=slp
+zqET+}47hfktNo7>o1;+@Z($J2mu&rsGv3fAxPzSuA3vH{xkzG5SX5af3Rp~8yAG%L
+znmOTOVr#`-yNlqdR7h45LQyXt5CS__;BEZ`Lo?whzQ|<QGO0LoE@;cYq;Iy-#2PDC
+zuJQ3`z&az2Jp|s*SLA6M;KlkLN#SiT`#$N%C+hP*MY6a|p%mPCUSKrIpznl4a1m>g
+zXO?0reC3Ce=4ljeqi)@FZQGUPfV*|Uiti3C^B_((QfFxufcVe=V)Y2{t7)TeW=ltV
+z^Bq3e57$l)553<gEo<XA#}(Aw@LJ%D;yQQ?>rTK9v?SWuDY~>2my^WdAYHaanu7sS
+z7_&23I;EJ_X3S(X6WIGJXIBs*Q4SizJ(*S?2=mGUI`-ZeN26r0@-X%%^tq@J$<f%u
+zVw7$?ab&)cO1bJn9li=|#!-7cHiIj9p#431Dd@<YuR(X>yncT1z<lOUR=SJ+`oemd
+z>Ww}Y!ZT1p5<DU~i<VKrSZ_8KP4}rLkcU%)jZ`xu0!*tF3<Ttcm{wMHbXGR{wg47t
+z+ZkJ0+;A}bEw6>|4F|dX*W7i}1D>EpODYz~HJZ4BJd)sPXFX&$9~pHN5g|n5n_5cv
+znYMv6Z-&%Bs@cP<8=k&InJ$pf9veOddvSi?mL><LktkO)LCzZqx5@fp#!h7em3$>f
+zn2a~XTLMnibwNLjSC)!KTc1<EOj#u_rz>lweB`rb_D-xIZxlVvQ-0_Vjh&W7g%o4a
+zG^g05FZq*Aq-}ZT?5r~EYlm_v-V60G5LK-uL6pvlpTk{i`ZMRG%XZ^CUqo4{NB3U9
+zIq>zwR$0>zA8Pcjzh|7FdQ})6<>b|;V)Db$VK1(Tm=a6oh&B1};u42i>RE6m!?42T
+zHGc?rOBuQP%3Ev5PT3)n@X_nm>vn_+@s(`Vz+@y!hpXK~&4)f+VHp%U2lx^i0t5vA
+zw@+^=1MJyf6zYs_6Z=Sy9I*F7FuqYz&HnL}9bIobUQ_o4NJc_U8!JVEiuJ;LI+3JG
+zNT5&GIn&V^v35;kWCq3_X17aTdbbVorio>-DOyu1Vr?WrP&HG-86ui`l$P?GnP%A}
+zj$wW!aWIT^cDgQJT6T6r2e16Pu-!rSf%Xti?@*8Iq-BGk%KEub00nrVA4P-^FMA@`
+z$1TQX%`Yv+X5p@yY0!3VYjC2?EZ>WR83c+EX)1g~<LyvYR(+e^E53ivf^s2>LApB;
+zv&hc*<~!ww4#B`n&&xC$(H(6`nhh-D_bjl{5uKCM#RcP?CC7%Tp`-`JJIYeeF4f$@
+z9(rx>kvl0ZfQ4+3H(TQ^6K&0m_4FmRZSC}JZ0YU|7;b3UtT1D-OpoloP+Il_aUfhx
+zARi8GPRv{}co#bUqhEf6`BZ?9(&Zkfluo)J)j<_qLNpT-*$S3)u47<g7WZiGTcQr_
+zm#sm;>geytnSSiJPd(Muqeg>VlPiPAPiS+j#Fu}Et<fZ-n;=9$C?UqwRIQZb7w^_<
+zVsatJ0NN5h#!|gsC@yDo0XxD%CW{O&DoN$t=;kioGHX_t%-!v#%%rXMxSzdRre#X0
+z$BD&0G;yTQOCtIzCmSo7PV=B$C2O8V7cuxMONr_v_vzWrwPaSISFSdR5khlYwym9Z
+zwxkKjd8~$pALclehPbc>2ZyoeV+SSkH{6s#<?q(uFD;*w)hn<RW=RNt=}<@Snu^Ia
+zEeofVtS_f>T`hL@ZV<WT5=PP7`%o0&K7N3p*l4LM!dWMDowxkixp0+hGkFK2aHs*E
+zsgFit91jEy-)lmDwXWOx%?ijcS70OfW88g-)dYEouL)n6f(@Sx!gDe0_YE=eht)Ja
+z!MDmvX)_`|AB^44|Hfpt%EaB1;!c?we)Xy9j6y=_GdtchlrXz(%qxZOHJW*qzTCuB
+zqly8Z!dd5T&l}Q?m$lp$#FqmFExA;}T!$IqV-E=M!hKgG)zYmNQSluW+ju^f>a*9W
+z_BHfWGu!B1))zM-kcoLPmgtRBJ7cCyJW&uQ+hUUz1!slv8Gz-t>tJh8r>hfk?O|#P
+z3pgUNkly0&7A@$&sAiq>LUG+G7{#|d#dt`zWBHocUI59O0b3vSpU8H*UV$n1YrU34
+zNt$%fBl`ok!+3X6&QN5rRWmWdAw>~HdJ$c<kFkCRa@#Y?RWdr=nV}X?>l^NS43`}n
+zTm?v!IC51(+fb;2ac)7r{=MhloS{P?v$`k*E6R{NGF+$AjQ9$$@%RlC3E$9!5uJBp
+zIuQ4FbLfZIkLEFEjn%+E%W7QaF&Jf5li$S}Dv96Tq>0J0<V}f_@YK$0L5k3bZtO>0
+z^Y&k&aB}G)oy*oKhbKX=YDp`NP<>6)$|Y5EKBy;GUDb2UeO~Z^p>KO<4#+8p991u3
+z01k-->{}03poF%wrM=zn6?i-NwF3JUUQ2fnpt_$aBhTZSHV)*f)Cz>RV6sg804>f@
+zLx2P`Grc;Q_gG{NZ)nEUgqw98T$<(AW-JnmsF6tG3xRO;B@~j#W~BN^*+v)I*b76f
+zThL7&=R;a&05zD4fr9olm3v6lf*K4?TPJa`x|;IY$81w2Ii{!(*zPsCxUqJ*Qjy#(
+z#C&n7A4^seVyZB+D<>3A2^)ev7Wxeo31zs!2Fa>XmJ|Mr5t1qGxy(#FqnVMUQ>wg`
+z4rFPurA}~jxwff<yy8K$4o~Jpv_YqG!&HqvB_@2CH)T;CY!KwKNMoU7v_d-*k+=}h
+z6ylKKBurZ@@_mxk&|W&$l6CsBE;1-dw&XRZ{~CN_b0W!eJ(fbGgcn*xrU~Ptu;Fp^
+zHO0*9p9akPRT@EFXJ76X1&>}fZ?_g8dMKFBFCtS6GI$k!`lOjXTGwMg6}F#5z$3s5
+zVHhHdu-J{%<q@PdRa`;t@3tv8Uq>O5p@ZtDfh_RtS;Q7yALer=p^f;ZH1khi8V`R4
+zKGpLy6mhI<h<BCA-FwJ$o=Yp$DgeJ(fqDK{Nbm9dUSNMqn`VHtL5AL+%Y&&+szM|h
+zsS1Tbq|HRKBAI0U@{ABeaA7_S9S3J`=WHW!mqmJ6H2C#Cwuy>2fu)bV$B<Pc-Xte-
+z@~~R64;g}`&gQhDZ3e7u{nD@?I^;pIcHi^ecREZXVbuI2n$O%tnAYWTc?FpraYW1u
+zO^QZpLBF-5k`)oAm?11*L>x!rUd&^0Kpe$?-oSqxLT0!XmP~<$KFXuw8?$iLDMup?
+zkzXSl>Ntb+aQ5haR<%ZenacwRjdp*P|EBWq*NCh*U^#o7DaSNfCd?sIm_rj?5HWr|
+z1=n#k2RD9VWBvZxCAxTAQubN9#_ro$_k}q}^S88)DM2+_QB(<Udbh#^2*eewr}XqH
+zTawhHVQ8Y!P{jCzTzD$_=;Tt;^NFBi<IBRTCbs?LsMR(xrQShp=~Oe~R$7>1t74sQ
+zi*WL;OnnV;2oq;q?5A*2oNV$_Q*5y#_?G(7OKXB9f@YGvVoUx@6{sCEsQZ}QZp=IX
+z{3hXMRuB);+A|>x7k$3(){TshOK0muNK`g*`8JU;M>g?L(T^WBJs06^mi{4y8##6W
+zefGHgtRdX2^mW9V5(t**IRUqxAUDpEm6ju0;r3As>EHmgQY=iB|2Ig#@Y7EaE7(u^
+zej*T%CHeT3^-s3wiCvATp%f!33OR6WU#hIRDLntFNZL|w*&`r{W3<ubp;Uk*Gvi71
+zI!p}1Qx-c-c?-pIdNg}vaE7<*5r0Qg)CV9*ed^GLU;Uey1P?=VkCMLv^bcel6NG3J
+zJqC?foranrS<U=X%a#QR-F10!RlmNUDs+(fk=6;Jx|k=5t&L;Bv~EFa2Nz~wlP01q
+zIv@cP@mpd2NKpOk{vuJRkJAMGD$bc$IhGM$Ea6+aXxeO8TMGG7qD1J^Y*xi;#jP1H
+z2knr`@u-0sDC;ERE8W2NwgC}sTx5sm!hXxcDh-P`sr6;?E<M=UKX&P2O;m_@s>4;A
+zW;}qTHYrL7eJy~EG|+ca+s;VeT%YdO_piB*zw5WiqDSu9yF~3iD}iOud+M)HM4lhm
+zoO1~xulvOE$KxrbM(0b805ETbkitTf=U#^E8$bINd8v1=#UFDs=+-MePn`Wot`oBT
+zw#Yo<`UUDs&x~#k8B&;%R}m3?nT>0akbQFzqUh(}dIkuEIX4h(!)Q({%GfSiV<Hu&
+zMXctT)zq<_PAlXVNg|l2y{S+sqBKrGX*AI$+ZSRg$)M2;`1upD)gX&!rKONeYa*$%
+zGs%#jhjjSw+jy(-)G;Xg6)j<>&yo>GM8)WRP;1Vfcxt;d#i3?cq5<M1x6sPYMp&sQ
+zh+P9c-Yd=$_C59b7~5m|U==&n&dmiO&B4t90Y5!u(d6ZeHs+-F&k*K_-l3mi9L&U^
+zR%W+x!kq==&X>+k!JujTk^C6V-7mL#zgQPCd(cXmo<{*rTsKN)9?!HXXo67<j)4aw
+z_Ws4IW|WUtseFNlO>L4!Wy^eKv$AC`SrxRa7xkA?+F;x+DUmoom@%f<rd7d4?x1bY
+zhNRlYNRDDQzx0>URD?si)K~1xckLKWc%dY&5$3@aMyGgMN7FJ@j6n6NIg<R9@6Vwk
+z!*d`dd-@th@PDgh8UL<i(ToK0#i$zIO&30yL!u9cmBpQ@K!7YcU2shP$P=oxY^=$6
+zqh!07QY9?U5QI5%C20gBI<&nWqxe&s%C3E%ywss@>wZNk){~?4`~|(QrQyq5N~R{a
+zj8BZ=UVQOk>rT2QJunQN0W4$iIXYlErUg$;mK2q<$Bt3*pGsvCV7>{M06ROmNOY;!
+zn1pnV>a5XjcOXf$HsNiV8tZXlwMR%A=>w5eyAm9MA5f-t-YS;eOJvvxp371aKgpfh
+z-`SPSYVf;JvfuzEi*#(9O=W_6SklBH&QK`clpVokZ?}5Q_qBMMz*Qzn*R&Vwbisz#
+zX23)NDFLtSvYr~LlA>QpOHC=!S~u>rRpk<_LF9}}AEoqcp-{J!qlK^fk~N^B*>u(O
+ziL{hFX&x_z`Ue?*CB=AM3++M&B#m>>`N9w!^ykzzm`+vXi@Q8Rdrl;W-3(->B46Kp
+zBn}pqi_FHua@O-34wzg9x2R&mEFt|l1v<ZT0sr(|0?EcSt;bOJ1L2%IT(mV~urNjb
+zcmn^i{ML+z%E0OAYDUR>+aH|RgBzg-bNvK}&m4V8JnHZzEOyC!jUGdVvWIs?6P&N0
+zlS|;PtklqAMSZV^9}Vp^+vXD|o^*KCox5O_xk@%FHu3Fk;IK7~cePE7$59NkRWSj~
+z1p)jp!osGB{UFP<Z0d?2b0V3wqgWbWghaDvZuK{)<S%MSxIdjLKRkTL34A+``}dUW
+zFUtKv$##Xx0hBBs!H}XT(mf?BoPA%(&di;070}%%*|K2-@(|i{Wavj}c^yYo<mh2|
+zd8nV;`QRIOjW2mo#K!kA8H?b8&9qTJTYf5gYAiHCAzz&I;vH5_jXpir92PXA`DjzT
+z&7hY>r-HC$2F?}KnDOUh42SK@MWeJ?{akV+YIy0kQBK+|BD7F_g7Wl}D>wVGZ4=OS
+z>x$Et(W2ucl%wW{@}9c!<CBe451sPwDA`}`_<tq)e_hEM$ytE?drJ0>=i!6*m8=5v
+zW8-ZiAK%b1X!f_JPtBsELUrzx?DmQ)c4z35#zhu0JxHG>*okwEj%M!CGXnOkT6QRD
+zYy%y3)}jj`;&q!2-%x6}WtEO7TQ2fWgLGJx0Ff4nhNx$KITFnwMtEPMr<KN~axB3U
+z{V8ab_#3_;1UcL&*@giu4#=bA?i(d5Y`7J2qh#f!Z<Xu_K!V9gmZ0yk;y)zx|DYXy
+zP4)k^!+(HwFd&@{s{@Ec+CPg#rW?61{!Z312_O;|E-9iGlu_ujL-`6R;HLQ(Mm#_!
+z<3ILJMVJ-6Zn?tY_vU#fD9>Wf<+ZoF@pEp8pBmp&ENH&2oUaJ1e^(dPy3>wy>^%?N
+z;949ss*13pATO0hI!f)PwS8^&quPzP!XAwkk5to}ZMz^p#X7T9pIvmniyWU8*={m+
+zsAD{y>lJGi#o2fzmm!m#e_S|7q3SMT(F#zBhS1=Z`h?OQCE!Z91{;Aajgu_#o8f%k
+z%T|O<s>_HVY->GM)#{HF0`=M-zkTyVEiaDQMc#sGVKu2~^bv@D9~*tYWH*;ebSy4U
+z|Dh@Zibs0de0v_Zw8fI>pkeL4%HT%rKIpWsOyCx*fpbG@wO!yCc8g}`2ZQWnGMagL
+zCwk_7k2PAMe0XA#EhKX>{6`yNDKc+3ah)ZnoO|*?myT7EXxVWEurVr$G4No;GG3@O
+zV|?tmQHd38=0;`cAZm_a*LwVDO1}AGd+<Vwjmplmm-<OtZ!g7@_Nz2x;*^dx(z*I|
+zjyEWHu8QQGX6Z^z2WBm~nzwYrSI0LuI=-vwmo^^0Oscl-blQImX?l!*v0v-~`fy2y
+zK9!8QNeBKR(#*G!Zo5eb0{)Z^yk`hz)8(uvaX31)hld0!Kvh&6w*eXK+we5lCqQ@n
+zNh%;c`zk{*;u#x5NS#gts!3AT2c*tHP4bF}!nZz3T*AT@!*hpSJ_B<R;&?adfN_Mw
+z0PZ@b+WOqs{3f{a3ngRXf}`B2<&hynIx0{y>tt<Ff4(=FBSkNetK8nH`+lG>ltzRy
+z=-^9Dyq6Eq52N_wbT08Z)wj}sSoEPSnbbj%pM4G@CLx{LQ=%(4`84ZNGcci2gaOhM
+zZ>g1>6s1x@gfQc~y_SP5<R<Oug7EU2lMRA2$BX6wY0ejo0Z2oLe$$cC^!>R-qWrZY
+zIZM|>9!YO?Vws(Um*$7YF5huJ%^(Vk%KlkJ;YOWIWzQ$L>$HfbpGT1e<p;<II5w&<
+z3SRdisyh*o`(J3CNFkrO!r}HDL9u1DiGi5SKK_pXw6F|YK*h<B9&Dkdr(=LFNn&G`
+z%)EWYg*QcQ*fyfV7(44M59CBKXTMBSLovCYjVonKw|cd6v#aB~oPOlYa#H_vna=EG
+zkPpjuq-K{`x`%;|CJ@DW2}p5;0G}tnQ(bd?J!5S;GfP8DS}O~~9r%6QjkUMSI$Bzb
+zC&yN>U?X7!eQi)AYl4w>KBVe6{FD}?c|X|kTL)WbKYc;gmrFv3(b~5=u~pfK8G-;x
+zGo#t9nGgVvxjCr9`u#Y4a~*v>J!1<)TRM9Sds}@yS{-AH-d;Lc5h-fQ9tlZMAPmZk
+z&NwwdEq?o6CD6jsPT%&gTKv7iue>!}Va8^L0NH&{nZ9XeQ>VA)nN6<Lb`_H-*=RPt
+z*W<SdURqx419lgCuSu5bK8tJg9cZ6@t-yG#j`vOg+9GA>wg0HG&*Q!L_kxp3-_KSY
+zDn52QPme2XM<{=P$LUsoZKK^I<+{6@e>6*kyrnKm)pRx=<HugJ5z<h=+T`0Pq$bGy
+zqnf6G#vRm}R5X?ZQdYsv>9{uSU{aD8^TWhfm4g8!qFC|mB~S~xuuzkACX-J#(2UJz
+zo)jfZ{$F_~mh9GtZSZ6q>&n;LW@oN1HkRgzWcjD)xAT3rwHP(R4D_tFL7g||Qxh=T
+zgv8tCLk(qrDAi&gX0B<3>~4v{o%)$!NqmiTiFmBvVwuSR?i2U4NKG6Kul+1hmJ8w{
+zYM$bU6kH{mT!0lQKf!wkx1eemmnyq?o5531R;`OrCVaaA+U|Opd|l+cweoVx<RLM;
+zV*0RI)9>E|&xeVjRw+~ZpVVoWl5qtI8|tQfSW?XZA)pDG#|Xr;n2Q%?-a^6hi7ua5
+zEh$<p8J3vlG#Pp?Nkz?VH;xZFF74%Dj$TJ?rLtHdV+B<Sj!qmTfu0a8iI>2|SlQi2
+z#1z@b#VDu;7j}`_ArJ_jCDgkI{&<+)S%%x`Drl$@4eeT9@AES?+KSI7I+cliEe2b9
+z?}`sU>m+Q<tetStwd8nqH02$Qe7;y$8N(4+M$b7ya?OUQoZk8*ouIVB_asZRjz#sD
+zGr=H_25g*F<dY!7belw;AfpCf|D|@tw_Pz+yY!0onc^>fhuS7tu+J&Nzf(`P1n)09
+z32lExslJAOxR^+);8w)|%p3tQlk_*cjkGQF0QKp=xcOlC7dxd^exDR+BwvmMp_=<@
+zDTDc;pMtA*iP9v0shE?in)Y0<ei8>p*EE)AXb{n5`?+&1BhF|r9L*%($_-unBXlk{
+zgB{xSkzF%;S2qU-vqGUafShV>^%o8qy);oK8@u`TvjkCCW&n2DOU3!Us#)W%HWWJo
+zH7jA{w%?z$%Vs!+Ty+(FOHL^w-RZUAbo9<?yvFB%s?&iRf0jh2E*mjbtCnvjJ@-Rq
+zE<!B<lh6loV@ONA$clr!ap?ft$bhTx;mC`&u=UF;U*1gbc5UV%ylvmlX7O{~sLWu8
+zgiV~*!#@3~KJKW}KHp2WQC9_fOHey(X&_yNa*t`(m7`a-LKtXaoXVvsa7w?3WR&{H
+zXpHD0uUrL4yDT*0(UdUFmX`$5)LpOlIj5k2KSw*PK3uNis>(eht9pb>3GaKd?I|ql
+zVHE^gA67{X_Q;icS(FRHRCf+RnfnlA#Al`pZ0M>a<p_pWmuPfN?>(9G4vw?wv*`5*
+zld7#{IC1C{TWFqsrgX_TC)xw`<>x#x4Dm?&@w{4ZTXEb+TC=@BgGEC=Lz2LYC!&WG
+z($&;9x$>4RS{)3AF-oM($7}KsGBOnK|G6%Rj$!X!{VMk)QZN>EBh)^n6vJ87aOZ?E
+zB9r;&h9Sp*I8{<oiV=H|pJecnbmPb)gBZmUPTj(^xCo<@_HZSg*+%x~7I66v8jRGw
+zO6cpXw3$;dEck(+?UGcntMV$^Cq>H#MvP5-A3dk+|4uSl4j`iy)b?DU(Fu?$=eLF^
+z#{|5>HvokE>lEqU&S*<_Tgtq5>8_wz^0wauoDkV-&po7*-*Vhc?B~jE4$Z0z9H~2q
+zGTHm^h|F9POU*c$X@3ZtFTJf{18n#lp$;2nCkPB!k;!9rLX<pP?|Az^Z)~4zrz%i9
+zQfPO9kUEVLnNg>H(Hf%eB4^202nT^e=033Wrkuppibxh8r1$f*Fqw^LmH}^f_)zP5
+z<rGcmPpoV#hN7Hh5?V#c!toca&&@t)JcS+9u)x)N!RWI#@(7YVGoTMPC$NW5W3-+4
+zYu%^*7;JY!K~t-vJVq_~rFN-0EpM^Ccq2{?&DbBJhv$3aY^5Qcy|nxS)^cYSVy{<v
+zBEvQMy%~K}O1Tm8rA4_UD3)lN95o4!L?G0mO}>nOtf`YsH!`%^*Uq{!1Fo4u)Q6j4
+z0X)0~@G$+Km;0@c|GwyND;z*x-t_zr_p+=(^C@%si<|@coPgT>d3WzVVl*q<d~G$9
+znPpb*%#^maz;M>8bAT2F1w#e@=T;<uuYdh{0i6HG#w1_>;2xRV+d)9QK=T0*w?X<9
+z65tzwJ5cU!^aTX{PyHys2*CXocL<Z<w+Oe7|6}(BFc@$f!W|d_pfTaboO_4De{V_v
+zh66rmzJqfCWO#pryEXLQ6Ye$)U}WGL*Bx>spq=br$bTL5{ldI=#0Lxqd{TG^rvvu~
+zxO;})1N~!wfluM?khK6B^<ReGKa&GC4*0a_4&oC20mMDC{@HWD#gsd=U4U@DF$nlr
+z=5O`@Rrv1^CXw#h^OqvI7tddn8ell!8txsO03c!bmxum>yEn<(OLvtnVB~)$i3*_M
+z@L$M(AjuyM1unwf8A=T}U;P{0JwtDw@Xv<+b4)1FZ;|iC<d3!iS5EG1L&5wT!mm0C
+zu(N<O@;ihpKq3Xii(mOUFamI@cZab4^cLY^;`g`vfpWLI`xS9+@Bd>a2Mhz8zTLqj
+z{D!$FNo?uv4Sp>eU^rmSeFw(`Xm7jm%Y(PC?Ze?8A%T_C9b_xvE#y6;{#zXdY%H*1
+ixI-o){-d$CBz-W0`&$Pj)C~eA;GYbzVF#1kjQ$I5m|-LU
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sd/qa/unit/data/pptx/hanjari-whole-masters.pptx b/engine/sd/qa/unit/data/pptx/hanjari-whole-masters.pptx
+new file mode 100644
+index 0000000000000000000000000000000000000000..4b52297e92d199c6609815a8face53e82f6a96bb
+GIT binary patch
+literal 11189
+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
+X++I51;I9w}!2k5%1>1w>YV^MVVP!+f
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sd/qa/unit/uiimpress.cxx b/engine/sd/qa/unit/uiimpress.cxx
+index 3232ece..49a929a 100644
+--- a/engine/sd/qa/unit/uiimpress.cxx
++++ b/engine/sd/qa/unit/uiimpress.cxx
+@@ -10704,6 +10704,96 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariGuidesInPresentation)
+     CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), getHelpLines().GetCount());
+ }
+ 
++CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariWholeMasters)
++{
++    static constexpr OString aRel
++        = "/rels:Relationships/rels:Relationship[@Type='http://schemas.openxmlformats.org/"
++          "officeDocument/2006/relationships/"_ostr;
++    static constexpr OString aPresRels = "/rels:Relationships/rels:Relationship"_ostr;
++
++    // 노트가 없는 파일. 두 번 저장해도 노트와 유인물 마스터가 하나씩 그대로 있다
++    createSdImpressDoc("pptx/hanjari-whole-masters.pptx");
++    for (int nRound = 0; nRound < 2; ++nRound)
++    {
++        saveAndReload(TestFilter::PPTX);
++
++        xmlDocUniquePtr pXml = parseExport(u"ppt/presentation.xml"_ustr);
++        assertXPath(pXml, "/p:presentation/p:notesMasterIdLst/p:notesMasterId", 1);
++        assertXPath(pXml, "/p:presentation/p:handoutMasterIdLst/p:handoutMasterId", 1);
++        // 스키마의 차례: 마스터, 노트 마스터, 유인물 마스터, 슬라이드
++        assertXPath(pXml,
++                    "/p:presentation/p:sldMasterIdLst/following-sibling::*[1]"
++                    "/self::p:notesMasterIdLst/following-sibling::*[1]"
++                    "/self::p:handoutMasterIdLst/following-sibling::*[1]/self::p:sldIdLst",
++                    1);
++
++        // 안내선만 다른 두 마스터는 합쳐지지 않는다(테마 부품이 따로라서)
++        assertXPath(pXml, "/p:presentation/p:sldMasterIdLst/p:sldMasterId", 2);
++        static constexpr OString aGuide
++            = "/p:sldMaster/p:extLst/p:ext/p15:sldGuideLst/p15:guide"_ostr;
++        const OUString aFirst = getXPath(
++            parseExport(u"ppt/slideMasters/slideMaster1.xml"_ustr), aGuide, "pos");
++        const OUString aSecond = getXPath(
++            parseExport(u"ppt/slideMasters/slideMaster2.xml"_ustr), aGuide, "pos");
++        CPPUNIT_ASSERT_EQUAL(u"1000"_ustr, aFirst);
++        CPPUNIT_ASSERT_EQUAL(u"2000"_ustr, aSecond);
++
++        for (const OUString& rName : { u"notesMaster"_ustr, u"handoutMaster"_ustr })
++        {
++            const OString aName = rName.toUtf8();
++            pXml = parseExport(u"ppt/_rels/presentation.xml.rels"_ustr);
++            assertXPath(pXml, aRel + aName + "']", "Target",
++                        OUString(rName + "s/" + rName + "1.xml"));
++
++            // 본문과 안내선, 그리고 본문이 쓰는 관계의 식별자가 그대로다
++            pXml = parseExport("ppt/" + rName + "s/" + rName + "1.xml");
++            assertXPath(pXml, "/p:" + aName + "/p:extLst/p:ext/p15:sldGuideLst/p15:guide", "pos",
++                        u"2160");
++            assertXPath(pXml, "//a:blip", "embed", u"rId7");
++            pXml = parseExport("ppt/" + rName + "s/_rels/" + rName + "1.xml.rels");
++            assertXPath(pXml, aPresRels, 3); // 쓰지 않는 oleObject는 없다
++            assertXPath(pXml, aPresRels + "[@Id='rId5']", "Target",
++                        u"https://example.com/a?b=1&c=2");
++            assertXPath(pXml, aPresRels + "[@Id='rId5']", "TargetMode", u"External");
++
++            // 테마 번호는 슬라이드 마스터 둘의 다음이고, 그림도 서로 다른 이름이다
++            const bool bNotes = rName == "notesMaster";
++            assertXPath(pXml, aPresRels + "[@Id='rId1']", "Target",
++                        bNotes ? u"../theme/theme3.xml" : u"../theme/theme4.xml");
++            assertXPath(pXml, aPresRels + "[@Id='rId7']", "Target",
++                        bNotes ? u"../media/keptImage1.png" : u"../media/keptImage2.png");
++            assertXPath(parseExport(bNotes ? u"ppt/theme/theme3.xml"_ustr
++                                           : u"ppt/theme/theme4.xml"_ustr),
++                        "/a:theme", "name", bNotes ? u"T3" : u"T4");
++        }
++
++        pXml = parseExport(u"[Content_Types].xml"_ustr);
++        assertXPath(pXml,
++                    "/ContentType:Types/ContentType:Override[@PartName="
++                    "'/ppt/handoutMasters/handoutMaster1.xml']",
++                    "ContentType",
++                    u"application/vnd.openxmlformats-officedocument.presentationml.handoutMaster"
++                    "+xml");
++        assertXPath(pXml, "//*[contains(@PartName, '/ppt/theme/')]", 4);
++    }
++
++    // 노트가 있으면 노트 마스터는 지금처럼 엔진이 쓰고, 유인물 마스터만 그대로 다시 쓴다
++    createSdImpressDoc("pptx/n90223.pptx");
++    save(TestFilter::PPTX);
++    xmlDocUniquePtr pXml = parseExport(u"ppt/presentation.xml"_ustr);
++    assertXPath(pXml, "/p:presentation/p:notesMasterIdLst/p:notesMasterId", 1);
++    assertXPath(pXml, "/p:presentation/p:handoutMasterIdLst/p:handoutMasterId", 1);
++    assertXPath(parseExport(u"ppt/handoutMasters/_rels/handoutMaster1.xml.rels"_ustr),
++                aRel + "image']", "Target", u"../media/keptImage1.jpeg");
++
++    // 프로그램을 실행하는 노트 마스터와, 경로가 이상한 그림을 쓰는 유인물 마스터는 쓰지 않는다
++    createSdImpressDoc("pptx/hanjari-whole-masters-bad.pptx");
++    save(TestFilter::PPTX);
++    pXml = parseExport(u"ppt/presentation.xml"_ustr);
++    assertXPath(pXml, "/p:presentation/p:notesMasterIdLst", 0);
++    assertXPath(pXml, "/p:presentation/p:handoutMasterIdLst", 0);
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sd/source/filter/eppt/epptooxml.hxx b/engine/sd/source/filter/eppt/epptooxml.hxx
+index a067fc3..434ff31 100644
+--- a/engine/sd/source/filter/eppt/epptooxml.hxx
++++ b/engine/sd/source/filter/eppt/epptooxml.hxx
+@@ -106,6 +106,10 @@ private:
+     virtual bool ImplCreateMainNotes() override;
+     virtual ::oox::ole::VbaProject* implCreateVbaProject() const override;
+     void WriteNotesMaster();
++    /// 글머리: 가져올 때 통째로 보관한 "notesMaster"나 "handoutMaster"를 다시 쓴다
++    void WriteWholeMaster(const OUString& rName, sal_Int32 nListToken, sal_Int32 nIdToken);
++    /// 글머리: 보관한 부품과 거기서 가리키는 부품을 쓴다
++    void WriteWholePart(const OUString& rPath, const comphelper::SequenceAsHashMap& rPart);
+     /** Writes the extension list of a page.
+ 
+         nCreationId is the creation identifier of a slide, and 0 when there is none to write.
+diff --git a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+index 4510fa6..4ee32a8 100644
+--- a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
++++ b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+@@ -52,6 +52,7 @@
+ #include <o3tl/float_int_conversion.hxx>
+ #include <o3tl/unit_conversion.hxx>
+ #include <comphelper/seqstream.hxx>
++#include <comphelper/sequence.hxx>
+ #include <comphelper/sequenceashashmap.hxx>
+ #include <oox/token/tokenmap.hxx>
+ #include <map>
+@@ -82,6 +83,7 @@
+ #include <com/sun/star/drawing/XMasterPageTarget.hpp>
+ #include <com/sun/star/drawing/XMasterPagesSupplier.hpp>
+ #include <com/sun/star/embed/ElementModes.hpp>
++#include <com/sun/star/embed/XRelationshipAccess.hpp>
+ #include <com/sun/star/geometry/RealPoint2D.hpp>
+ #include <com/sun/star/office/XAnnotationEnumeration.hpp>
+ #include <com/sun/star/office/XAnnotationAccess.hpp>
+@@ -4555,10 +4557,81 @@ bool PowerPointExport::ImplCreateMainNotes()
+ {
+     if (mbCreateNotes)
+         WriteNotesMaster();
++    else
++        WriteWholeMaster(u"notesMaster"_ustr, XML_notesMasterIdLst, XML_notesMasterId);
++    WriteWholeMaster(u"handoutMaster"_ustr, XML_handoutMasterIdLst, XML_handoutMasterId);
+ 
+     return true;
+ }
+ 
++void PowerPointExport::WriteWholeMaster(const OUString& rName, sal_Int32 nListToken,
++                                        sal_Int32 nIdToken)
++{
++    const comphelper::SequenceAsHashMap aGrabBag(
++        mXModel->getPropertyValue(u"InteropGrabBag"_ustr));
++    const comphelper::SequenceAsHashMap aMasters(aGrabBag.getValue(u"OOXWholeMasters"_ustr));
++    const comphelper::SequenceAsHashMap aPart(aMasters.getValue(rName));
++    if (aPart.empty())
++        return;
++
++    const OUString aPath = rName + "s/" + rName + "1.xml";
++    const OUString aRelId = addRelation(
++        mPresentationFS->getOutputStream(),
++        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/" + rName, aPath);
++    mPresentationFS->startElementNS(XML_p, nListToken);
++    mPresentationFS->singleElementNS(XML_p, nIdToken, FSNS(XML_r, XML_id), aRelId);
++    mPresentationFS->endElementNS(XML_p, nListToken);
++
++    WriteWholePart("ppt/" + aPath, aPart);
++}
++
++void PowerPointExport::WriteWholePart(const OUString& rPath,
++                                      const comphelper::SequenceAsHashMap& rPart)
++{
++    const uno::Reference<io::XOutputStream> xOutput = openFragmentStream(
++        rPath, rPart.getUnpackedValueOrDefault(u"MediaType"_ustr, OUString()));
++    // 본문이 가리키는 관계의 식별자를 그대로 써야 해서 addRelation을 쓰지 않는다
++    const uno::Reference<embed::XRelationshipAccess> xRelations(xOutput, uno::UNO_QUERY_THROW);
++    const auto aRelations = rPart.getUnpackedValueOrDefault(
++        u"Relations"_ustr, uno::Sequence<beans::PropertyValue>());
++    for (const beans::PropertyValue& rRelation : aRelations)
++    {
++        const comphelper::SequenceAsHashMap aTarget(rRelation.Value);
++        const OUString aName = aTarget.getUnpackedValueOrDefault(u"Name"_ustr, OUString());
++        std::vector<beans::StringPair> aEntry{
++            { u"Type"_ustr,
++              "http://schemas.openxmlformats.org/officeDocument/2006/relationships/" + aName }
++        };
++        OUString aLink = aTarget.getUnpackedValueOrDefault(u"Target"_ustr, OUString());
++        if (!aLink.isEmpty())
++            aEntry.push_back({ u"TargetMode"_ustr, u"External"_ustr });
++        else
++        {
++            OUString aFile;
++            if (aName == "theme")
++                aFile = "theme/theme" + OUString::number(++mnThemeIdMax) + ".xml";
++            else
++            {
++                const OUString aExtension
++                    = aTarget.getUnpackedValueOrDefault(u"Extension"_ustr, OUString());
++                sal_Int32 nImage = 0;
++                do
++                {
++                    aFile = "media/keptImage" + OUString::number(++nImage) + "." + aExtension;
++                } while (!reservePartPath("ppt/" + aFile));
++            }
++            WriteWholePart("ppt/" + aFile, aTarget);
++            aLink = "../" + aFile;
++        }
++        aEntry.push_back({ u"Target"_ustr, aLink });
++        xRelations->insertRelationshipByID(rRelation.Name,
++                                           comphelper::containerToSequence(aEntry), true);
++    }
++    xOutput->writeBytes(
++        rPart.getUnpackedValueOrDefault(u"Data"_ustr, uno::Sequence<sal_Int8>()));
++    xOutput->closeOutput();
++}
++
+ OUString PowerPointExport::getImplementationName()
+ {
+     return u"com.sun.star.comp.Impress.oox.PowerPointExport"_ustr;

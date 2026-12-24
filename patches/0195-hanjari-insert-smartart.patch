@@ -1,0 +1,3299 @@
+diff --git a/browser/Makefile.am b/browser/Makefile.am
+index b837411..1ad22d5 100644
+--- a/browser/Makefile.am
++++ b/browser/Makefile.am
+@@ -1059,6 +1059,7 @@ COOL_JS_LST =\
+ 	src/control/Notebookbar.WriterTableDesignTab.ts \
+ 	src/control/Notebookbar.HanjariDrawTab.ts \
+ 	src/control/Notebookbar.HanjariRibbon.js \
++	src/control/Notebookbar.HanjariSmartArt.js \
+ 	src/control/Control.HanjariContextMenu.js \
+ 	src/control/NotebookbarLayoutSection.tsx \
+ 	src/control/Control.Notebookbar.js \
+@@ -2151,6 +2152,7 @@ pot:
+ 		src/control/Notebookbar.WriterTableDesignTab.ts \
+ 		src/control/Notebookbar.HanjariDrawTab.ts \
+ 		src/control/Notebookbar.HanjariRibbon.js \
++		src/control/Notebookbar.HanjariSmartArt.js \
+ 		src/control/Control.HanjariContextMenu.js \
+ 		src/control/Sidebar.FromNotebookbarPanel.ts \
+ 		src/control/Control.Notebookbar.js \
+diff --git a/browser/images/dark/hanjari-smartart.svg b/browser/images/dark/hanjari-smartart.svg
+new file mode 100644
+index 0000000..3c7bbb5
+--- /dev/null
++++ b/browser/images/dark/hanjari-smartart.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#eaeaea" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><rect x="10.5" y="5.5" width="7" height="5" rx="1" stroke="#92b7f0"/><rect x="4.5" y="17.5" width="7" height="5" rx="1"/><rect x="16.5" y="17.5" width="7" height="5" rx="1"/><path d="M14 10.5V14M8 17.5V15a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v2.5"/></svg>
+diff --git a/browser/images/hanjari-smartart.svg b/browser/images/hanjari-smartart.svg
+new file mode 100644
+index 0000000..b287e4a
+--- /dev/null
++++ b/browser/images/hanjari-smartart.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#383838" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><rect x="10.5" y="5.5" width="7" height="5" rx="1" stroke="#446eca"/><rect x="4.5" y="17.5" width="7" height="5" rx="1"/><rect x="16.5" y="17.5" width="7" height="5" rx="1"/><path d="M14 10.5V14M8 17.5V15a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v2.5"/></svg>
+diff --git a/browser/mocha_tests/HanjariSmartArt.test.ts b/browser/mocha_tests/HanjariSmartArt.test.ts
+new file mode 100644
+index 0000000..e90261e
+--- /dev/null
++++ b/browser/mocha_tests/HanjariSmartArt.test.ts
+@@ -0,0 +1,188 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * SPDX-License-Identifier: MPL-2.0
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++describe('HanjariSmartArt', function () {
++	const values = (xml: string, pattern: string): string[] =>
++		(xml.match(new RegExp(pattern + '="[^"]*"', 'g')) || []).map(
++			(m) => m.split('"')[1],
++		);
++
++	it('has a layout for every menu entry', function () {
++		const menu = JSDialog.HanjariSmartArt.menu();
++		nodeassert.strictEqual(menu.length, 9);
++		for (const group of menu)
++			for (const entry of group.items) nodeassert.ok(entry.text, entry.id);
++	});
++
++	it('writes parts that fit together', function () {
++		for (const name of Object.keys(JSDialog.HanjariSmartArt.layouts)) {
++			const parts = JSDialog.HanjariSmartArt.make(name);
++			for (const key of Object.keys(parts))
++				nodeassert.ok(
++					!/undefined|Infinity|<dgm:constr [^>]*NaN/.test(parts[key]),
++					name + key,
++				);
++
++			const ids = values(parts.Data, 'modelId');
++			nodeassert.strictEqual(new Set(ids).size, ids.length, name);
++			const ends = values(parts.Data, '(?:srcId|destId|presAssocID)');
++			for (const end of ends) nodeassert.ok(ids.indexOf(end) >= 0, name);
++
++			// 자료의 도형 이름과 색 이름은 배치와 색 부품에 있어야 한다
++			const nodes = values(parts.Layout, '<dgm:layoutNode name');
++			for (const shape of values(parts.Data, 'presName'))
++				nodeassert.ok(nodes.indexOf(shape) >= 0, name + ' ' + shape);
++			const colors = values(parts.Colors, '<dgm:styleLbl name');
++			for (const style of values(parts.Layout, 'styleLbl'))
++				nodeassert.ok(colors.indexOf(style) >= 0, name + ' ' + style);
++		}
++	});
++
++	/** 엔진처럼 배치를 따라가며 도형에 나타난 노드를 모은다 */
++	const jsdom = require('jsdom');
++	const parser = new new jsdom.JSDOM('').window.DOMParser();
++	const shownNodes = (parts: any, where: string): [Set<string>, string[]] => {
++		const parse = (xml: string) => parser.parseFromString(xml, 'text/xml');
++		const at = (e: any, name: string): string => e.getAttribute(name) || '';
++		const all = (from: any, tag: string): any[] =>
++			Array.from(from.getElementsByTagName(tag));
++		const layout = parse(parts.Layout);
++		const data = parse(parts.Data);
++		const types = new Map<string, string>();
++		const presentations = new Map<string, string>();
++		for (const pt of all(data, 'dgm:pt'))
++			types.set(at(pt, 'modelId'), at(pt, 'type') || 'node');
++		const links = all(data, 'dgm:cxn');
++		const place = (link: any) => Number(at(link, 'srcOrd'));
++		const parents = links
++			.filter((l) => !at(l, 'type'))
++			.sort((a, b) => place(a) - place(b));
++		const above = new Map<string, string>();
++		const sources = new Map<string, string[]>();
++		for (const l of links) {
++			if (at(l, 'type') === 'presParOf')
++				above.set(at(l, 'destId'), at(l, 'srcId'));
++			if (at(l, 'type') === 'presOf')
++				sources.set(
++					at(l, 'destId'),
++					(sources.get(at(l, 'destId')) || []).concat(at(l, 'srcId')),
++				);
++		}
++		for (const pt of all(data, 'dgm:pt')) {
++			if (at(pt, 'type') !== 'pres') continue;
++			const set = all(pt, 'dgm:prSet')[0];
++			const id = at(pt, 'modelId');
++			const key = [above.get(id), at(set, 'presName'), at(set, 'presAssocID')];
++			nodeassert.ok(!presentations.has(key.join()), where + key);
++			presentations.set(key.join(), id);
++		}
++
++		const step = (from: string, axis: string, last: boolean): string[] => {
++			const below = parents.filter((l) => at(l, 'srcId') === from);
++			const down = (id: string): string[] =>
++				parents
++					.filter((l) => at(l, 'srcId') === id)
++					.flatMap((l) => [at(l, 'destId')].concat(down(at(l, 'destId'))));
++			if (axis === 'self') return [from];
++			if (axis === 'des') return down(from);
++			if (axis === 'desOrSelf') return [from].concat(down(from));
++			if (axis === 'ch')
++				return below.flatMap((l) => [
++					at(l, 'parTransId'),
++					at(l, 'destId'),
++					at(l, 'sibTransId'),
++				]);
++			nodeassert.strictEqual(axis, 'followSib');
++			const own = parents.find((l) => at(l, 'destId') === from);
++			const row = parents.filter((l) => at(l, 'srcId') === at(own, 'srcId'));
++			return row
++				.slice(row.indexOf(own))
++				.flatMap((l, i) =>
++					(i ? [at(l, 'destId')] : []).concat(
++						last || l !== row[row.length - 1] ? at(l, 'sibTransId') : [],
++					),
++				);
++		};
++		const walkAxis = (e: any, from: string): string[] => {
++			let found = [from];
++			const list = (name: string) => at(e, name).split(' ');
++			list('axis').forEach((axis, i) => {
++				const type = list('ptType')[i] || 'all';
++				const start = Number(list('st')[i] || 1);
++				const count = Number(list('cnt')[i] || 0);
++				found = found
++					.flatMap((id) => step(id, axis, at(e, 'hideLastTrans') === '0'))
++					.filter((id) => type === 'all' || types.get(id) === type)
++					.slice(start - 1, count ? start - 1 + count : undefined);
++			});
++			return found;
++		};
++
++		const shown = new Set<string>();
++		const visit = (e: any, on: string, under: string): void => {
++			for (const kid of Array.from(e.children) as any[]) {
++				if (kid.tagName === 'dgm:forEach') {
++					const body =
++						at(kid, 'ref') ?
++							all(layout, 'dgm:forEach').find(
++								(f) => at(f, 'name') === at(kid, 'ref') && !at(f, 'ref'),
++							)
++						:	kid;
++					for (const id of walkAxis(body, on)) visit(body, id, under);
++				} else if (kid.tagName === 'dgm:choose') {
++					const taken = (Array.from(kid.children) as any[]).find((c) => {
++						if (c.tagName === 'dgm:else') return true;
++						const count = walkAxis(c, on).length;
++						const val = Number(at(c, 'val'));
++						return at(c, 'op') === 'gt' ? count > val : count === val;
++					});
++					nodeassert.strictEqual(all(taken, 'dgm:alg').length > 0, true);
++					visit(taken, on, under);
++				} else if (kid.tagName === 'dgm:layoutNode') {
++					const key = [under, at(kid, 'name'), on].join();
++					const id = presentations.get(key);
++					nodeassert.ok(id, where + ' ' + at(kid, 'name'));
++					const presOf = (Array.from(kid.children) as any[]).find(
++						(c) => c.tagName === 'dgm:presOf',
++					);
++					const says = at(presOf, 'axis') ? walkAxis(presOf, on) : [];
++					if (under)
++						nodeassert.deepStrictEqual(
++							(sources.get(id as string) || []).slice().sort(),
++							says.slice().sort(),
++							where + ' ' + at(kid, 'name'),
++						);
++					for (const node of says) shown.add(node);
++					visit(kid, on, id as string);
++				}
++			}
++		};
++		const doc = Array.from(types.keys()).find((k) => types.get(k) === 'doc');
++		visit(layout.documentElement, doc as string, '');
++		return [
++			shown,
++			Array.from(types.keys()).filter((k) => types.get(k) === 'node'),
++		];
++	};
++
++	it('shows every node, however many there are', function () {
++		this.timeout(60000);
++		const shapes: any[] = [[0, 1, 9], [12], [[1, [2, 1]], 3]];
++		for (const name of Object.keys(JSDialog.HanjariSmartArt.layouts))
++			for (const shape of [undefined].concat(shapes)) {
++				const where = name + ' ' + JSON.stringify(shape);
++				const [shown, nodes] = shownNodes(
++					JSDialog.HanjariSmartArt.make(name, shape),
++					where,
++				);
++				const missing = nodes.filter((id) => !shown.has(id));
++				nodeassert.strictEqual(missing.length, 0, where);
++			}
++	});
++});
+diff --git a/browser/mocha_tests/main.ts b/browser/mocha_tests/main.ts
+index 864c71d..f0a5448 100644
+--- a/browser/mocha_tests/main.ts
++++ b/browser/mocha_tests/main.ts
+@@ -195,6 +195,7 @@
+ /// <reference path="./AIChatInsertImage.test.ts" />
+ /// <reference path="./NotebookbarTabs.test.ts" />
+ /// <reference path="./NotebookbarTitleCase.test.ts" />
++/// <reference path="./HanjariSmartArt.test.ts" />
+ /// <reference path="./DocPartChanged.test.ts" />
+ /// <reference path="./AdminVersionInfo.test.ts" />
+ /// <reference path="./CloudDialogs.test.ts" />
+diff --git a/browser/mocha_tests/sources.ts b/browser/mocha_tests/sources.ts
+index e926fc9..f321982 100644
+--- a/browser/mocha_tests/sources.ts
++++ b/browser/mocha_tests/sources.ts
+@@ -466,6 +466,7 @@
+ /// <reference path="../src/control/Control.Sidebar.ts" />
+ /// <reference path="../src/control/Notebookbar.CalcTableTab.ts" />
+ /// <reference path="../src/control/Notebookbar.HanjariDrawTab.ts" />
++/// <reference path="../src/control/Notebookbar.HanjariSmartArt.js" />
+ /// <reference path="../src/control/Notebookbar.ImpressAnimationTab.ts" />
+ /// <reference path="../src/control/Notebookbar.ImpressTableDesignTab.ts" />
+ /// <reference path="../src/control/Notebookbar.ImpressTransitionTab.ts" />
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index 18d6f16..eb50ecd 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -336,6 +336,14 @@
+ 		item('group', '그룹', '.uno:FormatGroup', 'img-group', 'HanjariGroup'),
+ 		item('merge', '도형 병합', '.uno:Merge', 'merge-shapes', 'HanjariMerge'),
+ 	];
++	// 메뉴는 Notebookbar.HanjariSmartArt.js가 만든다
++	const SMARTART = item(
++		'smartart',
++		'SmartArt',
++		'.uno:InsertSmartArt',
++		'smartart',
++		'HanjariSmartArt',
++	);
+ 	const breaks = item(
+ 		'break',
+ 		'나누기',
+@@ -498,6 +506,7 @@
+ 						'insert-insert-graphic:InsertImageMenu=그림@insertimage',
+ 						'insert-insert-shapes:InsertShapesMenu=도형@insertshape',
+ 						'insert-insert-object-chart=차트@insertchart',
++						SMARTART,
+ 					],
+ 				},
+ 				{
+@@ -872,6 +881,7 @@
+ 					big: [
+ 						'insert-recommended-chart=추천 차트@chartcategory-recommended',
+ 						'insert-insert-object-chart=차트@insertchart',
++						SMARTART,
+ 						'insert-insert-sparkline=스파크라인@sparkline',
+ 					],
+ 				},
+@@ -1260,6 +1270,7 @@
+ 						'insert-insert-graphic:InsertImageMenu=그림@insertimage',
+ 						'insert-basic-shapes:InsertShapesMenu=도형@insertshape',
+ 						'insert-insert-object-chart=차트@insertchart',
++						SMARTART,
+ 					],
+ 				},
+ 				{
+diff --git a/browser/src/control/Notebookbar.HanjariSmartArt.js b/browser/src/control/Notebookbar.HanjariSmartArt.js
+new file mode 100644
+index 0000000..8ceff1a
+--- /dev/null
++++ b/browser/src/control/Notebookbar.HanjariSmartArt.js
+@@ -0,0 +1,1758 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++/*
++ * 글머리: SmartArt 새로 넣기. 배치마다 도형의 자리를 짧은 표로 적어 두고, 고르면 DrawingML 다이어그램의
++ * 네 부품(layout, data, colors, quickStyle)을 만들어 .uno:InsertSmartArt로 보낸다. 자리 계산과 저장은 엔진이 한다.
++ * 자리와 이름은 모두 우리가 새로 정한 것이고, 다른 프로그램의 배치 파일에서 가져온 것이 아니다.
++ *
++ * 도형 하나: [이름, 모양, 색, 글, 왼쪽, 위, 너비, 높이, { adj, rot }]
++ *   높이를 100으로 본 자리. 너비 전체는 100 × 가로세로 비율이다.
++ *   색: STYLES의 이름. 글: s 노드, d 하위 노드, a 둘 다, t 직위, '' 없음
++ * 배치 틀
++ *   fixed: 노드 수마다 자리를 정한다. 이름 끝의 숫자가 몇째 노드인지를 뜻하고, '.'이 있으면 하위 노드다.
++ *     자리를 정해 두지 않은 만큼 항목이 많아지면 모든 항목을 같은 칸으로 늘어놓는다(spare)
++ *   under: 맨 위 노드는 하나이고, 그 하위 노드의 수마다 자리를 정한다
++ *   row, stack: 같은 칸을 가로 또는 세로로 한 줄
++ *   snake: 같은 칸을 줄을 바꿔 가며 끝없이
++ *   tree: 계층
++ */
++
++/* global app JSDialog */
++
++(function () {
++	// 색 이름: [채우기, 채우기 바꿈, 선, 글자색]. 채우기가 없으면 투명
++	const STYLES = {
++		node1: ['accent1', '', 'lt1', 'lt1'],
++		lnNode1: ['accent1', '<a:shade val="75000"/>', 'lt1', 'lt1'],
++		vennNode1: ['accent1', '<a:alpha val="50000"/>', 'lt1', 'dk1'],
++		alignAccFollowNode1: ['accent1', '<a:tint val="40000"/>', '', 'dk1'],
++		bgShp: ['accent1', '<a:tint val="25000"/>', '', 'dk1'],
++		sibTrans2D1: ['accent1', '<a:tint val="60000"/>', '', 'dk1'],
++		fgImgPlace1: ['accent1', '<a:tint val="50000"/>', 'lt1', 'dk1'],
++		solidFgAcc1: ['lt1', '', 'accent1', 'dk1'],
++		parChTrans1D1: ['accent1', '', 'accent1', 'dk1'],
++		revTx: ['', '', '', 'dk1'],
++		// 짙은 도형 위에 따로 얹는 글
++		trBgShp: ['', '', '', 'lt1'],
++	};
++	const NODE = 'node1';
++	const DARK = 'lnNode1';
++	const GLASS = 'vennNode1';
++	const TINT = 'alignAccFollowNode1';
++	const PALE = 'bgShp';
++	const ARROW = 'sibTrans2D1';
++	const PIC = 'fgImgPlace1';
++	const LINE = 'solidFgAcc1';
++	const LIGHT = 'trBgShp';
++	const WIRE = 'parChTrans1D1';
++	const TEXT = 'revTx';
++
++	const range = (n) => Array.from({ length: n }, (_, i) => i);
++	/** 전체의 가로세로 비율 */
++	const F = 1.6;
++	const each = (n, f) => range(n).flatMap((i) => f(i, i + 1));
++	const num = (x) => String(Math.round(x * 1e5) / 1e5);
++
++	// ---- 배치 틀: 배치를 나무로 만든다. XML과 처음 자료는 둘 다 이 나무에서 나온다 ----
++
++	const SNAKE = 'snake grDir=tL flowDir=row contDir=sameDir off=ctr';
++	const layoutNode = (name, alg, more) =>
++		Object.assign(
++			{ kind: 'node', name: name, alg: alg, constr: [], kids: [] },
++			more,
++		);
++	const loop = (axis, type, kids, start) => ({
++		kind: 'loop',
++		axis: axis,
++		type: type,
++		start: start,
++		kids: kids,
++	});
++
++	/** 'box.w=cell.h*0.5' 꼴을 제약 하나로. '^이름'은 깊은 자손, '@종류'는 노드 종류, '~='는 같은 이름끼리 똑같이 */
++	const constr = (text) => {
++		const [, to, equal, from] = /^(.*?)(~?)=(.*)$/.exec(text);
++		const side = (part, ref) => {
++			const [, deep, kind, name, type] =
++				/^(\^?)(@?)(?:([A-Za-z]+\d*(?:_\d+)?)\.)?(\w+)$/.exec(part);
++			const key = (word) =>
++				ref ? 'ref' + word[0].toUpperCase() + word.slice(1) : word;
++			return (
++				` ${key('type')}="${type}"` +
++				(name ?
++					` ${key('for')}="${deep ? 'des' : 'ch'}"` +
++					` ${key(kind ? 'ptType' : 'forName')}="${name}"`
++				:	'')
++			);
++		};
++		const [ref, fact] = from.split('*');
++		return (
++			'<dgm:constr' +
++			side(to) +
++			(/^[\d.-]+$/.test(ref) ? ` val="${ref}"` : side(ref, true)) +
++			(fact ? ` fact="${num(+fact)}"` : '') +
++			(equal ? ' op="equ"' : '') +
++			'/>'
++		);
++	};
++
++	/** 도형 하나. 안에 놓을 자리는 품는 쪽의 제약(places)으로 적는다 */
++	const part = ([name, shape, style, text, , , , , more], prefix) =>
++		layoutNode(
++			(prefix || '') + name.replace('.', '_'),
++			text ?
++				'tx' + (text === 'd' ? ' stBulletLvl=1 parTxLTRAlign=l' : '')
++			:	'sp',
++			{
++				shape: shape,
++				style: style,
++				text: text,
++				picture: style === PIC,
++				adj: more && more.adj,
++				rot: more && more.rot,
++				fit: !!text,
++			},
++		);
++	const places = (parts, ratio) =>
++		parts.flatMap(([name, , , , x, y, w, h]) => {
++			const id = name.replace('.', '_');
++			return [
++				`${id}.l=w*${x / ratio / 100}`,
++				`${id}.t=h*${y / 100}`,
++				`${id}.w=w*${w / ratio / 100}`,
++				`${id}.h=h*${h / 100}`,
++			];
++		});
++
++	/**
++	 * 자리가 모자랄 때의 배치: 모든 항목을 줄을 바꿔 가며 같은 칸으로. items면 하위 노드도 한 칸씩 차지한다.
++	 * 엔진은 새 항목을 옆 항목처럼 칸을 가진 것과 글만 얹힌 것 가운데 하나로만 만드므로 본디 배치와 같게 나눈다
++	 */
++	const spare = (items) => {
++		const box = (name, text) => [name, RND, NODE, text, 5, 3, 156.7, 94];
++		const size = places([box('all'), box('lone')], 1.667);
++		const one = (name, text) =>
++			layoutNode('spare', 'composite ar=1.667', {
++				constr: size,
++				kids: [part(box(name, text))],
++			});
++		return {
++			alg: SNAKE,
++			constr: [
++				'spare.w=w',
++				'spare.h=spare.w*0.6',
++				'^all.primFontSz~=65',
++				'^lone.primFontSz~=65',
++			],
++			kids:
++				items ?
++					[
++						loop('ch', 'node', [one('lone', 's')]),
++						loop('ch ch', 'node node', [one('all', 'a')]),
++					]
++				:	[loop('ch', 'node', [one('all', 'a')])],
++		};
++	};
++
++	/** 노드 수마다 자리를 정한 배치. shapes(n)이 n개일 때의 도형을 준다 */
++	const fixed = (ratio, max, shapes, nested) => {
++		// room[k]: k째 노드의 하위 노드를 몇 개까지 보여 줄 수 있는지
++		const room = range(max).map(() => Infinity);
++		const branch = (n) => {
++			const parts = shapes(n);
++			const first = {};
++			const fonts = parts
++				.filter((p) => p[3])
++				.map((p) => {
++					const id = p[0].replace('.', '_');
++					if (first[p[3]]) return `${id}.primFontSz~=${first[p[3]]}.primFontSz`;
++					first[p[3]] = id;
++					return `${id}.primFontSz~=65`;
++				});
++			const seen = range(n).map(() => 0);
++			const kids = parts.map((p) => {
++				const [, owner, child] = /^[a-z]+(?:(\d+)\.)?(\d*)$/i.exec(p[0]);
++				if (!child) return part(p);
++				const place = (owner && !nested ? owner : child) - 1;
++				if (owner && !nested) seen[place] = Math.max(seen[place], +child);
++				else if (/[ad]/.test(p[3]) && (owner || !nested))
++					seen[place] = Infinity;
++				return owner ?
++						loop('ch ch', 'node node', [part(p)], [+owner, +child])
++					:	loop('ch', 'node', [part(p)], [+child]);
++			});
++			seen.forEach((many, k) => (room[k] = Math.min(room[k], many)));
++			return {
++				count: n,
++				alg: `composite ar=${num(ratio)}`,
++				constr: places(parts, ratio).concat(fonts),
++				kids: kids,
++			};
++		};
++		const branches = range(max).map((i) => branch(i + 1));
++		return layoutNode('diagram', '', {
++			root: true,
++			nested: nested,
++			shapes: shapes,
++			branches: branches,
++			room: room,
++			spare: spare(nested || room.some((many) => many < Infinity)),
++		});
++	};
++	/** 자료에 맞는 갈래. 아래 chooseXml의 조건과 같아야 한다 */
++	const branchOf = (n, doc) => {
++		const nodes = n.nested && doc.kids.length ? doc.kids[0].kids : doc.kids;
++		const fits =
++			(!n.nested || doc.kids.length === 1) &&
++			nodes.every((node, k) => node.kids.length <= n.room[k]);
++		return (fits && n.branches[nodes.length - 1]) || n.spare;
++	};
++	const under = (max, shapes) => fixed(F, max, shapes, true);
++
++	const cellFonts = (parts) =>
++		parts.filter((p) => p[3]).map((p) => `^${p[0]}.primFontSz~=65`);
++	// 직위('t')는 노드가 아니라 그 노드 뒤의 이음(sibTrans)에 적는다. 노드 하나에 글 칸이 둘이려면 이 길뿐이다
++	const cell = (ratio, parts) =>
++		layoutNode('cell', `composite ar=${num(ratio)}`, {
++			constr: places(parts, ratio),
++			kids: parts.map((p) =>
++				p[3] === 't' ?
++					Object.assign(loop('followSib', 'sibTrans', [part(p)], [1]), {
++						last: true,
++					})
++				:	part(p),
++			),
++		});
++
++	/** 줄을 바꿔 가며 늘어놓기. gap은 칸 너비에 견준 사이 */
++	const snake = (ratio, gap, parts) =>
++		layoutNode('diagram', SNAKE, {
++			constr: [
++				'cell.w=w',
++				`cell.h=cell.w*${1 / ratio}`,
++				`space.w=cell.w*${gap}`,
++				`sp=cell.w*${gap}`,
++			].concat(cellFonts(parts)),
++			kids: [
++				loop('ch', 'node', [
++					cell(ratio, parts),
++					loop('followSib', 'sibTrans', [layoutNode('space', 'sp')], [1]),
++				]),
++			],
++		});
++
++	/** 칸 하나를 자리에 맞춘다. 원은 찌그러지지 않게 칸 안에서 가장 큰 원으로 */
++	const fill = (parts, ratio, k, x, y, w, h) =>
++		parts.map(([name, shape, style, text, px, py, pw, ph, more]) => {
++			let width = (pw * w) / ratio / 100;
++			let height = (ph * h) / 100;
++			let left = x + (px * w) / ratio / 100;
++			let top = y + (py * h) / 100;
++			if (shape === OVAL) {
++				const d = Math.min(width, height);
++				left += (width - d) / 2;
++				top += (height - d) / 2;
++				width = height = d;
++			}
++			return [name + k, shape, style, text, left, top, width, height, more];
++		});
++	/** 가로로 한 줄. arrow면 칸 사이에 화살표 */
++	const row = (ratio, gap, parts, arrow) =>
++		fixed(F, 8, (n) =>
++			cols(n, gap, (x, w, k) => {
++				const h = Math.min(100, w / ratio);
++				const size = w * gap;
++				return fill(parts, ratio, k, x, 50 - h / 2, w, h).concat(
++					arrow && k < n ?
++						[
++							[
++								`go${k}`,
++								'rightArrow',
++								ARROW,
++								'',
++								x + w + size * 0.15,
++								50 - size * 0.45,
++								size * 0.7,
++								size * 0.9,
++							],
++						]
++					:	[],
++				);
++			}),
++		);
++	/** 세로로 한 줄 */
++	const stack = (ratio, gap, parts, arrow) =>
++		fixed(F, 8, (n) =>
++			rows(n, gap, (y, h, k) => {
++				const size = h * gap;
++				return fill(parts, ratio, k, 0, y, 160, h).concat(
++					arrow && k < n ?
++						[
++							[
++								`go${k}`,
++								'downArrow',
++								ARROW,
++								'',
++								80 - size * 0.45,
++								y + h + size * 0.1,
++								size * 0.9,
++								size * 0.8,
++							],
++						]
++					:	[],
++				);
++			}),
++		);
++
++	/** 둥글게. 화살표는 원 둘레를 따라 휜다 */
++	const RADIUS = 36.5;
++	const bows = (n, width, shape, name) => {
++		// 도형의 상자는 화살촉 바깥까지라 가운데 줄이 RADIUS에 오도록 넓힌다
++		const r = RADIUS / (1 - 2 * 0.06);
++		const part = (width / 2 / RADIUS) * (180 / Math.PI) + 2;
++		const head = Math.min(9, 45 / n);
++		return each(n, (i, k) => {
++			const from = 270 + (360 * i) / n + part;
++			const to = 270 + (360 * k) / n - part - head;
++			const both = shape === 'leftRightCircularArrow';
++			return to - from < 2 ?
++					[]
++				:	[
++						disk((name || 'go') + k, ARROW, '', 80, 50, r, shape, {
++							adj: [
++								0.05,
++								head,
++								to % 360,
++								(from + (both ? head : 0)) % 360,
++								0.06,
++							],
++						}),
++					];
++		});
++	};
++	const ringSize = (n) => Math.min(27, 125 / n);
++	const ring = (shape, style, flat, arrow) =>
++		fixed(F, 9, (n) => {
++			const w = ringSize(n);
++			return (n > 1 ? bows(n, w, arrow || 'circularArrow') : []).concat(
++				each(n, (i, k) => {
++					const [x, y] = around(i, n, 80, 50, n > 1 ? RADIUS : 0);
++					return [
++						[
++							`box${k}`,
++							shape,
++							style,
++							'a',
++							x - w / 2,
++							y - (w * flat) / 2,
++							w,
++							w * flat,
++						],
++					];
++				}),
++			);
++		});
++	/** 가운데 노드 하나와 그 둘레의 하위 노드. wedge는 가운데에서 뻗는 살의 벌어진 각도 */
++	const radial = (hub, item, size, wedge, style) =>
++		under(8, (n) => {
++			const r = Math.min(size, 80 / n);
++			return each(n, (i, k) => {
++				const at = 270 + (360 * i) / n;
++				return wedge ?
++						[
++							disk(
++								`spoke1.${k}`,
++								style || WIRE,
++								'',
++								80,
++								50,
++								50 - r,
++								'pie',
++								pie(at - wedge / 2, at + wedge / 2),
++							),
++						]
++					:	[];
++			}).concat(
++				wedge ? [] : bows(n, 2 * r, 'leftRightCircularArrow', 'go1.'),
++				[disk('hub1', NODE, 's', 80, 50, 18, hub)],
++				each(n, (i, k) => [
++					disk(
++						`item1.${k}`,
++						NODE,
++						'a',
++						...around(i, n, 80, 50, 50 - r),
++						r,
++						item,
++					),
++				]),
++			);
++		});
++
++	/** 계층. side면 왼쪽에서 오른쪽으로, parts가 한 노드의 모양 */
++	const tree = (side, ratio, parts) => {
++		const line =
++			side ? 'hierChild linDir=fromT chAlign=l' : 'hierChild linDir=fromL';
++		const root = (below) =>
++			layoutNode('root', side ? 'hierRoot hierAlign=lCtrCh' : 'hierRoot', {
++				kids: [cell(ratio, parts), layoutNode('kids', line, { kids: [below] })],
++			});
++		const link = layoutNode(
++			'link',
++			'conn dim=1D connRout=bend endSty=noArr ' +
++				(side ? 'begPts=midR endPts=midL' : 'begPts=bCtr endPts=tCtr'),
++			{ shape: 'conn', style: WIRE },
++		);
++		const branch = loop('ch', 'all', [
++			loop('self', 'parTrans', [link], [1]),
++			loop('self', 'node', [root({ kind: 'again' })], [1]),
++		]);
++		branch.id = 'branch';
++		const [along, across] = side ? ['h', 'w'] : ['w', 'h'];
++		return layoutNode('diagram', line, {
++			constr: [
++				'^cell.w=w',
++				`^cell.h=^cell.w*${1 / ratio}`,
++				`sibSp=^cell.${along}*0.15`,
++				`^kids.sibSp=^cell.${along}*0.15`,
++				`sp=^cell.${across}*0.4`,
++				`^root.sp=^cell.${across}*0.4`,
++			].concat(cellFonts(parts)),
++			kids: [loop('ch', 'node', [root(branch)])],
++		});
++	};
++
++	// ---- 배치 목록: 이름: [한국어 이름, 처음 노드, 배치] ----
++
++	// 이름 줄이기
++	const RND = 'roundRect';
++	const BOX = 'rect';
++	const OVAL = 'ellipse';
++	const LINK = true;
++	/** 반지름 r인 원. 자리는 가운데로 적는다 */
++	const disk = (name, style, text, x, y, r, shape, more) => [
++		name,
++		shape || OVAL,
++		style,
++		text,
++		x - r,
++		y - r,
++		2 * r,
++		2 * r,
++		more,
++	];
++	/** n개 가운데 i번째의 자리. 맨 위에서 시작해 시계 방향 */
++	const around = (i, n, x, y, r) => {
++		const angle = (2 * Math.PI * i) / n - Math.PI / 2;
++		return [x + r * Math.cos(angle), y + r * Math.sin(angle)];
++	};
++	/** 위에서 아래로 n칸. f(위, 높이, 번호) */
++	const rows = (n, gap, f) => {
++		const h = 100 / (n + (n - 1) * gap);
++		return each(n, (i, k) => f(i * h * (1 + gap), h, k, i));
++	};
++	/** 왼쪽에서 오른쪽으로 n칸, 전체 너비 160. f(왼쪽, 너비, 번호) */
++	const cols = (n, gap, f) => {
++		const w = 160 / (n + (n - 1) * gap);
++		return each(n, (i, k) => f(i * w * (1 + gap), w, k, i));
++	};
++	/** 줄을 바꿔 가며 n칸. f(왼쪽, 위, 너비, 높이, 번호) */
++	const grid = (n, gap, f) => {
++		const across = Math.ceil(Math.sqrt(n * 1.2));
++		const down = Math.ceil(n / across);
++		const w = 160 / (across + (across - 1) * gap);
++		const h = (100 - (down - 1) * gap * w) / down;
++		return each(n, (i, k) => {
++			const line = Math.floor(i / across);
++			const here = Math.min(across, n - line * across);
++			const left = ((across - here) * w * (1 + gap)) / 2;
++			return f(
++				left + (i % across) * w * (1 + gap),
++				line * (h + gap * w),
++				w,
++				h,
++				k,
++				i,
++			);
++		});
++	};
++	const pie = (from, to) => ({ adj: [from % 360, to % 360] });
++	// blockArc는 셋째 값이 굵기(지름에 견준 비율)
++	const arc = (from, to, thick) => ({
++		adj: [(from + 720) % 360, (to + 720) % 360, thick],
++	});
++	// 표로 읽히도록 줄을 그대로 둔다
++	// prettier-ignore
++	const LAYOUTS = {
++		// 목록
++		BasicBlockList: ['기본 블록 목록', 5, snake(1.667, 0.1, [['box', BOX, NODE, 'a', 0, 0, 166.7, 100]])],
++		AlternatingHexagonList: ['교대 육각형 목록', 3, fixed(F, 7, (n) =>
++			rows(n, -0.2, (y, h, k, i) => {
++				const w = Math.min(h * 1.15, 60);
++				const x = i % 2 ? 80 : 80 - w;
++				return [
++					[`hex${k}`, 'hexagon', NODE, 's', x, y, w, h, { adj: [0.25, 1.1547] }],
++					[`pale${k}`, 'hexagon', PALE, '', i % 2 ? x - w : x + w, y, w, h, { adj: [0.25, 1.1547] }],
++					[`note${k}`, BOX, TEXT, 'd', i % 2 ? 0 : 80 + w, y, 80 - w, h],
++				];
++			}))],
++		PictureCaptionList: ['그림 캡션 목록', 4, snake(1.1, 0.1, [
++			['photo', BOX, PIC, '', 0, 0, 110, 70],
++			['title', BOX, TEXT, 'a', 0, 72, 110, 28],
++		])],
++		LinedList: ['선 목록', [3], under(8, (n) =>
++			[['top', BOX, WIRE, '', 0, 0, 160, 0.6], ['title1', BOX, TEXT, 's', 0, 1, 34, 98]].concat(
++				each(n, (i, k) => [
++					[`item1.${k}`, BOX, TEXT, 'a', 37, 1 + (i * 98) / n, 123, 92 / n],
++					[`rule1.${k}`, BOX, WIRE, '', 37, (k * 98) / n, 123, 0.4],
++				]),
++			))],
++		VerticalBulletList: ['세로 글머리 기호 목록', [1, 1], stack(4.5, 0.06, [
++			['title', RND, NODE, 's', 0, 0, 450, 48],
++			['note', BOX, TEXT, 'd', 0, 50, 450, 50],
++		])],
++		VerticalBoxList: ['세로 상자 목록', [1, 1, 1], stack(5, 0.1, [
++			['body', BOX, LINE, 'd', 0, 25, 500, 75],
++			['title', RND, NODE, 's', 25, 0, 350, 50],
++		])],
++		VerticalBracketList: ['세로 대괄호 목록', [2, 2], stack(5, 0.12, [
++			['title', BOX, TEXT, 's', 0, 0, 130, 100],
++			['mark', 'leftBrace', LINE, '', 133, 0, 22, 100],
++			['note', BOX, NODE, 'd', 165, 0, 335, 100],
++		])],
++		VaryingWidthList: ['가변 너비 목록', 3, fixed(F, 7, (n) =>
++			rows(n, 0.08, (y, h, k, i) => [[`box${k}`, BOX, NODE, 'a', 80 - (45 + 35 * ((i + 1) / n)), y, 2 * (45 + 35 * ((i + 1) / n)), h]]))],
++		TabList: ['탭 목록', [2, 2, 2], stack(5, 0.08, [
++			['tab', 'round2SameRect', NODE, 's', 0, 0, 130, 42],
++			['rule', BOX, WIRE, '', 0, 42, 500, 1.5],
++			['note', BOX, TEXT, 'd', 0, 46, 500, 54],
++		])],
++		HorizontalBulletList: ['가로 글머리 기호 목록', [2, 2, 2], row(0.7, 0.12, [
++			['title', BOX, NODE, 's', 0, 0, 70, 28],
++			['note', BOX, TINT, 'd', 0, 28, 70, 72],
++		])],
++		SquareAccentList: ['사각 강조 목록', [3, 3], fixed(F, 4, (n) =>
++			cols(n, 0.12, (x, w, k) =>
++				[[`title${k}`, BOX, TEXT, 's', x, 0, w, 17], [`bar${k}`, BOX, NODE, '', x, 18, w, 6]].concat(
++					each(5, (i, c) => [
++						[`dot${k}.${c}`, BOX, LINE, '', x, 31 + i * 14, 5, 5],
++						[`item${k}.${c}`, BOX, TEXT, 'a', x + 7, 27 + i * 14, w - 7, 13],
++					]),
++				)))],
++		PictureAccentList: ['그림 강조 목록', [2, 2], stack(5, 0.12, [
++			['photo', BOX, PIC, '', 0, 0, 100, 100],
++			['title', BOX, NODE, 's', 105, 0, 395, 42],
++			['note', BOX, TINT, 'd', 105, 45, 395, 55],
++		])],
++		BendingPictureAccentList: ['벤딩 그림 강조 목록', 4, snake(2.4, 0.08, [
++			['box', RND, LINE, '', 30, 10, 210, 80],
++			['photo', OVAL, PIC, '', 0, 0, 100, 100],
++			['title', BOX, TEXT, 'a', 102, 12, 134, 76],
++		])],
++		StackedList: ['누적 목록', [2, 2], row(1.1, 0.12, [
++			['note', BOX, TINT, 'd', 25, 20, 85, 80],
++			['title', OVAL, NODE, 's', 0, 0, 48, 48],
++		])],
++		IncreasingCircleProcess: ['증가 원형 프로세스', [1, 1, 1], fixed(F, 7, (n) =>
++			cols(n, 0.1, (x, w, k, i) => {
++				const d = Math.min(w * 0.35, 30);
++				const fill = (180 * (i + 1)) / n;
++				return [
++					[`ring${k}`, OVAL, PALE, '', x, 0, d, d],
++					[`fill${k}`, 'chord', NODE, '', x, 0, d, d, pie(450 - fill, 90 + fill)],
++					[`title${k}`, BOX, TEXT, 's', x + d + 2, 0, w - d - 2, d],
++					[`note${k}`, BOX, TEXT, 'd', x + d + 2, d + 3, w - d - 2, 97 - d],
++				];
++			}))],
++		PieProcess: ['원형 조각 프로세스', [1, 1, 1], fixed(F, 7, (n) =>
++			cols(n, 0.1, (x, w, k, i) => {
++				const d = Math.min(w * 0.4, 34);
++				return [
++					[`ring${k}`, OVAL, PALE, '', x, 0, d, d],
++					i + 1 === n ?
++						[`fill${k}`, OVAL, NODE, '', x, 0, d, d]
++					:	[`fill${k}`, 'pie', NODE, '', x, 0, d, d, pie(270, 270 + (360 * (i + 1)) / n)],
++					[`title${k}`, BOX, TEXT, 's', x, d + 2, w, 18],
++					[`note${k}`, BOX, TEXT, 'd', x, d + 22, w, 78 - d],
++				];
++			}))],
++		DetailedProcess: ['상세 프로세스', [2, 2, 2], row(0.75, 0.28, [
++			['note', BOX, TINT, 'd', 0, 22, 75, 78],
++			['title', BOX, NODE, 's', 0, 0, 75, 22],
++		], LINK)],
++		GroupedList: ['그룹 목록', [2, 2, 2], fixed(F, 5, (n) =>
++			cols(n, 0.08, (x, w, k) =>
++				[[`back${k}`, RND, TINT, '', x, 0, w, 100, { adj: [0.08] }], [`title${k}`, BOX, TEXT, 's', x, 2, w, 24]].concat(
++					each(4, (i, c) => [[`item${k}.${c}`, RND, NODE, 'a', x + w * 0.1, 28 + i * 17.5, w * 0.8, 15]]),
++				)))],
++		HorizontalPictureList: ['가로 그림 목록', 3, row(0.65, 0.1, [
++			['photo', RND, PIC, '', 0, 0, 65, 50],
++			['box', RND, NODE, 'a', 0, 53, 65, 47],
++		])],
++		ContinuousPictureList: ['연속 그림 목록', 3, fixed(F, 7, (n) =>
++			[['arrow', 'leftRightArrow', ARROW, '', 0, 82, 160, 16]].concat(
++				cols(n, 0.04, (x, w, k) => {
++					const d = Math.min(w * 0.7, 40);
++					return [
++						[`box${k}`, RND, NODE, 'a', x, 0, w, 86, { adj: [0.1] }],
++						[`photo${k}`, OVAL, PIC, '', x + (w - d) / 2, 5, d, d],
++					];
++				}),
++			))],
++		PictureStrips: ['그림 줄무늬', 4, snake(3, 0.06, [
++			['box', BOX, LINE, '', 20, 12, 280, 88],
++			['photo', BOX, PIC, '', 0, 0, 65, 86],
++			['title', BOX, TEXT, 'a', 68, 14, 230, 84],
++		])],
++		VerticalPictureList: ['세로 그림 목록', [2, 2, 2], stack(5, 0.1, [
++			['box', RND, NODE, '', 0, 0, 500, 100, { adj: [0.1] }],
++			['photo', RND, PIC, '', 10, 10, 100, 80, { adj: [0.1] }],
++			['title', BOX, LIGHT, 'a', 115, 2, 380, 96],
++		])],
++		AlternatingPictureBlocks: ['교대 그림 블록', 3, fixed(F, 7, (n) =>
++			rows(n, 0.12, (y, h, k, i) => [
++				[`photo${k}`, BOX, PIC, '', i % 2 ? 130 - Math.min(h, 45) : 30, y, Math.min(h, 45), h],
++				[`box${k}`, BOX, NODE, 'a', i % 2 ? 30 : 33 + Math.min(h, 45), y, 97 - Math.min(h, 45), h],
++			]))],
++		VerticalPictureAccentList: ['세로 그림 강조 목록', 3, stack(5, 0.2, [
++			['box', 'homePlate', NODE, '', 50, 0, 450, 100, { rot: 180 }],
++			['photo', OVAL, PIC, '', 0, 0, 100, 100],
++			['title', BOX, LIGHT, 'a', 110, 0, 385, 100],
++		])],
++		TitledPictureAccentList: ['제목 있는 그림 강조 목록', [3], under(7, (n) =>
++			[['title1', BOX, NODE, 's', 0, 0, 160, 20]].concat(
++				rows(n, 0.12, (y, h, k) => [
++					disk(`photo1.${k}`, PIC, '', 15, 24 + (y + h / 2) * 0.76, Math.min(h * 0.38, 15)),
++					[`item1.${k}`, BOX, TINT, 'a', 32, 24 + y * 0.76, 128, h * 0.76],
++				]),
++			))],
++		VerticalBlockList: ['세로 블록 목록', [2, 2, 2], stack(5, 0.05, [
++			['title', RND, NODE, 's', 0, 0, 180, 100],
++			['note', BOX, TINT, 'd', 180, 10, 320, 80],
++		])],
++		VerticalChevronList: ['세로 갈매기형 목록', [2, 2, 2], stack(5, 0.02, [
++			['step', 'downArrowCallout', NODE, 's', 0, 0, 90, 100],
++			['note', BOX, LINE, 'd', 90, 0, 410, 80],
++		])],
++		VerticalAccentList: ['세로 강조 목록', [1, 1, 1], stack(7, 0.15, [
++			['title', BOX, TEXT, 's', 0, 0, 700, 38],
++			['mark', 'chevron', NODE, '', 0, 42, 60, 58],
++			['note', BOX, TINT, 'd', 62, 42, 638, 58],
++		])],
++		VerticalArrowList: ['세로 화살표 목록', [2, 2], stack(4, 0.1, [
++			['title', RND, NODE, 's', 0, 0, 150, 100],
++			['note', 'rightArrow', TINT, 'd', 150, 0, 250, 100, { adj: [0.75, 0.3] }],
++		])],
++		TrapezoidList: ['사다리꼴 목록', [2, 2, 2], row(0.65, 0.06, [
++			['box', 'flowChartManualOperation', NODE, 'a', 0, 0, 65, 100],
++		])],
++		DescendingBlockList: ['내림차순 블록 목록', [1, 1, 1], fixed(F, 6, (n) =>
++			cols(n, 0.05, (x, w, k, i) => {
++				const y = (i * 45) / n;
++				return [
++					[`body${k}`, BOX, NODE, 'd', x, y, w * 0.72, 100 - y],
++					[`title${k}`, BOX, TEXT, 's', x + w * 0.74, y, w * 0.26, 100 - y],
++				];
++			}))],
++		TableList: ['표 목록', [3], under(7, (n) =>
++			[['title1', BOX, NODE, 's', 0, 0, 160, 25]].concat(
++				cols(n, 0.04, (x, w, k) => [[`item1.${k}`, BOX, TINT, 'a', x, 27, w, 73]]),
++			))],
++		SegmentedProcess: ['분할 프로세스', [2, 2, 2], fixed(F, 4, (n) =>
++			rows(n, 0.12, (y, h, k) =>
++				[[`title${k}`, BOX, NODE, 's', 0, y, 160, h * 0.52]].concat(
++					each(4, (i, c) => [[`item${k}.${c}`, BOX, TINT, 'a', i * 40, y + h * 0.54, 39.5, h * 0.46]]),
++				)))],
++		VerticalCurvedList: ['세로 곡선 목록', 3, fixed(F, 7, (n) =>
++			[['curve', 'blockArc', WIRE, '', 0, 0, 60, 100, { adj: [270, 90, 0.01] }]].concat(
++				rows(n, 0.35, (y, h, k) => {
++					const at = (y + h / 2 - 50) / 50;
++					const x = 30 + 29.5 * Math.sqrt(1 - at * at);
++					return [
++						[`box${k}`, BOX, NODE, 'a', x, y, 160 - x, h],
++						disk(`dot${k}`, LINE, '', x, y + h / 2, h * 0.5),
++					];
++				}),
++			))],
++		PyramidList: ['피라미드 목록', 3, fixed(F, 7, (n) =>
++			[['back', 'triangle', NODE, '', 10, 0, 100, 100]].concat(
++				each(n, (i, k) => [[`box${k}`, RND, LINE, 'a', 60, 10 + (i * 75) / n, 80, 65 / n]]),
++			))],
++		TargetList: ['대상 목록', 3, fixed(F, 6, (n) =>
++			each(n, (i, k) => {
++				const d = 100 * (1 - i / n);
++				return [
++					[`disk${k}`, OVAL, i % 2 ? TINT : NODE, '', 50 - d / 2, 100 - d, d, d],
++					[`box${k}`, BOX, LINE, 'a', 50, (i * 100) / n, 110, 100 / n - 1],
++				];
++			}))],
++		HierarchyList: ['계층 목록', [2, 2], fixed(F, 4, (n) =>
++			cols(n, 0.25, (x, w, k) =>
++				[[`title${k}`, RND, NODE, 's', x, 0, w, 20]].concat(
++					each(4, (i, c) => [
++						[`stem${k}.${c}`, BOX, WIRE, '', x + w * 0.1, 20 + i * 20, 0.4, 12.4],
++						[`wire${k}.${c}`, BOX, WIRE, '', x + w * 0.1, 32 + i * 20, w * 0.1, 0.4],
++						[`item${k}.${c}`, RND, LINE, 'a', x + w * 0.2, 24 + i * 20, w * 0.8, 16],
++					]),
++				)))],
++		VerticalCircleList: ['세로 원형 목록', [2, 2], stack(4.5, 0.15, [
++			['dot', OVAL, GLASS, '', 0, 5, 50, 50],
++			['title', BOX, TEXT, 's', 60, 0, 390, 50],
++			['note', BOX, TEXT, 'd', 60, 50, 390, 50],
++		])],
++		TableHierarchy: ['표 계층 구조', [[2, 1]], under(6, (n) =>
++			[['title1', RND, NODE, 's', 0, 0, 160, 48]].concat(
++				cols(n, 0.04, (x, w, k) => [[`item1.${k}`, RND, NODE, 'a', x, 52, w, 48]]),
++			))],
++		ArchitectureLayout: ['아키텍처 레이아웃', [3], under(6, (n) =>
++			[['title1', RND, NODE, 's', 0, 52, 160, 48]].concat(
++				cols(n, 0.04, (x, w, k) => [[`item1.${k}`, RND, NODE, 'a', x, 0, w, 48]]),
++			))],
++		// 프로세스
++		BasicProcess: ['기본 프로세스', 3, row(1.667, 0.4, [['box', RND, NODE, 'a', 0, 0, 166.7, 100, { adj: [0.1] }]], LINK)],
++		StepUpProcess: ['단계 상승 프로세스', 3, fixed(F, 7, (n) =>
++			cols(n, 0, (x, w, k, i) => {
++				const h = 65 / n;
++				const y = 60 - i * h;
++				return [
++					[`edge${k}`, 'halfFrame', NODE, '', x, y, w * 0.95, 20, { adj: [0.25, 0.25] }],
++					[`box${k}`, BOX, TEXT, 'a', x + w * 0.07, y + 6, w * 0.85, 34],
++				];
++			}))],
++		StepDownProcess: ['단계 하강 프로세스', 3, fixed(F, 7, (n) =>
++			each(n, (i, k) => {
++				const h = 100 / (n * 1.15);
++				const w = Math.min(h * 1.6, 50);
++				const x = n > 1 ? (i * (120 - w)) / (n - 1) : 40;
++				const y = i * h * 1.15;
++				return [[`box${k}`, RND, NODE, 's', x, y, w, h * 0.95], [`note${k}`, BOX, TEXT, 'd', x + w + 1, y, 39, h * 0.95]].concat(
++					i + 1 < n ? [[`turn${k}`, 'bentUpArrow', ARROW, '', x + w * 0.3, y + h, w * 0.32, h * 0.7, { rot: 90 }]] : [],
++				);
++			}))],
++		AccentProcess: ['강조 프로세스', [2, 2, 2], row(1, 0.3, [
++			['title', RND, NODE, 's', 0, 0, 80, 40],
++			['note', RND, LINE, 'd', 20, 28, 80, 72, { adj: [0.1] }],
++		], LINK)],
++		PictureAccentProcess: ['그림 강조 프로세스', [2, 2, 2], row(1, 0.3, [
++			['photo', RND, PIC, '', 0, 0, 80, 65],
++			['note', RND, NODE, 'a', 18, 40, 82, 60, { adj: [0.1] }],
++		], LINK)],
++		AlternatingFlow: ['교대 흐름', [2, 2, 2], fixed(F, 6, (n) =>
++			cols(n, 0.12, (x, w, k, i) => [
++				[`note${k}`, RND, LINE, 'd', x, 15, w * 0.9, 70, { adj: [0.1] }],
++				[`title${k}`, RND, NODE, 's', x + w * 0.2, i % 2 ? 5 : 75, w * 0.8, 20],
++			].concat(i + 1 < n ? [[`go${k}`, i % 2 ? 'curvedDownArrow' : 'curvedUpArrow', ARROW, '', x + w * 0.6, i % 2 ? 0 : 88, w * 0.9, 12]] : [])))],
++		ContinuousBlockProcess: ['연속 블록 프로세스', 3, fixed(F, 7, (n) =>
++			[['arrow', 'rightArrow', ARROW, '', 12, 0, 136, 100]].concat(
++				cols(n, 0.08, (x, w, k) => [[`box${k}`, RND, NODE, 'a', x, 30, w, 40]]),
++			))],
++		IncreasingArrowsProcess: ['증가 화살표 프로세스', [1, 1, 1], fixed(F, 5, (n) =>
++			each(n, (i, k) => {
++				const x = (i * 160) / n;
++				const y = (i * 40) / n;
++				return [
++					[`arrow${k}`, 'rightArrow', NODE, 's', x, y, 160 - x, 26, { adj: [0.6, 0.5] }],
++					[`note${k}`, BOX, LINE, 'd', x, y + 22, 160 / n - 3, 78 - y],
++				];
++			}))],
++		InterconnectedBlockProcess: ['상호 연결 블록 프로세스', [1, 1, 1], fixed(F, 6, (n) =>
++			cols(n, 0, (x, w, k, i) => {
++				const y = 25 - (25 * i) / n;
++				return [
++					[`note${k}`, BOX, TINT, 'd', x, y + 18, w, 82 - y],
++					[`title${k}`, BOX, NODE, 's', x, y, w, 18],
++				];
++			}))],
++		ContinuousArrowProcess: ['연속 화살표 프로세스', 3, fixed(F, 7, (n) =>
++			[['arrow', 'rightArrow', TINT, '', 0, 0, 160, 100]].concat(
++				each(n, (i, k) => [[`text${k}`, BOX, TEXT, 'a', 6 + (i * 120) / n, 27, 114 / n, 46]]),
++			))],
++		ConvergingText: ['수렴 텍스트', [3], under(6, (n) =>
++			rows(n, 0.1, (y, h, k, i) => [
++				[`item1.${k}`, BOX, TEXT, 'a', 0, y, 55, h],
++				disk(`dot1.${k}`, ARROW, '', 66 - 8 * Math.abs((i + 0.5) / n - 0.5), y + h / 2, 3),
++			]).concat([
++				['go', 'chevron', ARROW, '', 72, 35, 20, 30],
++				disk('title1', NODE, 's', 128, 50, 32),
++			]))],
++		ProcessArrows: ['프로세스 화살표', [2, 2, 2], row(1.3, 0.05, [
++			['arrow', 'rightArrow', TINT, 'd', 25, 10, 105, 80, { adj: [0.7, 0.35] }],
++			['title', OVAL, NODE, 's', 0, 25, 50, 50],
++		])],
++		CircleAccentTimeline: ['원형 강조 시간 표시 막대', 3, fixed(F, 7, (n) =>
++			cols(n, 0.1, (x, w, k) => {
++				const r = Math.min(w * 0.3, 16);
++				return [
++					disk(`ring${k}`, NODE, '', x + w / 2, 70, r, 'donut', { adj: [0.2] }),
++					[`text${k}`, BOX, TEXT, 'a', x, 5, w, 45],
++				];
++			}))],
++		BasicTimeline: ['기본 시간 표시 막대', 3, fixed(F, 8, (n) =>
++			[['arrow', 'notchedRightArrow', ARROW, '', 0, 30, 160, 40]].concat(
++				each(n, (i, k) => {
++					const w = 140 / n;
++					return [
++						disk(`dot${k}`, NODE, '', (i + 0.5) * w, 50, 5),
++						[`text${k}`, BOX, TEXT, 'a', i * w + 1, i % 2 ? 72 : 0, w - 2, 28],
++					];
++				}),
++			))],
++		CircleProcess: ['원형 프로세스', 3, row(1.15, 0.05, [
++			['back', 'teardrop', TINT, '', 5, 5, 90, 90, { adj: [1] }],
++			['box', OVAL, LINE, 'a', 13, 13, 74, 74],
++		])],
++		BasicChevronProcess: ['기본 갈매기형 프로세스', 3, row(2.5, -0.1, [['box', 'chevron', NODE, 'a', 0, 0, 250, 100]])],
++		ChevronAccentProcess: ['갈매기형 강조 프로세스', 3, row(2, 0.05, [
++			['mark', 'chevron', NODE, '', 0, 0, 180, 60, { adj: [0.4] }],
++			['box', RND, LINE, 'a', 50, 25, 150, 75],
++		])],
++		ClosedChevronProcess: ['닫힌 갈매기형 프로세스', 3, fixed(F, 7, (n) =>
++			cols(n, -0.12, (x, w, k, i) => [[`box${k}`, i ? 'chevron' : 'homePlate', NODE, 'a', x, 50 - w * 0.2, w, w * 0.4, { adj: [0.3] }]]))],
++		ChevronList: ['갈매기형 목록', [2, 2, 2], fixed(F, 4, (n) =>
++			rows(n, 0.12, (y, h, k) =>
++				[[`title${k}`, 'chevron', NODE, 's', 0, y, 60, h, { adj: [0.3] }]].concat(
++					each(3, (i, c) => [[`item${k}.${c}`, 'chevron', TINT, 'a', 52 + i * 34, y + h * 0.08, 40, h * 0.84, { adj: [0.3] }]]),
++				)))],
++		SubStepProcess: ['하위 단계 프로세스', [2, 2], fixed(F, 4, (n) =>
++			cols(n, 0.3, (x, w, k) =>
++				[disk(`title${k}`, NODE, 's', x + w * 0.27, 50, Math.min(w * 0.27, 26))].concat(
++					each(3, (i, c) => [
++						[`wire${k}.${c}`, BOX, WIRE, '', x + w * 0.55, 19 + i * 28, w * 0.45, 0.5],
++						[`item${k}.${c}`, BOX, TEXT, 'a', x + w * 0.55, 20 + i * 28, w * 0.45, 24],
++					]),
++				)))],
++		PhasedProcess: ['단계적 프로세스', [2, 2, 2], fixed(F, 3, (n) =>
++			cols(n, 0.1, (x, w, k) =>
++				[[`title${k}`, BOX, TEXT, 's', x, 84, w, 16], disk(`back${k}`, TINT, '', x + w / 2, 42, Math.min(w / 2, 40))].concat(
++					each(3, (i, c) => [disk(`item${k}.${c}`, GLASS, 'a', ...around(i, 3, x + w / 2, 42, Math.min(w, 80) * 0.22), Math.min(w, 80) * 0.18)]),
++				)))],
++		RandomToResultProcess: ['임의에서 결과로 프로세스', 3, fixed(F, 6, (n) =>
++			each(9, (i) => [disk(`spot${'abcdefghi'[i]}`, ARROW, '', 8 + ((i * 7) % 24), 32 + ((i * 11) % 36), 2 + (i % 3))]).concat(
++				each(n, (i, k) => {
++					const w = 122 / n;
++					return [
++						[`go${k}`, 'chevron', TINT, '', 38 + i * w, 36, w * 0.25, 28],
++						i + 1 === n ?
++							[`text${k}`, OVAL, NODE, 'a', 38 + i * w + w * 0.27, 50 - Math.min(w * 0.36, 40), w * 0.72, Math.min(w * 0.72, 80)]
++						:	[`text${k}`, BOX, TEXT, 'a', 38 + i * w + w * 0.27, 30, w * 0.72, 40],
++					];
++				}),
++			))],
++		VerticalProcess: ['세로 프로세스', 3, stack(2.5, 0.5, [['box', RND, NODE, 'a', 0, 0, 250, 100, { adj: [0.1] }]], LINK)],
++		StaggeredProcess: ['지그재그 프로세스', 3, fixed(F, 6, (n) =>
++			rows(n, 0.12, (y, h, k, i) => {
++				const step = n > 1 ? 40 / (n - 1) : 0;
++				return [[`box${k}`, RND, NODE, 'a', i * step, y, 120, h, { adj: [0.1] }]].concat(
++					i + 1 < n ? [[`go${k}`, 'downArrow', TINT, '', i * step + 104, y + h * 0.7, 14, h * 0.65]] : [],
++				);
++			}))],
++		ProcessList: ['프로세스 목록', [2, 2, 2], fixed(F, 5, (n) =>
++			cols(n, 0.1, (x, w, k) =>
++				[[`title${k}`, RND, NODE, 's', x, 0, w, 22]].concat(
++					each(4, (i, c) => [
++						[`go${k}.${c}`, 'downArrow', ARROW, '', x + w / 2 - 2, 22.5 + i * 19.4, 4, 3.5],
++						[`item${k}.${c}`, RND, TINT, 'a', x, 26.5 + i * 19.4, w, 15],
++					]),
++				)))],
++		CircleArrowProcess: ['원형 화살표 프로세스', 3, fixed(F, 6, (n) =>
++			rows(n, -0.25, (y, h, k, i) => {
++				const d = h;
++				return [
++					[`arc${k}`, 'blockArc', NODE, '', 80 - d / 2, y, d, d, i % 2 ? arc(270, 90, 0.14) : arc(90, 270, 0.14)],
++					[`text${k}`, BOX, TEXT, 'a', 80 - d * 0.32, y + d * 0.32, d * 0.64, d * 0.36],
++				];
++			}))],
++		BasicBendingProcess: ['기본 벤딩 프로세스', 5, fixed(F, 9, (n) => {
++			const across = Math.ceil(Math.sqrt(n * 1.2));
++			const down = Math.ceil(n / across);
++			const w = 160 / (across + (across - 1) * 0.35);
++			const h = Math.min(w * 0.6, 100 / (down + (down - 1) * 0.35));
++			const top = (100 - h * (down + (down - 1) * 0.35)) / 2;
++			return each(n, (i, k) => {
++				const line = Math.floor(i / across);
++				const c = line % 2 ? across - 1 - (i % across) : i % across;
++				const x = c * w * 1.35;
++				const y = top + line * h * 1.35;
++				const go =
++					k === n ? []
++					: k % across ? [[`go${k}`, line % 2 ? 'leftArrow' : 'rightArrow', ARROW, '', line % 2 ? x - w * 0.3 : x + w * 1.05, y + h * 0.3, w * 0.25, h * 0.4]]
++					: [[`go${k}`, 'downArrow', ARROW, '', x + w * 0.38, y + h * 1.04, w * 0.24, h * 0.27]];
++				return [[`box${k}`, RND, NODE, 'a', x, y, w, h, { adj: [0.1] }]].concat(go);
++			});
++		})],
++		RepeatingBendingProcess: ['반복 벤딩 프로세스', 5, fixed(F, 9, (n) => {
++			const across = Math.ceil(Math.sqrt(n * 1.2));
++			const down = Math.ceil(n / across);
++			const w = 160 / (across + (across - 1) * 0.35);
++			const h = Math.min(w * 0.6, 100 / (down + (down - 1) * 0.35));
++			const top = (100 - h * (down + (down - 1) * 0.35)) / 2;
++			return each(n, (i, k) => {
++				const line = Math.floor(i / across);
++				const c = i % across;
++				const x = c * w * 1.35;
++				const y = top + line * h * 1.35;
++				const go =
++					k === n ? []
++					: k % across ? [[`go${k}`, 'rightArrow', ARROW, '', x + w * 1.05, y + h * 0.3, w * 0.25, h * 0.4]]
++					: [[`turn${k}`, BOX, ARROW, '', w * 0.5, y + h * 1.16, x, h * 0.03], [`go${k}`, 'downArrow', ARROW, '', w * 0.42, y + h * 1.16, w * 0.16, h * 0.16]];
++				return [[`box${k}`, BOX, NODE, 'a', x, y, w, h]].concat(go);
++			});
++		})],
++		VerticalBendingProcess: ['세로 벤딩 프로세스', 6, fixed(F, 9, (n) => {
++			const down = Math.ceil(Math.sqrt(n));
++			const across = Math.ceil(n / down);
++			const w = 160 / (across + (across - 1) * 0.2);
++			const h = 100 / (down + (down - 1) * 0.3);
++			return each(n, (i, k) => {
++				const c = Math.floor(i / down);
++				const line = c % 2 ? down - 1 - (i % down) : i % down;
++				const x = c * w * 1.2;
++				const y = line * h * 1.3;
++				const go =
++					i + 1 === n ? []
++					: (i + 1) % down === 0 ? [[`go${k}`, 'rightArrow', ARROW, '', x + w * 1.02, y + h * 0.3, w * 0.16, h * 0.4]]
++					: [[`go${k}`, c % 2 ? 'upArrow' : 'downArrow', ARROW, '', x + w * 0.4, c % 2 ? y - h * 0.27 : y + h * 1.03, w * 0.2, h * 0.24]];
++				return [[`box${k}`, RND, NODE, 'a', x, y, w, h, { adj: [0.1] }]].concat(go);
++			});
++		})],
++		AscendingPictureAccentProcess: ['오름차순 그림 강조 프로세스', 3, fixed(F, 6, (n) =>
++			each(n, (i, k) => {
++				const d = Math.min(28, 90 / n);
++				const x = 10 + (i * 95) / n;
++				const y = 100 - d - (n > 1 ? (i * (95 - d)) / (n - 1) : 30);
++				return [disk(`photo${k}`, PIC, '', x + d / 2, y + d / 2, d / 2), [`text${k}`, BOX, TEXT, 'a', x + d + 2, y, 150 - x - d, d]];
++			}))],
++		UpwardArrow: ['위쪽 화살표', 3, fixed(F, 5, (n) =>
++			[['arrow', 'swooshArrow', TINT, '', 0, 0, 160, 100, { adj: [0.25, 0.25] }]].concat(
++				each(n, (i, k) => {
++					const at = (i + 0.6) / n;
++					const x = 10 + 115 * at;
++					const y = 88 - 68 * Math.sqrt(at);
++					return [disk(`dot${k}`, NODE, '', x, y, 2 + 2 * at), [`text${k}`, BOX, TEXT, 'a', x + 1, y + 5, Math.min(118 / n, 158 - x), 95 - y]];
++				}),
++			))],
++		DescendingProcess: ['내림차순 프로세스', 4, fixed(F, 7, (n) =>
++			[['arrow', 'swooshArrow', TINT, '', 24, 5, 98, 90, { adj: [0.2, 0.25], rot: 90 }]].concat(
++				each(n, (i, k) => {
++					const y = (i * 100) / n;
++					return [disk(`dot${k}`, NODE, '', 45 + (55 * (i + 0.5)) / n, y + 50 / n, 2.5), [`text${k}`, BOX, TEXT, 'a', i % 2 ? 0 : 52 + (55 * (i + 0.5)) / n, y, i % 2 ? 40 + (55 * i) / n : 108 - (55 * (i + 0.5)) / n, 98 / n]];
++				}),
++			))],
++		CircularBendingProcess: ['원형 벤딩 프로세스', 5, fixed(F, 9, (n) =>
++			grid(n, 0.35, (x, y, w, h, k) => {
++				const r = Math.min(w, h) / 2;
++				return [disk(`box${k}`, NODE, 'a', x + w / 2, y + h / 2, r)].concat(
++					k < n && x + w * 1.3 < 160 ? [disk(`go${k}`, ARROW, '', x + w * 1.17, y + h / 2, w * 0.1, 'rightArrow')] : [],
++				);
++			}))],
++		Equation: ['수식', 3, fixed(F, 6, (n) =>
++			cols(n, 0.45, (x, w, k) =>
++				[disk(`box${k}`, NODE, 'a', x + w / 2, 50, Math.min(w / 2, 45))].concat(
++					k < n ? [disk(`sign${k}`, ARROW, '', x + w * 1.225, 50, w * 0.17, k + 1 < n ? 'mathPlus' : 'mathEqual')] : [],
++				)))],
++		VerticalEquation: ['세로 수식', 3, fixed(F, 6, (n) => {
++			const left = Math.max(n - 1, 1);
++			return rows(left, 0.5, (y, h, k) => {
++				const r = Math.min(h / 2, 28);
++				return [disk(`box${k}`, NODE, 'a', 35, y + h / 2, r)].concat(
++					k < left ? [disk(`sign${k}`, ARROW, '', 35, y + h * 1.25, h * 0.18, 'mathPlus')] : [],
++				);
++			}).concat(
++				n > 1 ?
++					[['equal' + left, 'rightArrow', ARROW, '', 70, 42, 14, 16], disk(`box${n}`, NODE, 'a', 122, 50, 34)]
++				:	[],
++			);
++		})],
++		Funnel: ['깔때기형', 4, fixed(F, 4, (n) =>
++			[
++				[`back`, OVAL, TINT, '', 40, 2, 80, 24],
++				['cone', 'funnel', GLASS, '', 36, 0, 88, 72],
++				['go', 'downArrow', ARROW, '', 74, 74, 12, 8],
++			].concat(
++				each(n, (i, k) =>
++					i + 1 === n ? [[`text${k}`, BOX, TEXT, 'a', 40, 83, 80, 17]] : [disk(`ball${k}`, NODE, 'a', [72, 62, 92][i], [44, 20, 18][i], 13)],
++				),
++			))],
++		Gear: ['톱니바퀴형', 3, fixed(F, 3, (n) =>
++			each(n, (i, k) => [disk(`gear${k}`, NODE, 'a', [95, 52, 80][i], [68, 52, 22][i], [32, 24, 22][i], i ? 'gear6' : 'gear9')]))],
++		ArrowRibbon: ['화살표 리본', 2, fixed(F, 2, (n) =>
++			[['back', 'leftRightRibbon', TINT, '', 0, 18, 160, 64]].concat(
++				each(n, (i, k) => [[`text${k}`, BOX, TEXT, 'a', i ? 84 : 22, i ? 38 : 28, 54, 34]]),
++			))],
++		OpposingArrows: ['대립 화살표', 2, fixed(F, 2, (n) =>
++			each(n, (i, k) => [
++				[`arrow${k}`, i ? 'downArrow' : 'upArrow', NODE, '', i ? 32 : 8, i ? 52 : 0, 44, 48],
++				[`text${k}`, BOX, TEXT, 'a', i ? 82 : 58, i ? 52 : 0, 78, 48],
++			]))],
++		ConvergingArrows: ['수렴 화살표', 2, fixed(F, 2, (n) =>
++			each(n, (i, k) => [[`arrow${k}`, i ? 'leftArrow' : 'rightArrow', NODE, 'a', i ? 82 : 0, 15, 78, 70]]))],
++		DivergingArrows: ['분기 화살표', 2, fixed(F, 2, (n) =>
++			each(n, (i, k) => [[`arrow${k}`, i ? 'rightArrow' : 'leftArrow', NODE, 'a', i ? 82 : 0, 15, 78, 70]]))],
++		// 주기
++		BasicCycle: ['기본 주기', 5, ring(OVAL, NODE, 1)],
++		TextCycle: ['텍스트 주기', 5, ring(BOX, TEXT, 0.7)],
++		BlockCycle: ['블록 주기', 5, ring(RND, NODE, 0.65)],
++		NonDirectionalCycle: ['무방향 주기', 5, fixed(F, 9, (n) =>
++			[disk('back', WIRE, '', 80, 50, 40, 'donut', { adj: [0.01] })].concat(
++				each(n, (i, k) => {
++					const [x, y] = around(i, n, 80, 50, 40);
++					const w = Math.min(30, 150 / n);
++					return [[`box${k}`, RND, NODE, 'a', x - w / 2, y - w * 0.32, w, w * 0.64]];
++				}),
++			))],
++		ContinuousCycle: ['연속 주기', 5, fixed(F, 9, (n) =>
++			[disk('back', ARROW, '', 80, 50, 46, 'circularArrow', { adj: [0.06, 6, 262, 285, 0.08] })].concat(
++				each(n, (i, k) => {
++					const [x, y] = around(i, n, 80, 50, 38);
++					const w = Math.min(34, 160 / n);
++					return [[`box${k}`, RND, NODE, 'a', x - w / 2, y - w * 0.27, w, w * 0.54]];
++				}),
++			))],
++		MultiDirectionalCycle: ['다방향 주기', 3, ring(RND, NODE, 0.5, 'leftRightCircularArrow')],
++		SegmentedCycle: ['분할 주기', 3, fixed(F, 7, (n) =>
++			each(n, (i, k) => {
++				const [x, y] = around(i + 0.5, n, 80, 50, n > 1 ? 27 : 0);
++				return [
++					n > 1 ? disk(`piece${k}`, NODE, '', x * 0.06 + 80 * 0.94, y * 0.06 + 50 * 0.94, 46, 'pie', pie(270 + (360 * i) / n, 270 + (360 * (i + 1)) / n)) : disk('piece1', NODE, '', 80, 50, 46),
++					[`text${k}`, BOX, LIGHT, 'a', x - 14, y - 10, 28, 20],
++				];
++			}))],
++		BasicPie: ['기본 원형', 3, fixed(F, 7, (n) =>
++			each(n, (i, k) => {
++				const [x, y] = around(i + 0.5, n, 80, 50, n > 1 ? 29 : 0);
++				return [
++					n > 1 ? disk(`piece${k}`, NODE, '', 80, 50, 48, 'pie', pie(270 + (360 * i) / n, 270 + (360 * (i + 1)) / n)) : disk('piece1', NODE, '', 80, 50, 48),
++					[`text${k}`, BOX, LIGHT, 'a', x - 14, y - 10, 28, 20],
++				];
++			}))],
++		HexagonRadial: ['육각 방사형', [6], under(6, (n) =>
++			[['hub1', 'hexagon', NODE, 's', 63, 35.3, 34, 29.4, { adj: [0.25, 1.1547] }]].concat(
++				each(n, (i, k) => {
++					const [x, y] = around(i, 6, 80, 50, 32);
++					return [[`item1.${k}`, 'hexagon', NODE, 'a', x - 16, y - 13.9, 32, 27.7, { adj: [0.25, 1.1547] }]];
++				}),
++			))],
++		RadialCycle: ['방사 주기형', [4], radial(OVAL, OVAL, 13, 0)],
++		BasicRadial: ['기본 방사형', [4], radial(OVAL, OVAL, 12, 1)],
++		DivergingRadial: ['분기 방사형', [4], radial(OVAL, OVAL, 12, 24, ARROW)],
++		RadialVenn: ['방사 벤형', [4], under(8, (n) =>
++			[disk('hub1', GLASS, 's', 80, 50, 28)].concat(
++				each(n, (i, k) => [disk(`item1.${k}`, GLASS, 'a', ...around(i, n, 80, 50, 34), 15)]),
++			))],
++		CycleMatrix: ['주기 행렬형', [1, 1, 1, 1], fixed(F, 4, (n) =>
++			each(n, (i, k) => {
++				const right = i === 1 || i === 2;
++				const low = i > 1;
++				const w = [right ? 114 : 0, low ? 68 : 0, 46, 32];
++				return [
++					[`note${k}`, RND, LINE, 'd', ...w, { adj: [0.1] }],
++					disk(`part${k}`, NODE, '', 80 + (right ? 1 : -1), 50 + (low ? 1 : -1), 44, 'pie', pie(180 + i * 90, 270 + i * 90)),
++					[`text${k}`, BOX, LIGHT, 's', right ? 83 : 47, low ? 54 : 22, 30, 24],
++				];
++			}))],
++		RadialCluster: ['방사 클러스터형', [3], radial(RND, RND, 12, 1)],
++		// 계층 구조
++		OrganizationChart: ['조직도형', [[2, 1, 1]], tree(false, 2, [['box', BOX, NODE, 's', 0, 0, 200, 100]])],
++		PictureOrganizationChart: ['그림 조직도형', [[2, 1, 1]], tree(false, 2, [
++			['box', BOX, NODE, 's', 0, 0, 200, 100],
++			['photo', BOX, PIC, '', 6, 12, 55, 76],
++		])],
++		NameAndTitleOrganizationChart: ['이름 및 직위 조직도형', [[2, 1, 1]], tree(false, 1.9, [
++			['box', BOX, NODE, 's', 0, 0, 190, 72],
++			['badge', BOX, LINE, 't', 40, 62, 150, 30],
++		])],
++		HalfCircleOrganizationChart: ['반원 조직도형', [[2, 1, 1]], tree(false, 1.7, [
++			['cap', 'blockArc', NODE, '', 45, 0, 80, 80, { adj: [200, 340, 0.05] }],
++			['cup', 'blockArc', NODE, '', 45, 20, 80, 80, { adj: [20, 160, 0.05] }],
++			['box', BOX, TEXT, 's', 0, 20, 170, 60],
++		])],
++		CirclePictureHierarchy: ['원형 그림 계층 구조형', [[2, 1]], tree(false, 2.5, [
++			['photo', OVAL, PIC, '', 0, 10, 80, 80],
++			['box', BOX, TEXT, 's', 85, 5, 165, 90],
++		])],
++		Hierarchy: ['계층 구조형', [[2, 1]], tree(false, 1.65, [
++			['back', RND, NODE, '', 0, 0, 148, 90],
++			['box', RND, LINE, 's', 16, 10, 149, 90],
++		])],
++		LabeledHierarchy: ['레이블 계층 구조형', [[2, 1]], tree(false, 1.5, [['box', RND, NODE, 's', 0, 0, 150, 100]])],
++		HorizontalOrganizationChart: ['가로 조직도형', [[2, 1, 1]], tree(true, 3, [['box', BOX, NODE, 's', 0, 0, 300, 100]])],
++		HorizontalMultiLevelHierarchy: ['가로 다단계 계층 구조형', [3], tree(true, 3.3, [['box', BOX, DARK, 's', 0, 0, 330, 100]])],
++		HorizontalHierarchy: ['가로 계층 구조형', [[2, 1]], tree(true, 2, [['box', RND, NODE, 's', 0, 0, 200, 100]])],
++		HorizontalLabeledHierarchy: ['가로 레이블 계층 구조형', [[2, 1]], tree(true, 2, [['box', RND, LINE, 's', 0, 0, 200, 100]])],
++		// 관계
++		Balance: ['저울형', [3, 2], fixed(F, 2, (n) =>
++			[
++				['foot', 'triangle', TINT, '', 72, 84, 16, 16],
++				['beam', BOX, TINT, '', 20, 80, 120, 4],
++			].concat(
++				each(n, (i, k) =>
++					[[`title${k}`, RND, TINT, 's', i ? 95 : 25, 0, 40, 18]].concat(
++						each(4, (j, c) => [[`item${k}.${c}`, RND, NODE, 'a', i ? 95 : 25, 65 - j * 15, 40, 14]]),
++					)),
++			))],
++		CircleRelationship: ['원형 관계형', [3], under(5, (n) =>
++			[disk('hub1', NODE, 's', 80, 50, 30)].concat(
++				each(n, (i, k) => {
++					const x = [132, 28, 132, 28, 143][i];
++					const y = [18, 18, 82, 82, 50][i];
++					return [
++						disk(`dot1.${k}`, ARROW, '', 80 + (x - 80) * 0.64, 50 + (y - 50) * 0.64, 3),
++						disk(`item1.${k}`, GLASS, 'a', x, y, 15),
++					];
++				}),
++			))],
++		HexagonCluster: ['육각 클러스터형', 3, fixed(F, 5, (n) =>
++			each(n, (i, k) => {
++				const x = 12 + i * 27;
++				const y = i % 2 ? 49 : 31;
++				return [
++					[`hex${k}`, 'hexagon', NODE, 'a', x, y, 35, 34, { adj: [0.27, 1.1547] }],
++					[`photo${k}`, 'hexagon', PIC, '', x, y + 35, 35, 34, { adj: [0.27, 1.1547] }],
++				].slice(0, i % 2 ? 1 : 2);
++			}))],
++		OpposingIdeas: ['대립 개념형', [2, 2], fixed(F, 2, (n) =>
++			[['back', RND, PALE, '', 25, 8, 110, 84]].concat(
++				each(n, (i, k) => [
++					[`mark${k}`, i ? 'downArrow' : 'upArrow', NODE, 's', i ? 138 : 0, i ? 35 : 0, 22, 65],
++					[`note${k}`, BOX, TEXT, 'd', i ? 82 : 28, 14, 50, 72],
++				]).concat([['rule', BOX, WIRE, '', 80, 18, 0.4, 64]]),
++			))],
++		PlusAndMinus: ['더하기 및 빼기형', 2, fixed(F, 2, (n) =>
++			[['back', BOX, PALE, '', 15, 15, 130, 80], ['rule', BOX, WIRE, '', 80, 24, 0.4, 62]].concat(
++				each(n, (i, k) => [
++					disk(`sign${k}`, NODE, '', i ? 142 : 18, 18, 14, i ? 'mathMinus' : 'mathPlus'),
++					[`text${k}`, BOX, TEXT, 'a', i ? 83 : 22, 28, 54, 62],
++				]),
++			))],
++		ReverseList: ['역순 목록형', 2, fixed(F, 2, (n) =>
++			[['over', 'curvedDownArrow', ARROW, '', 50, 0, 60, 17], ['under', 'curvedUpArrow', ARROW, '', 50, 83, 60, 17, { adj: [0.25, 0.5, 0.25] }]].concat(
++				each(n, (i, k) => [[`box${k}`, RND, NODE, 'a', i ? 82 : 33, 20, 45, 60]]),
++			))],
++		CounterbalanceArrows: ['평형 화살표형', 2, fixed(F, 2, (n) =>
++			[['bar', BOX, TINT, '', 20, 47, 120, 6]].concat(
++				each(n, (i, k) => [
++					[`arrow${k}`, i ? 'upArrow' : 'downArrow', NODE, '', i ? 92 : 28, i ? 56 : 4, 40, 40],
++					[`text${k}`, BOX, TEXT, 'a', i ? 28 : 92, i ? 56 : 4, 45, 40],
++				]),
++			))],
++		SegmentedPyramid: ['분할 피라미드형', 4, fixed(F, 9, (n) =>
++			each(n, (i, k) => {
++				const down = Math.ceil(Math.sqrt(n));
++				const line = Math.floor(Math.sqrt(i));
++				const h = 100 / down;
++				const at = i - line * line;
++				return [[`box${k}`, at % 2 ? 'flowChartMerge' : 'triangle', NODE, 'a', 80 - (line + 1) * h * 0.55 + at * h * 0.55, line * h, h * 1.1, h]];
++			}))],
++		NestedTarget: ['중첩 대상형', [2, 2, 2], fixed(F, 3, (n) =>
++			each(n, (i, k) => {
++				const w = 160 - i * 42;
++				const h = 100 - i * 26;
++				const last = k === n;
++				return [
++					[`back${k}`, RND, [NODE, TINT, LINE][i], '', i * 40, i * 24, w, h, { adj: [0.06] }],
++					[`text${k}`, BOX, i ? TEXT : LIGHT, 's', i * 40 + 3, i * 24 + 2, w - 6, 18],
++				].concat(each(3, (j, c) => [
++					last ?
++						[`item${k}.${c}`, RND, NODE, 'a', i * 40 + 4 + (j * (w - 5)) / 3, i * 24 + 24, (w - 14) / 3, h - 28]
++					:	[`item${k}.${c}`, RND, i ? NODE : TINT, 'a', i * 40 + 4, i * 24 + 24 + (j * (h - 26)) / 3, 33, (h - 34) / 3],
++				]));
++			}))],
++		ConvergingRadial: ['수렴 방사형', [3], under(5, (n) =>
++			each(n, (i, k) => {
++				const at = 180 + (n > 1 ? (180 * i) / (n - 1) : 90);
++				const x = 80 + 60 * Math.cos((at * Math.PI) / 180);
++				const y = 60 + 46 * Math.sin((at * Math.PI) / 180);
++				const w = n > 3 ? 32 : 38;
++				return [
++					disk(`go1.${k}`, ARROW, '', 80, 60, 40, 'pie', pie(at - 8, at + 8)),
++					[`item1.${k}`, RND, NODE, 'a', x - w / 2, y - 14, w, 28],
++				];
++			}).concat([disk('hub1', NODE, 's', 80, 60, 24)]))],
++		RadialList: ['방사 목록형', [2, 2, 2], fixed(F, 5, (n) =>
++			[disk('photo', PIC, '', 32, 50, 30)].concat(
++				rows(n, 0.12, (y, h, k) => {
++					const r = Math.min(h / 2, 17);
++					const x = 72 + 14 * Math.cos((y + h / 2 - 50) / 30);
++					return [
++						[`wire${k}`, BOX, WIRE, '', 60, y + h / 2, x - r - 60 > 1 ? x - r - 60 : 1, 0.5],
++						disk(`title${k}`, NODE, 's', x, y + h / 2, r),
++						[`note${k}`, BOX, TEXT, 'd', x + r + 2, y, 158 - x - r, h],
++					];
++				}),
++			))],
++		TabbedArc: ['탭 원호형', 3, fixed(F, 7, (n) =>
++			[['back', 'blockArc', TINT, '', 5, 10, 150, 150 * 0.6, { adj: [180, 0, 0.12] }]].concat(
++				each(n, (i, k) => {
++					const angle = Math.PI * ((i + 0.5) / n);
++					const w = Math.min(40, 170 / n);
++					return [[`tab${k}`, RND, NODE, 'a', 80 - 62 * Math.cos(angle) - w / 2, 55 - 40 * Math.sin(angle) - w * 0.2, w, w * 0.6]];
++				}),
++			))],
++		BasicTarget: ['기본 대상형', 3, fixed(F, 7, (n) =>
++			each(n, (i, k) => {
++				const d = 100 * (1 - i / n);
++				return [disk(`disk${k}`, i % 2 ? TINT : NODE, '', 50, 50, d / 2)];
++			}).concat(
++				each(n, (i, k) => {
++					const y = (i * 100) / n;
++					return [
++						[`wire${k}`, BOX, WIRE, '', 50, y + 50 / n, 55, 0.4],
++						[`text${k}`, BOX, TEXT, 'a', 106, y, 54, 100 / n],
++					];
++				}),
++			))],
++		BasicVenn: ['기본 벤형', 3, fixed(F, 7, (n) =>
++			each(n, (i, k) => {
++				if (n === 1) return [disk('box1', GLASS, 'a', 80, 50, 45)];
++				const r = n === 2 ? 40 : n === 3 ? 30 : 24;
++				if (n === 2) return [disk(`box${k}`, GLASS, 'a', i ? 108 : 52, 50, r)];
++				return [disk(`box${k}`, GLASS, 'a', ...around(i, n, 80, n === 3 ? 55 : 50, n === 3 ? 22 : 25), r)];
++			}))],
++		LinearVenn: ['선형 벤형', 4, row(1, -0.2, [['box', OVAL, GLASS, 'a', 0, 0, 100, 100]])],
++		StackedVenn: ['누적 벤형', 4, fixed(F, 7, (n) =>
++			each(n, (i, k) => {
++				const d = 100 * (1 - (i * 0.75) / Math.max(n - 1, 1));
++				return [
++					[`disk${k}`, OVAL, NODE, '', 80 - d / 2, 100 - d, d, d],
++					[`text${k}`, BOX, LIGHT, 'a', 55, 100 - d + 1, 50, i + 1 === n ? d - 2 : 75 / Math.max(n - 1, 1) - 2],
++				];
++			}))],
++		InterconnectedRings: ['상호 연결 고리형', 3, fixed(F, 7, (n) => {
++			const r = Math.min(30, 160 / (n * 1.3 + 0.7));
++			return each(n, (i, k) => [disk(`box${k}`, GLASS, 'a', 80 + (i - (n - 1) / 2) * r * 1.3, i % 2 ? 50 + r * 0.55 : 50 - r * 0.55, r)]);
++		})],
++		// 행렬
++		BasicMatrix: ['기본 행렬형', 4, fixed(F, 4, (n) =>
++			[['back', 'diamond', TINT, '', 30, 0, 100, 100]].concat(
++				each(n, (i, k) => [[`box${k}`, RND, NODE, 'a', i % 2 ? 81.5 : 39.5, i > 1 ? 51.5 : 9.5, 39, 39]]),
++			))],
++		TitledMatrix: ['제목 있는 행렬형', [4], under(4, (n) =>
++			each(n, (i, k) => [[`item1.${k}`, RND, NODE, 'a', i % 2 ? 80.5 : 0, i > 1 ? 50.5 : 0, 79.5, 49.5, { adj: [0.08] }]]).concat([
++				['title1', RND, TINT, 's', 56, 37.5, 48, 25],
++			]))],
++		GridMatrix: ['눈금 행렬형', 4, fixed(F, 4, (n) =>
++			[['back', 'quadArrow', TINT, '', 30, 0, 100, 100, { adj: [0.02, 0.04, 0.05] }]].concat(
++				each(n, (i, k) => [[`box${k}`, RND, NODE, 'a', i % 2 ? 83.5 : 36.5, i > 1 ? 53.5 : 6.5, 40, 40]]),
++			))],
++		// 피라미드
++		BasicPyramid: ['기본 피라미드형', 3, fixed(F, 8, (n) =>
++			each(n, (i, k) => {
++				const top = (i * 100) / n;
++				const w = (160 * (i + 1)) / n;
++				return [[`level${k}`, i ? 'trapezoid' : 'triangle', NODE, 'a', 80 - w / 2, top, w, 100 / n, i ? { adj: [0.8] } : undefined]];
++			}))],
++		InvertedPyramid: ['역피라미드형', 3, fixed(F, 8, (n) =>
++			each(n, (i, k) => {
++				const w = (160 * (n - i)) / n;
++				const tip = i + 1 === n;
++				return [
++					[`level${k}`, tip ? 'flowChartMerge' : 'trapezoid', NODE, '', 80 - w / 2, (i * 100) / n, w, 100 / n, tip ? undefined : { adj: [0.8], rot: 180 }],
++					[`text${k}`, BOX, LIGHT, 'a', 80 - w * 0.3, (i * 100) / n, w * 0.6, 100 / n - (tip ? 40 / n : 0)],
++				];
++			}))],
++		// 그림
++		AccentedPicture: ['강조 그림형', [3], under(6, (n) =>
++			[['photo1', RND, PIC, '', 0, 0, 70, 100], ['title1', BOX, TEXT, 's', 5, 74, 60, 24]].concat(
++				rows(n, 0.12, (y, h, k) => [
++					disk(`dot1.${k}`, PIC, '', 90, y + h / 2, Math.min(h / 2, 15)),
++					[`item1.${k}`, BOX, TEXT, 'a', 107, y, 53, h],
++				]),
++			))],
++		CircularPictureCallout: ['원형 그림 설명선형', [3], under(6, (n) =>
++			rows(n, 0.15, (y, h, k) => [
++				[`wire1.${k}`, BOX, WIRE, '', 45, y + h / 2, 60, 0.4],
++				disk(`dot1.${k}`, PIC, '', 108, y + h / 2, Math.min(h / 2, 12)),
++				[`item1.${k}`, BOX, TEXT, 'a', 121, y, 39, h],
++			]).concat([disk('photo1', PIC, '', 45, 50, 45), ['title1', BOX, TEXT, 's', 18, 62, 54, 26]]))],
++		RadialPictureList: ['방사 그림 목록형', [3], under(6, (n) =>
++			[disk('title1', NODE, 's', 30, 50, 28)].concat(
++				rows(n, 0.1, (y, h, k) => {
++					const x = 65 + 25 * Math.cos((y + h / 2 - 50) / 40);
++					const r = Math.min(h / 2, 14);
++					return [disk(`photo1.${k}`, PIC, '', x, y + h / 2, r), [`item1.${k}`, BOX, TEXT, 'a', x + r + 2, y, 158 - x - r, h]];
++				}),
++			))],
++		SnapshotPictureList: ['스냅샷 그림 목록형', [2], fixed(F, 2, (n) =>
++			each(n, (i, k) => {
++				const h = 100 / n;
++				const y = i * h;
++				return [
++					[`photo${k}`, BOX, PIC, '', 0, y, 80, h * 0.75],
++					[`title${k}`, BOX, NODE, 's', 0, y + h * 0.77, 80, h * 0.2],
++					[`note${k}`, BOX, TINT, 'd', 82, y, 78, h * 0.97],
++				];
++			}))],
++		SpiralPicture: ['나선 그림형', 4, fixed(F, 5, (n) => {
++			const at = [[0, 0, 98, 98], [99, 0, 61, 61], [122, 62, 38, 36], [99, 76, 22, 22], [99, 62, 22, 13]];
++			return each(n, (i, k) => {
++				const [x, y, w, h] = at[i];
++				return [
++					[`photo${k}`, BOX, PIC, '', x, y, w, h],
++					[`text${k}`, BOX, TEXT, 'a', x + 1, y + h * 0.6, w - 2, h * 0.38],
++				];
++			});
++		})],
++		CaptionedPictures: ['캡션 있는 그림형', [1, 1, 1], row(0.75, 0.1, [
++			['back', BOX, LINE, '', 0, 0, 75, 100],
++			['photo', BOX, PIC, '', 4, 4, 67, 55],
++			['title', BOX, TEXT, 's', 4, 61, 67, 14],
++			['note', BOX, TEXT, 'd', 4, 76, 67, 22],
++		])],
++		BendingPictureCaption: ['벤딩 그림 캡션형', 4, snake(1.25, 0.1, [
++			['photo', RND, PIC, '', 0, 0, 115, 90],
++			['title', BOX, NODE, 'a', 35, 78, 90, 22],
++		])],
++		PictureFrame: ['그림 프레임형', 3, fixed(F, 6, (n) =>
++			grid(n, 0.12, (x, y, w, h, k) => [
++				[`edge${k}`, 'frame', NODE, '', x, y, w, h * 0.78, { adj: [0.05] }],
++				[`photo${k}`, BOX, PIC, '', x + w * 0.08, y + h * 0.08, w * 0.84, h * 0.62],
++				[`text${k}`, BOX, TEXT, 'a', x, y + h * 0.8, w, h * 0.2],
++			]))],
++		BendingPictureSemiTransparentText: ['벤딩 그림 반투명 텍스트형', 4, snake(1.2, 0.1, [
++			['photo', BOX, PIC, '', 0, 0, 120, 100],
++			['title', BOX, GLASS, 'a', 0, 70, 120, 26],
++		])],
++		BendingPictureBlocks: ['벤딩 그림 블록형', 4, snake(1.5, 0.1, [
++			['photo', BOX, PIC, '', 40, 0, 110, 100],
++			['title', BOX, NODE, 'a', 0, 40, 60, 60],
++		])],
++		BendingPictureCaptionList: ['벤딩 그림 캡션 목록형', 4, snake(1.1, 0.1, [
++			['photo', BOX, PIC, '', 0, 0, 110, 80],
++			['title', 'wedgeRectCallout', NODE, 'a', 10, 72, 95, 28, { adj: [0.2, -0.7] }],
++		])],
++		TitledPictureBlocks: ['제목 있는 그림 블록형', [2, 2, 2], snake(1.3, 0.1, [
++			['title', BOX, TEXT, 's', 0, 0, 130, 18],
++			['photo', BOX, PIC, '', 0, 20, 85, 80],
++			['note', BOX, TINT, 'd', 80, 28, 50, 64],
++		])],
++		PictureGrid: ['그림 눈금형', 4, snake(0.95, 0.12, [
++			['title', BOX, TEXT, 'a', 0, 0, 95, 16],
++			['photo', BOX, PIC, '', 0, 17, 95, 83],
++		])],
++		PictureAccentBlocks: ['그림 강조 블록형', 4, snake(1.1, 0.06, [
++			['photo', BOX, PIC, '', 20, 0, 90, 82],
++			['title', BOX, TEXT, 'a', 20, 83, 90, 17],
++			['bar', BOX, NODE, '', 0, 0, 17, 82],
++		])],
++		ThemePictureAccent: ['테마 그림 강조형', 4, fixed(F, 7, (n) =>
++			[['photo1', BOX, PIC, '', 0, 0, 108, 78], ['text1', BOX, NODE, 'a', 0, 79, 108, 21]].concat(
++				n > 1 ?
++					each(n - 1, (i) => {
++						const h = 100 / (n - 1);
++						return [
++							[`photo${i + 2}`, BOX, PIC, '', 109, i * h, 51, h * 0.72],
++							[`text${i + 2}`, BOX, TINT, 'a', 109, i * h + h * 0.72, 51, h * 0.26],
++						];
++					})
++				:	[],
++			))],
++		ThemePictureGrid: ['테마 그림 눈금형', 4, snake(1.2, 0.02, [
++			['photo', BOX, PIC, '', 0, 0, 120, 100],
++			['title', BOX, NODE, 'a', 0, 78, 120, 22],
++		])],
++		ThemePictureAlternatingAccent: ['테마 그림 교대 강조형', 4, fixed(F, 8, (n) =>
++			grid(n, 0.02, (x, y, w, h, k, i) => [
++				[`photo${k}`, BOX, PIC, '', i % 2 ? x + w / 2 : x, y, w / 2, h],
++				[`text${k}`, BOX, i % 2 ? TINT : NODE, 'a', i % 2 ? x : x + w / 2, y, w / 2, h],
++			]))],
++		AlternatingPictureCircles: ['교대 그림 원형', 3, fixed(F, 6, (n) =>
++			rows(n, 0.06, (y, h, k, i) => {
++				const r = Math.min(h / 2, 25);
++				return [
++					[`box${k}`, RND, NODE, 'a', i % 2 ? 84 + r : 8, y + h * 0.1, 68 - r, h * 0.8],
++					disk(`mid${k}`, ARROW, '', 80, y + h / 2, r * 0.6, 'donut'),
++					disk(`photo${k}`, PIC, '', i % 2 ? 76 - 2 * r : 84 + 2 * r, y + h / 2, r),
++				];
++			}))],
++		TitlePictureLineup: ['제목 그림 라인업형', [1, 1, 1], row(0.6, 0.12, [
++			['title', BOX, NODE, 's', 0, 0, 60, 14],
++			['photo', BOX, PIC, '', 0, 16, 60, 50],
++			['note', BOX, TEXT, 'd', 0, 68, 60, 32],
++		])],
++		PictureLineup: ['그림 라인업형', 3, row(0.6, 0.05, [
++			['photo', BOX, PIC, '', 0, 0, 60, 60],
++			['title', BOX, TEXT, 'a', 3, 62, 57, 38],
++			['rule', BOX, WIRE, '', 0, 0, 0.6, 100],
++		])],
++		FramedTextPicture: ['프레임 텍스트 그림형', 2, snake(1.9, 0.08, [
++			['photo', BOX, PIC, '', 0, 0, 75, 75],
++			['edge', 'halfFrame', NODE, '', 80, 5, 22, 22, { adj: [0.25, 0.25] }],
++			['title', BOX, TEXT, 'a', 84, 10, 100, 80],
++			['corner', 'halfFrame', NODE, '', 166, 73, 22, 22, { adj: [0.25, 0.25], rot: 180 }],
++		])],
++		BubblePictureList: ['거품 그림 목록형', 3, fixed(F, 5, (n) => {
++			const at = [[62, 62, 34], [105, 26, 22], [118, 72, 18], [30, 22, 17], [140, 46, 12]];
++			return each(n, (i, k) => {
++				const [x, y, r] = at[i];
++				return [disk(`photo${k}`, PIC, '', x, y, r), [`text${k}`, BOX, TEXT, 'a', x - r * 0.8, y + r * 0.1, r * 1.6, r * 0.6]];
++			});
++		})],
++	};
++
++	const CATEGORIES = {
++		목록: 'BasicBlockList AlternatingHexagonList PictureCaptionList LinedList VerticalBulletList VerticalBoxList VerticalBracketList VaryingWidthList TabList HorizontalBulletList SquareAccentList PictureAccentList BendingPictureAccentList StackedList IncreasingCircleProcess PieProcess DetailedProcess GroupedList HorizontalPictureList ContinuousPictureList PictureStrips VerticalPictureList AlternatingPictureBlocks VerticalPictureAccentList TitledPictureAccentList VerticalBlockList VerticalChevronList VerticalAccentList VerticalArrowList TrapezoidList DescendingBlockList TableList SegmentedProcess VerticalCurvedList PyramidList TargetList HierarchyList VerticalCircleList TableHierarchy ArchitectureLayout',
++		프로세스:
++			'BasicProcess StepUpProcess StepDownProcess AccentProcess PictureAccentProcess AlternatingFlow IncreasingCircleProcess PieProcess ContinuousBlockProcess IncreasingArrowsProcess InterconnectedBlockProcess ContinuousArrowProcess ConvergingText ProcessArrows CircleAccentTimeline BasicTimeline CircleProcess BasicChevronProcess ChevronAccentProcess ClosedChevronProcess ChevronList VerticalChevronList SubStepProcess PhasedProcess RandomToResultProcess VerticalProcess StaggeredProcess ProcessList SegmentedProcess CircleArrowProcess BasicBendingProcess RepeatingBendingProcess VerticalBendingProcess ContinuousPictureList DetailedProcess VerticalArrowList AscendingPictureAccentProcess UpwardArrow DescendingProcess CircularBendingProcess Equation VerticalEquation Funnel Gear ArrowRibbon OpposingArrows ConvergingArrows DivergingArrows',
++		주기: 'BasicCycle TextCycle BlockCycle NonDirectionalCycle ContinuousCycle MultiDirectionalCycle SegmentedCycle BasicPie HexagonRadial RadialCycle BasicRadial DivergingRadial RadialVenn CycleMatrix Gear RadialCluster CircleArrowProcess',
++		'계층 구조':
++			'OrganizationChart PictureOrganizationChart NameAndTitleOrganizationChart HalfCircleOrganizationChart CirclePictureHierarchy Hierarchy LabeledHierarchy TableHierarchy HorizontalOrganizationChart ArchitectureLayout HorizontalMultiLevelHierarchy HorizontalHierarchy HorizontalLabeledHierarchy HierarchyList LinedList',
++		관계: 'Balance CircleRelationship Funnel Gear HexagonCluster OpposingIdeas PlusAndMinus ReverseList ArrowRibbon CounterbalanceArrows ConvergingArrows DivergingArrows OpposingArrows SegmentedPyramid TableHierarchy ArchitectureLayout TargetList NestedTarget GroupedList ContinuousPictureList HierarchyList PictureAccentList Equation VerticalEquation ConvergingRadial RadialCluster RadialList TabbedArc RadialCycle BasicRadial DivergingRadial NonDirectionalCycle BasicTarget CycleMatrix BasicPie BasicVenn LinearVenn StackedVenn RadialVenn InterconnectedRings',
++		행렬: 'BasicMatrix TitledMatrix GridMatrix CycleMatrix',
++		피라미드: 'BasicPyramid InvertedPyramid PyramidList SegmentedPyramid',
++		그림: 'AccentedPicture CircularPictureCallout PictureCaptionList RadialPictureList SnapshotPictureList SpiralPicture CaptionedPictures BendingPictureCaption PictureFrame BendingPictureSemiTransparentText BendingPictureBlocks BendingPictureCaptionList TitledPictureBlocks PictureGrid PictureAccentBlocks PictureStrips ThemePictureAccent ThemePictureGrid ThemePictureAlternatingAccent TitledPictureAccentList AlternatingPictureBlocks AscendingPictureAccentProcess AlternatingPictureCircles TitlePictureLineup PictureLineup FramedTextPicture HexagonCluster BubblePictureList CirclePictureHierarchy HorizontalPictureList ContinuousPictureList VerticalPictureList VerticalPictureAccentList BendingPictureAccentList PictureAccentList PictureAccentProcess',
++		기타: 'PictureOrganizationChart ChevronAccentProcess RadialPictureList VerticalBracketList InterconnectedBlockProcess TabbedArc ThemePictureAccent VaryingWidthList ConvergingText InterconnectedRings ArchitectureLayout ThemePictureAlternatingAccent ThemePictureGrid CircleProcess HexagonRadial PictureFrame TabList',
++	};
++
++	// ---- XML ----
++
++	const NS =
++		' xmlns:dgm="http://schemas.openxmlformats.org/drawingml/2006/diagram"' +
++		' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"' +
++		' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
++	const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
++	const URN = 'urn:geulmeori:';
++
++	const shapeXml = (n) => {
++		if (!n.shape) return '<dgm:shape r:blip=""><dgm:adjLst/></dgm:shape>';
++		const adj = (n.adj || [])
++			.map((v, i) => `<dgm:adj idx="${i + 1}" val="${num(v)}"/>`)
++			.join('');
++		return (
++			`<dgm:shape type="${n.shape}" r:blip=""` +
++			(n.rot ? ` rot="${n.rot}"` : '') +
++			(n.picture ? ' blipPhldr="1"' : '') +
++			`><dgm:adjLst>${adj}</dgm:adjLst></dgm:shape>`
++		);
++	};
++	const algXml = (alg) => {
++		const [type, ...params] = alg.split(' ');
++		return (
++			`<dgm:alg type="${type}">` +
++			params
++				.map((p) => p.split('='))
++				.map(([k, v]) => `<dgm:param type="${k}" val="${v}"/>`)
++				.join('') +
++			'</dgm:alg>'
++		);
++	};
++	const PRES_OF = {
++		s: ' axis="self"',
++		d: ' axis="des" ptType="node"',
++		a: ' axis="desOrSelf" ptType="node"',
++		t: ' axis="self"',
++	};
++	const constrXml = (list) =>
++		`<dgm:constrLst>${list.map(constr).join('')}</dgm:constrLst>`;
++	/** 노드 수에 맞는 갈래를 고르는 조건. 엔진과 파워포인트가 읽는다 */
++	const chooseXml = (n) => {
++		const when = (axis, start, count, op, val, inner) =>
++			`<dgm:if name="${op}${val}" axis="${axis.join(' ')}" ptType="${axis.map(() => 'node').join(' ')}"` +
++			(axis.length > 1 ?
++				` st="${start.join(' ')}" cnt="${count.join(' ')}"`
++			:	'') +
++			` func="cnt" op="${op}" val="${val}">${inner}</dgm:if>`;
++		const inside = (b) =>
++			algXml(b.alg) + constrXml(b.constr) + b.kids.map(treeXml).join('');
++		const spareXml = inside(n.spare);
++		const top = n.nested ? ['ch', 'ch'] : ['ch'];
++		return (
++			'<dgm:choose name="room">' +
++			(n.nested ? when(['ch'], [], [], 'gt', 1, spareXml) : '') +
++			n.room
++				.map((many, k) =>
++					many === Infinity ? '' : (
++						when(
++							top.concat('ch'),
++							(n.nested ? [1] : []).concat(k + 1, 1),
++							(n.nested ? [1] : []).concat(1, 0),
++							'gt',
++							many,
++							spareXml,
++						)
++					),
++				)
++				.join('') +
++			n.branches
++				.map((b) => when(top, [1, 1], [1, 0], 'equ', b.count, inside(b)))
++				.join('') +
++			`<dgm:else name="more">${spareXml}</dgm:else></dgm:choose>`
++		);
++	};
++	const treeXml = (n) => {
++		if (n.kind === 'again') return '<dgm:forEach name="again" ref="branch"/>';
++		const kids = (n.kids || []).map(treeXml).join('');
++		if (n.kind === 'loop')
++			return (
++				`<dgm:forEach${n.id ? ` name="${n.id}"` : ''} axis="${n.axis}"` +
++				(n.type === 'all' ? '' : ` ptType="${n.type}"`) +
++				(n.last ? ' hideLastTrans="0"' : '') +
++				(n.start ?
++					(n.start.length > 1 || n.axis === 'ch' ?
++						` st="${n.start.join(' ')}"`
++					:	'') + ` cnt="${n.start.map(() => 1).join(' ')}"`
++				:	'') +
++				`>${kids}</dgm:forEach>`
++			);
++		const branches = n.branches && chooseXml(n);
++		return (
++			`<dgm:layoutNode name="${n.name}"${n.style ? ` styleLbl="${n.style}"` : ''}>` +
++			(n.root ?
++				'<dgm:varLst><dgm:dir/><dgm:resizeHandles val="exact"/></dgm:varLst>'
++			:	'') +
++			(branches ? '' : algXml(n.alg)) +
++			shapeXml(n) +
++			`<dgm:presOf${n.text ? PRES_OF[n.text] : ''}/>` +
++			(branches || constrXml(n.constr)) +
++			(n.fit ?
++				'<dgm:ruleLst><dgm:rule type="primFontSz" val="5" fact="NaN" max="NaN"/></dgm:ruleLst>'
++			:	'') +
++			(branches ? '' : kids) +
++			'</dgm:layoutNode>'
++		);
++	};
++	const layoutXml = (name, root) =>
++		HEAD +
++		`<dgm:layoutDef${NS} uniqueId="${URN}layout:${name}">` +
++		`<dgm:title val="${LAYOUTS[name][0]}"/><dgm:desc val=""/>` +
++		`<dgm:catLst><dgm:cat type="list" pri="1000"/></dgm:catLst>` +
++		treeXml(root) +
++		'</dgm:layoutDef>';
++
++	const colorsXml = () => {
++		const color = ([scheme, change]) =>
++			scheme ?
++				`<a:schemeClr val="${scheme}">${change || ''}</a:schemeClr>`
++			:	'<a:schemeClr val="lt1"><a:alpha val="0"/></a:schemeClr>';
++		return (
++			HEAD +
++			`<dgm:colorsDef${NS} uniqueId="${URN}colors:accent1"><dgm:title val=""/><dgm:desc val=""/>` +
++			'<dgm:catLst><dgm:cat type="accent1" pri="11000"/></dgm:catLst>' +
++			Object.entries(STYLES)
++				.map(
++					([name, [fill, change, line, text]]) =>
++						`<dgm:styleLbl name="${name}">` +
++						`<dgm:fillClrLst meth="repeat">${color([fill, change])}</dgm:fillClrLst>` +
++						`<dgm:linClrLst meth="repeat">${color([line])}</dgm:linClrLst>` +
++						'<dgm:effectClrLst/><dgm:txLinClrLst/>' +
++						`<dgm:txFillClrLst meth="repeat">${color([text])}</dgm:txFillClrLst>` +
++						'<dgm:txEffectClrLst/></dgm:styleLbl>',
++				)
++				.join('') +
++			'</dgm:colorsDef>'
++		);
++	};
++	const styleXml = () => {
++		const none = '<a:scrgbClr r="0" g="0" b="0"/>';
++		const ref = (name, idx) => `<a:${name} idx="${idx}">${none}</a:${name}>`;
++		const scene =
++			'<dgm:scene3d><a:camera prst="orthographicFront"/><a:lightRig rig="threePt" dir="t"/></dgm:scene3d><dgm:sp3d/>';
++		return (
++			HEAD +
++			`<dgm:styleDef${NS} uniqueId="${URN}style:simple"><dgm:title val=""/><dgm:desc val=""/>` +
++			'<dgm:catLst><dgm:cat type="simple" pri="10100"/></dgm:catLst>' +
++			'<dgm:scene3d><a:camera prst="orthographicFront"/><a:lightRig rig="threePt" dir="t"/></dgm:scene3d>' +
++			Object.entries(STYLES)
++				.map(
++					([name, [fill, , line]]) =>
++						`<dgm:styleLbl name="${name}">${scene}<dgm:txPr/><dgm:style>` +
++						ref('lnRef', line ? 1 : 0) +
++						ref('fillRef', fill ? 1 : 0) +
++						ref('effectRef', 0) +
++						'<a:fontRef idx="minor"/>' +
++						'</dgm:style></dgm:styleLbl>',
++				)
++				.join('') +
++			'</dgm:styleDef>'
++		);
++	};
++
++	/** 처음 자료. 노드와 함께, 엔진이 바로 그릴 수 있도록 배치 나무를 따라가며 보여 주는 점까지 만든다 */
++	const dataXml = (name, root, sample) => {
++		let last = 0;
++		const id = () =>
++			`{${(++last).toString(16).toUpperCase().padStart(8, '0')}-6E65-4D41-8000-47654D656F72}`;
++		const points = [];
++		const links = [];
++		const point = (type, more) => {
++			const p = Object.assign({ id: id(), type: type, kids: [] }, more);
++			points.push(p);
++			return p;
++		};
++		const doc = point('doc');
++		const grow = (parent, shape) => {
++			const list =
++				typeof shape === 'number' ? range(shape).map(() => 0) : shape;
++			list.forEach((below, i) => {
++				const child = point('node', { parent: parent, place: i });
++				child.par = point('parTrans', { owner: child, parent: parent });
++				child.sib = point('sibTrans', { owner: child, parent: parent });
++				const link = { id: id(), from: parent, to: child, order: i };
++				child.par.link = child.sib.link = link;
++				links.push(link);
++				parent.kids.push(child);
++				grow(child, below);
++			});
++		};
++		grow(doc, sample);
++
++		const below = (node) => node.kids.flatMap((k) => [k].concat(below(k)));
++		const step = (from, axis, type, last) => {
++			const found =
++				axis === 'self' ? [from]
++				: axis === 'ch' ? from.kids.flatMap((k) => [k.par, k, k.sib])
++				: axis === 'followSib' ?
++					from.parent.kids
++						.slice(from.place)
++						.flatMap((k, i, all) =>
++							(i ? [k] : []).concat(last || i + 1 < all.length ? [k.sib] : []),
++						)
++				:	[];
++			return found.filter((p) => type === 'all' || p.type === type);
++		};
++		const styled = {};
++		let branch = null;
++		const walk = (n, data, parent) => {
++			if (n.kind === 'again') return walk(branch, data, parent);
++			if (n.kind === 'loop') {
++				if (n.id) branch = n;
++				const axes = n.axis.split(' ');
++				const types = n.type.split(' ');
++				let at = [data];
++				axes.forEach((axis, i) => {
++					at = at.flatMap((p) => step(p, axis, types[i], n.last));
++					if (n.start) at = at.slice(n.start[i] - 1, n.start[i]);
++				});
++				for (const p of at) for (const kid of n.kids) walk(kid, p, parent);
++				return;
++			}
++			// 다른 노드 수의 배치에만 있는 도형도 점은 만들어 둔다. 항목을 더하거나 지울 때 쓰인다
++			const key = n.name + data.id;
++			if (parent && parent.names[key]) return;
++			const own = point('pres', { data: data, layout: n, names: {} });
++			if (parent) {
++				if (root.branches) parent.names[key] = true;
++				own.order = parent.count = (parent.count || 0) + 1;
++				own.up = parent;
++			}
++			if (n.style) {
++				own.place = (styled[n.style] = (styled[n.style] || 0) + 1) - 1;
++			}
++			const shown =
++				n.text === 's' || n.text === 't' ? [data]
++				: n.text === 'd' ? below(data)
++				: n.text === 'a' ? [data].concat(below(data))
++				: [];
++			own.shown = shown;
++			const lists =
++				n.branches ? [branchOf(n, data)].concat(n.branches, n.spare) : [n];
++			for (const list of lists)
++				for (const kid of list.kids) walk(kid, data, own);
++		};
++		walk(root, doc);
++
++		const connections = links.map(
++			(l) =>
++				`<dgm:cxn modelId="${l.id}" srcId="${l.from.id}" destId="${l.to.id}" srcOrd="${l.order}" destOrd="0" parTransId="${l.to.par.id}" sibTransId="${l.to.sib.id}"/>`,
++		);
++		const layoutId = URN + 'layout:' + name;
++		const connect = (type, from, to, fromOrder, toOrder) =>
++			connections.push(
++				`<dgm:cxn modelId="${id()}" type="${type}" srcId="${from.id}" destId="${to.id}" srcOrd="${fromOrder}" destOrd="${toOrder}" presId="${layoutId}"/>`,
++			);
++		const seen = new Map();
++		for (const p of points.filter((x) => x.type === 'pres')) {
++			p.shown.forEach((data, i) => {
++				const times = seen.get(data) || 0;
++				seen.set(data, times + 1);
++				connect('presOf', data, p, times, i);
++			});
++			if (p.up) connect('presParOf', p.up, p, p.order - 1, 0);
++		}
++		if (!seen.has(doc))
++			connect(
++				'presOf',
++				doc,
++				points.find((p) => p.layout === root),
++				0,
++				0,
++			);
++
++		const empty =
++			'<dgm:spPr/><dgm:t><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="ko-KR"/></a:p></dgm:t>';
++		const pointXml = (p) => {
++			const open = `<dgm:pt modelId="${p.id}"`;
++			if (p.type === 'doc')
++				return (
++					`${open} type="doc"><dgm:prSet loTypeId="${layoutId}" loCatId="list"` +
++					` qsTypeId="${URN}style:simple" qsCatId="simple" csTypeId="${URN}colors:accent1" csCatId="accent1" phldr="1"/>` +
++					empty +
++					'</dgm:pt>'
++				);
++			if (p.type === 'node')
++				return (
++					`${open}><dgm:prSet phldrT="[텍스트]"/><dgm:spPr/><dgm:t><a:bodyPr/><a:lstStyle/>` +
++					'<a:p><a:r><a:rPr lang="ko-KR"/><a:t>[텍스트]</a:t></a:r></a:p></dgm:t></dgm:pt>'
++				);
++			if (p.link)
++				return `${open} type="${p.type}" cxnId="${p.link.id}"><dgm:prSet/>${empty}</dgm:pt>`;
++			const n = p.layout;
++			return (
++				`${open} type="pres"><dgm:prSet presAssocID="${p.data.id}" presName="${n.name}"` +
++				(n.style ?
++					` presStyleLbl="${n.style}" presStyleIdx="${p.place}" presStyleCnt="${styled[n.style]}"`
++				:	' presStyleCnt="0"') +
++				(n.root ?
++					'><dgm:presLayoutVars><dgm:dir/><dgm:resizeHandles val="exact"/></dgm:presLayoutVars></dgm:prSet>'
++				:	'/>') +
++				'<dgm:spPr/></dgm:pt>'
++			);
++		};
++		return (
++			HEAD +
++			`<dgm:dataModel${NS}><dgm:ptLst>${points.map(pointXml).join('')}</dgm:ptLst>` +
++			`<dgm:cxnLst>${connections.join('')}</dgm:cxnLst><dgm:bg/><dgm:whole/></dgm:dataModel>`
++		);
++	};
++
++	JSDialog.HanjariSmartArt = {
++		layouts: LAYOUTS,
++		/** shape: 처음 노드의 수와 하위 노드의 수. 없으면 배치마다 정해 둔 것 */
++		make: function (name, shape) {
++			const [, sample, root] = LAYOUTS[name];
++			return {
++				Layout: layoutXml(name, root),
++				Data: dataXml(name, root, shape || sample),
++				Colors: colorsXml(),
++				QuickStyle: styleXml(),
++			};
++		},
++		insert: function (name) {
++			const parts = this.make(name);
++			const args = {};
++			for (const key in parts)
++				args[key] = { type: 'string', value: parts[key] };
++			app.map.sendUnoCommand('.uno:InsertSmartArt', args);
++		},
++		/** 단추에 붙일 메뉴. 분류마다 하위 메뉴 하나 */
++		menu: function () {
++			return Object.entries(CATEGORIES).map(([text, names], i) => ({
++				id: 'hanjari-smartart-' + i,
++				text: text,
++				items: names.split(' ').map((name) => ({
++					id: `hanjari-smartart-${i}-${name}`,
++					text: LAYOUTS[name][0],
++					action: 'hanjarismartart',
++					layout: name,
++				})),
++			}));
++		},
++	};
++	JSDialog.MenuDefinitions.set(
++		'HanjariSmartArt',
++		JSDialog.HanjariSmartArt.menu(),
++	);
++})();
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+index 50e8b78..6b00a25 100644
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -164,6 +164,8 @@ class Dispatcher {
+ 			JSDialog.HanjariRibbon.functionUsed(entry);
+ 			app.map.sendUnoCommand(entry.insert);
+ 		};
++		this.actionsMap['hanjarismartart'] = (entry: any) =>
++			JSDialog.HanjariSmartArt.insert(entry.layout);
+ 
+ 		// Page the view by one screenful. Used by PageUp/PageDown in read-only
+ 		// mode, where the keys must scroll the view rather than move the
+diff --git a/engine/include/oox/drawingml/diagram/diagramhelper_oox.hxx b/engine/include/oox/drawingml/diagram/diagramhelper_oox.hxx
+index f8b2fb2..9337128 100644
+--- a/engine/include/oox/drawingml/diagram/diagramhelper_oox.hxx
++++ b/engine/include/oox/drawingml/diagram/diagramhelper_oox.hxx
+@@ -158,6 +158,7 @@ public:
+     virtual OUString getDiagramModelData(svx::diagram::DomMapFlag aId) const override;
+ 
+     virtual bool isTextNodeModelID(const OUString& rModelID) const override;
++    virtual bool isPicturePlace(const OUString& rModelID) const override;
+ };
+ 
+ class DiagramHelperFactory_oox : public svx::diagram::DiagramHelperFactory_svx
+diff --git a/engine/include/svx/diagram/DiagramHelper_svx.hxx b/engine/include/svx/diagram/DiagramHelper_svx.hxx
+index 6013756..07fbaba 100644
+--- a/engine/include/svx/diagram/DiagramHelper_svx.hxx
++++ b/engine/include/svx/diagram/DiagramHelper_svx.hxx
+@@ -186,6 +186,11 @@ public:
+ 
+     virtual bool isTextNodeModelID(const OUString& rModelID) const = 0;
+ 
++    // 글머리: 그림을 넣는 자리인지
++    virtual bool isPicturePlace(const OUString& rModelID) const = 0;
++    // 글머리: 고른 도형이 빈 그림 자리면 그림 파일을 골라 채운다
++    void pickPictureForPlace();
++
+     const OUString& getSelectedModelID() const { return msSelectedModelID; }
+     void setSelectedModelID(const OUString& rNew) { msSelectedModelID = rNew; }
+     SdrObject* getDiagramSubSelection();
+diff --git a/engine/include/svx/svdogrp.hxx b/engine/include/svx/svdogrp.hxx
+index 575305e..30f7381 100644
+--- a/engine/include/svx/svdogrp.hxx
++++ b/engine/include/svx/svdogrp.hxx
+@@ -24,6 +24,8 @@
+ #include <svx/svxdllapi.h>
+ #include <svx/svdpage.hxx>
+ 
++class SfxRequest;
++
+ //   SdrObjGroup
+ class SVXCORE_DLLPUBLIC SdrObjGroup final : public SdrObject, public SdrObjList
+ {
+@@ -44,6 +46,11 @@ public:
+     OUString GetDiagramQuickstyle() const;
+     void SetDiagramData(std::u16string_view rLayout, std::u16string_view rData, std::u16string_view rColors, std::u16string_view rQuickstyle);
+ 
++    // 글머리: SmartArt 새로 넣기. 빈 틀을 만들어 쪽에 넣은 다음에 내용을 채워 배치한다
++    // (UNO 묶음은 쪽에 든 뒤에야 도형을 받는다). 내용이 잘못되면 false.
++    static rtl::Reference<SdrObjGroup> CreateDiagramFrame(SdrModel& rSdrModel, const tools::Rectangle& rFrame);
++    bool FillDiagramFrame(const SfxRequest& rReq);
++
+ private:
+     virtual std::unique_ptr<sdr::contact::ViewContact> CreateObjectSpecificViewContact() override;
+     virtual std::unique_ptr<sdr::properties::BaseProperties>
+diff --git a/engine/include/svx/svdview.hxx b/engine/include/svx/svdview.hxx
+index 6023cf3..458b70d 100644
+--- a/engine/include/svx/svdview.hxx
++++ b/engine/include/svx/svdview.hxx
+@@ -51,6 +51,7 @@
+ 
+ class SvxURLField;
+ class SdrPageWindow;
++class SfxRequest;
+ namespace sdr::contact { class ObjectContact; }
+ 
+ enum class SdrViewContext {
+@@ -211,6 +212,9 @@ public:
+     void MarkAll();
+     void UnmarkAll();
+ 
++    // 글머리: rFrame 자리에 SmartArt를 새로 넣고 고른다(엑셀·PPT용). 내용이 잘못되면 nullptr.
++    SdrObject* InsertSmartArt(const SfxRequest& rReq, const tools::Rectangle& rFrame);
++
+     const tools::Rectangle& GetMarkedRect() const;
+ 
+     virtual void DeleteMarked();
+diff --git a/engine/include/svx/svxids.hrc b/engine/include/svx/svxids.hrc
+index 1aeecba..bdbf09f 100644
+--- a/engine/include/svx/svxids.hrc
++++ b/engine/include/svx/svxids.hrc
+@@ -1138,8 +1138,11 @@ class XFillGradientItem;
+ // 글머리: 글을 아래에서 위로(OOXML vert270, btLr). 짝인 두 명령은 907, 908
+ #define SID_TEXTDIRECTION_BOTTOM_TO_TOP                 ( SID_SVX_START + 1277 )
+ 
++// 글머리: SmartArt 새로 넣기. 인자는 layout, data, colors, quickStyle XML
++#define SID_INSERT_SMARTART                             ( SID_SVX_START + 1278 )
++
+ // IMPORTANT NOTE: adjust SID_SVX_FIRSTFREE, when adding new slot id
+-#define SID_SVX_FIRSTFREE                               ( SID_SVX_START + 1277 + 1 )
++#define SID_SVX_FIRSTFREE                               ( SID_SVX_START + 1278 + 1 )
+ 
+ // Overflow check for slot IDs
+ #if SID_SVX_FIRSTFREE > SID_SVX_END
+diff --git a/engine/oox/source/drawingml/diagram/datamodel_oox.cxx b/engine/oox/source/drawingml/diagram/datamodel_oox.cxx
+index 3c48c00..af1d364 100644
+--- a/engine/oox/source/drawingml/diagram/datamodel_oox.cxx
++++ b/engine/oox/source/drawingml/diagram/datamodel_oox.cxx
+@@ -544,7 +544,10 @@ void DiagramData_oox::writeDiagramData(DrawingML& rOriginalDrawingML,
+                 // only for those mentioned BgShapes because for TextNodes
+                 // (presName="textNode") the fill is written to the associated
+                 // text node (phldrT="[Text]")
+-                if (u"bgShp"_ustr == rPoint->getPresentation().msPresentationLayoutStyleLabel)
++                // 글머리: 그림 자리에 넣은 그림도 여기에 적어야 다시 배치할 때 남는다
++                if (u"bgShp"_ustr == rPoint->getPresentation().msPresentationLayoutStyleLabel
++                    || rPoint->getPresentation().msPresentationLayoutStyleLabel.endsWith(
++                        u"ImgPlace1"))
+                 {
+                     // check for fill
+                     xProps = xAssociatedShape;
+diff --git a/engine/oox/source/drawingml/diagram/diagramhelper_oox.cxx b/engine/oox/source/drawingml/diagram/diagramhelper_oox.cxx
+index e466f85..fd428e9 100644
+--- a/engine/oox/source/drawingml/diagram/diagramhelper_oox.cxx
++++ b/engine/oox/source/drawingml/diagram/diagramhelper_oox.cxx
+@@ -25,6 +25,11 @@
+ #include <oox/shape/ShapeFilterBase.hxx>
+ #include <oox/ppt/pptimport.hxx>
+ #include <drawingml/fillproperties.hxx>
++#include <drawingml/lineproperties.hxx>
++#include <drawingml/textcharacterproperties.hxx>
++#include <docmodel/theme/Theme.hxx>
++#include <oox/token/tokens.hxx>
++#include <svx/svdpage.hxx>
+ #include <svx/svdmodel.hxx>
+ #include <svx/svdoutl.hxx>
+ #include <svx/svditer.hxx>
+@@ -67,37 +72,55 @@ using namespace ::com::sun::star;
+ using namespace ::cpo;
+ using namespace svx::diagram;
+ 
++namespace oox::drawingml
++{
+ namespace
+ {
+-// The box the shapes cover, against the origin of the Diagram, in EMU. A shape stands at a place
+-// relative to the shape above it, and a turned shape covers the box round it as it is turned.
+-// A group of its own draws nothing, what it covers is what the shapes in it cover.
+-void gatherCover(oox::drawingml::Shape& rShape, const basegfx::B2DPoint& rOrigin,
+-                 basegfx::B2DRange& rCover)
++// 글머리: 모델 단위 하나가 몇 EMU인지. Word는 twip, 나머지는 1/100 mm를 쓴다.
++double emuPerModelUnit(const SdrObject& rObject)
+ {
+-    const basegfx::B2DPoint aAt(rOrigin.getX() + rShape.getPosition().X,
+-                                rOrigin.getY() + rShape.getPosition().Y);
+-    const double fWidth(rShape.getSize().Width);
+-    const double fHeight(rShape.getSize().Height);
+-    if (rShape.getChildren().empty() && fWidth > 0.0 && fHeight > 0.0)
+-    {
+-        const double fAngle(basegfx::deg2rad(rShape.getRotation() / 60000.0));
+-        const double fAcross(std::abs(cos(fAngle)));
+-        const double fAlong(std::abs(sin(fAngle)));
+-        const double fHalfWidth((fAcross * fWidth + fAlong * fHeight) / 2.0);
+-        const double fHalfHeight((fAlong * fWidth + fAcross * fHeight) / 2.0);
+-        const basegfx::B2DPoint aMiddle(aAt.getX() + fWidth / 2.0, aAt.getY() + fHeight / 2.0);
+-        rCover.expand(basegfx::B2DRange(aMiddle.getX() - fHalfWidth, aMiddle.getY() - fHalfHeight,
+-                                        aMiddle.getX() + fHalfWidth,
+-                                        aMiddle.getY() + fHalfHeight));
+-    }
+-    for (const auto& rChild : rShape.getChildren())
+-        gatherCover(*rChild, aAt, rCover);
+-}
++    return rObject.getSdrModelFromSdrObject().GetScaleUnit() == MapUnit::MapTwip ? 635.0 : 360.0;
+ }
+ 
+-namespace oox::drawingml
++// 글머리: 새로 넣은 SmartArt에는 딸려 온 테마가 없으니, 쪽의 테마 색과 글꼴로 만든다.
++std::shared_ptr<Theme> themeFromPage(const SdrObject& rObject)
+ {
++    const SdrPage* pPage(rObject.getSdrPageFromSdrObject());
++    const std::shared_ptr<model::Theme> pModelTheme(
++        pPage ? pPage->getSdrPageProperties().getTheme() : nullptr);
++    if (!pModelTheme || !pModelTheme->getColorSet())
++        return {};
++
++    auto pTheme = std::make_shared<Theme>();
++    pTheme->setTheme(pModelTheme);
++    for (const sal_Int32 nToken :
++         { oox::XML_dk1, oox::XML_lt1, oox::XML_dk2, oox::XML_lt2, oox::XML_accent1,
++           oox::XML_accent2, oox::XML_accent3, oox::XML_accent4, oox::XML_accent5,
++           oox::XML_accent6, oox::XML_hlink, oox::XML_folHlink })
++        pTheme->getClrScheme().setColor(
++            nToken, pModelTheme->GetColor(schemeTokenToThemeColorType(nToken)));
++
++    auto pFill = std::make_shared<FillProperties>();
++    pFill->moFillType = oox::XML_solidFill;
++    pFill->maFillColor.setSchemeClr(oox::XML_phClr);
++    pTheme->getFillStyleList().push_back(pFill);
++    auto pLine = std::make_shared<LineProperties>();
++    pLine->maLineFill = *pFill;
++    pLine->moLineWidth = 12700;
++    pTheme->getLineStyleList().push_back(pLine);
++
++    const model::FontScheme& rFonts(pModelTheme->getFontScheme());
++    auto pFont = std::make_shared<TextCharacterProperties>();
++    pFont->maLatinFont.setAttributes(rFonts.getMinorLatin().maTypeface);
++    // 파일에서 온 테마가 아니면 동아시아 글꼴 자리에 한글이 없는 글꼴이 들어 있다
++    const OUString& rAsian(rFonts.getMinorAsian().maTypeface);
++    if (rAsian != model::FontScheme::getDefault().getMinorAsian().maTypeface)
++        pFont->maAsianFont.setAttributes(rAsian);
++    pTheme->getFontScheme()[oox::XML_minor] = pFont;
++    return pTheme;
++}
++}
++
+ bool DiagramHelper_oox::hasDiagramData() const { return mpDiagramPtr && mpDiagramPtr->getData(); }
+ 
+ DiagramHelper_oox::DiagramHelper_oox(std::shared_ptr<SmartArtDiagram> xDiagramPtr,
+@@ -249,6 +272,15 @@ void DiagramHelper_oox::reLayout()
+ 
+     setUndoCoversNextLayout(false);
+ 
++    // 글머리: 새로 넣은 SmartArt는 쪽의 테마를 쓴다
++    if (!mpDiagramThemePtr && !mpDiagramPtr->getData()->getThemeDocument())
++        mpDiagramThemePtr = themeFromPage(*pTarget);
++    const double fEmuPerUnit(emuPerModelUnit(*pTarget));
++    // 글머리: 다시 만든 도형도 전과 같은 층에 둔다(Word는 새 도형을 안 보이는 층에 넣는다)
++    const SdrObjList& rOldChildren(*pTarget->GetSubList());
++    const SdrLayerID nLayer(rOldChildren.GetObjCount() ? rOldChildren.GetObj(0)->GetLayer()
++                                                       : pTarget->GetLayer());
++
+     // Rescue/remember geometric transformation of existing Diagram
+     basegfx::B2DHomMatrix aTransformation;
+     basegfx::B2DPolyPolygon aPolyPolygon;
+@@ -277,8 +309,8 @@ void DiagramHelper_oox::reLayout()
+ 
+     // also need to convert to Emu used by mso and thus in oox::Shape stuff
+     // the frame is kept exact, so the room is not rounded to the hundredths of a millimetre
+-    pShapePtr->setSize(awt::Size(basegfx::fround(aRootRange.getWidth() * 360.0),
+-                                 basegfx::fround(aRootRange.getHeight() * 360.0)));
++    pShapePtr->setSize(awt::Size(basegfx::fround(aRootRange.getWidth() * fEmuPerUnit),
++                                 basegfx::fround(aRootRange.getHeight() * fEmuPerUnit)));
+ 
+     // remember exsiting DrawingLayerModelData. Do this before createShapeHierarchyFromModel
+     // below, that will create a new BackgroundShapeModelID and the BGShape would
+@@ -340,10 +372,14 @@ void DiagramHelper_oox::reLayout()
+ 
+     // reset temporary buffered ModelData association lists & rebuild them
+     // and the Diagram DataModel
+-    mpDiagramPtr->getData()->buildDiagramDataModel(true);
++    // 글머리: 막 넣어 도형이 아직 없으면 글은 data에만 있으므로 지우지 않는다
++    if (!xOldXShapes.empty())
++    {
++        mpDiagramPtr->getData()->buildDiagramDataModel(true);
+ 
+-    // the layout measures the text, and the old shapes are where it is now
+-    mpDiagramPtr->getData()->fillTextBodiesFromXShapes();
++        // the layout measures the text, and the old shapes are where it is now
++        mpDiagramPtr->getData()->fillTextBodiesFromXShapes();
++    }
+ 
+     // also reset temporary buffered layout data - that might
+     // still refer to changed oox::Shape data
+@@ -405,35 +441,11 @@ void DiagramHelper_oox::reLayout()
+         child->addShape(*xFilter, xFilter->getCurrentTheme(), xShapes, aTransformation,
+                         pShapePtr->getFillProperties());
+     }
++    pTarget->NbcSetLayer(nLayer);
+ 
+-    // The shapes cover the room, or more where one sticks out of it, or less where the layout
+-    // leaves a part of the room empty. The group takes what they cover, put where that lies
+-    // against the frame, and the frame is remembered against the new group for the next time.
+-    basegfx::B2DHomMatrix aCoverTransformation(aTransformation);
+-    basegfx::B2DRange aCover;
+-    gatherCover(*pShapePtr, basegfx::B2DPoint(0.0, 0.0), aCover);
+-    // a shape may draw more than its box, a curved connector its path, so we cover what
+-    // the made shapes draw too; the room's origin is at the group's
+-    if (const tools::Rectangle aDrawn(pTarget->GetSnapRect()); !aDrawn.IsEmpty())
+-        aCover.expand(basegfx::B2DRange(oox::drawingml::convertHmmToEmu(aDrawn.Left()),
+-                                        oox::drawingml::convertHmmToEmu(aDrawn.Top()),
+-                                        oox::drawingml::convertHmmToEmu(aDrawn.Right()),
+-                                        oox::drawingml::convertHmmToEmu(aDrawn.Bottom())));
+-    const awt::Size& rRoom(pShapePtr->getSize());
+-    if (!aCover.isEmpty() && aCover.getWidth() > 0.0 && aCover.getHeight() > 0.0
+-        && rRoom.Width > 0 && rRoom.Height > 0)
+-    {
+-        aCoverTransformation
+-            = aFrameTransformation
+-              * basegfx::utils::createScaleTranslateB2DHomMatrix(
+-                    aCover.getWidth() / rRoom.Width, aCover.getHeight() / rRoom.Height,
+-                    aCover.getMinX() / rRoom.Width, aCover.getMinY() / rRoom.Height);
+-        maFrameInGroup = basegfx::B2DRange(
+-            -aCover.getMinX() / aCover.getWidth(), -aCover.getMinY() / aCover.getHeight(),
+-            (rRoom.Width - aCover.getMinX()) / aCover.getWidth(),
+-            (rRoom.Height - aCover.getMinY()) / aCover.getHeight());
+-    }
+-    pTarget->TRSetBaseGeometry(aCoverTransformation, aPolyPolygon);
++    // 글머리: 묶음의 자리는 배경 도형의 자리다(SdrObjGroup::GetSnapRect). 밖으로 나간 도형이 있어도
++    // 틀은 그대로다
++    pTarget->TRSetBaseGeometry(aTransformation, aPolyPolygon);
+ 
+     // new SdrObjects created, re-apply geometry change locks as needed
+     // and reset SubSelection
+@@ -1113,7 +1125,8 @@ void DiagramHelper_oox::applyTextFitToSizeToDiagramNodes(
+ }
+ 
+ void DiagramHelper_oox::doAnchor(uno::Reference<drawing::XShape>& rTarget,
+-                                 const awt::Point& rFramePosition, const awt::Size& rFrameSize)
++                                 const awt::Point& /*rFramePosition*/,
++                                 const awt::Size& /*rFrameSize*/)
+ {
+     if (!mpDiagramPtr || !rTarget)
+     {
+@@ -1123,33 +1136,8 @@ void DiagramHelper_oox::doAnchor(uno::Reference<drawing::XShape>& rTarget,
+     // sync FontHeights
+     mpDiagramPtr->syncDiagramFontHeights();
+ 
+-    // The group covers what the shapes drew, and the frame is the room the layout filled. The
+-    // frame is kept in parts of the group, so it goes along when the group is moved or resized.
+-    // Where the two do not go together at all the frame is taken to be the group.
++    // 글머리: 묶음의 자리가 곧 틀이다(SdrObjGroup::GetSnapRect)
+     maFrameInGroup = basegfx::B2DRange(0.0, 0.0, 1.0, 1.0);
+-    SdrObject* pGroup(SdrObject::getSdrObjectFromXShape(rTarget));
+-    if (pGroup && rFrameSize.Width > 0 && rFrameSize.Height > 0)
+-    {
+-        basegfx::B2DHomMatrix aGroupTransformation;
+-        basegfx::B2DPolyPolygon aPolyPolygon;
+-        pGroup->TRGetBaseGeometry(aGroupTransformation, aPolyPolygon);
+-        if (aGroupTransformation.isInvertible())
+-        {
+-            aGroupTransformation.invert();
+-            // in hundredths of a millimetre, not rounded
+-            const basegfx::B2DRange aFrame(
+-                aGroupTransformation
+-                    * basegfx::B2DPoint(rFramePosition.X / 360.0, rFramePosition.Y / 360.0),
+-                aGroupTransformation
+-                    * basegfx::B2DPoint((rFramePosition.X + rFrameSize.Width) / 360.0,
+-                                        (rFramePosition.Y + rFrameSize.Height) / 360.0));
+-            const bool bFits(aFrame.getWidth() > 0.2 && aFrame.getWidth() < 5.0
+-                             && aFrame.getHeight() > 0.2 && aFrame.getHeight() < 5.0
+-                             && aFrame.overlaps(basegfx::B2DRange(0.0, 0.0, 1.0, 1.0)));
+-            if (bFits)
+-                maFrameInGroup = aFrame;
+-        }
+-    }
+ 
+     // initialize connection to GroupObject
+     connectToSdrObjGroup(rTarget, nullptr);
+@@ -1252,14 +1240,28 @@ bool DiagramHelper_oox::isTextNodeModelID(const OUString& rModelID) const
+     for (const rtl::Reference<svx::diagram::Point>& rCandidate :
+              mpDiagramPtr->getData()->getPoints())
+     {
++        // 글머리: 이름이 textNode가 아니어도 노드의 글을 보여 주는 도형이면 글을 고칠 수 있다
+         if (rCandidate->msModelId == rModelID
+-            && rCandidate->getPresentation().msPresentationLayoutName == u"textNode"_ustr)
++            && (rCandidate->getPresentation().msPresentationLayoutName == u"textNode"_ustr
++                || !rCandidate->maShows.empty()))
+             return true;
+     }
+ 
+     return false;
+ }
+ 
++bool DiagramHelper_oox::isPicturePlace(const OUString& rModelID) const
++{
++    if (!mpDiagramPtr || rModelID.isEmpty())
++        return false;
++
++    // 그림 자리의 색 이름은 fgImgPlace1, bgImgPlace1, alignImgPlace1 셋이다
++    const rtl::Reference<svx::diagram::Point> xPoint(
++        mpDiagramPtr->getData()->getPointByModelID(rModelID));
++    return xPoint.is()
++           && xPoint->getPresentation().msPresentationLayoutStyleLabel.endsWith(u"ImgPlace1");
++}
++
+ namespace
+ {
+ // the DomTree written to a string, as it goes into an ODF document
+diff --git a/engine/oox/source/export/drawingml.cxx b/engine/oox/source/export/drawingml.cxx
+index 6c59b1c..8171c13 100644
+--- a/engine/oox/source/export/drawingml.cxx
++++ b/engine/oox/source/export/drawingml.cxx
+@@ -10820,7 +10820,16 @@ void DrawingML::WriteDiagram(const cpo::uno::Reference<css::drawing::XShape>& rX
+     const OUString sRelationCompPrefix(GetRelationCompPrefix());
+     const OUString sDir(GetComponentDir());
+ 
+-    if (SdrObject::useAdvancedDiagramFeatures() || drawingDom.is())
++    // 글머리: 글이나 크기를 바꿔 버려진 drawing만 다시 쓴다. 처음부터 없던 파일을 고치지 않고 저장할 때
++    // 새 부품을 끼워 넣지 않는다
++    uno::Reference<xml::dom::XDocument> oldDataDom;
++    rIDiagramHelper->getOOXDomValue(svx::diagram::DomMapFlag::OOXData) >>= oldDataDom;
++    const bool bWriteNewDrawing(
++        !drawingDom
++        && (bForceAlwaysReCreate || !oldDataDom
++            || rIDiagramHelper->getOOXDomValues().contains(svx::diagram::DomMapFlag::OOXDrawing)));
++
++    if (bWriteNewDrawing || drawingDom.is())
+     {
+         // only add Relation if we write a DrawingDom
+         drawingRelId = mpFB->addRelation(
+@@ -10828,7 +10837,7 @@ void DrawingML::WriteDiagram(const cpo::uno::Reference<css::drawing::XShape>& rX
+             Concat2View(sRelationCompPrefix + drawingFileName));
+     }
+ 
+-    if (!drawingDom && SdrObject::useAdvancedDiagramFeatures())
++    if (bWriteNewDrawing)
+     {
+         // no drawingDom exists, so it was either not originally imported or the
+         // Diagram was changed, so it got deleted. write drawingDom directly as
+diff --git a/engine/sc/qa/unit/subsequent_filters_test3.cxx b/engine/sc/qa/unit/subsequent_filters_test3.cxx
+index e79a367..f74d72b 100644
+--- a/engine/sc/qa/unit/subsequent_filters_test3.cxx
++++ b/engine/sc/qa/unit/subsequent_filters_test3.cxx
+@@ -1555,10 +1555,9 @@ CPPUNIT_TEST_FIXTURE(ScFiltersTest3, testTdf83671_SmartArt_import)
+ CPPUNIT_TEST_FIXTURE(ScFiltersTest3, testTdf83671_SmartArt_import2)
+ {
+     // The example doc contains a diagram (SmartArt). Such should be imported as group object.
+-    // With conversion enabled, the group contains only a graphic. Error was, that the shape
+-    // had size 100x100 Hmm and position 0|0.
++    // Error was, that the shape had size 100x100 Hmm and position 0|0.
+ 
+-    // Make sure SmartArt is loaded with converting to metafile
++    // 글머리: SmartArt를 고칠 수 있게 늘 도형으로 읽으므로, 그림으로 바꾸는 설정이어도 도형이 남는다
+     ScopedConfigValue<officecfg::Office::Common::Filter::Microsoft::Import::SmartArtToShapes> aCfg(
+         false);
+ 
+@@ -1569,12 +1568,12 @@ CPPUNIT_TEST_FIXTURE(ScFiltersTest3, testTdf83671_SmartArt_import2)
+     SdrPage* pPage = pDrawLayer->GetPage(0);
+     SdrObject* pObj = pPage->GetObj(0);
+ 
+-    // Check that it is a group shape with 1 child
++    // Check that it is a group shape with 4 children
+     CPPUNIT_ASSERT(pObj->IsGroupObject());
+     SdrObjList* pChildren = pObj->getChildrenOfSdrObject();
+-    CPPUNIT_ASSERT_EQUAL(size_t(1), pChildren->GetObjCount());
++    CPPUNIT_ASSERT_EQUAL(size_t(4), pChildren->GetObjCount());
+ 
+-    // The child shape should have about 60mm x 42mm size and position 1164|1270.
++    // The background shape should have about 60mm x 42mm size and position 1164|1270.
+     // Without fix its size was 100x100 and position 0|0.
+     tools::Rectangle aBackground = pChildren->GetObj(0)->GetLogicRect();
+     CPPUNIT_ASSERT_DOUBLES_EQUAL(sal_Int32(6000), aBackground.getOpenWidth(), 10);
+diff --git a/engine/sc/sdi/tabvwsh.sdi b/engine/sc/sdi/tabvwsh.sdi
+index 6ee34a0..f440902 100644
+--- a/engine/sc/sdi/tabvwsh.sdi
++++ b/engine/sc/sdi/tabvwsh.sdi
+@@ -58,6 +58,7 @@ interface BaseSelection
+     SID_INSERT_OBJECT           [ ExecMethod = ExecDrawIns; StateMethod = GetDrawInsState; ]
+     SID_INSERT_FLOATINGFRAME    [ ExecMethod = ExecDrawIns; StateMethod = GetDrawInsState; ]
+     SID_INSERT_AVMEDIA          [ ExecMethod = ExecDrawIns; StateMethod = GetDrawInsState; ]
++    SID_INSERT_SMARTART         [ ExecMethod = ExecDrawIns; StateMethod = GetDrawInsState; ]
+     SID_INSERT_SIGNATURELINE    [ ExecMethod = ExecDrawIns; StateMethod = GetDrawInsState; ]
+     SID_EDIT_SIGNATURELINE      [ ExecMethod = ExecDrawIns; StateMethod = GetDrawInsState; ]
+     SID_SIGN_SIGNATURELINE      [ ExecMethod = ExecDrawIns; StateMethod = GetDrawInsState; ]
+diff --git a/engine/sc/source/ui/drawfunc/fusel.cxx b/engine/sc/source/ui/drawfunc/fusel.cxx
+index 8deb84c..5c8590a 100644
+--- a/engine/sc/source/ui/drawfunc/fusel.cxx
++++ b/engine/sc/source/ui/drawfunc/fusel.cxx
+@@ -589,6 +589,9 @@ bool FuSelection::MouseButtonUp(const MouseEvent& rMEvt)
+                         rDiagramHelper->markDirectDiagramSubSelection(*pCandidate);
+                         pView->UnmarkAllObj();
+                         pView->MarkObj(pSingleObj,pPV);
++                        // 글머리: 빈 그림 자리를 누르면 그림을 고른다
++                        if (rMEvt.IsLeft() && rMEvt.GetClicks() < 2)
++                            rDiagramHelper->pickPictureForPlace();
+                         return true;
+                     }
+                 }
+diff --git a/engine/sc/source/ui/view/tabvwshb.cxx b/engine/sc/source/ui/view/tabvwshb.cxx
+index df1ad2f..b880f23 100644
+--- a/engine/sc/source/ui/view/tabvwshb.cxx
++++ b/engine/sc/source/ui/view/tabvwshb.cxx
+@@ -58,6 +58,7 @@
+ #include <fuinsert.hxx>
+ #include <docsh.hxx>
+ #include <drawview.hxx>
++#include <drwlayer.hxx>
+ #include <ChartRangeSelectionListener.hxx>
+ #include <gridwin.hxx>
+ #include <undomanager.hxx>
+@@ -434,6 +435,24 @@ void ScTabViewShell::ExecDrawIns(SfxRequest& rReq)
+             FuInsertOLE(*this, pWin, pView, rModel, rReq);
+             break;
+ 
++        // 글머리: SmartArt 새로 넣기. 그림처럼 고른 칸 자리에 엑셀의 처음 크기로 넣는다
++        case SID_INSERT_SMARTART:
++            {
++                const Size aSize(12700, 7620);
++                const SCTAB nTab = GetViewData().CurrentTabForData();
++                Point aPos(GetInsertPos());
++                if (rDoc.IsNegativePage(nTab))
++                    aPos.AdjustX(-aSize.Width());
++                if (SdrObject* pObj = pView->InsertSmartArt(rReq, tools::Rectangle(aPos, aSize)))
++                {
++                    ScDrawLayer::SetCellAnchoredFromPosition(*pObj, rDoc, nTab, true);
++                    rReq.Done();
++                }
++                else
++                    rReq.Ignore();
++            }
++            break;
++
+         case SID_INSERT_SIGNATURELINE:
+         case SID_EDIT_SIGNATURELINE:
+             {
+@@ -640,6 +659,7 @@ void ScTabViewShell::GetDrawInsState(SfxItemSet &rSet)
+                 break;
+ 
+             case SID_INSERT_AVMEDIA:
++            case SID_INSERT_SMARTART:
+             case SID_FONTWORK_GALLERY_FLOATER:
+                 if ( bTabProt || bShared )
+                     rSet.DisableItem( nWhich );
+diff --git a/engine/sd/sdi/_drvwsh.sdi b/engine/sd/sdi/_drvwsh.sdi
+index 2289c74..f378b9f 100644
+--- a/engine/sd/sdi/_drvwsh.sdi
++++ b/engine/sd/sdi/_drvwsh.sdi
+@@ -3092,6 +3092,11 @@ interface DrawView
+         ExecMethod = ExecCtrl ;
+         StateMethod = GetMenuState ;
+     ]
++    SID_INSERT_SMARTART
++    [
++        ExecMethod = FuTemporary ;
++        StateMethod = GetMenuState ;
++    ]
+     SID_INSERT_QRCODE
+     [
+         ExecMethod = FuTemporary ;
+diff --git a/engine/sd/source/ui/func/fusel.cxx b/engine/sd/source/ui/func/fusel.cxx
+index ce6abf7..d2dd9dd 100644
+--- a/engine/sd/source/ui/func/fusel.cxx
++++ b/engine/sd/source/ui/func/fusel.cxx
+@@ -1120,6 +1120,9 @@ bool FuSelection::MouseButtonUp(const MouseEvent& rMEvt)
+                         rDiagramHelper->markDirectDiagramSubSelection(*pCandidate);
+                         mpView->UnmarkAllObj();
+                         mpView->MarkObj(pSingleObj,pPV);
++                        // 글머리: 빈 그림 자리를 누르면 그림을 고른다
++                        if (rMEvt.IsLeft() && rMEvt.GetClicks() < 2)
++                            rDiagramHelper->pickPictureForPlace();
+                         return true;
+                     }
+                 }
+diff --git a/engine/sd/source/ui/view/drviews2.cxx b/engine/sd/source/ui/view/drviews2.cxx
+index b0ca91b..257b46c 100644
+--- a/engine/sd/source/ui/view/drviews2.cxx
++++ b/engine/sd/source/ui/view/drviews2.cxx
+@@ -6170,6 +6170,21 @@ void DrawViewShell::FuTemporary(SfxRequest& rReq)
+         }
+         break;
+ 
++        // 글머리: SmartArt 새로 넣기. 파워포인트처럼 슬라이드 너비의 2/3, 높이의 79%로 가운데에 넣는다
++        case SID_INSERT_SMARTART:
++        {
++            const Size aPage(GetActualPage()->GetSize());
++            const Size aSize(aPage.Width() * 2 / 3, aPage.Height() * 79 / 100);
++            const Point aPos((aPage.Width() - aSize.Width()) / 2,
++                             (aPage.Height() - aSize.Height()) / 2);
++            if (mpDrawView->InsertSmartArt(rReq, ::tools::Rectangle(aPos, aSize)))
++                rReq.Done();
++            else
++                rReq.Ignore();
++            Cancel();
++        }
++        break;
++
+         case SID_INSERT_QRCODE:
+         case SID_EDIT_QRCODE:
+         {
+diff --git a/engine/svx/sdi/svx.sdi b/engine/svx/sdi/svx.sdi
+index da42550..5d016b0 100644
+--- a/engine/svx/sdi/svx.sdi
++++ b/engine/svx/sdi/svx.sdi
+@@ -11721,6 +11721,21 @@ SfxVoidItem AnchorMenu SID_ANCHOR_MENU
+     GroupId = SfxGroupId::Format;
+ ]
+ 
++SfxVoidItem InsertSmartArt SID_INSERT_SMARTART
++(SfxStringItem Layout FN_PARAM_1, SfxStringItem Data FN_PARAM_2, SfxStringItem Colors FN_PARAM_3, SfxStringItem QuickStyle FN_PARAM_4)
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::Insert;
++]
++
+ SfxVoidItem InsertSignatureLine SID_INSERT_SIGNATURELINE
+ (SfxStringItem SignatureCert FN_PARAM_1, SfxStringItem SignatureKey FN_PARAM_2, SfxBoolItem External FN_PARAM_3)
+ [
+diff --git a/engine/svx/source/diagram/DiagramHelper_svx.cxx b/engine/svx/source/diagram/DiagramHelper_svx.cxx
+index 004abfb..0aeb824 100644
+--- a/engine/svx/source/diagram/DiagramHelper_svx.cxx
++++ b/engine/svx/source/diagram/DiagramHelper_svx.cxx
+@@ -17,6 +17,9 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <algorithm>
++#include <cmath>
++
+ #include <svx/diagram/DiagramHelper_svx.hxx>
+ #include <svx/svdogrp.hxx>
+ #include <svx/svdhdl.hxx>
+@@ -47,6 +50,15 @@
+ #include <com/sun/star/drawing/LineStyle.hpp>
+ #include <com/sun/star/drawing/FillStyle.hpp>
+ #include <osl/diagnose.h>
++#include <sfx2/cokitfilepicker.hxx>
++#include <sfx2/objsh.hxx>
++#include <svx/xbtmpit.hxx>
++#include <svx/xflbmtit.hxx>
++#include <svx/xflbstit.hxx>
++#include <tools/stream.hxx>
++#include <unotools/weakref.hxx>
++#include <vcl/GraphicNativeMetadata.hxx>
++#include <vcl/graphicfilter.hxx>
+ 
+ using namespace ::com::sun::star;
+ using namespace ::cpo;
+@@ -709,6 +721,99 @@ void DiagramHelper_svx::markDirectDiagramSubSelection(SdrObject& rCandidate)
+     setSelectedModelID(EMPTY_OUSTRING);
+ }
+ 
++namespace
++{
++// 글머리: 채우기로 넣은 그림은 도형에 맞춰 늘어나므로, 찌그러지지 않게 가운데를 도형의 비율로 남긴다.
++// shortcut: 벡터 그림도 픽셀로 바뀐다, 채우기에 자르기 값을 저장하게 되면 원본을 그대로 둘 것
++Graphic cutToRatio(const Graphic& rGraphic, double fRatio)
++{
++    Bitmap aBitmap(rGraphic.GetBitmap());
++    GraphicNativeMetadata aMetadata;
++    const bool bTurned(aMetadata.read(rGraphic) && aMetadata.getRotation() != 0_deg10);
++    if (bTurned)
++        aBitmap.Rotate(aMetadata.getRotation(), COL_BLACK);
++
++    const Size aFull(aBitmap.GetSizePixel());
++    if (aFull.IsEmpty() || fRatio <= 0.0)
++        return rGraphic;
++    const Size aPart(
++        std::clamp<tools::Long>(std::lround(aFull.Height() * fRatio), 1, aFull.Width()),
++        std::clamp<tools::Long>(std::lround(aFull.Width() / fRatio), 1, aFull.Height()));
++    if (!bTurned && aPart == aFull)
++        return rGraphic;
++    aBitmap.Crop(tools::Rectangle(Point((aFull.Width() - aPart.Width()) / 2,
++                                        (aFull.Height() - aPart.Height()) / 2),
++                                  aPart));
++
++    // 다시 압축하는 김에, 작은 자리에 큰 사진이 통째로 들어가 파일이 커지는 것을 막는다
++    const double fScale(1600.0 / std::max(aPart.Width(), aPart.Height()));
++    if (fScale < 1.0)
++        aBitmap.Scale(fScale, fScale, BmpScaleFlag::BestQuality);
++
++    if (rGraphic.IsGfxLink() && rGraphic.GetGfxLink().GetType() == GfxLinkType::NativeJpg)
++    {
++        GraphicFilter& rFilter(GraphicFilter::GetGraphicFilter());
++        SvMemoryStream aStream;
++        Graphic aPhoto;
++        if (rFilter.ExportGraphic(Graphic(aBitmap), u"none", aStream,
++                                  rFilter.GetExportFormatNumberForShortName(u"JPG"))
++            == ERRCODE_NONE)
++        {
++            aStream.Seek(STREAM_SEEK_TO_BEGIN);
++            if (rFilter.ImportGraphic(aPhoto, u"none", aStream) == ERRCODE_NONE)
++                return aPhoto;
++        }
++    }
++    return Graphic(aBitmap);
++}
++}
++
++void DiagramHelper_svx::pickPictureForPlace()
++{
++    SdrObject* pPlace(getDiagramSubSelection());
++    const SfxObjectShell* pShell(SfxObjectShell::Current());
++    if (nullptr == pPlace || nullptr == pShell || pShell->IsReadOnly()
++        || !isPicturePlace(pPlace->getDiagramDataModelID())
++        || pPlace->GetMergedItem(XATTR_FILLSTYLE).GetValue() == drawing::FillStyle_BITMAP
++        || !sfx2::COKitFilePicker::isAvailable())
++        return;
++
++    // 고르는 동안 문서가 닫히거나 도형이 지워질 수 있다
++    unotools::WeakReference<SdrObject> xWeakPlace(pPlace);
++    sfx2::COKitFilePicker::pick(
++        SvxResId(STR_ObjNameSingulGRAF), sfx2::COKitFilePicker::graphicImportFilters(),
++        [xWeakPlace](const std::optional<OUString>& roUrl) {
++            Graphic aGraphic;
++            if (!roUrl
++                || GraphicFilter::LoadGraphic(*roUrl, OUString(), aGraphic) != ERRCODE_NONE)
++                return;
++            const rtl::Reference<SdrObject> pTarget(xWeakPlace.get());
++            if (!pTarget.is() || !pTarget->IsInserted())
++                return;
++
++            const Size aSize(pTarget->GetLogicRect().GetSize());
++            if (aSize.IsEmpty())
++                return;
++            SdrModel& rModel(pTarget->getSdrModelFromSdrObject());
++            SfxItemSetFixed<XATTR_FILL_FIRST, XATTR_FILL_LAST> aSet(rModel.GetItemPool());
++            aSet.Put(XFillBitmapItem(GraphicObject(
++                cutToRatio(aGraphic, double(aSize.Width()) / aSize.Height()))));
++            aSet.Put(XFillStyleItem(drawing::FillStyle_BITMAP));
++            aSet.Put(XFillBmpTileItem(false));
++            aSet.Put(XFillBmpStretchItem(true));
++
++            const bool bUndo(rModel.IsUndoEnabled());
++            if (bUndo)
++            {
++                rModel.BegUndo(SvxResId(STR_ObjNameSingulGRAF));
++                rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoAttrObject(*pTarget));
++            }
++            pTarget->SetMergedItemSetAndBroadcast(aSet);
++            if (bUndo)
++                rModel.EndUndo();
++        });
++}
++
+ DiagramHelperFactory_svx::DiagramHelperFactory_svx()
+ {
+ }
+diff --git a/engine/svx/source/diagram/datamodel_svx.cxx b/engine/svx/source/diagram/datamodel_svx.cxx
+index 0a36719..0f29ccb 100644
+--- a/engine/svx/source/diagram/datamodel_svx.cxx
++++ b/engine/svx/source/diagram/datamodel_svx.cxx
+@@ -23,6 +23,7 @@
+ #include <unordered_set>
+ #include <algorithm>
+ #include <fstream>
++#include <map>
+ 
+ #include <svx/diagram/datamodel_svx.hxx>
+ #include <svx/svdobj.hxx>
+@@ -30,6 +31,7 @@
+ #include <svx/svditer.hxx>
+ #include <svx/svdogrp.hxx>
+ #include <comphelper/xmltools.hxx>
++#include <rtl/character.hxx>
+ #include <sal/log.hxx>
+ #include <utility>
+ #include <sax/fastattribs.hxx>
+@@ -823,6 +825,7 @@ DomMapFlags DiagramData_svx::removeDiagramNode(std::u16string_view rNodeId, bool
+ 
+     // The parent of the removed node and the place it held among its siblings.
+     OUString aParentId;
++    OUString aSibTransId;
+     sal_Int32 nSourceOrder(0);
+     std::vector<OUString> aPending{ aDataNodeId };
+ 
+@@ -852,6 +855,7 @@ DomMapFlags DiagramData_svx::removeDiagramNode(std::u16string_view rNodeId, bool
+                 if (aCurrentId == aDataNodeId)
+                 {
+                     aParentId = rCxn->msSourceId;
++                    aSibTransId = rCxn->msSibTransId;
+                     nSourceOrder = rCxn->mnSourceOrder;
+                 }
+             }
+@@ -880,7 +884,16 @@ DomMapFlags DiagramData_svx::removeDiagramNode(std::u16string_view rNodeId, bool
+ 
+     // The removed node was the last child of its parent, so the separator that used to sit
+     // between it and the node before it now trails the diagram with nothing behind it
+-    if (!aParentId.isEmpty())
++    // 글머리: 마지막 노드도 그런 도형을 가졌으면 구분선이 아니라 노드마다 있는 칸(이름 및 직위
++    // 조직도형의 직위)이므로, 앞 노드의 것을 지우지 않는다
++    const bool bOneForEveryNode(
++        !aSibTransId.isEmpty()
++        && std::any_of(maPoints.begin(), maPoints.end(),
++                       [&aSibTransId](const rtl::Reference<Point>& rPoint) {
++                           return rPoint->getPresentation().msPresentationAssociationId
++                                  == aSibTransId;
++                       }));
++    if (!aParentId.isEmpty() && !bOneForEveryNode)
+     {
+         const Connection* pPreviousSibling(nullptr);
+         bool bWasLastChild(true);
+@@ -2177,8 +2190,68 @@ OString normalizeDotName( const OUString& rStr )
+ }
+ #endif
+ 
++namespace
++{
++// 글머리: 우리 배치 가운데 자리를 하나하나 정한 것은 도형 이름 끝에 노드의 차례를 적는다
++// (box1, box2, …, 하위 노드는 item2_1처럼 상위 노드의 차례도).
++// 항목을 더하거나 지우면 차례가 바뀌므로 이름을 다시 매긴다. 그러지 않으면 새 항목이 놓일 자리를 못 찾는다
++void renumberPresentationNames(const Points& rPoints, const Connections& rConnections)
++{
++    const auto aRoot(std::find_if(rPoints.begin(), rPoints.end(), [](const rtl::Reference<Point>& rPoint) {
++        return TypeConstant::XML_doc == rPoint->mnXMLType;
++    }));
++    if (rPoints.end() == aRoot
++        || !(*aRoot)->getRoot().msLayoutTypeId.startsWith("urn:geulmeori:layout:"))
++        return;
++
++    std::map<OUString, std::vector<std::pair<sal_Int32, OUString>>> aChildren;
++    for (const rtl::Reference<Connection>& rConnection : rConnections)
++        if (TypeConstant::XML_parOf == rConnection->mnXMLType)
++            aChildren[rConnection->msSourceId].emplace_back(rConnection->mnSourceOrder,
++                                                            rConnection->msDestId);
++    std::unordered_map<OUString, size_t> aPlaces;
++    std::unordered_map<OUString, OUString> aParents;
++    for (auto& rEntry : aChildren)
++    {
++        std::sort(rEntry.second.begin(), rEntry.second.end());
++        for (size_t a(0); a < rEntry.second.size(); a++)
++        {
++            aPlaces[rEntry.second[a].second] = a + 1;
++            aParents[rEntry.second[a].second] = rEntry.first;
++        }
++    }
++
++    for (const rtl::Reference<Point>& rPoint : rPoints)
++    {
++        if (TypeConstant::XML_pres != rPoint->mnXMLType)
++            continue;
++        const OUString aNode(rPoint->getPresentation().msPresentationAssociationId);
++        const auto aPlace(aPlaces.find(aNode));
++        const OUString aName(rPoint->getPresentation().msPresentationLayoutName);
++        sal_Int32 nEnd(aName.getLength());
++        while (nEnd > 0 && rtl::isAsciiDigit(aName[nEnd - 1]))
++            nEnd--;
++        if (aPlaces.end() == aPlace || aName.getLength() == nEnd)
++            continue;
++        OUString aStart(aName.copy(0, nEnd));
++        const auto aOwner(aPlaces.find(aParents[aNode]));
++        if (aStart.endsWith("_") && aPlaces.end() != aOwner)
++        {
++            nEnd--;
++            while (nEnd > 0 && rtl::isAsciiDigit(aName[nEnd - 1]))
++                nEnd--;
++            aStart = aName.copy(0, nEnd) + OUString::number(aOwner->second) + "_";
++        }
++        rPoint->ensurePresentation().msPresentationLayoutName
++            = aStart + OUString::number(aPlace->second);
++    }
++}
++}
++
+ void DiagramData_svx::buildDiagramDataModel(bool /*bClearOoxShapes*/)
+ {
++    renumberPresentationNames(getPoints(), getConnections());
++
+     // build name-object maps
+     maPointsPresNameMap.clear();
+     maConnectionNameMap.clear();
+diff --git a/engine/svx/source/svdraw/svdobj.cxx b/engine/svx/source/svdraw/svdobj.cxx
+index fa2cf12..0cc8e2e 100644
+--- a/engine/svx/source/svdraw/svdobj.cxx
++++ b/engine/svx/source/svdraw/svdobj.cxx
+@@ -268,7 +268,8 @@ bool SdrObject::useAdvancedDiagramFeatures()
+     // but for now env var will do...
+     // The variable is read on each call, so a change of it during the
+     // process takes effect at once.
+-    return nullptr != std::getenv("ACTIVATE_ADVANCED_DIAGRAM_FEATURES");
++    // 글머리: 꺼져 있으면 고친 SmartArt가 저장 때 그냥 도형 묶음이 되므로 늘 켜 둔다
++    return true;
+ }
+ 
+ const std::shared_ptr< svx::diagram::DiagramHelper_svx >& SdrObject::getDiagramHelper() const
+diff --git a/engine/svx/source/svdraw/svdogrp.cxx b/engine/svx/source/svdraw/svdogrp.cxx
+index 8b4879e..9156da4 100644
+--- a/engine/svx/source/svdraw/svdogrp.cxx
++++ b/engine/svx/source/svdraw/svdogrp.cxx
+@@ -34,6 +34,15 @@
+ #include <libxml/xmlwriter.h>
+ #include <vcl/canvastools.hxx>
+ #include <svx/diagram/DiagramHelper_svx.hxx>
++#include <svx/svdorect.hxx>
++#include <svx/svdundo.hxx>
++#include <svx/xfillit0.hxx>
++#include <svx/xlineit0.hxx>
++#include <com/sun/star/beans/XPropertySet.hpp>
++#include <comphelper/diagnose_ex.hxx>
++#include <sfx2/request.hxx>
++#include <sfx2/sfxsids.hrc>
++#include <svl/stritem.hxx>
+ 
+ bool SdrObjGroup::isDiagram() const
+ {
+@@ -109,6 +118,47 @@ void SdrObjGroup::SetDiagramData(std::u16string_view rLayout, std::u16string_vie
+     mp_DiagramHelper->getRootShape() = getUnoShape();
+ }
+ 
++rtl::Reference<SdrObjGroup> SdrObjGroup::CreateDiagramFrame(SdrModel& rSdrModel, const tools::Rectangle& rFrame)
++{
++    // 이름표(모델 ID)가 빈 도형은 배치 코드가 SmartArt의 배경으로 본다
++    rtl::Reference<SdrObject> pBackground(new SdrRectObj(rSdrModel, rFrame));
++    pBackground->SetMergedItem(XFillStyleItem(css::drawing::FillStyle_NONE));
++    pBackground->SetMergedItem(XLineStyleItem(css::drawing::LineStyle_NONE));
++
++    rtl::Reference<SdrObjGroup> pGroup(new SdrObjGroup(rSdrModel));
++    pGroup->InsertObject(pBackground.get());
++    return pGroup;
++}
++
++bool SdrObjGroup::FillDiagramFrame(const SfxRequest& rReq)
++{
++    const SfxStringItem* pLayout(rReq.GetArg<SfxStringItem>(FN_PARAM_1));
++    const SfxStringItem* pData(rReq.GetArg<SfxStringItem>(FN_PARAM_2));
++    const SfxStringItem* pColors(rReq.GetArg<SfxStringItem>(FN_PARAM_3));
++    const SfxStringItem* pQuickStyle(rReq.GetArg<SfxStringItem>(FN_PARAM_4));
++    if (!pLayout || !pData || !pColors || !pQuickStyle)
++        return false;
++
++    // 넣기 전체가 실행 취소 한 번이므로, 도형을 하나씩 만드는 일은 적지 않는다
++    SdrModel& rModel(getSdrModelFromSdrObject());
++    const bool bUndo(rModel.IsUndoEnabled());
++    rModel.EnableUndo(false);
++    try
++    {
++        SetDiagramData(pLayout->GetValue(), pData->GetValue(), pColors->GetValue(),
++                       pQuickStyle->GetValue());
++        if (mp_DiagramHelper)
++            mp_DiagramHelper->reLayout();
++    }
++    catch (const cpo::uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("svx.diagram", "SmartArt 내용을 읽지 못함");
++        resetDiagramHelper();
++    }
++    rModel.EnableUndo(bUndo);
++    return isDiagram() && GetObjCount() > 1;
++}
++
+ // BaseProperties section
+ std::unique_ptr<sdr::properties::BaseProperties> SdrObjGroup::CreateObjectSpecificProperties()
+ {
+@@ -301,6 +351,11 @@ const tools::Rectangle& SdrObjGroup::GetCurrentBoundRect() const
+ 
+ const tools::Rectangle& SdrObjGroup::GetSnapRect() const
+ {
++    // 글머리: SmartArt의 자리는 배경 도형이 가진 틀이다. 밖으로 나간 도형까지 재면 저장할 때마다 크기가
++    // 달라지고, Word는 그 크기를 틀에 맞춰 눌러 모양이 바뀐다
++    if (isDiagram() && 0 != GetObjCount() && GetObj(0)->isDiagramBackgroundShape())
++        return GetObj(0)->GetSnapRect();
++
+     // <aOutRect> has to contain the bounding rectangle
+     if(0 != GetObjCount())
+     {
+@@ -624,11 +679,50 @@ void SdrObjGroup::Move(const Size& rSiz)
+ }
+ 
+ 
++namespace
++{
++// 글머리: 파일에서 온 drawing 부품은 전 크기로 그린 것이라, 크기를 바꾸면 저장할 때 다시 쓰게 비워 둔다.
++// 키는 남겨 처음부터 없던 파일과 구별한다. data는 그대로 맞으므로 건드리지 않는다.
++void dropDrawingOfOldSize(SdrObjGroup& rGroup)
++{
++    using svx::diagram::DomMapFlag;
++    const std::shared_ptr<svx::diagram::DiagramHelper_svx>& pHelper(rGroup.getDiagramHelper());
++    const auto aBefore(pHelper->getOOXDomValues());
++    const auto aDrawing(aBefore.find(DomMapFlag::OOXDrawing));
++    if (aDrawing == aBefore.end() || !aDrawing->second.hasValue())
++        return;
++
++    auto aAfter(aBefore);
++    aAfter[DomMapFlag::OOXDrawing].clear();
++    aAfter.erase(DomMapFlag::OOXDrawingImageRels);
++    aAfter.erase(DomMapFlag::OOXDrawingHlinkRels);
++    pHelper->setOOXDomValues(aAfter);
++
++    SdrModel& rModel(rGroup.getSdrModelFromSdrObject());
++    if (0 == rModel.GetUndoBracketLevel())
++        return;
++    cpo::uno::Sequence<css::beans::PropertyValue> aGrabBag;
++    cpo::uno::Reference<css::beans::XPropertySet> xProperties(rGroup.getUnoShape(),
++                                                              cpo::uno::UNO_QUERY);
++    if (xProperties.is()
++        && xProperties->getPropertySetInfo()->hasPropertyByName(u"InteropGrabBag"_ustr))
++        xProperties->getPropertyValue(u"InteropGrabBag"_ustr) >>= aGrabBag;
++    rModel.AddUndo(std::make_unique<SdrUndoDiagramDomValues>(rGroup, aBefore, aGrabBag, aAfter,
++                                                             aGrabBag));
++}
++}
++
+ void SdrObjGroup::Resize(const Point& rRef, double xFact, double yFact)
+ {
+     if (xFact == 1.0 && yFact == 1.0)
+         return;
+ 
++    // 단위를 바꾸며 생기는 1% 아래의 차이는 크기를 바꾼 것으로 보지 않는다
++    if (isDiagram() && (std::abs(xFact - 1.0) > 0.01 || std::abs(yFact - 1.0) > 0.01)
++        && getSdrModelFromSdrObject().IsUndoEnabled()
++        && !getSdrModelFromSdrObject().isInImportExport())
++        dropDrawingOfOldSize(*this);
++
+     bool bXMirr = (xFact<0);
+     bool bYMirr = (yFact<0);
+     if (bXMirr || bYMirr) {
+diff --git a/engine/svx/source/svdraw/svdview.cxx b/engine/svx/source/svdraw/svdview.cxx
+index 804470d..a1d8098 100644
+--- a/engine/svx/source/svdraw/svdview.cxx
++++ b/engine/svx/source/svdraw/svdview.cxx
+@@ -25,6 +25,7 @@
+ #include <svx/dialmgr.hxx>
+ #include <svx/svdpage.hxx>
+ #include <svx/svdpagv.hxx>
++#include <svx/svdundo.hxx>
+ #include <svx/svdmrkv.hxx>
+ #include <svx/svdedxv.hxx>
+ #include <svx/svdobj.hxx>
+@@ -37,6 +38,7 @@
+ #include <svx/svdoutl.hxx>
+ #include <svx/svdview.hxx>
+ #include <svx/svdoedge.hxx>
++#include <svx/svdogrp.hxx>
+ #include <editeng/flditem.hxx>
+ #include <svx/svddrgmt.hxx>
+ #include <svx/svdotable.hxx>
+@@ -65,6 +67,39 @@
+ #include <rtl/strbuf.hxx>
+ 
+ 
++SdrObject* SdrView::InsertSmartArt(const SfxRequest& rReq, const tools::Rectangle& rFrame)
++{
++    SdrPageView* pPageView(GetSdrPageView());
++    if (!pPageView)
++        return nullptr;
++
++    if (IsTextEdit())
++        SdrEndTextEdit();
++
++    rtl::Reference<SdrObjGroup> pGroup(SdrObjGroup::CreateDiagramFrame(GetModel(), rFrame));
++    // 다 채운 뒤에만 실행 취소에 적는다. 내용이 잘못되면 틀도 기록도 남지 않는다
++    const bool bUndo(IsUndoEnabled());
++    GetModel().EnableUndo(false);
++    const bool bInserted(InsertObjectAtView(
++        pGroup.get(), *pPageView, SdrInsertFlags::SETDEFLAYER | SdrInsertFlags::DONTMARK));
++    const bool bDone(bInserted && pGroup->FillDiagramFrame(rReq));
++    if (bInserted && !bDone)
++        pPageView->GetObjList()->RemoveObject(pGroup->GetOrdNum());
++    GetModel().EnableUndo(bUndo);
++    if (!bDone)
++        return nullptr;
++
++    if (bUndo)
++    {
++        BegUndo(u"SmartArt"_ustr);
++        AddUndo(SdrUndoFactory::CreateUndoNewObject(*pGroup));
++        EndUndo();
++    }
++    UnmarkAllObj();
++    MarkObj(pGroup.get(), pPageView);
++    return pGroup.get();
++}
++
+ SdrViewEvent::SdrViewEvent()
+     : mpHdl(nullptr),
+       mpObj(nullptr),
+diff --git a/engine/sw/qa/extras/ooxmlexport/ooxmlexport3.cxx b/engine/sw/qa/extras/ooxmlexport/ooxmlexport3.cxx
+index 604f3cc..e505185 100644
+--- a/engine/sw/qa/extras/ooxmlexport/ooxmlexport3.cxx
++++ b/engine/sw/qa/extras/ooxmlexport/ooxmlexport3.cxx
+@@ -1001,6 +1001,17 @@ CPPUNIT_TEST_FIXTURE(Test, testFdo71302)
+ }
+ 
+ 
++// 글머리: 도형이 틀 밖으로 나가는 SmartArt도 고치지 않고 저장하면 틀 크기가 그대로여야 한다
++CPPUNIT_TEST_FIXTURE(Test, testSmartArtUntouchedKeepsItsFrame)
++{
++    createSwDoc("tdf135906.docx");
++    save(TestFilter::DOCX);
++    xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
++    const OString aExtent("(//w:drawing[.//dgm:relIds]/wp:inline/wp:extent)[1]");
++    CPPUNIT_ASSERT_DOUBLES_EQUAL(5486400.0, getXPath(pXmlDoc, aExtent, "cx").toDouble(), 1270.0);
++    CPPUNIT_ASSERT_DOUBLES_EQUAL(3200400.0, getXPath(pXmlDoc, aExtent, "cy").toDouble(), 1270.0);
++}
++
+ DECLARE_OOXMLEXPORT_TEST(testSmartart, "smartart.docx")
+ {
+     uno::Reference<text::XTextDocument> xTextDocument(mxComponent, uno::UNO_QUERY);
+@@ -1025,7 +1036,8 @@ DECLARE_OOXMLEXPORT_TEST(testSmartart, "smartart.docx")
+     CPPUNIT_ASSERT_EQUAL(1, getShapes()); // One groupshape in the doc
+ 
+     uno::Reference<container::XIndexAccess> xGroup(getShape(1), uno::UNO_QUERY);
+-    CPPUNIT_ASSERT_EQUAL(sal_Int32(1), xGroup->getCount()); // 1 rendered bitmap from the original shapes
++    // 글머리: 그림으로 바꾸지 않고 도형으로 읽는다 (배경, 사각형 셋, 화살표)
++    CPPUNIT_ASSERT_EQUAL(sal_Int32(5), xGroup->getCount());
+ 
+     SdrObject* pObj = SdrObject::getSdrObjectFromXShape(xGroup);
+     CPPUNIT_ASSERT(nullptr != pObj);
+diff --git a/engine/sw/qa/extras/ooxmlexport/ooxmlexport5.cxx b/engine/sw/qa/extras/ooxmlexport/ooxmlexport5.cxx
+index 7d81981..4128a52 100644
+--- a/engine/sw/qa/extras/ooxmlexport/ooxmlexport5.cxx
++++ b/engine/sw/qa/extras/ooxmlexport/ooxmlexport5.cxx
+@@ -9,6 +9,7 @@
+ 
+ #include <swmodeltestbase.hxx>
+ 
++#include <com/sun/star/packages/zip/ZipFileAccess.hpp>
+ #include <com/sun/star/text/XFootnote.hpp>
+ #include <com/sun/star/text/XTextField.hpp>
+ #include <com/sun/star/rdf/URI.hpp>
+@@ -735,6 +736,12 @@ CPPUNIT_TEST_FIXTURE(Test, testfdo79822)
+      * The Docx contain smartart and the file was created in ms word 2007
+      */
+     parseExport(u"word/document.xml"_ustr);
++
++    // 글머리: 원래 없던 drawing 부품을 끼워 넣지 않는다
++    uno::Reference<packages::zip::XZipFileAccess> xNameAccess = packages::zip::ZipFileAccess::createWithURL(
++        comphelper::getComponentContext(m_xSFactory), maTempFile.GetURL());
++    CPPUNIT_ASSERT(xNameAccess->hasByName(u"word/diagrams/data1.xml"_ustr));
++    CPPUNIT_ASSERT(!xNameAccess->hasByName(u"word/diagrams/drawing1.xml"_ustr));
+ }
+ 
+ CPPUNIT_TEST_FIXTURE(Test, testFDO79915)
+diff --git a/engine/sw/sdi/viewsh.sdi b/engine/sw/sdi/viewsh.sdi
+index 74d83c1..db7ee8e 100644
+--- a/engine/sw/sdi/viewsh.sdi
++++ b/engine/sw/sdi/viewsh.sdi
+@@ -35,6 +35,12 @@ interface TextEditView : BaseTextEditView
+         StateMethod = GetState ;
+         DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
+     ]
++    SID_INSERT_SMARTART // status()
++    [
++        ExecMethod = ExecDlgExt ;
++        StateMethod = GetState ;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
+     SID_INSERT_SIGNATURELINE // status()
+     [
+         ExecMethod = ExecDlgExt ;
+diff --git a/engine/sw/source/uibase/docvw/edtwin.cxx b/engine/sw/source/uibase/docvw/edtwin.cxx
+index dc6408e..5e4c55a 100644
+--- a/engine/sw/source/uibase/docvw/edtwin.cxx
++++ b/engine/sw/source/uibase/docvw/edtwin.cxx
+@@ -4851,6 +4851,23 @@ void SwEditWin::MouseButtonUp(const MouseEvent& rMEvt)
+             }
+         }
+ 
++        // 글머리: SmartArt의 빈 그림 자리를 누르면 그림을 고른다
++        const SdrMarkList& rMarked(pSdrView->GetMarkedObjectList());
++        if (m_bMBPressed && rMEvt.IsLeft() && rMEvt.GetClicks() < 2 && 1 == rMarked.GetMarkCount()
++            && !IsMinMove(m_aStartPos, rMEvt.GetPosPixel()))
++        {
++            const auto pDiagramHelper(rMarked.GetMark(0)->GetMarkedSdrObj()->getDiagramHelper());
++            SdrPageView* pPV;
++            SdrObject* pPlace = pDiagramHelper
++                                    ? pSdrView->PickObj(aDocPos, pSdrView->getHitTolLog(), pPV,
++                                                        SdrSearchOptions::DEEP)
++                                    : nullptr;
++            if (pPlace && pDiagramHelper->isPicturePlace(pPlace->getDiagramDataModelID()))
++            {
++                pDiagramHelper->markDirectDiagramSubSelection(*pPlace);
++                pDiagramHelper->pickPictureForPlace();
++            }
++        }
+ 
+     }
+     // only process MouseButtonUp when the Down went to that windows as well.
+diff --git a/engine/sw/source/uibase/uiview/viewdlg2.cxx b/engine/sw/source/uibase/uiview/viewdlg2.cxx
+index c539d12..b56a7fc 100644
+--- a/engine/sw/source/uibase/uiview/viewdlg2.cxx
++++ b/engine/sw/source/uibase/uiview/viewdlg2.cxx
+@@ -20,6 +20,14 @@
+ #include <sfx2/request.hxx>
+ #include <sfx2/objface.hxx>
+ #include <svx/svdograf.hxx>
++#include <svx/svdogrp.hxx>
++#include <hintids.hxx>
++#include <fmtanchr.hxx>
++#include <doc.hxx>
++#include <IDocumentContentOperations.hxx>
++#include <IDocumentDrawModelAccess.hxx>
++#include <IDocumentLayoutAccess.hxx>
++#include <IDocumentUndoRedo.hxx>
+ #include <svx/svdview.hxx>
+ #include <osl/diagnose.h>
+ #include <fchrfmt.hxx>
+@@ -63,6 +71,53 @@ void SwView::ExecDlgExt(SfxRequest& rReq)
+             });
+             break;
+         }
++        // 글머리: SmartArt 새로 넣기. 워드처럼 커서 자리에 글자처럼, 본문 너비 안에 들어가게 넣는다
++        case SID_INSERT_SMARTART:
++        {
++            SwWrtShell& rSh = *m_pWrtShell;
++            if (!rSh.HasDrawView())
++                rSh.MakeDrawView();
++            SdrView* pDrawView = rSh.GetDrawView();
++
++            const tools::Long nTextWidth = rSh.GetAnyCurRect(CurRectType::PagePrt).Width();
++            const tools::Long nWidth = nTextWidth > 0 ? std::min<tools::Long>(8640, nTextWidth) : 8640;
++            rtl::Reference<SdrObjGroup> pGroup(SdrObjGroup::CreateDiagramFrame(
++                pDrawView->GetModel(), tools::Rectangle(Point(0, 0), Size(nWidth, nWidth * 7 / 12))));
++            IDocumentDrawModelAccess& rLayers = rSh.GetDoc()->getIDocumentDrawModelAccess();
++            pGroup->NbcSetLayer(rLayers.GetHeavenId());
++
++            SfxItemSet aSet(rSh.GetAttrPool(), aFrameFormatSetRange);
++            aSet.Put(SwFormatAnchor(RndStdIds::FLY_AS_CHAR));
++
++            rSh.StartAllAction();
++            rSh.StartUndo();
++            SwFrameFormat* pFormat = rSh.GetDoc()->getIDocumentContentOperations().InsertDrawObj(
++                *rSh.GetCursor(), *pGroup, aSet);
++            const bool bDone = pFormat && pGroup->FillDiagramFrame(rReq);
++            rSh.EndUndo();
++            // 읽지 못한 내용이면 빈 틀을 남기지 않는다. 넣은 일이 실행 취소에 적혔을 때만 되돌리고,
++            // 깨진 틀을 다시 실행하지 못하게 그 기록도 지운다
++            const bool bRecorded = rSh.DoesUndo();
++            if (pFormat && !bDone && !bRecorded)
++                rSh.GetDoc()->getIDocumentLayoutAccess().DelLayoutFormat(pFormat);
++            rSh.EndAllAction();
++            if (bDone)
++            {
++                rSh.EnterStdMode();
++                pDrawView->MarkObj(pGroup.get(), pDrawView->GetSdrPageView());
++                rReq.Done();
++            }
++            else
++            {
++                if (pFormat && bRecorded)
++                {
++                    rSh.Undo();
++                    rSh.GetIDocumentUndoRedo().ClearRedo();
++                }
++                rReq.Ignore();
++            }
++            break;
++        }
+         case SID_INSERT_SIGNATURELINE:
+         case SID_EDIT_SIGNATURELINE:
+         {
+diff --git a/engine/sw/source/uibase/uiview/viewstat.cxx b/engine/sw/source/uibase/uiview/viewstat.cxx
+index 4e587ce..9f8973f 100644
+--- a/engine/sw/source/uibase/uiview/viewstat.cxx
++++ b/engine/sw/source/uibase/uiview/viewstat.cxx
+@@ -149,6 +149,7 @@ void SwView::GetState(SfxItemSet &rSet)
+                     rSet.DisableItem(nWhich);
+                 }
+                 break;
++            case SID_INSERT_SMARTART:
+             case SID_INSERT_SIGNATURELINE:
+                 if( !( m_nSelectionType & SelectionType::Text ||
+                     m_nSelectionType & SelectionType::NumberList ) )

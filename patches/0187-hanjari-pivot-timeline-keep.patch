@@ -1,0 +1,1902 @@
+diff --git a/engine/oox/source/core/xmlfilterbase.cxx b/engine/oox/source/core/xmlfilterbase.cxx
+index 2b1d30b..0f42923 100644
+--- a/engine/oox/source/core/xmlfilterbase.cxx
++++ b/engine/oox/source/core/xmlfilterbase.cxx
+@@ -176,6 +176,7 @@ const Sequence< beans::Pair< OUString, sal_Int32 > >& NamespaceIds()
+             {u"http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel"_ustr, NMSP_xlrvr},
+             {u"http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag"_ustr, NMSP_xfpb},
+             {u"http://schemas.microsoft.com/office/drawing/2010/slicer"_ustr, NMSP_sle},
++            {u"http://schemas.microsoft.com/office/drawing/2012/timeslicer"_ustr, NMSP_tsle},
+         };
+     return SINGLETON;
+ };
+diff --git a/engine/oox/source/token/namespaces-strict.txt b/engine/oox/source/token/namespaces-strict.txt
+index 75931ef..225093f 100644
+--- a/engine/oox/source/token/namespaces-strict.txt
++++ b/engine/oox/source/token/namespaces-strict.txt
+@@ -122,6 +122,7 @@ xlrd2                   http://schemas.microsoft.com/office/spreadsheetml/2017/r
+ xlrvr                   http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel
+ xfpb                    http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag
+ sle                     http://schemas.microsoft.com/office/drawing/2010/slicer
++tsle                    http://schemas.microsoft.com/office/drawing/2012/timeslicer
+ 
+ # xls14Lst for features introduced by excel 2010
+ xls14Lst               http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
+diff --git a/engine/oox/source/token/namespaces.hxx.tail b/engine/oox/source/token/namespaces.hxx.tail
+index d5b5889..226b177 100644
+--- a/engine/oox/source/token/namespaces.hxx.tail
++++ b/engine/oox/source/token/namespaces.hxx.tail
+@@ -78,6 +78,7 @@ inline sal_Int32 getNamespace( sal_Int32 nToken ) { return nToken & NMSP_MASK; }
+ #define XLRVR_TOKEN(token)      OOX_TOKEN(xlrvr, token)
+ #define XFPB_TOKEN(token)       OOX_TOKEN(xfpb, token)
+ #define SLE_TOKEN(token)        OOX_TOKEN(sle, token)
++#define TSLE_TOKEN(token)       OOX_TOKEN(tsle, token)
+ 
+ 
+ } // namespace oox
+diff --git a/engine/oox/source/token/namespaces.txt b/engine/oox/source/token/namespaces.txt
+index 53f629e..7c16469 100644
+--- a/engine/oox/source/token/namespaces.txt
++++ b/engine/oox/source/token/namespaces.txt
+@@ -102,6 +102,7 @@ xr10                    http://schemas.microsoft.com/office/spreadsheetml/2016/r
+ xr16                    http://schemas.microsoft.com/office/spreadsheetml/2017/revision16
+ cs                      http://schemas.microsoft.com/office/drawing/2012/chartStyle
+ sle                     http://schemas.microsoft.com/office/drawing/2010/slicer
++tsle                    http://schemas.microsoft.com/office/drawing/2012/timeslicer
+ 
+ # MSO 2014 extensions ---------------------------------------------------------
+ 
+diff --git a/engine/oox/source/token/tokens.txt b/engine/oox/source/token/tokens.txt
+index e4c2233..c3a434e 100644
+--- a/engine/oox/source/token/tokens.txt
++++ b/engine/oox/source/token/tokens.txt
+@@ -988,6 +988,7 @@ bottomLeft
+ bottomMargin
+ bottomRight
+ boundingCube
++bounds
+ box
+ boxPr
+ boxWhisker
+@@ -2338,6 +2339,7 @@ filterColumn
+ filterId
+ filterMode
+ filterPrivacy
++filterType
+ filterUnique
+ filterVal
+ filters
+@@ -3131,6 +3133,7 @@ lastModifiedBy
+ lastMonth
+ lastPrinted
+ lastQuarter
++lastRefreshVersion
+ lastRenderedPageBreak
+ lastRow
+ lastRowFirstColumn
+@@ -3580,6 +3583,7 @@ minValue
+ minVer
+ minX
+ minY
++minimalRefreshVersion
+ minimized
+ minimumVersion
+ minor
+@@ -4206,6 +4210,7 @@ pivotCacheRecords
+ pivotCaches
+ pivotField
+ pivotFields
++pivotFilter
+ pivotFmt
+ pivotFmts
+ pivotHierarchies
+@@ -4710,6 +4715,7 @@ screen4x3
+ scrgbClr
+ script
+ scrollBar
++scrollPosition
+ scrollbar
+ sd
+ sdt
+@@ -4752,6 +4758,7 @@ selectLockedCells
+ selectUnlockedCells
+ selected
+ selection
++selectionLevel
+ self
+ seltype
+ semiHidden
+@@ -4892,6 +4899,7 @@ showGuides
+ showHeader
+ showHeaders
+ showHorizontalScroll
++showHorizontalScrollbar
+ showHorzBorder
+ showInFieldList
+ showInkAnnotation
+@@ -4925,11 +4933,13 @@ showRowHeaders
+ showRowStripes
+ showRuler
+ showScrollbar
++showSelectionLabel
+ showSerName
+ showSheetTabs
+ showSpeakerNotes
+ showSpecialPlsOnTitleSld
+ showStatusbar
++showTimeLevel
+ showTip
+ showVal
+ showValue
+@@ -4966,6 +4976,7 @@ single
+ singleAccounting
+ singleLevel
+ singleQuote
++singleRangeFilterState
+ singleSignOnId
+ singleXmlCell
+ singleXmlCells
+@@ -5596,6 +5607,15 @@ tile
+ tileRect
+ time
+ timePeriod
++timeline
++timelineCacheDefinition
++timelineCacheRef
++timelineCacheRefs
++timelinePivotFilter
++timelineRef
++timelineRefs
++timelines
++timeslicer
+ timing
+ tint
+ title
+@@ -5685,6 +5705,7 @@ trim
+ triple
+ true
+ truncateFontHeightsLikeWP6
++tsle
+ tupleCache
+ turquoise
+ twistedLines1
+@@ -5826,6 +5847,7 @@ usePrinterMetrics
+ useSingleBorderforContiguousCells
+ useSpRect
+ useTimings
++useWholeDay
+ useWord2002TableStyleRules
+ useWord97LineBreakRules
+ useXSLTWhenSaving
+diff --git a/engine/sc/inc/dbdata.hxx b/engine/sc/inc/dbdata.hxx
+index 531a54d..0c96da5 100644
+--- a/engine/sc/inc/dbdata.hxx
++++ b/engine/sc/inc/dbdata.hxx
+@@ -31,6 +31,7 @@
+ #include <memory>
+ #include <optional>
+ #include <set>
++#include <utility>
+ #include <vector>
+ 
+ class ScDocument;
+@@ -131,6 +132,26 @@ struct ScSlicerCache
+     bool mbShowMissing = true;       ///< 피벗 슬라이서만
+ };
+ 
++/** 글머리: 엑셀이 피벗 필드에 건 날짜 거르기와, 그것을 움직이는 시간 막대 */
++struct ScPivotDateFilter
++{
++    OUString maField;                ///< 원본 필드 이름
++    OUString maType;                 ///< 파일에 적는 거르기 종류(dateBetween 등), 비면 거르지 않는다
++    OUString maName;
++    bool mbDynamic = false;          ///< 이번 달, 1분기처럼 이름으로 정한 기간
++    bool mbAnd = false;
++    bool mbWholeDay = false;         ///< 시각을 떼고 견준다
++    std::vector<std::pair<OUString, double>> maConditions; ///< 파일에 적는 견주기 이름과 날짜 번호. 달이나 분기면 비어 있다
++    OUString maTimeline;             ///< 시간 막대 캐시의 이름, 비면 막대가 없다
++    OUString maBoundsStart;          ///< 막대의 날짜들은 파일의 글 그대로
++    OUString maBoundsEnd;
++    OUString maSelectionStart;
++    OUString maSelectionEnd;
++    bool mbSingleRange = true;
++
++    bool operator==(const ScPivotDateFilter&) const = default;
++};
++
+ /** Container base class to provide selected access for ScDBData. */
+ class ScDBDataContainerBase
+ {
+diff --git a/engine/sc/inc/dpfilteredcache.hxx b/engine/sc/inc/dpfilteredcache.hxx
+index 8af27db..85950cf 100644
+--- a/engine/sc/inc/dpfilteredcache.hxx
++++ b/engine/sc/inc/dpfilteredcache.hxx
+@@ -63,6 +63,9 @@ public:
+         virtual bool match(const ScDPItemData& rCellData) const = 0;
+ 
+         virtual std::vector<ScDPItemData> getMatchValues() const = 0;
++
++        /** 글머리: 묶은 필드라도 묶음이 아니라 원본 값을 견주는지 */
++        virtual bool isSourceFilter() const { return false; }
+     };
+ 
+     /** ordinary single-item filter. */
+diff --git a/engine/sc/inc/dpobject.hxx b/engine/sc/inc/dpobject.hxx
+index ab3eb28..42190bc 100644
+--- a/engine/sc/inc/dpobject.hxx
++++ b/engine/sc/inc/dpobject.hxx
+@@ -142,6 +142,7 @@ private:
+ 
+     sc::PivotTableStyleInfo maStyleInfo;
+     std::vector<ScSlicerCache> maSlicerCaches;
++    std::vector<ScPivotDateFilter> maDateFilters;
+ 
+     void              CreateObjects();
+     void              CreateOutput();
+@@ -305,6 +306,10 @@ public:
+     const std::vector<ScSlicerCache>& GetSlicerCaches() const { return maSlicerCaches; }
+     void SetSlicerCaches(std::vector<ScSlicerCache>&& rCaches) { maSlicerCaches = std::move(rCaches); }
+ 
++    /** 글머리: 이 피벗의 날짜 거르기와 시간 막대. 필드마다 하나다 */
++    const std::vector<ScPivotDateFilter>& GetDateFilters() const { return maDateFilters; }
++    void SetDateFilters(std::vector<ScPivotDateFilter>&& rFilters) { maDateFilters = std::move(rFilters); }
++
+     SC_DLLPUBLIC void BuildAllDimensionMembers();
+ 
+     /**
+diff --git a/engine/sc/inc/dptabsrc.hxx b/engine/sc/inc/dptabsrc.hxx
+index 0239eaf..8b8fb51 100644
+--- a/engine/sc/inc/dptabsrc.hxx
++++ b/engine/sc/inc/dptabsrc.hxx
+@@ -39,6 +39,7 @@
+ #include <com/sun/star/container/XNamed.hpp>
+ #include <cppuhelper/implbase.hxx>
+ #include <rtl/ref.hxx>
++#include <tools/date.hxx>
+ 
+ #include "dbdata.hxx"
+ #include "dptabdat.hxx"
+@@ -91,6 +92,8 @@ private:
+     std::vector<sal_Int32> maPageDims;
+     ScDPResultTree maResFilterSet;
+     std::vector<ScSlicerCache> maSlicerCaches;
++    std::vector<ScPivotDateFilter> maDateFilters;
++    Date maNullDate{ Date::EMPTY };
+ 
+     bool mbColumnGrand = true;
+     bool mbRowGrand = true;
+@@ -145,6 +148,9 @@ public:
+ 
+     /** 글머리: 슬라이서가 거르는 필드는 축에 없어도 숨긴 항목을 뺀다 */
+     void                    SetSlicerCaches( const std::vector<ScSlicerCache>& rCaches ) { maSlicerCaches = rCaches; }
++    /** 글머리: 날짜 거르기는 필드가 어디에 있든 자료를 거른다 */
++    void                    SetDateFilters( const std::vector<ScPivotDateFilter>& rFilters, const Date& rNullDate )
++                                { maDateFilters = rFilters; maNullDate = rNullDate; }
+ 
+     ScDPTableData*          GetData()       { return mpData; }
+     const ScDPTableData*    GetData() const { return mpData; }
+diff --git a/engine/sc/qa/unit/data/xlsx/pivot-timeline.xlsx b/engine/sc/qa/unit/data/xlsx/pivot-timeline.xlsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..1d649a2dd7321f66e666ef924b8bd10dd8a847c6
+GIT binary patch
+literal 7736
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sc/qa/unit/subsequent_export_test2.cxx b/engine/sc/qa/unit/subsequent_export_test2.cxx
+index cd2eddb..f6cf444 100644
+--- a/engine/sc/qa/unit/subsequent_export_test2.cxx
++++ b/engine/sc/qa/unit/subsequent_export_test2.cxx
+@@ -2662,6 +2662,72 @@ CPPUNIT_TEST_FIXTURE(ScExportTest2, testHeaderlessTableSlicerXLSX)
+     assertXPath(pDrawing, "//mc:Choice[@Requires='sle15']/xdr:graphicFrame", 1);
+ }
+ 
++// 글머리: 시간 막대와 날짜 거르기는 고쳐 저장해도, 옮겨도 남고, 막대를 지우면 거르기만 남는다
++CPPUNIT_TEST_FIXTURE(ScExportTest2, testPivotTimelineXLSX)
++{
++    // 3월 1일부터 4월 30일까지. 4월 30일 12시인 줄도 들어간다
++    createScDoc("xlsx/pivot-timeline.xlsx");
++    const auto check = [this]() {
++        ScDPObject& rPivot = (*getScDoc()->GetDPCollection())[0];
++        const ScAddress aPos
++            = rPivot.GetOutputRangeByType(sheet::DataPilotOutputRangeType::RESULT).aStart;
++        CPPUNIT_ASSERT_EQUAL(60.0, getScDoc()->GetValue(aPos));
++        CPPUNIT_ASSERT_EQUAL(
++            30.0, getScDoc()->GetValue(ScAddress(aPos.Col(), aPos.Row() + 1, aPos.Tab())));
++        CPPUNIT_ASSERT_EQUAL(
++            90.0, getScDoc()->GetValue(ScAddress(aPos.Col(), aPos.Row() + 2, aPos.Tab())));
++    };
++    for (int i = 0; i < 3; ++i)
++    {
++        check();
++        SdrObject* pObj = getScDoc()->GetDrawLayer()->GetPage(0)->GetObj(0);
++        if (i == 1)
++            getScDoc()->SetValue(ScAddress(7, 0, 0), 1.0);
++        else if (i == 2)
++        {
++            tools::Rectangle aRect = pObj->GetSnapRect();
++            aRect.Move(1000, 1000);
++            aRect.AdjustRight(500);
++            pObj->SetSnapRect(aRect);
++            ScDrawLayer::SetCellAnchoredFromPosition(*pObj, *getScDoc(), 0, false);
++        }
++        saveAndReload(TestFilter::XLSX);
++
++        xmlDocUniquePtr pWorkbook = parseExport(u"xl/workbook.xml"_ustr);
++        assertXPath(pWorkbook, "//x15:timelineCacheRefs/x15:timelineCacheRef", 1);
++        assertXPathContent(pWorkbook, "//x:definedName[@name='NativeTimeline_Date']", u"#N/A");
++        xmlDocUniquePtr pCache = parseExport(u"xl/timelineCaches/timelineCache1.xml"_ustr);
++        assertXPath(pCache, "/x15:timelineCacheDefinition", "sourceName", u"Date");
++        assertXPath(pCache, "//x15:pivotTable", "name", u"PivotTable1");
++        assertXPath(pCache, "//x15:state", "filterType", u"dateBetween");
++        assertXPath(pCache, "//x15:selection", "endDate", u"2026-04-30T00:00:00");
++        assertXPath(pCache, "//x15:bounds", "startDate", u"2026-01-01T00:00:00");
++        xmlDocUniquePtr pTimeline = parseExport(u"xl/timelines/timeline1.xml"_ustr);
++        assertXPath(pTimeline, "/x15:timelines/x15:timeline", "cache", u"NativeTimeline_Date");
++        assertXPath(pTimeline, "/x15:timelines/x15:timeline", "level", u"2");
++        xmlDocUniquePtr pDrawing = parseExport(u"xl/drawings/drawing1.xml"_ustr);
++        assertXPath(pDrawing, "//mc:Choice[@Requires='tsle']/xdr:graphicFrame", 1);
++        assertXPath(pDrawing, "//mc:Fallback/xdr:sp", 1);
++        xmlDocUniquePtr pStyles = parseExport(u"xl/styles.xml"_ustr);
++        assertXPath(pStyles, "//x15:timelineStyleElement", "type", u"selectedTimeBlock");
++        xmlDocUniquePtr pPivot = parseExport(u"xl/pivotTables/pivotTable1.xml"_ustr);
++        assertXPath(pPivot, "//x:filters/x:filter", "type", u"dateBetween");
++        assertXPath(pPivot, "//x:filters//x:customFilter[2]", "val", u"46142");
++        assertXPath(pPivot, "//x:filters//x15:pivotFilter", "useWholeDay", u"1");
++    }
++
++    getScDoc()->GetDrawLayer()->GetPage(0)->ClearSdrObjList();
++    for (int i = 0; i < 2; ++i)
++    {
++        saveAndReload(TestFilter::XLSX);
++        check();
++        xmlDocUniquePtr pWorkbook = parseExport(u"xl/workbook.xml"_ustr);
++        assertXPath(pWorkbook, "//x15:timelineCacheRef", 0);
++        xmlDocUniquePtr pPivot = parseExport(u"xl/pivotTables/pivotTable1.xml"_ustr);
++        assertXPath(pPivot, "//x:filters/x:filter", 1);
++    }
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/core/data/dpgroup.cxx b/engine/sc/source/core/data/dpgroup.cxx
+index 06d9cd6..483ccc1 100644
+--- a/engine/sc/source/core/data/dpgroup.cxx
++++ b/engine/sc/source/core/data/dpgroup.cxx
+@@ -706,6 +706,12 @@ void ScDPGroupTableData::ModifyFilterCriteria(std::vector<ScDPFilteredCache::Cri
+     GroupFieldMapType::const_iterator itrGrpEnd = aGroupFieldIds.end();
+     for (const auto& rCriterion : rCriteria)
+     {
++        if (rCriterion.mpFilter->isSourceFilter())
++        {
++            aNewCriteria.push_back(rCriterion);
++            continue;
++        }
++
+         std::vector<ScDPItemData> aMatchValues = rCriterion.mpFilter->getMatchValues();
+ 
+         GroupFieldMapType::const_iterator itrGrp = aGroupFieldIds.find(rCriterion.mnFieldIndex);
+diff --git a/engine/sc/source/core/data/dpobject.cxx b/engine/sc/source/core/data/dpobject.cxx
+index 49e3fb1..6b67212 100644
+--- a/engine/sc/source/core/data/dpobject.cxx
++++ b/engine/sc/source/core/data/dpobject.cxx
+@@ -329,6 +329,7 @@ ScDPObject::ScDPObject(const ScDPObject& rOther)
+     , mbHideHeader(rOther.mbHideHeader)
+     , maStyleInfo(rOther.maStyleInfo)
+     , maSlicerCaches(rOther.maSlicerCaches)
++    , maDateFilters(rOther.maDateFilters)
+ {
+     if (rOther.mpSaveData)
+         mpSaveData.reset(new ScDPSaveData(*rOther.mpSaveData));
+@@ -364,6 +365,7 @@ ScDPObject& ScDPObject::operator= (const ScDPObject& rOther)
+         mbHideHeader = rOther.mbHideHeader;
+         maStyleInfo = rOther.maStyleInfo;
+         maSlicerCaches = rOther.maSlicerCaches;
++        maDateFilters = rOther.maDateFilters;
+ 
+         if (rOther.mpSaveData)
+             mpSaveData.reset(new ScDPSaveData(*rOther.mpSaveData));
+@@ -914,6 +916,9 @@ void ScDPObject::CreateObjects()
+     if (!maSlicerCaches.empty())
+         if (auto pSource = dynamic_cast<ScDPSource*>(mxSource.get()))
+             pSource->SetSlicerCaches(maSlicerCaches);
++    if (!maDateFilters.empty())
++        if (auto pSource = dynamic_cast<ScDPSource*>(mxSource.get()))
++            pSource->SetDateFilters(maDateFilters, mpDocument->GetFormatTable()->GetNullDate());
+ 
+     mbSettingsChanged = false;
+ }
+@@ -927,6 +932,7 @@ void ScDPObject::Clear()
+ {
+     maStyleInfo = {};
+     maSlicerCaches.clear();
++    maDateFilters.clear();
+     mpOutput.reset();
+     mpSaveData.reset();
+     mpSheetDescription.reset();
+diff --git a/engine/sc/source/core/data/dptabsrc.cxx b/engine/sc/source/core/data/dptabsrc.cxx
+index 386ded7..59d1cf9 100644
+--- a/engine/sc/source/core/data/dptabsrc.cxx
++++ b/engine/sc/source/core/data/dptabsrc.cxx
+@@ -668,6 +668,50 @@ void ScDPSource::GetCategoryDimensionIndices(std::unordered_set<sal_Int32>& rCat
+     rCatDims.swap(aCatDims);
+ }
+ 
++namespace {
++
++/** 글머리: 엑셀의 날짜 거르기. 날짜가 아닌 칸은 빠진다 */
++class PivotDateFilter final : public ScDPFilteredCache::FilterBase
++{
++public:
++    PivotDateFilter(const ScPivotDateFilter& rFilter, const Date& rNullDate)
++        : maFilter(rFilter), maNullDate(rNullDate) {}
++
++    virtual bool match(const ScDPItemData& rCellData) const override
++    {
++        if (!rCellData.IsValue())
++            return false;
++        const double fDay = ::rtl::math::approxFloor(rCellData.GetValue());
++        if (maFilter.maConditions.empty())
++        {
++            // M1~M12, Q1~Q4는 어느 해든 그 달이나 분기다
++            const sal_Int32 nMonth = (maNullDate + static_cast<sal_Int32>(fDay)).GetMonth();
++            return maFilter.maType.copy(1).toInt32() == (maFilter.maType.startsWith("Q") ? (nMonth + 2) / 3 : nMonth);
++        }
++        const double fValue = maFilter.mbWholeDay ? fDay : rCellData.GetValue();
++        const auto isMet = [fValue](const std::pair<OUString, double>& rCondition) {
++            const auto& [rOperator, fLimit] = rCondition;
++            if (::rtl::math::approxEqual(fValue, fLimit))
++                return rOperator == "equal" || rOperator.endsWith("OrEqual");
++            if (rOperator.startsWith("greaterThan"))
++                return fValue > fLimit;
++            if (rOperator.startsWith("lessThan"))
++                return fValue < fLimit;
++            return rOperator == "notEqual";
++        };
++        return maFilter.mbAnd ? std::all_of(maFilter.maConditions.begin(), maFilter.maConditions.end(), isMet)
++                              : std::any_of(maFilter.maConditions.begin(), maFilter.maConditions.end(), isMet);
++    }
++    virtual std::vector<ScDPItemData> getMatchValues() const override { return {}; }
++    virtual bool isSourceFilter() const override { return true; }
++
++private:
++    ScPivotDateFilter maFilter;
++    Date maNullDate;
++};
++
++}
++
+ void ScDPSource::FilterCacheByPageDimensions()
+ {
+     // #i117661# Repeated calls to ScDPFilteredCache::filterByPageDimension
+@@ -733,6 +777,16 @@ void ScDPSource::FilterCacheByPageDimensions()
+         r.mnFieldIndex = static_cast<sal_Int32>(nField);
+         r.mpFilter = std::make_shared<ScDPFilteredCache::SingleFilter>(rData);
+     }
++    for (const ScPivotDateFilter& rFilter : maDateFilters)
++    {
++        ScDPFilteredCache::Criterion aFilter;
++        aFilter.mnFieldIndex = mpData->GetCacheTable().getCache().GetDimensionIndex(rFilter.maField);
++        // 거르지 않는 시간 막대이거나 원본에서 없어진 필드면 뺀다
++        if (rFilter.maType.isEmpty() || aFilter.mnFieldIndex < 0)
++            continue;
++        aFilter.mpFilter = std::make_shared<PivotDateFilter>(rFilter, maNullDate);
++        aCriteria.push_back(std::move(aFilter));
++    }
+     if (!aCriteria.empty())
+     {
+         std::unordered_set<sal_Int32> aCatDims;
+diff --git a/engine/sc/source/filter/excel/xedbdata.cxx b/engine/sc/source/filter/excel/xedbdata.cxx
+index 992aaa2..5466b94 100644
+--- a/engine/sc/source/filter/excel/xedbdata.cxx
++++ b/engine/sc/source/filter/excel/xedbdata.cxx
+@@ -204,6 +204,7 @@ void XclExpTablesManager::AddPivotSlicerCaches()
+         const std::pair<SCTAB, OUString> aPivot( rPivot.GetOutRange().aStart.Tab(), rPivot.GetName() );
+         if (!aSeen.emplace( aPivot.first, rCharClass.uppercase( aPivot.second ) ).second)
+             continue;
++        AddTimelineCaches( rPivot, aPivot );
+         for (const ScSlicerCache& rSlicer : rPivot.GetSlicerCaches())
+         {
+             // 이름이 빈 것은 슬라이서 없이 거르기만 남은 필드다
+@@ -228,15 +229,46 @@ void XclExpTablesManager::AddPivotSlicerCaches()
+     }
+ }
+ 
+-static cpo::uno::Sequence<css::beans::PropertyValue> lcl_GetSlicerProps( const SdrObject& rObj )
++void XclExpTablesManager::AddTimelineCaches( ScDPObject& rPivot, const std::pair<SCTAB, OUString>& rPivotId )
++{
++    sal_Int32 nFilterId = 0;
++    for (const ScPivotDateFilter& rFilter : rPivot.GetDateFilters())
++    {
++        ++nFilterId;
++        const sal_Int32 nField = static_cast<sal_Int32>(rPivot.GetCacheFieldIndex( rFilter.maField ));
++        const sal_Int32 nCacheId = GetXmlPivotTableManager().GetCacheId( rPivot );
++        if (rFilter.maTimeline.isEmpty() || nField < 0 || nCacheId <= 0
++            || !GetTabInfo().IsExportTab( rPivotId.first ) || rPivotId.second.isEmpty())
++            continue;
++        auto it = std::find_if( maSlicerCaches.begin(), maSlicerCaches.end(), [&]( const XclExpSlicerCache& r ) {
++            return r.moTimeline == rFilter && r.mnPivotCacheId == nCacheId && r.mnFilterId == nFilterId; } );
++        if (it == maSlicerCaches.end())
++        {
++            XclExpSlicerCache aNew{ ScSlicerCache(), OUString(), rFilter.maField, rPivotId.first, 0, 0 };
++            aNew.maData.maName = rFilter.maTimeline;
++            aNew.mnPivotCacheId = nCacheId;
++            aNew.moTimeline = rFilter;
++            aNew.mnField = nField;
++            aNew.mnFilterId = nFilterId;
++            it = maSlicerCaches.insert( it, std::move( aNew ) );
++        }
++        it->maPivots.push_back( rPivotId );
++    }
++}
++
++static cpo::uno::Sequence<css::beans::PropertyValue> lcl_GetSlicerProps( const SdrObject& rObj, bool* pTimeline = nullptr )
+ {
+     cpo::uno::Any aGrabBag;
+     rObj.GetGrabBagItem( aGrabBag );
+     cpo::uno::Sequence<css::beans::PropertyValue> aProps, aSlicer;
+     aGrabBag >>= aProps;
+     for (const css::beans::PropertyValue& rProp : aProps)
+-        if (rProp.Name == "mso-slicer")
++        if (rProp.Name == "mso-slicer" || rProp.Name == "mso-timeline")
++        {
+             rProp.Value >>= aSlicer;
++            if (pTimeline)
++                *pTimeline = rProp.Name == "mso-timeline";
++        }
+     return aSlicer;
+ }
+ 
+@@ -248,7 +280,8 @@ void XclExpTablesManager::InitializeSlicers()
+         return;
+ 
+     const CharClass& rCharClass = ScGlobal::getCharClass();
+-    std::set<OUString> aCacheNames, aSlicerNames;
++    std::set<OUString> aCacheNames;
++    std::set<std::pair<bool, OUString>> aSlicerNames; // 슬라이서와 시간 막대는 이름이 같아도 된다
+     sal_Int32 nSuffix = 0; // 줄어들지 않으므로 겹치는 이름이 많아도 빨리 끝난다
+     for (SCTAB nTab = 0, nTabCount = GetDoc().GetTableCount(); nTab < nTabCount; ++nTab)
+     {
+@@ -259,7 +292,8 @@ void XclExpTablesManager::InitializeSlicers()
+         {
+             const SdrObject* pObj = aIter.Next();
+             XclExpSlicer aSlicer;
+-            aSlicer.maProps << lcl_GetSlicerProps( *pObj );
++            bool bTimeline = false;
++            aSlicer.maProps << lcl_GetSlicerProps( *pObj, &bTimeline );
+             const OUString aCache = aSlicer.maProps.getUnpackedValueOrDefault( u"Cache"_ustr, OUString() );
+             const OUString aName = aSlicer.maProps.getUnpackedValueOrDefault( u"Name"_ustr, OUString() );
+             if (aCache.isEmpty() || aName.isEmpty())
+@@ -271,7 +305,8 @@ void XclExpTablesManager::InitializeSlicers()
+             std::pair<bool, size_t> aBest;
+             for (size_t n = 0; n < maSlicerCaches.size(); ++n)
+             {
+-                if (rCharClass.uppercase( maSlicerCaches[n].maData.maName ) != aUpperCache)
++                if (bTimeline != maSlicerCaches[n].moTimeline.has_value()
++                    || rCharClass.uppercase( maSlicerCaches[n].maData.maName ) != aUpperCache)
+                     continue;
+                 const auto& rPivots = maSlicerCaches[n].maPivots;
+                 const std::pair<bool, size_t> aRank( maSlicerCaches[n].mnTab == nTab
+@@ -301,7 +336,7 @@ void XclExpTablesManager::InitializeSlicers()
+                 continue;
+ 
+             aSlicer.maName = aName;
+-            while (!aSlicerNames.insert( rCharClass.uppercase( aSlicer.maName ) ).second)
++            while (!aSlicerNames.emplace( bTimeline, rCharClass.uppercase( aSlicer.maName ) ).second)
+                 aSlicer.maName = aName + " " + OUString::number( ++nSuffix );
+             aSlicer.mnCache = nCache;
+             aSlicer.mnTab = nTab;
+@@ -316,8 +351,8 @@ void XclExpTablesManager::InitializeSlicers()
+                 // 다른 문서에서 붙여 넣은 것이 이 문서의 표 스타일과 이름이 같으면 기본 모양으로 둔다
+                 if (aStyle.isEmpty() || (pTableStyles && pTableStyles->GetTableStyle( aStyle )))
+                     aSlicer.maProps[u"Style"_ustr] <<= OUString();
+-                else
+-                    maSlicerStyles.try_emplace( rCharClass.uppercase( aStyle ), aStyle, aElements );
++                else if (maSlicerStyles.try_emplace( rCharClass.uppercase( aStyle ), aStyle, aElements ).second && bTimeline)
++                    maTimelineStyles.insert( rCharClass.uppercase( aStyle ) );
+             }
+             maSlicers.push_back( std::move( aSlicer ) );
+         }
+@@ -430,7 +465,7 @@ void XclExpTablesManager::SaveSlicerCachesXml( XclExpXmlStream& rStrm )
+     sal_Int32 nPart = 0;
+     for (const XclExpSlicerCache& rCache : maSlicerCaches)
+     {
+-        if (!rCache.mbSaved)
++        if (!rCache.mbSaved || rCache.moTimeline)
+             continue;
+         const bool bPivot = !rCache.maPivots.empty();
+         ++nPart;
+@@ -496,10 +531,146 @@ void XclExpTablesManager::SaveSlicerCachesXml( XclExpXmlStream& rStrm )
+     }
+ }
+ 
+-/// 엑셀은 항목 여덟 가지만 슬라이서 스타일에, 나머지(wholeTable, headerRow)는 이름이 같은 표 스타일에 둔다
++void XclExpTablesManager::SaveTimelinesXml( XclExpXmlStream& rStrm, SCTAB nTab )
++{
++    sax_fastparser::FSHelperPtr pTimelines;
++    OUString aRelId;
++    for (const XclExpSlicer& rSlicer : maSlicers)
++    {
++        XclExpSlicerCache& rCache = maSlicerCaches[rSlicer.mnCache];
++        if (rSlicer.mnTab != nTab || !rSlicer.mbSaved || !rCache.moTimeline)
++            continue;
++        if (!pTimelines)
++        {
++            pTimelines = rStrm.CreateOutputStream(
++                XclXmlUtils::GetStreamName( "xl/timelines/", "timeline", nTab + 1 ),
++                XclXmlUtils::GetStreamName( "../timelines/", "timeline", nTab + 1 ),
++                rStrm.GetCurrentStream()->getOutputStream(), "application/vnd.ms-excel.timeline+xml",
++                u"http://schemas.microsoft.com/office/2011/relationships/timeline"_ustr, &aRelId );
++            pTimelines->startElement( XML_timelines, XML_xmlns, rStrm.getNamespaceURL( OOX_NS( x15 ) ) );
++        }
++        rCache.mbSaved = true;
++        const auto getText = [&]( const OUString& rName ) { return rSlicer.maProps.getUnpackedValueOrDefault( rName, OUString() ); };
++        // 기본값인 참은 적지 않는다
++        const auto isOff = [&]( const OUString& rName ) { return !rSlicer.maProps.getUnpackedValueOrDefault( rName, true ); };
++        const auto getLevel = [&]( const OUString& rName ) {
++            return OString::number( rSlicer.maProps.getUnpackedValueOrDefault( rName, sal_Int32( 2 ) ) ); };
++        const OUString aCaption = getText( u"Caption"_ustr ), aScroll = getText( u"ScrollPosition"_ustr ), aStyle = getText( u"Style"_ustr );
++        pTimelines->singleElement( XML_timeline,
++            XML_name, rSlicer.maName,
++            XML_cache, rCache.maName,
++            XML_caption, sax_fastparser::UseIf( aCaption, !aCaption.isEmpty() ),
++            XML_showHeader, sax_fastparser::UseIf( "0", isOff( u"ShowHeader"_ustr ) ),
++            XML_showSelectionLabel, sax_fastparser::UseIf( "0", isOff( u"ShowSelectionLabel"_ustr ) ),
++            XML_showTimeLevel, sax_fastparser::UseIf( "0", isOff( u"ShowTimeLevel"_ustr ) ),
++            XML_showHorizontalScrollbar, sax_fastparser::UseIf( "0", isOff( u"ShowHorizontalScrollbar"_ustr ) ),
++            XML_level, getLevel( u"Level"_ustr ),
++            XML_selectionLevel, getLevel( u"SelectionLevel"_ustr ),
++            XML_scrollPosition, sax_fastparser::UseIf( aScroll, !aScroll.isEmpty() ),
++            XML_style, sax_fastparser::UseIf( aStyle, !aStyle.isEmpty() ) );
++    }
++    if (!pTimelines)
++        return;
++    pTimelines->endElement( XML_timelines );
++
++    sax_fastparser::FSHelperPtr& pWorksheet = rStrm.GetCurrentStream();
++    pWorksheet->startElement( XML_ext,
++        FSNS( XML_xmlns, XML_x15 ), rStrm.getNamespaceURL( OOX_NS( x15 ) ), XML_uri, "{7E03D99C-DC04-49d9-9315-930204A7B6E9}" );
++    pWorksheet->startElement( FSNS( XML_x15, XML_timelineRefs ) );
++    pWorksheet->singleElement( FSNS( XML_x15, XML_timelineRef ), FSNS( XML_r, XML_id ), aRelId );
++    pWorksheet->endElement( FSNS( XML_x15, XML_timelineRefs ) );
++    pWorksheet->endElement( XML_ext );
++}
++
++void XclExpTablesManager::SaveTimelineCachesXml( XclExpXmlStream& rStrm )
++{
++    std::vector<OUString> aRelIds;
++    for (const XclExpSlicerCache& rCache : maSlicerCaches)
++    {
++        if (!rCache.mbSaved || !rCache.moTimeline)
++            continue;
++        const ScPivotDateFilter& rFilter = *rCache.moTimeline;
++        const sal_Int32 nPart = static_cast<sal_Int32>(aRelIds.size()) + 1;
++        sax_fastparser::FSHelperPtr pCache = rStrm.CreateOutputStream(
++            XclXmlUtils::GetStreamName( "xl/timelineCaches/", "timelineCache", nPart ),
++            XclXmlUtils::GetStreamName( "timelineCaches/", "timelineCache", nPart ),
++            rStrm.GetCurrentStream()->getOutputStream(), "application/vnd.ms-excel.timelineCache+xml",
++            u"http://schemas.microsoft.com/office/2011/relationships/timelineCache"_ustr, &aRelIds.emplace_back() );
++        pCache->startElement( XML_timelineCacheDefinition,
++            XML_xmlns, rStrm.getNamespaceURL( OOX_NS( x15 ) ),
++            FSNS( XML_xmlns, XML_x ), rStrm.getNamespaceURL( OOX_NS( xls ) ),
++            XML_name, rCache.maName,
++            XML_sourceName, rCache.maSourceName );
++        pCache->startElement( XML_pivotTables );
++        for (const auto& [nTab, rName] : rCache.maPivots)
++            pCache->singleElement( XML_pivotTable, XML_tabId, OString::number( nTab + 1 ), XML_name, rName );
++        pCache->endElement( XML_pivotTables );
++        const bool bFilter = !rFilter.maType.isEmpty();
++        pCache->startElement( XML_state,
++            XML_singleRangeFilterState, sax_fastparser::UseIf( "0", bFilter && !rFilter.mbSingleRange ),
++            XML_minimalRefreshVersion, "6", XML_lastRefreshVersion, "6",
++            XML_pivotCacheId, OString::number( rCache.mnPivotCacheId ),
++            XML_filterType, bFilter ? rFilter.maType : u"unknown"_ustr );
++        if (bFilter && !rFilter.maSelectionStart.isEmpty() && !rFilter.maSelectionEnd.isEmpty())
++            pCache->singleElement( XML_selection, XML_startDate, rFilter.maSelectionStart, XML_endDate, rFilter.maSelectionEnd );
++        pCache->singleElement( XML_bounds, XML_startDate, rFilter.maBoundsStart, XML_endDate, rFilter.maBoundsEnd );
++        pCache->endElement( XML_state );
++        // MS-XLSX 2.6.112: 사이와 같음이 아닌 거르기만 내용을 함께 적는다
++        if (bFilter && rFilter.maType != "dateBetween" && rFilter.maType != "dateEqual")
++        {
++            pCache->startElement( XML_timelinePivotFilter,
++                XML_useWholeDay, sax_fastparser::UseIf( "1", rFilter.mbWholeDay ),
++                XML_fld, OString::number( rCache.mnField ), XML_id, OString::number( rCache.mnFilterId ),
++                XML_name, sax_fastparser::UseIf( rFilter.maName, !rFilter.maName.isEmpty() ) );
++            SaveDateAutoFilterXml( pCache, rFilter, true );
++            pCache->endElement( XML_timelinePivotFilter );
++        }
++        pCache->endElement( XML_timelineCacheDefinition );
++    }
++    if (aRelIds.empty())
++        return;
++
++    sax_fastparser::FSHelperPtr& pWorkbook = rStrm.GetCurrentStream();
++    pWorkbook->startElement( XML_ext,
++        FSNS( XML_xmlns, XML_x15 ), rStrm.getNamespaceURL( OOX_NS( x15 ) ), XML_uri, "{D0CA8CA8-9F24-4464-BF8E-62219DCF47F9}" );
++    pWorkbook->startElement( FSNS( XML_x15, XML_timelineCacheRefs ) );
++    for (const OUString& rRelId : aRelIds)
++        pWorkbook->singleElement( FSNS( XML_x15, XML_timelineCacheRef ), FSNS( XML_r, XML_id ), rRelId );
++    pWorkbook->endElement( FSNS( XML_x15, XML_timelineCacheRefs ) );
++    pWorkbook->endElement( XML_ext );
++}
++
++void XclExpTablesManager::SaveDateAutoFilterXml( const sax_fastparser::FSHelperPtr& pStrm, const ScPivotDateFilter& rFilter, bool bTimeline )
++{
++    // 시간 막대 부품은 기본 이름공간이 달라 autoFilter의 속에 접두사를 붙인다
++    const auto getToken = [bTimeline]( sal_Int32 nToken ) { return bTimeline ? FSNS( XML_x, nToken ) : nToken; };
++    pStrm->startElement( XML_autoFilter, XML_ref, "A1" );
++    pStrm->startElement( getToken( XML_filterColumn ), XML_colId, "0" );
++    if (rFilter.mbDynamic)
++    {
++        const bool bRange = rFilter.maConditions.size() == 2;
++        pStrm->singleElement( getToken( XML_dynamicFilter ), XML_type, rFilter.maType,
++            XML_val, sax_fastparser::UseIf( OString( bRange ? OString::number( rFilter.maConditions[0].second ) : OString() ), bRange ),
++            XML_maxVal, sax_fastparser::UseIf( OString( bRange ? OString::number( rFilter.maConditions[1].second ) : OString() ), bRange ) );
++    }
++    else
++    {
++        pStrm->startElement( getToken( XML_customFilters ), XML_and, sax_fastparser::UseIf( "1", rFilter.mbAnd ) );
++        for (const auto& [rOperator, fValue] : rFilter.maConditions)
++            pStrm->singleElement( getToken( XML_customFilter ),
++                XML_operator, sax_fastparser::UseIf( rOperator, rOperator != "equal" ), XML_val, OString::number( fValue ) );
++        pStrm->endElement( getToken( XML_customFilters ) );
++    }
++    pStrm->endElement( getToken( XML_filterColumn ) );
++    pStrm->endElement( XML_autoFilter );
++}
++
++/// 엑셀은 항목 여덟 가지만 슬라이서 스타일에, 나머지(wholeTable, headerRow)는 이름이 같은 표 스타일에 둔다. 시간 막대는 일곱 가지다
+ static bool lcl_IsItemStyle( const css::beans::PropertyValue& rElement )
+ {
+-    return rElement.Name.endsWith( "Data" );
++    const OUString& rName = rElement.Name;
++    return rName.endsWith( "Data" ) || rName == "selectionLabel" || rName == "timeLevel"
++           || rName.startsWith( "periodLabel" ) || rName.indexOf( "TimeBlock" ) >= 0;
+ }
+ 
+ size_t XclExpTablesManager::GetSlicerDxfCount() const
+@@ -546,47 +717,63 @@ void XclExpTablesManager::SaveSlicerStylesXml( XclExpXmlStream& rStrm ) const
+     if (maSlicerStyles.empty())
+         return;
+ 
++    sax_fastparser::FSHelperPtr& pStyles = rStrm.GetCurrentStream();
++    pStyles->startElement( XML_extLst );
++    for (const bool bTimeline : { false, true })
++        SaveSlicerStyleExtXml( rStrm, bTimeline );
++    pStyles->endElement( XML_extLst );
++}
++
++void XclExpTablesManager::SaveSlicerStyleExtXml( XclExpXmlStream& rStrm, bool bTimeline ) const
++{
++    if (maTimelineStyles.size() == (bTimeline ? 0 : maSlicerStyles.size()))
++        return;
++
+     sax_fastparser::FSHelperPtr& pStyles = rStrm.GetCurrentStream();
+     const auto startExt = [&]( const char* pUri ) {
+-        pStyles->startElement( XML_ext, FSNS( XML_xmlns, XML_x14 ), rStrm.getNamespaceURL( OOX_NS( xls14Lst ) ), XML_uri, pUri );
++        pStyles->startElement( XML_ext, bTimeline ? FSNS( XML_xmlns, XML_x15 ) : FSNS( XML_xmlns, XML_x14 ),
++            rStrm.getNamespaceURL( bTimeline ? OOX_NS( x15 ) : OOX_NS( xls14Lst ) ), XML_uri, pUri );
+     };
+-    pStyles->startElement( XML_extLst );
++    const OUString aTag = bTimeline ? u"x15:timeline"_ustr : u"x14:slicer"_ustr;
++    const sal_Int32 nDxfs = bTimeline ? FSNS( XML_x15, XML_dxfs ) : FSNS( XML_x14, XML_dxfs );
+     OUStringBuffer aList; // slicerStyle의 이름들은 토큰이 없어 글로 만든다
+     sal_Int32 nDxf = 0;
+     for (const auto& [rKey, rStyle] : maSlicerStyles)
+     {
++        if (maTimelineStyles.contains( rKey ) != bTimeline)
++            continue;
+         const sal_Int32 nBefore = nDxf;
+-        aList.append( "<x14:slicerStyle name=\"" + comphelper::string::encodeForXml( rStyle.first ) + "\">" );
++        aList.append( "<" + aTag + "Style name=\"" + comphelper::string::encodeForXml( rStyle.first ) + "\">" );
+         for (const css::beans::PropertyValue& rElement : rStyle.second)
+         {
+             if (!lcl_IsItemStyle( rElement ))
+                 continue;
+             if (nDxf == nBefore)
+-                aList.append( "<x14:slicerStyleElements>" );
+-            aList.append( "<x14:slicerStyleElement type=\"" + comphelper::string::encodeForXml( rElement.Name )
++                aList.append( "<" + aTag + "StyleElements>" );
++            aList.append( "<" + aTag + "StyleElement type=\"" + comphelper::string::encodeForXml( rElement.Name )
+                           + "\" dxfId=\"" + OUString::number( nDxf++ ) + "\"/>" );
+         }
+         if (nDxf != nBefore)
+-            aList.append( "</x14:slicerStyleElements>" );
+-        aList.append( "</x14:slicerStyle>" );
++            aList.append( "</" + aTag + "StyleElements>" );
++        aList.append( "</" + aTag + "Style>" );
+     }
+     if (nDxf > 0)
+     {
+-        startExt( "{46F421CA-312F-682f-3DD2-61675219B42D}" );
+-        pStyles->startElement( FSNS( XML_x14, XML_dxfs ), XML_count, OString::number( nDxf ) );
++        startExt( bTimeline ? "{A0A4C193-F2C1-4fcb-8827-314CF55A85BB}" : "{46F421CA-312F-682f-3DD2-61675219B42D}" );
++        pStyles->startElement( nDxfs, XML_count, OString::number( nDxf ) );
+         for (const auto& [rKey, rStyle] : maSlicerStyles)
+             for (const css::beans::PropertyValue& rElement : rStyle.second)
+-                if (lcl_IsItemStyle( rElement ))
++                if (maTimelineStyles.contains( rKey ) == bTimeline && lcl_IsItemStyle( rElement ))
+                     lcl_SaveDxf( pStyles, rElement );
+-        pStyles->endElement( FSNS( XML_x14, XML_dxfs ) );
++        pStyles->endElement( nDxfs );
+         pStyles->endElement( XML_ext );
+     }
+-    startExt( "{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}" );
+-    pStyles->write( u"<x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\">" );
++    startExt( bTimeline ? "{9260A510-F301-46a8-8635-F512D64BE5F5}" : "{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}" );
++    pStyles->write( bTimeline ? u"<x15:timelineStyles defaultTimelineStyle=\"TimelineStyleLight1\">"_ustr
++                              : u"<x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\">"_ustr );
+     pStyles->write( aList.makeStringAndClear() );
+-    pStyles->write( u"</x14:slicerStyles>" );
++    pStyles->write( Concat2View( "</" + aTag + "Styles>" ) );
+     pStyles->endElement( XML_ext );
+-    pStyles->endElement( XML_extLst );
+ }
+ 
+ rtl::Reference< XclExpTables > XclExpTablesManager::GetTablesBySheet( SCTAB nTab )
+diff --git a/engine/sc/source/filter/excel/xeextlst.cxx b/engine/sc/source/filter/excel/xeextlst.cxx
+index 5154b15..c901e7c 100644
+--- a/engine/sc/source/filter/excel/xeextlst.cxx
++++ b/engine/sc/source/filter/excel/xeextlst.cxx
+@@ -567,9 +567,13 @@ void XclExpExtSlicer::SaveXml( XclExpXmlStream& rStrm )
+     {
+         for (const XclExpSlicerKind eKind : { XclExpSlicerKind::Pivot, XclExpSlicerKind::Table, XclExpSlicerKind::Kept })
+             GetTablesManager().SaveSlicersXml( rStrm, *moTab, eKind );
++        GetTablesManager().SaveTimelinesXml( rStrm, *moTab );
+     }
+     else
++    {
+         GetTablesManager().SaveSlicerCachesXml( rStrm );
++        GetTablesManager().SaveTimelineCachesXml( rStrm );
++    }
+ }
+ 
+ XclExpExtCalcPr::XclExpExtCalcPr( const XclExpRoot& rRoot, formula::FormulaGrammar::AddressConvention eConv ):
+diff --git a/engine/sc/source/filter/excel/xepivotxml.cxx b/engine/sc/source/filter/excel/xepivotxml.cxx
+index e9610a9..c54df41 100644
+--- a/engine/sc/source/filter/excel/xepivotxml.cxx
++++ b/engine/sc/source/filter/excel/xepivotxml.cxx
+@@ -22,6 +22,7 @@
+ #include <document.hxx>
+ #include <generalfunction.hxx>
+ #include <global.hxx>
++#include <xedbdata.hxx>
+ #include <xestream.hxx>
+ #include <unonames.hxx>
+ #include <xestyle.hxx>
+@@ -183,11 +184,17 @@ void savePivotFieldRepeatItemLabelsXml( XclExpXmlStream& rStrm )
+     pPivotStrm->endElement(XML_extLst);
+ }
+ 
++bool lcl_HasTimeline( const ScDPObject& rDPObj )
++{
++    const std::vector<ScPivotDateFilter>& rFilters = rDPObj.GetDateFilters();
++    return std::any_of(rFilters.begin(), rFilters.end(), [](const ScPivotDateFilter& r) { return !r.maTimeline.isEmpty(); });
++}
++
+ bool lcl_HasSlicer( const ScDPCache& rCache )
+ {
+     const auto& rPivots = rCache.GetAllReferences();
+     return std::any_of(rPivots.begin(), rPivots.end(),
+-                       [](const ScDPObject* pPivot) { return !pPivot->GetSlicerCaches().empty(); });
++                       [](const ScDPObject* pPivot) { return !pPivot->GetSlicerCaches().empty() || lcl_HasTimeline(*pPivot); });
+ }
+ 
+ /** 글머리: 그 자리에서 숫자나 며칠씩으로 묶은 필드. 슬라이서가 있을 때만 묶음째 저장하고, 없으면 전처럼 둔다 */
+@@ -246,6 +253,52 @@ bool lcl_IsSlicerField( const ScDPObject& rDPObj, const OUString& rField )
+                        [&rField](const ScSlicerCache& r) { return r.maField == rField; });
+ }
+ 
++bool lcl_IsDateFilterField( const ScDPObject& rDPObj, const OUString& rField )
++{
++    const std::vector<ScPivotDateFilter>& rFilters = rDPObj.GetDateFilters();
++    return std::any_of(rFilters.begin(), rFilters.end(),
++                       [&rField](const ScPivotDateFilter& r) { return r.maField == rField; });
++}
++
++/** 글머리: 날짜 거르기. 다른 종류의 거르기는 지금처럼 쓰지 않는다 */
++void saveDateFiltersXml( XclExpXmlStream& rStrm, ScDPObject& rDPObj )
++{
++    const std::vector<ScPivotDateFilter>& rFilters = rDPObj.GetDateFilters();
++    std::vector<size_t> aSaved;
++    for (size_t i = 0; i < rFilters.size(); ++i)
++        if (!rFilters[i].maType.isEmpty() && rDPObj.GetCacheFieldIndex(rFilters[i].maField) >= 0)
++            aSaved.push_back(i);
++    if (aSaved.empty())
++        return;
++
++    sax_fastparser::FSHelperPtr& pPivotStrm = rStrm.GetCurrentStream();
++    pPivotStrm->startElement(XML_filters, XML_count, OString::number(aSaved.size()));
++    for (const size_t i : aSaved)
++    {
++        const ScPivotDateFilter& rFilter = rFilters[i];
++        // 번호는 시간 막대가 가리킨다
++        pPivotStrm->startElement(XML_filter,
++            XML_fld, OString::number(rDPObj.GetCacheFieldIndex(rFilter.maField)),
++            XML_type, rFilter.maType,
++            XML_evalOrder, "-1",
++            XML_id, OString::number(i + 1),
++            XML_name, sax_fastparser::UseIf(rFilter.maName, !rFilter.maName.isEmpty()));
++        XclExpTablesManager::SaveDateAutoFilterXml(pPivotStrm, rFilter, false);
++        if (rFilter.mbWholeDay)
++        {
++            pPivotStrm->startElement(XML_extLst);
++            pPivotStrm->startElement(XML_ext,
++                FSNS(XML_xmlns, XML_x15), rStrm.getNamespaceURL(OOX_NS(x15)),
++                XML_uri, "{0605FD5F-26C8-4aeb-8148-2DB25E43C511}");
++            pPivotStrm->singleElementNS(XML_x15, XML_pivotFilter, XML_useWholeDay, "1");
++            pPivotStrm->endElement(XML_ext);
++            pPivotStrm->endElement(XML_extLst);
++        }
++        pPivotStrm->endElement(XML_filter);
++    }
++    pPivotStrm->endElement(XML_filters);
++}
++
+ /** Writes a pivot field which has no items on an axis. 글머리: 슬라이서가 거르는 항목은 함께 쓴다 */
+ void savePivotFieldXml( XclExpXmlStream& rStrm, bool bRepeatItemLabels,
+                         const rtl::Reference<sax_fastparser::FastAttributeList>& pAttList,
+@@ -392,14 +445,18 @@ void XclExpXmlPivotCaches::SavePivotCacheXml( XclExpXmlStream& rStrm, const Entr
+     rStrm.PopStream();
+ 
+     const bool bSlicer = lcl_HasSlicer(rCache);
++    // 글머리: 시간 막대와 날짜 거르기의 확장 요소는 엑셀 2013의 것이라 판 번호가 5여야 한다
++    const auto& rPivots = rCache.GetAllReferences();
++    const bool bDateFilter = std::any_of(rPivots.begin(), rPivots.end(),
++                                         [](const ScDPObject* pPivot) { return !pPivot->GetDateFilters().empty(); });
+     pDefStrm->startElement(XML_pivotCacheDefinition,
+         XML_xmlns, rStrm.getNamespaceURL(OOX_NS(xls)).toUtf8(),
+         FSNS(XML_xmlns, XML_r), rStrm.getNamespaceURL(OOX_NS(officeRel)).toUtf8(),
+         FSNS(XML_r, XML_id), aRelId.toUtf8(),
+         XML_recordCount, OString::number(rEntry.mpCache->GetDataSize()),
+         XML_createdVersion, "3", // MS Excel 2007, tdf#112936: setting version number makes MSO to handle the pivot table differently
+-        XML_refreshedVersion, sax_fastparser::UseIf("4", bSlicer),
+-        XML_minRefreshableVersion, sax_fastparser::UseIf("3", bSlicer));
++        XML_refreshedVersion, sax_fastparser::UseIf(bDateFilter ? "5" : "4", bSlicer || bDateFilter),
++        XML_minRefreshableVersion, sax_fastparser::UseIf("3", bSlicer || bDateFilter));
+ 
+     pDefStrm->startElement(XML_cacheSource, XML_type, "worksheet");
+ 
+@@ -985,6 +1042,12 @@ XclExpXmlPivotTables* XclExpXmlPivotTableManager::GetTablesBySheet( SCTAB nTab )
+     return it == m_Tables.end() ? nullptr : it->second.get();
+ }
+ 
++sal_Int32 XclExpXmlPivotTableManager::GetCacheId( const ScDPObject& rDPObj ) const
++{
++    const auto it = maCacheIdMap.find(&rDPObj);
++    return it == maCacheIdMap.end() ? 0 : it->second;
++}
++
+ std::vector<bool> XclExpXmlPivotTableManager::GetSlicerItems( ScDPObject& rDPObj, const OUString& rField, sal_Int32& rCacheId )
+ {
+     const auto it = maCacheIdMap.find(&rDPObj);
+@@ -1426,9 +1489,10 @@ void XclExpXmlPivotTables::SavePivotTableXml( XclExpXmlStream& rStrm, const ScDP
+         XML_dataCaption, "Values",
+         // MS Excel 2010: MSO drops the pivot table extensions of a newer version, like the
+         // repeat item labels of a field; raise it when writing markup of a later version
+-        XML_updatedVersion, "4",
+-        // 글머리: 슬라이서는 createdVersion이 3 이상인 피벗에만 이을 수 있다
+-        XML_createdVersion, sax_fastparser::UseIf("3", !rDPObj.GetSlicerCaches().empty()),
++        XML_updatedVersion, rDPObj.GetDateFilters().empty() ? "4" : "5",
++        XML_minRefreshableVersion, sax_fastparser::UseIf("5", !rDPObj.GetDateFilters().empty()),
++        // 글머리: 슬라이서와 시간 막대는 createdVersion이 3 이상인 피벗에만 이을 수 있다
++        XML_createdVersion, sax_fastparser::UseIf("3", !rDPObj.GetSlicerCaches().empty() || !rDPObj.GetDateFilters().empty()),
+         XML_showDrill, ToPsz10(rSaveData.GetExpandCollapse()),
+         XML_useAutoFormatting, ToPsz10(false),
+         XML_itemPrintTitles, ToPsz10(true),
+@@ -1506,8 +1570,11 @@ void XclExpXmlPivotTables::SavePivotTableXml( XclExpXmlStream& rStrm, const ScDP
+ 
+         sheet::DataPilotFieldOrientation eOrient = pDim->GetOrientation();
+         const bool bSlicerField = lcl_IsSlicerField(rDPObj, pDim->GetName());
+-        const std::vector<bool> aSlicerItems
+-            = bSlicerField ? lcl_GetSlicerItems(rDPObjectModifiable, rCache, i) : std::vector<bool>();
++        std::vector<bool> aSlicerItems;
++        if (bSlicerField)
++            aSlicerItems = lcl_GetSlicerItems(rDPObjectModifiable, rCache, i);
++        else if (lcl_IsDateFilterField(rDPObj, pDim->GetName())) // 날짜 거르기는 항목을 숨기지 않는다
++            aSlicerItems.assign(lcl_GetCacheItemNames(rDPObjectModifiable, rCache, i).size(), true);
+         if (bSlicerField && (eOrient == sheet::DataPilotFieldOrientation_HIDDEN
+                              || eOrient == sheet::DataPilotFieldOrientation_DATA))
+         {
+@@ -1816,6 +1883,8 @@ void XclExpXmlPivotTables::SavePivotTableXml( XclExpXmlStream& rStrm, const ScDP
+                                   XML_showLastColumn, "1");
+     }
+ 
++    saveDateFiltersXml(rStrm, rDPObjectModifiable);
++
+     OUString aBuf = "../pivotCache/pivotCacheDefinition" +
+         OUString::number(nCacheId) +
+         ".xml";
+diff --git a/engine/sc/source/filter/inc/drawingfragment.hxx b/engine/sc/source/filter/inc/drawingfragment.hxx
+index 7082b5f..79944cf 100644
+--- a/engine/sc/source/filter/inc/drawingfragment.hxx
++++ b/engine/sc/source/filter/inc/drawingfragment.hxx
+@@ -62,7 +62,7 @@ public:
+                             const AttributeList& rAttribs,
+                             const OUString& rServiceName );
+ 
+-    void                setSlicerName( const OUString& rName ) { maSlicerName = rName; }
++    void                setSlicerName( const OUString& rName, bool bTimeline ) { maSlicerName = rName; mbTimeline = bTimeline; }
+ 
+ private:
+     virtual void        finalizeXShape(
+@@ -71,6 +71,7 @@ private:
+ 
+     OUString     maMacroName;
+     OUString     maSlicerName;  /// 글머리: 이 도형이 대신 보이는 묶음 안 슬라이서
++    bool         mbTimeline = false; /// 글머리: 그것이 시간 막대인지
+ };
+ 
+ /** Context handler for creation of shapes embedded in group shapes. */
+@@ -102,6 +103,7 @@ private:
+     virtual bool        prepareMceContext( sal_Int32 nElement, const AttributeList& rAttribs ) override;
+     ::oox::core::ContextHandlerRef
+                         createChildContext( sal_Int32 nElement, const ::oox::AttributeList& rAttribs );
++    bool                mbTimeline = false;     /// 글머리: maSlicerName이 시간 막대의 것인지
+ 
+     OUString            maSlicerName;           /// 글머리: 읽던 Choice에 든 슬라이서의 이름
+     bool                mbSlicerChoice = false; /// 글머리: 슬라이서의 Choice를 읽는 중
+@@ -125,6 +127,7 @@ private:
+ 
+     typedef ::std::unique_ptr< ShapeAnchor > ShapeAnchorRef;
+ 
++    bool                mbTimeline = false;     /// 글머리: maSlicerName이 시간 막대의 것인지
+     cpo::uno::Reference< css::drawing::XShapes >
+                         mxDrawPage;             /// Drawing page of this sheet.
+     ::oox::drawingml::ShapePtr mxShape;         /// Current top-level shape.
+diff --git a/engine/sc/source/filter/inc/pivottablebuffer.hxx b/engine/sc/source/filter/inc/pivottablebuffer.hxx
+index 3b7819a..59a8818 100644
+--- a/engine/sc/source/filter/inc/pivottablebuffer.hxx
++++ b/engine/sc/source/filter/inc/pivottablebuffer.hxx
+@@ -227,6 +227,11 @@ public:
+     void                importFilter( const AttributeList& rAttribs );
+     /** Reads additional settings of a field filter from the top10 element. */
+     void                importTop10( const AttributeList& rAttribs );
++    /** 글머리: 날짜 거르기의 조건들 */
++    void                importCustomFilters( const AttributeList& rAttribs );
++    void                importCustomFilter( const AttributeList& rAttribs );
++    void                importDynamicFilter( const AttributeList& rAttribs );
++    void                importFilterExt( const AttributeList& rAttribs );
+ 
+     /** Reads the settings of a field filter from the PTFILTER record. */
+     void                importPTFilter( SequenceInputStream& rStrm );
+@@ -236,9 +241,13 @@ public:
+     /** Applies the filter to the associated pivot table field if possible. */
+     void                finalizeImport();
+ 
++    /** 글머리: 이 필드에 건, 계산할 수 있는 날짜 거르기. 아니면 nullptr */
++    const ScPivotDateFilter* getDateFilter( sal_Int32 nField ) const;
++
+ private:
+     const PivotTable&   mrPivotTable;
+     PTFilterModel       maModel;
++    ScPivotDateFilter   maDateFilter;
+ };
+ 
+ struct PTDefinitionModel : public AutoFormatModel
+@@ -396,6 +405,8 @@ private:
+ 
+     /** 글머리: 이 피벗을 거르는 슬라이서 캐시를 모으고, 묶은 필드의 항목 이름을 마련한다 */
+     void                prepareSlicerCaches();
++    /** 글머리: 이 피벗의 날짜 거르기와 시간 막대를 필드마다 모은다 */
++    std::vector< ScPivotDateFilter > collectDateFilters() const;
+ 
+     /** Reads a field index for the row or column dimension. */
+     static void         importField( IndexVector& orFields, const AttributeList& rAttribs );
+@@ -436,6 +447,10 @@ public:
+                             std::vector< std::pair< sal_Int32, OUString > >&& rPivotTables );
+     /** 글머리: 이 피벗에 이어진 슬라이서 캐시들 */
+     std::vector< ScSlicerCache > getSlicerCaches( sal_Int16 nCalcSheet, const OUString& rPivotName ) const;
++    /** 글머리: 시간 막대 캐시도 같은 꼴로 둔다 */
++    void                insertTimeline( const ScPivotDateFilter& rTimeline,
++                            std::vector< std::pair< sal_Int32, OUString > >&& rPivotTables );
++    std::vector< ScPivotDateFilter > getTimelines( sal_Int16 nCalcSheet, const OUString& rPivotName ) const;
+ 
+     /** Inserts all pivot tables into the sheet. */
+     void                finalizeImport();
+@@ -444,6 +459,7 @@ private:
+     typedef RefVector< PivotTable > PivotTableVector;
+     PivotTableVector    maTables;
+     std::vector< std::pair< ScSlicerCache, std::vector< std::pair< sal_Int32, OUString > > > > maSlicerCaches;
++    std::vector< std::pair< ScPivotDateFilter, std::vector< std::pair< sal_Int32, OUString > > > > maTimelines;
+ };
+ 
+ } // namespace oox::xls
+diff --git a/engine/sc/source/filter/inc/tablebuffer.hxx b/engine/sc/source/filter/inc/tablebuffer.hxx
+index dc0f75a..f03a009 100644
+--- a/engine/sc/source/filter/inc/tablebuffer.hxx
++++ b/engine/sc/source/filter/inc/tablebuffer.hxx
+@@ -139,14 +139,15 @@ public:
+ 
+     /** 글머리: 슬라이서 보기 하나를 읽어 둔다 */
+     void                importSlicer( const AttributeList& rAttribs );
++    void                importTimeline( const AttributeList& rAttribs );
+     /** 글머리: 사용자 정의 스타일을 쓰는 슬라이서에 스타일의 내용을 달고, 없는 스타일의 이름은 지운다 */
+     void                finalizeSlicerStyles( const OUString& rStylesPath );
+     void                insertSlicerCache( const ScSlicerCache& rCache, sal_Int32 nTableId, sal_Int32 nColumnId );
+     /** 글머리: 피벗에 이어 붙인 캐시. 이 캐시를 쓰는 슬라이서를 살린다 */
+     void                insertPivotSlicerCache( const OUString& rName );
+-    /** 글머리: 표나 피벗에 이어진 슬라이서의 설정, 없으면 nullptr */
++    /** 글머리: 표나 피벗에 이어진 슬라이서나 시간 막대의 설정, 없으면 nullptr */
+     const cpo::uno::Sequence< css::beans::PropertyValue >*
+-                        getSlicer( const OUString& rName ) const;
++                        getSlicer( const OUString& rName, bool bTimeline ) const;
+ 
+ private:
+     /** Inserts the passed table into the maps according to its identifier and name. */
+@@ -159,6 +160,7 @@ private:
+     RefMap< sal_Int32, Table >  maIdTables;
+     RefMap< OUString, Table >   maNameTables;
+     std::map< OUString, cpo::uno::Sequence< css::beans::PropertyValue > > maSlicers; /// 대문자 이름별
++    std::map< OUString, cpo::uno::Sequence< css::beans::PropertyValue > > maTimelines; /// 슬라이서와 이름이 겹칠 수 있다
+     std::set< OUString >        maSlicerCacheNames; /// 표나 피벗에 이어진 캐시의 대문자 이름
+ };
+ 
+diff --git a/engine/sc/source/filter/inc/tablefragment.hxx b/engine/sc/source/filter/inc/tablefragment.hxx
+index a2e90e9..4871173 100644
+--- a/engine/sc/source/filter/inc/tablefragment.hxx
++++ b/engine/sc/source/filter/inc/tablefragment.hxx
+@@ -47,7 +47,7 @@ private:
+     Table&              mrTable;
+ };
+ 
+-/** 글머리: 슬라이서와 슬라이서 캐시 부품을 읽는다. 표나 피벗에 이어진 것만 남긴다 */
++/** 글머리: 슬라이서와 시간 막대, 그 캐시 부품을 읽는다. 표나 피벗에 이어진 것만 남긴다 */
+ class SlicerFragment : public WorkbookFragmentBase
+ {
+ public:
+@@ -55,7 +55,7 @@ public:
+                             const WorkbookHelper& rHelper,
+                             const OUString& rFragmentPath );
+ 
+-    /** 관계에 걸린 부품을 모두 읽는다. rType은 slicer나 slicerCache */
++    /** 관계에 걸린 부품을 모두 읽는다. rType은 slicer, slicerCache, timeline, timelineCache */
+     static void         importParts( WorkbookHelper& rHelper, const ::oox::core::Relations& rRelations,
+                             std::u16string_view rType );
+ 
+@@ -67,6 +67,7 @@ private:
+     void                importSettings( const AttributeList& rAttribs );
+ 
+     ScSlicerCache       maCache;
++    ScPivotDateFilter   maTimeline;                 /// 시간 막대 캐시일 때만
+     sal_Int32           mnTableId = 0;
+     sal_Int32           mnColumnId = 0;
+     bool                mbTabular = false;          /// 캐시가 피벗의 목록을 쓴다
+diff --git a/engine/sc/source/filter/inc/xedbdata.hxx b/engine/sc/source/filter/inc/xedbdata.hxx
+index c947211..3ba775f 100644
+--- a/engine/sc/source/filter/inc/xedbdata.hxx
++++ b/engine/sc/source/filter/inc/xedbdata.hxx
+@@ -25,14 +25,18 @@
+ #include <com/sun/star/beans/PropertyValue.hpp>
+ #include <comphelper/sequenceashashmap.hxx>
+ #include <dbdata.hxx>
++#include <sax/fshelper.hxx>
+ 
+ #include <map>
++#include <optional>
++#include <set>
+ #include <vector>
+ 
++class ScDPObject;
+ class SdrObject;
+ 
+ /** 글머리: 슬라이서가 거르는 것. Kept는 엑셀이 받지 않는 상태라 우리만 읽게 남긴 것이다 */
+-enum class XclExpSlicerKind { Table, Pivot, Kept };
++enum class XclExpSlicerKind { Table, Pivot, Kept, Timeline };
+ 
+ /** 글머리: 새로 매긴 표 번호와 열 번호에 맞춘 슬라이서 캐시 */
+ struct XclExpSlicerCache
+@@ -48,10 +52,13 @@ struct XclExpSlicerCache
+     std::vector< std::pair< SCTAB, OUString > > maPivots = {}; /// 거르는 피벗들, 비면 표 슬라이서
+     std::vector< bool > maItems = {};   /// 피벗 캐시 항목 차례대로 골랐는지
+     bool            mbKept = false;     /// 머리글을 끈 표, 항목을 맞출 수 없는 피벗
++    std::optional< ScPivotDateFilter > moTimeline = {}; /// 시간 막대만: 막대와 그 거르기
++    sal_Int32       mnField = 0;        /// 시간 막대만: 피벗 캐시에서 필드의 자리
++    sal_Int32       mnFilterId = 0;     /// 시간 막대만: 피벗의 filters에 적은 번호
+ 
+     XclExpSlicerKind    GetKind() const
+     {
+-        return mbKept ? XclExpSlicerKind::Kept : maPivots.empty() ? XclExpSlicerKind::Table : XclExpSlicerKind::Pivot;
++        return moTimeline ? XclExpSlicerKind::Timeline : mbKept ? XclExpSlicerKind::Kept : maPivots.empty() ? XclExpSlicerKind::Table : XclExpSlicerKind::Pivot;
+     }
+ };
+ 
+@@ -103,7 +110,7 @@ public:
+     void                InitializeSlicers();
+     rtl::Reference< XclExpTables > GetTablesBySheet( SCTAB nTab );
+ 
+-    /** 글머리: 읽을 때 슬라이서 설정을 달아 둔 도형인지 */
++    /** 글머리: 읽을 때 슬라이서나 시간 막대의 설정을 달아 둔 도형인지 */
+     static bool         IsSlicer( const SdrObject& rObj );
+     /** 글머리: 저장할 수 있는 슬라이서면 "썼음"으로 표시하고 저장할 이름을 돌려준다, 아니면 빈 글 */
+     OUString            TakeSlicerName( const SdrObject& rObj, XclExpSlicerKind& reKind );
+@@ -113,6 +120,9 @@ public:
+     void                SaveSlicersXml( XclExpXmlStream& rStrm, SCTAB nTab, XclExpSlicerKind eKind );
+     /** 글머리: 슬라이서 캐시 부품들과 통합 문서의 확장 요소를 쓴다 */
+     void                SaveSlicerCachesXml( XclExpXmlStream& rStrm );
++    /** 글머리: 시간 막대와 그 캐시도 같은 차례로 쓴다 */
++    void                SaveTimelinesXml( XclExpXmlStream& rStrm, SCTAB nTab );
++    void                SaveTimelineCachesXml( XclExpXmlStream& rStrm );
+ 
+     /** 글머리: 사용자 정의 슬라이서 스타일. 머리글과 전체는 표 스타일에, 항목들은 확장 요소에 적는다 */
+     size_t              GetSlicerStyleCount() const { return maSlicerStyles.size(); }
+@@ -121,13 +131,19 @@ public:
+     void                SaveSlicerTableStylesXml( XclExpXmlStream& rStrm, size_t nFirstDxf ) const;
+     void                SaveSlicerStylesXml( XclExpXmlStream& rStrm ) const;
+ 
++    /** 글머리: 날짜 거르기의 autoFilter. 시간 막대 부품에서는 속 요소에 접두사를 붙인다 */
++    static void         SaveDateAutoFilterXml( const sax_fastparser::FSHelperPtr& pStrm, const ScPivotDateFilter& rFilter, bool bTimeline );
++
+ private:
+     void                AddPivotSlicerCaches();
++    void                SaveSlicerStyleExtXml( XclExpXmlStream& rStrm, bool bTimeline ) const;
++    void                AddTimelineCaches( ScDPObject& rPivot, const std::pair< SCTAB, OUString >& rPivotId );
+ 
+     std::vector< XclExpSlicerCache > maSlicerCaches;
+     std::vector< XclExpSlicer > maSlicers;
+     /// 대문자 이름별로 이름과 요소들(이름은 요소의 종류, 값은 dxf의 속 XML)
+     std::map< OUString, std::pair< OUString, cpo::uno::Sequence< css::beans::PropertyValue > > > maSlicerStyles;
++    std::set< OUString > maTimelineStyles; /// 그 가운데 시간 막대의 것
+ 
+     typedef ::std::map< SCTAB, rtl::Reference< XclExpTables > > TablesMapType;
+     TablesMapType maTablesMap;
+diff --git a/engine/sc/source/filter/inc/xepivotxml.hxx b/engine/sc/source/filter/inc/xepivotxml.hxx
+index cb7acff..73a1c21 100644
+--- a/engine/sc/source/filter/inc/xepivotxml.hxx
++++ b/engine/sc/source/filter/inc/xepivotxml.hxx
+@@ -82,6 +82,8 @@ public:
+ 
+     XclExpXmlPivotCaches& GetCaches();
+     XclExpXmlPivotTables* GetTablesBySheet(SCTAB nTab);
++    /** 글머리: 이 피벗이 쓰는 캐시의 번호, 저장하지 않으면 0 */
++    sal_Int32 GetCacheId(const ScDPObject& rDPObj) const;
+     /** 글머리: 필드의 캐시 항목마다 보이는지와 캐시 번호. 짝이 안 맞거나 다 숨겼으면 빈 목록 */
+     std::vector<bool> GetSlicerItems(ScDPObject& rDPObj, const OUString& rField, sal_Int32& rCacheId);
+ 
+diff --git a/engine/sc/source/filter/oox/drawingfragment.cxx b/engine/sc/source/filter/oox/drawingfragment.cxx
+index 3c8fdf9..4e98be4 100644
+--- a/engine/sc/source/filter/oox/drawingfragment.cxx
++++ b/engine/sc/source/filter/oox/drawingfragment.cxx
+@@ -60,6 +60,7 @@
+ #include <tablebuffer.hxx>
+ #include <themebuffer.hxx>
+ #include <worksheetbuffer.hxx>
++#include <algorithm>
+ #include <utility>
+ 
+ namespace oox::xls {
+@@ -111,6 +112,14 @@ static void lcl_setSlicerProps( const Reference< XShape >& rxShape, const Sequen
+     Any aGrabBag;
+     pObj->GetGrabBagItem( aGrabBag );
+     Sequence< PropertyValue > aProperties;
++    // 시간 막대는 화면에서 슬라이서로 다루지 않게 이름을 달리한다
++    if( std::any_of( rSlicer.begin(), rSlicer.end(), []( const PropertyValue& r ) { return r.Name == "ShowTimeLevel"; } ) )
++    {
++        aGrabBag >>= aProperties;
++        pObj->SetGrabBagItem( Any( comphelper::concatSequences( aProperties,
++            Sequence< PropertyValue >{ comphelper::makePropertyValue( u"mso-timeline"_ustr, rSlicer ) } ) ) );
++        return;
++    }
+     aGrabBag >>= aProperties;
+     pObj->SetGrabBagItem( Any( comphelper::concatSequences( aProperties,
+         Sequence< PropertyValue >{ comphelper::makePropertyValue( u"mso-slicer"_ustr, rSlicer ) } ) ) );
+@@ -120,7 +129,7 @@ static void lcl_setSlicerProps( const Reference< XShape >& rxShape, const Sequen
+ static bool lcl_isSlicerChoice( const AttributeList& rAttribs )
+ {
+     const OUString aRequires = rAttribs.getStringDefaulted( XML_Requires );
+-    return aRequires == "sle15" || aRequires == "loext";
++    return aRequires == "sle15" || aRequires == "tsle" || aRequires == "loext";
+ }
+ 
+ Shape::Shape( const WorksheetHelper& rHelper, const AttributeList& rAttribs, const OUString& rServiceName ) :
+@@ -150,7 +159,7 @@ void Shape::finalizeXShape( XmlFilterBase& rFilter, const Reference< XShapes >&
+             pObj->setHyperlink(sURL);
+     }
+     if( !maSlicerName.isEmpty() )
+-        if( const Sequence< PropertyValue >* pSlicer = getTables().getSlicer( maSlicerName ) )
++        if( const Sequence< PropertyValue >* pSlicer = getTables().getSlicer( maSlicerName, mbTimeline ) )
+             lcl_setSlicerProps( mxShape, *pSlicer );
+ }
+ 
+@@ -232,8 +241,11 @@ ContextHandlerRef GroupShapeContext::onCreateContext(
+         case A_TOKEN( graphic ):
+             return nElement == A_TOKEN( graphicData ) ? this : nullptr;
+         case A_TOKEN( graphicData ):
+-            if( nElement == SLE_TOKEN( slicer ) )
++            if( nElement == SLE_TOKEN( slicer ) || nElement == TSLE_TOKEN( timeslicer ) )
++            {
+                 maSlicerName = rAttribs.getXString( XML_name, OUString() );
++                mbTimeline = nElement == TSLE_TOKEN( timeslicer );
++            }
+             return nullptr;
+     }
+     if( (mbSlicerChoice && getCurrentElementWithMce() == MCE_TOKEN( Choice ))
+@@ -245,7 +257,7 @@ ContextHandlerRef GroupShapeContext::onCreateContext(
+     if( !maSlicerName.isEmpty() && mpGroupShapePtr->getChildren().size() > nChildren
+         && getCurrentElementWithMce() == MCE_TOKEN( Fallback ) )
+         if( auto pShape = dynamic_cast< Shape* >( mpGroupShapePtr->getChildren().back().get() ) )
+-            pShape->setSlicerName( std::exchange( maSlicerName, OUString() ) );
++            pShape->setSlicerName( std::exchange( maSlicerName, OUString() ), mbTimeline );
+     return xContext;
+ }
+ 
+@@ -353,8 +365,11 @@ ContextHandlerRef DrawingFragment::onCreateContext( sal_Int32 nElement, const At
+             if( nElement == A_TOKEN( graphicData ) ) return this;
+         break;
+         case A_TOKEN( graphicData ):
+-            if( nElement == SLE_TOKEN( slicer ) )
++            if( nElement == SLE_TOKEN( slicer ) || nElement == TSLE_TOKEN( timeslicer ) )
++            {
+                 maSlicerName = rAttribs.getXString( XML_name, OUString() );
++                mbTimeline = nElement == TSLE_TOKEN( timeslicer );
++            }
+         break;
+ 
+         case XDR_TOKEN( from ):
+@@ -425,7 +440,7 @@ void DrawingFragment::onEndElement()
+                 break;
+             }
+ 
+-            const Sequence< PropertyValue >* pSlicer = maSlicerName.isEmpty() ? nullptr : getTables().getSlicer( maSlicerName );
++            const Sequence< PropertyValue >* pSlicer = maSlicerName.isEmpty() ? nullptr : getTables().getSlicer( maSlicerName, mbTimeline );
+             const bool bSlicerBox = pSlicer && !mxShape;
+             if( bSlicerBox )
+             {
+diff --git a/engine/sc/source/filter/oox/pivottablebuffer.cxx b/engine/sc/source/filter/oox/pivottablebuffer.cxx
+index cb888c1..af1b4e9 100644
+--- a/engine/sc/source/filter/oox/pivottablebuffer.cxx
++++ b/engine/sc/source/filter/oox/pivottablebuffer.cxx
+@@ -978,6 +978,53 @@ void PivotTableFilter::importFilter( const AttributeList& rAttribs )
+     maModel.mnId           = rAttribs.getInteger( XML_id, -1 );
+     maModel.mnMeasureField = rAttribs.getInteger( XML_iMeasureFld, -1 );
+     maModel.mnMeasureHier  = rAttribs.getInteger( XML_iMeasureHier, -1 );
++    maDateFilter.maType    = rAttribs.getStringDefaulted( XML_type );
++    maDateFilter.maName    = maModel.maName;
++}
++
++void PivotTableFilter::importCustomFilters( const AttributeList& rAttribs )
++{
++    maDateFilter.mbAnd = rAttribs.getBool( XML_and, false );
++}
++
++void PivotTableFilter::importCustomFilter( const AttributeList& rAttribs )
++{
++    maDateFilter.maConditions.emplace_back( rAttribs.getString( XML_operator, u"equal"_ustr ), rAttribs.getDouble( XML_val, 0.0 ) );
++}
++
++void PivotTableFilter::importDynamicFilter( const AttributeList& rAttribs )
++{
++    // 엑셀이 저장할 때의 기간 그대로 거른다. 끝 날짜는 들지 않는다
++    maDateFilter.mbDynamic = maDateFilter.mbAnd = true;
++    if( rAttribs.hasAttribute( XML_val ) && rAttribs.hasAttribute( XML_maxVal ) )
++        maDateFilter.maConditions = { { u"greaterThanOrEqual"_ustr, rAttribs.getDouble( XML_val, 0.0 ) },
++                                      { u"lessThan"_ustr, rAttribs.getDouble( XML_maxVal, 0.0 ) } };
++}
++
++void PivotTableFilter::importFilterExt( const AttributeList& rAttribs )
++{
++    maDateFilter.mbWholeDay = rAttribs.getBool( XML_useWholeDay, false );
++}
++
++const ScPivotDateFilter* PivotTableFilter::getDateFilter( sal_Int32 nField ) const
++{
++    if( maModel.mnField != nField )
++        return nullptr;
++    const OUString& rType = maDateFilter.maType;
++    const auto& rConditions = maDateFilter.maConditions;
++    if( maDateFilter.mbDynamic )
++    {
++        const sal_Int32 nPart = rType.copy( std::min< sal_Int32 >( 1, rType.getLength() ) ).toInt32();
++        const bool bPart = nPart >= 1 && ((rType.startsWith( "M" ) && nPart <= 12) || (rType.startsWith( "Q" ) && nPart <= 4));
++        return bPart || !rConditions.empty() ? &maDateFilter : nullptr;
++    }
++    // 글자 거르기와 값 거르기도 같은 요소를 쓰므로 종류의 이름으로 가린다
++    static constexpr OUString aOperators[] = { u"equal"_ustr, u"notEqual"_ustr, u"greaterThan"_ustr,
++        u"greaterThanOrEqual"_ustr, u"lessThan"_ustr, u"lessThanOrEqual"_ustr };
++    return rType.startsWith( "date" ) && !rConditions.empty()
++        && std::all_of( rConditions.begin(), rConditions.end(), []( const auto& rCondition ) {
++               return rCondition.second > 0.0 && std::find( std::begin( aOperators ), std::end( aOperators ), rCondition.first )
++                   != std::end( aOperators ); } ) ? &maDateFilter : nullptr;
+ }
+ 
+ void PivotTableFilter::importTop10( const AttributeList& rAttribs )
+@@ -1504,6 +1551,8 @@ void PivotTable::finalizeImport()
+         mpDPObject->setStyleInfo(std::move(maStyleInfo));
+ 
+         mpDPObject->SetSlicerCaches( std::vector< ScSlicerCache >( maSlicerCaches ) );
++        std::vector< ScPivotDateFilter > aDateFilters = collectDateFilters();
++        mpDPObject->SetDateFilters( std::vector< ScPivotDateFilter >( aDateFilters ) );
+ 
+         // insert the DataPilot table into the sheet
+         ScDocument& rDoc = getDocImport().getDoc();
+@@ -1513,6 +1562,9 @@ void PivotTable::finalizeImport()
+         for( const ScSlicerCache& rCache : maSlicerCaches )
+             if( !rCache.maName.isEmpty() )
+                 getTables().insertPivotSlicerCache( rCache.maName );
++        for( const ScPivotDateFilter& rFilter : aDateFilters )
++            if( !rFilter.maTimeline.isEmpty() )
++                getTables().insertPivotSlicerCache( rFilter.maTimeline );
+     }
+     catch( cpo::uno::Exception& )
+     {
+@@ -1691,6 +1743,39 @@ void PivotTable::prepareSlicerCaches()
+     }
+ }
+ 
++std::vector< ScPivotDateFilter > PivotTable::collectDateFilters() const
++{
++    std::vector< ScPivotDateFilter > aFilters;
++    const std::vector< ScPivotDateFilter > aTimelines = getPivotTables().getTimelines(
++        static_cast< sal_Int16 >( maLocationModel.maRange.aStart.Tab() ), maDefModel.maName );
++    for( sal_Int32 nField = 0; const PivotCacheField* pCacheField = getCacheField( nField ); ++nField )
++    {
++        const PivotTableField* pTableField = maFields.get( nField ).get();
++        if( !pTableField || !pCacheField->isDatabaseField() || pTableField->getDPFieldName().isEmpty() )
++            continue;
++        ScPivotDateFilter aNew;
++        for( const auto& rxFilter : maFilters )
++            if( const ScPivotDateFilter* pFilter = rxFilter->getDateFilter( nField ) )
++                aNew = *pFilter;
++        const auto it = std::find_if( aTimelines.begin(), aTimelines.end(),
++            [&]( const ScPivotDateFilter& r ) { return r.maField == pCacheField->getName(); } );
++        if( it != aTimelines.end() )
++        {
++            aNew.maTimeline = it->maTimeline;
++            aNew.maBoundsStart = it->maBoundsStart;
++            aNew.maBoundsEnd = it->maBoundsEnd;
++            aNew.maSelectionStart = it->maSelectionStart;
++            aNew.maSelectionEnd = it->maSelectionEnd;
++            aNew.mbSingleRange = it->mbSingleRange;
++        }
++        if( aNew.maType.isEmpty() && aNew.maTimeline.isEmpty() )
++            continue;
++        aNew.maField = pTableField->getDPFieldName();
++        aFilters.push_back( aNew );
++    }
++    return aFilters;
++}
++
+ PivotTableField* PivotTable::getTableField( sal_Int32 nFieldIdx )
+ {
+     return (nFieldIdx == OOX_PT_DATALAYOUTFIELD) ? &maDataField : maFields.get( nFieldIdx ).get();
+@@ -1746,6 +1831,27 @@ std::vector< ScSlicerCache > PivotTableBuffer::getSlicerCaches( sal_Int16 nCalcS
+     return aCaches;
+ }
+ 
++void PivotTableBuffer::insertTimeline( const ScPivotDateFilter& rTimeline, std::vector< std::pair< sal_Int32, OUString > >&& rPivotTables )
++{
++    const CharClass& rCharClass = ScGlobal::getCharClass();
++    const OUString aUpperName = rCharClass.uppercase( rTimeline.maTimeline );
++    if( aUpperName.isEmpty() || aUpperName.getLength() > 255
++        || std::any_of( maTimelines.begin(), maTimelines.end(), [&]( const auto& rEntry ) {
++               return rCharClass.uppercase( rEntry.first.maTimeline ) == aUpperName; } ) )
++        return;
++    maTimelines.emplace_back( rTimeline, std::move( rPivotTables ) );
++}
++
++std::vector< ScPivotDateFilter > PivotTableBuffer::getTimelines( sal_Int16 nCalcSheet, const OUString& rPivotName ) const
++{
++    std::vector< ScPivotDateFilter > aTimelines;
++    for( const auto& [ rTimeline, rPivotTables ] : maTimelines )
++        if( std::any_of( rPivotTables.begin(), rPivotTables.end(), [&]( const auto& rPivot ) {
++                return rPivot.second == rPivotName && getWorksheets().getCalcSheetIndexById( rPivot.first ) == nCalcSheet; } ) )
++            aTimelines.push_back( rTimeline );
++    return aTimelines;
++}
++
+ void PivotTableBuffer::finalizeImport()
+ {
+     if(maTables.empty())
+diff --git a/engine/sc/source/filter/oox/pivottablefragment.cxx b/engine/sc/source/filter/oox/pivottablefragment.cxx
+index 565f57b..4ef1cce 100644
+--- a/engine/sc/source/filter/oox/pivottablefragment.cxx
++++ b/engine/sc/source/filter/oox/pivottablefragment.cxx
+@@ -124,13 +124,25 @@ ContextHandlerRef PivotTableFilterContext::onCreateContext( sal_Int32 nElement,
+     switch( getCurrentElement() )
+     {
+         case XLS_TOKEN( filter ):
+-            if( nElement == XLS_TOKEN( autoFilter ) ) return this;
++            if( nElement == XLS_TOKEN( autoFilter ) || nElement == XLS_TOKEN( extLst ) ) return this;
+         break;
+         case XLS_TOKEN( autoFilter ):
+             if( nElement == XLS_TOKEN( filterColumn ) ) return this;
+         break;
+         case XLS_TOKEN( filterColumn ):
+             if( nElement == XLS_TOKEN( top10 ) ) mrTableFilter.importTop10( rAttribs );
++            // 글머리: 날짜 거르기
++            if( nElement == XLS_TOKEN( dynamicFilter ) ) mrTableFilter.importDynamicFilter( rAttribs );
++            if( nElement == XLS_TOKEN( customFilters ) ) { mrTableFilter.importCustomFilters( rAttribs ); return this; }
++        break;
++        case XLS_TOKEN( customFilters ):
++            if( nElement == XLS_TOKEN( customFilter ) ) mrTableFilter.importCustomFilter( rAttribs );
++        break;
++        case XLS_TOKEN( extLst ):
++            if( nElement == XLS_TOKEN( ext ) ) return this;
++        break;
++        case XLS_TOKEN( ext ):
++            if( nElement == X15_TOKEN( pivotFilter ) ) mrTableFilter.importFilterExt( rAttribs );
+         break;
+     }
+     return nullptr;
+diff --git a/engine/sc/source/filter/oox/tablebuffer.cxx b/engine/sc/source/filter/oox/tablebuffer.cxx
+index cdbfb3b..c897ec6 100644
+--- a/engine/sc/source/filter/oox/tablebuffer.cxx
++++ b/engine/sc/source/filter/oox/tablebuffer.cxx
+@@ -353,11 +353,18 @@ void TableBuffer::finalizeSlicerStyles( const OUString& rStylesPath )
+         u"SlicerStyleLight1", u"SlicerStyleLight2", u"SlicerStyleLight3", u"SlicerStyleLight4",
+         u"SlicerStyleLight5", u"SlicerStyleLight6", u"SlicerStyleOther1", u"SlicerStyleOther2",
+         u"SlicerStyleDark1",  u"SlicerStyleDark2",  u"SlicerStyleDark3",  u"SlicerStyleDark4",
+-        u"SlicerStyleDark5",  u"SlicerStyleDark6" };
++        u"SlicerStyleDark5",  u"SlicerStyleDark6",
++        u"TimelineStyleLight1", u"TimelineStyleLight2", u"TimelineStyleLight3", u"TimelineStyleLight4",
++        u"TimelineStyleLight5", u"TimelineStyleLight6", u"TimelineStyleDark1", u"TimelineStyleDark2",
++        u"TimelineStyleDark3", u"TimelineStyleDark4", u"TimelineStyleDark5", u"TimelineStyleDark6" };
+     std::map< OUString, std::vector< css::beans::PropertyValue > > aStyles; // 쓰이는 사용자 정의 스타일
+-    for( auto& [ rKey, rSlicer ] : maSlicers )
++    std::vector< Sequence< css::beans::PropertyValue >* > aSlicers;
++    for( auto* pSlicers : { &maSlicers, &maTimelines } )
++        for( auto& [ rKey, rSlicer ] : *pSlicers )
++            aSlicers.push_back( &rSlicer );
++    for( const auto* pSlicer : aSlicers )
+     {
+-        const OUString aStyle = comphelper::SequenceAsHashMap( rSlicer ).getUnpackedValueOrDefault( u"Style"_ustr, OUString() );
++        const OUString aStyle = comphelper::SequenceAsHashMap( *pSlicer ).getUnpackedValueOrDefault( u"Style"_ustr, OUString() );
+         if( !aStyle.isEmpty() && std::find( std::begin( aBuiltIn ), std::end( aBuiltIn ), std::u16string_view( aStyle ) ) == std::end( aBuiltIn ) )
+             aStyles[ aStyle ];
+     }
+@@ -367,7 +374,7 @@ void TableBuffer::finalizeSlicerStyles( const OUString& rStylesPath )
+     const Reference< css::xml::dom::XDocument > xDocument = getOoxFilter().importFragment( rStylesPath );
+     const Reference< css::xml::dom::XNode > xRoot = lcl_getChild( xDocument, u"styleSheet" );
+     const Reference< css::xml::dom::XNode > xExtLst = lcl_getChild( xRoot, u"extLst" );
+-    Reference< css::xml::dom::XNode > xItemDxfs, xSlicerStyles;
++    Reference< css::xml::dom::XNode > xItemDxfs, xSlicerStyles, xTimelineDxfs, xTimelineStyles;
+     for( sal_Int32 i = 0; const Reference< css::xml::dom::XNode > xExt = lcl_getChild( xExtLst, u"ext", i ); ++i )
+     {
+         const OUString aUri = lcl_getAttribute( xExt, u"uri"_ustr );
+@@ -375,23 +382,29 @@ void TableBuffer::finalizeSlicerStyles( const OUString& rStylesPath )
+             xItemDxfs = lcl_getChild( xExt, u"dxfs" );
+         else if( aUri.equalsIgnoreAsciiCase( "{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}" ) )
+             xSlicerStyles = lcl_getChild( xExt, u"slicerStyles" );
++        else if( aUri.equalsIgnoreAsciiCase( "{A0A4C193-F2C1-4fcb-8827-314CF55A85BB}" ) )
++            xTimelineDxfs = lcl_getChild( xExt, u"dxfs" );
++        else if( aUri.equalsIgnoreAsciiCase( "{9260A510-F301-46a8-8635-F512D64BE5F5}" ) )
++            xTimelineStyles = lcl_getChild( xExt, u"timelineStyles" );
+     }
+     const Reference< css::xml::dom::XNode > xTableStyles = lcl_getChild( xRoot, u"tableStyles" );
+     for( auto& [ rName, rElements ] : aStyles )
+     {
+         const Reference< css::xml::dom::XNode > xSlicerStyle = lcl_findStyle( xSlicerStyles, rName );
++        const Reference< css::xml::dom::XNode > xTimelineStyle = lcl_findStyle( xTimelineStyles, rName );
+         const Reference< css::xml::dom::XNode > xTableStyle = lcl_findStyle( xTableStyles, rName );
+         // 표에도 쓰는 스타일이면 표 스타일로 따로 저장되므로 겹쳐 쓰지 않는다
+         const OUString aForTable = lcl_getAttribute( xTableStyle, u"table"_ustr );
+-        if( !xSlicerStyle.is() || (aForTable != "0" && aForTable != "false") )
++        if( (!xSlicerStyle.is() && !xTimelineStyle.is()) || (aForTable != "0" && aForTable != "false") )
+             continue;
+         lcl_readStyleElements( rElements, xTableStyle, lcl_getChild( xRoot, u"dxfs" ) );
+         lcl_readStyleElements( rElements, lcl_getChild( xSlicerStyle, u"slicerStyleElements" ), xItemDxfs );
++        lcl_readStyleElements( rElements, lcl_getChild( xTimelineStyle, u"timelineStyleElements" ), xTimelineDxfs );
+     }
+ 
+-    for( auto& [ rKey, rSlicer ] : maSlicers )
++    for( auto* pSlicer : aSlicers )
+     {
+-        comphelper::SequenceAsHashMap aProps( rSlicer );
++        comphelper::SequenceAsHashMap aProps( *pSlicer );
+         const auto it = aStyles.find( aProps.getUnpackedValueOrDefault( u"Style"_ustr, OUString() ) );
+         if( it == aStyles.end() )
+             continue;
+@@ -399,7 +412,7 @@ void TableBuffer::finalizeSlicerStyles( const OUString& rStylesPath )
+             aProps[ u"Style"_ustr ] <<= OUString();
+         else
+             aProps[ u"StyleElements"_ustr ] <<= comphelper::containerToSequence( it->second );
+-        rSlicer = aProps.getAsConstPropertyValueList();
++        *pSlicer = aProps.getAsConstPropertyValueList();
+     }
+ }
+ 
+@@ -430,6 +443,32 @@ void TableBuffer::importSlicer( const AttributeList& rAttribs )
+             comphelper::makePropertyValue( u"LockedPosition"_ustr, rAttribs.getBool( XML_lockedPosition, false ) ) } );
+ }
+ 
++void TableBuffer::importTimeline( const AttributeList& rAttribs )
++{
++    const OUString aName = rAttribs.getXString( XML_name, OUString() );
++    const OUString aCache = rAttribs.getXString( XML_cache, OUString() );
++    const OUString aCaption = rAttribs.getXString( XML_caption, OUString() );
++    if( aName.isEmpty() || aName.getLength() > 32000 || aCache.isEmpty() || aCaption.getLength() > 32767 )
++        return;
++
++    // 0은 연, 1은 분기, 2는 월, 3은 일
++    const sal_uInt32 nLevel = rAttribs.getUnsigned( XML_level, 2 );
++    const sal_uInt32 nSelectionLevel = rAttribs.getUnsigned( XML_selectionLevel, 2 );
++    maTimelines.try_emplace( ScGlobal::getCharClass().uppercase( aName ),
++        Sequence< css::beans::PropertyValue >{
++            comphelper::makePropertyValue( u"Name"_ustr, aName ),
++            comphelper::makePropertyValue( u"Cache"_ustr, aCache ),
++            comphelper::makePropertyValue( u"Caption"_ustr, aCaption ),
++            comphelper::makePropertyValue( u"Style"_ustr, rAttribs.getXString( XML_style, OUString() ) ),
++            comphelper::makePropertyValue( u"ShowHeader"_ustr, rAttribs.getBool( XML_showHeader, true ) ),
++            comphelper::makePropertyValue( u"ShowSelectionLabel"_ustr, rAttribs.getBool( XML_showSelectionLabel, true ) ),
++            comphelper::makePropertyValue( u"ShowTimeLevel"_ustr, rAttribs.getBool( XML_showTimeLevel, true ) ),
++            comphelper::makePropertyValue( u"ShowHorizontalScrollbar"_ustr, rAttribs.getBool( XML_showHorizontalScrollbar, true ) ),
++            comphelper::makePropertyValue( u"Level"_ustr, static_cast< sal_Int32 >( nLevel <= 3 ? nLevel : 2 ) ),
++            comphelper::makePropertyValue( u"SelectionLevel"_ustr, static_cast< sal_Int32 >( nSelectionLevel <= 3 ? nSelectionLevel : 2 ) ),
++            comphelper::makePropertyValue( u"ScrollPosition"_ustr, rAttribs.getStringDefaulted( XML_scrollPosition ) ) } );
++}
++
+ void TableBuffer::insertSlicerCache( const ScSlicerCache& rCache, sal_Int32 nTableId, sal_Int32 nColumnId )
+ {
+     const OUString aUpperName = ScGlobal::getCharClass().uppercase( rCache.maName );
+@@ -446,11 +485,12 @@ void TableBuffer::insertPivotSlicerCache( const OUString& rName )
+     maSlicerCacheNames.insert( ScGlobal::getCharClass().uppercase( rName ) );
+ }
+ 
+-const Sequence< css::beans::PropertyValue >* TableBuffer::getSlicer( const OUString& rName ) const
++const Sequence< css::beans::PropertyValue >* TableBuffer::getSlicer( const OUString& rName, bool bTimeline ) const
+ {
+     const CharClass& rCharClass = ScGlobal::getCharClass();
+-    auto it = maSlicers.find( rCharClass.uppercase( rName ) );
+-    if( it == maSlicers.end() )
++    const auto& rSlicers = bTimeline ? maTimelines : maSlicers;
++    auto it = rSlicers.find( rCharClass.uppercase( rName ) );
++    if( it == rSlicers.end() )
+         return nullptr;
+     const OUString aCache = comphelper::SequenceAsHashMap( it->second ).getUnpackedValueOrDefault( u"Cache"_ustr, OUString() );
+     return maSlicerCacheNames.contains( rCharClass.uppercase( aCache ) ) ? &it->second : nullptr;
+diff --git a/engine/sc/source/filter/oox/tablefragment.cxx b/engine/sc/source/filter/oox/tablefragment.cxx
+index fafc957..9188947 100644
+--- a/engine/sc/source/filter/oox/tablefragment.cxx
++++ b/engine/sc/source/filter/oox/tablefragment.cxx
+@@ -107,7 +107,9 @@ SlicerFragment::SlicerFragment( const WorkbookHelper& rHelper, const OUString& r
+ 
+ void SlicerFragment::importParts( WorkbookHelper& rHelper, const Relations& rRelations, std::u16string_view rType )
+ {
+-    const OUString aType = OUString::Concat( u"http://schemas.microsoft.com/office/2007/relationships/" ) + rType;
++    // 시간 막대의 관계는 MS-XLSX의 본문과 달리 엑셀이 실제로 쓰는 이름이다
++    const OUString aType = (rType.starts_with( u"timeline" ) ? u"http://schemas.microsoft.com/office/2011/relationships/"_ustr
++                                                             : u"http://schemas.microsoft.com/office/2007/relationships/"_ustr) + rType;
+     // 엑셀이 받지 않는 상태라 우리만 읽게 저장해 둔 것
+     const OUString aKeptType = OUString::Concat( u"http://schemas.libreoffice.org/office/relationships/" ) + rType;
+     std::set< OUString > aDone;
+@@ -132,9 +134,42 @@ ContextHandlerRef SlicerFragment::onCreateContext( sal_Int32 nElement, const Att
+                 maCache.maName = rAttribs.getXString( XML_name, OUString() );
+                 maCache.maField = rAttribs.getXString( XML_sourceName, OUString() );
+             }
+-            if( nElement == XLS14_TOKEN( slicerCacheDefinition ) || nElement == XLS14_TOKEN( slicers ) )
++            if( nElement == X15_TOKEN( timelineCacheDefinition ) )
++            {
++                maTimeline.maTimeline = rAttribs.getXString( XML_name, OUString() );
++                maTimeline.maField = rAttribs.getXString( XML_sourceName, OUString() );
++            }
++            if( nElement == XLS14_TOKEN( slicerCacheDefinition ) || nElement == XLS14_TOKEN( slicers )
++                || nElement == X15_TOKEN( timelineCacheDefinition ) || nElement == X15_TOKEN( timelines ) )
++                return this;
++        break;
++        case X15_TOKEN( timelines ):
++            if( nElement == X15_TOKEN( timeline ) )
++                getTables().importTimeline( rAttribs );
++        break;
++        case X15_TOKEN( timelineCacheDefinition ):
++            // 거르기의 내용은 읽지 않는다. 피벗의 filters가 같은 내용이다
++            if( nElement == X15_TOKEN( state ) )
++                maTimeline.mbSingleRange = rAttribs.getBool( XML_singleRangeFilterState, true );
++            if( nElement == X15_TOKEN( pivotTables ) || nElement == X15_TOKEN( state ) )
+                 return this;
+         break;
++        case X15_TOKEN( state ):
++            if( nElement == X15_TOKEN( selection ) )
++            {
++                maTimeline.maSelectionStart = rAttribs.getStringDefaulted( XML_startDate );
++                maTimeline.maSelectionEnd = rAttribs.getStringDefaulted( XML_endDate );
++            }
++            else if( nElement == X15_TOKEN( bounds ) )
++            {
++                maTimeline.maBoundsStart = rAttribs.getStringDefaulted( XML_startDate );
++                maTimeline.maBoundsEnd = rAttribs.getStringDefaulted( XML_endDate );
++            }
++        break;
++        case X15_TOKEN( pivotTables ):
++            if( nElement == X15_TOKEN( pivotTable ) )
++                maPivotTables.emplace_back( rAttribs.getInteger( XML_tabId, -1 ), rAttribs.getXString( XML_name, OUString() ) );
++        break;
+         case XLS14_TOKEN( slicers ):
+             if( nElement == XLS14_TOKEN( slicer ) )
+                 getTables().importSlicer( rAttribs );
+@@ -192,6 +227,8 @@ void SlicerFragment::finalizeImport()
+         getTables().insertSlicerCache( maCache, mnTableId, mnColumnId );
+     else if( mbTabular )
+         getPivotTables().insertSlicerCache( maCache, std::move( maPivotTables ) );
++    else if( !maTimeline.maBoundsStart.isEmpty() && !maTimeline.maBoundsEnd.isEmpty() )
++        getPivotTables().insertTimeline( maTimeline, std::move( maPivotTables ) );
+ }
+ 
+ } // namespace oox::xls
+diff --git a/engine/sc/source/filter/oox/workbookfragment.cxx b/engine/sc/source/filter/oox/workbookfragment.cxx
+index f190769..66d0b84 100644
+--- a/engine/sc/source/filter/oox/workbookfragment.cxx
++++ b/engine/sc/source/filter/oox/workbookfragment.cxx
+@@ -563,6 +563,7 @@ void WorkbookFragment::finalizeImport()
+     getTables().finalizeImport();
+     getTables().applyTableColumns();
+     SlicerFragment::importParts( *this, getRelations(), u"slicerCache" );
++    SlicerFragment::importParts( *this, getRelations(), u"timelineCache" );
+     getTables().finalizeSlicerStyles( getFragmentPathFromFirstTypeFromOfficeDoc( u"styles" ) );
+     getDefinedNames().finalizeImport();
+     // open the VBA project storage
+diff --git a/engine/sc/source/filter/oox/worksheetfragment.cxx b/engine/sc/source/filter/oox/worksheetfragment.cxx
+index 53d1e88..44fc8dc 100644
+--- a/engine/sc/source/filter/oox/worksheetfragment.cxx
++++ b/engine/sc/source/filter/oox/worksheetfragment.cxx
+@@ -347,6 +347,7 @@ WorksheetFragment::WorksheetFragment( const WorksheetHelper& rHelper, const OUSt
+         importOoxFragment( new TableFragment( *this, getFragmentPathFromRelation( rEntry.second ) ) );
+ 
+     SlicerFragment::importParts( *this, getRelations(), u"slicer" );
++    SlicerFragment::importParts( *this, getRelations(), u"timeline" );
+ 
+     // import comments related to this worksheet
+     OUString aCommentsFragmentPath = getFragmentPathFromFirstTypeFromOfficeDoc( u"comments" );
+diff --git a/engine/sc/source/filter/xcl97/xcl97rec.cxx b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+index a2e8f01..aa9aca0 100644
+--- a/engine/sc/source/filter/xcl97/xcl97rec.cxx
++++ b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+@@ -1463,7 +1463,9 @@ public:
+         if( aName.isEmpty() )
+             return ShapeExport::WriteShape( xShape );
+ 
+-        static constexpr OString aSlicerNS = "http://schemas.microsoft.com/office/drawing/2010/slicer"_ostr;
++        const bool bTimeline = eKind == XclExpSlicerKind::Timeline;
++        const OString aSlicerNS = bTimeline ? "http://schemas.microsoft.com/office/drawing/2012/timeslicer"_ostr
++                                            : "http://schemas.microsoft.com/office/drawing/2010/slicer"_ostr;
+         sax_fastparser::FSHelperPtr pDrawing = GetFS();
+         pDrawing->startElement( FSNS( XML_mc, XML_AlternateContent ),
+             FSNS( XML_xmlns, XML_mc ), mrStrm.getNamespaceURL( OOX_NS( mce ) ) );
+@@ -1478,6 +1480,9 @@ public:
+                 pDrawing->startElement( FSNS( XML_mc, XML_Choice ),
+                     FSNS( XML_xmlns, XML_sle15 ), "http://schemas.microsoft.com/office/drawing/2012/slicer", XML_Requires, "sle15" );
+                 break;
++            case XclExpSlicerKind::Timeline:
++                pDrawing->startElement( FSNS( XML_mc, XML_Choice ), FSNS( XML_xmlns, XML_tsle ), aSlicerNS, XML_Requires, "tsle" );
++                break;
+             case XclExpSlicerKind::Kept:
+                 pDrawing->startElement( FSNS( XML_mc, XML_Choice ),
+                     FSNS( XML_xmlns, XML_loext ), mrStrm.getNamespaceURL( OOX_NS( loext ) ), XML_Requires, "loext" );
+@@ -1500,8 +1505,8 @@ public:
+         }
+         pDrawing->startElement( FSNS( XML_a, XML_graphic ) );
+         pDrawing->startElement( FSNS( XML_a, XML_graphicData ), XML_uri, aSlicerNS );
+-        pDrawing->singleElement( FSNS( XML_sle, XML_slicer ),
+-            FSNS( XML_xmlns, XML_sle ), aSlicerNS, XML_name, aName );
++        pDrawing->singleElement( bTimeline ? FSNS( XML_tsle, XML_timeslicer ) : FSNS( XML_sle, XML_slicer ),
++            bTimeline ? FSNS( XML_xmlns, XML_tsle ) : FSNS( XML_xmlns, XML_sle ), aSlicerNS, XML_name, aName );
+         pDrawing->endElement( FSNS( XML_a, XML_graphicData ) );
+         pDrawing->endElement( FSNS( XML_a, XML_graphic ) );
+         pDrawing->endElement( FSNS( XML_xdr, XML_graphicFrame ) );

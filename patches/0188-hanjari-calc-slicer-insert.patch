@@ -1,0 +1,1635 @@
+diff --git a/browser/images/LICENSE-hanjari-icons.md b/browser/images/LICENSE-hanjari-icons.md
+index 4bce13d..a29dbbe 100644
+--- a/browser/images/LICENSE-hanjari-icons.md
++++ b/browser/images/LICENSE-hanjari-icons.md
+@@ -206,6 +206,7 @@
+ | hanjari-sheet-view-new.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-sheet-view-new |
+ | hanjari-show-formulas.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-show-formulas |
+ | hanjari-slide-master.svg | web-apps/apps/presentationeditor/main/resources/img/toolbar/icons.svg | btn-slide-master |
++| hanjari-slicer.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-big-slicer |
+ | hanjari-slidesize.svg | web-apps/apps/presentationeditor/main/resources/img/toolbar/icons.svg | btn-slidesize |
+ | hanjari-solver.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-solver |
+ | hanjari-sort-down.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-sort-down |
+diff --git a/browser/images/dark/hanjari-slicer.svg b/browser/images/dark/hanjari-slicer.svg
+new file mode 100644
+index 0000000..dc70d88
+--- /dev/null
++++ b/browser/images/dark/hanjari-slicer.svg
+@@ -0,0 +1,2 @@
++<!-- (c) Ascensio System SIA, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/legalcode). Changed for Hanjari: see images/LICENSE-hanjari-icons.md. Source symbol: btn-big-slicer -->
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#eaeaea" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><path d="M19.5 11.5V5.75c0-.69-.56-1.25-1.25-1.25h-9.5c-.69 0-1.25.56-1.25 1.25v12.5c0 .69.56 1.25 1.25 1.25h5.75m-1-5h10l-3.634 3.634a1.25 1.25 0 0 0-.366.884V23.5l-1.309-.654a1.25 1.25 0 0 1-.691-1.119v-2.71c0-.33-.132-.649-.366-.883z" stroke="#eaeaea"/><path d="M17.125 12.5H9.5v2h2m-2-7h8v2h-8z" stroke="#92b7f0"/></svg>
+diff --git a/browser/images/hanjari-slicer.svg b/browser/images/hanjari-slicer.svg
+new file mode 100644
+index 0000000..a5fd55e
+--- /dev/null
++++ b/browser/images/hanjari-slicer.svg
+@@ -0,0 +1,2 @@
++<!-- (c) Ascensio System SIA, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/legalcode). Changed for Hanjari: see images/LICENSE-hanjari-icons.md. Source symbol: btn-big-slicer -->
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#383838" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><path d="M19.5 11.5V5.75c0-.69-.56-1.25-1.25-1.25h-9.5c-.69 0-1.25.56-1.25 1.25v12.5c0 .69.56 1.25 1.25 1.25h5.75m-1-5h10l-3.634 3.634a1.25 1.25 0 0 0-.366.884V23.5l-1.309-.654a1.25 1.25 0 0 1-.691-1.119v-2.71c0-.33-.132-.649-.366-.883z" stroke="#383838"/><path d="M17.125 12.5H9.5v2h2m-2-7h8v2h-8z" stroke="#446eca"/></svg>
+diff --git a/browser/src/control/Notebookbar.CalcTableTab.ts b/browser/src/control/Notebookbar.CalcTableTab.ts
+index 3bb9fc2..37ddb56 100644
+--- a/browser/src/control/Notebookbar.CalcTableTab.ts
++++ b/browser/src/control/Notebookbar.CalcTableTab.ts
+@@ -123,6 +123,19 @@ class CalcTableTab implements NotebookbarTab {
+ 									},
+ 								],
+ 							},
++							{
++								type: 'toolbox',
++								children: [
++									{
++										id: 'insert-slicer',
++										type: 'toolitem',
++										text: '슬라이서',
++										icon: 'hanjari-slicer.svg',
++										command: '.uno:InsertSlicer',
++										accessibility: { focusBack: true, combination: 'SL' },
++									},
++								],
++							},
+ 							{
+ 								type: 'toolbox',
+ 								children: [
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index 9c546c9..cd92acb 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -892,6 +892,7 @@
+ 						'HyperlinkDialog=하이퍼|링크@big-inserthyperlink',
+ 					],
+ 				},
++				{ big: [item('slicer', '슬라이서', '.uno:InsertSlicer', 'slicer')] },
+ 				{
+ 					big: [
+ 						item(
+diff --git a/engine/sc/Library_sc.mk b/engine/sc/Library_sc.mk
+index 7e2bc35..2a83450 100644
+--- a/engine/sc/Library_sc.mk
++++ b/engine/sc/Library_sc.mk
+@@ -685,6 +685,7 @@ $(eval $(call gb_Library_add_exception_objects,sc,\
+     sc/source/ui/drawfunc/futext \
+     sc/source/ui/drawfunc/futext2 \
+     sc/source/ui/drawfunc/futext3 \
++    sc/source/ui/drawfunc/slicer \
+     sc/source/ui/drawfunc/graphsh \
+     sc/source/ui/drawfunc/mediash \
+     sc/source/ui/drawfunc/oleobjsh \
+diff --git a/engine/sc/inc/sc.hrc b/engine/sc/inc/sc.hrc
+index 0a1f93b..ac0a404 100644
+--- a/engine/sc/inc/sc.hrc
++++ b/engine/sc/inc/sc.hrc
+@@ -373,6 +373,8 @@ class SvxZoomSliderItem;
+ #define SID_MANAGE_XML_SOURCE   (DATA_MENU_START + 8)
+ // 글머리: 커서가 있는 셀의 색·값으로 정렬하고 필터하기
+ #define SID_DATA_BY_ACTIVE_CELL (DATA_MENU_START + 9)
++// 글머리: 슬라이서 넣기. Field가 없으면 열을 고르는 창을 띄운다
++#define SID_INSERT_SLICER       (DATA_MENU_START + 10)
+ #define SID_SUBTOTALS           (DATA_MENU_START + 13)
+ #define SID_AUTO_OUTLINE        (DATA_MENU_START + 14)
+ #define SID_REIMPORT_DATA       (DATA_MENU_START + 16)
+diff --git a/engine/sc/qa/unit/uicalc/uicalc2.cxx b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+index 054a563..c181f63 100644
+--- a/engine/sc/qa/unit/uicalc/uicalc2.cxx
++++ b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+@@ -68,6 +68,10 @@
+ #include <com/sun/star/text/XTextRange.hpp>
+ #include <com/sun/star/view/XRenderable.hpp>
+ #include <dbdata.hxx>
++#include <dbdocfun.hxx>
++#include <dpobject.hxx>
++#include <dpsave.hxx>
++#include <slicer.hxx>
+ #include <drawview.hxx>
+ #include <document.hxx>
+ #include <chgtrack.hxx>
+@@ -117,6 +121,92 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testTdf150499)
+     CPPUNIT_ASSERT_EQUAL(static_cast<SCTAB>(1), pDoc->GetTableCount());
+ }
+ 
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariTableSlicer)
++{
++    createScDoc();
++    const char* aFruits[] = { "Fruit", "Apple", "Pear", "Apple", "Plum" };
++    for (SCROW nRow = 0; nRow < 5; ++nRow)
++    {
++        getScDoc()->SetString(0, nRow, 0, OUString::createFromAscii(aFruits[nRow]));
++        getScDoc()->SetString(1, nRow, 0, nRow ? OUString::number(nRow) : u"Qty"_ustr);
++    }
++    CPPUNIT_ASSERT(ScDBDocFunc(*getScDocShell())
++                       .AddDBTable(u"Table1"_ustr, ScRange(0, 0, 0, 1, 4, 0), true, true, true,
++                                   u"TableStyleMedium2"_ustr));
++    auto getPage = [this]() { return getScDoc()->GetDrawLayer()->GetPage(0); };
++    auto getCaches = [this]() {
++        ScDBData* pTable
++            = getScDoc()->GetDBCollection()->getNamedDBs().findByUpperName(u"TABLE1"_ustr);
++        return pTable->GetSlicerCaches().size();
++    };
++
++    goToCell(u"A2"_ustr);
++    dispatchCommand(
++        mxComponent, u".uno:InsertSlicer"_ustr,
++        comphelper::InitPropertySequence({ { "Field", cpo::uno::Any(u"Fruit"_ustr) } }));
++    CPPUNIT_ASSERT_EQUAL(size_t(1), getPage()->GetObjCount());
++    CPPUNIT_ASSERT_EQUAL(size_t(1), getCaches());
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(size_t(0), getPage()->GetObjCount());
++    CPPUNIT_ASSERT_EQUAL(size_t(0), getCaches());
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(size_t(1), getPage()->GetObjCount());
++    CPPUNIT_ASSERT_EQUAL(size_t(1), getCaches());
++
++    // 항목은 Apple, Pear, Plum 차례다. 한 줄은 670 + 96이다
++    auto clickItem = [&](int nItem, bool bCtrl) {
++        SdrObject* pObj = getPage()->GetObj(0);
++        const Point aPos = pObj->GetSnapRect().TopLeft() + Point(500, 1000 + nItem * 766);
++        const sc::slicer::Hit aHit = sc::slicer::HitTest(*getScDoc(), *pObj, aPos);
++        CPPUNIT_ASSERT(sc::slicer::Hit::Kind::Item == aHit.meKind);
++        CPPUNIT_ASSERT_EQUAL(size_t(nItem), aHit.mnItem);
++        sc::slicer::Execute(*getViewShell(), *pObj, aHit, aHit, bCtrl);
++    };
++    auto isHidden = [this](SCROW nRow) { return getScDoc()->RowHidden(nRow, 0); };
++
++    clickItem(0, false);
++    CPPUNIT_ASSERT(!isHidden(1));
++    CPPUNIT_ASSERT(isHidden(2));
++    CPPUNIT_ASSERT(!isHidden(3));
++    CPPUNIT_ASSERT(isHidden(4));
++    clickItem(1, true);
++    CPPUNIT_ASSERT(!isHidden(2));
++    CPPUNIT_ASSERT(isHidden(4));
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT(isHidden(2));
++
++    saveAndReload(TestFilter::XLSX);
++    CPPUNIT_ASSERT_EQUAL(size_t(1), getPage()->GetObjCount());
++    CPPUNIT_ASSERT(isHidden(2));
++    clickItem(2, false);
++    CPPUNIT_ASSERT(isHidden(1));
++    CPPUNIT_ASSERT(!isHidden(4));
++}
++
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariPivotSlicer)
++{
++    // 다른 앱이 만든 피벗 슬라이서의 필터 지우기 단추
++    createScDoc("../../data/xlsx/pivot-slicer.xlsx");
++    auto isFiltered = [this]() {
++        return (*getScDoc()->GetDPCollection())[0].GetSaveData()->HasInvisibleMember(u"City");
++    };
++    CPPUNIT_ASSERT(isFiltered());
++    int nClicked = 0;
++    const SdrPage* pPage = getScDoc()->GetDrawLayer()->GetPage(0);
++    for (size_t i = 0; i < pPage->GetObjCount(); ++i)
++    {
++        SdrObject* pObj = pPage->GetObj(i);
++        const Point aPos = pObj->GetSnapRect().TopRight() + Point(-254 - 264, 127 + 264);
++        const sc::slicer::Hit aHit = sc::slicer::HitTest(*getScDoc(), *pObj, aPos);
++        if (aHit.meKind != sc::slicer::Hit::Kind::Clear)
++            continue;
++        sc::slicer::Execute(*getViewShell(), *pObj, aHit, aHit, false);
++        ++nClicked;
++    }
++    CPPUNIT_ASSERT_EQUAL(2, nClicked);
++    CPPUNIT_ASSERT(!isFiltered());
++}
++
+ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testTdf158254)
+ {
+     createScDoc();
+diff --git a/engine/sc/sdi/cellsh.sdi b/engine/sc/sdi/cellsh.sdi
+index 09eaf85..fa30a6b 100644
+--- a/engine/sc/sdi/cellsh.sdi
++++ b/engine/sc/sdi/cellsh.sdi
+@@ -43,6 +43,7 @@ interface CellSelection
+     // database operations {
+     SID_SORT_ASCENDING      [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+     SID_SORT_DESCENDING     [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
++    SID_INSERT_SLICER       [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+     SID_DATA_BY_ACTIVE_CELL [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+     SID_REIMPORT_DATA       [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+     SID_REFRESH_DBAREA      [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+diff --git a/engine/sc/sdi/scalc.sdi b/engine/sc/sdi/scalc.sdi
+index ebe2d05..e3c77c1 100644
+--- a/engine/sc/sdi/scalc.sdi
++++ b/engine/sc/sdi/scalc.sdi
+@@ -4969,6 +4969,21 @@ SfxVoidItem DataByActiveCell SID_DATA_BY_ACTIVE_CELL
+     GroupId = SfxGroupId::Data;
+ ]
+ 
++SfxVoidItem InsertSlicer SID_INSERT_SLICER
++(SfxStringItem Field FN_PARAM_1)
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::Insert;
++]
++
+ SfxVoidItem SortAscending SID_SORT_ASCENDING
+ ()
+ [
+diff --git a/engine/sc/source/ui/docshell/docsh3.cxx b/engine/sc/source/ui/docshell/docsh3.cxx
+index 2afb885..c2e475e 100644
+--- a/engine/sc/source/ui/docshell/docsh3.cxx
++++ b/engine/sc/source/ui/docshell/docsh3.cxx
+@@ -68,6 +68,7 @@
+ #include <redcom.hxx>
+ #include <inputopt.hxx>
+ #include <drwlayer.hxx>
++#include <slicer.hxx>
+ #include <inputhdl.hxx>
+ #include <conflictsdlg.hxx>
+ #include <globstr.hrc>
+@@ -271,6 +272,17 @@ void ScDocShell::PostPaint( const ScRangeList& rRanges, PaintPartFlags nPart, sa
+             aTabsInvalidated.insert(nTabNum);
+     }
+ 
++    // 글머리: 표나 피벗이 바뀌면 이어진 슬라이서도 다시 그린다
++    if (const size_t nCells = aPaintRanges.size(); nCells && (nPart & PaintPartFlags::Grid))
++    {
++        sc::slicer::Invalidate(*m_pDocument, aPaintRanges);
++        for (size_t i = nCells; i < aPaintRanges.size(); ++i)
++        {
++            nMaxWidthAffectedHint = -1; // Hint no longer valid
++            aTabsInvalidated.insert(aPaintRanges[i].aStart.Tab());
++        }
++    }
++
+     Broadcast(ScPaintHint(aPaintRanges.Combine(), nPart, nMaxWidthAffectedHint));
+ 
+     // COKit: we are supposed to update the row / columns headers (and actually
+diff --git a/engine/sc/source/ui/drawfunc/fusel.cxx b/engine/sc/source/ui/drawfunc/fusel.cxx
+index 527dff1..8deb84c 100644
+--- a/engine/sc/source/ui/drawfunc/fusel.cxx
++++ b/engine/sc/source/ui/drawfunc/fusel.cxx
+@@ -49,6 +49,7 @@
+ #include <docuno.hxx>
+ #include <docsh.hxx>
+ #include <stlpool.hxx>
++#include <slicer.hxx>
+ 
+ //  maximal permitted mouse movement to start Drag&Drop
+ //! fusel,fuconstr,futext - combine them!
+@@ -98,6 +99,7 @@ bool FuSelection::MouseButtonDown(const MouseEvent& rMEvt)
+             aMDPos.setX(-aMDPos.X());
+     }
+ 
++    mxSlicer.clear();
+     if ( rMEvt.IsLeft() )
+     {
+         SdrHdl* pHdl = pView->PickHandle(aMDPos);
+@@ -105,6 +107,20 @@ bool FuSelection::MouseButtonDown(const MouseEvent& rMEvt)
+         // Don't allow drag/move of shapes in read-only view mode.
+         const bool bKitReadOnly = rViewShell.IsKitReadOnlyView();
+ 
++        // 글머리: 슬라이서의 항목과 단추는 도형을 고르지 않고 뗄 때 동작한다
++        SdrPageView* pSlicerPV = nullptr;
++        SdrObject* pSlicer = !bKitReadOnly && !pHdl && !rMEvt.IsMod2()
++            ? pView->PickObj(aMDPos, pView->getHitTolLog(), pSlicerPV) : nullptr;
++        if (pSlicer)
++        {
++            maSlicerHit = sc::slicer::HitTest(rViewShell.GetViewData().GetDocument(), *pSlicer, aMDPos);
++            if (maSlicerHit.meKind != sc::slicer::Hit::Kind::None)
++            {
++                mxSlicer = pSlicer;
++                return true;
++            }
++        }
++
+         if ( !bKitReadOnly && (pHdl!=nullptr || pView->IsMarkedHit(aMDPos)) )
+         {
+             // Determine if this is the tail of a SdrCaptionObj i.e.
+@@ -371,6 +387,14 @@ bool FuSelection::MouseButtonUp(const MouseEvent& rMEvt)
+     if (comphelper::COKit::isActive() && rDocument.IsNegativePage(rViewData.CurrentTabForData()))
+         aPnt.setX(-aPnt.X());
+ 
++    if (rtl::Reference<SdrObject> xSlicer = std::move(mxSlicer); xSlicer.is() && rMEvt.IsLeft())
++    {
++        // 글머리: 누른 사이에 다른 사람이 지운 슬라이서는 쪽이 없어 HitTest가 None을 준다
++        sc::slicer::Execute(rViewShell, *xSlicer, maSlicerHit,
++                            sc::slicer::HitTest(rDocument, *xSlicer, aPnt), rMEvt.IsMod1());
++        return true;
++    }
++
+     if (pView && rMEvt.IsLeft())
+     {
+         if ( pView->IsDragObj() )
+@@ -518,7 +542,7 @@ bool FuSelection::MouseButtonUp(const MouseEvent& rMEvt)
+                     //  not in UNO controls
+                     //  #i32352# not in media objects
+ 
+-                    else if ( DynCastSdrTextObj( pObj) != nullptr && dynamic_cast<const SdrUnoObj*>( pObj) == nullptr && dynamic_cast<const SdrMediaObj*>( pObj) ==  nullptr )
++                    else if ( DynCastSdrTextObj( pObj) != nullptr && !sc::slicer::IsLive(rDocument, *pObj) && dynamic_cast<const SdrUnoObj*>( pObj) == nullptr && dynamic_cast<const SdrMediaObj*>( pObj) ==  nullptr )
+                     {
+                         OutlinerParaObject* pOPO = pObj->GetOutlinerParaObject();
+                         bool bVertical = ( pOPO && pOPO->IsEffectivelyVertical() );
+diff --git a/engine/sc/source/ui/drawfunc/slicer.cxx b/engine/sc/source/ui/drawfunc/slicer.cxx
+new file mode 100644
+index 0000000..1dced1b
+--- /dev/null
++++ b/engine/sc/source/ui/drawfunc/slicer.cxx
+@@ -0,0 +1,1081 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#include <slicer.hxx>
++
++#include <algorithm>
++#include <memory>
++#include <set>
++#include <unordered_map>
++#include <unordered_set>
++#include <vector>
++
++#include <basegfx/matrix/b2dhommatrixtools.hxx>
++#include <basegfx/polygon/b2dpolygontools.hxx>
++#include <basegfx/polygon/b2dpolypolygon.hxx>
++#include <comphelper/sequenceashashmap.hxx>
++#include <docmodel/theme/ColorSet.hxx>
++#include <docmodel/theme/Theme.hxx>
++#include <drawinglayer/primitive2d/maskprimitive2d.hxx>
++#include <drawinglayer/primitive2d/metafileprimitive2d.hxx>
++#include <sfx2/bindings.hxx>
++#include <svl/numformat.hxx>
++#include <svl/sharedstringpool.hxx>
++#include <svl/undo.hxx>
++#include <svx/sdr/contact/viewcontact.hxx>
++#include <svx/sdr/contact/viewobjectcontact.hxx>
++#include <svx/svdorect.hxx>
++#include <svx/svdpage.hxx>
++#include <svx/svdpagv.hxx>
++#include <svx/xfillit0.hxx>
++#include <svx/xflclit.hxx>
++#include <svx/xlnclit.hxx>
++#include <unotools/charclass.hxx>
++#include <vcl/gdimtf.hxx>
++#include <vcl/virdev.hxx>
++#include <vcl/weld.hxx>
++
++#include <compiler.hxx>
++#include <dbdata.hxx>
++#include <dbdocfun.hxx>
++#include <docsh.hxx>
++#include <document.hxx>
++#include <dpobject.hxx>
++#include <dpsave.hxx>
++#include <drawview.hxx>
++#include <drwlayer.hxx>
++#include <filterentries.hxx>
++#include <global.hxx>
++#include <globstr.hrc>
++#include <patattr.hxx>
++#include <pivot.hxx>
++#include <queryentry.hxx>
++#include <queryparam.hxx>
++#include <sc.hrc>
++#include <scresid.hxx>
++#include <tabprotection.hxx>
++#include <tabvwsh.hxx>
++#include <undomanager.hxx>
++#include <viewdata.hxx>
++
++using namespace com::sun::star;
++
++namespace sc::slicer
++{
++namespace
++{
++// 기존 한자리와 같은 치수(1/100 mm)
++constexpr tools::Long WIDTH = 5080;
++constexpr tools::Long HEIGHT = 7010;
++constexpr tools::Long STEP = 1000; // 여럿을 넣을 때 비켜 놓는 거리
++constexpr tools::Long PAD = 254;
++constexpr tools::Long PAD_TOP = 127;
++constexpr tools::Long GAP = 96;
++constexpr tools::Long BUTTON = 529;
++constexpr tools::Long SCROLL = 397;
++constexpr tools::Long FONT = 388; // 11pt
++constexpr sal_Int32 ROW_HEIGHT_EMU = 241300;
++
++comphelper::SequenceAsHashMap getProps(const SdrObject& rObj)
++{
++    cpo::uno::Any aAny;
++    rObj.GetGrabBagItem(aAny);
++    return comphelper::SequenceAsHashMap(
++        comphelper::SequenceAsHashMap(aAny).getUnpackedValueOrDefault(
++            u"mso-slicer"_ustr, cpo::uno::Sequence<beans::PropertyValue>()));
++}
++
++void setProps(SdrObject& rObj, const comphelper::SequenceAsHashMap& rProps)
++{
++    cpo::uno::Any aAny;
++    rObj.GetGrabBagItem(aAny);
++    comphelper::SequenceAsHashMap aBag(aAny);
++    aBag[u"mso-slicer"_ustr] <<= rProps.getAsConstPropertyValueList();
++    rObj.SetGrabBagItem(cpo::uno::Any(aBag.getAsConstPropertyValueList()));
++}
++
++ScRange getArea(const ScDBData& rTable)
++{
++    ScRange aRange;
++    rTable.GetArea(aRange);
++    return aRange;
++}
++
++/// 슬라이서가 거르는 표 하나 또는 피벗들
++struct Source
++{
++    ScDBData* mpTable = nullptr;
++    std::vector<ScDPObject*> maPivots;
++    ScSlicerCache maCache;
++
++    bool isValid() const { return mpTable || !maPivots.empty(); }
++};
++
++Source findSource(ScDocument& rDoc, const SdrObject& rObj, const OUString& rCacheName)
++{
++    Source aSource;
++    const SdrPage* pPage = rObj.getSdrPageFromSdrObject();
++    if (rCacheName.isEmpty() || !pPage || !rDoc.GetDBCollection())
++        return aSource;
++
++    const CharClass& rCharClass = ScGlobal::getCharClass();
++    const OUString aName = rCharClass.uppercase(rCacheName);
++    // 저장할 때처럼 같은 시트의 표가 먼저다(시트를 복사하면 같은 이름이 둘이다)
++    const SCTAB nTab = static_cast<SCTAB>(pPage->GetPageNum());
++    for (const auto& rxTable : rDoc.GetDBCollection()->getNamedDBs())
++    {
++        const ScRange aArea = getArea(*rxTable);
++        if (!rxTable->HasHeader() || (aSource.mpTable && aArea.aStart.Tab() != nTab))
++            continue;
++        for (const ScSlicerCache& rCache : rxTable->GetSlicerCaches())
++        {
++            if (rCharClass.uppercase(rCache.maName) == aName && rCache.mnCol >= aArea.aStart.Col()
++                && rCache.mnCol <= aArea.aEnd.Col())
++            {
++                aSource.mpTable = rxTable.get();
++                aSource.maCache = rCache;
++            }
++        }
++    }
++    if (aSource.mpTable || !rDoc.HasPivotTable())
++        return aSource;
++
++    ScDPCollection& rPivots = *rDoc.GetDPCollection();
++    for (size_t i = 0; i < rPivots.GetCount(); ++i)
++    {
++        // 외부 자료에 이어진 피벗은 그리는 중에 접속을 물을 수 있어 뺀다
++        if (!rPivots[i].GetSheetDesc())
++            continue;
++        for (const ScSlicerCache& rCache : rPivots[i].GetSlicerCaches())
++        {
++            if (rCharClass.uppercase(rCache.maName) == aName)
++            {
++                aSource.maPivots.push_back(&rPivots[i]);
++                aSource.maCache = rCache;
++                break;
++            }
++        }
++    }
++    return aSource;
++}
++
++struct Item
++{
++    OUString maText; ///< 보이는 글자
++    OUString maName; ///< 표는 필터 문자열, 피벗은 항목 이름
++    double mfValue = 0.0;
++    ScQueryEntry::QueryType meType = ScQueryEntry::ByString;
++    bool mbSelected = true;
++    bool mbHasData = true;
++};
++
++std::vector<Item> getTableItems(ScDocument& rDoc, const ScDBData& rTable, SCCOL nCol)
++{
++    const ScRange aArea = getArea(rTable);
++    const SCTAB nTab = aArea.aStart.Tab();
++    ScFilterEntries aEntries;
++    rDoc.GetFilterEntries(nCol, aArea.aStart.Row(), nTab, aEntries);
++
++    // 자동 필터 목록과 같은 방법으로 고른 항목을 찾는다
++    ScQueryParam aParam;
++    rTable.GetQueryParam(aParam);
++    std::unordered_set<OUString> aNames;
++    std::unordered_set<double> aValues;
++    for (const ScQueryEntry* pEntry : aParam.FindAllEntriesByField(nCol))
++    {
++        if (!pEntry->bDoQuery || pEntry->eOp != SC_EQUAL)
++            continue;
++        for (const ScQueryEntry::Item& rItem : pEntry->GetQueryItems())
++        {
++            if (rItem.meType == ScQueryEntry::ByValue)
++                aValues.insert(rItem.mfVal);
++            else
++                aNames.insert(rItem.maString.getString());
++        }
++    }
++    const bool bAll = aNames.empty() && aValues.empty();
++
++    std::vector<Item> aItems;
++    std::unordered_map<OUString, size_t> aSeen;
++    const sal_uInt32 nFormat = rDoc.GetNumberFormat(nCol, aArea.aStart.Row() + 1, nTab);
++    for (const ScTypedStrData& rEntry : aEntries)
++    {
++        const bool bValue = rEntry.GetStringType() == ScTypedStrData::Value;
++        // 빈 칸은 가려진 것과 보이는 것이 따로 올 수 있다
++        if (!bValue)
++        {
++            const auto [it, bNew] = aSeen.emplace(rEntry.GetString(), aItems.size());
++            if (!bNew)
++            {
++                aItems[it->second].mbHasData |= !rEntry.IsHiddenByFilter();
++                continue;
++            }
++        }
++        Item aItem;
++        aItem.maName = rEntry.GetString();
++        aItem.maText = aItem.maName;
++        aItem.mbHasData = !rEntry.IsHiddenByFilter();
++        aItem.mbSelected = bAll || aNames.contains(aItem.maName);
++        if (rEntry.IsDate())
++        {
++            aItem.meType = ScQueryEntry::ByDate;
++            aItem.mfValue = rEntry.GetValue();
++            // 필터 문자열은 늘 ISO 날짜라 열의 서식으로 바꿔 보인다
++            const Color* pColor = nullptr;
++            rDoc.GetFormatTable()->GetOutputString(aItem.mfValue, nFormat, aItem.maText, &pColor);
++        }
++        else if (bValue)
++        {
++            aItem.meType = ScQueryEntry::ByValue;
++            aItem.mfValue = rEntry.GetRoundedValue();
++            aItem.mbSelected = aItem.mbSelected || aValues.contains(rEntry.GetValue())
++                               || aValues.contains(aItem.mfValue);
++        }
++        aItems.push_back(aItem);
++    }
++    return aItems;
++}
++
++std::vector<Item> getPivotItems(ScDPObject& rPivot, const OUString& rField)
++{
++    std::vector<Item> aItems;
++    for (tools::Long nDim = 0, nCount = rPivot.GetDimCount(); nDim < nCount; ++nDim)
++    {
++        bool bDataLayout = false;
++        if (rPivot.GetDimName(nDim, bDataLayout) != rField || bDataLayout)
++            continue;
++        std::vector<ScDPLabelData::Member> aMembers;
++        rPivot.GetMembers(nDim, rPivot.GetUsedHierarchy(nDim), aMembers);
++        for (const ScDPLabelData::Member& rMember : aMembers)
++        {
++            // shortcut: 자료 없는 항목을 흐리게 하지 않는다, 피벗끼리 교차해 셀 때 고친다
++            Item aItem;
++            aItem.maName = rMember.maName;
++            aItem.maText = rMember.getDisplayName();
++            aItem.mbSelected = rMember.mbVisible;
++            aItems.push_back(aItem);
++        }
++        break;
++    }
++    return aItems;
++}
++
++std::vector<Item> getItems(ScDocument& rDoc, const Source& rSource)
++{
++    const ScSlicerCache& rCache = rSource.maCache;
++    std::vector<Item> aItems = rSource.mpTable
++                                   ? getTableItems(rDoc, *rSource.mpTable, rCache.mnCol)
++                                   : getPivotItems(*rSource.maPivots.front(), rCache.maField);
++    for (Item& rItem : aItems)
++        if (rItem.maText.isEmpty())
++            rItem.maText = ScResId(STR_EMPTYDATA);
++    if (rCache.mbDescending)
++        std::reverse(aItems.begin(), aItems.end());
++    if (rCache.mbHideItemsWithNoData)
++        std::erase_if(aItems, [](const Item& rItem) { return !rItem.mbHasData; });
++    else if (rCache.maCrossFilter.isEmpty() || rCache.maCrossFilter == "showItemsWithDataAtTop")
++        std::stable_partition(aItems.begin(), aItems.end(),
++                              [](const Item& rItem) { return rItem.mbHasData; });
++    return aItems;
++}
++
++struct Layout
++{
++    tools::Rectangle maFrame;
++    tools::Rectangle maMulti, maClear; ///< 머리글이 없으면 비어 있다
++    tools::Rectangle maUp, maDown, maTrack, maThumb; ///< 다 보이면 비어 있다
++    Point maFirst; ///< 첫 항목의 왼쪽 위
++    tools::Long mnCellWidth = 0;
++    tools::Long mnRowHeight = 0;
++    tools::Long mnColumns = 1;
++    tools::Long mnVisible = 1; ///< 보이는 줄 수
++    tools::Long mnTop = 0; ///< 첫 줄
++    tools::Long mnMaxTop = 0;
++
++    Layout(const tools::Rectangle& rFrame, const comphelper::SequenceAsHashMap& rProps,
++           size_t nItems)
++        : maFrame(rFrame)
++        , maFirst(rFrame.Left() + PAD, rFrame.Top() + PAD)
++        , mnRowHeight(std::max<tools::Long>(
++              rProps.getUnpackedValueOrDefault(u"RowHeight"_ustr, ROW_HEIGHT_EMU) / 360, 100))
++        , mnColumns(std::clamp<tools::Long>(
++              rProps.getUnpackedValueOrDefault(u"ColumnCount"_ustr, sal_Int32(1)), 1, 20000))
++    {
++        tools::Long nRight = rFrame.Right() - PAD;
++        if (rProps.getUnpackedValueOrDefault(u"ShowCaption"_ustr, true))
++        {
++            const Size aButton(BUTTON, BUTTON);
++            const tools::Long nTop = rFrame.Top() + PAD_TOP;
++            maClear = tools::Rectangle(Point(nRight - BUTTON, nTop), aButton);
++            maMulti = tools::Rectangle(Point(nRight - 2 * BUTTON - GAP, nTop), aButton);
++            maFirst.setY(nTop + BUTTON + PAD_TOP + GAP);
++        }
++        const tools::Long nBottom = rFrame.Bottom() - PAD;
++        const tools::Long nRows = (static_cast<tools::Long>(nItems) + mnColumns - 1) / mnColumns;
++        mnVisible = std::max<tools::Long>((nBottom - maFirst.Y() + GAP) / (mnRowHeight + GAP), 1);
++        mnMaxTop = std::max<tools::Long>(nRows - mnVisible, 0);
++        mnTop = std::clamp<tools::Long>(
++            rProps.getUnpackedValueOrDefault(u"TopRow"_ustr, sal_Int32(0)), 0, mnMaxTop);
++        if (mnMaxTop)
++        {
++            const Size aArrow(SCROLL, SCROLL);
++            const tools::Long nX = nRight - SCROLL;
++            maUp = tools::Rectangle(Point(nX, maFirst.Y()), aArrow);
++            maDown = tools::Rectangle(
++                Point(nX, std::max(nBottom - SCROLL, maFirst.Y() + SCROLL)), aArrow);
++            const tools::Long nTrack
++                = std::max<tools::Long>(maDown.Top() - maFirst.Y() - SCROLL, 0);
++            const tools::Long nThumb = std::max(nTrack * mnVisible / nRows, std::min(nTrack, SCROLL));
++            maTrack = tools::Rectangle(Point(nX, maFirst.Y() + SCROLL), Size(SCROLL, nTrack));
++            maThumb = tools::Rectangle(
++                Point(nX, maTrack.Top() + (nTrack - nThumb) * mnTop / mnMaxTop),
++                Size(SCROLL, nThumb));
++            nRight = nX - GAP;
++        }
++        mnCellWidth = std::max<tools::Long>(
++            (nRight - maFirst.X() - GAP * (mnColumns - 1)) / mnColumns, 1);
++    }
++
++    size_t firstItem() const { return mnTop * mnColumns; }
++    size_t endItem(size_t nItems) const
++    {
++        return std::min<size_t>(nItems, (mnTop + mnVisible) * mnColumns);
++    }
++    tools::Rectangle itemRect(size_t nItem) const
++    {
++        const tools::Long nCol = nItem % mnColumns;
++        const tools::Long nRow = nItem / mnColumns - mnTop;
++        return tools::Rectangle(Point(maFirst.X() + nCol * (mnCellWidth + GAP),
++                                      maFirst.Y() + nRow * (mnRowHeight + GAP)),
++                                Size(mnCellWidth, mnRowHeight));
++    }
++};
++
++Color getAccent(ScDocument& rDoc, const OUString& rStyle)
++{
++    // SlicerStyleLight1~6, SlicerStyleDark1~6. 그 밖의 스타일은 강조색 1로 그린다
++    sal_Int32 nAccent = 1;
++    if (rStyle.startsWith("SlicerStyleLight") || rStyle.startsWith("SlicerStyleDark"))
++        nAccent = std::clamp<sal_Int32>(rStyle.copy(rStyle.getLength() - 1).toInt32(), 1, 6);
++    ScDrawLayer* pDrawLayer = rDoc.GetDrawLayer();
++    const auto pTheme = pDrawLayer ? pDrawLayer->getTheme() : nullptr;
++    if (pTheme && pTheme->getColorSet())
++        return pTheme->getColorSet()->getColor(static_cast<model::ThemeColorType>(
++            static_cast<sal_Int32>(model::ThemeColorType::Accent1) + nAccent - 1));
++    return Color(0x44, 0x72, 0xC4);
++}
++
++Color tint(Color aColor, sal_Int16 n100thPercent)
++{
++    aColor.ApplyTintOrShade(n100thPercent);
++    return aColor;
++}
++
++void drawBox(OutputDevice& rDev, const tools::Rectangle& rRect, const Color& rFill,
++             const Color& rLine)
++{
++    rDev.SetFillColor(rFill);
++    rDev.SetLineColor(rLine);
++    rDev.DrawRect(rRect);
++}
++
++void drawLabel(OutputDevice& rDev, const tools::Rectangle& rRect, const OUString& rText)
++{
++    const tools::Long nWidth = rRect.GetWidth() - 2 * GAP;
++    if (nWidth > 0)
++        rDev.DrawText(Point(rRect.Left() + GAP,
++                            rRect.Top() + (rRect.GetHeight() - rDev.GetTextHeight()) / 2),
++                      rDev.GetEllipsisString(rText, nWidth));
++}
++
++void drawTriangle(OutputDevice& rDev, const tools::Rectangle& rRect, bool bUp)
++{
++    const Point aCenter = rRect.Center();
++    const tools::Long nTip = bUp ? -50 : 50;
++    tools::Polygon aArrow(3);
++    aArrow.SetPoint(Point(aCenter.X() - 100, aCenter.Y() - nTip), 0);
++    aArrow.SetPoint(Point(aCenter.X() + 100, aCenter.Y() - nTip), 1);
++    aArrow.SetPoint(Point(aCenter.X(), aCenter.Y() + nTip), 2);
++    rDev.SetLineColor();
++    rDev.SetFillColor(Color(0x44, 0x44, 0x44));
++    rDev.DrawPolygon(aArrow);
++}
++
++void drawMultiSelectIcon(OutputDevice& rDev, const tools::Rectangle& rRect)
++{
++    rDev.SetLineColor(Color(0x44, 0x44, 0x44));
++    rDev.SetFillColor();
++    for (tools::Long nRow = 0; nRow < 3; ++nRow)
++    {
++        const Point aPos(rRect.Left() + 100, rRect.Top() + 95 + nRow * 125);
++        rDev.DrawRect(tools::Rectangle(aPos, Size(80, 80)));
++        rDev.DrawLine(aPos + Point(130, 40), aPos + Point(330, 40));
++    }
++}
++
++void drawClearIcon(OutputDevice& rDev, const tools::Rectangle& rRect, bool bEnabled)
++{
++    const Color aGray = bEnabled ? Color(0x44, 0x44, 0x44) : Color(0xBF, 0xBF, 0xBF);
++    // 깔때기와 X
++    const Point aPos = rRect.TopLeft();
++    tools::Polygon aFunnel(6);
++    aFunnel.SetPoint(aPos + Point(90, 110), 0);
++    aFunnel.SetPoint(aPos + Point(390, 110), 1);
++    aFunnel.SetPoint(aPos + Point(270, 250), 2);
++    aFunnel.SetPoint(aPos + Point(270, 420), 3);
++    aFunnel.SetPoint(aPos + Point(210, 370), 4);
++    aFunnel.SetPoint(aPos + Point(210, 250), 5);
++    rDev.SetLineColor(aGray);
++    rDev.SetFillColor();
++    rDev.DrawPolygon(aFunnel);
++    rDev.SetLineColor(bEnabled ? Color(0xC0, 0x30, 0x30) : aGray);
++    rDev.DrawLine(aPos + Point(330, 310), aPos + Point(440, 420));
++    rDev.DrawLine(aPos + Point(440, 310), aPos + Point(330, 420));
++}
++
++bool isAllSelected(const std::vector<Item>& rItems)
++{
++    return std::all_of(rItems.begin(), rItems.end(),
++                       [](const Item& rItem) { return rItem.mbSelected; });
++}
++
++void paint(OutputDevice& rDev, ScDocument& rDoc, const comphelper::SequenceAsHashMap& rProps,
++           const std::vector<Item>& rItems, const Layout& rLayout)
++{
++    const OUString aStyle = rProps.getUnpackedValueOrDefault(u"Style"_ustr, OUString());
++    const bool bDark = aStyle.startsWith("SlicerStyleDark");
++    const Color aAccent = getAccent(rDoc, aStyle);
++    const Color aBorder = tint(aAccent, 4000);
++    const Color aSelected = bDark ? aAccent : tint(aAccent, 6000);
++    const Color aSelectedNoData = tint(aAccent, 8000);
++    const Color aGrayText(0x82, 0x82, 0x82);
++
++    drawBox(rDev, rLayout.maFrame, COL_WHITE, aBorder);
++
++    vcl::Font aFont;
++    rDoc.getCellAttributeHelper().getDefaultCellAttribute().fillFontOnly(aFont);
++    aFont.SetFontSize(Size(0, FONT));
++    aFont.SetTransparent(true);
++
++    if (!rLayout.maClear.IsEmpty())
++    {
++        aFont.SetWeight(WEIGHT_BOLD);
++        rDev.SetFont(aFont);
++        rDev.SetTextColor(COL_BLACK);
++        const OUString aName = rProps.getUnpackedValueOrDefault(u"Name"_ustr, OUString());
++        drawLabel(rDev,
++                  tools::Rectangle(Point(rLayout.maFrame.Left() + PAD - GAP, rLayout.maMulti.Top()),
++                                   Point(rLayout.maMulti.Left() - GAP, rLayout.maMulti.Bottom())),
++                  rProps.getUnpackedValueOrDefault(u"Caption"_ustr, aName));
++        if (rProps.getUnpackedValueOrDefault(u"MultiSelect"_ustr, false))
++            drawBox(rDev, rLayout.maMulti, tint(aAccent, 6000), aBorder);
++        drawMultiSelectIcon(rDev, rLayout.maMulti);
++        drawClearIcon(rDev, rLayout.maClear, !isAllSelected(rItems));
++        const tools::Long nLine = rLayout.maClear.Bottom() + PAD_TOP / 2;
++        rDev.SetLineColor(aBorder);
++        rDev.DrawLine(Point(rLayout.maFrame.Left() + PAD, nLine),
++                      Point(rLayout.maFrame.Right() - PAD, nLine));
++    }
++
++    aFont.SetWeight(WEIGHT_NORMAL);
++    rDev.SetFont(aFont);
++    for (size_t i = rLayout.firstItem(), nEnd = rLayout.endItem(rItems.size()); i < nEnd; ++i)
++    {
++        const Item& rItem = rItems[i];
++        const tools::Rectangle aRect = rLayout.itemRect(i);
++        if (rItem.mbSelected)
++            drawBox(rDev, aRect, rItem.mbHasData ? aSelected : aSelectedNoData, aBorder);
++        else
++            drawBox(rDev, aRect, COL_WHITE, Color(0xCC, 0xCC, 0xCC));
++        if (!rItem.mbHasData)
++            rDev.SetTextColor(aGrayText);
++        else
++            rDev.SetTextColor(bDark && rItem.mbSelected ? COL_WHITE : COL_BLACK);
++        drawLabel(rDev, aRect, rItem.maText);
++    }
++
++    if (rLayout.mnMaxTop)
++    {
++        const Color aLine(0xCF, 0xCF, 0xCF);
++        drawBox(rDev, rLayout.maTrack, Color(0xF1, 0xF1, 0xF1), aLine);
++        drawBox(rDev, rLayout.maThumb, COL_WHITE, Color(0xAD, 0xAD, 0xAD));
++        drawBox(rDev, rLayout.maUp, COL_WHITE, aLine);
++        drawBox(rDev, rLayout.maDown, COL_WHITE, aLine);
++        drawTriangle(rDev, rLayout.maUp, true);
++        drawTriangle(rDev, rLayout.maDown, false);
++    }
++}
++
++drawinglayer::primitive2d::Primitive2DContainer createPrimitives(ScDocument& rDoc,
++                                                                 const SdrObject& rObj)
++{
++    const comphelper::SequenceAsHashMap aProps = getProps(rObj);
++    const Source aSource = findSource(
++        rDoc, rObj, aProps.getUnpackedValueOrDefault(u"Cache"_ustr, OUString()));
++    const tools::Rectangle& rRect = rObj.GetSnapRect();
++    if (!aSource.isValid() || rRect.IsEmpty())
++        return drawinglayer::primitive2d::Primitive2DContainer();
++
++    const std::vector<Item> aItems = getItems(rDoc, aSource);
++    const Size aSize = rRect.GetSize();
++    ScopedVclPtrInstance<VirtualDevice> pDev;
++    pDev->SetReferenceDevice(VirtualDevice::RefDevMode::MSO1);
++    pDev->SetMapMode(MapMode(MapUnit::Map100thMM));
++    pDev->EnableOutput(false);
++    GDIMetaFile aMetaFile;
++    aMetaFile.Record(pDev.get());
++    paint(*pDev, rDoc, aProps, aItems,
++          Layout(tools::Rectangle(Point(), aSize), aProps, aItems.size()));
++    aMetaFile.Stop();
++    aMetaFile.WindStart();
++    aMetaFile.SetPrefMapMode(MapMode(MapUnit::Map100thMM));
++    aMetaFile.SetPrefSize(aSize);
++
++    drawinglayer::primitive2d::Primitive2DContainer aContent{
++        new drawinglayer::primitive2d::MetafilePrimitive2D(
++            basegfx::utils::createScaleTranslateB2DHomMatrix(aSize.Width(), aSize.Height(),
++                                                             rRect.Left(), rRect.Top()),
++            aMetaFile)
++    };
++    // 상자보다 큰 줄은 상자에서 자른다
++    const basegfx::B2DRange aRange(rRect.Left(), rRect.Top(), rRect.Left() + aSize.Width(),
++                                   rRect.Top() + aSize.Height());
++    return drawinglayer::primitive2d::Primitive2DContainer{
++        new drawinglayer::primitive2d::MaskPrimitive2D(
++            basegfx::B2DPolyPolygon(basegfx::utils::createPolygonFromRect(aRange)),
++            std::move(aContent))
++    };
++}
++
++void enterListAction(ScTabViewShell& rViewShell, const OUString& rName)
++{
++    rViewShell.GetViewData().GetDocShell()->GetUndoManager()->EnterListAction(
++        rName, rName, 0, rViewShell.GetViewShellId());
++}
++
++void filterTable(ScTabViewShell& rViewShell, ScDBData& rTable, SCCOL nCol,
++                 const std::vector<Item>& rItems)
++{
++    ScDocShell& rDocSh = *rViewShell.GetViewData().GetDocShell();
++    ScDocument& rDoc = rDocSh.GetDocument();
++    const SCTAB nTab = rTable.GetTab();
++    const ScTableProtection* pProtection = rDoc.GetTabProtection(nTab);
++    if (pProtection && pProtection->isProtected()
++        && !pProtection->isOptionEnabled(ScTableProtection::AUTOFILTER))
++    {
++        rDocSh.ErrorMessageAsync(STR_PROTECTIONERR);
++        return;
++    }
++
++    ScQueryParam aParam;
++    rTable.GetQueryParam(aParam);
++    if (ScTabViewShell::isAnyEditViewInRange(&rViewShell, /*bColumns*/ false, aParam.nRow1,
++                                             aParam.nRow2))
++        return;
++
++    aParam.RemoveAllEntriesByField(nCol);
++    aParam.eSearchType = utl::SearchParam::SearchType::Normal;
++    aParam.bCaseSens = false;
++    aParam.bDuplicate = true;
++    aParam.bInplace = true;
++    if (!isAllSelected(rItems))
++    {
++        ScQueryEntry* pEntry = aParam.FindEntryByField(nCol, true);
++        if (!pEntry)
++            return;
++        pEntry->bDoQuery = true;
++        pEntry->nField = nCol;
++        pEntry->eConnect = SC_AND;
++        pEntry->eOp = SC_EQUAL;
++        ScQueryEntry::QueryItemsType& rQueryItems = pEntry->GetQueryItems();
++        rQueryItems.clear();
++        for (const Item& rItem : rItems)
++        {
++            if (!rItem.mbSelected)
++                continue;
++            ScQueryEntry::Item aNew;
++            aNew.meType = rItem.meType;
++            aNew.mfVal = rItem.mfValue;
++            aNew.maString = rDoc.GetSharedStringPool().intern(rItem.maName);
++            rQueryItems.push_back(aNew);
++        }
++    }
++
++    enterListAction(rViewShell, ScResId(STR_UNDO_QUERY));
++    ScDBDocFunc aFunc(rDocSh);
++    if (!rTable.HasAutoFilter())
++    {
++        // 자동 필터가 꺼진 표는 거른 것이 저장되지 않는다
++        ScDBData aNew(rTable);
++        aNew.SetAutoFilter(true);
++        aFunc.ModifyDBData(aNew);
++    }
++    const bool bDone = aFunc.Query(nTab, aParam, nullptr, true, false);
++    rDocSh.GetUndoManager()->LeaveListAction();
++    if (!bDone)
++        return;
++
++    ScTabViewShell::notifyAllViewsSheetGeomInvalidation(
++        &rViewShell, false /* bColumns */, true /* bRows */, false /* bSizes */,
++        true /* bHidden */, true /* bFiltered */, false /* bGroups */, nTab);
++    rViewShell.UpdateScrollBars(ROW_HEADER);
++    rViewShell.SelectionChanged();
++    rViewShell.GetViewData().GetBindings().Invalidate(SID_UNFILTER);
++}
++
++void filterPivots(ScTabViewShell& rViewShell, const Source& rSource,
++                  const std::vector<Item>& rItems)
++{
++    std::unordered_map<OUString, bool> aVisible;
++    for (const Item& rItem : rItems)
++        aVisible.emplace(rItem.maName, rItem.mbSelected);
++
++    ScDocShell& rDocSh = *rViewShell.GetViewData().GetDocShell();
++    enterListAction(rViewShell, ScResId(STR_UNDO_QUERY));
++    // 이어진 피벗의 거른 상태가 서로 다르면 저장되지 않으므로 모두 같게 한다
++    for (ScDPObject* pPivot : rSource.maPivots)
++    {
++        ScDPObject aNew(*pPivot);
++        aNew.BuildAllDimensionMembers();
++        ScDPSaveData* pSave = aNew.GetSaveData();
++        if (!pSave)
++            continue;
++        pSave->GetDimensionByName(rSource.maCache.maField)->UpdateMemberVisibility(aVisible);
++        if (!ScDBDocFunc(rDocSh).DataPilotUpdate(pPivot, &aNew, true, false))
++            break;
++    }
++    rDocSh.GetUndoManager()->LeaveListAction();
++    rViewShell.CursorPosChanged();
++}
++
++void selectItems(ScTabViewShell& rViewShell, const Source& rSource, std::vector<Item>&& rItems)
++{
++    // 하나도 남지 않으면 모두 고른 것으로 한다(엑셀과 같다)
++    if (std::none_of(rItems.begin(), rItems.end(),
++                     [](const Item& rItem) { return rItem.mbSelected; }))
++        for (Item& rItem : rItems)
++            rItem.mbSelected = true;
++    if (rSource.mpTable)
++        filterTable(rViewShell, *rSource.mpTable, rSource.maCache.mnCol, rItems);
++    else
++        filterPivots(rViewShell, rSource, rItems);
++}
++
++/// 커서가 있는 표나 피벗. 창이 떠 있는 동안 문서가 바뀔 수 있어 이름으로 다시 찾는다
++struct Target
++{
++    ScDBData* mpTable = nullptr;
++    ScDPObject* mpPivot = nullptr;
++
++    explicit Target(ScViewData& rViewData)
++    {
++        ScDocument& rDoc = rViewData.GetDocument();
++        const SCTAB nTab = rViewData.CurrentTabForData();
++        if (rDoc.IsTabProtected(nTab))
++            return;
++        mpPivot = rDoc.GetDPAtCursor(rViewData.GetCurX(), rViewData.GetCurY(), nTab);
++        if (mpPivot && !mpPivot->GetSheetDesc())
++            mpPivot = nullptr;
++        if (mpPivot)
++            return;
++        mpTable = rDoc.GetTableDBAtCursor(rViewData.GetCurX(), rViewData.GetCurY(), nTab,
++                                          ScDBDataPortion::AREA);
++        if (mpTable && !mpTable->HasHeader())
++            mpTable = nullptr;
++    }
++
++    OUString getName() const
++    {
++        return mpTable ? mpTable->GetName() : mpPivot ? mpPivot->GetName() : OUString();
++    }
++
++    std::vector<OUString> getFields(const ScDocument& rDoc) const
++    {
++        std::vector<OUString> aFields;
++        if (mpTable)
++        {
++            const ScRange aArea = getArea(*mpTable);
++            for (SCCOL nCol = aArea.aStart.Col(); nCol <= aArea.aEnd.Col(); ++nCol)
++                aFields.push_back(rDoc.GetString(nCol, aArea.aStart.Row(), aArea.aStart.Tab()));
++        }
++        else if (mpPivot)
++        {
++            for (tools::Long nDim = 0, nCount = mpPivot->GetDimCount(); nDim < nCount; ++nDim)
++            {
++                bool bDataLayout = false;
++                const OUString aName = mpPivot->GetDimName(nDim, bDataLayout);
++                if (!bDataLayout && !aName.isEmpty() && !mpPivot->IsDuplicated(nDim))
++                    aFields.push_back(aName);
++            }
++        }
++        return aFields;
++    }
++};
++
++OUString makeCacheName(ScDocument& rDoc, const OUString& rField)
++{
++    const CharClass& rCharClass = ScGlobal::getCharClass();
++    std::set<OUString> aUsed;
++    for (const auto& rxTable : rDoc.GetDBCollection()->getNamedDBs())
++    {
++        aUsed.insert(rxTable->GetUpperName());
++        for (const ScSlicerCache& rCache : rxTable->GetSlicerCaches())
++            aUsed.insert(rCharClass.uppercase(rCache.maName));
++    }
++    if (rDoc.HasPivotTable())
++    {
++        ScDPCollection& rPivots = *rDoc.GetDPCollection();
++        for (size_t i = 0; i < rPivots.GetCount(); ++i)
++            for (const ScSlicerCache& rCache : rPivots[i].GetSlicerCaches())
++                aUsed.insert(rCharClass.uppercase(rCache.maName));
++    }
++    // 이름은 255자까지다. 뒤에 붙일 번호 자리를 남긴다
++    const OUString aBase = ScCompiler::SanitizeDefinedName(
++        "Slicer_" + rField.copy(0, std::min<sal_Int32>(rField.getLength(), 200)), rDoc);
++    OUString aName = aBase;
++    for (sal_Int32 n = 1; aUsed.contains(rCharClass.uppercase(aName)); ++n)
++        aName = aBase + OUString::number(n);
++    return aName;
++}
++
++/// 열의 캐시 이름. 없으면 실행 취소할 수 있게 만든다
++OUString ensureCache(ScDocShell& rDocSh, const Target& rTarget, size_t nField,
++                     const OUString& rField)
++{
++    ScDocument& rDoc = rDocSh.GetDocument();
++    ScSlicerCache aCache;
++    if (rTarget.mpTable)
++        aCache.mnCol = getArea(*rTarget.mpTable).aStart.Col() + static_cast<SCCOL>(nField);
++    else
++        aCache.maField = rField;
++    std::vector<ScSlicerCache> aCaches = rTarget.mpTable ? rTarget.mpTable->GetSlicerCaches()
++                                                         : rTarget.mpPivot->GetSlicerCaches();
++    for (const ScSlicerCache& rCache : aCaches)
++        if (rCache.mnCol == aCache.mnCol && rCache.maField == aCache.maField)
++            return rCache.maName;
++
++    aCache.maName = makeCacheName(rDoc, rField);
++    aCaches.push_back(aCache);
++    if (rTarget.mpTable)
++    {
++        ScDBData aNew(*rTarget.mpTable);
++        aNew.SetSlicerCaches(std::move(aCaches));
++        aNew.SetAutoFilter(true);
++        ScDBDocFunc(rDocSh).ModifyDBData(aNew);
++        return aCache.maName;
++    }
++    const ScDPObject aOld(*rTarget.mpPivot);
++    rTarget.mpPivot->SetSlicerCaches(std::move(aCaches));
++    if (!ScDBDocFunc(rDocSh).UpdatePivotTable(*rTarget.mpPivot, true, false, &aOld))
++    {
++        rTarget.mpPivot->SetSlicerCaches(std::vector<ScSlicerCache>(aOld.GetSlicerCaches()));
++        return OUString();
++    }
++    return aCache.maName;
++}
++
++void insertSlicers(ScTabViewShell& rViewShell, const Target& rTarget,
++                   const std::vector<OUString>& rFields, const std::vector<size_t>& rPicked)
++{
++    rViewShell.MakeDrawLayer();
++    ScDrawView* pDrawView = rViewShell.GetViewData().GetScDrawView();
++    SdrPageView* pPageView = pDrawView ? pDrawView->GetSdrPageView() : nullptr;
++    if (!pPageView || rPicked.empty())
++        return;
++
++    ScDocShell& rDocSh = *rViewShell.GetViewData().GetDocShell();
++    const Size aSize(WIDTH, HEIGHT);
++    // 차트처럼 표를 가리지 않는 보이는 자리에 둔다
++    Point aPos = rViewShell.GetChartInsertPos(
++        aSize, rTarget.mpTable ? getArea(*rTarget.mpTable) : rTarget.mpPivot->GetOutRange());
++    enterListAction(rViewShell, u"슬라이서 추가"_ustr);
++    for (size_t nField : rPicked)
++    {
++        const OUString& rField = rFields[nField];
++        const OUString aCache = ensureCache(rDocSh, rTarget, nField, rField);
++        if (aCache.isEmpty())
++            break;
++
++        rtl::Reference<SdrRectObj> pObj
++            = new SdrRectObj(pDrawView->GetModel(), tools::Rectangle(aPos, aSize));
++        pObj->SetName(rField);
++        pObj->SetMergedItem(XFillStyleItem(drawing::FillStyle_SOLID));
++        pObj->SetMergedItem(XFillColorItem(OUString(), COL_WHITE));
++        pObj->SetMergedItem(XLineColorItem(OUString(), Color(0xCC, 0xCC, 0xCC)));
++        comphelper::SequenceAsHashMap aProps;
++        aProps[u"Name"_ustr] <<= rField;
++        aProps[u"Cache"_ustr] <<= aCache;
++        aProps[u"Caption"_ustr] <<= rField;
++        aProps[u"Style"_ustr] <<= u"SlicerStyleLight1"_ustr;
++        aProps[u"ColumnCount"_ustr] <<= sal_Int32(1);
++        aProps[u"RowHeight"_ustr] <<= ROW_HEIGHT_EMU;
++        aProps[u"ShowCaption"_ustr] <<= true;
++        setProps(*pObj, aProps);
++        // 걸러서 줄이 숨어도 함께 줄거나 숨지 않게 셀에 묶지 않는다
++        ScDrawLayer::SetPageAnchored(*pObj);
++        pDrawView->InsertObjectSafe(pObj.get(), *pPageView);
++        aPos.Move(STEP, STEP);
++    }
++    rDocSh.GetUndoManager()->LeaveListAction();
++    rDocSh.SetDrawModified();
++}
++
++/// 중복 제거 창의 체크 목록만 쓴다. 새 .ui의 등록과 번역이 필요 없다
++class InsertDialog final : public weld::GenericDialogController
++{
++    std::unique_ptr<weld::TreeView> mxList;
++    std::vector<std::unique_ptr<weld::Widget>> maHidden;
++
++    void hide(std::unique_ptr<weld::Widget> xWidget)
++    {
++        xWidget->hide();
++        maHidden.push_back(std::move(xWidget));
++    }
++
++public:
++    InsertDialog(weld::Window* pParent, const std::vector<OUString>& rFields)
++        : GenericDialogController(pParent, u"modules/scalc/ui/duplicaterecordsdlg.ui"_ustr,
++                                  u"DuplicateRecordsDialog"_ustr)
++        , mxList(m_xBuilder->weld_tree_view(u"checklist"_ustr))
++    {
++        m_xDialog->set_title(u"슬라이서 추가"_ustr);
++        for (const OUString& rId :
++             { u"compare"_ustr, u"header"_ustr, u"action"_ustr, u"compareby"_ustr })
++            hide(m_xBuilder->weld_label(rId));
++        for (const OUString& rId : { u"row"_ustr, u"column"_ustr, u"select"_ustr, u"remove"_ustr })
++            hide(m_xBuilder->weld_radio_button(rId));
++        for (const OUString& rId : { u"includesheaders"_ustr, u"allcheckbtn"_ustr })
++            hide(m_xBuilder->weld_check_button(rId));
++        mxList->enable_toggle_buttons(weld::ColumnToggleType::Check);
++        for (int i = 0; i < static_cast<int>(rFields.size()); ++i)
++        {
++            mxList->append();
++            mxList->set_toggle(i, TRISTATE_FALSE);
++            mxList->set_text(i, rFields[i], 0);
++        }
++    }
++
++    std::vector<size_t> getPicked() const
++    {
++        std::vector<size_t> aPicked;
++        for (int i = 0, nCount = mxList->n_children(); i < nCount; ++i)
++            if (mxList->get_toggle(i) == TRISTATE_TRUE)
++                aPicked.push_back(i);
++        return aPicked;
++    }
++};
++}
++
++void Redirector::createRedirectedPrimitive2DSequence(
++    const sdr::contact::ViewObjectContact& rOriginal,
++    const sdr::contact::DisplayInfo& rDisplayInfo,
++    drawinglayer::primitive2d::Primitive2DDecompositionVisitor& rVisitor)
++{
++    if (const SdrObject* pObj = rOriginal.GetViewContact().TryToGetSdrObject())
++    {
++        drawinglayer::primitive2d::Primitive2DContainer aSlicer = createPrimitives(mrDoc, *pObj);
++        if (!aSlicer.empty())
++        {
++            rVisitor.visit(std::move(aSlicer));
++            return;
++        }
++    }
++    ViewObjectContactRedirector::createRedirectedPrimitive2DSequence(rOriginal, rDisplayInfo,
++                                                                     rVisitor);
++}
++
++bool IsLive(ScDocument& rDoc, const SdrObject& rObj)
++{
++    return findSource(rDoc, rObj,
++                      getProps(rObj).getUnpackedValueOrDefault(u"Cache"_ustr, OUString()))
++        .isValid();
++}
++
++Hit HitTest(ScDocument& rDoc, const SdrObject& rObj, const Point& rPos)
++{
++    Hit aHit;
++    const comphelper::SequenceAsHashMap aProps = getProps(rObj);
++    const Source aSource = findSource(
++        rDoc, rObj, aProps.getUnpackedValueOrDefault(u"Cache"_ustr, OUString()));
++    if (!aSource.isValid() || !rObj.GetSnapRect().Contains(rPos))
++        return aHit;
++
++    const size_t nItems = getItems(rDoc, aSource).size();
++    const Layout aLayout(rObj.GetSnapRect(), aProps, nItems);
++    if (aLayout.maMulti.Contains(rPos))
++        aHit.meKind = Hit::Kind::MultiSelect;
++    else if (aLayout.maClear.Contains(rPos))
++        aHit.meKind = Hit::Kind::Clear;
++    else if (aLayout.maUp.Contains(rPos))
++        aHit.meKind = Hit::Kind::Up;
++    else if (aLayout.maDown.Contains(rPos))
++        aHit.meKind = Hit::Kind::Down;
++    else if (aLayout.maTrack.Contains(rPos))
++        aHit.meKind = rPos.Y() < aLayout.maThumb.Center().Y() ? Hit::Kind::PageUp
++                                                              : Hit::Kind::PageDown;
++    else
++    {
++        for (size_t i = aLayout.firstItem(); i < aLayout.endItem(nItems); ++i)
++        {
++            if (aLayout.itemRect(i).Contains(rPos))
++            {
++                aHit.meKind = Hit::Kind::Item;
++                aHit.mnItem = i;
++                break;
++            }
++        }
++    }
++    return aHit;
++}
++
++void Execute(ScTabViewShell& rViewShell, SdrObject& rObj, const Hit& rDown, const Hit& rUp,
++             bool bToggle)
++{
++    ScDocShell& rDocSh = *rViewShell.GetViewData().GetDocShell();
++    ScDocument& rDoc = rDocSh.GetDocument();
++    comphelper::SequenceAsHashMap aProps = getProps(rObj);
++    const Source aSource = findSource(
++        rDoc, rObj, aProps.getUnpackedValueOrDefault(u"Cache"_ustr, OUString()));
++    if (!aSource.isValid() || rDown.meKind != rUp.meKind)
++        return;
++
++    std::vector<Item> aItems = getItems(rDoc, aSource);
++    const bool bMulti = aProps.getUnpackedValueOrDefault(u"MultiSelect"_ustr, false);
++    if (rDown.meKind == Hit::Kind::Item)
++    {
++        const auto [nFirst, nLast] = std::minmax(rDown.mnItem, rUp.mnItem);
++        for (size_t i = 0; i < aItems.size(); ++i)
++        {
++            const bool bPicked = i >= nFirst && i <= nLast;
++            if (bToggle || bMulti)
++                aItems[i].mbSelected ^= bPicked;
++            else
++                aItems[i].mbSelected = bPicked;
++        }
++        selectItems(rViewShell, aSource, std::move(aItems));
++        return;
++    }
++    if (rDown.meKind == Hit::Kind::Clear)
++    {
++        if (isAllSelected(aItems))
++            return;
++        for (Item& rItem : aItems)
++            rItem.mbSelected = true;
++        selectItems(rViewShell, aSource, std::move(aItems));
++        return;
++    }
++
++    // 스크롤과 다중 선택은 보는 상태라 실행 취소도 저장도 하지 않는다
++    const Layout aLayout(rObj.GetSnapRect(), aProps, aItems.size());
++    tools::Long nTop = aLayout.mnTop;
++    switch (rDown.meKind)
++    {
++        case Hit::Kind::MultiSelect:
++            aProps[u"MultiSelect"_ustr] <<= !bMulti;
++            break;
++        case Hit::Kind::Up:
++            --nTop;
++            break;
++        case Hit::Kind::Down:
++            ++nTop;
++            break;
++        case Hit::Kind::PageUp:
++            nTop -= aLayout.mnVisible;
++            break;
++        case Hit::Kind::PageDown:
++            nTop += aLayout.mnVisible;
++            break;
++        default:
++            return;
++    }
++    aProps[u"TopRow"_ustr]
++        <<= static_cast<sal_Int32>(std::clamp<tools::Long>(nTop, 0, aLayout.mnMaxTop));
++    setProps(rObj, aProps);
++    rObj.ActionChanged();
++    if (const SdrPage* pPage = rObj.getSdrPageFromSdrObject())
++        rDocSh.PostPaint(
++            rDoc.GetRange(static_cast<SCTAB>(pPage->GetPageNum()), rObj.GetSnapRect()),
++            PaintPartFlags::Grid);
++}
++
++void Invalidate(ScDocument& rDoc, ScRangeList& rRanges)
++{
++    ScDrawLayer* pDrawLayer = rDoc.GetDrawLayer();
++    if (!pDrawLayer || !rDoc.GetDBCollection())
++        return;
++
++    // 슬라이서가 없는 문서는 여기서 끝난다
++    std::set<OUString> aNames;
++    const auto collect = [&](const ScRange& rArea, const std::vector<ScSlicerCache>& rCaches) {
++        if (!rCaches.empty() && rRanges.Intersects(rArea))
++            for (const ScSlicerCache& rCache : rCaches)
++                aNames.insert(ScGlobal::getCharClass().uppercase(rCache.maName));
++    };
++    for (const auto& rxTable : rDoc.GetDBCollection()->getNamedDBs())
++        collect(getArea(*rxTable), rxTable->GetSlicerCaches());
++    if (rDoc.HasPivotTable())
++    {
++        const ScDPCollection& rPivots = *rDoc.GetDPCollection();
++        for (size_t i = 0; i < rPivots.GetCount(); ++i)
++            collect(rPivots[i].GetOutRange(), rPivots[i].GetSlicerCaches());
++    }
++    if (aNames.empty())
++        return;
++
++    for (SCTAB nTab = 0; nTab < rDoc.GetTableCount(); ++nTab)
++    {
++        const SdrPage* pPage = pDrawLayer->GetPage(static_cast<sal_uInt16>(nTab));
++        for (size_t i = 0, nCount = pPage ? pPage->GetObjCount() : 0; i < nCount; ++i)
++        {
++            const SdrObject* pObj = pPage->GetObj(i);
++            const OUString aCache
++                = getProps(*pObj).getUnpackedValueOrDefault(u"Cache"_ustr, OUString());
++            if (aCache.isEmpty() || !aNames.contains(ScGlobal::getCharClass().uppercase(aCache)))
++                continue;
++            pObj->ActionChanged();
++            rRanges.push_back(rDoc.GetRange(nTab, pObj->GetSnapRect()));
++        }
++    }
++}
++
++bool CanInsert(ScViewData& rViewData)
++{
++    const Target aTarget(rViewData);
++    return !rViewData.GetDocShell()->IsReadOnly() && (aTarget.mpTable || aTarget.mpPivot);
++}
++
++void ExecuteInsert(ScTabViewShell& rViewShell, const OUString& rField)
++{
++    ScViewData& rViewData = rViewShell.GetViewData();
++    if (!CanInsert(rViewData))
++        return;
++    const Target aTarget(rViewData);
++    const std::vector<OUString> aFields = aTarget.getFields(rViewData.GetDocument());
++    if (!rField.isEmpty())
++    {
++        const auto it = std::find(aFields.begin(), aFields.end(), rField);
++        if (it != aFields.end())
++            insertSlicers(rViewShell, aTarget, aFields,
++                          { static_cast<size_t>(it - aFields.begin()) });
++        return;
++    }
++
++    auto pDialog = std::make_shared<InsertDialog>(rViewShell.GetFrameWeld(), aFields);
++    weld::DialogController::runAsync(
++        pDialog, [&rViewShell, pDialog, aFields, aName = aTarget.getName()](sal_Int32 nResult) {
++            if (nResult != RET_OK)
++                return;
++            // 창이 떠 있는 동안 표가 바뀌었으면 넣지 않는다
++            const Target aNow(rViewShell.GetViewData());
++            if (!aNow.getName().isEmpty() && aNow.getName() == aName
++                && aNow.getFields(rViewShell.GetViewData().GetDocument()) == aFields)
++                insertSlicers(rViewShell, aNow, aFields, pDialog->getPicked());
++        });
++}
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/ui/inc/fusel.hxx b/engine/sc/source/ui/inc/fusel.hxx
+index 4641c4f..d5832b7 100644
+--- a/engine/sc/source/ui/inc/fusel.hxx
++++ b/engine/sc/source/ui/inc/fusel.hxx
+@@ -20,6 +20,9 @@
+ #pragma once
+ 
+ #include "fudraw.hxx"
++#include "slicer.hxx"
++#include <rtl/ref.hxx>
++#include <svx/svdobj.hxx>
+ 
+ class SdrPageView;
+ 
+@@ -37,6 +40,10 @@ public:
+     virtual bool MouseButtonDown(const MouseEvent& rMEvt) override;
+ 
+ private:
++    // 글머리: 누르고 있는 슬라이서와 누른 자리
++    rtl::Reference<SdrObject> mxSlicer;
++    sc::slicer::Hit maSlicerHit;
++
+     bool TestDetective( const SdrPageView* pPV, const Point& rPos );  // -> fusel2
+ 
+     bool                IsNoteCaptionMarked() const;
+diff --git a/engine/sc/source/ui/inc/slicer.hxx b/engine/sc/source/ui/inc/slicer.hxx
+new file mode 100644
+index 0000000..fdb9f42
+--- /dev/null
++++ b/engine/sc/source/ui/inc/slicer.hxx
+@@ -0,0 +1,78 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++// 글머리: 슬라이서. 도형은 자리만 갖고, 항목과 고른 상태는 표의 필터와 피벗에서 그때그때 읽는다
++
++#pragma once
++
++#include <svx/sdr/contact/viewobjectcontactredirector.hxx>
++#include <rtl/ustring.hxx>
++#include <scdllapi.h>
++
++class Point;
++class ScDocument;
++class ScRangeList;
++class ScTabViewShell;
++class ScViewData;
++class SdrObject;
++
++namespace sc::slicer
++{
++struct Hit
++{
++    enum class Kind
++    {
++        None,
++        Item,
++        MultiSelect,
++        Clear,
++        Up,
++        Down,
++        PageUp,
++        PageDown
++    };
++    Kind meKind = Kind::None;
++    size_t mnItem = 0;
++};
++
++/// 이어진 표나 피벗이 있는 슬라이서 도형을 문서의 지금 상태로 바꿔 그린다
++class Redirector final : public sdr::contact::ViewObjectContactRedirector
++{
++    ScDocument& mrDoc;
++
++public:
++    explicit Redirector(ScDocument& rDoc)
++        : mrDoc(rDoc)
++    {
++    }
++    void createRedirectedPrimitive2DSequence(
++        const sdr::contact::ViewObjectContact& rOriginal,
++        const sdr::contact::DisplayInfo& rDisplayInfo,
++        drawinglayer::primitive2d::Primitive2DDecompositionVisitor& rVisitor) override;
++};
++
++/// 이어진 표나 피벗이 있는 슬라이서 도형인지
++bool IsLive(ScDocument& rDoc, const SdrObject& rObj);
++
++/// 누른 자리(1/100 mm)에 있는 것. 머리글과 여백은 None이라 보통 도형처럼 골라진다
++SC_DLLPUBLIC Hit HitTest(ScDocument& rDoc, const SdrObject& rObj, const Point& rPos);
++
++/// 누른 곳과 뗀 곳의 동작을 한다. bToggle은 Ctrl
++SC_DLLPUBLIC void Execute(ScTabViewShell& rViewShell, SdrObject& rObj, const Hit& rDown,
++                          const Hit& rUp, bool bToggle);
++
++/// 바뀐 범위에 이어진 슬라이서를 다시 그리게 하고, 그 자리를 rRanges에 더한다
++void Invalidate(ScDocument& rDoc, ScRangeList& rRanges);
++
++/// 커서가 머리글 있는 표나 피벗 안에 있는지
++bool CanInsert(ScViewData& rViewData);
++
++/// rField 열의 슬라이서를 넣는다. 비면 열을 고르는 창을 띄운다
++void ExecuteInsert(ScTabViewShell& rViewShell, const OUString& rField);
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/ui/view/cellsh2.cxx b/engine/sc/source/ui/view/cellsh2.cxx
+index a70035a..adf89ab 100644
+--- a/engine/sc/source/ui/view/cellsh2.cxx
++++ b/engine/sc/source/ui/view/cellsh2.cxx
+@@ -60,6 +60,7 @@
+ #include <scui_def.hxx>
+ #include <scabstdlg.hxx>
+ #include <impex.hxx>
++#include <slicer.hxx>
+ #include <asciiopt.hxx>
+ #include <datastream.hxx>
+ #include <datastreamdlg.hxx>
+@@ -418,6 +419,14 @@ void ScCellShell::ExecuteDB( SfxRequest& rReq )
+             ExecuteSubtotals(rReq);
+             break;
+ 
++        case SID_INSERT_SLICER:
++            {
++                const SfxStringItem* pField = rReq.GetArg<SfxStringItem>(FN_PARAM_1);
++                sc::slicer::ExecuteInsert(*pTabViewShell, pField ? pField->GetValue() : OUString());
++                rReq.Done();
++            }
++            break;
++
+         case SID_SORT_DESCENDING:
+         case SID_SORT_ASCENDING:
+         case SID_DATA_BY_ACTIVE_CELL:
+@@ -1378,6 +1387,11 @@ void ScCellShell::GetDBState( SfxItemSet& rSet )
+                 }
+                 break;
+ 
++            case SID_INSERT_SLICER:
++                if (!sc::slicer::CanInsert(GetViewData()))
++                    rSet.DisableItem(nWhich);
++                break;
++
+                 //in case of Redlining and multiselection disable
+             case SID_SORT_ASCENDING:
+             case SID_SORT_DESCENDING:
+diff --git a/engine/sc/source/ui/view/output3.cxx b/engine/sc/source/ui/view/output3.cxx
+index c7237fd..4ff1aea 100644
+--- a/engine/sc/source/ui/view/output3.cxx
++++ b/engine/sc/source/ui/view/output3.cxx
+@@ -30,6 +30,7 @@
+ 
+ #include <output.hxx>
+ #include <drwlayer.hxx>
++#include <slicer.hxx>
+ #include <document.hxx>
+ #include <tabvwsh.hxx>
+ 
+@@ -224,12 +225,14 @@ void ScOutputData::DrawSelectiveObjects(SdrLayerID nLayer)
+                 // call to ::SetContentDevice. That again might patch in a
+                 // pre-render device fetched from SdrPaintWindow::GetTargetOutputDevice
+                 // and thus the test if target is a registered PageWindow would fail
++                // 글머리: 슬라이서는 문서의 지금 상태로 그린다
++                sc::slicer::Redirector aSlicers(*mpDoc);
+                 assert(nullptr != mpOriginalTargetDevice && "mpOriginalTargetDevice *must* be set when constructing ScOutputData (!)");
+                 if (nullptr != pPageView->FindPageWindow(*mpOriginalTargetDevice))
+                 {
+                     // Target OutputDevice is registered for this view
+                     // (as it should be), we can just render
+-                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev);
++                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev, &aSlicers);
+                 }
+                 else if (0 != pPageView->PageWindowCount())
+                 {
+@@ -261,7 +264,7 @@ void ScOutputData::DrawSelectiveObjects(SdrLayerID nLayer)
+                     assert(nullptr != patchedPageWindow && "SdrPageWindow *must* exist when 0 != PageWindowCount()");
+                     SdrPaintWindow temporaryPaintWindow(*pLocalDrawView, *mpDev);
+                     SdrPaintWindow* previousPaintWindow(patchedPageWindow->patchPaintWindow(temporaryPaintWindow));
+-                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev);
++                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev, &aSlicers);
+                     patchedPageWindow->unpatchPaintWindow(previousPaintWindow);
+                 }
+                 else
+@@ -274,7 +277,7 @@ void ScOutputData::DrawSelectiveObjects(SdrLayerID nLayer)
+                     // somewhat 'expensive'.
+                     // You will also get a warning about it (see OSL_FAIL in
+                     // SdrPageView::DrawLayer)
+-                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev);
++                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev, &aSlicers);
+                 }
+             }
+         }
+diff --git a/engine/sc/source/ui/view/tabview3.cxx b/engine/sc/source/ui/view/tabview3.cxx
+index 33a405b..87b9131 100644
+--- a/engine/sc/source/ui/view/tabview3.cxx
++++ b/engine/sc/source/ui/view/tabview3.cxx
+@@ -584,6 +584,7 @@ void ScTabView::SelectionChanged(bool bFromPaste)
+     rBindings.Invalidate( SID_CURRENTCELL );    // -> Navigator
+     rBindings.Invalidate( SID_AUTO_FILTER );    // -> Menu
+     rBindings.Invalidate( SID_INSERT_CALCTABLE );
++    rBindings.Invalidate( SID_INSERT_SLICER );
+     rBindings.Invalidate( FID_NOTE_VISIBLE );
+     rBindings.Invalidate( FID_SHOW_NOTE );
+     rBindings.Invalidate( FID_HIDE_NOTE );
+diff --git a/engine/sfx2/source/control/unoctitm.cxx b/engine/sfx2/source/control/unoctitm.cxx
+index 05e9cd1..0bac7d3 100644
+--- a/engine/sfx2/source/control/unoctitm.cxx
++++ b/engine/sfx2/source/control/unoctitm.cxx
+@@ -1486,6 +1486,7 @@ const std::map<std::u16string_view, KitUnoCommand>& GetKitUnoCommandList()
+         { u"RemoveDuplicates", { PayloadType::EnabledPayload, true } },
+         { u"HandleDuplicateRecords", { PayloadType::EnabledPayload, true } },
+         { u"InsertSparkline", { PayloadType::EnabledPayload, true } },
++        { u"InsertSlicer", { PayloadType::EnabledPayload, true } },
+         { u"DeleteSparkline", { PayloadType::EnabledPayload, true } },
+         { u"DeleteSparklineGroup", { PayloadType::EnabledPayload, true } },
+         { u"EditSparklineGroup", { PayloadType::EnabledPayload, true } },

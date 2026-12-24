@@ -1,0 +1,2109 @@
+diff --git a/browser/mocha_tests/VectorPrimitiveRenderer.test.ts b/browser/mocha_tests/VectorPrimitiveRenderer.test.ts
+index 07d066c8..89c55459 100644
+--- a/browser/mocha_tests/VectorPrimitiveRenderer.test.ts
++++ b/browser/mocha_tests/VectorPrimitiveRenderer.test.ts
+@@ -1482,6 +1482,38 @@ describe('VectorPrimitiveRenderer', function () {
+ 			return fillText.properties.fillStyle;
+ 		};
+ 
++		it('draws a formula inside a line of text in the text color', function () {
++			const fillStyleOfFormula = (view: string, primitive: object): string => {
++				const recorder = new CanvasRecorder();
++				const renderer = new cool.VectorPrimitiveRenderer();
++				renderer.setDocumentBackground(view);
++				renderer.renderPrimitive(
++					recorder as any,
++					{
++						type: 'polyPolygonColor',
++						color: '#ffffff',
++						path: 'M 0 0 L 10 0 L 10 10 Z',
++						...primitive,
++					} as any,
++				);
++				const fill = recorder.findCall('fill');
++				nodeassert.ok(fill, 'fill not called');
++				return fill.properties.fillStyle;
++			};
++			const auto = { fontcolor: 'auto' };
++			nodeassert.strictEqual(fillStyleOfFormula(LIGHT, auto), '#000000');
++			nodeassert.strictEqual(fillStyleOfFormula(DARK, auto), '#FFFFFF');
++			nodeassert.strictEqual(
++				fillStyleOfFormula(LIGHT, { ...auto, backdrop: DARK }),
++				'#FFFFFF',
++			);
++			// An ordinary polygon keeps its own color.
++			nodeassert.strictEqual(
++				fillStyleOfFormula(LIGHT, { color: '#123456' }),
++				'#123456',
++			);
++		});
++
+ 		it('fills the slide with the document background of a dark view', function () {
+ 			const recorder = new CanvasRecorder(200, 150);
+ 			const renderer = new cool.VectorPrimitiveRenderer();
+diff --git a/browser/src/canvas/vector/VectorPrimitiveRenderer.ts b/browser/src/canvas/vector/VectorPrimitiveRenderer.ts
+index 8fb186f8..1fa2d493 100644
+--- a/browser/src/canvas/vector/VectorPrimitiveRenderer.ts
++++ b/browser/src/canvas/vector/VectorPrimitiveRenderer.ts
+@@ -828,7 +828,11 @@ namespace cool {
+ 				context.save();
+ 				context.globalAlpha = 1 - transparency;
+ 			}
+-			context.fillStyle = this._fillColor(primitive.color);
++			// 글머리: 글줄 안의 수식은 면이 아니라 글자라 글자색의 규칙을 따른다
++			context.fillStyle =
++				(primitive as PolyPolygonColorPrimitive).fontcolor === undefined ?
++					this._fillColor(primitive.color)
++				:	this._textColor(primitive as Primitive as TextSimplePortionPrimitive);
+ 			// without a rule the engine means even-odd, where a subpath inside another one is a
+ 			// hole
+ 			context.fill(path, primitive.fillRule ?? 'evenodd');
+diff --git a/browser/src/canvas/vector/primitive/PolyPolygonColorPrimitive.ts b/browser/src/canvas/vector/primitive/PolyPolygonColorPrimitive.ts
+index 44d4e476..c099abc4 100644
+--- a/browser/src/canvas/vector/primitive/PolyPolygonColorPrimitive.ts
++++ b/browser/src/canvas/vector/primitive/PolyPolygonColorPrimitive.ts
+@@ -18,6 +18,10 @@ namespace cool {
+ 		/// The rule that decides what is inside the path; absent means 'evenodd'.
+ 		fillRule?: CanvasFillRule;
+ 		bounds?: [number, number, number, number]; // [minX, minY, maxX, maxY] in twips
++		/// 글머리: 글줄 안 수식의 조각에만 있다. 글자의 같은 이름과 뜻이 같다.
++		fontcolor?: string;
++		backdrop?: string;
++		backdropTransparency?: number;
+ 	}
+ 
+ 	export namespace PolyPolygonColorPrimitive {
+diff --git a/engine/drawinglayer/source/processor2d/Primitive2dJsonProcessor.cxx b/engine/drawinglayer/source/processor2d/Primitive2dJsonProcessor.cxx
+index 8fee78e9..62fa6043 100644
+--- a/engine/drawinglayer/source/processor2d/Primitive2dJsonProcessor.cxx
++++ b/engine/drawinglayer/source/processor2d/Primitive2dJsonProcessor.cxx
+@@ -1578,6 +1578,17 @@ void Primitive2dJsonProcessor::processPrimitive(const BasePrimitive2D& rBasePrim
+             // the browser fills by either rule, so the path goes as given; even-odd is the default
+             if (rPrimitive.getFillRule() == basegfx::FillRule::Nonzero)
+                 mrWriter.put("fillRule", "nonzero");
++            if (mbInMathField)
++            {
++                // 글머리: 자동색과 어두운 화면의 색은 보는 쪽이 글자와 같은 방법으로 정한다
++                mrWriter.put("fontcolor", textColorToJson(rPrimitive.getBColor()));
++                if (moTextSurface)
++                {
++                    mrWriter.put("backdrop", colorToHex(moTextSurface->getBColor()));
++                    if (mfTextSurfaceTransparency != 0.0)
++                        mrWriter.put("backdropTransparency", mfTextSurfaceTransparency);
++                }
++            }
+             writePathScaled(rPrimitive.getB2DPolyPolygonForFillRule());
+         }
+         break;
+@@ -2472,6 +2483,11 @@ void Primitive2dJsonProcessor::processPrimitive(const BasePrimitive2D& rBasePrim
+             // inside it is written with that surface.
+             const std::optional<Color> oOuterTextSurface = moTextSurface;
+             const double fOuterTextSurfaceTransparency = mfTextSurfaceTransparency;
++            const bool bOuterInMathField = mbInMathField;
++            if (nId == PRIMITIVE2D_ID_TEXTHIERARCHYFIELDPRIMITIVE2D)
++                mbInMathField = static_cast<const TextHierarchyFieldPrimitive2D&>(rBasePrimitive)
++                                    .getType()
++                                == FIELD_TYPE_MATH;
+             if (nId == PRIMITIVE2D_ID_TEXTHIERARCHYBLOCKPRIMITIVE2D)
+             {
+                 const auto& rBlock
+@@ -2506,6 +2522,7 @@ void Primitive2dJsonProcessor::processPrimitive(const BasePrimitive2D& rBasePrim
+                 maViewInformation2D = *oOuterViewInformation;
+             moTextSurface = oOuterTextSurface;
+             mfTextSurfaceTransparency = fOuterTextSurfaceTransparency;
++            mbInMathField = bOuterInMathField;
+         }
+         break;
+     }
+diff --git a/engine/editeng/Library_editeng.mk b/engine/editeng/Library_editeng.mk
+index 06942808..d4f93b8e 100644
+--- a/engine/editeng/Library_editeng.mk
++++ b/engine/editeng/Library_editeng.mk
+@@ -87,6 +87,7 @@ $(eval $(call gb_Library_add_exception_objects,editeng,\
+     editeng/source/items/frmitems \
+     editeng/source/items/itemtype \
+     editeng/source/items/justifyitem \
++    editeng/source/items/MathField \
+     editeng/source/items/numitem \
+     editeng/source/items/legacyitem \
+     editeng/source/items/optitems \
+diff --git a/engine/editeng/source/editeng/StripPortionsHelper.cxx b/engine/editeng/source/editeng/StripPortionsHelper.cxx
+index 483a76fe..02fb3d56 100644
+--- a/engine/editeng/source/editeng/StripPortionsHelper.cxx
++++ b/engine/editeng/source/editeng/StripPortionsHelper.cxx
+@@ -22,6 +22,7 @@
+ #include <drawinglayer/primitive2d/textlayoutdevice.hxx>
+ #include <editeng/escapementitem.hxx>
+ #include <drawinglayer/primitive2d/texthierarchyprimitive2d.hxx>
++#include <editeng/MathField.hxx>
+ #include <editeng/smallcaps.hxx>
+ #include <editeng/outliner.hxx>
+ #include <editeng/editeng.hxx>
+@@ -29,6 +30,7 @@
+ #include <editeng/eeitem.hxx>
+ #include <svl/itemset.hxx>
+ #include <drawinglayer/primitive2d/drawinglayer_primitivetypes2d.hxx>
++#include <drawinglayer/primitive2d/PolyPolygonColorPrimitive2D.hxx>
+ #include <drawinglayer/primitive2d/textdecoratedprimitive2d.hxx>
+ #include <drawinglayer/primitive2d/textbreakuphelper.hxx>
+ #include <drawinglayer/primitive2d/unifiedtransparenceprimitive2d.hxx>
+@@ -341,6 +343,11 @@ void CreateTextPortionPrimitivesFromDrawPortionInfo(
+     drawinglayer::attribute::FontAttribute aFontAttribute(
+         drawinglayer::primitive2d::getFontAttributeFromVclFont(aFontScaling, rInfo.mrFont,
+                                                                rInfo.IsRTL(), false));
++    // 글머리: 수식 필드일 때만 글자 대신 수식 모양을 그린다. 모양은 글자 높이를 1로 본 것이다
++    const auto* pMathField = dynamic_cast<const editeng::MathField*>(rInfo.mpFieldData);
++    const auto pMath = pMathField ? pMathField->GetLayout() : nullptr;
++    if (pMath)
++        aFontScaling.setX(aFontScaling.getY());
+     basegfx::B2DHomMatrix aNewTransform;
+ 
+     // add font scale to new transform
+@@ -400,6 +407,30 @@ void CreateTextPortionPrimitivesFromDrawPortionInfo(
+     // also apply embedding object's transform
+     aNewTransform *= rNewTransformB;
+ 
++    if (pMath)
++    {
++        const Color aTextColor(rInfo.mrFont.GetColor());
++        // 색을 바꾸지 않았을 때만 수식 안에 따로 준 색을 쓴다
++        const bool bOwnColors = pMathField->HasAutoColor() || !pMathField->IsColorChanged(aTextColor);
++        drawinglayer::primitive2d::Primitive2DContainer aShapes;
++        for (const editeng::MathLayout::Shape& rShape : pMath->maShapes)
++        {
++            basegfx::B2DPolyPolygon aOutline(rShape.maOutline);
++            aOutline.transform(aNewTransform);
++            const bool bOwn = bOwnColors && rShape.maColor != COL_AUTO;
++            aShapes.push_back(new drawinglayer::primitive2d::PolyPolygonColorPrimitive2D(
++                std::move(aOutline), (bOwn ? rShape.maColor : aTextColor).getBColor()));
++        }
++        if (aTextColor != COL_AUTO && aTextColor.IsTransparent())
++            aShapes = drawinglayer::primitive2d::Primitive2DContainer{
++                new drawinglayer::primitive2d::UnifiedTransparencePrimitive2D(
++                    std::move(aShapes), (255 - aTextColor.GetAlpha()) / 255.0)
++            };
++        rTarget.push_back(new drawinglayer::primitive2d::TextHierarchyFieldPrimitive2D(
++            std::move(aShapes), drawinglayer::primitive2d::FIELD_TYPE_MATH));
++        return;
++    }
++
+     // prepare DXArray content. To make it independent from font size (and such from
+     // the text transformation), scale it to unit coordinates
+     ::std::vector<double> aDXArray;
+diff --git a/engine/editeng/source/editeng/impedit3.cxx b/engine/editeng/source/editeng/impedit3.cxx
+index b8140bc0..052c71ad 100644
+--- a/engine/editeng/source/editeng/impedit3.cxx
++++ b/engine/editeng/source/editeng/impedit3.cxx
+@@ -25,6 +25,7 @@
+ #include <editeng/tstpitem.hxx>
+ #include <editeng/lspcitem.hxx>
+ #include <editeng/flditem.hxx>
++#include <editeng/MathField.hxx>
+ #include <editeng/forbiddenruleitem.hxx>
+ #include "impedit.hxx"
+ #include <editeng/editeng.hxx>
+@@ -78,8 +79,10 @@
+ #include <o3tl/sorted_vector.hxx>
+ #include <osl/diagnose.h>
+ #include <comphelper/string.hxx>
++#include <cmath>
+ #include <cstddef>
+ #include <memory>
++#include <optional>
+ 
+ #include <vcl/canvastools.hxx>
+ #include <drawinglayer/processor2d/processor2dtools.hxx>
+@@ -106,6 +109,54 @@ bool ImpEditEngine::bDebugPaint = false;
+ 
+ namespace {
+ 
++// 글머리: 수식 필드일 때만 값이 있어, 아래의 갈림은 보통 글과 다른 필드를 건드리지 않는다
++const editeng::MathField* getMathField(const EditCharAttrib* pFeature)
++{
++    if (!pFeature || pFeature->Which() != EE_FEATURE_FIELD)
++        return nullptr;
++    const auto* pItem = static_cast<const SvxFieldItem*>(pFeature->GetItem());
++    return dynamic_cast<const editeng::MathField*>(pItem->GetField());
++}
++
++double getMathHeight(const SvxFont& rFont)
++{
++    return rFont.GetFontSize().Height() * rFont.GetPropr() / 100.0;
++}
++
++// 글머리: 줄에 수식만 있으면 문단이 아니라 수식(m:oMathPara)이 정렬을 정한다
++std::optional<SvxAdjust> getMathLineAdjust(const ContentNode& rNode, sal_Int32 nStart, sal_Int32 nEnd)
++{
++    std::optional<SvxAdjust> oAdjust;
++    for (sal_Int32 nPos = nStart; nPos < nEnd; ++nPos)
++    {
++        const sal_Unicode c = rNode.GetChar(nPos);
++        if (c == ' ')
++            continue;
++        if (c != CH_FEATURE)
++            return std::nullopt;
++        const EditCharAttrib* pFeature = rNode.GetCharAttribs().FindFeature(nPos);
++        if (!pFeature || pFeature->GetStart() != nPos)
++            return std::nullopt;
++        if (pFeature->Which() == EE_FEATURE_LINEBR)
++            continue;
++        const editeng::MathField* pMath = getMathField(pFeature);
++        const std::optional<SvxAdjust> oField = pMath ? pMath->GetParaAdjust() : std::nullopt;
++        if (!oField || !pMath->GetLayout())
++            return std::nullopt;
++        oAdjust = oField;
++    }
++    return oAdjust;
++}
++
++bool hasMathParagraph(const ContentNode& rNode)
++{
++    const EditCharAttrib* pFeature = rNode.GetCharAttribs().FindFeature(0);
++    for (; pFeature; pFeature = rNode.GetCharAttribs().FindFeature(pFeature->GetStart() + 1))
++        if (const editeng::MathField* pMath = getMathField(pFeature); pMath && pMath->GetParaAdjust())
++            return true;
++    return false;
++}
++
+ // Whether pAttr is a hyperlink span with the field wrapping of older versions.
+ bool isLegacyWrapUrlSpan(const EditCharAttrib* pAttr)
+ {
+@@ -528,7 +579,8 @@ void ImpEditEngine::CheckAutoPageSize()
+             // reformatted, the height can not be changed here anymore.
+             ParaPortion& rParaPortion = GetParaPortions().getRef(nPara);
+             SvxAdjust eJustification = GetJustification( nPara );
+-            if ( eJustification != SvxAdjust::Left )
++            // 글머리: 왼쪽 정렬 문단에서도 줄을 홀로 차지한 수식은 새 너비에 맞춰 옮긴다
++            if ( eJustification != SvxAdjust::Left || hasMathParagraph(rParaPortion.GetNode()) )
+             {
+                 rParaPortion.MarkSelectionInvalid(0);
+                 CreateLines( nPara, 0 );  // 0: For AutoPageSize no TextRange!
+@@ -1252,8 +1304,22 @@ bool ImpEditEngine::CreateLines( sal_Int32 nPara, sal_uInt32 nStartPosY )
+                         pPortion->SetSize(aTmpFont.QuickGetTextSize(GetRefDevice(),
+                             aFieldValue, 0, aFieldValue.getLength(), &aTmpDXArray));
+ 
++                        const editeng::MathField* pMathField = getMathField(pNextFeature);
++                        const auto pMath = pMathField ? pMathField->GetLayout() : nullptr;
++                        if (pMath)
++                        {
++                            // 글머리: 수식은 글자 폭이 아니라 그린 모양의 폭을 차지하고,
++                            // 쪼갤 수 없어 남은 자리에 안 들어가면 통째로 다음 줄로 간다
++                            const double fHeight = getMathHeight(aTmpFont);
++                            pPortion->SetSize(
++                                Size(basegfx::fround(std::ceil(pMath->mfWidth * fHeight)),
++                                     basegfx::fround((pMath->mfAscent + pMath->mfDescent) * fHeight)));
++                            bFieldStartNextLine
++                                = pPortion->GetSize().Width() > nXWidth - nTmpWidth
++                                  && nTmpPortion != pLine->GetStartPortion();
++                        }
+                         // So no scrolling for oversized fields
+-                        if (pPortion->GetSize().Width() > nXWidth - nTmpWidth)
++                        else if (pPortion->GetSize().Width() > nXWidth - nTmpWidth)
+                         {
+                             // create ExtraPortionInfo on-demand, flush lineBreaksList
+                             ExtraPortionInfo *pExtraInfo = pPortion->GetExtraInfos();
+@@ -1677,6 +1743,22 @@ bool ImpEditEngine::CreateLines( sal_Int32 nPara, sal_uInt32 nStartPosY )
+                 SeekCursor( &rNode, nTPos+1, aTmpFont );
+                 aTmpFont.SetPhysFont(*GetRefDevice());
+                 ImplInitDigitMode(*GetRefDevice(), aTmpFont.GetLanguage());
++                if (rTP.GetKind() == PortionKind::FIELD)
++                {
++                    // 글머리: 분수처럼 글자보다 높은 수식만큼 줄을 높인다
++                    const editeng::MathField* pMathField
++                        = getMathField(rNode.GetCharAttribs().FindFeature(nTPos));
++                    if (const auto pMath = pMathField ? pMathField->GetLayout() : nullptr)
++                    {
++                        const double fHeight = getMathHeight(aTmpFont);
++                        const auto extend = [fHeight](sal_uInt16& rMax, double fPart) {
++                            rMax = std::max(rMax, static_cast<sal_uInt16>(std::clamp(
++                                                      std::ceil(fPart * fHeight), 0.0, 30000.0)));
++                        };
++                        extend(aFormatterMetrics.nMaxAscent, pMath->mfAscent);
++                        extend(aFormatterMetrics.nMaxDescent, pMath->mfDescent);
++                    }
++                }
+                 RecalcFormatterFontMetrics( aFormatterMetrics, aTmpFont );
+ 
+                 if(const auto* pRubyInfo = rTP.GetRubyInfos(); pRubyInfo)
+@@ -1748,7 +1830,8 @@ bool ImpEditEngine::CreateLines( sal_Int32 nPara, sal_uInt32 nStartPosY )
+         // position.
+         pLine->SetIndentX(nStartX);
+         pLine->SetMaxWidth(nMaxLineWidth);
+-        switch ( eJustification )
++        // 글머리: 수식만 있는 줄이 아니면 값이 없어 문단의 정렬 그대로다
++        switch ( getMathLineAdjust(rNode, pLine->GetStart(), pLine->GetEnd()).value_or(eJustification) )
+         {
+             case SvxAdjust::Center:
+             {
+diff --git a/engine/editeng/source/items/MathField.cxx b/engine/editeng/source/items/MathField.cxx
+new file mode 100644
+index 00000000..a405b6ae
+--- /dev/null
++++ b/engine/editeng/source/items/MathField.cxx
+@@ -0,0 +1,156 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
++/*
++ * This file is part of the Collabora Office project.
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#include <editeng/MathField.hxx>
++
++#include <com/sun/star/lang/XMultiServiceFactory.hpp>
++#include <com/sun/star/util/XCloseable.hpp>
++#include <comphelper/diagnose_ex.hxx>
++#include <comphelper/processfactory.hxx>
++#include <comphelper/propertysequence.hxx>
++#include <o3tl/hash_combine.hxx>
++#include <o3tl/string_view.hxx>
++#include <vcl/svapp.hxx>
++
++#include <cmath>
++#include <typeinfo>
++#include <unordered_map>
++#include <utility>
++
++using namespace ::com::sun::star;
++using namespace ::cpo;
++
++namespace editeng
++{
++MathLayouter::MathLayouter() {}
++
++MathField::MathField(const OUString& rState, OUString aText)
++    : maText(std::move(aText))
++{
++    const sal_Int32 nColor = rState.indexOf(' ') + 1;
++    const sal_Int32 nXml = rState.indexOf(' ', nColor) + 1;
++    if (nColor > 0 && nXml > 0)
++    {
++        mnHeight = o3tl::toInt32(rState.subView(0, nColor - 1));
++        maColor
++            = Color(ColorTransparency, o3tl::toUInt32(rState.subView(nColor, nXml - 1 - nColor)));
++        maXml = rState.copy(nXml);
++    }
++}
++
++MathField::MathField(OUString aXml, OUString aText, float fHeight, Color aColor)
++    : maXml(std::move(aXml))
++    , maText(std::move(aText))
++    , mnHeight(std::lround(fHeight * 100))
++    , maColor(aColor)
++{
++}
++
++std::unique_ptr<SvxFieldData> MathField::Clone() const
++{
++    return std::make_unique<MathField>(*this);
++}
++
++bool MathField::operator==(const SvxFieldData& rOther) const
++{
++    if (typeid(rOther) != typeid(*this))
++        return false;
++    const MathField& rField = static_cast<const MathField&>(rOther);
++    return maXml == rField.maXml && maText == rField.maText && mnHeight == rField.mnHeight
++           && maColor == rField.maColor;
++}
++
++size_t MathField::hashCode() const
++{
++    size_t nSeed = SvxFieldData::hashCode();
++    o3tl::hash_combine(nSeed, maXml);
++    return nSeed;
++}
++
++OUString MathField::GetState() const
++{
++    return OUString::number(mnHeight) + " " + OUString::number(sal_uInt32(maColor)) + " " + maXml;
++}
++
++bool MathField::IsHeightChanged(float fHeight) const
++{
++    // 글자 크기는 1/100mm로 간직되어 0.05pt까지 어긋날 수 있다
++    return mnHeight > 0 && std::abs(std::lround(fHeight * 100) - mnHeight) > 5;
++}
++
++bool MathField::IsColorChanged(Color aColor) const
++{
++    if (aColor == COL_AUTO || maColor == COL_AUTO)
++        return aColor != maColor;
++    return aColor.GetRGBColor() != maColor.GetRGBColor();
++}
++
++std::optional<SvxAdjust> MathField::GetParaAdjust() const
++{
++    if (!maXml.startsWith("<m:oMathPara"))
++        return std::nullopt;
++    static constexpr std::u16string_view aTag = u"<m:jc m:val=\"";
++    const sal_Int32 nAdjust = maXml.indexOf(aTag);
++    if (nAdjust >= 0)
++    {
++        const sal_Int32 nValue = nAdjust + aTag.size();
++        if (maXml.match("left\"", nValue))
++            return SvxAdjust::Left;
++        if (maXml.match("right\"", nValue))
++            return SvxAdjust::Right;
++    }
++    return SvxAdjust::Center;
++}
++
++static std::shared_ptr<const MathLayout> lcl_createLayout(const OUString& rXml)
++{
++    // 못 믿을 파일의 지나치게 긴 수식은 한 줄 글로 둔다
++    if (rXml.isEmpty() || rXml.getLength() > 200000)
++        return nullptr;
++    auto pLayout = std::make_shared<MathLayout>();
++    bool bDone = false;
++    try
++    {
++        // shortcut: 서로 다른 수식마다 빈 수식 문서를 만들고 닫는다. 여는 시간이 문제면 하나를 돌려쓴다
++        const uno::Reference<uno::XInterface> xModel(
++            comphelper::getProcessServiceFactory()->createInstanceWithArguments(
++                u"com.sun.star.formula.FormulaProperties"_ustr,
++                comphelper::InitAnyPropertySequence(
++                    { { "EmbeddedObject", uno::Any(true) },
++                      { "EmbeddedScriptSupport", uno::Any(false) },
++                      { "DocumentRecoverySupport", uno::Any(false) } })));
++        if (auto* pLayouter = dynamic_cast<MathLayouter*>(xModel.get()))
++            bDone = pLayouter->layoutMath(rXml, *pLayout);
++        if (const uno::Reference<util::XCloseable> xClose{ xModel, uno::UNO_QUERY })
++            xClose->close(false);
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("editeng", "MathField: no layout");
++    }
++    if (!bDone)
++        return nullptr;
++    return pLayout;
++}
++
++std::shared_ptr<const MathLayout> MathField::GetLayout() const
++{
++    SolarMutexGuard aGuard;
++    static std::unordered_map<OUString, std::shared_ptr<const MathLayout>> aLayouts;
++    if (const auto it = aLayouts.find(maXml); it != aLayouts.end())
++        return it->second;
++    std::shared_ptr<const MathLayout> pLayout = lcl_createLayout(maXml);
++    if (aLayouts.size() >= 1000)
++        aLayouts.clear();
++    aLayouts[maXml] = pLayout;
++    return pLayout;
++}
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/editeng/source/items/flditem.cxx b/engine/editeng/source/items/flditem.cxx
+index 6e776ca8..c932347b 100644
+--- a/engine/editeng/source/items/flditem.cxx
++++ b/engine/editeng/source/items/flditem.cxx
+@@ -29,6 +29,7 @@
+ #include <comphelper/kit.hxx>
+ #include <editeng/flditem.hxx>
+ #include <editeng/CustomPropertyField.hxx>
++#include <editeng/MathField.hxx>
+ #include <editeng/measfld.hxx>
+ #include <editeng/unonames.hxx>
+ 
+@@ -239,6 +240,13 @@ SvxFieldData* SvxFieldData::Create(const uno::Reference<text::XTextContent>& xTe
+ 
+                     return new editeng::CustomPropertyField(sName, sCurrentPresentation);
+                 }
++            case editeng::MathField::CLASS_ID:
++                {
++                    OUString sState, sText;
++                    xPropSet->getPropertyValue(UNO_TC_PROP_NAME) >>= sState;
++                    xPropSet->getPropertyValue(UNO_TC_PROP_CURRENT_PRESENTATION) >>= sText;
++                    return new editeng::MathField(sState, sText);
++                }
+             default:
+                 ;
+         };
+diff --git a/engine/editeng/source/outliner/outliner.cxx b/engine/editeng/source/outliner/outliner.cxx
+index dedec74c..1f3740c8 100644
+--- a/engine/editeng/source/outliner/outliner.cxx
++++ b/engine/editeng/source/outliner/outliner.cxx
+@@ -34,6 +34,7 @@
+ #include <editeng/eeitem.hxx>
+ #include <editeng/editstat.hxx>
+ #include <editeng/overflowingtxt.hxx>
++#include <editeng/MathField.hxx>
+ #include <editeng/editobj.hxx>
+ #include <svl/itemset.hxx>
+ #include <vcl/metric.hxx>
+@@ -608,6 +609,13 @@ void Outliner::AddText( const OutlinerParaObject& rPObj, bool bAppend )
+ 
+ OUString Outliner::CalcFieldValue( const SvxFieldItem& rField, sal_Int32 nPara, sal_Int32 nPos, std::optional<Color>& rpTxtColor, std::optional<Color>& rpFldColor, std::optional<FontLineStyle>& rpFldLineStyle )
+ {
++    // 글머리: 수식의 글은 문서와 상관없이 필드 안에 있다
++    if (const auto* pMath = dynamic_cast<const editeng::MathField*>(rField.GetField()))
++    {
++        rpFldColor.reset();
++        return pMath->GetText();
++    }
++
+     if ( !maCalcFieldValueHdl.IsSet() && !maSdrCalcFieldValueHdl.IsSet() )
+         return OUString( ' ' );
+ 
+diff --git a/engine/editeng/source/uno/unofield.cxx b/engine/editeng/source/uno/unofield.cxx
+index b15942fa..a9e5cbe1 100644
+--- a/engine/editeng/source/uno/unofield.cxx
++++ b/engine/editeng/source/uno/unofield.cxx
+@@ -31,6 +31,7 @@
+ 
+ #include <editeng/flditem.hxx>
+ #include <editeng/CustomPropertyField.hxx>
++#include <editeng/MathField.hxx>
+ #include <editeng/measfld.hxx>
+ #include <editeng/unofield.hxx>
+ #include <editeng/unotext.hxx>
+@@ -143,6 +144,14 @@ static const SfxItemPropertySet* ImplGetFieldItemPropertySet( sal_Int32 mnId )
+     };
+     static const SfxItemPropertySet aDocInfoCustomFieldPropertySet_Impl(aDocInfoCustomFieldPropertyMap_Impl);
+ 
++    // 글머리: 글줄 안의 수식. Name은 MathField::GetState(), CurrentPresentation은 한 줄로 푼 글
++    static const SfxItemPropertyMapEntry aMathFieldPropertyMap_Impl[] =
++    {
++        { UNO_TC_PROP_NAME,                 WID_STRING1, cppu::UnoType<OUString>::get(),   0, 0 },
++        { UNO_TC_PROP_CURRENT_PRESENTATION, WID_STRING2, cppu::UnoType<OUString>::get(),   0, 0 },
++    };
++    static const SfxItemPropertySet aMathFieldPropertySet_Impl(aMathFieldPropertyMap_Impl);
++
+     switch( mnId )
+     {
+     case text::textfield::Type::EXTENDED_TIME:
+@@ -160,6 +169,8 @@ static const SfxItemPropertySet* ImplGetFieldItemPropertySet( sal_Int32 mnId )
+         return &aMeasureFieldPropertySet_Impl;
+     case text::textfield::Type::DOCINFO_CUSTOM:
+         return &aDocInfoCustomFieldPropertySet_Impl;
++    case editeng::MathField::CLASS_ID:
++        return &aMathFieldPropertySet_Impl;
+     default:
+         return &aEmptyPropertySet_Impl;
+     }
+@@ -383,6 +394,11 @@ SvxUnoTextField::SvxUnoTextField( uno::Reference< text::XTextRange > xAnchor, co
+                 mpImpl->mnInt32 = 0;
+                 break;
+ 
++            case editeng::MathField::CLASS_ID:
++                mpImpl->msString1 = static_cast<const editeng::MathField*>(pData)->GetState();
++                mpImpl->msString2 = static_cast<const editeng::MathField*>(pData)->GetText();
++                break;
++
+             default:
+                 SAL_INFO("editeng", "Id service unknown: " << mnServiceId);
+                 break;
+@@ -525,6 +541,9 @@ std::unique_ptr<SvxFieldData> SvxUnoTextField::CreateFieldData() const noexcept
+     case text::textfield::Type::DOCINFO_CUSTOM:
+         pData.reset( new editeng::CustomPropertyField(mpImpl->msString1, mpImpl->msString2) );
+         break;
++    case editeng::MathField::CLASS_ID:
++        pData.reset( new editeng::MathField(mpImpl->msString1, mpImpl->msString2) );
++        break;
+     }
+ 
+     return pData;
+@@ -622,6 +641,8 @@ OUString SvxUnoTextField::getPresentation( bool bShowCommand )
+                 return u"PageName"_ustr;
+             case text::textfield::Type::DOCINFO_CUSTOM:
+                 return u"Custom"_ustr;
++            case editeng::MathField::CLASS_ID:
++                return u"Math"_ustr;
+             default:
+                 return u"Unknown"_ustr;
+         }
+@@ -875,6 +896,10 @@ cpo::uno::Sequence< OUString > SvxUnoTextField::getSupportedServiceNames()
+             pServices[2] = u"com.sun.star.text.TextField.DocInfo.Custom"_ustr;
+             pServices[3] = u"com.sun.star.text.textfield.DocInfo.Custom"_ustr;
+         break;
++        case editeng::MathField::CLASS_ID:
++            pServices[2] = u"com.sun.star.text.TextField.Math"_ustr;
++            pServices[3] = u"com.sun.star.text.textfield.Math"_ustr;
++        break;
+         default:
+             aSeq.realloc(0);
+     }
+@@ -941,6 +966,10 @@ uno::Reference< cpo::uno::XInterface > SvxUnoTextCreateTextField( std::u16string
+         {
+             nId = text::textfield::Type::DOCINFO_CUSTOM;
+         }
++        else if (aFieldType == u"Math")
++        {
++            nId = editeng::MathField::CLASS_ID;
++        }
+ 
+         if (nId != text::textfield::Type::UNSPECIFIED)
+             xRet = getXWeak(new SvxUnoTextField( nId ));
+diff --git a/engine/include/drawinglayer/primitive2d/texthierarchyprimitive2d.hxx b/engine/include/drawinglayer/primitive2d/texthierarchyprimitive2d.hxx
+index db7281a8..73330329 100644
+--- a/engine/include/drawinglayer/primitive2d/texthierarchyprimitive2d.hxx
++++ b/engine/include/drawinglayer/primitive2d/texthierarchyprimitive2d.hxx
+@@ -135,7 +135,10 @@ namespace drawinglayer::primitive2d
+             FIELD_TYPE_PAGE,
+ 
+             /** uses URL as string -> special handling */
+-            FIELD_TYPE_URL
++            FIELD_TYPE_URL,
++
++            /** 글머리: 글줄 안의 수식. 자식은 글자색으로 칠한 윤곽선이다 */
++            FIELD_TYPE_MATH
+         };
+ 
+         /** TextHierarchyFieldPrimitive2D class
+diff --git a/engine/include/drawinglayer/processor2d/Primitive2dJsonProcessor.hxx b/engine/include/drawinglayer/processor2d/Primitive2dJsonProcessor.hxx
+index b1932ffd..2f4e0cee 100644
+--- a/engine/include/drawinglayer/processor2d/Primitive2dJsonProcessor.hxx
++++ b/engine/include/drawinglayer/processor2d/Primitive2dJsonProcessor.hxx
+@@ -344,6 +344,8 @@ private:
+     /// inside one that sits on whatever the page shows there.
+     std::optional<Color> moTextSurface;
+     double mfTextSurfaceTransparency = 0.0;
++    /// 글머리: 글줄 안의 수식을 쓰는 중이다. 그 도형은 글자처럼 색을 정한다
++    bool mbInMathField = false;
+     /// The surface the external writer named for the children of the primitive it wrote.
+     std::optional<Color> moChildTextSurface;
+     double mfChildTextSurfaceTransparency = 0.0;
+diff --git a/engine/include/editeng/MathField.hxx b/engine/include/editeng/MathField.hxx
+new file mode 100644
+index 00000000..3d7c0e75
+--- /dev/null
++++ b/engine/include/editeng/MathField.hxx
+@@ -0,0 +1,94 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
++/*
++ * This file is part of the Collabora Office project.
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#ifndef INCLUDED_EDITENG_MATHFIELD_HXX
++#define INCLUDED_EDITENG_MATHFIELD_HXX
++
++#include <basegfx/polygon/b2dpolypolygon.hxx>
++#include <editeng/editengdllapi.h>
++#include <editeng/flditem.hxx>
++#include <editeng/svxenum.hxx>
++#include <sal/types.h>
++#include <tools/color.hxx>
++
++#include <memory>
++#include <optional>
++#include <vector>
++
++namespace editeng
++{
++/** 글머리: 글자 높이를 1로 본 수식의 모양. 기준선의 왼쪽 끝이 (0, 0)이고 아래가 양수다.
++    글꼴 없이 그릴 수 있게 글자까지 윤곽선으로 담는다. */
++struct MathLayout
++{
++    struct Shape
++    {
++        basegfx::B2DPolyPolygon maOutline;
++        Color maColor; ///< COL_AUTO면 글자색을 따른다
++    };
++    std::vector<Shape> maShapes;
++    double mfWidth = 0;
++    double mfAscent = 0;
++    double mfDescent = 0;
++};
++
++/** 글머리: 수식 모듈이 구현한다. editeng은 수식 모듈에 기댈 수 없어 문서 서비스에서 이 형으로 찾는다. */
++class EDITENG_DLLPUBLIC SAL_LOPLUGIN_ANNOTATE("crosscast") MathLayouter
++{
++public:
++    /// OMML을 그릴 수 없으면 false
++    virtual bool layoutMath(const OUString& rXml, MathLayout& rLayout) = 0;
++
++protected:
++    MathLayouter();
++    ~MathLayouter() {}
++};
++
++/** 글머리: 글줄 안의 수식. 원본 OMML과 한 줄로 푼 글을 담고, 화면에는 수식 모양으로 보인다. */
++class EDITENG_DLLPUBLIC MathField final : public SvxFieldData
++{
++    OUString maXml;
++    OUString maText;
++    sal_Int32 mnHeight = 0; ///< 읽을 때의 글자 크기(1/100pt). 0이면 모름
++    Color maColor = COL_AUTO; ///< 읽을 때의 글자색
++
++public:
++    /// css::text::textfield::Type에 없는 번호
++    static constexpr sal_Int32 CLASS_ID = 1000;
++    virtual sal_Int32 GetClassId() const override { return CLASS_ID; }
++
++    /// rState는 GetState()가 돌려준 글
++    MathField(const OUString& rState, OUString aText);
++    MathField(OUString aXml, OUString aText, float fHeight, Color aColor);
++
++    virtual std::unique_ptr<SvxFieldData> Clone() const override;
++    virtual bool operator==(const SvxFieldData&) const override;
++    virtual size_t hashCode() const override;
++
++    const OUString& GetXml() const { return maXml; }
++    const OUString& GetText() const { return maText; }
++    /// 필드 하나를 글 하나로 적은 것: "크기 색 OMML"
++    OUString GetState() const;
++
++    /// 읽은 뒤에 사용자가 글자 크기나 글자색을 바꿨는지
++    bool IsHeightChanged(float fHeight) const;
++    bool IsColorChanged(Color aColor) const;
++    bool HasAutoColor() const { return maColor == COL_AUTO; }
++
++    /// 줄 하나를 차지하는 수식(m:oMathPara)이면 그 정렬
++    std::optional<SvxAdjust> GetParaAdjust() const;
++
++    /// 처음 쓸 때 만들고 같은 수식끼리 나눠 쓴다. 그릴 수 없으면 비어 있고, 한 줄 글로 보인다
++    std::shared_ptr<const MathLayout> GetLayout() const;
++};
++}
++
++#endif
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/include/oox/export/drawingml.hxx b/engine/include/oox/export/drawingml.hxx
+index deb54f13..5baa55f5 100644
+--- a/engine/include/oox/export/drawingml.hxx
++++ b/engine/include/oox/export/drawingml.hxx
+@@ -612,6 +612,7 @@ public:
+     void WriteLstStyles(const cpo::uno::Reference<css::text::XTextContent>& rParagraph,
+                        bool& rbOverridingCharHeight, sal_Int32& rnCharHeight,
+                        const cpo::uno::Reference<css::beans::XPropertySet>& rXShapePropSet);
++    bool WriteMathField(const cpo::uno::Reference<css::text::XTextRange>& rRun);
+     void WriteParagraph( const cpo::uno::Reference< css::text::XTextContent >& rParagraph,
+                          bool& rbOverridingCharHeight, sal_Int32& rnCharHeight, const cpo::uno::Reference< css::beans::XPropertySet >& rXShapePropSet);
+     /** Writes paragraph properties
+diff --git a/engine/include/oox/mathml/imexport.hxx b/engine/include/oox/mathml/imexport.hxx
+index ec18f82a..11f7c26a 100644
+--- a/engine/include/oox/mathml/imexport.hxx
++++ b/engine/include/oox/mathml/imexport.hxx
+@@ -18,12 +18,25 @@
+ #include <sax/fshelper.hxx>
+ #include <tools/gen.hxx>
+ 
++#include <vector>
++
+ namespace oox
+ {
+ 
+ namespace formulaimport
+ {
+ class XmlStream;
++class XmlStreamBuilder;
++
++/** 글머리: 글줄 안 수식의 원본 XML을 다시 읽는다. m:oMath마다 하나씩이고, 잘못되었거나 지나치게 깊으면
++    비어 있다. */
++OOX_DLLPUBLIC std::vector<XmlStreamBuilder> readMathXml(const OUString& rXml);
++
++/** 글머리: 글줄 안 수식의 원본 XML을 다시 읽어, 아는 요소만으로 저장할 XML을 만든다. 잘못되었으면 비어 있다.
++
++    @param nHeight 새 글자 크기(1/100pt). 0이면 원본 그대로
++    @param bNewColor 원래의 글자색을 뺀다. 새 글자색은 돌려준 조각과 조각 사이마다 쓴다 */
++std::vector<OUString> rewriteMathXml(const OUString& rXml, sal_Int32 nHeight, bool bNewColor);
+ }
+ 
+ /**
+diff --git a/engine/oox/source/drawingml/textrun.cxx b/engine/oox/source/drawingml/textrun.cxx
+index a77d43fc..8abb7c6f 100644
+--- a/engine/oox/source/drawingml/textrun.cxx
++++ b/engine/oox/source/drawingml/textrun.cxx
+@@ -29,6 +29,9 @@
+ 
+ #include <sal/log.hxx>
+ 
++#include <editeng/MathField.hxx>
++#include <editeng/unofield.hxx>
++#include <editeng/unonames.hxx>
+ #include <oox/helper/helper.hxx>
+ #include <oox/helper/propertyset.hxx>
+ #include <oox/core/xmlfilterbase.hxx>
+@@ -45,6 +48,46 @@ using namespace ::com::sun::star::lang;
+ 
+ namespace oox::drawingml {
+ 
++/// 글머리: 글과 섞인 수식을 수식 모양으로 보이는 필드로 넣는다. 못 넣으면 false이고 한 줄 글로 넣어야 한다
++static bool lcl_insertMathField(const ::oox::core::XmlFilterBase& rFilterBase,
++                                const Reference<XText>& xText, const Reference<XTextRange>& xStart,
++                                const OUString& rXml, const OUString& rText,
++                                const TextCharacterProperties& rProps)
++{
++    try
++    {
++        // 저장할 때 견줄 크기와 색은 글자에 넣는 값과 똑같아야 한다. 넣지 않는 것은 그 자리에서 물려받는다
++        const PropertySet aInherited(xStart);
++        float fHeight = 0;
++        aInherited.getProperty(fHeight, PROP_CharHeight);
++        ::Color aColor = COL_AUTO;
++        aInherited.getProperty(aColor, PROP_CharColor);
++        PropertyMap aMap;
++        rProps.pushToPropMap(aMap, rFilterBase);
++        aMap.getProperty(PROP_CharHeight) >>= fHeight;
++        aMap.getProperty(PROP_CharColor) >>= aColor;
++
++        const Reference<XTextContent> xField(new SvxUnoTextField(editeng::MathField::CLASS_ID));
++        const Reference<XPropertySet> xFieldProps(xField, UNO_QUERY_THROW);
++        xFieldProps->setPropertyValue(
++            UNO_TC_PROP_NAME, Any(editeng::MathField(rXml, rText, fHeight, aColor).GetState()));
++        xFieldProps->setPropertyValue(UNO_TC_PROP_CURRENT_PRESENTATION, Any(rText));
++
++        const Reference<XTextCursor> xCursor = xText->createTextCursor();
++        xCursor->gotoEnd(false);
++        xText->insertTextContent(xStart, xField, false);
++        xCursor->gotoEnd(true);
++        PropertySet aPropSet(xCursor);
++        rProps.pushToPropSet(aPropSet, rFilterBase);
++        return true;
++    }
++    catch (const Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("oox", "math field");
++    }
++    return false;
++}
++
+ TextRun::TextRun() :
+     mbIsLineBreak( false )
+ {
+@@ -87,6 +130,12 @@ sal_Int32 TextRun::insertAt(
+             aTextCharacterProps.moHeight = static_cast<sal_Int32>(nDefaultCharHeight * 100);
+         aTextCharacterProps.pushToPropSet( aPropSet, rFilterBase );
+ 
++        // 글머리: 빈칸 하나인 것은 도형 채우기의 그림으로 보이는 수식이라 글자로 둔다
++        const bool bMathField
++            = isMath() && getText() != " "
++              && lcl_insertMathField(rFilterBase, xText, xStart, msMathXml, getText(),
++                                     aTextCharacterProps);
++
+         // 글머리: 원본 수식을 글자 속성에 간직한다. 앞 글자에서 이어진 수식은 지운다
+         if (aPropSet.hasProperty(PROP_CharInteropGrabBag))
+         {
+@@ -94,16 +143,19 @@ sal_Int32 TextRun::insertAt(
+                 aPropSet.getAnyProperty(PROP_CharInteropGrabBag));
+             const size_t nInherited
+                 = aGrabBag.erase(u"mso-mathXml"_ustr) + aGrabBag.erase(u"mso-mathText"_ustr);
+-            if (isMath())
++            if (isMath() && !bMathField)
+             {
+                 aGrabBag[u"mso-mathXml"_ustr] <<= msMathXml;
+                 aGrabBag[u"mso-mathText"_ustr] <<= getText();
+             }
+-            if (nInherited || isMath())
++            if (nInherited || (isMath() && !bMathField))
+                 aPropSet.setProperty(PROP_CharInteropGrabBag,
+                                      aGrabBag.getAsConstPropertyValueList());
+         }
+ 
++        if (bMathField)
++            return nCharHeight;
++
+         // The text of a link is carried by a field, which the run keeps even where the link
+         // left nothing for the field to hold.
+         if (maTextCharacterProperties.maHyperlinkPropertyMap.empty()
+diff --git a/engine/oox/source/export/drawingml.cxx b/engine/oox/source/export/drawingml.cxx
+index 20069ea4..657d1058 100644
+--- a/engine/oox/source/export/drawingml.cxx
++++ b/engine/oox/source/export/drawingml.cxx
+@@ -29,6 +29,7 @@
+ #include <oox/export/ThemeExport.hxx>
+ #include <oox/export/utils.hxx>
+ #include <oox/helper/propertyset.hxx>
++#include <oox/mathml/imexport.hxx>
+ #include <oox/drawingml/color.hxx>
+ #include <drawingml/fillproperties.hxx>
+ #include <drawingml/fontworkhelpers.hxx>
+@@ -50,6 +51,7 @@
+ #include <basegfx/range/b2drange.hxx>
+ #include <basegfx/utils/gradienttools.hxx>
+ 
++#include <cmath>
+ #include <numeric>
+ #include <functional>
+ #include <map>
+@@ -142,6 +144,7 @@
+ #include <rtl/strbuf.hxx>
+ #include <filter/msfilter/escherex.hxx>
+ #include <filter/msfilter/util.hxx>
++#include <editeng/MathField.hxx>
+ #include <editeng/outlobj.hxx>
+ #include <editeng/svxenum.hxx>
+ #include <editeng/unonames.hxx>
+@@ -4482,6 +4485,48 @@ static std::vector<sal_Int32> lcl_FindMathText(const OUString& rText, const OUSt
+     return aStarts;
+ }
+ 
++/// 글머리: 수식 필드이면 원본 수식을 a14:m으로 쓴다. 아니거나 원본이 잘못되었으면 false
++bool DrawingML::WriteMathField(const Reference<XTextRange>& rRun)
++{
++    const Reference<XPropertySet> xRunProps(rRun, UNO_QUERY);
++    Reference<XPropertySet> xField;
++    if (GetProperty(xRunProps, u"TextField"_ustr))
++        mAny >>= xField;
++    const Reference<XTextField> xTextField(xField, UNO_QUERY);
++    if (!xTextField.is() || xTextField->getPresentation(true) != "Math")
++        return false;
++
++    const editeng::MathField aMath(
++        xField->getPropertyValue(UNO_TC_PROP_NAME).get<OUString>(), OUString());
++    float fHeight = 0;
++    if (GetProperty(xRunProps, u"CharHeight"_ustr))
++        mAny >>= fHeight;
++    ::Color aColor = COL_AUTO;
++    if (GetProperty(xRunProps, u"CharColor"_ustr))
++        mAny >>= aColor;
++    // 크기와 색을 바꾸지 않았으면 원본의 테마 색과 조각마다의 색이 그대로 남는다
++    const std::vector<OUString> aPieces = formulaimport::rewriteMathXml(
++        aMath.GetXml(), aMath.IsHeightChanged(fHeight) ? std::lround(fHeight * 100) : 0,
++        aMath.IsColorChanged(aColor));
++    if (aPieces.empty())
++        return false;
++
++    mpFS->startElementNS(XML_a14, XML_m);
++    for (size_t i = 0; i < aPieces.size(); ++i)
++    {
++        if (i > 0 && aColor != COL_AUTO && !WriteSchemeColor(u"CharComplexColor"_ustr, xRunProps))
++        {
++            sal_Int16 nTransparency = 0;
++            if (GetProperty(xRunProps, u"CharTransparence"_ustr))
++                mAny >>= nTransparency;
++            WriteSolidFill(aColor.GetRGBColor(), MAX_PERCENT - nTransparency * PER_PERCENT);
++        }
++        mpFS->write(aPieces[i]);
++    }
++    mpFS->endElementNS(XML_a14, XML_m);
++    return true;
++}
++
+ void DrawingML::WriteParagraph( const Reference< XTextContent >& rParagraph,
+                                 bool& rbOverridingCharHeight, sal_Int32& rnCharHeight,
+                                 const cpo::uno::Reference< css::beans::XPropertySet >& rXShapePropSet)
+@@ -4587,6 +4632,8 @@ void DrawingML::WriteParagraph( const Reference< XTextContent >& rParagraph,
+                     aMathRuns.push_back(run);
+                     continue;
+                 }
++                if (WriteMathField(run))
++                    continue;
+             }
+             WriteRun(run, rbOverridingCharHeight, rnCharHeight, rXShapePropSet,
+                      bParagraphHasNoText);
+diff --git a/engine/oox/source/export/shapes.cxx b/engine/oox/source/export/shapes.cxx
+index 81d5198c..2fe26bab 100644
+--- a/engine/oox/source/export/shapes.cxx
++++ b/engine/oox/source/export/shapes.cxx
+@@ -88,6 +88,8 @@
+ #include <svl/grabbagitem.hxx>
+ #include <editeng/editdata.hxx>
+ #include <editeng/editobj.hxx>
++#include <editeng/flditem.hxx>
++#include <editeng/MathField.hxx>
+ #include <editeng/eeitem.hxx>
+ #include <editeng/outlobj.hxx>
+ #include <comphelper/diagnose_ex.hxx>
+@@ -2413,9 +2415,12 @@ static bool lcl_HasMathText(const Reference<XShape>& xShape)
+             std::vector<EECharAttrib> aAttribs;
+             rEditText.GetCharAttribs(nPara, aAttribs);
+             for (const EECharAttrib& rAttrib : aAttribs)
+-                if (rAttrib.pAttr->Which() == EE_CHAR_GRABBAG
+-                    && static_cast<const SfxGrabBagItem*>(rAttrib.pAttr)
+-                           ->GetGrabBag().contains(u"mso-mathXml"_ustr))
++                if ((rAttrib.pAttr->Which() == EE_CHAR_GRABBAG
++                     && static_cast<const SfxGrabBagItem*>(rAttrib.pAttr)
++                            ->GetGrabBag().contains(u"mso-mathXml"_ustr))
++                    || (rAttrib.pAttr->Which() == EE_FEATURE_FIELD
++                        && dynamic_cast<const editeng::MathField*>(
++                               static_cast<const SvxFieldItem*>(rAttrib.pAttr)->GetField())))
+                     return true;
+         }
+     }
+diff --git a/engine/oox/source/mathml/imexport.cxx b/engine/oox/source/mathml/imexport.cxx
+index 6c6da9f0..970de15f 100644
+--- a/engine/oox/source/mathml/imexport.cxx
++++ b/engine/oox/source/mathml/imexport.cxx
+@@ -11,6 +11,7 @@
+ 
+ #include <oox/mathml/importutils.hxx>
+ #include <oox/core/contexthandler.hxx>
++#include <oox/core/fastparser.hxx>
+ #include <oox/helper/attributelist.hxx>
+ #include <oox/token/namespaces.hxx>
+ #include <oox/token/tokenmap.hxx>
+@@ -18,6 +19,10 @@
+ 
+ #include <com/sun/star/xml/FastAttribute.hpp>
+ #include <com/sun/star/xml/sax/XFastAttributeList.hpp>
++#include <com/sun/star/xml/sax/XFastDocumentHandler.hpp>
++#include <comphelper/diagnose_ex.hxx>
++#include <comphelper/seqstream.hxx>
++#include <cppuhelper/implbase.hxx>
+ #include <drawingml/textparagraph.hxx>
+ #include <rtl/character.hxx>
+ #include <rtl/ustrbuf.hxx>
+@@ -63,8 +68,10 @@ void appendMathCharacters(OUStringBuffer& rXml, std::u16string_view aText)
+ 
+ // 글머리: 원본 수식을 XML 글로 되돌린다. 다시 쓸 수 없는 요소면 false이고 그 요소는 통째로 뺀다
+ bool appendMathStartTag(OUStringBuffer& rXml, sal_Int32 nElement,
+-                        uno::Reference<xml::sax::XFastAttributeList> const& xAttribs, bool bRoot)
++                        uno::Reference<xml::sax::XFastAttributeList> const& xAttribs, bool bRoot,
++                        sal_Int32 nNewHeight = 0)
+ {
++    const bool bNewHeight = nNewHeight && nElement == A_TOKEN(rPr);
+     const bool bMath = getNamespace(nElement) == OOX_NS(officeMath);
+     if (!bMath && getNamespace(nElement) != OOX_NS(dml))
+         return false;
+@@ -82,8 +89,12 @@ bool appendMathStartTag(OUStringBuffer& rXml, sal_Int32 nElement,
+     if (bRoot)
+         rXml.append(" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\""
+                     " xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"");
++    if (bNewHeight)
++        rXml.append(" sz=\"" + OUString::number(nNewHeight) + "\"");
+     for (const xml::FastAttribute& rAttrib : aAttribs)
+     {
++        if (bNewHeight && rAttrib.Token == XML_sz)
++            continue;
+         const sal_Int32 nNamespace = getNamespace(rAttrib.Token);
+         if (nNamespace && nNamespace != OOX_NS(officeMath) && nNamespace != OOX_NS(xml))
+             continue;
+@@ -396,6 +407,191 @@ void LazyMathBufferingContext::characters(OUString const& rChars)
+     }
+ }
+ 
++namespace {
++
++/// 글머리: 글줄 안 수식의 원본 XML을 읽어 StarMath가 읽을 스트림과 저장할 XML을 만든다
++class MathXmlHandler : public cppu::WeakImplHelper<xml::sax::XFastDocumentHandler>
++{
++    const sal_Int32 m_nNewHeight;
++    const bool m_bNewColor;
++    std::vector<sal_Int32> m_aOpen;
++    size_t m_nSkipDepth = 0; ///< 이 깊이부터는 저장할 XML에 옮기지 않는다
++    bool m_bInFormula = false;
++    bool m_bHasRunProperties = false; ///< 지금의 m:r이나 m:ctrlPr에 a:rPr가 있었다
++    bool m_bColorPending = false; ///< 지금의 a:rPr에 아직 새 색의 자리를 두지 않았다
++    OUStringBuffer m_aPiece;
++
++    void placeColor()
++    {
++        if (m_bNewColor)
++            m_aPieces.push_back(m_aPiece.makeStringAndClear());
++        m_bColorPending = false;
++    }
++
++    void addRunProperties()
++    {
++        if (!m_nNewHeight && !m_bNewColor)
++            return;
++        appendMathStartTag(m_aPiece, A_TOKEN(rPr), {}, false, m_nNewHeight);
++        placeColor();
++        appendMathEndTag(m_aPiece, A_TOKEN(rPr));
++    }
++
++public:
++    std::vector<XmlStreamBuilder> m_aFormulas;
++    std::vector<OUString> m_aPieces;
++    size_t m_nMaxDepth = 0;
++
++    MathXmlHandler(sal_Int32 nNewHeight, bool bNewColor)
++        : m_nNewHeight(nNewHeight)
++        , m_bNewColor(bNewColor)
++    {
++    }
++
++    void startDocument() override {}
++    void endDocument() override { m_aPieces.push_back(m_aPiece.makeStringAndClear()); }
++    void processingInstruction(const OUString&, const OUString&) override {}
++    void setDocumentLocator(const uno::Reference<xml::sax::XLocator>&) override {}
++    void startUnknownElement(const OUString&, const OUString&,
++                             const uno::Reference<xml::sax::XFastAttributeList>&) override {}
++    void endUnknownElement(const OUString&, const OUString&) override {}
++    uno::Reference<xml::sax::XFastContextHandler>
++    createUnknownChildContext(const OUString&, const OUString&,
++                              const uno::Reference<xml::sax::XFastAttributeList>&) override
++    {
++        return nullptr;
++    }
++    uno::Reference<xml::sax::XFastContextHandler>
++    createFastChildContext(sal_Int32, const uno::Reference<xml::sax::XFastAttributeList>&) override
++    {
++        return this;
++    }
++
++    void startFastElement(sal_Int32 nElement,
++                          const uno::Reference<xml::sax::XFastAttributeList>& xAttribs) override
++    {
++        const sal_Int32 nParent = m_aOpen.empty() ? XML_TOKEN_INVALID : m_aOpen.back();
++        if (nElement == M_TOKEN(oMath))
++        {
++            m_aFormulas.emplace_back();
++            m_bInFormula = true;
++        }
++        if (m_bInFormula)
++        {
++            if (nElement == A_TOKEN(srgbClr)
++                && AttributeList(xAttribs).getIntegerHex(XML_val, -1) == 0)
++            {
++                // StarMath로 옮길 때 검은색은 자동색이 되어, 다른 색 글자와 섞이면 그 색으로 보인다
++                XmlStream::AttributeList aBlack;
++                aBlack[XML_val] = "000001";
++                m_aFormulas.back().appendOpeningTag(nElement, aBlack);
++            }
++            else
++                m_aFormulas.back().appendOpeningTag(nElement, xAttribs);
++        }
++
++        if (!m_nSkipDepth)
++        {
++            if (nElement == M_TOKEN(r) || nElement == M_TOKEN(ctrlPr))
++                m_bHasRunProperties = false;
++            else if (nElement == M_TOKEN(t) && nParent == M_TOKEN(r) && !m_bHasRunProperties)
++            {
++                addRunProperties();
++                m_bHasRunProperties = true;
++            }
++            const bool bFill = nParent == A_TOKEN(rPr)
++                               && (nElement == A_TOKEN(noFill) || nElement == A_TOKEN(solidFill)
++                                   || nElement == A_TOKEN(gradFill) || nElement == A_TOKEN(pattFill)
++                                   || nElement == A_TOKEN(grpFill));
++            if (m_bColorPending && nParent == A_TOKEN(rPr) && nElement != A_TOKEN(ln))
++                placeColor();
++            if ((m_bNewColor && bFill)
++                || !appendMathStartTag(m_aPiece, nElement, xAttribs, m_aOpen.empty(), m_nNewHeight))
++                m_nSkipDepth = m_aOpen.size() + 1;
++            else if (nElement == A_TOKEN(rPr))
++                m_bHasRunProperties = m_bColorPending = true;
++        }
++        m_aOpen.push_back(nElement);
++        m_nMaxDepth = std::max(m_nMaxDepth, m_aOpen.size());
++    }
++
++    void endFastElement(sal_Int32 nElement) override
++    {
++        if (m_bInFormula)
++            m_aFormulas.back().appendClosingTag(nElement);
++        if (nElement == M_TOKEN(oMath))
++            m_bInFormula = false;
++        if (!m_nSkipDepth)
++        {
++            if (nElement == A_TOKEN(rPr) && m_bColorPending)
++                placeColor();
++            else if (nElement == M_TOKEN(ctrlPr) && !m_bHasRunProperties)
++                addRunProperties();
++            appendMathEndTag(m_aPiece, nElement);
++        }
++        else if (m_nSkipDepth == m_aOpen.size())
++            m_nSkipDepth = 0;
++        m_aOpen.pop_back();
++    }
++
++    void characters(const OUString& rChars) override
++    {
++        if (m_aOpen.empty() || m_aOpen.back() != M_TOKEN(t))
++            return;
++        if (m_bInFormula)
++            m_aFormulas.back().appendCharacters(lcl_plainMathLetters(rChars));
++        if (!m_nSkipDepth)
++            appendMathCharacters(m_aPiece, rChars);
++    }
++};
++
++rtl::Reference<MathXmlHandler> lcl_parseMathXml(const OUString& rXml, sal_Int32 nHeight, bool bNewColor)
++{
++    // 붙여 넣기나 ODF에서도 오는 글이라, 수식으로 시작하지 않으면(DOCTYPE 따위) 읽지 않는다
++    if (!rXml.startsWith("<m:oMath"))
++        return nullptr;
++    rtl::Reference<MathXmlHandler> xHandler(new MathXmlHandler(nHeight, bNewColor));
++    try
++    {
++        const OString aUtf8 = OUStringToOString(rXml, RTL_TEXTENCODING_UTF8);
++        core::FastParser aParser;
++        aParser.registerNamespace(OOX_NS(officeMath));
++        aParser.registerNamespace(OOX_NS(dml));
++        aParser.registerNamespace(OOX_NS(officeRel));
++        aParser.registerNamespace(OOX_NS(xml));
++        aParser.setDocumentHandler(xHandler.get());
++        const uno::Reference<io::XInputStream> xStream(
++            new comphelper::SequenceInputStream(uno::Sequence<sal_Int8>(
++                reinterpret_cast<const sal_Int8*>(aUtf8.getStr()), aUtf8.getLength())));
++        aParser.parseStream(xStream, u"math.xml"_ustr);
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("oox", "bad math XML");
++        return nullptr;
++    }
++    return xHandler;
++}
++
++}
++
++std::vector<XmlStreamBuilder> readMathXml(const OUString& rXml)
++{
++    const rtl::Reference<MathXmlHandler> xHandler = lcl_parseMathXml(rXml, 0, false);
++    // StarMath로 옮기는 코드는 재귀라 지나치게 깊은 것은 넘기지 않는다
++    if (!xHandler || xHandler->m_nMaxDepth > 256)
++        return {};
++    return std::move(xHandler->m_aFormulas);
++}
++
++std::vector<OUString> rewriteMathXml(const OUString& rXml, sal_Int32 nHeight, bool bNewColor)
++{
++    const rtl::Reference<MathXmlHandler> xHandler = lcl_parseMathXml(rXml, nHeight, bNewColor);
++    if (!xHandler || xHandler->m_aFormulas.empty())
++        return {};
++    return std::move(xHandler->m_aPieces);
++}
++
+ } // namespace oox::formulaimport
+ 
+ rtl::Reference<core::ContextHandler> CreateLazyMathBufferingContext(
+diff --git a/engine/sc/qa/unit/data/xlsx/math-fields.xlsx b/engine/sc/qa/unit/data/xlsx/math-fields.xlsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..fbf99e111abd667936b48545bb5487253792b395
+GIT binary patch
+literal 6380
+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
+H^Vk0X-9GwG
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sc/qa/unit/subsequent_export_test5.cxx b/engine/sc/qa/unit/subsequent_export_test5.cxx
+index a9bd313b..3bf52ea9 100644
+--- a/engine/sc/qa/unit/subsequent_export_test5.cxx
++++ b/engine/sc/qa/unit/subsequent_export_test5.cxx
+@@ -29,6 +29,10 @@
+ #include <editeng/wghtitem.hxx>
+ #include <editeng/eeitem.hxx>
+ #include <editeng/fhgtitem.hxx>
++#include <editeng/editobj.hxx>
++#include <editeng/flditem.hxx>
++#include <editeng/MathField.hxx>
++#include <editeng/outlobj.hxx>
+ #include <comphelper/kit.hxx>
+ #include <comphelper/propertyvalue.hxx>
+ #include <tools/UnitConversion.hxx>
+@@ -36,6 +40,7 @@
+ #include <svl/zformat.hxx>
+ #include <svx/svdocapt.hxx>
+ #include <svx/svdoedge.hxx>
++#include <svx/svdotext.hxx>
+ #include <svx/svdpage.hxx>
+ 
+ #include <com/sun/star/chart2/XChartDocument.hpp>
+@@ -1999,6 +2004,100 @@ CPPUNIT_TEST_FIXTURE(ScExportTest5, testMathPicture)
+     }
+ }
+ 
++CPPUNIT_TEST_FIXTURE(ScExportTest5, testMathFields)
++{
++    // 글머리: 글줄 안의 수식은 여럿이어도 저마다 수식 모양의 필드가 된다
++    const auto getFields = [this] {
++        const auto* pText
++            = DynCastSdrTextObj(getScDoc()->GetDrawLayer()->GetPage(0)->GetObj(0));
++        CPPUNIT_ASSERT(pText);
++        std::vector<std::unique_ptr<SvxFieldData>> aFields;
++        const EditTextObject& rText = pText->GetOutlinerParaObject()->GetTextObject();
++        CPPUNIT_ASSERT_EQUAL(sal_Int32(2), rText.GetParagraphCount());
++        for (sal_Int32 nPara = 0; nPara < 2; ++nPara)
++        {
++            std::vector<EECharAttrib> aAttribs;
++            rText.GetCharAttribs(nPara, aAttribs);
++            for (const EECharAttrib& rAttrib : aAttribs)
++                if (rAttrib.pAttr->Which() == EE_FEATURE_FIELD)
++                    aFields.push_back(
++                        static_cast<const SvxFieldItem*>(rAttrib.pAttr)->GetField()->Clone());
++        }
++        CPPUNIT_ASSERT_EQUAL(size_t(3), aFields.size());
++        for (const auto& pField : aFields)
++            CPPUNIT_ASSERT(dynamic_cast<const editeng::MathField*>(pField.get()));
++        return aFields;
++    };
++
++    createScDoc("xlsx/math-fields.xlsx");
++    {
++        const auto aFields = getFields();
++        const auto& rFraction = static_cast<const editeng::MathField&>(*aFields[0]);
++        const auto pLayout = rFraction.GetLayout();
++        CPPUNIT_ASSERT(pLayout);
++        // 분수는 글자 한 줄보다 높고, 붉은 분자와 자동색 막대가 따로 있다
++        CPPUNIT_ASSERT_GREATER(1.0, pLayout->mfAscent + pLayout->mfDescent);
++        CPPUNIT_ASSERT_GREATER(0.0, pLayout->mfWidth);
++        bool bRed = false;
++        bool bAuto = false;
++        for (const auto& rShape : pLayout->maShapes)
++        {
++            bRed |= rShape.maColor == COL_LIGHTRED;
++            bAuto |= rShape.maColor == COL_AUTO;
++        }
++        CPPUNIT_ASSERT(bRed);
++        CPPUNIT_ASSERT(bAuto);
++        CPPUNIT_ASSERT(!rFraction.GetParaAdjust());
++        CPPUNIT_ASSERT(SvxAdjust::Right
++                       == static_cast<const editeng::MathField&>(*aFields[2]).GetParaAdjust());
++        // 잘못된 수식은 모양이 없어 한 줄 글로 보인다
++        CPPUNIT_ASSERT(!editeng::MathField(u"<m:oMath><m:r>"_ustr, u"1"_ustr, 11, COL_AUTO)
++                            .GetLayout());
++    }
++
++    const OString aMath = "//mc:Choice/xdr:sp/xdr:txBody/a:p[1]/a14:m"_ostr;
++    // 확장 ODF로 저장했다 열어도 필드와 원본 수식이 남는다
++    saveAndReload(TestFilter::ODS);
++    getFields();
++    saveAndReload(TestFilter::XLSX);
++    getFields();
++    xmlDocUniquePtr pDoc = parseExport(u"xl/drawings/drawing1.xml"_ustr);
++    CPPUNIT_ASSERT(pDoc);
++    assertXPath(pDoc, aMath, 2);
++    assertXPath(pDoc, aMath + "[1]//m:num/m:r/a:rPr/a:solidFill/a:srgbClr", "val", u"FF0000");
++    assertXPath(pDoc, aMath + "[1]//m:den/m:r/a:rPr", 0);
++    assertXPath(pDoc, "//mc:Choice/xdr:sp/xdr:txBody/a:p[2]/a14:m/m:oMathPara//m:rad", 1);
++    assertXPath(pDoc, "//mc:Fallback//a14:m", 0);
++
++    // 첫 수식의 크기와 색을 바꾸면 그 수식만 바뀐다
++    uno::Reference<drawing::XDrawPagesSupplier> xDoc(mxComponent, uno::UNO_QUERY_THROW);
++    uno::Reference<drawing::XDrawPage> xPage(xDoc->getDrawPages()->getByIndex(0),
++                                             uno::UNO_QUERY_THROW);
++    uno::Reference<text::XTextRange> xShape(xPage->getByIndex(0), uno::UNO_QUERY_THROW);
++    uno::Reference<container::XEnumerationAccess> xText(xShape->getText(), uno::UNO_QUERY_THROW);
++    uno::Reference<container::XEnumerationAccess> xPara(xText->createEnumeration()->nextElement(),
++                                                        uno::UNO_QUERY_THROW);
++    uno::Reference<container::XEnumeration> xRuns = xPara->createEnumeration();
++    xRuns->nextElement();
++    uno::Reference<beans::XPropertySet> xRun(xRuns->nextElement(), uno::UNO_QUERY_THROW);
++    CPPUNIT_ASSERT_EQUAL(u"TextField"_ustr,
++                         xRun->getPropertyValue(u"TextPortionType"_ustr).get<OUString>());
++    xRun->setPropertyValue(u"CharHeight"_ustr, uno::Any(20.0f));
++    xRun->setPropertyValue(u"CharColor"_ustr, uno::Any(sal_Int32(0x00FF00)));
++    saveAndReload(TestFilter::XLSX);
++    getFields();
++    pDoc = parseExport(u"xl/drawings/drawing1.xml"_ustr);
++    CPPUNIT_ASSERT(pDoc);
++    for (const char* pPart : { "[1]//m:num", "[1]//m:den" })
++    {
++        const OString aRun = aMath + pPart + "/m:r/a:rPr";
++        assertXPath(pDoc, aRun, "sz", u"2000");
++        assertXPath(pDoc, aRun + "/a:solidFill/a:srgbClr", "val", u"00FF00");
++    }
++    assertXPath(pDoc, aMath + "[2]//m:e/m:r/a:rPr/a:solidFill/a:srgbClr", "val", u"FF0000");
++    assertXPath(pDoc, aMath + "[2]//m:sup/m:r/a:rPr", 0);
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/core/tool/editutil.cxx b/engine/sc/source/core/tool/editutil.cxx
+index fb9f282f..8824df60 100644
+--- a/engine/sc/source/core/tool/editutil.cxx
++++ b/engine/sc/source/core/tool/editutil.cxx
+@@ -26,6 +26,7 @@
+ #include <svtools/colorcfg.hxx>
+ #include <editeng/editstat.hxx>
+ #include <editeng/flditem.hxx>
++#include <editeng/MathField.hxx>
+ #include <editeng/numitem.hxx>
+ #include <editeng/justifyitem.hxx>
+ #include <editeng/editobj.hxx>
+@@ -288,6 +289,9 @@ OUString ScEditUtil::GetCellFieldValue(
+                 aRet = u"?"_ustr;
+         }
+         break;
++        case editeng::MathField::CLASS_ID: // 글머리: 도형에서 칸으로 붙여 넣은 수식
++            aRet = static_cast<const editeng::MathField&>(rFieldData).GetText();
++        break;
+         default:
+             aRet = u"?"_ustr;
+     }
+diff --git a/engine/sd/qa/unit/data/pptx/math-in-table.pptx b/engine/sd/qa/unit/data/pptx/math-in-table.pptx
+new file mode 100644
+index 0000000000000000000000000000000000000000..44a9c076b343e2d10451382a51dc550dc80b5957
+GIT binary patch
+literal 9703
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sd/qa/unit/export-tests-ooxml2.cxx b/engine/sd/qa/unit/export-tests-ooxml2.cxx
+index 899dd56b..9776c631 100644
+--- a/engine/sd/qa/unit/export-tests-ooxml2.cxx
++++ b/engine/sd/qa/unit/export-tests-ooxml2.cxx
+@@ -400,6 +400,26 @@ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest2, testMathObjectColorInSlide)
+                 "val", u"FF0000");
+ }
+ 
++CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest2, testMathInTableCell)
++{
++    // 글머리: 표의 칸에 글과 섞인 수식도 수식 필드가 되고, 저장하면 원본이 남는다
++    createSdImpressDoc("pptx/math-in-table.pptx");
++    for (int nRound = 0; nRound < 2; ++nRound)
++    {
++        uno::Reference<table::XTable> xTable(
++            getShapeFromPage(0, 0)->getPropertyValue(u"Model"_ustr), uno::UNO_QUERY_THROW);
++        uno::Reference<beans::XPropertySet> xCell(xTable->getCellByPosition(0, 0),
++                                                  uno::UNO_QUERY_THROW);
++        uno::Reference<beans::XPropertySet> xRun(
++            getRunFromParagraph(1, getParagraphFromShape(0, xCell)), uno::UNO_QUERY_THROW);
++        CPPUNIT_ASSERT_EQUAL(u"TextField"_ustr,
++                             xRun->getPropertyValue(u"TextPortionType"_ustr).get<OUString>());
++        saveAndReload(TestFilter::PPTX);
++        xmlDocUniquePtr pXmlDoc = parseExport(u"ppt/slides/slide1.xml"_ustr);
++        assertXPath(pXmlDoc, "//mc:Choice//a:tr[1]/a:tc[1]/a:txBody/a:p/a14:m/m:oMath/m:f", 1);
++    }
++}
++
+ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest2, testMathExportNonBMP)
+ {
+     // Check import / export of math object
+diff --git a/engine/starmath/Library_sm.mk b/engine/starmath/Library_sm.mk
+index 44fa087c..eac593fd 100644
+--- a/engine/starmath/Library_sm.mk
++++ b/engine/starmath/Library_sm.mk
+@@ -40,6 +40,7 @@ $(eval $(call gb_Library_use_custom_headers,sm,\
+ $(eval $(call gb_Library_use_sdk_api,sm))
+ 
+ $(eval $(call gb_Library_use_libraries,sm,\
++        basegfx \
+         comphelper \
+         cppu \
+         cppuhelper \
+diff --git a/engine/starmath/inc/unomodel.hxx b/engine/starmath/inc/unomodel.hxx
+index 5542a405..931eed6e 100644
+--- a/engine/starmath/inc/unomodel.hxx
++++ b/engine/starmath/inc/unomodel.hxx
+@@ -22,6 +22,7 @@
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+ #include <com/sun/star/view/XRenderable.hpp>
+ 
++#include <editeng/MathField.hxx>
+ #include <sfx2/sfxbasemodel.hxx>
+ #include <comphelper/propertysethelper.hxx>
+ #include <vcl/print.hxx>
+@@ -47,7 +48,8 @@ class SmModel final : public SfxBaseModel,
+                 public comphelper::PropertySetHelper,
+                 public css::lang::XServiceInfo,
+                 public css::view::XRenderable,
+-                public oox::FormulaImExportBase
++                public oox::FormulaImExportBase,
++                public editeng::MathLayouter
+ {
+     std::unique_ptr<SmPrintUIOptions> m_pPrintUIOptions;
+ 
+@@ -94,6 +96,9 @@ public:
+     virtual sal_Int32 getFormulaFontSizeInHalfPoints() const override;
+     virtual void setFormulaFontSizeInHalfPoints(sal_Int32 nFontSize) override;
+ 
++    // editeng::MathLayouter
++    virtual bool layoutMath(const OUString& rXml, editeng::MathLayout& rLayout) override;
++
+ private:
+     OUString msOldWindowState; // imported window state
+     SmDocShell* GetSmDocShell() const;
+diff --git a/engine/starmath/source/unomodel.cxx b/engine/starmath/source/unomodel.cxx
+index e7d73be0..66c71c14 100644
+--- a/engine/starmath/source/unomodel.cxx
++++ b/engine/starmath/source/unomodel.cxx
+@@ -40,7 +40,12 @@
+ #include <comphelper/servicehelper.hxx>
+ #include <cppuhelper/queryinterface.hxx>
+ #include <cppuhelper/supportsservice.hxx>
++#include <basegfx/matrix/b2dhommatrixtools.hxx>
++#include <basegfx/polygon/b2dlinegeometry.hxx>
++#include <basegfx/polygon/b2dpolygon.hxx>
++#include <basegfx/polygon/b2dpolygontools.hxx>
+ #include <editeng/paperinf.hxx>
++#include <oox/mathml/importutils.hxx>
+ #include <unotools/moduleoptions.hxx>
+ #include <tools/mapunit.hxx>
+ #include <tools/stream.hxx>
+@@ -52,6 +57,9 @@
+ #include <starmath.hrc>
+ #include <strings.hrc>
+ #include <smmod.hxx>
++#include <parse5.hxx>
++#include <visitors.hxx>
++#include "ooxmlimport.hxx"
+ #include <cfgitem.hxx>
+ 
+ using namespace ::cppu;
+@@ -1131,6 +1139,164 @@ void SmModel::setFormulaFontSizeInHalfPoints( sal_Int32 nFontSize )
+     GetSmDocShell()->SetFontSizeInHalfPoints(nFontSize);
+ }
+ 
++namespace
++{
++/// 글머리: 배치한 수식을 SmDrawingVisitor와 같은 자리에 윤곽선으로 모은다. 자동색이 어느 것인지 남기려고 따로 둔다
++class SmOutlineVisitor final : public SmDefaultingVisitor
++{
++    OutputDevice& m_rDev;
++    editeng::MathLayout& m_rLayout;
++    const basegfx::B2DHomMatrix m_aToUnit; ///< 노드의 좌표를 글자 높이 1, 기준선 0으로
++    bool m_bComplete = true;
++
++    void add(const SmNode& rNode, basegfx::B2DPolyPolygon aOutline)
++    {
++        aOutline.transform(m_aToUnit);
++        m_rLayout.maShapes.push_back({ std::move(aOutline), rNode.GetFont().GetColor() });
++    }
++
++    void addText(SmTextNode& rNode)
++    {
++        const OUString& rText = rNode.GetText();
++        if (rNode.IsPhantom() || rText.isEmpty() || rText[0] == '\0')
++            return;
++        rNode.GetFont().SetAlignment(ALIGN_BASELINE);
++        m_rDev.SetFont(rNode.GetFont());
++        basegfx::B2DPolyPolygonVector aGlyphs;
++        if (!m_rDev.GetTextOutlines(aGlyphs, rText, 0, 0, -1, rNode.GetWidth()))
++        {
++            // 빈칸에는 윤곽이 없다. 다른 글자를 못 그렸으면 수식 전체를 한 줄 글로 둔다
++            for (sal_Int32 i = 0; i < rText.getLength(); ++i)
++            {
++                const sal_Unicode c = rText[i];
++                if (c > ' ' && c != 0xA0 && (c < 0x2000 || c > 0x200F) && (c < 0x2028 || c > 0x202F)
++                    && (c < 0x205F || c > 0x206F))
++                    m_bComplete = false;
++            }
++            return;
++        }
++        basegfx::B2DPolyPolygon aOutline;
++        for (const basegfx::B2DPolyPolygon& rGlyph : aGlyphs)
++            aOutline.append(rGlyph);
++        aOutline.transform(basegfx::utils::createTranslateB2DHomMatrix(
++            rNode.GetLeft(), rNode.GetTop() + rNode.GetBaselineOffset()));
++        add(rNode, std::move(aOutline));
++    }
++
++    void addRectangle(const SmNode& rNode, double fLeft, double fTop, double fRight, double fBottom)
++    {
++        if (fRight > fLeft && fBottom > fTop)
++            add(rNode, basegfx::B2DPolyPolygon(basegfx::utils::createPolygonFromRect(
++                           basegfx::B2DRange(fLeft, fTop, fRight, fBottom))));
++    }
++
++    void DefaultVisit(SmNode* pNode) override
++    {
++        if (pNode->IsPhantom())
++            return;
++        if (auto* pText = dynamic_cast<SmTextNode*>(pNode))
++            addText(*pText);
++        for (size_t i = 0; i < pNode->GetNumSubNodes(); ++i)
++            if (SmNode* pChild = pNode->GetSubNode(i))
++                pChild->Accept(this);
++    }
++
++public:
++    SmOutlineVisitor(OutputDevice& rDev, editeng::MathLayout& rLayout, basegfx::B2DHomMatrix aToUnit)
++        : m_rDev(rDev)
++        , m_rLayout(rLayout)
++        , m_aToUnit(std::move(aToUnit))
++    {
++    }
++
++    bool isComplete() const { return m_bComplete; }
++
++    using SmDefaultingVisitor::Visit;
++    void Visit(SmBlankNode*) override {}
++    void Visit(SmRootSymbolNode* pNode) override
++    {
++        if (pNode->IsPhantom())
++            return;
++        addText(*pNode);
++        const double fLeft = pNode->GetLeft() + pNode->GetWidth();
++        const double fTop = pNode->GetTop() + pNode->GetBorderWidth();
++        addRectangle(*pNode, fLeft, fTop, fLeft + pNode->GetBodyWidth() + pNode->GetBorderWidth(),
++                     fTop + pNode->GetWidth() * 0.07);
++    }
++    void Visit(SmRectangleNode* pNode) override
++    {
++        if (pNode->IsPhantom())
++            return;
++        const double fBorder = pNode->GetFont().GetBorderWidth();
++        addRectangle(*pNode, pNode->GetLeft() + fBorder, pNode->GetTop() + fBorder,
++                     pNode->GetLeft() + pNode->GetWidth() - fBorder,
++                     pNode->GetTop() + pNode->GetHeight() - fBorder);
++    }
++    void Visit(SmPolyLineNode* pNode) override
++    {
++        if (pNode->IsPhantom())
++            return;
++        const double fBorder = pNode->GetFont().GetBorderWidth();
++        const tools::Rectangle aBound(pNode->GetPolygon().GetBoundRect());
++        basegfx::B2DPolygon aLine(pNode->GetPolygon().getB2DPolygon());
++        aLine.transform(basegfx::utils::createTranslateB2DHomMatrix(
++            pNode->GetLeft() + fBorder - aBound.Left(), pNode->GetTop() + fBorder - aBound.Top()));
++        // 마디끼리 겹친 자리가 비지 않게 하나씩 칠한다
++        for (const basegfx::B2DPolygon& rPart : basegfx::utils::createAreaGeometry(
++                 aLine, pNode->GetWidth() / 2.0 - fBorder, basegfx::B2DLineJoin::Round,
++                 css::drawing::LineCap_BUTT))
++            add(*pNode, basegfx::B2DPolyPolygon(rPart));
++    }
++};
++}
++
++bool SmModel::layoutMath(const OUString& rXml, editeng::MathLayout& rLayout)
++{
++    SolarMutexGuard aGuard;
++    OUString aText;
++    for (oox::formulaimport::XmlStreamBuilder& rFormula : oox::formulaimport::readMathXml(rXml))
++        aText += (aText.isEmpty() ? u""_ustr : u" newline "_ustr)
++                 + SmOoxmlImport(rFormula).ConvertToStarMath();
++    if (aText.isEmpty())
++        return false;
++
++    SmParser5 aParser;
++    const std::unique_ptr<SmTableNode> pTree = aParser.Parse(aText);
++    if (!pTree || aParser.GetError())
++        return false;
++
++    // 모양은 글자 크기에 비례하므로 크게 배치해 반올림을 줄이고 1로 나눈다
++    constexpr tools::Long nFontHeight = 2000;
++    SmFormat aFormat(SmModule::get()->GetConfig()->GetStandardFormat());
++    aFormat.SetBaseSizeAndFonts(Size(0, nFontHeight));
++    // 글 사이의 수식은 오피스처럼 분수와 한계를 작게 그린다
++    aFormat.SetTextmode(!rXml.startsWith("<m:oMathPara"));
++    aFormat.SetHorAlign(rXml.indexOf("<m:jc m:val=\"center\"") >= 0  ? SmHorAlign::Center
++                        : rXml.indexOf("<m:jc m:val=\"right\"") >= 0 ? SmHorAlign::Right
++                                                                      : SmHorAlign::Left);
++
++    OutputDevice& rDev = SmModule::get()->GetDefaultVirtualDev();
++    rDev.SetMapMode(MapMode(SmMapUnit()));
++    const auto aDevGuard = rDev.ScopedPush(vcl::PushFlags::FONT | vcl::PushFlags::TEXTLAYOUTMODE
++                                           | vcl::PushFlags::TEXTLANGUAGE);
++    rDev.SetLayoutMode(vcl::text::ComplexTextLayoutFlags::Default);
++    rDev.SetDigitLanguage(LANGUAGE_ENGLISH);
++    pTree->Prepare(aFormat, *GetSmDocShell(), 0);
++    pTree->Arrange(rDev, aFormat);
++
++    const double fBaseline = pTree->GetFormulaBaseline();
++    rLayout.mfWidth = double(pTree->GetItalicWidth()) / nFontHeight;
++    rLayout.mfAscent = (fBaseline - pTree->GetTop()) / nFontHeight;
++    rLayout.mfDescent = (pTree->GetBottom() - fBaseline) / nFontHeight;
++    SmOutlineVisitor aVisitor(rDev, rLayout,
++                              basegfx::utils::createScaleTranslateB2DHomMatrix(
++                                  1.0 / nFontHeight, 1.0 / nFontHeight,
++                                  -double(pTree->GetItalicLeft()) / nFontHeight,
++                                  -fBaseline / nFontHeight));
++    pTree->Accept(&aVisitor);
++    return aVisitor.isComplete() && !rLayout.maShapes.empty() && rLayout.mfWidth > 0;
++}
++
+ Size SmModel::getFormulaSize() const
+ {
+     return o3tl::convert(GetSmDocShell()->GetSize(), SmO3tlLengthUnit(), o3tl::Length::mm100);
+diff --git a/engine/xmloff/inc/txtflde.hxx b/engine/xmloff/inc/txtflde.hxx
+index 130b2b0b..cb1fd6b8 100644
+--- a/engine/xmloff/inc/txtflde.hxx
++++ b/engine/xmloff/inc/txtflde.hxx
+@@ -145,6 +145,8 @@ enum FieldIdEnum {
+     FIELD_ID_DRAW_FOOTER,
+     FIELD_ID_DRAW_DATE_TIME,
+ 
++    FIELD_ID_MATH,                  // 글머리: 글줄 안의 수식(도형 글에만)
++
+     FIELD_ID_UNKNOWN        // invalid or unknown field type!
+ };
+ 
+diff --git a/engine/xmloff/inc/txtfldi.hxx b/engine/xmloff/inc/txtfldi.hxx
+index e52462e8..b2031b58 100644
+--- a/engine/xmloff/inc/txtfldi.hxx
++++ b/engine/xmloff/inc/txtfldi.hxx
+@@ -906,6 +906,21 @@ public:
+ };
+ 
+ /** import hyperlinks as URL fields (Calc, Impress, Draw) (<office:a>) */
++/// 글머리: 원본 수식을 loext:math에 담은 text:span
++class XMLMathFieldImportContext final : public XMLTextFieldImportContext
++{
++    OUString m_sState;
++
++public:
++    XMLMathFieldImportContext(SvXMLImport& rImport, XMLTextImportHelper& rHlp);
++
++private:
++    virtual void endFastElement(sal_Int32 nElement) override;
++    virtual void ProcessAttribute(sal_Int32 nAttrToken, std::string_view sAttrValue) override;
++    virtual void PrepareField(
++        const cpo::uno::Reference<css::beans::XPropertySet>& xPropertySet) override;
++};
++
+ class XMLUrlFieldImportContext final : public XMLTextFieldImportContext
+ {
+     OUString sURL;
+diff --git a/engine/xmloff/source/text/txtflde.cxx b/engine/xmloff/source/text/txtflde.cxx
+index f38a4590..ebf489a7 100644
+--- a/engine/xmloff/source/text/txtflde.cxx
++++ b/engine/xmloff/source/text/txtflde.cxx
+@@ -432,6 +432,10 @@ enum FieldIdEnum XMLTextFieldExport::GetFieldID(
+         }
+     }
+ 
++    // 글머리: ODF에 요소가 없는 필드라 아래의 이름 표에 넣지 않는다
++    if (sFieldName == "Math")
++        return FIELD_ID_MATH;
++
+     // map postfix of service name to field ID
+     DBG_ASSERT(!sFieldName.isEmpty(), "no TextField service found!");
+     return MapFieldName(sFieldName, xPropSet);
+@@ -962,6 +966,7 @@ void XMLTextFieldExport::ExportFieldAutoStyle(
+     case FIELD_ID_DRAW_DATE_TIME:
+     case FIELD_ID_DRAW_FOOTER:
+     case FIELD_ID_DRAW_HEADER:
++    case FIELD_ID_MATH:
+         ; // no formats for these fields!
+         break;
+ 
+@@ -1969,6 +1974,14 @@ void XMLTextFieldExport::ExportFieldHelper(
+     break;
+ 
+ 
++    case FIELD_ID_MATH:
++        // 글머리: 원본 수식은 확장 ODF에만 쓴다. 다른 앱과 표준 ODF에서는 한 줄 글로 남는다
++        if (GetExport().getSaneDefaultVersion() & SvtSaveOptions::ODFSVER_EXTENDED)
++            GetExport().AddAttribute(XML_NAMESPACE_LO_EXT, XML_MATH,
++                                     GetStringProperty(u"Name"_ustr, rPropSet));
++        ExportElement(XML_SPAN, sPresentation);
++        break;
++
+     case FIELD_ID_UNKNOWN:
+     default:
+         OSL_FAIL("unknown field type encountered!");
+diff --git a/engine/xmloff/source/text/txtfldi.cxx b/engine/xmloff/source/text/txtfldi.cxx
+index 35422c18..e2d437a1 100644
+--- a/engine/xmloff/source/text/txtfldi.cxx
++++ b/engine/xmloff/source/text/txtfldi.cxx
+@@ -2858,6 +2858,43 @@ void XMLPageNameFieldImportContext::PrepareField(
+ // URL fields (Calc, Impress, Draw)
+ 
+ 
++XMLMathFieldImportContext::XMLMathFieldImportContext(SvXMLImport& rImport, XMLTextImportHelper& rHlp)
++    : XMLTextFieldImportContext(rImport, rHlp, u"Math"_ustr)
++{
++}
++
++void XMLMathFieldImportContext::endFastElement(sal_Int32 nElement)
++{
++    // 글이 없는 수식은 다시 저장할 때 보이지 않게 되므로 만들지 않는다
++    if (GetContent().isEmpty())
++        return;
++    try
++    {
++        XMLTextFieldImportContext::endFastElement(nElement);
++    }
++    catch (const Exception&)
++    {
++        // 수식 필드가 없는 문서(글 문서)에서는 한 줄 글로 넣는다
++        TOOLS_WARN_EXCEPTION("xmloff.text", "math field");
++        GetImportHelper().InsertString(GetContent());
++    }
++}
++
++void XMLMathFieldImportContext::ProcessAttribute(sal_Int32 nAttrToken, std::string_view sAttrValue)
++{
++    if (nAttrToken == XML_ELEMENT(LO_EXT, XML_MATH))
++    {
++        m_sState = OUString::fromUtf8(sAttrValue);
++        bValid = true;
++    }
++}
++
++void XMLMathFieldImportContext::PrepareField(const Reference<XPropertySet>& xPropertySet)
++{
++    xPropertySet->setPropertyValue(u"Name"_ustr, Any(m_sState));
++    xPropertySet->setPropertyValue(u"CurrentPresentation"_ustr, Any(GetContent()));
++}
++
+ XMLUrlFieldImportContext::XMLUrlFieldImportContext(
+     SvXMLImport& rImport,
+     XMLTextImportHelper& rHlp) :
+diff --git a/engine/xmloff/source/text/txtparai.cxx b/engine/xmloff/source/text/txtparai.cxx
+index dd860139..925496b3 100644
+--- a/engine/xmloff/source/text/txtparai.cxx
++++ b/engine/xmloff/source/text/txtparai.cxx
+@@ -1322,6 +1322,13 @@ cpo::uno::Reference< css::xml::sax::XFastContextHandler > XMLImpSpanContext_Impl
+     switch( nElement )
+     {
+     case XML_ELEMENT(TEXT, XML_SPAN):
++        // 글머리: 글줄 안의 수식
++        if (xAttrList->hasAttribute(XML_ELEMENT(LO_EXT, XML_MATH)))
++        {
++            pContext = new XMLMathFieldImportContext(rImport, *rImport.GetTextImport());
++            rIgnoreLeadingSpace = false;
++            break;
++        }
+         pContext = new XMLImpSpanContext_Impl( rImport, nElement,
+                                                xAttrList,
+                                                rHints,

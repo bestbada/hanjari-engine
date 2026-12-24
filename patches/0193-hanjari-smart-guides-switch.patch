@@ -1,0 +1,142 @@
+diff --git a/browser/mocha_tests/PageGrid.test.ts b/browser/mocha_tests/PageGrid.test.ts
+index 8442bb1..c347a2b 100644
+--- a/browser/mocha_tests/PageGrid.test.ts
++++ b/browser/mocha_tests/PageGrid.test.ts
+@@ -226,6 +226,29 @@ describe('The grid of the page', function () {
+ 		(app as any).sectionContainer = container;
+ 	});
+ 
++	// 글머리: 스마트 가이드를 끄면 다른 도형에 붙지 않고, 엔진에는 아무것도 보내지 않는다
++	it('lines up with other shapes only while the smart guides are on', function () {
++		const rectangles = GraphicSelection.snapRectangles;
++		(GraphicSelection as any).snapRectangles = (): number[][] => [
++			[100, 500, 40, 40, 1],
++		];
++		(app as any).map._docLayer._docType = 'presentation';
++
++		const snap = new SelectionSnap();
++		snap.look([20, 20], [0, 0], [98, 0]);
++		nodeassert.strictEqual(snap.at()[0], 100);
++
++		nodeassert.ok(PageGridSettings.toggle('.uno:HanjariSmartGuides'));
++		snap.look([20, 20], [0, 0], [98, 0]);
++		nodeassert.strictEqual(snap.found(), false);
++
++		nodeassert.ok(PageGridSettings.toggle('.uno:HanjariSmartGuides'));
++		snap.look([20, 20], [0, 0], [98, 0]);
++		nodeassert.strictEqual(snap.at()[0], 100);
++		nodeassert.deepStrictEqual(sent, []);
++		(GraphicSelection as any).snapRectangles = rectangles;
++	});
++
+ 	describe('settings in a view drawn from vector primitives', function () {
+ 		beforeEach(function () {
+ 			drawFromVectors();
+diff --git a/browser/src/app/PageGridSettings.ts b/browser/src/app/PageGridSettings.ts
+index 598615f..f8b0feb 100644
+--- a/browser/src/app/PageGridSettings.ts
++++ b/browser/src/app/PageGridSettings.ts
+@@ -51,6 +51,13 @@ class PageGridSettings {
+ 		);
+ 	}
+ 
++	private static readonly smartGuidesKey = 'presentation.SmartGuides';
++
++	/// 글머리: 끄는 도형이 다른 도형의 가장자리와 가운데에 붙고 선이 보이는지. 처음에는 켜져 있다
++	static smartGuides(): boolean {
++		return window.prefs.getBoolean(PageGridSettings.smartGuidesKey, true);
++	}
++
+ 	/// 글머리: 지금 눈금선 간격, 1/100mm. 엔진이 슬라이드의 상태와 함께 알려 준다
+ 	static spacing(): number {
+ 		return app.impress.partList?.[0]?.gridCoarseWidth ?? 0;
+@@ -98,6 +105,13 @@ class PageGridSettings {
+ 			PageGridSettings.askSpacing();
+ 			return true;
+ 		}
++		if (command === '.uno:HanjariSmartGuides') {
++			window.prefs.set(
++				PageGridSettings.smartGuidesKey,
++				String(!PageGridSettings.smartGuides()),
++			);
++			return true;
++		}
+ 		if (!PageGridSettings.givesTheState(command)) return false;
+ 		window.prefs.set(
+ 			PageGridSettings.settingKey(command),
+diff --git a/browser/src/app/SelectionSnap.ts b/browser/src/app/SelectionSnap.ts
+index 20b3ced..4e8f99a 100644
+--- a/browser/src/app/SelectionSnap.ts
++++ b/browser/src/app/SelectionSnap.ts
+@@ -173,7 +173,7 @@ class SelectionSnap {
+ 		if (app.map._docLayer._docType !== 'presentation') return;
+ 
+ 		const landed = this.corner(place[0], place[1]);
+-		const rectangles = GraphicSelection.snapRectangles();
++		const rectangles = SelectionSnap.others();
+ 
+ 		for (let axis = 0; axis < 2; axis++) {
+ 			if (axis === 0 ? this.closestX === null : this.closestY === null)
+@@ -199,6 +199,13 @@ class SelectionSnap {
+ 		}
+ 	}
+ 
++	/// 글머리: 맞출 다른 도형들. 스마트 가이드를 끄면 없다
++	private static others(): number[][] {
++		return PageGridSettings.smartGuides() ?
++				GraphicSelection.snapRectangles()
++			:	[];
++	}
++
+ 	private findClosestX(xList: number[]) {
+ 		let closest = 1000;
+ 		let pickX = null;
+@@ -206,7 +213,7 @@ class SelectionSnap {
+ 		let centerSnap = null;
+ 		let centerToCenter = false;
+ 		{
+-			const rectangles = GraphicSelection.snapRectangles();
++			const rectangles = SelectionSnap.others();
+ 
+ 			for (let i = 0; i < rectangles.length; i++) {
+ 				// Candidate snap ordinates of the other object: left edge, center, right edge.
+@@ -268,7 +275,7 @@ class SelectionSnap {
+ 		let centerSnap = null;
+ 		let centerToCenter = false;
+ 		{
+-			const rectangles = GraphicSelection.snapRectangles();
++			const rectangles = SelectionSnap.others();
+ 
+ 			for (let i = 0; i < rectangles.length; i++) {
+ 				// Candidate snap ordinates of the other object: top edge, center, bottom edge.
+@@ -459,7 +466,7 @@ class SelectionSnap {
+ 	private checkEqualSpacing(box: number[]): void {
+ 		if (app.map._docLayer._docType !== 'presentation') return;
+ 
+-		const rectangles = GraphicSelection.snapRectangles();
++		const rectangles = SelectionSnap.others();
+ 		const reach = VectorSettings.snapDistance() * app.dpiScale;
+ 		const found: (EqualSpacing | null)[] = [
+ 			SelectionSnap.findEqualSpacing(rectangles, box, 0, reach),
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index edbd90c..9d76a0a 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -377,6 +377,8 @@
+ 					'세로 안내선 추가=CapturePoint?Action:string=AddVertical',
+ 					'가로 안내선 추가=CapturePoint?Action:string=AddHorizontal',
+ 					'|',
++					'스마트 가이드=HanjariSmartGuides',
++					'|',
+ 					'가이드 제거=CapturePoint?Action:string=DeleteAll',
+ 				],
+ 			],
+@@ -549,6 +551,8 @@
+ 		const spacing = PageGridSettings.spacing();
+ 		if (command === '.uno:HanjariGridSpacing')
+ 			return spacing > 0 && !SPACING.some((x) => x[1] === spacing);
++		if (command === '.uno:HanjariSmartGuides')
++			return PageGridSettings.smartGuides();
+ 		if (command.startsWith('.uno:' + SPACING_COMMAND))
+ 			return command === '.uno:' + SPACING_COMMAND + spacing;
+ 		return (

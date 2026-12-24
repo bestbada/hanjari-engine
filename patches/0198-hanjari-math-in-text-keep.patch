@@ -1,0 +1,1719 @@
+diff --git a/engine/include/oox/drawingml/shape.hxx b/engine/include/oox/drawingml/shape.hxx
+index fef910f..e093da3 100644
+--- a/engine/include/oox/drawingml/shape.hxx
++++ b/engine/include/oox/drawingml/shape.hxx
+@@ -230,6 +230,12 @@ public:
+     const TextBodyPtr&  getTextBody() const { return mpTextBody;}
+     /** 글머리: 잃는 것 없이 수식 개체로 바꿀 수 있는, 수식 하나뿐인 도형인지 돌려준다. */
+     bool                isMathOnly( const ::oox::core::XmlFilterBase& rFilter ) const;
++    /** 글머리: 글이나 표의 칸에 수식이 들어 있는지 돌려준다. */
++    bool                hasMath() const;
++    /** 글머리: 수식 하나뿐인데 수식 개체로는 못 담아, Fallback의 그림으로 보여야 하는지 돌려준다. */
++    bool                needsMathPicture( const ::oox::core::XmlFilterBase& rFilter ) const;
++    /** 글머리: Fallback 도형이 그림뿐이면 그 그림으로 보이게 한다. 아니면 한 줄 글로 남는다. */
++    void                takeMathPicture( const Shape& rFallback );
+     SAL_DLLPRIVATE void setMasterTextListStyle( const TextListStylePtr& pMasterTextListStyle );
+     const TextListStylePtr&  getMasterTextListStyle() const { return mpMasterTextListStyle; }
+ 
+@@ -370,6 +376,8 @@ protected:
+                             const OUString& sPropertyName, const cpo::uno::Any& aPropertyValue );
+     SAL_DLLPRIVATE void putPropertyToGrabBag(
+                             const css::beans::PropertyValue& pProperty );
++    /// 글머리: 원래 채우기를 간직하고 수식의 그림으로 채운다
++    SAL_DLLPRIVATE void showMathPicture( const PropertyMap& rPicture );
+     SAL_DLLPRIVATE void putPropertiesToGrabBag(
+                             const cpo::uno::Sequence< css::beans::PropertyValue >& aProperties );
+ 
+@@ -387,6 +395,7 @@ protected:
+     LinePropertiesPtr           mpLinePropertiesPtr;
+     LinePropertiesPtr           mpShapeRefLinePropPtr;
+     FillPropertiesPtr           mpFillPropertiesPtr;
++    FillPropertiesPtr           mpMathPicture; ///< 글머리: 수식 대신 화면에 보일 Fallback의 그림 채우기
+     FillPropertiesPtr           mpShapeRefFillPropPtr;
+     GraphicPropertiesPtr        mpGraphicPropertiesPtr;
+     CustomShapePropertiesPtr    mpCustomShapePropertiesPtr;
+diff --git a/engine/include/oox/drawingml/shapegroupcontext.hxx b/engine/include/oox/drawingml/shapegroupcontext.hxx
+index e349e9c..01065f3 100644
+--- a/engine/include/oox/drawingml/shapegroupcontext.hxx
++++ b/engine/include/oox/drawingml/shapegroupcontext.hxx
+@@ -40,7 +40,11 @@ protected:
+     bool                rejectMathChoice( bool bIsShape );
+ 
+     ShapePtr            mpGroupShapePtr;
++    /** 글머리: 지금 읽는 도형을 묶음에 넣지 않고 담아 둘 자리. 보통 도형이면 nullptr를 돌려준다. */
++    ShapePtr*           getMathShapeSlot();
++
+     ShapePtr            mpMathChoiceShape; ///< 글머리: 읽어 보는 중이라 묶음에 아직 넣지 않은 도형
++    ShapePtr            mpMathFallbackShape; ///< 글머리: 그 도형의 그림만 가져올 Fallback 도형
+ };
+ 
+ }
+diff --git a/engine/include/oox/export/drawingml.hxx b/engine/include/oox/export/drawingml.hxx
+index 6d1be98..deb54f1 100644
+--- a/engine/include/oox/export/drawingml.hxx
++++ b/engine/include/oox/export/drawingml.hxx
+@@ -30,6 +30,7 @@
+ #include <vector>
+ 
+ #include <com/sun/star/beans/PropertyState.hpp>
++#include <com/sun/star/beans/PropertyValue.hpp>
+ #include <docmodel/theme/ThemeStyleRef.hxx>
+ #include <cpo/uno/Any.hxx>
+ #include <cpo/uno/Reference.hxx>
+@@ -330,6 +331,10 @@ protected:
+ 
+     /// True when exporting presentation placeholder shape.
+     bool mbPlaceholder;
++    /// 글머리: a14 Choice 안이라 글에 간직한 원본 수식을 쓸 수 있다
++    bool mbWriteMathXml = false;
++    /// 글머리: 수식의 그림으로 보이는 도형의 원래 채우기. 있으면 GetProperty가 도형 대신 이 값을 돌려준다
++    cpo::uno::Sequence<css::beans::PropertyValue> maMathFill;
+ 
+     /// True while a layout is written: the one part whose areas both take a value from the page
+     /// behind them and hand one to the pages in front of them.
+@@ -635,10 +640,11 @@ public:
+     OOX_DLLPUBLIC void WriteListStyleLevel(const cpo::uno::Reference<css::beans::XPropertySet>& rXStyle,
+                                            sal_Int32 nElement, sal_Int16 nLevel);
+     void WriteParagraphTabStops(const cpo::uno::Reference<css::beans::XPropertySet>& rXPropSet);
++    /// 글머리: pText가 있으면 조각의 글 대신 그 글을 쓴다(간직한 수식의 앞뒤만 남긴 글).
+     void WriteRun( const cpo::uno::Reference< css::text::XTextRange >& rRun,
+                    bool& rbOverridingCharHeight, sal_Int32& rnCharHeight,
+                    const cpo::uno::Reference< css::beans::XPropertySet >& rXShapePropSet,
+-                   bool bParagraphHasNoText);
++                   bool bParagraphHasNoText, const OUString* pText = nullptr);
+ 
+     OOX_DLLPUBLIC void WriteRunProperties(const cpo::uno::Reference< css::beans::XPropertySet >& rRun, sal_Int32 nElement, WriteRunInput& rRunInput);
+ 
+diff --git a/engine/oox/inc/drawingml/textrun.hxx b/engine/oox/inc/drawingml/textrun.hxx
+index 71991a2..9720776 100644
+--- a/engine/oox/inc/drawingml/textrun.hxx
++++ b/engine/oox/inc/drawingml/textrun.hxx
+@@ -43,6 +43,10 @@ public:
+     void                 setLineBreak() { mbIsLineBreak = true; }
+     bool isLineBreak() const { return mbIsLineBreak; }
+ 
++    /** 글머리: 글에 섞인 수식의 원본 XML. 비어 있지 않으면 getText()는 그 수식을 한 줄로 푼 글이다 */
++    void                 setMathXml( const OUString& rXml ) { msMathXml = rXml; }
++    bool                 isMath() const { return !msMathXml.isEmpty(); }
++
+     /** Returns whether the textrun had properties that alter it visually in its rPr tag
+      *
+      *  For instance _lang_ doesn't have a visual effect.
+@@ -58,6 +62,7 @@ public:
+ 
+ private:
+     OUString             msText;
++    OUString             msMathXml;
+     TextCharacterProperties     maTextCharacterProperties;
+     bool                        mbIsLineBreak;
+ };
+diff --git a/engine/oox/source/drawingml/shape.cxx b/engine/oox/source/drawingml/shape.cxx
+index e4bde55..e14350f 100644
+--- a/engine/oox/source/drawingml/shape.cxx
++++ b/engine/oox/source/drawingml/shape.cxx
+@@ -46,6 +46,7 @@
+ #include <drawingml/chart/colorsmodel.hxx>
+ #include <drawingml/chart/chartspacemodel.hxx>
+ #include <o3tl/safeint.hxx>
++#include <o3tl/string_view.hxx>
+ #include <o3tl/unit_conversion.hxx>
+ #include <oox/ppt/pptimport.hxx>
+ #include <oox/vml/vmldrawing.hxx>
+@@ -1403,13 +1404,44 @@ void lcl_setShapeEffects(const uno::Reference<beans::XPropertySet>& xShape,
+ }
+ }
+ 
++/// 글머리: 글이 수식뿐인 한 문단인지
++static bool lcl_hasOnlyMath( const TextBodyPtr& pBody )
++{
++    if( !pBody || pBody->getParagraphs().size() != 1 || !pBody->getParagraphs()[0]->HasMathXml() )
++        return false;
++    for( const auto& pRun : pBody->getParagraphs()[0]->getRuns() )
++        if( !pRun->isMath() && ( pRun->isLineBreak() || !pRun->getText().isEmpty() ) )
++            return false;
++    return true;
++}
++
++bool Shape::hasMath() const
++{
++    const auto hasMathRun = []( const TextBodyPtr& pBody )
++    {
++        if( pBody )
++            for( const auto& pParagraph : pBody->getParagraphs() )
++                for( const auto& pRun : pParagraph->getRuns() )
++                    if( pRun->isMath() )
++                        return true;
++        return false;
++    };
++    if( hasMathRun( mpTextBody ) )
++        return true;
++    if( mpTablePropertiesPtr )
++        for( auto& rRow : mpTablePropertiesPtr->getTableRows() )
++            for( const auto& rCell : rRow.getTableCells() )
++                if( hasMathRun( rCell.getTextBody() ) )
++                    return true;
++    return false;
++}
++
+ bool Shape::isMathOnly( const ::oox::core::XmlFilterBase& rFilter ) const
+ {
+-    if( !mpTextBody || mpTextBody->getParagraphs().size() != 1 || !mpTextBody->isEmpty()
+-        || !mpTextBody->getParagraphs()[0]->HasMathXml() )
++    if( !lcl_hasOnlyMath( mpTextBody ) )
+         return false;
+ 
+-    // 글머리: 수식 개체가 담지 못하는 자리 표시자, 회전, 링크, 채우기, 선, 효과가 있으면 그림으로 둔다
++    // 글머리: 수식 개체가 담지 못하는 자리 표시자, 회전, 링크, 채우기, 선, 효과가 있으면 글로 둔다
+     const auto isPainted = [this]( const std::optional<sal_Int32>& roFillType, sal_Int32 nRefType )
+     {
+         if( roFillType )
+@@ -1427,22 +1459,34 @@ bool Shape::isMathOnly( const ::oox::core::XmlFilterBase& rFilter ) const
+         return false;
+ 
+     formulaimport::XmlStream aStream( mpTextBody->getParagraphs()[0]->GetMathXml() );
+-    sal_Int32 nDepth = 0;
++    std::vector<sal_Int32> aOpen;
+     sal_Int32 nFormulas = 0;
+     bool bHasText = false;
+-    bool bHasRunProperties = false;
++    bool bHasThemeColor = false;
++    bool bRunHasColor = false;
+     for( ; !aStream.atEnd(); aStream.moveToNextTag() )
+     {
+         const formulaimport::XmlStream::Tag aTag = aStream.currentTag();
+         if( aTag.token & formulaimport::TAG_CLOSING )
+         {
+-            --nDepth;
++            // 글머리: 제 색이 없는 글자는 테마의 글자색을 따른다
++            if( !aOpen.empty() )
++            {
++                bHasThemeColor = bHasThemeColor || ( aOpen.back() == A_TOKEN( rPr ) && !bRunHasColor );
++                aOpen.pop_back();
++            }
+             continue;
+         }
++        const sal_Int32 nToken = aTag.token & ~formulaimport::TAG_OPENING;
++        const sal_Int32 nParent = aOpen.empty() ? XML_TOKEN_INVALID : aOpen.back();
++        // 글머리: 투명도처럼 색을 바꾸는 것은 수식 개체가 담지 못한다
++        if( nParent == A_TOKEN( srgbClr ) )
++            return false;
++        aOpen.push_back( nToken );
+         // 글머리: 수식 읽기는 재귀라서 지나치게 깊은 파일은 읽지 않는다
+-        if( ++nDepth > 256 )
++        if( aOpen.size() > 256 )
+             return false;
+-        switch( aTag.token & ~formulaimport::TAG_OPENING )
++        switch( nToken )
+         {
+             case M_TOKEN( oMath ):
+                 ++nFormulas;
+@@ -1451,15 +1495,20 @@ bool Shape::isMathOnly( const ::oox::core::XmlFilterBase& rFilter ) const
+                 bHasText = bHasText || !aTag.text.isEmpty();
+                 break;
+             case A_TOKEN( rPr ):
+-                bHasRunProperties = true;
++                bRunHasColor = false;
+                 break;
+             case A_TOKEN( schemeClr ):
+                 if( aTag.attribute( XML_val ) != "tx1" )
+                     return false;
+                 break;
++            case A_TOKEN( srgbClr ):
++                if( nParent != A_TOKEN( solidFill ) || aOpen.size() < 3
++                    || aOpen[ aOpen.size() - 3 ] != A_TOKEN( rPr ) )
++                    return false;
++                bRunHasColor = true;
++                break;
+             // 글머리: StarMath로 옮기면 사라지는 것들
+             case M_TOKEN( phant ):
+-            case A_TOKEN( srgbClr ):
+             case A_TOKEN( scrgbClr ):
+             case A_TOKEN( hslClr ):
+             case A_TOKEN( sysClr ):
+@@ -1467,12 +1516,61 @@ bool Shape::isMathOnly( const ::oox::core::XmlFilterBase& rFilter ) const
+                 return false;
+         }
+     }
+-    // 글머리: 수식 개체는 검게 그려지므로 글자색이 밝은 테마의 오피스 수식은 그림으로 둔다
++    // 글머리: 수식 개체는 검게 그려지므로 글자색이 밝은 테마의 오피스 수식은 글로 둔다
+     return nFormulas == 1 && bHasText
+-           && ( !bHasRunProperties
++           && ( !bHasThemeColor
+                 || rFilter.getGraphicHelper().getSchemeColor( XML_tx1 ).GetLuminance() < 128 );
+ }
+ 
++bool Shape::needsMathPicture( const ::oox::core::XmlFilterBase& rFilter ) const
++{
++    if( !lcl_hasOnlyMath( mpTextBody ) || !msDiagramDataModelID.isEmpty() || isMathOnly( rFilter ) )
++        return false;
++    const TextRunVector& rRuns = mpTextBody->getParagraphs()[0]->getRuns();
++    return std::count_if( rRuns.begin(), rRuns.end(),
++                          []( const TextRunPtr& pRun ) { return pRun->isMath(); } ) == 1;
++}
++
++void Shape::takeMathPicture( const Shape& rFallback )
++{
++    const FillProperties& rFill = rFallback.getFillProperties();
++    if( rFill.moFillType.value_or( XML_noFill ) != XML_blipFill || !rFill.maBlipProps.mxFillGraphic.is() )
++        return;
++    if( rFallback.mpTextBody )
++        for( const auto& pParagraph : rFallback.mpTextBody->getParagraphs() )
++            for( const auto& pRun : pParagraph->getRuns() )
++                if( !o3tl::trim( pRun->getText() ).empty() )
++                    return;
++    mpMathPicture = rFallback.mpFillPropertiesPtr;
++    // 글머리: 오피스의 Fallback처럼 빈칸 하나를 두고, 원본 수식은 그 글자에 간직한다
++    for( const auto& pRun : mpTextBody->getParagraphs()[0]->getRuns() )
++        if( pRun->isMath() )
++            pRun->getText() = " ";
++}
++
++void Shape::showMathPicture( const PropertyMap& rPicture )
++{
++    const Reference<XPropertySetInfo> xInfo( mxShape->getPropertySetInfo() );
++    std::vector<PropertyValue> aFill;
++    for( const beans::Property& rProperty : xInfo->getProperties() )
++        if( rProperty.Name.startsWith( "Fill" ) || rProperty.Name == "GraphicCrop"
++            || rProperty.Name == "TextAutoGrowHeight" )
++            aFill.push_back( comphelper::makePropertyValue(
++                rProperty.Name, mxShape->getPropertyValue( rProperty.Name ) ) );
++
++    // 글머리: 상자가 빈칸 크기로 줄지 않게 하고, 원래 채우기의 투명도가 그림에 남지 않게 한다
++    PropertySet aShape( mxShape );
++    aShape.setProperty( PROP_TextAutoGrowHeight, false );
++    if( xInfo->hasPropertyByName( u"TextAutoGrowWidth"_ustr ) )
++        mxShape->setPropertyValue( u"TextAutoGrowWidth"_ustr, Any( false ) );
++    aShape.setProperty( PROP_FillTransparence, sal_Int16( 0 ) );
++    aShape.setProperty( PROP_FillTransparenceGradientName, OUString() );
++    aShape.setProperties( rPicture );
++
++    putPropertyToGrabBag( u"mso-mathFill"_ustr, Any( comphelper::containerToSequence( aFill ) ) );
++    putPropertyToGrabBag( u"mso-mathPicture"_ustr, aShape.getAnyProperty( PROP_FillBitmap ) );
++}
++
+ Reference< XShape > const & Shape::createAndInsert(
+         ::oox::core::XmlFilterBase& rFilterBase,
+         const OUString& rServiceName,
+@@ -1491,20 +1589,11 @@ Reference< XShape > const & Shape::createAndInsert(
+     uno::Reference<cpo::uno::XInterface> xMathModel;
+     if (mpTextBody)
+     {
+-        for (auto const& it : mpTextBody->getParagraphs())
+-        {
+-            if (it->HasMathXml())
+-            {
+-                if (!mpTextBody->isEmpty() || pMathXml != nullptr)
+-                {
+-                    SAL_WARN("oox.drawingml", "losing a Math object...");
+-                }
+-                else
+-                {
+-                    pMathXml = &it->GetMathXml();
+-                }
+-            }
+-        }
++        // 글머리: 수식 하나뿐이면 개체로, 글과 섞였으면 원본을 간직한 글로 만든다. SmartArt는 저장할 때
++        // 원본 그림을 다시 쓰므로 전처럼 개체로 둔다
++        if (isMathOnly(rFilterBase)
++            || (!msDiagramDataModelID.isEmpty() && lcl_hasOnlyMath(mpTextBody)))
++            pMathXml = &mpTextBody->getParagraphs()[0]->GetMathXml();
+     }
+ 
+     // tdf#90403 PowerPoint ignores a:ext cx and cy values of p:xfrm, and uses real table width and height
+@@ -2817,7 +2906,12 @@ Reference< XShape > const & Shape::createAndInsert(
+         {
+             const std::vector<OUString> aSizes
+                 = pMathXml->tagAttributesWithin(M_TOKEN(oMath), A_TOKEN(rPr), XML_sz);
+-            if (!aSizes.empty())
++            // 글머리: 색만 적은 것은 우리가 저장한 수식이라 상자가 이미 수식 크기다
++            const std::vector<OUString> aLanguages
++                = pMathXml->tagAttributesWithin(M_TOKEN(oMath), A_TOKEN(rPr), XML_lang);
++            const auto isStated = [](const OUString& rValue) { return !rValue.isEmpty(); };
++            if (std::any_of(aSizes.begin(), aSizes.end(), isStated)
++                || std::any_of(aLanguages.begin(), aLanguages.end(), isStated))
+             {
+                 sal_Int32 nSize = 0; // 1/100pt
+                 for (const OUString& rSize : aSizes)
+@@ -2845,8 +2939,17 @@ Reference< XShape > const & Shape::createAndInsert(
+         if (SdrObject* pStatedShape = SdrObject::getSdrObjectFromXShape(mxShape))
+             aOrigSize = pStatedShape->GetLogicRect();
+ 
++        if (mpMathPicture)
++        {
++            ShapePropertyMap aPicture(rFilterBase.getModelObjectHelper());
++            mpMathPicture->pushToPropMap(aPicture, rGraphicHelper, mnRotation, API_RGB_TRANSPARENT,
++                                         awt::Size(aShapeRectHmm.Width, aShapeRectHmm.Height), -1,
++                                         mbFlipH, mbFlipV, bIsCustomShape);
++            showMathPicture(aPicture);
++        }
++
+         // in some cases, we don't have any text body.
+-        if( mpTextBody && ( !pPlaceholder || !mpTextBody->isEmpty() ) )
++        if( mpTextBody && !pMathXml && ( !pPlaceholder || !mpTextBody->isEmpty() ) )
+         {
+             Reference < XText > xText( mxShape, UNO_QUERY );
+             if ( xText.is() )   // not every shape is supporting an XText interface (e.g. GroupShape)
+diff --git a/engine/oox/source/drawingml/shapegroupcontext.cxx b/engine/oox/source/drawingml/shapegroupcontext.cxx
+index 491deb5..f1c1b4a 100644
+--- a/engine/oox/source/drawingml/shapegroupcontext.cxx
++++ b/engine/oox/source/drawingml/shapegroupcontext.cxx
+@@ -64,8 +64,19 @@ ShapeGroupContext::~ShapeGroupContext()
+ {
+ }
+ 
++ShapePtr* ShapeGroupContext::getMathShapeSlot()
++{
++    if( isInUncheckedMathChoice() )
++        return &mpMathChoiceShape;
++    if( mpMathChoiceShape && getCurrentElementWithMce() == MCE_TOKEN( Fallback ) )
++        return &mpMathFallbackShape;
++    return nullptr;
++}
++
+ bool ShapeGroupContext::rejectMathChoice( bool bIsShape )
+ {
++    if( mpMathChoiceShape && getCurrentElementWithMce() == MCE_TOKEN( Fallback ) )
++        return !bIsShape || mpMathFallbackShape;
+     if( !isInUncheckedMathChoice() )
+         return false;
+     if( bIsShape && getMCEState() == MCE_STATE::CheckingMathChoice && !mpMathChoiceShape )
+@@ -76,13 +87,28 @@ bool ShapeGroupContext::rejectMathChoice( bool bIsShape )
+ 
+ void ShapeGroupContext::onEndElement()
+ {
++    // 글머리: 그림을 찾던 수식 도형을 Fallback까지 읽은 뒤에 넣는다
++    if( mpMathChoiceShape && getCurrentElementWithMce() == MCE_TOKEN( AlternateContent ) )
++    {
++        if( mpMathFallbackShape )
++            mpMathChoiceShape->takeMathPicture( *mpMathFallbackShape );
++        mpGroupShapePtr->addChild( mpMathChoiceShape );
++        mpMathChoiceShape.reset();
++        mpMathFallbackShape.reset();
++        return;
++    }
+     if( !isInUncheckedMathChoice() )
+         return;
+ 
+-    // 글머리: 수식 하나뿐이면 묶음에 넣고, 아니면 버리고 Fallback을 읽는다
++    // 글머리: 수식이 있으면 묶음에 넣고, 아니면 버리고 Fallback을 읽는다
+     if( getMCEState() == MCE_STATE::CheckingMathChoice && mpMathChoiceShape
+-        && mpMathChoiceShape->isMathOnly( getFilter() ) )
++        && mpMathChoiceShape->hasMath() )
+     {
++        if( mpMathChoiceShape->needsMathPicture( getFilter() ) )
++        {
++            setMCEState( MCE_STATE::Started );
++            return;
++        }
+         mpGroupShapePtr->addChild( mpMathChoiceShape );
+         setMCEState( MCE_STATE::FoundChoice );
+     }
+diff --git a/engine/oox/source/drawingml/textbodycontext.cxx b/engine/oox/source/drawingml/textbodycontext.cxx
+index e327478..e15ec6a 100644
+--- a/engine/oox/source/drawingml/textbodycontext.cxx
++++ b/engine/oox/source/drawingml/textbodycontext.cxx
+@@ -34,6 +34,7 @@
+ #include <oox/mathml/imexport.hxx>
+ 
+ #include <sal/log.hxx>
++#include <algorithm>
+ #include <utility>
+ 
+ using namespace ::oox::core;
+@@ -55,8 +56,12 @@ public:
+     virtual void onEndElement() override;
+ 
+ protected:
++    virtual bool canCheckMathChoice() const override { return true; }
++    virtual bool prepareMceContext( sal_Int32 nElement, const AttributeList& rAttribs ) override;
++
+     TextParagraph& mrParagraph;
+     ListNumberingState& mrListNumberingState;
++    size_t mnRunsBeforeChoice = 0;
+ };
+ 
+ }
+@@ -69,8 +74,31 @@ TextParagraphContext::TextParagraphContext( ContextHandler2Helper const & rParen
+     mbEnableTrimSpace = false;
+ }
+ 
++bool TextParagraphContext::prepareMceContext( sal_Int32 nElement, const AttributeList& rAttribs )
++{
++    if( nElement == MCE_TOKEN( Choice ) )
++        mnRunsBeforeChoice = mrParagraph.getRuns().size();
++    return ContextHandler2::prepareMceContext( nElement, rAttribs );
++}
++
+ void TextParagraphContext::onEndElement()
+ {
++    // 글머리: 수식이 든 a14 Choice만 받아들이고, 아니면 버리고 Fallback을 읽는다
++    if( isInUncheckedMathChoice() )
++    {
++        TextRunVector& rRuns = mrParagraph.getRuns();
++        const auto itFirst = rRuns.begin() + mnRunsBeforeChoice;
++        if( std::any_of( itFirst, rRuns.end(), []( const TextRunPtr& pRun ) { return pRun->isMath(); } ) )
++            setMCEState( MCE_STATE::FoundChoice );
++        else
++        {
++            rRuns.erase( itFirst, rRuns.end() );
++            setMCEState( MCE_STATE::Started );
++        }
++    }
++    if( getCurrentElementWithMce() != A_TOKEN( p ) )
++        return;
++
+     // A paragraph without a:pPr is at level 0, with the bullet of the list style
+     TextParagraphProperties& rProps = mrParagraph.getProperties();
+     if (isCurrentElement(A_TOKEN(p)) && !mrParagraph.hasProperties()
+diff --git a/engine/oox/source/drawingml/textrun.cxx b/engine/oox/source/drawingml/textrun.cxx
+index 126a8f0..a77d43f 100644
+--- a/engine/oox/source/drawingml/textrun.cxx
++++ b/engine/oox/source/drawingml/textrun.cxx
+@@ -87,6 +87,23 @@ sal_Int32 TextRun::insertAt(
+             aTextCharacterProps.moHeight = static_cast<sal_Int32>(nDefaultCharHeight * 100);
+         aTextCharacterProps.pushToPropSet( aPropSet, rFilterBase );
+ 
++        // 글머리: 원본 수식을 글자 속성에 간직한다. 앞 글자에서 이어진 수식은 지운다
++        if (aPropSet.hasProperty(PROP_CharInteropGrabBag))
++        {
++            comphelper::SequenceAsHashMap aGrabBag(
++                aPropSet.getAnyProperty(PROP_CharInteropGrabBag));
++            const size_t nInherited
++                = aGrabBag.erase(u"mso-mathXml"_ustr) + aGrabBag.erase(u"mso-mathText"_ustr);
++            if (isMath())
++            {
++                aGrabBag[u"mso-mathXml"_ustr] <<= msMathXml;
++                aGrabBag[u"mso-mathText"_ustr] <<= getText();
++            }
++            if (nInherited || isMath())
++                aPropSet.setProperty(PROP_CharInteropGrabBag,
++                                     aGrabBag.getAsConstPropertyValueList());
++        }
++
+         // The text of a link is carried by a field, which the run keeps even where the link
+         // left nothing for the field to hold.
+         if (maTextCharacterProperties.maHyperlinkPropertyMap.empty()
+diff --git a/engine/oox/source/export/drawingml.cxx b/engine/oox/source/export/drawingml.cxx
+index 6c59b1c..20069ea 100644
+--- a/engine/oox/source/export/drawingml.cxx
++++ b/engine/oox/source/export/drawingml.cxx
+@@ -337,6 +337,14 @@ sal_Int16 DrawingML::GetScriptType(const OUString& rStr)
+ 
+ bool DrawingML::GetProperty( const Reference< XPropertySet >& rXPropertySet, const OUString& aName )
+ {
++    for (const PropertyValue& rProperty : std::as_const(maMathFill))
++    {
++        if (rProperty.Name == aName)
++        {
++            mAny = rProperty.Value;
++            return mAny.hasValue();
++        }
++    }
+     try
+     {
+         mAny = rXPropertySet->getPropertyValue(aName);
+@@ -665,7 +673,8 @@ bool DrawingML::WriteSchemeColor(OUString const& rPropertyName, const uno::Refer
+         return false;
+ 
+     uno::Reference<util::XComplexColor> xComplexColor;
+-    xPropertySet->getPropertyValue(rPropertyName) >>= xComplexColor;
++    if (GetProperty(xPropertySet, rPropertyName))
++        mAny >>= xComplexColor;
+     if (!xComplexColor.is())
+         return false;
+ 
+@@ -3530,7 +3539,7 @@ OUString DrawingML::GetDatetimeTypeFromDateTime(SvxDateFormat eDate, SvxTimeForm
+ void DrawingML::WriteRun( const Reference< XTextRange >& rRun,
+                           bool& rbOverridingCharHeight, sal_Int32& rnCharHeight,
+                           const cpo::uno::Reference< css::beans::XPropertySet >& rXShapePropSet,
+-                          bool bParagraphHasNoText)
++                          bool bParagraphHasNoText, const OUString* pText)
+ {
+     Reference< XPropertySet > rXPropSet( rRun, UNO_QUERY );
+     sal_Int16 nLevel = -1;
+@@ -3549,7 +3558,7 @@ void DrawingML::WriteRun( const Reference< XTextRange >& rRun,
+     OUString sFieldType = GetFieldType( rRun, bIsURLField );
+     bool bWriteField  = !( sFieldType.isEmpty() || bIsURLField );
+ 
+-    OUString sText = rRun->getString();
++    OUString sText = pText ? *pText : rRun->getString();
+ 
+     // A bullet is shown beside a paragraph that has text. A bulleted paragraph that has none
+     // states a space, so that the bullet is shown and the line keeps its place in the list.
+@@ -4449,6 +4458,30 @@ void DrawingML::WriteLstStyles(const cpo::uno::Reference<css::text::XTextContent
+     mpFS->endElementNS(XML_a, XML_lstStyle);
+ }
+ 
++/// 글머리: 수식을 간직한 글에서 원본 그대로 남은 수식의 시작 자리들. 사용자가 수식 안을 고쳤으면 비어 있다
++static std::vector<sal_Int32> lcl_FindMathText(const OUString& rText, const OUString& rMathText)
++{
++    const sal_Int32 nLength = rMathText.getLength();
++    std::vector<sal_Int32> aStarts;
++    if (nLength == 0)
++        return aStarts;
++    // 같은 수식을 잇달아 붙여 넣은 것
++    sal_Int32 nPos = 0;
++    for (; rText.match(rMathText, nPos) && nPos < rText.getLength(); nPos += nLength)
++        aStarts.push_back(nPos);
++    // 그림으로 보이는 수식은 빈칸 하나이고, 뒤의 빈칸은 사용자가 친 것이다
++    if (!aStarts.empty() && rMathText == " ")
++        aStarts.resize(1);
++    if (nPos == rText.getLength())
++        return aStarts;
++    // 바로 앞이나 뒤에 친 글은 수식의 글자 속성을 이어받는다
++    if (!aStarts.empty())
++        aStarts.resize(1);
++    else if (rText.endsWith(rMathText))
++        aStarts.push_back(rText.getLength() - nLength);
++    return aStarts;
++}
++
+ void DrawingML::WriteParagraph( const Reference< XTextContent >& rParagraph,
+                                 bool& rbOverridingCharHeight, sal_Int32& rnCharHeight,
+                                 const cpo::uno::Reference< css::beans::XPropertySet >& rXShapePropSet)
+@@ -4468,6 +4501,51 @@ void DrawingML::WriteParagraph( const Reference< XTextContent >& rParagraph,
+ 
+     bool bPropertiesWritten = false;
+     Reference<XPropertySet> xLastRunPropSet;
++
++    // 글머리: 한 수식의 글은 글꼴 따위로 여러 조각이 될 수 있어 모아서 원본과 맞춰 본다
++    OUString aMathXml, aMathText;
++    std::vector<Reference<XTextRange>> aMathRuns;
++    const auto writeMathRuns = [&]() {
++        OUStringBuffer aBuffer;
++        for (const auto& xRun : aMathRuns)
++            aBuffer.append(xRun->getString());
++        const std::vector<sal_Int32> aStarts
++            = lcl_FindMathText(aBuffer.makeStringAndClear(), aMathText);
++        sal_Int32 nRunStart = 0;
++        size_t nNext = 0;
++        for (const auto& xRun : aMathRuns)
++        {
++            const OUString aRunText = xRun->getString();
++            const sal_Int32 nRunEnd = nRunStart + aRunText.getLength();
++            sal_Int32 nPos = nRunStart;
++            while (nPos < nRunEnd)
++            {
++                if (nNext < aStarts.size() && nPos == aStarts[nNext])
++                {
++                    mpFS->startElementNS(XML_a14, XML_m);
++                    mpFS->write(aMathXml);
++                    mpFS->endElementNS(XML_a14, XML_m);
++                    ++nNext;
++                }
++                const bool bInMath = nNext > 0 && nPos < aStarts[nNext - 1] + aMathText.getLength();
++                sal_Int32 nEnd = nRunEnd;
++                if (bInMath)
++                    nEnd = std::min(nEnd, aStarts[nNext - 1] + aMathText.getLength());
++                else
++                {
++                    if (nNext < aStarts.size())
++                        nEnd = std::min(nEnd, aStarts[nNext]);
++                    const OUString aPlain = aRunText.copy(nPos - nRunStart, nEnd - nPos);
++                    WriteRun(xRun, rbOverridingCharHeight, rnCharHeight, rXShapePropSet,
++                             bParagraphHasNoText, &aPlain);
++                }
++                nPos = nEnd;
++            }
++            nRunStart = nRunEnd;
++        }
++        aMathRuns.clear();
++    };
++
+     while( enumeration->hasMoreElements() )
+     {
+         Reference< XTextRange > run;
+@@ -4491,10 +4569,30 @@ void DrawingML::WriteParagraph( const Reference< XTextContent >& rParagraph,
+                 WriteParagraphProperties(rParagraph, fFirstCharHeight, XML_pPr);
+                 bPropertiesWritten = true;
+             }
++            if (mbWriteMathXml)
++            {
++                OUString aXml, aText;
++                if (GetProperty(Reference<XPropertySet>(run, UNO_QUERY), u"CharInteropGrabBag"_ustr))
++                {
++                    const comphelper::SequenceAsHashMap aGrabBag(mAny);
++                    aXml = aGrabBag.getUnpackedValueOrDefault(u"mso-mathXml"_ustr, OUString());
++                    aText = aGrabBag.getUnpackedValueOrDefault(u"mso-mathText"_ustr, OUString());
++                }
++                if (aXml != aMathXml)
++                    writeMathRuns();
++                aMathXml = aXml;
++                aMathText = aText;
++                if (!aXml.isEmpty())
++                {
++                    aMathRuns.push_back(run);
++                    continue;
++                }
++            }
+             WriteRun(run, rbOverridingCharHeight, rnCharHeight, rXShapePropSet,
+                      bParagraphHasNoText);
+         }
+     }
++    writeMathRuns();
+     // endParaRPr is the formatting for text typed after the last run, so a paragraph with text
+     // takes it from its last run with text. A paragraph without text takes it from its first run,
+     // which is empty and has the character formatting of the empty line.
+@@ -9733,7 +9831,7 @@ void DrawingML::WriteFill(const Reference<XPropertySet>& xPropSet, const awt::Si
+     if ( !GetProperty( xPropSet, u"FillStyle"_ustr ) )
+         return;
+     FillStyle aFillStyle( FillStyle_NONE );
+-    xPropSet->getPropertyValue( u"FillStyle"_ustr ) >>= aFillStyle;
++    mAny >>= aFillStyle;
+ 
+     bool bUseBackground(false);
+     if (GetProperty(xPropSet, u"FillUseSlideBackground"_ustr))
+diff --git a/engine/oox/source/export/shapes.cxx b/engine/oox/source/export/shapes.cxx
+index 8f1c3e7..81d5198 100644
+--- a/engine/oox/source/export/shapes.cxx
++++ b/engine/oox/source/export/shapes.cxx
+@@ -71,6 +71,7 @@
+ #include <com/sun/star/table/BorderLineStyle.hpp>
+ #include <tools/globname.hxx>
+ #include <comphelper/classids.hxx>
++#include <comphelper/flagguard.hxx>
+ #include <comphelper/propertysequence.hxx>
+ #include <comphelper/storagehelper.hxx>
+ #include <comphelper/memorystream.hxx>
+@@ -82,6 +83,13 @@
+ #include <svtools/embedhlp.hxx>
+ #include <svx/svdoashp.hxx>
+ #include <svx/svdoole2.hxx>
++#include <svx/svdotext.hxx>
++#include <svx/svdtext.hxx>
++#include <svl/grabbagitem.hxx>
++#include <editeng/editdata.hxx>
++#include <editeng/editobj.hxx>
++#include <editeng/eeitem.hxx>
++#include <editeng/outlobj.hxx>
+ #include <comphelper/diagnose_ex.hxx>
+ #include <oox/export/chartexport.hxx>
+ #include <oox/mathml/imexport.hxx>
+@@ -2389,6 +2397,52 @@ bool ShapeExport::IsValidShape(const Reference<XShape>& xShape, DocumentType eDo
+     return true;
+ }
+ 
++/// 글머리: 도형의 글이나 표의 칸에 읽을 때 간직한 원본 수식이 있는지
++static bool lcl_HasMathText(const Reference<XShape>& xShape)
++{
++    const auto* pTextObj = DynCastSdrTextObj(SdrObject::getSdrObjectFromXShape(xShape));
++    for (sal_Int32 nText = 0; pTextObj && nText < pTextObj->getTextCount(); ++nText)
++    {
++        const SdrText* pText = pTextObj->getText(nText);
++        const OutlinerParaObject* pParaObject = pText ? pText->GetOutlinerParaObject() : nullptr;
++        if (!pParaObject)
++            continue;
++        const EditTextObject& rEditText = pParaObject->GetTextObject();
++        for (sal_Int32 nPara = 0; nPara < rEditText.GetParagraphCount(); ++nPara)
++        {
++            std::vector<EECharAttrib> aAttribs;
++            rEditText.GetCharAttribs(nPara, aAttribs);
++            for (const EECharAttrib& rAttrib : aAttribs)
++                if (rAttrib.pAttr->Which() == EE_CHAR_GRABBAG
++                    && static_cast<const SfxGrabBagItem*>(rAttrib.pAttr)
++                           ->GetGrabBag().contains(u"mso-mathXml"_ustr))
++                    return true;
++        }
++    }
++    return false;
++}
++
++/// 글머리: 수식의 그림으로 보이는 도형의 원래 채우기. 사용자가 채우기를 바꿨으면 비어 있다
++static Sequence<PropertyValue> lcl_GetMathFill(const Reference<XShape>& xShape)
++{
++    Sequence<PropertyValue> aFill;
++    const Reference<XPropertySet> xProps(xShape, UNO_QUERY);
++    if (!xProps.is() || !xProps->getPropertySetInfo()->hasPropertyByName(u"InteropGrabBag"_ustr))
++        return aFill;
++    const comphelper::SequenceAsHashMap aGrabBag(xProps->getPropertyValue(u"InteropGrabBag"_ustr));
++    const auto itPicture = aGrabBag.find(u"mso-mathPicture"_ustr);
++    if (itPicture == aGrabBag.end())
++        return aFill;
++    drawing::FillStyle eFillStyle = drawing::FillStyle_NONE;
++    xProps->getPropertyValue(u"FillStyle"_ustr) >>= eFillStyle;
++    const Reference<graphic::XGraphic> xPicture(itPicture->second, UNO_QUERY);
++    const Reference<graphic::XGraphic> xNow(xProps->getPropertyValue(u"FillBitmap"_ustr), UNO_QUERY);
++    if (eFillStyle == drawing::FillStyle_BITMAP && xPicture.is() && xNow.is()
++        && Graphic(xPicture) == Graphic(xNow))
++        aFill = aGrabBag.getUnpackedValueOrDefault(u"mso-mathFill"_ustr, aFill);
++    return aFill;
++}
++
+ ShapeExport& ShapeExport::WriteShape( const Reference< XShape >& xShape )
+ {
+     if (!xShape)
+@@ -2411,6 +2465,28 @@ ShapeExport& ShapeExport::WriteShape( const Reference< XShape >& xShape )
+             mbPlaceholder = xShape->getPropertyValue(u"IsPresentationObject"_ustr).get<bool>();
+     }
+ 
++    if (GetDocumentType() != DOCUMENT_DOCX && !mbUserShapes && !mbWriteMathXml && lcl_HasMathText(xShape))
++    {
++        // 글머리: 오피스처럼 도형째로 싸서, 수식을 모르는 프로그램은 Fallback의 글을 읽게 한다
++        mpFS->startElementNS(XML_mc, XML_AlternateContent, FSNS(XML_xmlns, XML_mc),
++                             sax_fastparser::UseIf(mpFB->getNamespaceURL(OOX_NS(mce)),
++                                                   GetDocumentType() == DOCUMENT_XLSX));
++        mpFS->startElementNS(XML_mc, XML_Choice,
++            FSNS(XML_xmlns, XML_a14), mpFB->getNamespaceURL(OOX_NS(a14)),
++            XML_Requires, "a14");
++        {
++            comphelper::FlagRestorationGuard aGuard(mbWriteMathXml, true);
++            comphelper::ValueRestorationGuard aFillGuard(maMathFill, lcl_GetMathFill(xShape));
++            (this->*(aConverterIterator->second))(xShape);
++        }
++        mpFS->endElementNS(XML_mc, XML_Choice);
++        mpFS->startElementNS(XML_mc, XML_Fallback);
++        (this->*(aConverterIterator->second))(xShape);
++        mpFS->endElementNS(XML_mc, XML_Fallback);
++        mpFS->endElementNS(XML_mc, XML_AlternateContent);
++        return *this;
++    }
++
+     (this->*(aConverterIterator->second))(xShape);
+ 
+     return *this;
+diff --git a/engine/oox/source/mathml/imexport.cxx b/engine/oox/source/mathml/imexport.cxx
+index e95f7c0..6c6da9f 100644
+--- a/engine/oox/source/mathml/imexport.cxx
++++ b/engine/oox/source/mathml/imexport.cxx
+@@ -11,10 +11,22 @@
+ 
+ #include <oox/mathml/importutils.hxx>
+ #include <oox/core/contexthandler.hxx>
++#include <oox/helper/attributelist.hxx>
+ #include <oox/token/namespaces.hxx>
++#include <oox/token/tokenmap.hxx>
++#include <oox/token/tokens.hxx>
+ 
++#include <com/sun/star/xml/FastAttribute.hpp>
++#include <com/sun/star/xml/sax/XFastAttributeList.hpp>
+ #include <drawingml/textparagraph.hxx>
++#include <rtl/character.hxx>
++#include <rtl/ustrbuf.hxx>
+ 
++#include <map>
++#include <memory>
++#include <string_view>
++#include <utility>
++#include <vector>
+ 
+ using namespace ::com::sun::star;
+ using namespace ::cpo;
+@@ -30,11 +42,207 @@ namespace formulaimport {
+ 
+ namespace {
+ 
++/// 글머리: XML에서 뜻이 있는 글자를 바꿔 붙인다
++void appendMathCharacters(OUStringBuffer& rXml, std::u16string_view aText)
++{
++    for (const char16_t c : aText)
++    {
++        switch (c)
++        {
++            case '&': rXml.append("&amp;"); break;
++            case '<': rXml.append("&lt;"); break;
++            case '>': rXml.append("&gt;"); break;
++            case '"': rXml.append("&quot;"); break;
++            case '\n': rXml.append("&#10;"); break;
++            case '\r': rXml.append("&#13;"); break;
++            case '\t': rXml.append("&#9;"); break;
++            default: rXml.append(c);
++        }
++    }
++}
++
++// 글머리: 원본 수식을 XML 글로 되돌린다. 다시 쓸 수 없는 요소면 false이고 그 요소는 통째로 뺀다
++bool appendMathStartTag(OUStringBuffer& rXml, sal_Int32 nElement,
++                        uno::Reference<xml::sax::XFastAttributeList> const& xAttribs, bool bRoot)
++{
++    const bool bMath = getNamespace(nElement) == OOX_NS(officeMath);
++    if (!bMath && getNamespace(nElement) != OOX_NS(dml))
++        return false;
++    cpo::uno::Sequence<xml::FastAttribute> aAttribs;
++    if (xAttribs.is())
++        aAttribs = xAttribs->getFastAttributes();
++    // 관계 번호는 저장할 파일에서 다른 것을 가리키게 되므로 링크와 그림 채우기는 뺀다
++    for (const xml::FastAttribute& rAttrib : aAttribs)
++        if (getNamespace(rAttrib.Token) == OOX_NS(officeRel))
++            return false;
++    if (nElement == A_TOKEN(blipFill) || nElement == A_TOKEN(extLst))
++        return false;
++
++    rXml.append((bMath ? u"<m:"_ustr : u"<a:"_ustr) + TokenMap::getUnicodeTokenName(getBaseToken(nElement)));
++    if (bRoot)
++        rXml.append(" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\""
++                    " xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"");
++    for (const xml::FastAttribute& rAttrib : aAttribs)
++    {
++        const sal_Int32 nNamespace = getNamespace(rAttrib.Token);
++        if (nNamespace && nNamespace != OOX_NS(officeMath) && nNamespace != OOX_NS(xml))
++            continue;
++        rXml.append((!nNamespace ? u" "_ustr : nNamespace == OOX_NS(xml) ? u" xml:"_ustr : u" m:"_ustr)
++                    + TokenMap::getUnicodeTokenName(getBaseToken(rAttrib.Token)) + "=\"");
++        appendMathCharacters(rXml, rAttrib.Value);
++        rXml.append('"');
++    }
++    rXml.append('>');
++    return true;
++}
++
++void appendMathEndTag(OUStringBuffer& rXml, sal_Int32 nElement)
++{
++    rXml.append((getNamespace(nElement) == OOX_NS(officeMath) ? u"</m:"_ustr : u"</a:"_ustr)
++                + TokenMap::getUnicodeTokenName(getBaseToken(nElement)) + ">");
++}
++
++/// 글머리: 분수나 첨자의 한 부분을 기호가 들어 있을 때만 괄호로 묶는다
++OUString lcl_groupMathText(const OUString& rText)
++{
++    for (sal_Int32 i = 0; i < rText.getLength(); ++i)
++    {
++        const sal_Unicode c = rText[i];
++        if ((c < 0x80 && !rtl::isAsciiAlphanumeric(c)) || (c >= 0xA0 && c < 0xC0) || c == 0xD7
++            || c == 0xF7 || (c >= 0x2000 && c < 0x2C00))
++            return "(" + rText + ")";
++    }
++    return rText;
++}
++
++/// 글머리: 지금 여는 요소를 한 줄로 푼 글을 돌려주고 닫는 요소 뒤로 옮긴다
++OUString lcl_readLinearMath(XmlStream& rStream, sal_Int32 nDepth)
++{
++    const XmlStream::Tag aTag = rStream.currentTag();
++    const sal_Int32 nElement = aTag.token & ~TAG_OPENING;
++    rStream.moveToNextTag();
++
++    std::vector<std::pair<sal_Int32, OUString>> aChildren;
++    std::map<sal_Int32, OUString> aProperties;
++    // 성질 요소는 글자로 보이지 않는다. 지나치게 깊은 것도 재귀하지 않고 건너뛴다
++    const bool bFlat = nDepth > 256 || getNamespace(nElement) != OOX_NS(officeMath);
++    while (!rStream.atEnd() && !(rStream.currentToken() & TAG_CLOSING))
++    {
++        const sal_Int32 nChild = rStream.currentToken() & ~TAG_OPENING;
++        if (!bFlat && getNamespace(nChild) == OOX_NS(officeMath)
++            && !TokenMap::getUnicodeTokenName(getBaseToken(nChild)).endsWith("Pr"))
++        {
++            OUString aText = lcl_readLinearMath(rStream, nDepth + 1);
++            aChildren.emplace_back(nChild, aText);
++            continue;
++        }
++        sal_Int32 nOpen = 0;
++        do
++        {
++            const XmlStream::Tag aProperty = rStream.currentTag();
++            nOpen += (aProperty.token & TAG_OPENING) ? 1 : -1;
++            if (aProperty.token & TAG_OPENING)
++                aProperties[aProperty.token & ~TAG_OPENING] = aProperty.attribute(M_TOKEN(val));
++            rStream.moveToNextTag();
++        } while (nOpen > 0 && !rStream.atEnd());
++    }
++    rStream.moveToNextTag();
++
++    const auto getPart = [&aChildren](sal_Int32 nToken) {
++        for (const auto& [nChild, rText] : aChildren)
++            if (nChild == nToken)
++                return rText;
++        return OUString();
++    };
++    const auto getProperty = [&aProperties](sal_Int32 nToken, const OUString& rDefault) {
++        const auto it = aProperties.find(nToken);
++        return it == aProperties.end() ? rDefault : it->second;
++    };
++    const auto join = [&aChildren](const OUString& rSeparator) {
++        OUStringBuffer aText;
++        for (size_t i = 0; i < aChildren.size(); ++i)
++            aText.append((i ? rSeparator : OUString()) + aChildren[i].second);
++        return aText.makeStringAndClear();
++    };
++    const auto getScript = [&getPart](sal_Int32 nToken, const OUString& rSign) {
++        const OUString aText = getPart(nToken);
++        return aText.isEmpty() ? aText : OUString(rSign + lcl_groupMathText(aText));
++    };
++
++    switch (nElement)
++    {
++        case M_TOKEN(t):
++        {
++            // 줄바꿈이 문단을 나누면 저장할 때 원본과 맞춰 볼 수 없다
++            OUStringBuffer aText(aTag.text);
++            for (sal_Int32 i = 0; i < aText.getLength(); ++i)
++                if (aText[i] < ' ')
++                    aText[i] = ' ';
++            return aText.makeStringAndClear();
++        }
++        case M_TOKEN(f):
++            if (getProperty(M_TOKEN(type), OUString()) == "noBar")
++                return "(" + getPart(M_TOKEN(num)) + u"¦" + getPart(M_TOKEN(den)) + ")";
++            return lcl_groupMathText(getPart(M_TOKEN(num))) + "/" + lcl_groupMathText(getPart(M_TOKEN(den)));
++        case M_TOKEN(sSup):
++        case M_TOKEN(sSub):
++        case M_TOKEN(sSubSup):
++            return getPart(M_TOKEN(e)) + getScript(M_TOKEN(sub), u"_"_ustr) + getScript(M_TOKEN(sup), u"^"_ustr);
++        case M_TOKEN(sPre):
++            return getScript(M_TOKEN(sub), u"_"_ustr) + getScript(M_TOKEN(sup), u"^"_ustr) + getPart(M_TOKEN(e));
++        case M_TOKEN(limLow):
++            return getPart(M_TOKEN(e)) + getScript(M_TOKEN(lim), u"_"_ustr);
++        case M_TOKEN(limUpp):
++            return getPart(M_TOKEN(e)) + getScript(M_TOKEN(lim), u"^"_ustr);
++        case M_TOKEN(func):
++            return getPart(M_TOKEN(fName)) + " " + getPart(M_TOKEN(e));
++        case M_TOKEN(rad):
++        {
++            const OUString aDegree = getPart(M_TOKEN(deg));
++            if (!aDegree.isEmpty())
++                return u"√("_ustr + aDegree + "&" + getPart(M_TOKEN(e)) + ")";
++            return u"√"_ustr + lcl_groupMathText(getPart(M_TOKEN(e)));
++        }
++        case M_TOKEN(nary):
++            return getProperty(M_TOKEN(chr), u"∫"_ustr) + getScript(M_TOKEN(sub), u"_"_ustr)
++                   + getScript(M_TOKEN(sup), u"^"_ustr) + " " + getPart(M_TOKEN(e));
++        case M_TOKEN(d):
++            return getProperty(M_TOKEN(begChr), u"("_ustr) + join(getProperty(M_TOKEN(sepChr), u"|"_ustr))
++                   + getProperty(M_TOKEN(endChr), u")"_ustr);
++        case M_TOKEN(acc):
++            return getPart(M_TOKEN(e)) + getProperty(M_TOKEN(chr), u"\u0302"_ustr);
++        case M_TOKEN(m):
++            return "[" + join(u"; "_ustr) + "]";
++        case M_TOKEN(mr):
++            return join(u", "_ustr);
++        case M_TOKEN(eqArr):
++            return join(u"; "_ustr);
++        default:
++            return join(OUString());
++    }
++}
++
++OUString getLinearMathText(XmlStream& rStream)
++{
++    OUString aText;
++    while (!rStream.atEnd())
++        aText += lcl_readLinearMath(rStream, 0);
++    return aText;
++}
++
+ class LazyMathBufferingContext : public core::ContextHandler
+ {
+ private:
+     XmlStreamBuilder & m_rBuilder;
+     std::vector<sal_Int32> m_OpenElements;
++    // 글머리: 글과 섞인 수식은 원본 XML과 한 줄로 푼 글을 글 조각에 남긴다
++    drawingml::TextRunPtr m_pRun;
++    XmlStreamBuilder m_aFormula;
++    OUStringBuffer m_aXml;
++    size_t m_nSkipDepth = 0; ///< 이 깊이부터는 원본에 옮기지 않는다
++    int m_nFirstRunProperties = 0; ///< 0 아직, 1 읽는 중, 2 다 읽음
++
++    void readRunProperties(sal_Int32 nElement, uno::Reference<xml::sax::XFastAttributeList> const& xAttribs);
+ 
+ public:
+     LazyMathBufferingContext(core::ContextHandler const& rParent,
+@@ -55,7 +263,39 @@ LazyMathBufferingContext::LazyMathBufferingContext(
+         core::ContextHandler const& rParent, drawingml::TextParagraph & rPara)
+     : core::ContextHandler(rParent)
+     , m_rBuilder(rPara.GetMathXml())
++    , m_pRun(std::make_shared<drawingml::TextRun>())
++{
++    rPara.addRun(m_pRun);
++}
++
++// 글머리: 한 줄로 푼 글이 원본 수식의 크기와 색으로 보이게 한다
++void LazyMathBufferingContext::readRunProperties(sal_Int32 const nElement,
++        uno::Reference<xml::sax::XFastAttributeList> const& xAttribs)
+ {
++    drawingml::TextCharacterProperties& rProps = m_pRun->getTextCharacterProperties();
++    const AttributeList aAttribs(xAttribs);
++    const sal_Int32 nParent = m_OpenElements.back();
++    const sal_Int32 nGrandParent
++        = m_OpenElements.size() < 2 ? XML_TOKEN_INVALID : m_OpenElements[m_OpenElements.size() - 2];
++    if (nElement == A_TOKEN(rPr))
++    {
++        const sal_Int32 nSize = aAttribs.getInteger(XML_sz, 0);
++        if (nSize >= 100 && nSize <= 400000)
++            rProps.moHeight = nSize;
++    }
++    else if (nParent == A_TOKEN(solidFill) && nGrandParent == A_TOKEN(rPr))
++    {
++        if (nElement == A_TOKEN(srgbClr))
++            rProps.maFillProperties.maFillColor.setSrgbClr(aAttribs.getIntegerHex(XML_val, 0));
++        else if (nElement == A_TOKEN(schemeClr))
++            rProps.maFillProperties.maFillColor.setSchemeClr(aAttribs.getToken(XML_val, XML_tx1));
++        else
++            return;
++        rProps.maFillProperties.moFillType = XML_solidFill;
++    }
++    else if (nGrandParent == A_TOKEN(solidFill)
++             && (nParent == A_TOKEN(srgbClr) || nParent == A_TOKEN(schemeClr)))
++        rProps.maFillProperties.maFillColor.addTransformation(nElement, aAttribs.getInteger(XML_val, -1));
+ }
+ 
+ void LazyMathBufferingContext::startFastElement(
+@@ -67,7 +307,15 @@ void LazyMathBufferingContext::startFastElement(
+         if (1 != m_OpenElements.size() || OOX_TOKEN(officeMath, oMathPara) != nElement)
+         {
+             m_rBuilder.appendOpeningTag(nElement, xAttrs);
++            m_aFormula.appendOpeningTag(nElement, xAttrs);
+         }
++        if (!m_nFirstRunProperties && nElement == A_TOKEN(rPr))
++            m_nFirstRunProperties = 1;
++        if (m_nFirstRunProperties == 1)
++            readRunProperties(nElement, xAttrs);
++        if (!m_nSkipDepth
++            && !appendMathStartTag(m_aXml, nElement, xAttrs, m_OpenElements.size() == 1))
++            m_nSkipDepth = m_OpenElements.size();
+     }
+     m_OpenElements.push_back(nElement);
+ }
+@@ -80,7 +328,19 @@ void LazyMathBufferingContext::endFastElement(sal_Int32 const nElement)
+         if (1 != m_OpenElements.size() || OOX_TOKEN(officeMath, oMathPara) != nElement)
+         {
+             m_rBuilder.appendClosingTag(nElement);
++            m_aFormula.appendClosingTag(nElement);
+         }
++        if (m_nFirstRunProperties == 1 && nElement == A_TOKEN(rPr))
++            m_nFirstRunProperties = 2;
++        if (!m_nSkipDepth)
++            appendMathEndTag(m_aXml, nElement);
++        else if (m_nSkipDepth == m_OpenElements.size())
++            m_nSkipDepth = 0;
++    }
++    else if (const OUString aText = getLinearMathText(m_aFormula); !aText.isEmpty())
++    {
++        m_pRun->getText() = aText;
++        m_pRun->setMathXml(m_aXml.makeStringAndClear());
+     }
+ }
+ 
+@@ -127,7 +387,11 @@ void LazyMathBufferingContext::characters(OUString const& rChars)
+     {
+         if (m_OpenElements.back() == OOX_TOKEN(officeMath, t))
+         {
+-            m_rBuilder.appendCharacters(lcl_plainMathLetters(rChars));
++            const OUString aChars = lcl_plainMathLetters(rChars);
++            m_rBuilder.appendCharacters(aChars);
++            m_aFormula.appendCharacters(aChars);
++            if (!m_nSkipDepth)
++                appendMathCharacters(m_aXml, rChars);
+         }
+     }
+ }
+diff --git a/engine/oox/source/ppt/pptshapegroupcontext.cxx b/engine/oox/source/ppt/pptshapegroupcontext.cxx
+index c19f895..cb3c9f5 100644
+--- a/engine/oox/source/ppt/pptshapegroupcontext.cxx
++++ b/engine/oox/source/ppt/pptshapegroupcontext.cxx
+@@ -60,7 +60,8 @@ ContextHandlerRef PPTShapeGroupContext::onCreateContext( sal_Int32 aElementToken
+     if( getNamespace( aElementToken ) == NMSP_dsp )
+         aElementToken = NMSP_ppt | getBaseToken( aElementToken );
+ 
+-    if( rejectMathChoice( aElementToken == PPT_TOKEN( sp ) ) )
++    if( rejectMathChoice( aElementToken == PPT_TOKEN( sp )
++                          || ( aElementToken == PPT_TOKEN( graphicFrame ) && !mpMathChoiceShape ) ) )
+         return nullptr;
+ 
+     switch( aElementToken )
+@@ -130,10 +131,10 @@ ContextHandlerRef PPTShapeGroupContext::onCreateContext( sal_Int32 aElementToken
+             // DiagramHelper model changes
+             pShape->setDiagramDataModelID(aModelID);
+ 
+-            // 글머리: 수식 하나뿐인지 알기 전에는 묶음에 넣지 않는다
+-            if( isInUncheckedMathChoice() )
++            // 글머리: 수식이 있는지 알기 전에는 묶음에 넣지 않는다
++            if( oox::drawingml::ShapePtr* ppMathShape = getMathShapeSlot() )
+             {
+-                mpMathChoiceShape = pShape;
++                *ppMathShape = pShape;
+                 return new PPTShapeContext( *this, mpSlidePersistPtr, nullptr, pShape );
+             }
+ 
+@@ -143,6 +144,12 @@ ContextHandlerRef PPTShapeGroupContext::onCreateContext( sal_Int32 aElementToken
+         return new PPTGraphicShapeContext( *this, mpSlidePersistPtr, mpGroupShapePtr,  std::make_shared<PPTShape>( meShapeLocation, u"com.sun.star.drawing.GraphicObjectShape"_ustr ) );
+     case PPT_TOKEN( graphicFrame ): // CT_GraphicalObjectFrame
+         {
++            // 글머리: 수식이 든 표일 수 있다
++            if( isInUncheckedMathChoice() )
++            {
++                mpMathChoiceShape = std::make_shared<PPTShape>( meShapeLocation, u"com.sun.star.drawing.OLE2Shape"_ustr );
++                return new oox::drawingml::GraphicalObjectFrameContext( *this, nullptr, mpMathChoiceShape, true );
++            }
+             pGraphicShape = std::make_shared<PPTShape>( meShapeLocation, u"com.sun.star.drawing.OLE2Shape"_ustr );
+             return new oox::drawingml::GraphicalObjectFrameContext( *this, mpGroupShapePtr, pGraphicShape, true );
+         }
+diff --git a/engine/sc/qa/unit/data/xlsx/math-in-text.xlsx b/engine/sc/qa/unit/data/xlsx/math-in-text.xlsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..15bb880bdfda538f2009fec0988987c13acb0aaf
+GIT binary patch
+literal 6224
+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
+Cn51z4
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sc/qa/unit/data/xlsx/math-picture.xlsx b/engine/sc/qa/unit/data/xlsx/math-picture.xlsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..b3ffb232ab2f02c9aaa4a6a5b9ddaf5dfd4a1771
+GIT binary patch
+literal 7045
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sc/qa/unit/subsequent_export_test5.cxx b/engine/sc/qa/unit/subsequent_export_test5.cxx
+index 45de58a..a9bd313 100644
+--- a/engine/sc/qa/unit/subsequent_export_test5.cxx
++++ b/engine/sc/qa/unit/subsequent_export_test5.cxx
+@@ -41,6 +41,7 @@
+ #include <com/sun/star/chart2/XChartDocument.hpp>
+ #include <com/sun/star/chart2/XChartTypeContainer.hpp>
+ #include <com/sun/star/chart2/XCoordinateSystemContainer.hpp>
++#include <com/sun/star/drawing/FillStyle.hpp>
+ #include <com/sun/star/drawing/LineJoint.hpp>
+ #include <com/sun/star/drawing/XDrawPage.hpp>
+ #include <com/sun/star/drawing/XDrawPages.hpp>
+@@ -1952,6 +1953,52 @@ CPPUNIT_TEST_FIXTURE(ScExportTest5, testSkipCustomPartWithOwnRelationships)
+                 "/ContentType:Types/ContentType:Override[contains(@PartName,'webextensions')]", 0);
+ }
+ 
++CPPUNIT_TEST_FIXTURE(ScExportTest5, testMathInText)
++{
++    // 글머리: 글과 섞인 수식은 저장하고 다시 열어 저장해도 글의 제자리에 남는다
++    createScDoc("xlsx/math-in-text.xlsx");
++    for (int nRound = 0; nRound < 2; ++nRound)
++    {
++        saveAndReload(TestFilter::XLSX);
++        xmlDocUniquePtr pDoc = parseExport(u"xl/drawings/drawing1.xml"_ustr);
++        CPPUNIT_ASSERT(pDoc);
++        // 수식이 없는 둘째 도형은 싸지 않는다
++        assertXPath(pDoc, "//mc:AlternateContent", 1);
++        const OString aMath = "//mc:Choice/xdr:sp/xdr:txBody/a:p/a14:m"_ostr;
++        assertXPathContent(pDoc, aMath + "/m:oMathPara/m:oMath/m:r/m:t", u"q=w+7");
++        assertXPathContent(pDoc, aMath + "/preceding-sibling::a:r/a:t", u"A ");
++        assertXPathContent(pDoc, aMath + "/following-sibling::a:r/a:t", u" B");
++        assertXPath(pDoc, "//mc:Fallback//a14:m", 0);
++    }
++}
++
++CPPUNIT_TEST_FIXTURE(ScExportTest5, testMathPicture)
++{
++    // 글머리: 수식 개체로 못 담는 수식 도형은 Fallback의 그림으로 보이고, 저장하면 원래 채우기와 수식이 남는다
++    createScDoc("xlsx/math-picture.xlsx");
++    for (int nRound = 0; nRound < 2; ++nRound)
++    {
++        uno::Reference<drawing::XDrawPagesSupplier> xDoc(mxComponent, uno::UNO_QUERY_THROW);
++        uno::Reference<drawing::XDrawPage> xPage(xDoc->getDrawPages()->getByIndex(0),
++                                                 uno::UNO_QUERY_THROW);
++        CPPUNIT_ASSERT_EQUAL(sal_Int32(1), xPage->getCount());
++        uno::Reference<beans::XPropertySet> xShape(xPage->getByIndex(0), uno::UNO_QUERY_THROW);
++        CPPUNIT_ASSERT_EQUAL(drawing::FillStyle_BITMAP,
++                             xShape->getPropertyValue(u"FillStyle"_ustr).get<drawing::FillStyle>());
++
++        saveAndReload(TestFilter::XLSX);
++        xmlDocUniquePtr pDoc = parseExport(u"xl/drawings/drawing1.xml"_ustr);
++        CPPUNIT_ASSERT(pDoc);
++        const OString aChoice = "//mc:Choice/xdr:sp"_ostr;
++        assertXPath(pDoc, aChoice + "/xdr:spPr/a:solidFill/a:srgbClr", "val", u"FFFF00");
++        assertXPath(pDoc, aChoice + "/xdr:spPr/a:blipFill", 0);
++        assertXPath(pDoc, aChoice + "/xdr:txBody/a:p/a14:m//m:f", 1);
++        assertXPath(pDoc, aChoice + "/xdr:txBody/a:p/a:r", 0);
++        assertXPath(pDoc, "//mc:Fallback/xdr:sp/xdr:spPr/a:blipFill", 1);
++        assertXPath(pDoc, "//mc:Fallback//a14:m", 0);
++    }
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/filter/inc/drawingfragment.hxx b/engine/sc/source/filter/inc/drawingfragment.hxx
+index 44d80f2..9ddf4c0 100644
+--- a/engine/sc/source/filter/inc/drawingfragment.hxx
++++ b/engine/sc/source/filter/inc/drawingfragment.hxx
+@@ -118,6 +118,7 @@ private:
+     cpo::uno::Reference< css::drawing::XShapes >
+                         mxDrawPage;             /// Drawing page of this sheet.
+     ::oox::drawingml::ShapePtr mxShape;         /// Current top-level shape.
++    ::oox::drawingml::ShapePtr mxMathShape;     /// 글머리: Fallback에서 그림을 찾는 동안 담아 둔 수식 도형
+     ShapeAnchorRef      mxAnchor;               /// Current anchor of top-level shape.
+     OUString            maSlicerName;           /// 글머리: 지금 앵커에 든 슬라이서의 이름
+     bool                mbSlicerChoice = false; /// 글머리: 슬라이서의 Choice를 읽는 중
+diff --git a/engine/sc/source/filter/oox/drawingfragment.cxx b/engine/sc/source/filter/oox/drawingfragment.cxx
+index 21f09a9..51b63aa 100644
+--- a/engine/sc/source/filter/oox/drawingfragment.cxx
++++ b/engine/sc/source/filter/oox/drawingfragment.cxx
+@@ -201,9 +201,9 @@ ContextHandlerRef GroupShapeContext::onCreateContext(
+ {
+     if( rejectMathChoice( nElement == XDR_TOKEN( sp ) ) )
+         return nullptr;
+-    // 글머리: 수식 하나뿐인지 알기 전에는 묶음에 넣지 않는다
+-    if( isInUncheckedMathChoice() )
+-        return createShapeContext( *this, *this, nElement, rAttribs, ShapePtr(), &mpMathChoiceShape );
++    // 글머리: 수식이 있는지 알기 전에는 묶음에 넣지 않는다
++    if( ShapePtr* pxMathShape = getMathShapeSlot() )
++        return createShapeContext( *this, *this, nElement, rAttribs, ShapePtr(), pxMathShape );
+ 
+     ContextHandlerRef xContext = createShapeContext( *this, *this, nElement, rAttribs, mpGroupShapePtr );
+     return xContext ? xContext : ShapeGroupContext::onCreateContext( nElement, rAttribs );
+@@ -326,18 +326,31 @@ void DrawingFragment::onCharacters( const OUString& rChars )
+ 
+ void DrawingFragment::onEndElement()
+ {
+-    // 글머리: 수식 하나뿐인 a14 Choice만 받아들이고, 아니면 버리고 Fallback을 읽는다
++    // 글머리: 수식이 든 a14 Choice만 받아들이고, 아니면 버리고 Fallback을 읽는다
+     if( isInUncheckedMathChoice() )
+     {
+         if( getMCEState() != MCE_STATE::CheckingMathChoice || !mxShape
+-            || !mxShape->isMathOnly( getFilter() ) )
++            || !mxShape->hasMath() )
+         {
+             setMCEState( MCE_STATE::Started );
+             mxShape.reset();
+             return;
+         }
++        if( mxShape->needsMathPicture( getFilter() ) )
++        {
++            // 글머리: 그림을 찾아 Fallback까지 읽는다
++            setMCEState( MCE_STATE::Started );
++            mxMathShape = std::move( mxShape );
++            return;
++        }
+         setMCEState( MCE_STATE::FoundChoice );
+     }
++    else if( mxMathShape )
++    {
++        if( mxShape )
++            mxMathShape->takeMathPicture( *mxShape );
++        mxShape = std::move( mxMathShape );
++    }
+ 
+     switch( getCurrentElement() )
+     {
+diff --git a/engine/sd/qa/unit/export-tests-ooxml2.cxx b/engine/sd/qa/unit/export-tests-ooxml2.cxx
+index 2c58896..899dd56 100644
+--- a/engine/sd/qa/unit/export-tests-ooxml2.cxx
++++ b/engine/sd/qa/unit/export-tests-ooxml2.cxx
+@@ -373,11 +373,9 @@ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest2, testMathObject)
+     CPPUNIT_ASSERT_EQUAL(SdrObjKind::OLE2, pReloaded->GetObjIdentifier());
+ }
+ 
+-CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest2, testMathObjectColorOmittedInSlide)
++CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest2, testMathObjectColorInSlide)
+ {
+-    // A colored formula still exports as a slide that binds every prefix it uses. The
+-    // run properties that carry a color live in the w namespace, which a slide does not
+-    // declare, so the color is left out and the run holds nothing but its text.
++    // 글머리: 슬라이드에는 w 이름 공간이 없으므로 색을 a:rPr에 쓴다
+     createSdImpressDoc("odp/math-color.fodp");
+     save(TestFilter::PPTX);
+ 
+@@ -388,8 +386,18 @@ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest2, testMathObjectColorOmittedInSlide)
+                        u"1");
+     assertXPath(pXmlDocContent,
+                 "/p:sld/p:cSld/p:spTree/mc:AlternateContent/mc:Choice/p:sp/p:txBody/a:p/"
+-                "a14:m/m:oMath/m:r[1]/*",
+-                1);
++                "a14:m/m:oMath/m:r[1]/a:rPr/a:solidFill/a:srgbClr",
++                "val", u"FF0000");
++
++    // 다시 열어 저장해도 수식 개체와 색이 남는다
++    saveAndReload(TestFilter::PPTX);
++    CPPUNIT_ASSERT_EQUAL(SdrObjKind::OLE2, GetPage(1)->GetObj(0)->GetObjIdentifier());
++    save(TestFilter::PPTX);
++    pXmlDocContent = parseExport(u"ppt/slides/slide1.xml"_ustr);
++    assertXPath(pXmlDocContent,
++                "/p:sld/p:cSld/p:spTree/mc:AlternateContent/mc:Choice/p:sp/p:txBody/a:p/"
++                "a14:m/m:oMath/m:r[1]/a:rPr/a:solidFill/a:srgbClr",
++                "val", u"FF0000");
+ }
+ 
+ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest2, testMathExportNonBMP)
+diff --git a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+index ce3de26..b947486 100644
+--- a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
++++ b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+@@ -3839,7 +3839,8 @@ bool PowerPointShapeExport::WritePlaceholder(const Reference< XShape >& xShape,
+ 
+ ShapeExport& PowerPointShapeExport::WritePlaceholderShape(const Reference< XShape >& xShape, PlaceholderType ePlaceholder)
+ {
+-    if (mbSlideMasterPart)
++    // 글머리: 수식이 든 자리는 Choice와 Fallback에 두 번 쓰지만 한 번만 센다
++    if (mbSlideMasterPart && !mbWriteMathXml)
+         ++maSlideMasterPlaceholders[OString(getPlaceholderTypeName(ePlaceholder))];
+ 
+     Reference<XPropertySet> xProps(xShape, UNO_QUERY);
+diff --git a/engine/starmath/source/ooxmlexport.cxx b/engine/starmath/source/ooxmlexport.cxx
+index e6d9341..82054d3 100644
+--- a/engine/starmath/source/ooxmlexport.cxx
++++ b/engine/starmath/source/ooxmlexport.cxx
+@@ -98,6 +98,24 @@ bool SmOoxmlExport::HasOwnColor( const SmNode* pNode )
+     return pNode->GetFont().GetColor() != COL_AUTO;
+ }
+ 
++bool SmOoxmlExport::HasCtrlPr( const SmNode* pNode ) const
++{
++    return WritesRunProperties() || HasOwnColor( pNode );
++}
++
++void SmOoxmlExport::WriteDrawingColor( const SmNode* pNode )
++{
++    if( WritesRunProperties() || !HasOwnColor( pNode ))
++        return;
++    m_pSerializer->startElementNS( XML_a, XML_rPr );
++    m_pSerializer->startElementNS( XML_a, XML_solidFill );
++    m_pSerializer->singleElementNS( XML_a, XML_srgbClr,
++        XML_val, msfilter::util::ConvertColorOU( pNode->GetFont().GetColor()));
++    m_pSerializer->endElementNS( XML_a, XML_solidFill );
++    m_pSerializer->singleElementNS( XML_a, XML_latin, XML_typeface, "Cambria Math" );
++    m_pSerializer->endElementNS( XML_a, XML_rPr );
++}
++
+ // The size belongs on every run and on every control property of the formula, which is
+ // where the markup carries it.
+ void SmOoxmlExport::WriteFontSize()
+@@ -111,9 +129,15 @@ void SmOoxmlExport::WriteFontSize()
+ // format of that part travels in the m:ctrlPr of the construct's property element.
+ void SmOoxmlExport::WriteCtrlPr( const SmNode* pNode )
+ {
+-    if( !WritesRunProperties())
++    if( !HasCtrlPr( pNode ))
+         return;
+     m_pSerializer->startElementNS( XML_m, XML_ctrlPr );
++    if( !WritesRunProperties())
++    {
++        WriteDrawingColor( pNode );
++        m_pSerializer->endElementNS( XML_m, XML_ctrlPr );
++        return;
++    }
+     m_pSerializer->startElementNS( XML_w, XML_rPr );
+     if( pNode->Attributes() & FontAttribute::Bold )
+         m_pSerializer->singleElementNS( XML_w, XML_b );
+@@ -130,7 +154,7 @@ void SmOoxmlExport::WriteCtrlPr( const SmNode* pNode )
+ // A property element that a construct carries only to hold its control properties.
+ void SmOoxmlExport::WritePropertiesElement( sal_Int32 nElement, const SmNode* pNode )
+ {
+-    if( !WritesRunProperties())
++    if( !HasCtrlPr( pNode ))
+         return;
+     m_pSerializer->startElementNS( XML_m, nElement );
+     WriteCtrlPr( pNode );
+@@ -220,6 +244,7 @@ void SmOoxmlExport::HandleText( const SmNode* pNode, int /*nLevel*/)
+         WriteFontSize();
+         m_pSerializer->endElementNS( XML_w, XML_rPr );
+     }
++    WriteDrawingColor( pNode );
+     m_pSerializer->startElementNS(XML_m, XML_t, FSNS(XML_xml, XML_space), "preserve");
+     SAL_INFO( "starmath.ooxml", "Text:" << pTemp->GetText());
+     OUStringBuffer buf(pTemp->GetText());
+@@ -281,7 +306,7 @@ void SmOoxmlExport::HandleText( const SmNode* pNode, int /*nLevel*/)
+ void SmOoxmlExport::HandleFractions( const SmNode* pNode, int nLevel, const char* type )
+ {
+     m_pSerializer->startElementNS(XML_m, XML_f);
+-    if( type != nullptr || WritesRunProperties())
++    if( type != nullptr || HasCtrlPr( pNode ))
+     {
+         m_pSerializer->startElementNS(XML_m, XML_fPr);
+         if( type != nullptr )
+@@ -370,7 +395,7 @@ void SmOoxmlExport::HandleRoot( const SmRootNode* pNode, int nLevel )
+ {
+     const SmNode* pArgument = pNode->Argument();
+     m_pSerializer->startElementNS(XML_m, XML_rad);
+-    if( pArgument == nullptr || WritesRunProperties())
++    if( pArgument == nullptr || HasCtrlPr( pNode ))
+     {
+         m_pSerializer->startElementNS(XML_m, XML_radPr);
+         if( pArgument == nullptr )
+diff --git a/engine/starmath/source/ooxmlexport.hxx b/engine/starmath/source/ooxmlexport.hxx
+index b5a96cc..2ce2731 100644
+--- a/engine/starmath/source/ooxmlexport.hxx
++++ b/engine/starmath/source/ooxmlexport.hxx
+@@ -39,6 +39,10 @@ private:
+     void HandleBlank() override;
+     /// True when the run properties are written out, which needs a DOCX.
+     bool WritesRunProperties() const;
++    /// 글머리: 슬라이드와 시트에서는 제 색이 있는 노드만 a:rPr에 색을 쓴다.
++    void WriteDrawingColor(const SmNode* pNode);
++    /// 글머리: WriteCtrlPr가 쓸 것이 있는지.
++    bool HasCtrlPr(const SmNode* pNode) const;
+     /// True when the node has a color of its own rather than the default one.
+     static bool HasOwnColor(const SmNode* pNode);
+     /// Writes the w:sz and w:szCs carrying the size the formula is drawn at.
+diff --git a/engine/starmath/source/ooxmlimport.cxx b/engine/starmath/source/ooxmlimport.cxx
+index 414ca33..e58bf2e 100644
+--- a/engine/starmath/source/ooxmlimport.cxx
++++ b/engine/starmath/source/ooxmlimport.cxx
+@@ -807,6 +807,24 @@ OUString SmOoxmlImport::handleNary()
+ // An m:ctrlPr is the last child of a construct's property element. It carries the
+ // formatting of the parts the construct draws itself, such as a fraction bar or a
+ // pair of brackets, and this reads the color out of it.
++// 글머리: 슬라이드와 시트의 수식은 색을 a:rPr의 a:solidFill에 적는다. 지금 요소는 여는 a:rPr이다
++OUString SmOoxmlImport::readDrawingColorCommand()
++{
++    OUString sRet;
++    m_rStream.ensureOpeningTag( A_TOKEN( rPr ));
++    if( m_rStream.checkOpeningTag( A_TOKEN( solidFill )))
++    {
++        if( XmlStream::Tag aColorTag = m_rStream.checkOpeningTag( A_TOKEN( srgbClr )))
++        {
++            sRet = lcl_ColorCommandFromOoxmlValue( aColorTag.attribute( ::oox::XML_val ));
++            m_rStream.ensureClosingTag( A_TOKEN( srgbClr ));
++        }
++        m_rStream.ensureClosingTag( A_TOKEN( solidFill ));
++    }
++    m_rStream.ensureClosingTag( A_TOKEN( rPr ));
++    return sRet;
++}
++
+ OUString SmOoxmlImport::readCtrlPrColorCommand()
+ {
+     OUString sRet;
+@@ -821,6 +839,8 @@ OUString SmOoxmlImport::readCtrlPrColorCommand()
+             }
+             m_rStream.ensureClosingTag( W_TOKEN( rPr ));
+         }
++        else if( m_rStream.currentToken() == OPENING( A_TOKEN( rPr )))
++            sRet = readDrawingColorCommand();
+         m_rStream.ensureClosingTag( M_TOKEN( ctrlPr ));
+     }
+     return sRet;
+@@ -923,6 +943,9 @@ OUString SmOoxmlImport::handleR()
+                 m_rStream.ensureClosingTag( W_TOKEN( rPr ));
+                 break;
+             }
++            case OPENING( A_TOKEN( rPr )):
++                sColorCommand = readDrawingColorCommand();
++                break;
+             case OPENING( M_TOKEN( t )):
+             {
+                 isTagT = true;
+diff --git a/engine/starmath/source/ooxmlimport.hxx b/engine/starmath/source/ooxmlimport.hxx
+index c552a22..fdaf592 100644
+--- a/engine/starmath/source/ooxmlimport.hxx
++++ b/engine/starmath/source/ooxmlimport.hxx
+@@ -53,6 +53,7 @@ private:
+     OUString handleSsubsup();
+     OUString handleSsup();
+     OUString readCtrlPrColorCommand();
++    OUString readDrawingColorCommand();
+     OUString readCtrlPrStyle();
+     OUString readOMathArg( int stoptoken );
+     OUString readOMathArgInElement( int token );

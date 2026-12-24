@@ -105,7 +105,7 @@ diff --git a/engine/sw/source/core/frmedt/feshview.cxx b/engine/sw/source/core/f
  #include <svx/constructhelper.hxx>
  #include <svx/strings.hrc>
  #include <svx/sdrobjectfilter.hxx>
-@@ -44,6 +45,16 @@
+@@ -44,6 +45,18 @@
  #include <editeng/protitem.hxx>
  #include <svx/svdpage.hxx>
  #include <svx/svdpagv.hxx>
@@ -114,7 +114,9 @@ diff --git a/engine/sw/source/core/frmedt/feshview.cxx b/engine/sw/source/core/f
 +#include <editeng/brushitem.hxx>
 +#include <editeng/charhiddenitem.hxx>
 +#include <editeng/colritem.hxx>
++#include <editeng/editeng.hxx>
 +#include <editeng/eeitem.hxx>
++#include <txatbase.hxx>
 +#include <editeng/outlobj.hxx>
 +#include <rtl/ustrbuf.hxx>
 +#include <svx/svdoutl.hxx>

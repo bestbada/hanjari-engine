@@ -1,0 +1,1072 @@
+diff --git a/browser/src/control/CellCheckbox.ts b/browser/src/control/CellCheckbox.ts
+index 7f86faa..c8ed0ea 100644
+--- a/browser/src/control/CellCheckbox.ts
++++ b/browser/src/control/CellCheckbox.ts
+@@ -34,7 +34,7 @@ class CellCheckbox {
+ 				);
+ 				return;
+ 			}
+-			CellCheckbox.enterZero(cells.length > 1);
++			// 빈 칸의 값 0도 엔진이 함께 넣어 실행 취소가 한 번이다.
+ 			// 값과 표시 형식만 바꾸므로 조건부 서식, 유효성 검사, 메모, 테두리는 그대로 남는다
+ 			app.map.sendUnoCommand('.uno:NumberFormat', {
+ 				NumberFormat: { type: 'string', value: CellCheckbox.format },
+@@ -42,18 +42,6 @@ class CellCheckbox {
+ 		});
+ 	}
+ 
+-	// 여러 칸에는 Alt+Enter로 한 번에 넣는다(실행 취소도 한 번)
+-	private static enterZero(fillSelection: boolean): void {
+-		app.map.sendUnoCommand('.uno:EnterString', {
+-			StringName: { type: 'string', value: '0' },
+-			DontCommit: { type: 'boolean', value: fillSelection },
+-		});
+-		if (!fillSelection) return;
+-		const altEnter = app.UNOModifier.ALT + 1280;
+-		app.map._docLayer.postKeyboardEvent('input', 0, altEnter);
+-		app.map._docLayer.postKeyboardEvent('up', 0, altEnter);
+-	}
+-
+ 	// 열 전체를 고르면 표에는 쓰는 칸만 오지만 값은 백만 칸에 들어가므로 막는다
+ 	private static isHugeSelection(): boolean {
+ 		const area = app.map._docLayer._cellSelectionArea;
+diff --git a/browser/src/control/CellWatchWindow.ts b/browser/src/control/CellWatchWindow.ts
+index 4939373..83b6857 100644
+--- a/browser/src/control/CellWatchWindow.ts
++++ b/browser/src/control/CellWatchWindow.ts
+@@ -9,12 +9,15 @@
+ 
+ /*
+  * 글머리: 모니터링 창. 셀 목록은 문서에 있고, 엔진이 셀이 바뀔 때마다
+- * .uno:CellWatches 상태로 시트·셀·값·수식을 보내면 그대로 다시 그린다.
++ * .uno:CellWatches 상태로 보낸다. 창이 열려 있을 때만 보내도록 open/close를 알린다.
+  */
+ class CellWatchWindow {
+ 	private static readonly id = 'HanjariCellWatches';
+ 	private static isOpen = false;
+-	private static selected = '';
++	private static selected = new Set<string>();
++	private static anchor = ''; // Shift로 고를 때 시작하는 줄
++	private static drawn = ''; // 지금 그려 둔 줄들
++	private static watches: any[] = [];
+ 
+ 	public static toggle(): void {
+ 		if (CellWatchWindow.isOpen) CellWatchWindow.close();
+@@ -22,18 +25,22 @@ class CellWatchWindow {
+ 	}
+ 
+ 	private static open(): void {
+-		const button = (id: string, text: string) => ({
++		const button = (id: string, text: string, enabled = true) => ({
+ 			id: id,
+ 			type: 'pushbutton',
+ 			text: text,
++			enabled: enabled,
+ 		});
+ 		CellWatchWindow.isOpen = true;
+-		CellWatchWindow.selected = '';
++		CellWatchWindow.selected.clear();
++		CellWatchWindow.anchor = '';
++		CellWatchWindow.drawn = '';
++		CellWatchWindow.watches = [];
+ 		app.map.fire('jsdialog', {
+ 			data: {
+ 				id: CellWatchWindow.id,
+ 				dialogid: CellWatchWindow.id,
+-				type: 'dialog',
++				type: 'modelessdialog', // 'dialog'면 창이 떠 있는 동안 모든 명령이 막힌다
+ 				title: '모니터링 창',
+ 				jsontype: 'dialog',
+ 				responses: [{ id: 'watchclose', response: 0 }],
+@@ -43,13 +50,13 @@ class CellWatchWindow {
+ 						type: 'container',
+ 						vertical: true,
+ 						children: [
+-							CellWatchWindow.list(),
++							CellWatchWindow.list([]),
+ 							{
+ 								id: 'watchbuttons',
+ 								type: 'buttonbox',
+ 								children: [
+ 									button('watchadd', '모니터링 설정 추가'),
+-									button('watchdelete', '모니터링 삭제'),
++									button('watchdelete', '모니터링 삭제', false),
+ 									button('watchclear', '모두 삭제'),
+ 									button('watchclose', '닫기'),
+ 								],
+@@ -62,7 +69,10 @@ class CellWatchWindow {
+ 			callback: CellWatchWindow.onAction,
+ 		});
+ 		app.map.on('commandstatechanged', CellWatchWindow.onState);
++		document.addEventListener('click', CellWatchWindow.onClick, true);
++		document.addEventListener('keydown', CellWatchWindow.onKeyDown, true);
+ 		app.map.uiManager.reportToggleState('hanjariwatchwindow', true);
++		CellWatchWindow.notifyWindow('open');
+ 	}
+ 
+ 	private static close(): void {
+@@ -75,25 +85,44 @@ class CellWatchWindow {
+ 	private static onClosed(): void {
+ 		CellWatchWindow.isOpen = false;
+ 		app.map.off('commandstatechanged', CellWatchWindow.onState);
++		document.removeEventListener('click', CellWatchWindow.onClick, true);
++		document.removeEventListener('keydown', CellWatchWindow.onKeyDown, true);
+ 		app.map.uiManager.reportToggleState('hanjariwatchwindow', false);
++		CellWatchWindow.notifyWindow('close');
+ 	}
+ 
+-	private static list(): any {
+-		const state =
+-			app.map['stateChangeHandler'].getItemValue('.uno:CellWatches');
+-		const watches: any[] = (state && state.watches) || [];
+-		if (!watches.some((watch) => watch.id === CellWatchWindow.selected))
+-			CellWatchWindow.selected = '';
++	private static texts(watch: any): string[] {
++		const wopi: any = app.map['wopi'];
++		return [
++			wopi.BreadcrumbDocName || wopi.BaseFileName || '',
++			watch.sheet,
++			watch.name,
++			watch.cell,
++			watch.value,
++			watch.formula,
++		];
++	}
++
++	private static list(watches: any[]): any {
++		CellWatchWindow.selected = new Set(
++			watches
++				.map((watch) => watch.id)
++				.filter((id) => CellWatchWindow.selected.has(id)),
++		);
+ 		return {
+ 			id: 'watchlist',
+ 			type: 'treelistbox',
+-			headers: ['시트', '셀', '값', '수식'].map((text) => ({ text: text })),
++			headers: ['문서', '시트', '이름', '셀', '값', '수식'].map((text) => ({
++				text: text,
++				sortable: false,
++			})),
+ 			entries: watches.map((watch) => ({
+ 				row: watch.id,
+-				selected: watch.id === CellWatchWindow.selected,
+-				columns: [watch.sheet, watch.cell, watch.value, watch.formula].map(
+-					(text) => ({ text: text }),
+-				),
++				// 나머지 고른 줄은 그린 뒤 markRows가 표시한다
++				selected:
++					watch.id === CellWatchWindow.anchor &&
++					CellWatchWindow.selected.has(watch.id),
++				columns: CellWatchWindow.texts(watch).map((text) => ({ text: text })),
+ 			})),
+ 			enabled: true,
+ 		};
+@@ -101,14 +130,160 @@ class CellWatchWindow {
+ 
+ 	private static onState(this: void, e: any): void {
+ 		if (e.commandName !== '.uno:CellWatches') return;
+-		app.map.fire('jsdialogupdate', {
++		const state =
++			app.map['stateChangeHandler'].getItemValue('.uno:CellWatches');
++		const watches: any[] = (state && state.watches) || [];
++		CellWatchWindow.watches = watches;
++		const ids = watches.map((watch) => watch.id).join(' ');
++		if (ids !== CellWatchWindow.drawn) {
++			CellWatchWindow.drawn = ids;
++			app.map.fire('jsdialogupdate', {
++				data: {
++					jsontype: 'dialog',
++					action: 'update',
++					id: CellWatchWindow.id,
++					control: CellWatchWindow.list(watches),
++				},
++				callback: CellWatchWindow.onAction,
++			});
++			app.layoutingService.appendLayoutingTask(CellWatchWindow.markRows);
++		}
++		app.layoutingService.appendLayoutingTask(() =>
++			CellWatchWindow.fillTexts(watches),
++		);
++	}
++
++	// 값만 바뀌었으면 줄을 다시 만들지 않고 글자만 고친다(만 칸이면 다시 만드는 데 오래 걸린다).
++	// 목록 위젯은 '~'와 끝의 '...'를 단추 이름처럼 지우므로 새로 그린 뒤에도 본래 글자를 넣는다.
++	private static fillTexts(watches: any[]): void {
++		const byId = new Map(watches.map((watch) => [watch.id, watch]));
++		CellWatchWindow.rows().forEach((row) => {
++			const watch = byId.get((row as any)._row);
++			if (!watch) return;
++			const texts = CellWatchWindow.texts(watch);
++			row
++				.querySelectorAll('.ui-treeview-cell-text-content')
++				.forEach((cell, i) => {
++					if (cell.textContent === texts[i]) return;
++					cell.textContent = texts[i];
++					const tip = cell.closest<HTMLElement>('[data-cooltip]');
++					if (tip) tip.dataset.cooltip = texts[i];
++				});
++		});
++	}
++
++	private static rows(): HTMLElement[] {
++		return Array.from(
++			document.querySelectorAll<HTMLElement>(
++				'#HanjariCellWatches #watchlist .ui-treeview-entry',
++			),
++		);
++	}
++
++	private static rowOf(target: EventTarget | null): HTMLElement | null {
++		const row =
++			target instanceof Element && target.closest('.ui-treeview-entry');
++		return row && row.closest('#HanjariCellWatches #watchlist') ?
++				(row as HTMLElement)
++			:	null;
++	}
++
++	// 목록 위젯은 한 줄만 고를 수 있어, 여러 줄은 이 창에서만 직접 표시한다
++	private static markRows(this: void): void {
++		const selected = CellWatchWindow.selected;
++		CellWatchWindow.rows().forEach((row) => {
++			const isSelected = selected.has((row as any)._row);
++			row.classList.toggle('selected', isSelected);
++			row.setAttribute('aria-selected', String(isSelected));
++		});
++		app.map.fire('jsdialogaction', {
+ 			data: {
+ 				jsontype: 'dialog',
+-				action: 'update',
+ 				id: CellWatchWindow.id,
+-				control: CellWatchWindow.list(),
++				data: {
++					control_id: 'watchdelete',
++					action_type: selected.size ? 'enable' : 'disable',
++				},
+ 			},
+-			callback: CellWatchWindow.onAction,
++		});
++	}
++
++	private static focusRow(row: HTMLElement): void {
++		CellWatchWindow.rows().forEach((other) => (other.tabIndex = -1));
++		row.tabIndex = 0;
++		row.focus();
++	}
++
++	private static selectTo(row: HTMLElement): void {
++		const ids = CellWatchWindow.rows().map((other) => (other as any)._row);
++		const to = ids.indexOf((row as any)._row);
++		const anchor = ids.indexOf(CellWatchWindow.anchor);
++		const from = anchor < 0 ? to : anchor;
++		CellWatchWindow.anchor = ids[from];
++		CellWatchWindow.selected = new Set(
++			ids.slice(Math.min(from, to), Math.max(from, to) + 1),
++		);
++	}
++
++	// Ctrl+누르기는 한 줄씩 더하거나 빼고, Shift+누르기는 거기까지 모두 고른다.
++	// 그냥 누르기는 위젯이 하고 onAction으로 알려 준다.
++	private static onClick(this: void, e: MouseEvent): void {
++		const row = CellWatchWindow.rowOf(e.target);
++		if (!row || !(e.ctrlKey || e.metaKey || e.shiftKey)) return;
++		e.preventDefault();
++		e.stopPropagation();
++		if (e.shiftKey) CellWatchWindow.selectTo(row);
++		else {
++			const id = (row as any)._row;
++			if (!CellWatchWindow.selected.delete(id))
++				CellWatchWindow.selected.add(id);
++			CellWatchWindow.anchor = id;
++		}
++		CellWatchWindow.markRows();
++		CellWatchWindow.focusRow(row);
++	}
++
++	private static onKeyDown(this: void, e: KeyboardEvent): void {
++		const row = CellWatchWindow.rowOf(e.target);
++		if (!row) return;
++		if (e.key === 'Delete') CellWatchWindow.deleteSelected();
++		else if (e.shiftKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
++			const rows = CellWatchWindow.rows();
++			const next = rows[rows.indexOf(row) + (e.key === 'ArrowUp' ? -1 : 1)];
++			if (next) {
++				CellWatchWindow.selectTo(next);
++				CellWatchWindow.markRows();
++				CellWatchWindow.focusRow(next);
++			}
++		} else return;
++		e.preventDefault();
++		e.stopPropagation();
++	}
++
++	// 고른 줄을 명령 하나로 지우고, 지운 자리에 온 줄을 고른다
++	private static deleteSelected(): void {
++		const selected = CellWatchWindow.selected;
++		if (!selected.size) return;
++		const ids = CellWatchWindow.watches.map((watch) => watch.id);
++		const left = ids.filter((id) => !selected.has(id));
++		const first = ids.findIndex((id) => selected.has(id));
++		const next = left[Math.min(first, left.length - 1)];
++		CellWatchWindow.send(
++			left.length ? Array.from(selected).join(' ') : 'clear',
++		);
++		CellWatchWindow.selected = new Set(next ? [next] : []);
++		CellWatchWindow.anchor = next || '';
++		CellWatchWindow.markRows();
++		const row = CellWatchWindow.rows().find((r) => (r as any)._row === next);
++		if (row) CellWatchWindow.focusRow(row);
++	}
++
++	private static goTo(id: string): void {
++		const watch = CellWatchWindow.watches.find((w) => w.id === id);
++		if (!watch) return;
++		const sheet = watch.sheet.replace(/'/g, "''");
++		app.map.sendUnoCommand('.uno:GoToCell', {
++			ToPoint: { type: 'string', value: `$'${sheet}'.${watch.cell}` },
+ 		});
+ 	}
+ 
+@@ -120,17 +295,30 @@ class CellWatchWindow {
+ 		row: any,
+ 	): void {
+ 		if (element === 'dialog' && action === 'close') CellWatchWindow.onClosed();
+-		else if (element === 'treeview' && action === 'select')
+-			CellWatchWindow.selected = String(row);
+-		else if (element === 'pushbutton' || element === 'responsebutton') {
++		else if (
++			element === 'treeview' &&
++			(action === 'select' || action === 'activate')
++		) {
++			CellWatchWindow.selected = new Set([String(row)]);
++			CellWatchWindow.anchor = String(row);
++			CellWatchWindow.markRows();
++			if (action === 'activate') CellWatchWindow.goTo(String(row));
++		} else if (element === 'pushbutton' || element === 'responsebutton') {
+ 			if (data.id === 'watchadd') CellWatchWindow.send('add');
+ 			else if (data.id === 'watchclear') CellWatchWindow.send('clear');
+ 			else if (data.id === 'watchclose') CellWatchWindow.close();
+-			else if (data.id === 'watchdelete' && CellWatchWindow.selected)
+-				CellWatchWindow.send(CellWatchWindow.selected);
++			else if (data.id === 'watchdelete') CellWatchWindow.deleteSelected();
+ 		}
+ 	}
+ 
++	// 문서를 바꾸지 않으므로 보기 전용이거나 다른 창이 떠 있어도 막히지 않게 바로 보낸다
++	private static notifyWindow(state: string): void {
++		app.socket.sendMessage(
++			'uno .uno:CellWatches ' +
++				JSON.stringify({ CellWatches: { type: 'string', value: state } }),
++		);
++	}
++
+ 	private static send(action: string): void {
+ 		app.map.sendUnoCommand('.uno:CellWatches', {
+ 			CellWatches: { type: 'string', value: action },
+diff --git a/engine/sc/inc/document.hxx b/engine/sc/inc/document.hxx
+index 329acd3..17826cc 100644
+--- a/engine/sc/inc/document.hxx
++++ b/engine/sc/inc/document.hxx
+@@ -2062,6 +2062,9 @@ public:
+     SC_DLLPUBLIC std::vector<ScAddress> GetCellWatches( SCTAB nTab ) const;
+     SC_DLLPUBLIC void SetCellWatches( SCTAB nTab, const std::vector<ScAddress>& rWatches );
+     SC_DLLPUBLIC void AddCellWatch( const ScAddress& rPos );
++    std::vector<std::vector<ScAddress>> GetAllCellWatches() const;     ///< 시트마다 하나씩
++    /// 셀을 잘라 옮기면 모니터링도 따라 옮기고, 옮긴 자리에 있던 모니터링은 지운다
++    SC_DLLPUBLIC void MoveCellWatches( const ScRange& rSource, const ScAddress& rDest, bool bTranspose );
+ 
+     const ScValidationDataList*             GetValidationList() const { return pValidationList.get();}
+     ScValidationDataList*                   GetValidationList() { return pValidationList.get();}
+diff --git a/engine/sc/qa/unit/uicalc/uicalc2.cxx b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+index f611cae..dd9b3b7 100644
+--- a/engine/sc/qa/unit/uicalc/uicalc2.cxx
++++ b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+@@ -47,6 +47,7 @@
+ #include <attrib.hxx>
+ #include <editutil.hxx>
+ #include <scitems.hxx>
++#include <rangenam.hxx>
+ #include <stlpool.hxx>
+ #include <svx/pageitem.hxx>
+ #include <svx/seclabel/SecLabelStore.hxx>
+@@ -1173,6 +1174,72 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariPrintHeadings)
+     CPPUNIT_ASSERT(isOn(0));
+ }
+ 
++// 글머리: 눈금선 인쇄도 그 시트에만 걸리고, 문서가 고쳐진 것으로 적히고, 한 번에 되돌아온다
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariPrintGrid)
++{
++    createScDoc();
++    auto isOn = [this](SCTAB nTab) {
++        ScDocument* pDoc = getScDoc();
++        return pDoc->GetStyleSheetPool()
++            ->Find(pDoc->GetPageStyle(nTab), SfxStyleFamily::Page)
++            ->GetItemSet()
++            .Get(ATTR_PAGE_GRID)
++            .GetValue();
++    };
++    insertNewSheet(*getScDoc());
++    getViewShell()->SetTabNo(0);
++    const OUString aShared = getScDoc()->GetPageStyle(0);
++    CPPUNIT_ASSERT_EQUAL(aShared, getScDoc()->GetPageStyle(1));
++    getScDocShell()->SetModified(false);
++
++    dispatchCommand(mxComponent, u".uno:TogglePrintGrid"_ustr, {});
++    CPPUNIT_ASSERT(isOn(0));
++    CPPUNIT_ASSERT(!isOn(1));
++    CPPUNIT_ASSERT(getScDocShell()->IsModified());
++
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT(!isOn(0));
++    CPPUNIT_ASSERT_EQUAL(aShared, getScDoc()->GetPageStyle(0));
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++
++    saveAndReload(TestFilter::XLSX);
++    CPPUNIT_ASSERT(isOn(0));
++    CPPUNIT_ASSERT(!isOn(1));
++}
++
++// 글머리: 빈 칸에 넣은 체크박스는 값까지 한 번에 되돌아오고, 이미 있는 값은 바뀌지 않는다
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariCellCheckboxUndo)
++{
++    createScDoc();
++    auto isCheckbox = [this](const ScAddress& rPos) {
++        return getScDoc()->GetAttr(rPos, ATTR_USERDEF).GetAttrCount() == 1;
++    };
++    auto insert = [this]() {
++        dispatchCommand(mxComponent, u".uno:NumberFormat"_ustr,
++                        comphelper::InitPropertySequence(
++                            { { "NumberFormat",
++                                cpo::uno::Any(u"[=1]\"\u2611\";[=0]\"\u2610\";General"_ustr) } }));
++    };
++    for (const OUString& rRange : { u"A1"_ustr, u"A1:B2"_ustr })
++    {
++        const ScAddress aLast = rRange == "A1" ? ScAddress(0, 0, 0) : ScAddress(1, 1, 0);
++        goToCell(rRange);
++        insert();
++        CPPUNIT_ASSERT_EQUAL(CELLTYPE_VALUE, getScDoc()->GetCellType(aLast));
++        CPPUNIT_ASSERT_EQUAL(0.0, getScDoc()->GetValue(aLast));
++        CPPUNIT_ASSERT(isCheckbox(aLast));
++        dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++        CPPUNIT_ASSERT_EQUAL(CELLTYPE_NONE, getScDoc()->GetCellType(aLast));
++        CPPUNIT_ASSERT(!isCheckbox(aLast));
++    }
++
++    getScDoc()->SetValue(ScAddress(0, 0, 0), 1.0);
++    goToCell(u"A1"_ustr);
++    insert();
++    CPPUNIT_ASSERT(isCheckbox(ScAddress(0, 0, 0)));
++    CPPUNIT_ASSERT_EQUAL(1.0, getScDoc()->GetValue(ScAddress(0, 0, 0)));
++}
++
+ // 글머리: 모니터링하는 셀은 행을 넣고 지우면 따라가고, 한 번에 되돌아오고, xlsx에 남는다
+ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariCellWatches)
+ {
+@@ -1196,12 +1263,18 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariCellWatches)
+     change(u"add"_ustr);
+     change(u"add"_ustr); // 같은 셀은 두 번 들어가지 않는다
+     CPPUNIT_ASSERT(aBoth == getScDoc()->GetCellWatches(0));
++    CPPUNIT_ASSERT(state().isEmpty()); // 창이 닫혀 있으면 목록을 보내지 않는다
++    change(u"open"_ustr);
+     CPPUNIT_ASSERT(state().indexOf("\"10\"") >= 0);
+     CPPUNIT_ASSERT(state().indexOf("=A2*2") >= 0);
+     // 값이 바뀌면 따라 바뀐다
+     getScDoc()->SetValue(ScAddress(0, 1, 0), 7.0);
+     CPPUNIT_ASSERT(state().indexOf("\"14\"") >= 0);
+ 
++    getScDoc()->GetRangeName().insert(
++        new ScRangeData(*getScDoc(), u"Total"_ustr, u"$Sheet1.$A$3"_ustr));
++    CPPUNIT_ASSERT(state().indexOf("\"Total\"") >= 0);
++
+     // 2행을 지우면 A2는 빠지고 A3은 A2가 된다
+     ScDocFunc& rDocFunc = getScDocShell()->GetDocFunc();
+     CPPUNIT_ASSERT(rDocFunc.DeleteCells(ScRange(0, 1, 0, getScDoc()->MaxCol(), 1, 0), nullptr,
+@@ -1220,6 +1293,83 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariCellWatches)
+     CPPUNIT_ASSERT_EQUAL(size_t(1), getScDoc()->GetCellWatches(0).size());
+ }
+ 
++// 셀을 잘라 옮기면 모니터링도 따라가고, 옮긴 자리에 있던 모니터링은 지워진다
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariCellWatchesMove)
++{
++    createScDoc();
++    ScDocument& rDoc = *getScDoc();
++    ScDocFunc& rDocFunc = getScDocShell()->GetDocFunc();
++    CPPUNIT_ASSERT(rDocFunc.InsertTable(1, u"Second"_ustr, true, true));
++
++    typedef std::vector<ScAddress> Watches;
++    const Watches aFirst{ ScAddress(0, 0, 0), ScAddress(1, 0, 0), ScAddress(5, 5, 0) };
++    const Watches aSecond{ ScAddress(3, 3, 1), ScAddress(8, 8, 1) };
++    auto check = [&rDoc](const Watches& rFirst, const Watches& rSecond) {
++        CPPUNIT_ASSERT(rFirst == rDoc.GetCellWatches(0));
++        CPPUNIT_ASSERT(rSecond == rDoc.GetCellWatches(1));
++    };
++    auto fill = [&rDoc, &aFirst, &aSecond]() {
++        rDoc.SetCellWatches(0, aFirst);
++        rDoc.SetCellWatches(1, aSecond);
++    };
++    rDoc.SetValue(ScAddress(0, 0, 0), 1.0);
++    rDoc.SetValue(ScAddress(1, 0, 0), 2.0);
++    fill();
++
++    // 복사해 붙이면 따라가지 않는다
++    goToCell(u"$Sheet1.$A$1:$B$1"_ustr);
++    dispatchCommand(mxComponent, u".uno:Copy"_ustr, {});
++    goToCell(u"$Second.$D$4"_ustr);
++    dispatchCommand(mxComponent, u".uno:Paste"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(1.0, rDoc.GetValue(ScAddress(3, 3, 1)));
++    check(aFirst, aSecond);
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {}); // 덮어쓸지 묻지 않게 비워 둔다
++
++    // 다른 시트로 잘라 붙이기: 실행 취소와 다시 실행 한 번에 두 시트가 함께 돌아온다
++    goToCell(u"$Sheet1.$A$1:$B$1"_ustr);
++    dispatchCommand(mxComponent, u".uno:Cut"_ustr, {});
++    goToCell(u"$Second.$D$4"_ustr);
++    dispatchCommand(mxComponent, u".uno:Paste"_ustr, {});
++    const Watches aLeft{ ScAddress(5, 5, 0) };
++    const Watches aMoved{ ScAddress(8, 8, 1), ScAddress(3, 3, 1), ScAddress(4, 3, 1) };
++    check(aLeft, aMoved);
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    check(aFirst, aSecond);
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    check(aLeft, aMoved);
++
++    // 끌어 놓기: 옮길 자리가 겹쳐도 된다
++    fill();
++    rDoc.SetValue(ScAddress(0, 0, 0), 1.0);
++    CPPUNIT_ASSERT(rDocFunc.MoveBlock(ScRange(0, 0, 0, 1, 0, 0), ScAddress(1, 0, 0), true, true,
++                                      true, true));
++    const Watches aDragged{ ScAddress(5, 5, 0), ScAddress(1, 0, 0), ScAddress(2, 0, 0) };
++    check(aDragged, aSecond);
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(1.0, rDoc.GetValue(ScAddress(0, 0, 0)));
++    check(aFirst, aSecond);
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    check(aDragged, aSecond);
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++
++    // 행과 열을 바꿔 옮기기
++    rDoc.MoveCellWatches(ScRange(0, 0, 0, 1, 0, 0), ScAddress(3, 3, 1), true);
++    check(aLeft, { ScAddress(8, 8, 1), ScAddress(3, 3, 1), ScAddress(3, 4, 1) });
++
++    // 여러 줄을 명령 하나로 지우고, 한 번에 되돌린다
++    fill();
++    dispatchCommand(mxComponent, u".uno:CellWatches"_ustr,
++                    comphelper::InitPropertySequence(
++                        { { "CellWatches", cpo::uno::Any(u"0,0,0 0,5,5 1,8,8"_ustr) } }));
++    check({ ScAddress(1, 0, 0) }, { ScAddress(3, 3, 1) });
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    check(aFirst, aSecond);
++
++    // 시트를 복사하면 복사본에는 없다
++    CPPUNIT_ASSERT(rDoc.CopyTab(0, 2));
++    CPPUNIT_ASSERT(rDoc.GetCellWatches(2).empty());
++}
++
+ // 글머리: 숫자·수식·빈 셀의 첨자는 셀 서식에 담겨 값이 그대로이고, xlsx에 남고, 한 번에 되돌아온다
+ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariSuperSubScriptOnNumbers)
+ {
+diff --git a/engine/sc/source/core/data/documen3.cxx b/engine/sc/source/core/data/documen3.cxx
+index 9c7985e..32c41e3 100644
+--- a/engine/sc/source/core/data/documen3.cxx
++++ b/engine/sc/source/core/data/documen3.cxx
+@@ -1159,6 +1159,10 @@ void ScDocument::UpdateReference(
+         }
+         if ( pDetOpList )
+             pDetOpList->UpdateReference( *this, eUpdateRefMode, aRange, nDx, nDy, nDz );
++        // 글머리: 다른 시트로도 옮겨지므로 여기서 한 번에 한다. 행과 열을 바꿔 붙이면 UpdateTranspose가 한다
++        if ( eUpdateRefMode == URM_MOVE && !rCxt.mbTransposed )
++            MoveCellWatches( ScRange( nCol1-nDx, nRow1-nDy, nTab1-nDz, nCol2-nDx, nRow2-nDy, nTab2-nDz ),
++                             aRange.aStart, false );
+         if ( pUnoBroadcaster )
+             pUnoBroadcaster->Broadcast( ScUpdateRefHint(
+                                 eUpdateRefMode, aRange, nDx, nDy, nDz ) );
+@@ -1248,6 +1252,7 @@ void ScDocument::UpdateTranspose( const ScAddress& rDestPos, ScDocument* pClipDo
+             for (SCTAB i = 0; i < GetTableCount(); i++)
+                 if (maTabs[i])
+                     maTabs[i]->UpdateTranspose( aSource, aDest, pUndoDoc );
++            MoveCellWatches( aSource, aDest, true );
+ 
+             nClipTab = (nClipTab+1) % (MAXTAB+1);
+         }
+diff --git a/engine/sc/source/core/data/documen4.cxx b/engine/sc/source/core/data/documen4.cxx
+index 5a53891..ffca946 100644
+--- a/engine/sc/source/core/data/documen4.cxx
++++ b/engine/sc/source/core/data/documen4.cxx
+@@ -894,6 +894,50 @@ void ScDocument::AddCellWatch( const ScAddress& rPos )
+         pTable->GetCellWatches().push_back( rPos );
+ }
+ 
++std::vector<std::vector<ScAddress>> ScDocument::GetAllCellWatches() const
++{
++    std::vector<std::vector<ScAddress>> aWatches;
++    for (SCTAB nTab = 0; nTab < GetTableCount(); ++nTab)
++        aWatches.push_back( GetCellWatches( nTab ) );
++    return aWatches;
++}
++
++void ScDocument::MoveCellWatches( const ScRange& rSource, const ScAddress& rDest, bool bTranspose )
++{
++    if (rSource.aStart == rDest && !bTranspose)
++        return;
++
++    SCCOL nCols = rSource.aEnd.Col() - rSource.aStart.Col();
++    SCROW nRows = rSource.aEnd.Row() - rSource.aStart.Row();
++    if (bTranspose)
++    {
++        const SCCOL nOldCols = nCols;
++        nCols = static_cast<SCCOL>( nRows );
++        nRows = nOldCols;
++    }
++    const ScRange aDest( rDest.Col(), rDest.Row(), rDest.Tab(), rDest.Col() + nCols, rDest.Row() + nRows,
++                         rDest.Tab() + rSource.aEnd.Tab() - rSource.aStart.Tab() );
++
++    std::vector<ScAddress> aMoved;
++    std::vector<std::vector<ScAddress>> aWatches = GetAllCellWatches();
++    for (std::vector<ScAddress>& rTabWatches : aWatches)
++        std::erase_if( rTabWatches, [&]( const ScAddress& rPos ) {
++            if (!rSource.Contains( rPos ))
++                return aDest.Contains( rPos );
++            const SCCOL nCol = rPos.Col() - rSource.aStart.Col();
++            const SCROW nRow = rPos.Row() - rSource.aStart.Row();
++            aMoved.emplace_back( rDest.Col() + ( bTranspose ? static_cast<SCCOL>( nRow ) : nCol ),
++                                 rDest.Row() + ( bTranspose ? static_cast<SCROW>( nCol ) : nRow ),
++                                 rDest.Tab() + rPos.Tab() - rSource.aStart.Tab() );
++            return true;
++        } );
++    for (const ScAddress& rPos : aMoved)
++        if (rPos.Tab() < GetTableCount())
++            aWatches[rPos.Tab()].push_back( rPos );
++    for (size_t i = 0; i < aWatches.size(); ++i)
++        SetCellWatches( static_cast<SCTAB>( i ), aWatches[i] );
++}
++
+ const ScValidationData* ScDocument::GetValidationEntry( sal_uInt32 nIndex ) const
+ {
+     if ( nIndex && pValidationList )
+diff --git a/engine/sc/source/core/data/table1.cxx b/engine/sc/source/core/data/table1.cxx
+index c7b870a..1fed8be 100644
+--- a/engine/sc/source/core/data/table1.cxx
++++ b/engine/sc/source/core/data/table1.cxx
+@@ -2081,10 +2081,15 @@ void ScTable::UpdateReference(
+             }
+         }
+ 
+-        // 글머리: 모니터링하는 셀도 따라 옮기고, 지워진 셀은 뺀다
++        // 글머리: 모니터링하는 셀도 따라 옮기고, 지워진 셀은 뺀다. 잘라 옮기기는 ScDocument가 한다
+         std::vector<ScAddress> aWatches;
+         for ( const ScAddress& rPos : maCellWatches )
+         {
++            if ( eUpdateRefMode == URM_MOVE )
++            {
++                aWatches.push_back( rPos );
++                continue;
++            }
+             SCCOL nWatchCol1 = rPos.Col(), nWatchCol2 = nWatchCol1;
+             SCROW nWatchRow1 = rPos.Row(), nWatchRow2 = nWatchRow1;
+             SCTAB nWatchTab1 = nTab, nWatchTab2 = nTab;
+diff --git a/engine/sc/source/ui/docshell/docfunc.cxx b/engine/sc/source/ui/docshell/docfunc.cxx
+index 50c8375..ed80cc5 100644
+--- a/engine/sc/source/ui/docshell/docfunc.cxx
++++ b/engine/sc/source/ui/docshell/docfunc.cxx
+@@ -1238,6 +1238,15 @@ void ScDocFunc::SetCellWatches( SCTAB nTab, const std::vector<ScAddress>& rWatch
+     aModificator.SetDocumentModified();
+ }
+ 
++void ScDocFunc::AddCellWatchesUndo( const std::vector<std::vector<ScAddress>>& rOld )
++{
++    const std::vector<std::vector<ScAddress>> aNew = rDocShell.GetDocument().GetAllCellWatches();
++    for (size_t i = 0; i < rOld.size() && i < aNew.size(); ++i)
++        if (rOld[i] != aNew[i])
++            rDocShell.GetUndoManager()->AddUndoAction( std::make_unique<ScUndoCellWatches>(
++                rDocShell, static_cast<SCTAB>( i ), rOld[i], aNew[i] ) );
++}
++
+ bool ScDocFunc::RenameTable( SCTAB nTab, const OUString& rName, bool bRecord, bool bApi )
+ {
+     ScDocument& rDoc = rDocShell.GetDocument();
+diff --git a/engine/sc/source/ui/inc/docfunc.hxx b/engine/sc/source/ui/inc/docfunc.hxx
+index f1cc0d9..42734f0 100644
+--- a/engine/sc/source/ui/inc/docfunc.hxx
++++ b/engine/sc/source/ui/inc/docfunc.hxx
+@@ -167,6 +167,8 @@ public:
+     void            SetShowZeros( SCTAB nTab, bool bShow );
+     /// 글머리: 시트에서 모니터링할 셀을 바꾼다
+     void            SetCellWatches( SCTAB nTab, const std::vector<ScAddress>& rWatches );
++    /// 글머리: 셀을 옮기면서 모니터링 목록이 바뀐 시트의 실행 취소를 더한다. rOld는 옮기기 전의 목록
++    void            AddCellWatchesUndo( const std::vector<std::vector<ScAddress>>& rOld );
+ 
+     SC_DLLPUBLIC bool SetWidthOrHeight(
+         bool bWidth, const std::vector<sc::ColRowSpan>& rRanges, SCTAB nTab,
+diff --git a/engine/sc/source/ui/inc/tabvwsh.hxx b/engine/sc/source/ui/inc/tabvwsh.hxx
+index b581b88..9d76e6e 100644
+--- a/engine/sc/source/ui/inc/tabvwsh.hxx
++++ b/engine/sc/source/ui/inc/tabvwsh.hxx
+@@ -198,6 +198,7 @@ private:
+ 
+     bool                    bInPrepareClose;
+     bool                    bInDispose;
++    bool                    bCellWatchWindow = false;   // 글머리: 모니터링 창이 열려 있을 때만 목록을 보낸다
+ 
+     bool                    bMoveKeepEdit;
+ 
+diff --git a/engine/sc/source/ui/inc/viewdata.hxx b/engine/sc/source/ui/inc/viewdata.hxx
+index 5d25047..982cfbc 100644
+--- a/engine/sc/source/ui/inc/viewdata.hxx
++++ b/engine/sc/source/ui/inc/viewdata.hxx
+@@ -507,7 +507,6 @@ public:
+     void            SetShowGrid( bool bShow );
+     bool            GetShowGrid() const { return pThisTab->bShowGrid; }
+ 
+-    void            SetPrintGrid( bool bPrintGrid );
+     bool            GetPrintGrid() const;
+ 
+     const MapMode&  GetLogicMode( ScSplitPos eWhich );
+diff --git a/engine/sc/source/ui/operation/MoveBlockOperation.cxx b/engine/sc/source/ui/operation/MoveBlockOperation.cxx
+index 488857e..d4f9306 100644
+--- a/engine/sc/source/ui/operation/MoveBlockOperation.cxx
++++ b/engine/sc/source/ui/operation/MoveBlockOperation.cxx
+@@ -260,6 +260,7 @@ bool MoveBlockOperation::runImplementation()
+         ScDrawLayer::MoveCells() which may move away inserted objects to wrong
+         positions (e.g. if source and destination range overlaps).*/
+ 
++    const std::vector<std::vector<ScAddress>> aOldWatches = rDoc.GetAllCellWatches();
+     rDoc.CopyFromClip(aPasteDest, aDestMark, InsertDeleteFlags::ALL & ~InsertDeleteFlags::OBJECTS,
+                       pUndoDoc.get(), pClipDoc.get(), true, false, bIncludeFiltered);
+ 
+@@ -282,8 +283,17 @@ bool MoveBlockOperation::runImplementation()
+         ScRange aUndoRange(nStartCol, nStartRow, nStartTab, nOldEndCol, nOldEndRow, nEndTab);
+         ScAddress aDestPosUndo(nDestCol, nDestRow, nDestTab);
+ 
++        // 글머리: 모니터링 목록도 바뀌었으면 옮기기와 한 번에 되돌린다
++        const bool bWatchesMoved = aOldWatches != rDoc.GetAllCellWatches();
++        if (bWatchesMoved)
++            mrDocShell.GetDocFunc().EnterListAction(STR_UNDO_MOVE);
+         mrDocShell.GetUndoManager()->AddUndoAction(std::make_unique<ScUndoDragDrop>(
+             mrDocShell, aUndoRange, aDestPosUndo, mbCut, std::move(pUndoDoc), bScenariosAdded));
++        if (bWatchesMoved)
++        {
++            mrDocShell.GetDocFunc().AddCellWatchesUndo(aOldWatches);
++            mrDocShell.GetDocFunc().EndListAction();
++        }
+     }
+ 
+     SCCOL nDestPaintEndCol = nDestEndCol;
+diff --git a/engine/sc/source/ui/view/formatsh.cxx b/engine/sc/source/ui/view/formatsh.cxx
+index e18d333..15802f8 100644
+--- a/engine/sc/source/ui/view/formatsh.cxx
++++ b/engine/sc/source/ui/view/formatsh.cxx
+@@ -564,9 +564,41 @@ void ScFormatShell::ExecuteNumFormat( SfxRequest& rReq )
+                             pTabViewShell->ErrorMessage(STR_PROTECTIONERR);
+                             break;
+                         }
++                        ScRange aRange;
++                        const ScMarkType eMarkType = rViewData.GetSimpleArea(aRange);
++                        if (eMarkType != SC_MARK_SIMPLE && eMarkType != SC_MARK_SIMPLE_FILTERED)
++                        {
++                            pTabViewShell->ErrorMessage(STR_NOMULTISELECT);
++                            break;
++                        }
++                        // 빈 칸이면 값 0도 여기서 넣어 실행 취소가 한 번이 되게 한다. 값이 하나라도 있으면 값은 두고 표시만 한다
++                        ScMarkData aVisible(rViewData.GetMarkData());
++                        aVisible.SetMarkArea(aRange);
++                        ScViewUtil::UnmarkFiltered(aVisible, rDoc);
++                        bool bEmpty = true;
++                        for (const SCTAB nTab : aVisible)
++                        {
++                            const ScRangeList aRanges = aVisible.GetMarkedRangesForTab(nTab);
++                            for (size_t i = 0; i < aRanges.size() && bEmpty; ++i)
++                                bEmpty = rDoc.IsBlockEmpty(aRanges[i].aStart.Col(), aRanges[i].aStart.Row(),
++                                                           aRanges[i].aEnd.Col(), aRanges[i].aEnd.Row(), nTab);
++                        }
++                        ScDocFunc& rDocFunc = rViewData.GetDocShell()->GetDocFunc();
++                        rDocFunc.EnterListAction(STR_UNDO_ENTERDATA);
++                        if (bEmpty)
++                        {
++                            ScRange aCell(aRange.aStart);
++                            rDoc.ExtendMerge(aCell);
++                            if (aCell == aRange)    // 한 칸(병합한 칸 포함)
++                                pTabViewShell->EnterDataToCurrentCell(u"0"_ustr);
++                            else
++                                pTabViewShell->EnterBlock(u"0"_ustr, nullptr);
++                        }
+                         ScPatternAttr aNewAttrs(rDoc.getCellAttributeHelper());
+                         ScfTools::PutCheckbox(aNewAttrs.GetItemSetWritable(), *pFormatter);
+                         pTabViewShell->ApplySelectionPattern(aNewAttrs);
++                        rDocFunc.EndListAction();
++                        pTabViewShell->UpdateInputHandler();
+                         rReq.Done();
+                         break;
+                     }
+diff --git a/engine/sc/source/ui/view/tabvwshf.cxx b/engine/sc/source/ui/view/tabvwshf.cxx
+index 7c70b5d..d2ff9ea 100644
+--- a/engine/sc/source/ui/view/tabvwshf.cxx
++++ b/engine/sc/source/ui/view/tabvwshf.cxx
+@@ -64,6 +64,8 @@
+ #include <rangelst.hxx>
+ #include <markdata.hxx>
+ 
++#include <algorithm>
++#include <set>
+ #include <vector>
+ 
+ using namespace com::sun::star;
+@@ -75,55 +77,58 @@ static SfxStyleSheetBase* lcl_GetPageStyleSheet( const ScDocument& rDoc, SCTAB n
+     return rDoc.GetStyleSheetPool()->Find( rDoc.GetPageStyle( nTab ), SfxStyleFamily::Page );
+ }
+ 
++constexpr sal_uInt64 nMaxAddCellWatches = 10000;    // 기존 한자리처럼 한 번에 만 칸까지 더한다
++
+ // 글머리: 모니터링 창이 보낸 일. "add"는 고른 셀 더하기, "clear"는 모두 지우기, "시트,열,행"은 하나 지우기
+-static void lcl_ChangeCellWatches( ScDocShell& rDocSh, const ScMarkData& rMark, const ScAddress& rCursor,
+-                                   const OUString& rAction, ViewShellId nViewShellId )
++static void lcl_ChangeCellWatches( ScDocShell& rDocSh, const ScMarkData& rMark, const OUString& rAction,
++                                   ViewShellId nViewShellId )
+ {
+     ScDocument& rDoc = rDocSh.GetDocument();
+     const SCTAB nTabCount = rDoc.GetTableCount();
+-    std::vector<std::vector<ScAddress>> aWatches;
+-    size_t nTotal = 0;
+-    for (SCTAB i = 0; i < nTabCount; ++i)
+-        nTotal += aWatches.emplace_back( rDoc.GetCellWatches( i ) ).size();
++    std::vector<std::vector<ScAddress>> aWatches = rDoc.GetAllCellWatches();
+ 
+     if (rAction == "clear")
+         aWatches.assign( nTabCount, {} );
+     else if (rAction == "add")
+     {
+-        // shortcut: 천 칸까지만 더한다. 셀이 바뀔 때마다 목록 전체를 화면에 보내므로, 더 필요하면 바뀐 줄만 보낸다
+-        constexpr size_t nMax = 1000;
+-        ScMarkData aMark( rMark );
+-        if (!aMark.IsMarked() && !aMark.IsMultiMarked())
+-            aMark.SetMarkArea( ScRange( rCursor ) );
+-        for (const SCTAB nTab : aMark)
++        sal_uInt64 nAdded = 0;
++        for (const SCTAB nTab : rMark)
+         {
+             if (nTab >= nTabCount)
+                 break;
+             std::vector<ScAddress>& rTabWatches = aWatches[nTab];
+-            const ScRangeList aRanges = aMark.GetMarkedRangesForTab( nTab );
++            std::set<ScAddress> aKnown( rTabWatches.begin(), rTabWatches.end() );
++            const ScRangeList aRanges = rMark.GetMarkedRangesForTab( nTab );
+             for (size_t i = 0; i < aRanges.size(); ++i)
+             {
+                 const ScRange& rRange = aRanges[i];
+-                for (SCROW nRow = rRange.aStart.Row(); nRow <= rRange.aEnd.Row() && nTotal < nMax; ++nRow)
+-                    for (SCCOL nCol = rRange.aStart.Col(); nCol <= rRange.aEnd.Col() && nTotal < nMax; ++nCol)
++                for (SCROW nRow = rRange.aStart.Row(); nRow <= rRange.aEnd.Row() && nAdded < nMaxAddCellWatches; ++nRow)
++                    for (SCCOL nCol = rRange.aStart.Col(); nCol <= rRange.aEnd.Col() && nAdded < nMaxAddCellWatches; ++nCol)
+                     {
+                         const ScAddress aPos( nCol, nRow, nTab );
+-                        if (std::find( rTabWatches.begin(), rTabWatches.end(), aPos ) != rTabWatches.end())
++                        if (!aKnown.insert( aPos ).second)
+                             continue;
+                         rTabWatches.push_back( aPos );
+-                        ++nTotal;
++                        ++nAdded;
+                     }
+             }
+         }
+     }
+     else
+     {
+-        const sal_Int32 nTab = o3tl::toInt32( o3tl::getToken( rAction, 0, ',' ) );
+-        if (nTab < 0 || nTab >= nTabCount)
+-            return;
+-        const ScAddress aPos( o3tl::toInt32( o3tl::getToken( rAction, 1, ',' ) ),
+-                              o3tl::toInt32( o3tl::getToken( rAction, 2, ',' ) ), nTab );
+-        std::erase( aWatches[nTab], aPos );
++        // 지울 셀들: "시트,열,행"을 빈칸으로 이은 것
++        std::set<ScAddress> aDelete;
++        sal_Int32 nPos = 0;
++        do
++        {
++            const std::u16string_view aId = o3tl::getToken( rAction, 0, ' ', nPos );
++            if (!aId.empty())
++                aDelete.emplace( o3tl::toInt32( o3tl::getToken( aId, 1, ',' ) ),
++                                 o3tl::toInt32( o3tl::getToken( aId, 2, ',' ) ),
++                                 o3tl::toInt32( o3tl::getToken( aId, 0, ',' ) ) );
++        } while (nPos >= 0);
++        for (std::vector<ScAddress>& rTabWatches : aWatches)
++            std::erase_if( rTabWatches, [&]( const ScAddress& rPos ) { return aDelete.count( rPos ) != 0; } );
+     }
+ 
+     const OUString aUndo( u"모니터링 창"_ustr );
+@@ -148,6 +153,9 @@ static OUString lcl_GetCellWatches( const ScDocument& rDoc )
+                 aJson.put( "id", OUString( OUString::number( nTab ) + "," + OUString::number( rPos.Col() )
+                                            + "," + OUString::number( rPos.Row() ) ) );
+                 aJson.put( "sheet", aTabName );
++                OUString aName;
++                rDoc.GetRangeAtBlock( ScRange( rPos ), aName );
++                aJson.put( "name", aName );
+                 aJson.put( "cell", rPos.GetColRowString() );
+                 aJson.put( "value", rDoc.GetString( rPos ) );
+                 aJson.put( "formula", rDoc.GetFormula( rPos.Col(), rPos.Row(), nTab ) );
+@@ -158,7 +166,8 @@ static OUString lcl_GetCellWatches( const ScDocument& rDoc )
+ }
+ 
+ // 글머리: 엑셀은 시트마다 따로이므로, 다른 시트와 함께 쓰는 페이지 스타일이면 이 시트용으로 복사해 붙이고 바꾼다
+-static void lcl_TogglePrintHeaders( ScDocShell& rDocSh, SCTAB nTab, ViewShellId nViewShellId )
++static void lcl_TogglePrintOption( ScDocShell& rDocSh, SCTAB nTab, TypedWhichId<SfxBoolItem> nItem,
++                                   ViewShellId nViewShellId )
+ {
+     ScDocument& rDoc = rDocSh.GetDocument();
+     ScStyleSheetPool* pPool = rDoc.GetStyleSheetPool();
+@@ -196,7 +205,7 @@ static void lcl_TogglePrintHeaders( ScDocShell& rDocSh, SCTAB nTab, ViewShellId
+         aOldData.InitFromStyle( pStyleSheet );
+ 
+     SfxItemSet& rSet = pStyleSheet->GetItemSet();
+-    rSet.Put( SfxBoolItem( ATTR_PAGE_HEADERS, !rSet.Get( ATTR_PAGE_HEADERS ).GetValue() ) );
++    rSet.Put( SfxBoolItem( nItem, !rSet.Get( nItem ).GetValue() ) );
+     const OUString aStyleName = pStyleSheet->GetName();
+     if (bShared)
+         rDoc.SetPageStyle( nTab, aStyleName );
+@@ -595,13 +604,52 @@ void ScTabViewShell::ExecuteTable( SfxRequest& rReq )
+             {
+                 ScDocShell* pDocSh = rViewData.GetDocShell();
+                 const SfxStringItem* pAction = rReq.GetArg( FID_CELL_WATCHES );
+-                if (!pAction || pDocSh->IsReadOnly() || IsCurrentKitViewReadOnly())
++                if (!pAction)
++                    break;
++
++                const OUString aAction = pAction->GetValue();
++                if (aAction == "open" || aAction == "close")
++                {
++                    bCellWatchWindow = aAction == "open";
++                    GetViewFrame().GetBindings().Invalidate( FID_CELL_WATCHES );
++                    rReq.Done();
++                    break;
++                }
++                if (pDocSh->IsReadOnly() || IsCurrentKitViewReadOnly())
+                     break;
+ 
+-                lcl_ChangeCellWatches( *pDocSh, rViewData.GetMarkData(), rViewData.GetCurPos(),
+-                                       pAction->GetValue(), GetViewShellId() );
+-                GetViewFrame().GetBindings().Invalidate( FID_CELL_WATCHES );
++                ScMarkData aMark( rViewData.GetMarkData() );
++                if (!aMark.IsMarked() && !aMark.IsMultiMarked())
++                    aMark.SetMarkArea( ScRange( rViewData.GetCurPos() ) );
++                sal_uInt64 nCount = 0;
++                if (aAction == "add")
++                    for (const SCTAB nTab : aMark)
++                    {
++                        const ScRangeList aRanges = aMark.GetMarkedRangesForTab( nTab );
++                        for (size_t i = 0; i < aRanges.size(); ++i)
++                            nCount += sal_uInt64( aRanges[i].aEnd.Col() - aRanges[i].aStart.Col() + 1 )
++                                      * ( aRanges[i].aEnd.Row() - aRanges[i].aStart.Row() + 1 );
++                    }
+                 rReq.Done();
++                if (nCount <= 100)
++                {
++                    lcl_ChangeCellWatches( *pDocSh, aMark, aAction, GetViewShellId() );
++                    break;
++                }
++
++                const OUString aCount = OUString::number( std::min( nCount, nMaxAddCellWatches ) );
++                std::shared_ptr<weld::MessageDialog> xBox( Application::CreateMessageDialog(
++                    GetFrameWeld(), VclMessageType::Question, VclButtonsType::YesNo,
++                    ( nCount > nMaxAddCellWatches ? u"한 번에 "_ustr : u"셀 "_ustr ) + aCount
++                        + ( nCount > nMaxAddCellWatches ? u"개까지만 모니터링에 추가할 수 있습니다."_ustr
++                                                        : u"개를 모니터링에 추가합니다."_ustr )
++                        + u"\n계속하시겠습니까?",
++                    this ) );
++                xBox->set_default_response( RET_YES );
++                xBox->runAsync( xBox, [this, pDocSh, aMark, aAction]( sal_Int32 nResult ) {
++                    if (nResult == RET_YES)
++                        lcl_ChangeCellWatches( *pDocSh, aMark, aAction, GetViewShellId() );
++                } );
+             }
+             break;
+ 
+@@ -624,22 +672,16 @@ void ScTabViewShell::ExecuteTable( SfxRequest& rReq )
+             break;
+ 
+         case FID_TOGGLE_PRINT_GRID:
+-            {
+-                bool bPrintGrid = rViewData.GetPrintGrid();
+-                rViewData.SetPrintGrid(!bPrintGrid);
+-                SfxBindings& rBindings = GetViewFrame().GetBindings();
+-                rBindings.Invalidate( FID_TOGGLE_PRINT_GRID );
+-            }
+-            break;
+-
+         case FID_TOGGLE_PRINT_HEADERS:
+             {
+                 ScDocShell* pDocSh = rViewData.GetDocShell();
+                 if (pDocSh->IsReadOnly() || IsCurrentKitViewReadOnly())
+                     break;
+ 
+-                lcl_TogglePrintHeaders(*pDocSh, nCurrentTab, GetViewShellId());
+-                GetViewFrame().GetBindings().Invalidate( FID_TOGGLE_PRINT_HEADERS );
++                lcl_TogglePrintOption(*pDocSh, nCurrentTab,
++                                      nSlot == FID_TOGGLE_PRINT_GRID ? ATTR_PAGE_GRID : ATTR_PAGE_HEADERS,
++                                      GetViewShellId());
++                GetViewFrame().GetBindings().Invalidate( nSlot );
+                 rReq.Done();
+             }
+             break;
+@@ -812,7 +854,7 @@ void ScTabViewShell::GetStateTable( SfxItemSet& rSet )
+                 break;
+ 
+             case FID_CELL_WATCHES:
+-                rSet.Put( SfxStringItem( nWhich, lcl_GetCellWatches( rDoc ) ) );
++                rSet.Put( SfxStringItem( nWhich, bCellWatchWindow ? lcl_GetCellWatches( rDoc ) : OUString() ) );
+                 break;
+ 
+             case FID_TAB_TOGGLE_ZEROS:
+diff --git a/engine/sc/source/ui/view/viewdata.cxx b/engine/sc/source/ui/view/viewdata.cxx
+index c1de91c..b1f1a69 100644
+--- a/engine/sc/source/ui/view/viewdata.cxx
++++ b/engine/sc/source/ui/view/viewdata.cxx
+@@ -1148,32 +1148,6 @@ bool ScViewData::GetPrintGrid() const
+     return bPrintGrid;
+ }
+ 
+-void ScViewData::SetPrintGrid( bool bPrintGrid )
+-{
+-    ScStyleSheetPool* pStylePool = mrDoc.GetStyleSheetPool();
+-    SfxStyleSheetBase* pStyleSheet = pStylePool->Find( mrDoc.GetPageStyle( GetTabNumber() ), SfxStyleFamily::Page );
+-    if (pStyleSheet)
+-    {
+-        SfxItemSet& rSet = pStyleSheet->GetItemSet();
+-        SfxItemState eState = rSet.GetItemState(ATTR_PAGE_GRID, true);
+-        bool bOld = rSet.Get(ATTR_PAGE_GRID).GetValue();
+-
+-        if (bOld == bPrintGrid && eState == SfxItemState::DEFAULT)
+-            rSet.ClearItem(ATTR_PAGE_GRID);
+-        else
+-            rSet.Put(SfxBoolItem(ATTR_PAGE_GRID, bPrintGrid));
+-
+-        mrDoc.PageStyleModified(GetTabNumber(), pStyleSheet->GetName());
+-    }
+-    else
+-    {
+-        // If no style sheet exists, modify the view options directly
+-        ScViewOptions aNewOptions = mrDoc.GetViewOptions();
+-        aNewOptions.SetOption(sc::ViewOption::GRID, bPrintGrid);
+-        mrDoc.SetViewOptions(aNewOptions);
+-    }
+-}
+-
+ void ScViewData::RefreshZoom()
+ {
+     // recalculate zoom-dependent values (only for current sheet)
+diff --git a/engine/sc/source/ui/view/viewfun3.cxx b/engine/sc/source/ui/view/viewfun3.cxx
+index 27a7085..6deb5d1 100644
+--- a/engine/sc/source/ui/view/viewfun3.cxx
++++ b/engine/sc/source/ui/view/viewfun3.cxx
+@@ -1736,6 +1736,7 @@ bool ScViewFunc::PasteFromClip( InsertDeleteFlags nFlags, ScDocument* pClipDoc,
+     if ( bRecord )
+         rDoc.BeginDrawUndo();
+ 
++    const std::vector<std::vector<ScAddress>> aOldWatches = rDoc.GetAllCellWatches();
+     InsertDeleteFlags nNoObjFlags = nFlags & ~InsertDeleteFlags::OBJECTS;
+     if (!bAsLink)
+     {
+@@ -1871,6 +1872,7 @@ bool ScViewFunc::PasteFromClip( InsertDeleteFlags nFlags, ScDocument* pClipDoc,
+         }
+         else
+             pUndoMgr->AddUndoAction( std::move(pUndo) );
++        rDocFunc.AddCellWatchesUndo( aOldWatches );     // 글머리: 붙이기와 한 번에 되돌린다
+         pUndoMgr->LeaveListAction();
+     }
+ 

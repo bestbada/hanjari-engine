@@ -1,0 +1,1446 @@
+diff --git a/browser/Makefile.am b/browser/Makefile.am
+index b837411..822dfb1 100644
+--- a/browser/Makefile.am
++++ b/browser/Makefile.am
+@@ -669,6 +669,7 @@ COOL_JS_LST =\
+ 	src/canvas/sections/SplitSection.ts \
+ 	src/canvas/sections/SplitterLinesSection.ts \
+ 	src/canvas/sections/PixelGridSection.ts \
++	src/canvas/sections/HanjariGuideSection.ts \
+ 	src/canvas/sections/DebugOverlaySection.ts \
+ 	src/canvas/sections/TilesSection.ts \
+ 	src/canvas/sections/CalcRTLAwareDocumentPosition.ts \
+diff --git a/browser/mocha_tests/PageGrid.test.ts b/browser/mocha_tests/PageGrid.test.ts
+index 2f59367..8442bb1 100644
+--- a/browser/mocha_tests/PageGrid.test.ts
++++ b/browser/mocha_tests/PageGrid.test.ts
+@@ -116,6 +116,116 @@ describe('The grid of the page', function () {
+ 		);
+ 	});
+ 
++	// 글머리: 엔진이 알린 안내선은 화소 자리로 바뀌고, 도형을 끌면 거기에 붙는다
++	it('snaps a dragged shape to a guide', function () {
++		const container = (app as any).sectionContainer;
++		(app as any).sectionContainer = {
++			doesSectionExist: () => true,
++			requestReDraw() {
++				return;
++			},
++		};
++		(app as any).impress = { twipsCorrection: 1 };
++		app.twipsToPixels = 0.1;
++		const rectangles = GraphicSelection.snapRectangles;
++		(GraphicSelection as any).snapRectangles = (): number[][] => [];
++		(app as any).map._docLayer._docType = 'presentation';
++
++		HanjariGuideSection.take('V1000,P0,H500');
++		nodeassert.deepStrictEqual(told.pop(), {
++			commandName: '.uno:HelplinesVisible',
++			state: 'true',
++		});
++		nodeassert.deepStrictEqual(HanjariGuideSection.positions('V'), [100]);
++
++		const snap = new SelectionSnap();
++		snap.look([20, 20], [0, 0], [79, 300]);
++		nodeassert.deepStrictEqual(snap.at(), [100, null]);
++		nodeassert.deepStrictEqual(snap.corner(79, 300), [80, 300]);
++
++		HanjariGuideSection.take('');
++		snap.look([20, 20], [0, 0], [79, 300]);
++		nodeassert.strictEqual(snap.found(), false);
++
++		(GraphicSelection as any).snapRectangles = rectangles;
++		(app as any).sectionContainer = container;
++	});
++
++	// 글머리: 끄는 동안에도 슬라이드 끝에서 멈추고, 놓을 때 한 번만 엔진에 알린다
++	it('keeps a dragged guide on the slide', function () {
++		const container = (app as any).sectionContainer;
++		const touch = (window as any).touch;
++		const dpiScale = app.dpiScale;
++		const pixelsToTwips = app.pixelsToTwips;
++		(app as any).sectionContainer = {
++			doesSectionExist: () => true,
++			requestReDraw() {
++				return;
++			},
++		};
++		// 슬라이드의 크기와 안내선은 1/100mm이고, 1/100mm는 0.567트윕이다
++		const correction = 1440 / 2540;
++		(app as any).impress = {
++			twipsCorrection: correction,
++			partList: [{ width: 25400, height: 19050 }],
++		};
++		app.twipsToPixels = 0.1;
++		app.pixelsToTwips = 10;
++		app.dpiScale = 1;
++		(window as any).touch = { currentlyUsingTouchscreen: () => false };
++		(app as any).activeDocument = {
++			activeLayout: { viewedRectangle: { pX1: 0, pY1: 0 } },
++		};
++		const commands: string[] = [];
++		(app as any).map.isEditMode = () => true;
++		(app as any).map.sendUnoCommand = (command: string) =>
++			commands.push(command);
++
++		const section = Object.create(HanjariGuideSection.prototype);
++		section.context = { canvas: { style: {} } };
++		section.stopPropagating = () => {
++			return;
++		};
++		section.containerObject = {
++			isDraggingSomething: () => true,
++			requestReDraw() {
++				return;
++			},
++		};
++		const end = 25400 * correction * 0.1;
++		const press = { pX: end / 2, pY: 10 };
++		HanjariGuideSection.take('V12700');
++
++		section.onMouseDown(press, null);
++		section.onMouseMove({ pX: end + 500, pY: 10 }, [0, 0], null);
++		nodeassert.ok(
++			Math.abs(HanjariGuideSection.positions('V')[0] - end) < 0.1,
++			'the guide left the slide',
++		);
++		section.onMouseMove({ pX: end / 4, pY: 10 }, [0, 0], null);
++		nodeassert.deepStrictEqual(commands, []);
++		section.onMouseUp({ pX: end / 4, pY: 10 }, null);
++		nodeassert.deepStrictEqual(commands, [
++			'.uno:CapturePoint?Action:string=Move&Index:long=0&Value:long=6350',
++		]);
++
++		// 그만두면 제자리로 돌아가고 엔진에 알리지 않는다
++		HanjariGuideSection.take('V12700');
++		section.onMouseDown(press, null);
++		section.onMouseMove({ pX: 0, pY: 10 }, [0, 0], null);
++		section.onDragCancel();
++		nodeassert.ok(
++			Math.abs(HanjariGuideSection.positions('V')[0] - end / 2) < 0.1,
++		);
++		nodeassert.strictEqual(commands.length, 1);
++
++		HanjariGuideSection.take('');
++		app.pixelsToTwips = pixelsToTwips;
++		app.dpiScale = dpiScale;
++		(window as any).touch = touch;
++		(app as any).sectionContainer = container;
++	});
++
+ 	describe('settings in a view drawn from vector primitives', function () {
+ 		beforeEach(function () {
+ 			drawFromVectors();
+diff --git a/browser/mocha_tests/sources.ts b/browser/mocha_tests/sources.ts
+index e926fc9..5c3cdba 100644
+--- a/browser/mocha_tests/sources.ts
++++ b/browser/mocha_tests/sources.ts
+@@ -147,6 +147,7 @@
+ /// <reference path="../src/canvas/sections/SplitSection.ts" />
+ /// <reference path="../src/canvas/sections/SplitterLinesSection.ts" />
+ /// <reference path="../src/canvas/sections/PixelGridSection.ts" />
++/// <reference path="../src/canvas/sections/HanjariGuideSection.ts" />
+ /// <reference path="../src/canvas/sections/DebugOverlaySection.ts" />
+ /// <reference path="../src/canvas/sections/TilesSection.ts" />
+ /// <reference path="../src/canvas/sections/CalcRTLAwareDocumentPosition.ts" />
+diff --git a/browser/src/app/SelectionSnap.ts b/browser/src/app/SelectionSnap.ts
+index 5b9a6f8..20b3ced 100644
+--- a/browser/src/app/SelectionSnap.ts
++++ b/browser/src/app/SelectionSnap.ts
+@@ -236,6 +236,18 @@ class SelectionSnap {
+ 			}
+ 		}
+ 
++		// 글머리: 안내선에도 붙는다
++		for (const guide of HanjariGuideSection.positions('V'))
++			for (const own of xList) {
++				const distance = Math.abs(guide - own);
++				if (distance >= closest) continue;
++				closest = distance;
++				pickX = guide;
++				snapOffset = own - xList[0];
++				centerSnap = null;
++				centerToCenter = false;
++			}
++
+ 		if (closest < VectorSettings.snapDistance() * app.dpiScale) {
+ 			this.closestX = pickX;
+ 			this.distanceX = closest;
+@@ -286,6 +298,18 @@ class SelectionSnap {
+ 			}
+ 		}
+ 
++		// 글머리: 안내선에도 붙는다
++		for (const guide of HanjariGuideSection.positions('H'))
++			for (const own of yList) {
++				const distance = Math.abs(guide - own);
++				if (distance >= closest) continue;
++				closest = distance;
++				pickY = guide;
++				snapOffset = own - yList[0];
++				centerSnap = null;
++				centerToCenter = false;
++			}
++
+ 		if (closest < VectorSettings.snapDistance() * app.dpiScale) {
+ 			this.closestY = pickY;
+ 			this.distanceY = closest;
+diff --git a/browser/src/canvas/sections/HanjariGuideSection.ts b/browser/src/canvas/sections/HanjariGuideSection.ts
+new file mode 100644
+index 0000000..66aeb1d
+--- /dev/null
++++ b/browser/src/canvas/sections/HanjariGuideSection.ts
+@@ -0,0 +1,241 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * Copyright the Collabora Office contributors.
++ *
++ * SPDX-License-Identifier: MPL-2.0
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++/// 글머리: 엔진의 안내선 하나. 자리는 1/100mm
++interface HanjariGuide {
++	kind: string; // 'V' 세로, 'H' 가로, 'P' 그리지 않는 스냅 점
++	at: number;
++}
++
++/*
++	글머리: 슬라이드의 안내선. 엔진은 안내선을 창에만 그리므로 타일 위에 여기서 그리고, 마우스와
++	손가락으로 끄는 것도 여기서 받아 놓을 때 엔진에 알린다. 누르기만 한 것은 밑의 글과 도형이 받는다.
++*/
++class HanjariGuideSection extends CanvasSectionObject {
++	private static readonly sectionName = 'hanjari guides';
++	private static readonly command = '.uno:CapturePoint?Action:string=';
++	private static guides: HanjariGuide[] = [];
++	private static told: boolean | null = null;
++
++	interactable: boolean = true;
++	anchor: string[] = ['top', 'left'];
++	processingOrder: number = app.CSections.Overlays.processingOrder + 0.5;
++	// 마우스를 받는 구역보다 위, 고른 도형의 손잡이보다 아래
++	drawingOrder: number = app.CSections.Overlays.drawingOrder + 0.5;
++	zIndex: number = app.CSections.Overlays.zIndex;
++	boundToSection: string = app.CSections.Tiles.name;
++
++	private pressed: number = -1;
++	private from: number = 0;
++	private dragging: boolean = false;
++
++	constructor() {
++		super(HanjariGuideSection.sectionName);
++	}
++
++	/// 엔진이 상태로 알린 안내선을 받는다
++	public static onState(event: { commandName: string; state: string }): void {
++		if (event.commandName === '.uno:HanjariGuides')
++			HanjariGuideSection.take(event.state);
++	}
++
++	/// "V12700,H9525" 꼴의 안내선 목록을 받는다. 표시가 꺼져 있으면 비어 있다
++	public static take(list: string | undefined): void {
++		HanjariGuideSection.guides = (list || '')
++			.split(',')
++			.filter(Boolean)
++			.map((x) => ({ kind: x[0], at: parseInt(x.slice(1), 10) }));
++
++		const shown = HanjariGuideSection.guides.length > 0;
++		if (HanjariGuideSection.told !== shown) {
++			HanjariGuideSection.told = shown;
++			// 메뉴와 리본의 "가이드 표시"
++			app.map.fire('commandstatechanged', {
++				commandName: '.uno:HelplinesVisible',
++				state: String(shown),
++			});
++		}
++
++		if (
++			shown &&
++			!app.sectionContainer.doesSectionExist(HanjariGuideSection.sectionName)
++		)
++			app.sectionContainer.addSection(new HanjariGuideSection());
++		app.sectionContainer.requestReDraw();
++	}
++
++	/// 안내선이 놓인 자리, 문서의 화소. 도형을 끌 때 여기에도 붙는다
++	public static positions(kind: string): number[] {
++		return HanjariGuideSection.guides
++			.filter((guide) => guide.kind === kind)
++			.map((guide) => HanjariGuideSection.toPixels(guide.at));
++	}
++
++	private static toPixels(at: number): number {
++		return at * app.impress.twipsCorrection * app.twipsToPixels;
++	}
++
++	/// 구역 안의 점에 놓인 안내선의 차례, 없으면 -1
++	private guideAt(x: number, y: number): number {
++		const layout = app.activeDocument?.activeLayout;
++		if (!layout || !app.map.isEditMode()) return -1;
++		const view = layout.viewedRectangle;
++		// 손가락은 마우스보다 넓게 잡는다
++		const reach =
++			((window as any).touch.currentlyUsingTouchscreen() ? 10 : 4) *
++			app.dpiScale;
++		let best = -1;
++		let closest = reach;
++		HanjariGuideSection.guides.forEach((guide, index) => {
++			if (guide.kind === 'P') return;
++			const place = guide.kind === 'V' ? x + view.pX1 : y + view.pY1;
++			const distance = Math.abs(
++				place - HanjariGuideSection.toPixels(guide.at),
++			);
++			if (distance <= closest) {
++				closest = distance;
++				best = index;
++			}
++		});
++		return best;
++	}
++
++	isHit(point: number[]): boolean {
++		return (
++			super.isHit(point) &&
++			this.guideAt(
++				point[0] - this.myTopLeft[0],
++				point[1] - this.myTopLeft[1],
++			) >= 0
++		);
++	}
++
++	private setCursor(index: number): void {
++		this.context.canvas.style.cursor =
++			HanjariGuideSection.guides[index].kind === 'V' ?
++				'ew-resize'
++			:	'ns-resize';
++	}
++
++	onMouseDown(point: cool.SimplePoint, e: MouseEvent): void {
++		this.dragging = false;
++		this.pressed = this.guideAt(point.pX, point.pY);
++		this.from = HanjariGuideSection.guides[this.pressed]?.at ?? 0;
++	}
++
++	onMouseMove(
++		point: cool.SimplePoint,
++		dragDistance: Array<number>,
++		e: MouseEvent,
++	): void {
++		if (!this.containerObject.isDraggingSomething()) {
++			const over = this.guideAt(point.pX, point.pY);
++			if (over < 0) return;
++			this.setCursor(over);
++			this.stopPropagating();
++			return;
++		}
++
++		const guide = HanjariGuideSection.guides[this.pressed];
++		const layout = app.activeDocument?.activeLayout;
++		if (!guide || !layout) return;
++		this.dragging = true;
++		this.stopPropagating(e);
++		this.setCursor(this.pressed);
++
++		const view = layout.viewedRectangle;
++		const pixels =
++			guide.kind === 'V' ? point.pX + view.pX1 : point.pY + view.pY1;
++		const part = app.impress.partList[app.map._docLayer._selectedPart];
++		const length = guide.kind === 'V' ? part.width : part.height;
++		// 슬라이드의 크기는 안내선처럼 1/100mm로 온다
++		const at = (pixels * app.pixelsToTwips) / app.impress.twipsCorrection;
++		guide.at = Math.round(Math.min(Math.max(at, 0), length));
++		this.containerObject.requestReDraw();
++	}
++
++	onMouseUp(point: cool.SimplePoint, e: MouseEvent): void {
++		const guide = HanjariGuideSection.guides[this.pressed];
++		if (this.dragging && guide) {
++			this.stopPropagating(e);
++			app.map.sendUnoCommand(
++				HanjariGuideSection.command +
++					'Move&Index:long=' +
++					this.pressed +
++					'&Value:long=' +
++					guide.at,
++			);
++		}
++		this.dragging = false;
++		this.pressed = -1;
++	}
++
++	onDragCancel(): void {
++		const guide = HanjariGuideSection.guides[this.pressed];
++		if (this.dragging && guide) guide.at = this.from;
++		this.dragging = false;
++		this.pressed = -1;
++	}
++
++	onContextMenu(point: cool.SimplePoint, e: MouseEvent): void {
++		const index = this.guideAt(point.pX, point.pY);
++		const mouseControl = app.activeDocument?.mouseControl;
++		if (index < 0 || !mouseControl) return;
++		this.stopPropagating(e);
++		e.stopPropagation();
++		// 메뉴는 마우스를 받는 구역이 아는 자리에 열린다
++		mouseControl['refreshPosition'](point);
++		app.map.fire('locontextmenu', {
++			menu: [
++				{
++					type: 'command',
++					text: '가이드 삭제',
++					translated: true,
++					command:
++						HanjariGuideSection.command + 'Delete&Index:long=' + index,
++					enabled: 'true',
++				},
++			],
++		});
++	}
++
++	onDraw(): void {
++		const layout = app.activeDocument?.activeLayout;
++		if (
++			!layout ||
++			app.file.fileBasedView ||
++			this.containerObject.isInZoomAnimation()
++		)
++			return;
++		const view = layout.viewedRectangle;
++
++		this.context.save();
++		this.context.strokeStyle = '#7f7f7f';
++		this.context.lineWidth = this.getLineWidth();
++		this.context.setLineDash([6 * app.dpiScale, 4 * app.dpiScale]);
++		this.context.beginPath();
++		const offset = this.getLineOffset();
++		for (const x of HanjariGuideSection.positions('V')) {
++			const place = Math.round(x - view.pX1) + offset;
++			if (place < 0 || place > this.size[0]) continue;
++			this.context.moveTo(place, 0);
++			this.context.lineTo(place, this.size[1]);
++		}
++		for (const y of HanjariGuideSection.positions('H')) {
++			const place = Math.round(y - view.pY1) + offset;
++			if (place < 0 || place > this.size[1]) continue;
++			this.context.moveTo(0, place);
++			this.context.lineTo(this.size[0], place);
++		}
++		this.context.stroke();
++		this.context.restore();
++	}
++}
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index eab2008..edbd90c 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -371,7 +371,14 @@
+ 			'|',
+ 			[
+ 				'가이드',
+-				['가이드 표시=!HelplinesVisible', '가이드에 맞추기=!HelplinesUse'],
++				[
++					'가이드 표시=HelplinesVisible',
++					'|',
++					'세로 안내선 추가=CapturePoint?Action:string=AddVertical',
++					'가로 안내선 추가=CapturePoint?Action:string=AddHorizontal',
++					'|',
++					'가이드 제거=CapturePoint?Action:string=DeleteAll',
++				],
+ 			],
+ 			grid('!'),
+ 			'자=!ShowRuler',
+@@ -545,7 +552,7 @@
+ 		if (command.startsWith('.uno:' + SPACING_COMMAND))
+ 			return command === '.uno:' + SPACING_COMMAND + spacing;
+ 		return (
+-			/^\.uno:(Textdirection|Grid)/.test(command) &&
++			/^\.uno:(Textdirection|Grid|HelplinesVisible)/.test(command) &&
+ 			app.map.stateChangeHandler.getItemValue(command) === 'true'
+ 		);
+ 	};
+diff --git a/browser/src/layer/tile/ImpressTileLayer.js b/browser/src/layer/tile/ImpressTileLayer.js
+index e0a2f72..bfb66a1 100644
+--- a/browser/src/layer/tile/ImpressTileLayer.js
++++ b/browser/src/layer/tile/ImpressTileLayer.js
+@@ -12,7 +12,7 @@
+  * Impress tile layer is used to display a presentation document
+  */
+ 
+-/* global app $ cool RenderManager ViewLayoutVector ViewLayoutFileBased GraphicSelection PageGridSettings */
++/* global app $ cool RenderManager ViewLayoutVector ViewLayoutFileBased GraphicSelection PageGridSettings HanjariGuideSection */
+ 
+ // Single source of truth for Impress view modes. Keyed by the core
+ // 'contextchange' context. 'mode' is the persisted string, 'uno' enters the
+@@ -279,6 +279,7 @@ window.L.ImpressTileLayer = window.L.CanvasTileLayer.extend({
+ 		map.on('updateparts', this.onUpdateParts, this);
+ 		map.on('commandstatechanged', this._onSlideSectionsCommandState, this);
+ 		map.on('commandstatechanged', PageGridSettings.takeSpacing);
++		map.on('commandstatechanged', HanjariGuideSection.onState);
+ 		app.events.on('updatepermission', this.onUpdatePermission.bind(this));
+ 
+ 		if (!map._docPreviews) map._docPreviews = {};
+@@ -345,6 +346,7 @@ window.L.ImpressTileLayer = window.L.CanvasTileLayer.extend({
+ 			this,
+ 		);
+ 		this._map.off('commandstatechanged', PageGridSettings.takeSpacing);
++		this._map.off('commandstatechanged', HanjariGuideSection.onState);
+ 		this._preview.onRemove(this._map);
+ 	},
+ 
+@@ -718,6 +720,11 @@ window.L.ImpressTileLayer = window.L.CanvasTileLayer.extend({
+ 				}
+ 
+ 				app.impress.partList = Object.assign([], statusJSON.parts);
++				HanjariGuideSection.take(
++					statusJSON.guides !== undefined ?
++						statusJSON.guides
++					:	(statusJSON.parts[0] || {}).guides,
++				);
+ 				// A pick of a slide that is gone gets no confirmation, so it is dropped.
+ 				this._pendingPartPicks = this._pendingPartPicks.filter(
+ 					(part) => this.getIndexFromPart(part, statusJSON.parts) >= 0,
+diff --git a/engine/include/oox/ppt/presentationfragmenthandler.hxx b/engine/include/oox/ppt/presentationfragmenthandler.hxx
+index de12c32..0554eda 100644
+--- a/engine/include/oox/ppt/presentationfragmenthandler.hxx
++++ b/engine/include/oox/ppt/presentationfragmenthandler.hxx
+@@ -98,6 +98,8 @@ private:
+ 
+     bool mbEmbedTrueTypeFonts = false;
+     bool mbInSectionExtension = false;
++    /// 글머리: PowerPoint 2013부터의 안내선이 들어 있다
++    bool mbHasSlideGuides = false;
+ };
+ 
+ }
+diff --git a/engine/oox/source/ppt/presentationfragmenthandler.cxx b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+index 7314049..2d2ff4a 100644
+--- a/engine/oox/source/ppt/presentationfragmenthandler.cxx
++++ b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+@@ -48,7 +48,9 @@
+ #include <com/sun/star/i18n/ScriptType.hpp>
+ #include <com/sun/star/io/XInputStream.hpp>
+ #include <com/sun/star/text/XTextField.hpp>
++#include <com/sun/star/xml/dom/DocumentBuilder.hpp>
+ #include <com/sun/star/xml/dom/XDocument.hpp>
++#include <com/sun/star/xml/dom/XNodeList.hpp>
+ #include <com/sun/star/xml/sax/XFastSAXSerializable.hpp>
+ #include <com/sun/star/presentation/XPresentationPage.hpp>
+ #include <com/sun/star/task/XStatusIndicator.hpp>
+@@ -1177,6 +1179,36 @@ static void keepOlderCommentPart(const XmlFilterBase& rFilter)
+     }
+ }
+ 
++/// 글머리: 안내선 목록(p15:sldGuideLst)을 색과 이름까지 문서에 보관한다. 보기가 읽고, 저장할 때 다시 쓴다
++static void keepSlideGuides(XmlFilterBase& rFilter, const OUString& rFragmentPath)
++{
++    try
++    {
++        const uno::Reference<xml::dom::XDocument> xPresentation
++            = rFilter.importFragment(rFragmentPath);
++        if (!xPresentation.is())
++            return;
++        const uno::Reference<xml::dom::XNodeList> xLists = xPresentation->getElementsByTagNameNS(
++            u"http://schemas.microsoft.com/office/powerpoint/2012/main"_ustr, u"sldGuideLst"_ustr);
++        if (!xLists.is() || xLists->getLength() == 0)
++            return;
++
++        const uno::Reference<xml::dom::XDocument> xDocument
++            = xml::dom::DocumentBuilder::create(rFilter.getComponentContext())->newDocument();
++        xDocument->appendChild(xDocument->importNode(xLists->item(0), true));
++
++        uno::Reference<beans::XPropertySet> xDocProps(rFilter.getModel(), uno::UNO_QUERY_THROW);
++        comphelper::SequenceAsHashMap aGrabBag(xDocProps->getPropertyValue(u"InteropGrabBag"_ustr));
++        aGrabBag[u"OOXSlideGuides"_ustr] <<= xDocument;
++        xDocProps->setPropertyValue(u"InteropGrabBag"_ustr,
++                                    uno::Any(aGrabBag.getAsConstPropertyValueList()));
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("oox", "keepSlideGuides");
++    }
++}
++
+ void PresentationFragmentHandler::finalizeImport()
+ {
+     PowerPointImport& rFilter = dynamic_cast< PowerPointImport& >( getFilter() );
+@@ -1223,6 +1255,8 @@ void PresentationFragmentHandler::finalizeImport()
+                 importCustomSlideShow(maCustomShowList);
+ 
+             saveSections();
++            if (mbHasSlideGuides)
++                keepSlideGuides(rFilter, getFragmentPath());
+             applyNotesPageSize(rFilter.getModel(), maNotesSize);
+             if (mbOlderCommentsRead && !mbModernCommentsRead)
+                 keepOlderCommentPart(rFilter);
+@@ -1338,6 +1372,9 @@ static void keepPresentationAttributes(const XmlFilterBase& rFilter,
+             mbInSectionExtension = true;
+             return this;
+         }
++        // 글머리: [MS-PPTX] 2.3.1 Guide Extensions
++        if ( sUri == "{EFAFB233-063F-42B5-8137-9DF3F51BA10A}" )
++            mbHasSlideGuides = true;
+         return nullptr;
+     }
+     case P14_TOKEN( sectionLst ):
+diff --git a/engine/sd/qa/unit/uiimpress.cxx b/engine/sd/qa/unit/uiimpress.cxx
+index ff129c7..31c1fac 100644
+--- a/engine/sd/qa/unit/uiimpress.cxx
++++ b/engine/sd/qa/unit/uiimpress.cxx
+@@ -10480,6 +10480,129 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariGridSpacing)
+     CPPUNIT_ASSERT_EQUAL(Size(250, 250), getGrid());
+ }
+ 
++// 글머리: 안내선을 더하고 옮기고 지우며, pptx로 저장했다가 다시 열어도 남는다
++CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariGuides)
++{
++    createSdImpressDoc("pptx/two-content-both.pptx");
++    auto getView = [this]() {
++        auto* pDoc = dynamic_cast<SdXImpressDocument*>(mxComponent.get());
++        return pDoc->GetDocShell()->GetViewShell()->GetView();
++    };
++    auto getGuides
++        = [&getView]() -> const SdrHelpLineList& { return getView()->GetSdrPageView()->GetHelpLines(); };
++    auto run = [this](const OUString& rAction, sal_Int32 nIndex, sal_Int32 nValue) {
++        dispatchCommand(mxComponent, u".uno:CapturePoint"_ustr,
++                        { comphelper::makePropertyValue(u"Action"_ustr, rAction),
++                          comphelper::makePropertyValue(u"Index"_ustr, nIndex),
++                          comphelper::makePropertyValue(u"Value"_ustr, nValue) });
++    };
++    CPPUNIT_ASSERT(!getView()->IsHlplVisible());
++
++    run(u"AddVertical"_ustr, 0, 0);
++    run(u"AddVertical"_ustr, 0, 0);
++    run(u"AddHorizontal"_ustr, 0, 0);
++    CPPUNIT_ASSERT(getView()->IsHlplVisible());
++    CPPUNIT_ASSERT_EQUAL(sal_uInt16(3), getGuides().GetCount());
++    CPPUNIT_ASSERT_EQUAL(getGuides()[0].GetPos().X() + 441, getGuides()[1].GetPos().X());
++
++    // 한 번에 하나씩 되돌아가고, 처음으로 돌아가면 표시도 꺼진다
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(sal_uInt16(2), getGuides().GetCount());
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), getGuides().GetCount());
++    CPPUNIT_ASSERT(!getView()->IsHlplVisible());
++    for (int i = 0; i < 3; ++i)
++        dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(sal_uInt16(3), getGuides().GetCount());
++    CPPUNIT_ASSERT(getView()->IsHlplVisible());
++
++    run(u"Move"_ustr, 0, 2540);
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT(getGuides()[0].GetPos().X() != 2540);
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    run(u"Delete"_ustr, 1, 0);
++    run(u"Delete"_ustr, 7, 0); // 없는 안내선
++    CPPUNIT_ASSERT_EQUAL(sal_uInt16(2), getGuides().GetCount());
++
++    // 다른 보기 설정을 바꿔도 안내선이 숨지 않는다
++    dispatchCommand(mxComponent, u".uno:GridVisible"_ustr, {});
++    CPPUNIT_ASSERT(getView()->IsHlplVisible());
++    dispatchCommand(mxComponent, u".uno:GridVisible"_ustr, {});
++
++    saveAndReload(TestFilter::PPTX);
++    xmlDocUniquePtr pView = parseExport(u"ppt/viewProps.xml"_ustr);
++    static constexpr OString aCommon = "/p:viewPr/p:slideViewPr/p:cSldViewPr"_ostr;
++    assertXPath(pView, aCommon, "showGuides", u"1");
++    assertXPath(pView, aCommon + "/p:guideLst/p:guide", 2);
++    assertXPath(pView, aCommon + "/p:guideLst/p:guide[@orient='horz']", 1);
++    assertXPath(pView, aCommon + "/p:guideLst/p:guide[@pos='576']", 1);
++    // PowerPoint 2013부터 읽는 곳. 구역이 없어도 적는다
++    xmlDocUniquePtr pPresentation = parseExport(u"ppt/presentation.xml"_ustr);
++    static constexpr OString aExtended = "/p:presentation/p:extLst/p:ext"
++                                         "[@uri='{EFAFB233-063F-42B5-8137-9DF3F51BA10A}']"
++                                         "/p15:sldGuideLst/p15:guide"_ostr;
++    assertXPath(pPresentation, "/p:presentation/p:extLst/p:ext", 1);
++    assertXPath(pPresentation, aExtended, 2);
++    assertXPath(pPresentation, aExtended + "[@pos='576']/p15:clr/a:srgbClr", "val", u"A4A3A4");
++    CPPUNIT_ASSERT(getView()->IsHlplVisible());
++    CPPUNIT_ASSERT_EQUAL(sal_uInt16(2), getGuides().GetCount());
++    CPPUNIT_ASSERT_EQUAL(tools::Long(2540), getGuides()[1].GetPos().X());
++
++    run(u"DeleteAll"_ustr, 0, 0);
++    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), getGuides().GetCount());
++    CPPUNIT_ASSERT(!getView()->IsHlplVisible());
++}
++
++CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariGuidesInPresentation)
++{
++    static constexpr OString aExt = "/p:presentation/p:extLst/p:ext"_ostr;
++    auto getHelpLines = [this]() -> const SdrHelpLineList& {
++        auto* pDoc = dynamic_cast<SdXImpressDocument*>(mxComponent.get());
++        return pDoc->GetDocShell()->GetViewShell()->GetView()->GetSdrPageView()->GetHelpLines();
++    };
++    auto run = [this](const OUString& rAction) {
++        dispatchCommand(mxComponent, u".uno:CapturePoint"_ustr,
++                        { comphelper::makePropertyValue(u"Action"_ustr, rAction) });
++    };
++
++    // 둘 다 없음
++    createSdImpressDoc("pptx/two-content-both.pptx");
++    save(TestFilter::PPTX);
++    assertXPath(parseExport(u"ppt/presentation.xml"_ustr), "/p:presentation/p:extLst", 0);
++
++    // 구역만, 그리고 안내선을 더해 둘 다
++    createSdImpressDoc("pptx/slide-section-test.pptx");
++    save(TestFilter::PPTX);
++    xmlDocUniquePtr pXml = parseExport(u"ppt/presentation.xml"_ustr);
++    assertXPath(pXml, aExt, 1);
++    assertXPath(pXml, aExt + "/p14:sectionLst", 1);
++    run(u"AddVertical"_ustr);
++    save(TestFilter::PPTX);
++    pXml = parseExport(u"ppt/presentation.xml"_ustr);
++    assertXPath(pXml, "/p:presentation/p:extLst", 1);
++    assertXPath(pXml, aExt, 2);
++    assertXPath(pXml, aExt + "/p14:sectionLst/p14:section", 3);
++    assertXPath(pXml, aExt + "/p15:sldGuideLst/p15:guide", 1);
++
++    // PowerPoint가 적은 구역과 안내선. 모두 지우면 두 곳에서 다 없어진다
++    createSdImpressDoc("pptx/master-slides.pptx");
++    CPPUNIT_ASSERT_EQUAL(sal_uInt16(2), getHelpLines().GetCount());
++    CPPUNIT_ASSERT_EQUAL(tools::Long(16933), getHelpLines()[0].GetPos().X());
++    run(u"DeleteAll"_ustr);
++    save(TestFilter::PPTX);
++    pXml = parseExport(u"ppt/presentation.xml"_ustr);
++    assertXPath(pXml, aExt + "/p14:sectionLst", 1);
++    assertXPath(pXml, aExt + "/p15:sldGuideLst", 1);
++    assertXPath(pXml, aExt + "/p15:sldGuideLst/p15:guide", 0);
++    assertXPath(parseExport(u"ppt/viewProps.xml"_ustr),
++                "/p:viewPr/p:slideViewPr/p:cSldViewPr/p:guideLst/p:guide", 0);
++
++    // 두 곳이 다르면 presentation.xml을 따른다. 여기에는 비어 있고 viewProps.xml에만 둘이 있다
++    createSdImpressDoc("pptx/tdf128213.pptx");
++    CPPUNIT_ASSERT_EQUAL(sal_uInt16(0), getHelpLines().GetCount());
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sd/sdi/sdraw.sdi b/engine/sd/sdi/sdraw.sdi
+index b3ce193..2176789 100644
+--- a/engine/sd/sdi/sdraw.sdi
++++ b/engine/sd/sdi/sdraw.sdi
+@@ -218,7 +218,7 @@ SfxVoidItem Break SID_BREAK
+ ]
+ 
+ SfxVoidItem CapturePoint SID_CAPTUREPOINT
+-(SfxStringItem Action FN_PARAM_1, SfxInt32Item Value FN_PARAM_2)
++(SfxStringItem Action FN_PARAM_1, SfxInt32Item Value FN_PARAM_2, SfxInt32Item Index FN_PARAM_3)
+ [
+     AutoUpdate = FALSE,
+     FastCall = FALSE,
+diff --git a/engine/sd/source/filter/eppt/epptooxml.hxx b/engine/sd/source/filter/eppt/epptooxml.hxx
+index f5bc57a..746a56e 100644
+--- a/engine/sd/source/filter/eppt/epptooxml.hxx
++++ b/engine/sd/source/filter/eppt/epptooxml.hxx
+@@ -148,7 +148,9 @@ private:
+     void writeDocumentProperties();
+ 
+     void WriteCustomSlideShow();
+-    void WriteSections();
++    /// 글머리: p:extLst를 연 채 두었으면 true. WriteSlideGuides가 이어 쓰고 닫는다
++    bool WriteSections();
++    void WriteSlideGuides(bool bExtLstOpen);
+ 
+     void AddLayoutIdAndRelation( const ::sax_fastparser::FSHelperPtr& pFS, sal_Int32 nLayoutFileId );
+ 
+diff --git a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+index ce3de26..569b64b 100644
+--- a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
++++ b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+@@ -51,6 +51,7 @@
+ #include <o3tl/safeint.hxx>
+ #include <o3tl/float_int_conversion.hxx>
+ #include <o3tl/unit_conversion.hxx>
++#include <comphelper/seqstream.hxx>
+ #include <comphelper/sequenceashashmap.hxx>
+ #include <oox/token/tokenmap.hxx>
+ #include <map>
+@@ -1146,7 +1147,7 @@ bool PowerPointExport::exportDocument()
+ 
+     WriteModifyVerifier();
+ 
+-    WriteSections();
++    WriteSlideGuides(WriteSections());
+ 
+     mPresentationFS->endElementNS(XML_p, XML_presentation);
+     mPresentationFS->endDocument();
+@@ -1545,16 +1546,16 @@ void PowerPointExport::WriteCustomSlideShow()
+     mPresentationFS->endElementNS(XML_p, XML_custShowLst);
+ }
+ 
+-void PowerPointExport::WriteSections()
++bool PowerPointExport::WriteSections()
+ {
+     if (!mXModel->getPropertySetInfo()->hasPropertyByName(u"SlideSections"_ustr))
+-        return;
++        return false;
+ 
+     cpo::uno::Sequence<beans::PropertyValue> aSectionList;
+     mXModel->getPropertyValue(u"SlideSections"_ustr) >>= aSectionList;
+ 
+     if (!aSectionList.hasElements())
+-        return;
++        return false;
+ 
+     // Build page-name-to-index map for resolving slide names to IDs. The canvas page, the first
+     // page when there is one, is not exported, so it has no slide id, and the slides after it are
+@@ -1643,7 +1644,42 @@ void PowerPointExport::WriteSections()
+ 
+     mPresentationFS->endElementNS(XML_p14, XML_sectionLst);
+     mPresentationFS->endElementNS(XML_p, XML_ext);
+-    mPresentationFS->endElementNS(XML_p, XML_extLst);
++    return true;
++}
++
++void PowerPointExport::WriteSlideGuides(bool bExtLstOpen)
++{
++    // 글머리: 안내선 목록(p15:sldGuideLst). 색과 이름을 잃지 않도록 보관한 것을 그대로 옮긴다
++    const comphelper::SequenceAsHashMap aGrabBag(mXModel->getPropertyValue(u"InteropGrabBag"_ustr));
++    uno::Reference<xml::sax::XSAXSerializable> xSerializable;
++    if (const auto it = aGrabBag.find(u"OOXSlideGuides"_ustr); it != aGrabBag.end())
++        xSerializable.set(it->second, uno::UNO_QUERY);
++    if (xSerializable.is())
++    {
++        cpo::uno::Sequence<sal_Int8> aBytes;
++        const uno::Reference<xml::sax::XWriter> xWriter
++            = xml::sax::Writer::create(comphelper::getProcessComponentContext());
++        xWriter->setOutputStream(
++            uno::Reference<io::XOutputStream>(new comphelper::OSequenceOutputStream(aBytes)));
++        xSerializable->serialize(xWriter, uno::Sequence<beans::StringPair>());
++
++        // 앞의 <?xml ...?>는 뺀다
++        std::string_view aList(reinterpret_cast<const char*>(aBytes.getConstArray()),
++                               aBytes.getLength());
++        if (const size_t nEnd = aList.find("?>"); nEnd != std::string_view::npos)
++            aList.remove_prefix(nEnd + 2);
++
++        if (!bExtLstOpen)
++            mPresentationFS->startElementNS(XML_p, XML_extLst);
++        bExtLstOpen = true;
++        // [MS-PPTX] 2.3.1 Guide Extensions
++        mPresentationFS->startElementNS(XML_p, XML_ext, XML_uri,
++                                        "{EFAFB233-063F-42B5-8137-9DF3F51BA10A}");
++        mPresentationFS->write(aList);
++        mPresentationFS->endElementNS(XML_p, XML_ext);
++    }
++    if (bExtLstOpen)
++        mPresentationFS->endElementNS(XML_p, XML_extLst);
+ }
+ 
+ void PowerPointExport::ImplWriteBackground(const FSHelperPtr& pFS, const Reference< XPropertySet >& rXPropSet)
+diff --git a/engine/sd/source/ui/inc/DrawViewShell.hxx b/engine/sd/source/ui/inc/DrawViewShell.hxx
+index 47d73be..40c3ede 100644
+--- a/engine/sd/source/ui/inc/DrawViewShell.hxx
++++ b/engine/sd/source/ui/inc/DrawViewShell.hxx
+@@ -188,6 +188,8 @@ public:
+     HanjariViewState GetHanjariViewState() const;
+     /// 이 보기만 바꾸고 화면에 알린다. 파일과 실행 취소는 ChangeHanjariViewState가 맡는다
+     void            SetHanjariViewState(const HanjariViewState& rState);
++    /// 글머리: 보이는 안내선. "V12700,H9525"처럼 방향과 1/100mm 자리를 엔진의 차례대로 적는다
++    OString         GetHanjariGuides() const;
+     void            GetOptionsBarState(SfxItemSet& rSet);
+ 
+     void            ExecRuler(SfxRequest& rReq);
+diff --git a/engine/sd/source/ui/inc/HanjariViewProps.hxx b/engine/sd/source/ui/inc/HanjariViewProps.hxx
+index dccc1d1..4572704 100644
+--- a/engine/sd/source/ui/inc/HanjariViewProps.hxx
++++ b/engine/sd/source/ui/inc/HanjariViewProps.hxx
+@@ -10,6 +10,7 @@
+ #pragma once
+ 
+ #include <rtl/ustring.hxx>
++#include <svx/svdhlpln.hxx>
+ #include <tools/gen.hxx>
+ 
+ class SdDrawDocument;
+@@ -19,7 +20,8 @@ namespace sd
+ class FrameView;
+ 
+ // 글머리: pptx의 보기 설정(ppt/viewProps.xml). 가져오기가 문서에 통째로 보관했다가 저장할 때
+-// 그대로 쓰므로(OOXViewProps), 여기서 고친 값은 따로 내보내지 않아도 파일에 남는다
++// 그대로 쓰므로(OOXViewProps), 여기서 고친 값은 따로 내보내지 않아도 파일에 남는다. 안내선은
++// PowerPoint 2013부터 ppt/presentation.xml에도 적으므로(OOXSlideGuides) 두 곳을 함께 고친다
+ 
+ /// 파일마다 다른 보기 설정. 실행 취소는 이것의 앞뒤를 들고 있다가 통째로 되돌린다
+ struct HanjariViewState
+@@ -30,11 +32,14 @@ struct HanjariViewState
+     double mfSnapGridY = 0;
+     /// 파일에 적힌 눈금선 간격(EMU). 적혀 있지 않으면 비어 있다
+     OUString maStoredSpacing;
++    /// 슬라이드의 안내선. 모든 슬라이드가 함께 쓴다
++    SdrHelpLineList maGuides;
++    bool mbGuidesVisible = false;
+ 
+     bool operator==(const HanjariViewState&) const = default;
+ };
+ 
+-/// 저장된 눈금선 간격을 새로 여는 보기에 넣는다. 없는 값은 건드리지 않는다
++/// 저장된 눈금선 간격과 안내선을 새로 여는 보기에 넣는다. 없는 간격은 건드리지 않는다
+ void ReadHanjariViewProps(SdDrawDocument& rDoc, FrameView& rView);
+ 
+ /// 파일에 적힌 눈금선 간격(EMU), 없으면 빈 글
+diff --git a/engine/sd/source/ui/unoidl/unomodel.cxx b/engine/sd/source/ui/unoidl/unomodel.cxx
+index f9a0ea8..1f81f2f 100644
+--- a/engine/sd/source/ui/unoidl/unomodel.cxx
++++ b/engine/sd/source/ui/unoidl/unomodel.cxx
+@@ -7468,6 +7468,7 @@ std::string SdXImpressDocument::getPartInfo(int nPart)
+     jsonWriter.put("mode", getEditMode());
+     jsonWriter.put("gridSnapEnabled", pViewSh->GetDrawView()->IsGridSnap());
+     jsonWriter.put("gridVisible", pViewSh->GetDrawView()->IsGridVisible());
++    jsonWriter.put("guides", pViewSh->GetHanjariGuides());
+ 
+     // Below information is useful when grid snapping is enabled. It let's to calculate the points we can snap to.
+     const Size gridCoarse = pViewSh->GetDrawView()->GetGridCoarse();
+diff --git a/engine/sd/source/ui/view/HanjariViewProps.cxx b/engine/sd/source/ui/view/HanjariViewProps.cxx
+index b4e34cb..828716f 100644
+--- a/engine/sd/source/ui/view/HanjariViewProps.cxx
++++ b/engine/sd/source/ui/view/HanjariViewProps.cxx
+@@ -16,9 +16,13 @@
+ #include <com/sun/star/xml/dom/XElement.hpp>
+ #include <com/sun/star/xml/dom/XNode.hpp>
+ 
++#include <algorithm>
++#include <cmath>
+ #include <initializer_list>
+ #include <memory>
+ #include <string_view>
++#include <utility>
++#include <vector>
+ 
+ #include <comphelper/diagnose_ex.hxx>
+ #include <comphelper/processfactory.hxx>
+@@ -26,6 +30,7 @@
+ #include <o3tl/unit_conversion.hxx>
+ #include <sfx2/viewsh.hxx>
+ #include <svl/undo.hxx>
++#include <svx/svdhlpln.hxx>
+ 
+ #include <DrawDocShell.hxx>
+ #include <DrawViewShell.hxx>
+@@ -44,17 +49,27 @@ namespace
+ {
+ constexpr OUString gaPptNamespace
+     = u"http://schemas.openxmlformats.org/presentationml/2006/main"_ustr;
++constexpr OUString gaDrawingNamespace
++    = u"http://schemas.openxmlformats.org/drawingml/2006/main"_ustr;
++constexpr OUString gaExtendedNamespace
++    = u"http://schemas.microsoft.com/office/powerpoint/2012/main"_ustr;
+ constexpr OUString gaGrabBag = u"InteropGrabBag"_ustr;
+ constexpr OUString gaViewProps = u"OOXViewProps"_ustr;
++/// ppt/presentation.xml의 p15:sldGuideLst
++constexpr OUString gaSlideGuides = u"OOXSlideGuides"_ustr;
+ 
+ // PowerPoint의 가장 좁은 간격(0.1cm)과 가장 넓은 간격(5.08cm). 단위는 EMU
+ constexpr sal_Int64 gnMinSpacing = 36000;
+ constexpr sal_Int64 gnMaxSpacing = 1828800;
+ 
+-uno::Reference<xml::dom::XElement> getRoot(SdXImpressDocument& rModel)
++// 안내선의 자리는 1/576인치 단위로 적는다
++constexpr double gfGuideToMm100 = 2540.0 / 576.0;
++
++/// 가져오기가 문서에 보관해 둔 부분의 뿌리, 없으면 빈 것
++uno::Reference<xml::dom::XElement> getRoot(SdXImpressDocument& rModel, const OUString& rKey)
+ {
+     const comphelper::SequenceAsHashMap aBag(rModel.getPropertyValue(gaGrabBag));
+-    const auto it = aBag.find(gaViewProps);
++    const auto it = aBag.find(rKey);
+     uno::Reference<xml::dom::XDocument> xDocument;
+     if (it != aBag.end())
+         it->second >>= xDocument;
+@@ -63,6 +78,19 @@ uno::Reference<xml::dom::XElement> getRoot(SdXImpressDocument& rModel)
+     return xDocument->getDocumentElement();
+ }
+ 
++uno::Reference<xml::dom::XElement> createRoot(SdXImpressDocument& rModel, const OUString& rKey,
++                                              const OUString& rNamespace, const OUString& rName)
++{
++    const uno::Reference<xml::dom::XDocument> xDocument
++        = xml::dom::DocumentBuilder::create(comphelper::getProcessComponentContext())
++              ->newDocument();
++    xDocument->appendChild(xDocument->createElementNS(rNamespace, rName));
++    comphelper::SequenceAsHashMap aBag(rModel.getPropertyValue(gaGrabBag));
++    aBag[rKey] <<= xDocument;
++    rModel.setPropertyValue(gaGrabBag, uno::Any(aBag.getAsConstPropertyValueList()));
++    return xDocument->getDocumentElement();
++}
++
+ uno::Reference<xml::dom::XElement> findChild(const uno::Reference<xml::dom::XElement>& xParent,
+                                              std::u16string_view rName)
+ {
+@@ -99,6 +127,87 @@ ensureChild(const uno::Reference<xml::dom::XElement>& xParent, const OUString& r
+     xParent->appendChild(xNew);
+     return xNew;
+ }
++
++std::vector<uno::Reference<xml::dom::XElement>>
++getGuides(const uno::Reference<xml::dom::XElement>& xList)
++{
++    std::vector<uno::Reference<xml::dom::XElement>> aGuides;
++    if (!xList.is())
++        return aGuides;
++    for (uno::Reference<xml::dom::XNode> xNode = xList->getFirstChild(); xNode.is();
++         xNode = xNode->getNextSibling())
++    {
++        const uno::Reference<xml::dom::XElement> xGuide(xNode, uno::UNO_QUERY);
++        if (xGuide.is() && xGuide->getLocalName() == "guide")
++            aGuides.push_back(xGuide);
++    }
++    return aGuides;
++}
++
++bool isHorizontal(const uno::Reference<xml::dom::XElement>& xGuide)
++{
++    return xGuide->getAttribute(u"orient"_ustr) == "horz";
++}
++
++/// 목록을 안내선에 맞춘다. 그대로인 안내선은 색과 이름까지 남도록 건드리지 않는다.
++/// bExtended면 presentation.xml의 것([MS-PPTX] 2.4.3.3 CT_ExtendedGuide)이라 번호와 색이 더 있다
++void writeGuides(const uno::Reference<xml::dom::XElement>& xList, const SdrHelpLineList& rGuides,
++                 bool bExtended)
++{
++    std::vector<std::pair<bool, sal_Int32>> aMissing; // 가로인지, 1/576인치 자리
++    for (sal_uInt16 i = 0; i < rGuides.GetCount(); ++i)
++    {
++        const SdrHelpLine& rGuide = rGuides[i];
++        if (rGuide.GetKind() == SdrHelpLineKind::Point)
++            continue;
++        const bool bHorizontal = rGuide.GetKind() == SdrHelpLineKind::Horizontal;
++        const ::tools::Long nPos = bHorizontal ? rGuide.GetPos().Y() : rGuide.GetPos().X();
++        aMissing.emplace_back(bHorizontal, sal_Int32(std::lround(nPos / gfGuideToMm100)));
++    }
++
++    sal_Int64 nLastId = 0;
++    for (const uno::Reference<xml::dom::XElement>& xGuide : getGuides(xList))
++    {
++        nLastId = std::max(nLastId, xGuide->getAttribute(u"id"_ustr).toInt64());
++        const auto it
++            = std::find(aMissing.begin(), aMissing.end(),
++                        std::pair(isHorizontal(xGuide),
++                                  xGuide->getAttribute(u"pos"_ustr).toInt32()));
++        if (it != aMissing.end())
++            aMissing.erase(it);
++        else
++            xList->removeChild(xGuide);
++    }
++
++    const uno::Reference<xml::dom::XDocument> xDocument = xList->getOwnerDocument();
++    const uno::Reference<xml::dom::XElement> xExtensions = findChild(xList, u"extLst");
++    for (const auto& [bHorizontal, nPos] : aMissing)
++    {
++        const uno::Reference<xml::dom::XElement> xGuide
++            = bExtended ? xDocument->createElementNS(gaExtendedNamespace, u"p15:guide"_ustr)
++                        : xDocument->createElementNS(gaPptNamespace, u"p:guide"_ustr);
++        if (bExtended)
++            xGuide->setAttribute(u"id"_ustr, OUString::number(++nLastId));
++        if (bHorizontal)
++            xGuide->setAttribute(u"orient"_ustr, u"horz"_ustr);
++        xGuide->setAttribute(u"pos"_ustr, OUString::number(nPos));
++        if (bExtended)
++        {
++            xGuide->setAttribute(u"userDrawn"_ustr, u"1"_ustr);
++            const uno::Reference<xml::dom::XElement> xColor
++                = xDocument->createElementNS(gaExtendedNamespace, u"p15:clr"_ustr);
++            const uno::Reference<xml::dom::XElement> xValue
++                = xDocument->createElementNS(gaDrawingNamespace, u"a:srgbClr"_ustr);
++            xValue->setAttribute(u"val"_ustr, u"A4A3A4"_ustr); // PowerPoint의 처음 색
++            xColor->appendChild(xValue);
++            xGuide->appendChild(xColor);
++        }
++        if (xExtensions.is())
++            xList->insertBefore(xGuide, xExtensions);
++        else
++            xList->appendChild(xGuide);
++    }
++}
+ }
+ 
+ void ReadHanjariViewProps(SdDrawDocument& rDoc, FrameView& rView)
+@@ -109,7 +218,7 @@ void ReadHanjariViewProps(SdDrawDocument& rDoc, FrameView& rView)
+ 
+     try
+     {
+-        const uno::Reference<xml::dom::XElement> xRoot = getRoot(*pModel);
++        const uno::Reference<xml::dom::XElement> xRoot = getRoot(*pModel, gaViewProps);
+         if (const uno::Reference<xml::dom::XElement> xGrid = findChild(xRoot, u"gridSpacing");
+             xGrid.is())
+         {
+@@ -123,6 +232,26 @@ void ReadHanjariViewProps(SdDrawDocument& rDoc, FrameView& rView)
+                 rView.SetSnapGridWidth(nSpacing, nSpacing);
+             }
+         }
++
++        const uno::Reference<xml::dom::XElement> xCommon
++            = findChild(findChild(xRoot, u"slideViewPr"), u"cSldViewPr");
++        // PowerPoint 2013부터는 presentation.xml의 것을 쓰고, 옛 판을 위해 여기에도 같은 것을 적는다
++        uno::Reference<xml::dom::XElement> xList = getRoot(*pModel, gaSlideGuides);
++        if (!xList.is())
++            xList = findChild(xCommon, u"guideLst");
++        SdrHelpLineList aGuides;
++        for (const uno::Reference<xml::dom::XElement>& xGuide : getGuides(xList))
++        {
++            const ::tools::Long nPos
++                = std::lround(xGuide->getAttribute(u"pos"_ustr).toInt32() * gfGuideToMm100);
++            if (isHorizontal(xGuide))
++                aGuides.Insert(SdrHelpLine(SdrHelpLineKind::Horizontal, Point(0, nPos)));
++            else
++                aGuides.Insert(SdrHelpLine(SdrHelpLineKind::Vertical, Point(nPos, 0)));
++        }
++        const OUString aShow = xCommon.is() ? xCommon->getAttribute(u"showGuides"_ustr) : OUString();
++        rView.SetStandardHelpLines(aGuides);
++        rView.SetHlplVisible(aGuides.GetCount() && (aShow == "1" || aShow == "true"));
+     }
+     catch (const uno::Exception&)
+     {
+@@ -138,7 +267,7 @@ OUString GetHanjariStoredSpacing(SdDrawDocument& rDoc)
+     try
+     {
+         if (const uno::Reference<xml::dom::XElement> xGrid
+-            = findChild(getRoot(*pModel), u"gridSpacing");
++            = findChild(getRoot(*pModel, gaViewProps), u"gridSpacing");
+             xGrid.is())
+             return xGrid->getAttribute(u"cx"_ustr);
+     }
+@@ -159,19 +288,10 @@ void writeViewProps(SdDrawDocument& rDoc, const HanjariViewState& rState)
+ 
+     try
+     {
+-        uno::Reference<xml::dom::XElement> xRoot = getRoot(*pModel);
++        uno::Reference<xml::dom::XElement> xRoot = getRoot(*pModel, gaViewProps);
++        // 보기 설정이 없던 문서(새 문서 등)
+         if (!xRoot.is())
+-        {
+-            // 보기 설정이 없던 문서(새 문서 등)
+-            const uno::Reference<xml::dom::XDocument> xDocument
+-                = xml::dom::DocumentBuilder::create(comphelper::getProcessComponentContext())
+-                      ->newDocument();
+-            xDocument->appendChild(xDocument->createElementNS(gaPptNamespace, u"p:viewPr"_ustr));
+-            comphelper::SequenceAsHashMap aBag(pModel->getPropertyValue(gaGrabBag));
+-            aBag[gaViewProps] <<= xDocument;
+-            pModel->setPropertyValue(gaGrabBag, uno::Any(aBag.getAsConstPropertyValueList()));
+-            xRoot = xDocument->getDocumentElement();
+-        }
++            xRoot = createRoot(*pModel, gaViewProps, gaPptNamespace, u"p:viewPr"_ustr);
+ 
+         if (!rState.maStoredSpacing.isEmpty())
+         {
+@@ -183,6 +303,49 @@ void writeViewProps(SdDrawDocument& rDoc, const HanjariViewState& rState)
+         else if (const uno::Reference<xml::dom::XElement> xGrid = findChild(xRoot, u"gridSpacing");
+                  xGrid.is())
+             xRoot->removeChild(xGrid);
++
++        const SdrHelpLineList& rGuides = rState.maGuides;
++        uno::Reference<xml::dom::XElement> xExtended = getRoot(*pModel, gaSlideGuides);
++        if (!rGuides.GetCount() && !xExtended.is()
++            && !findChild(findChild(xRoot, u"slideViewPr"), u"cSldViewPr").is())
++            return;
++
++        const uno::Reference<xml::dom::XElement> xCommon = ensureChild(
++            ensureChild(xRoot, u"slideViewPr"_ustr,
++                        { u"outlineViewPr", u"notesTextViewPr", u"sorterViewPr", u"notesViewPr",
++                          u"gridSpacing", u"extLst" }),
++            u"cSldViewPr"_ustr, { u"extLst" });
++        xCommon->setAttribute(u"showGuides"_ustr, rState.mbGuidesVisible ? u"1"_ustr : u"0"_ustr);
++
++        const uno::Reference<xml::dom::XDocument> xDocument = xRoot->getOwnerDocument();
++        if (!findChild(xCommon, u"cViewPr").is())
++        {
++            // 스키마가 꼭 있어야 한다고 정한 배율과 자리
++            const uno::Reference<xml::dom::XElement> xView
++                = ensureChild(xCommon, u"cViewPr"_ustr, { u"guideLst" });
++            const uno::Reference<xml::dom::XElement> xScale
++                = ensureChild(xView, u"scale"_ustr, {});
++            for (const OUString& rName : { u"a:sx"_ustr, u"a:sy"_ustr })
++            {
++                const uno::Reference<xml::dom::XElement> xRatio
++                    = xDocument->createElementNS(gaDrawingNamespace, rName);
++                xRatio->setAttribute(u"n"_ustr, u"100"_ustr);
++                xRatio->setAttribute(u"d"_ustr, u"100"_ustr);
++                xScale->appendChild(xRatio);
++            }
++            const uno::Reference<xml::dom::XElement> xOrigin
++                = ensureChild(xView, u"origin"_ustr, {});
++            xOrigin->setAttribute(u"x"_ustr, u"0"_ustr);
++            xOrigin->setAttribute(u"y"_ustr, u"0"_ustr);
++        }
++
++        const uno::Reference<xml::dom::XElement> xList
++            = ensureChild(xCommon, u"guideLst"_ustr, {});
++        writeGuides(xList, rGuides, /*bExtended=*/false);
++        if (!xExtended.is())
++            xExtended = createRoot(*pModel, gaSlideGuides, gaExtendedNamespace,
++                                   u"p15:sldGuideLst"_ustr);
++        writeGuides(xExtended, rGuides, /*bExtended=*/true);
+     }
+     catch (const uno::Exception&)
+     {
+@@ -193,8 +356,8 @@ void writeViewProps(SdDrawDocument& rDoc, const HanjariViewState& rState)
+ void applyViewState(SdDrawDocument& rDoc, const HanjariViewState& rState)
+ {
+     writeViewProps(rDoc, rState);
+-    for (SfxViewShell* pShell = SfxViewShell::GetFirst(); pShell;
+-         pShell = SfxViewShell::GetNext(*pShell))
++    for (SfxViewShell* pShell = SfxViewShell::GetFirst(false); pShell;
++         pShell = SfxViewShell::GetNext(*pShell, false))
+     {
+         auto* pBase = dynamic_cast<ViewShellBase*>(pShell);
+         if (!pBase || !rDoc.GetDocSh() || pBase->GetDocShell() != rDoc.GetDocSh())
+diff --git a/engine/sd/source/ui/view/drviewsg.cxx b/engine/sd/source/ui/view/drviewsg.cxx
+index d56fb3f..c25e23b 100644
+--- a/engine/sd/source/ui/view/drviewsg.cxx
++++ b/engine/sd/source/ui/view/drviewsg.cxx
+@@ -18,6 +18,11 @@
+  */
+ 
+ #include <algorithm>
++#include <utility>
++
++#include <rtl/strbuf.hxx>
++#include <svx/svdhlpln.hxx>
++#include <svx/svdpagv.hxx>
+ 
+ #include <DrawViewShell.hxx>
+ #include <ViewShellImplementation.hxx>
+@@ -42,6 +47,7 @@
+ #include <COKit/COKit.hxx>
+ 
+ #include <drawdoc.hxx>
++#include <sdpage.hxx>
+ #include <sdmod.hxx>
+ #include <optsitem.hxx>
+ #include <FrameView.hxx>
+@@ -103,6 +109,23 @@ void DrawViewShell::GetIMapState( SfxItemSet& rSet )
+     rSet.Put( SfxBoolItem( SID_IMAP_EXEC, bDisable ) );
+ }
+ 
++// 글머리: 첫 안내선은 슬라이드 가운데에, 다음 것은 가장 먼 안내선에서 100/576인치 떨어진 곳에 둔다
++static void lcl_addGuide(SdrHelpLineList& rGuides, SdrHelpLineKind eKind, ::tools::Long nLength)
++{
++    constexpr ::tools::Long nStep = 441;
++    const bool bVertical = eKind == SdrHelpLineKind::Vertical;
++    ::tools::Long nFarthest = -1;
++    for (sal_uInt16 i = 0; i < rGuides.GetCount(); ++i)
++    {
++        const Point& rPos = std::as_const(rGuides)[i].GetPos();
++        if (std::as_const(rGuides)[i].GetKind() == eKind)
++            nFarthest = std::max(nFarthest, bVertical ? rPos.X() : rPos.Y());
++    }
++    const ::tools::Long nPos
++        = nFarthest < 0 ? nLength / 2 : std::min(nFarthest + nStep, nLength);
++    rGuides.Insert(SdrHelpLine(eKind, bVertical ? Point(nPos, 0) : Point(0, nPos)));
++}
++
+ void DrawViewShell::ExecOptionsBar( SfxRequest& rReq )
+ {
+     bool   bDefault = false;
+@@ -147,6 +170,28 @@ void DrawViewShell::ExecOptionsBar( SfxRequest& rReq )
+ 
+         case SID_HELPLINES_VISIBLE: // not here yet!
+         {
++            if (const SdrPageView* pPageView = mpDrawView->GetSdrPageView();
++                pPageView && comphelper::COKit::isActive())
++            {
++                // 글머리: 안내선은 문서마다 다르므로 앱 설정에 적지 않는다. 하나도 없는데 켜면
++                // 기존 한자리처럼 가운데에 세로와 가로를 하나씩 만든다
++                if (mePageKind != PageKind::Standard)
++                    return;
++                const HanjariViewState aOld(GetHanjariViewState());
++                HanjariViewState aNew(aOld);
++                SdrHelpLineList& aGuides = aNew.maGuides;
++                aNew.mbGuidesVisible = !aGuides.GetCount() || !aOld.mbGuidesVisible;
++                if (!aGuides.GetCount())
++                {
++                    const Size aSize(getCurrentPage()->GetSize());
++                    lcl_addGuide(aGuides, SdrHelpLineKind::Vertical, aSize.Width());
++                    lcl_addGuide(aGuides, SdrHelpLineKind::Horizontal, aSize.Height());
++                }
++                ChangeHanjariViewState(*GetDoc(), aOld, aNew);
++                Invalidate(nSlot);
++                rReq.Done();
++                return;
++            }
+             if ( GetDoc()->GetDocumentType() == DocumentType::Impress )
+                 officecfg::Office::Impress::Layout::Display::Helpline::set(!mpDrawView->IsHlplVisible(), batch);
+             else
+@@ -239,12 +284,15 @@ void DrawViewShell::ExecOptionsBar( SfxRequest& rReq )
+     // SfxGetpApp()->SaveConfiguration();
+     WriteFrameViewData();
+ 
+-    // 글머리: 눈금선 간격은 문서마다 다르므로 앱 설정으로 되돌아가지 않게 한다
++    // 글머리: 눈금선 간격과 안내선은 문서마다 다르므로 앱 설정으로 되돌아가지 않게 한다
+     const Size aGridCoarse(mpFrameView->GetGridCoarse());
+     const Size aGridFine(mpFrameView->GetGridFine());
+     const double fSnapX = mpFrameView->GetSnapGridWidthX();
+     const double fSnapY = mpFrameView->GetSnapGridWidthY();
++    const bool bGuides = mpFrameView->IsHlplVisible();
+     mpFrameView->Update( pOptions );
++    if (nSlot != SID_HELPLINES_VISIBLE)
++        mpFrameView->SetHlplVisible(bGuides);
+     mpFrameView->SetGridCoarse(aGridCoarse);
+     mpFrameView->SetGridFine(aGridFine);
+     mpFrameView->SetSnapGridWidth(fSnapX, fSnapY);
+@@ -259,6 +307,7 @@ void DrawViewShell::ExecHanjariGuides(const SfxRequest& rReq)
+ {
+     const SfxStringItem* pAction = rReq.GetArg<SfxStringItem>(FN_PARAM_1);
+     const SfxInt32Item* pValue = rReq.GetArg<SfxInt32Item>(FN_PARAM_2);
++    const SfxInt32Item* pIndex = rReq.GetArg<SfxInt32Item>(FN_PARAM_3);
+     if (!pAction)
+         return;
+ 
+@@ -272,10 +321,49 @@ void DrawViewShell::ExecHanjariGuides(const SfxRequest& rReq)
+         aNew.mfSnapGridX = aNew.mfSnapGridY = nSpacing;
+         aNew.maStoredSpacing = OUString::number(
+             o3tl::convert(sal_Int64(nSpacing), o3tl::Length::mm100, o3tl::Length::emu));
++        ChangeHanjariViewState(*GetDoc(), aOld, aNew);
++        return;
+     }
++
++    const SdrPageView* pPageView = mpDrawView->GetSdrPageView();
++    if (!pPageView || mePageKind != PageKind::Standard)
++        return;
++
++    const OUString& rAction = pAction->GetValue();
++    SdrHelpLineList& aGuides = aNew.maGuides;
++    bool& bVisible = aNew.mbGuidesVisible;
++    const Size aSize(getCurrentPage()->GetSize());
++    const bool bKnown
++        = pIndex && pIndex->GetValue() >= 0 && pIndex->GetValue() < aGuides.GetCount();
++
++    if (rAction == "AddVertical")
++    {
++        lcl_addGuide(aGuides, SdrHelpLineKind::Vertical, aSize.Width());
++        bVisible = true;
++    }
++    else if (rAction == "AddHorizontal")
++    {
++        lcl_addGuide(aGuides, SdrHelpLineKind::Horizontal, aSize.Height());
++        bVisible = true;
++    }
++    else if (rAction == "Move" && bKnown && pValue)
++    {
++        SdrHelpLine& rGuide = aGuides[pIndex->GetValue()];
++        const ::tools::Long nPos = pValue->GetValue();
++        if (rGuide.GetKind() == SdrHelpLineKind::Vertical)
++            rGuide.SetPos(Point(std::clamp<::tools::Long>(nPos, 0, aSize.Width()), 0));
++        else
++            rGuide.SetPos(Point(0, std::clamp<::tools::Long>(nPos, 0, aSize.Height())));
++    }
++    else if (rAction == "Delete" && bKnown)
++        aGuides.Delete(pIndex->GetValue());
++    else if (rAction == "DeleteAll")
++        aGuides = SdrHelpLineList();
+     else
+         return;
+ 
++    // 마지막 안내선을 지우면 표시도 꺼진다
++    aNew.mbGuidesVisible = aNew.mbGuidesVisible && aGuides.GetCount();
+     ChangeHanjariViewState(*GetDoc(), aOld, aNew);
+ }
+ 
+@@ -287,6 +375,11 @@ HanjariViewState DrawViewShell::GetHanjariViewState() const
+     aState.mfSnapGridX = mpDrawView->GetSnapGridWidthX();
+     aState.mfSnapGridY = mpDrawView->GetSnapGridWidthY();
+     aState.maStoredSpacing = GetHanjariStoredSpacing(*GetDoc());
++    const SdrPageView* pPageView = mpDrawView->GetSdrPageView();
++    aState.maGuides = pPageView && mePageKind == PageKind::Standard
++                          ? pPageView->GetHelpLines()
++                          : mpFrameView->GetStandardHelpLines();
++    aState.mbGuidesVisible = mpDrawView->IsHlplVisible();
+     return aState;
+ }
+ 
+@@ -298,7 +391,14 @@ void DrawViewShell::SetHanjariViewState(const HanjariViewState& rState)
+     mpDrawView->SetSnapGridWidth(rState.mfSnapGridX, rState.mfSnapGridY);
+     // 눈금선이 보이면 여기서 다시 그린다
+     mpDrawView->SetGridFine(rState.maGridFine);
++    mpDrawView->SetHlplVisible(rState.mbGuidesVisible);
++    const bool bStandard = mePageKind == PageKind::Standard;
++    if (SdrPageView* pPageView = mpDrawView->GetSdrPageView(); pPageView && bStandard)
++        pPageView->SetHelpLines(rState.maGuides);
+     WriteFrameViewData();
++    // 노트를 보는 동안 되돌리면 슬라이드로 돌아올 때 쓸 것을 바꾼다
++    if (!bStandard)
++        mpFrameView->SetStandardHelpLines(rState.maGuides);
+ 
+     if (bGridChanged)
+     {
+@@ -309,6 +409,32 @@ void DrawViewShell::SetHanjariViewState(const HanjariViewState& rState)
+             ".uno:GridSpacing=" + OString::number(rState.maGridCoarse.Width()) + ","
+                 + OString::number(rState.maGridCoarse.Width() / nFine));
+     }
++    GetViewShellBase().viewCallback(COKitCallbackType::STATE_CHANGED,
++                                    ".uno:HanjariGuides=" + GetHanjariGuides());
++}
++
++OString DrawViewShell::GetHanjariGuides() const
++{
++    const SdrPageView* pPageView = mpDrawView->GetSdrPageView();
++    if (!pPageView || mePageKind != PageKind::Standard || !mpDrawView->IsHlplVisible())
++        return OString();
++
++    OStringBuffer aBuffer;
++    const SdrHelpLineList& rGuides = pPageView->GetHelpLines();
++    for (sal_uInt16 i = 0; i < rGuides.GetCount(); ++i)
++    {
++        const Point& rPos = rGuides[i].GetPos();
++        if (i)
++            aBuffer.append(',');
++        // 스냅 점(P)은 그리지 않지만 차례가 어긋나지 않게 자리를 남긴다
++        if (rGuides[i].GetKind() == SdrHelpLineKind::Vertical)
++            aBuffer.append("V" + OString::number(rPos.X()));
++        else if (rGuides[i].GetKind() == SdrHelpLineKind::Horizontal)
++            aBuffer.append("H" + OString::number(rPos.Y()));
++        else
++            aBuffer.append("P0");
++    }
++    return aBuffer.makeStringAndClear();
+ }
+ 
+ void DrawViewShell::GetOptionsBarState( SfxItemSet& rSet )
+diff --git a/engine/svx/source/sdr/contact/viewobjectcontactofsdrpage.cxx b/engine/svx/source/sdr/contact/viewobjectcontactofsdrpage.cxx
+index 140925f..6e31366 100644
+--- a/engine/svx/source/sdr/contact/viewobjectcontactofsdrpage.cxx
++++ b/engine/svx/source/sdr/contact/viewobjectcontactofsdrpage.cxx
+@@ -18,6 +18,7 @@
+  */
+ 
+ 
++#include <comphelper/kit.hxx>
+ #include <sdr/contact/viewobjectcontactofsdrpage.hxx>
+ #include <svx/sdr/contact/displayinfo.hxx>
+ #include <sdr/contact/viewcontactofsdrpage.hxx>
+@@ -483,7 +484,8 @@ bool ViewObjectContactOfPageHelplines::isPrimitiveVisible(const DisplayInfo& rDi
+ 
+     const SdrView& rView = pSdrPageView->GetView();
+ 
+-    if(!rView.IsHlplVisible())
++    // 글머리: 안내선은 화면(HanjariGuideSection)이 타일 위에 그린다
++    if(!rView.IsHlplVisible() || comphelper::COKit::isActive())
+     {
+         return false;
+     }
+diff --git a/engine/svx/source/svdraw/svdsnpv.cxx b/engine/svx/source/svdraw/svdsnpv.cxx
+index 9fa905c..013b929 100644
+--- a/engine/svx/source/svdraw/svdsnpv.cxx
++++ b/engine/svx/source/svdraw/svdsnpv.cxx
+@@ -20,6 +20,7 @@
+ 
+ #include <svx/svdsnpv.hxx>
+ 
++#include <comphelper/kit.hxx>
+ #include <svx/svdobj.hxx>
+ #include <svx/svdpagv.hxx>
+ #include <svx/svdpage.hxx>
+@@ -503,6 +504,9 @@ void SdrSnapView::BrkSetPageOrg()
+ bool SdrSnapView::PickHelpLine(const Point& rPnt, short nTol, const OutputDevice& rOut, sal_uInt16& rnHelpLineNum, SdrPageView*& rpPV) const
+ {
+     rpPV=nullptr;
++    // 글머리: 안내선은 화면(HanjariGuideSection)이 잡고 옮긴다. 엔진도 잡으면 그 밑의 글을 누를 수 없다
++    if (comphelper::COKit::isActive())
++        return false;
+     nTol=ImpGetHitTolLogic(nTol,&rOut);
+     SdrPageView* pPV = GetSdrPageView();
+ 

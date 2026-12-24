@@ -1,0 +1,142 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 78be5d9..2a92d44 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -57,6 +57,7 @@ import android.widget.RatingBar;
+ import android.widget.TextView;
+ import android.widget.Toast;
+ 
++import java.io.BufferedInputStream;
+ import java.io.File;
+ import java.io.FileInputStream;
+ import java.io.FileNotFoundException;
+@@ -73,6 +74,7 @@ import java.nio.ByteBuffer;
+ import java.nio.channels.Channels;
+ import java.nio.channels.FileChannel;
+ import java.nio.channels.ReadableByteChannel;
++import java.nio.charset.StandardCharsets;
+ import java.nio.file.Files;
+ import java.nio.file.StandardCopyOption;
+ import java.util.Arrays;
+@@ -616,6 +618,7 @@ public class LOActivity extends AppCompatActivity {
+                     Toast.makeText(this, getResources().getString(R.string.file_chromeos_read_only), Toast.LENGTH_LONG).show();
+                 }
+ 
++                finishSaves(this); // 글머리: 최근 앱 목록에서 편집기가 먼저 되살아나면 잘린 원본을 열게 된다
+                 if (copyFileToTemp() && mTempFile != null) {
+                     documentUri = mTempFile.toURI();
+                     urlToLoad = documentUri.toString();
+@@ -1132,9 +1135,9 @@ public class LOActivity extends AppCompatActivity {
+     }
+ 
+     /** Keep what the engine saved on its own, for the case that the app goes away before the user saves. */
+-    private void keepRecoveryCopy() {
++    private boolean keepRecoveryCopy() {
+         if (!isDocEditable || mTempFile == null || mTempFile.length() == 0)
+-            return;
++            return false;
+         try {
+             File copy = mRecoveryCopy;
+             if (copy == null) {
+@@ -1161,8 +1164,78 @@ public class LOActivity extends AppCompatActivity {
+             Files.copy(mTempFile.toPath(), part.toPath(), StandardCopyOption.REPLACE_EXISTING);
+             Files.move(part.toPath(), copy.toPath(), StandardCopyOption.REPLACE_EXISTING);
+             mRecoveryCopy = copy;
++            return true;
+         } catch (Exception e) {
+             Log.e(TAG, "keepRecoveryCopy: " + e.getMessage());
++            return false;
++        }
++    }
++
++    // 글머리: 원본에 쓰는 도중 앱이 꺼지면 다음에 켤 때 finishSaves가 사본으로 마저 쓴다
++    /** Note which recovery copy is being written to the original. */
++    private File noteWriting() {
++        try {
++            final File note = new File(new File(getFilesDir(), "saving"), mRecoveryCopy.getName());
++            Files.createDirectories(note.getParentFile().toPath());
++            // The line end tells that the whole address is there.
++            Files.write(note.toPath(), (getIntent().getData() + "\n").getBytes(StandardCharsets.UTF_8));
++            return note;
++        } catch (Exception e) {
++            Log.e(TAG, "noteWriting: " + e.getMessage());
++            return null;
++        }
++    }
++
++    private static boolean sSavesFinished = false;
++    private static final List<String> sFinishedNames = new ArrayList<>();
++
++    /**
++     * Finish the saves that were cut off when the app went away. Runs once, before this process saves anything.
++     * @return the names of the documents it completed.
++     */
++    public static synchronized List<String> finishSaves(Context context) {
++        if (sSavesFinished)
++            return sFinishedNames;
++        sSavesFinished = true;
++        final File[] notes = new File(context.getFilesDir(), "saving").listFiles();
++        for (File note : notes == null ? new File[0] : notes) {
++            final File copy = new File(new File(context.getFilesDir(), "autosave"), note.getName());
++            try {
++                final String address = new String(Files.readAllBytes(note.toPath()), StandardCharsets.UTF_8);
++                if (copy.exists() && address.endsWith("\n")) {
++                    final Uri uri = Uri.parse(address.trim());
++                    final long same;
++                    try (InputStream original = context.getContentResolver().openInputStream(uri);
++                         InputStream content = new FileInputStream(copy)) {
++                        same = lengthIfStartOf(original, content);
++                    }
++                    if (same >= 0 && same < copy.length()) {
++                        try (OutputStream original = context.getContentResolver().openOutputStream(uri, "wt")) {
++                            Files.copy(copy.toPath(), original);
++                        }
++                        sFinishedNames.add(note.getName().substring(37)); // after the UUID
++                    }
++                    // Anything else was not cut off by us: leave it, and the copy stays in the list.
++                    if (same >= 0)
++                        copy.delete();
++                }
++                note.delete();
++            } catch (Exception e) { // The note stays, for the next start.
++                Log.e(TAG, "finishSaves: " + e.getMessage());
++            }
++        }
++        return sFinishedNames;
++    }
++
++    /** @return how long the original is when the content starts with it, or -1 when it holds something else. */
++    static long lengthIfStartOf(InputStream original, InputStream content) throws IOException {
++        final InputStream a = new BufferedInputStream(original), b = new BufferedInputStream(content);
++        for (long length = 0;; ++length) {
++            final int c = a.read();
++            if (c < 0)
++                return length;
++            if (c != b.read())
++                return -1;
+         }
+     }
+ 
+@@ -1206,16 +1279,21 @@ public class LOActivity extends AppCompatActivity {
+             return;
+         final long asked = mUserSaveAsked;
+         // 글머리: 원본에 쓰는 도중 앱이 꺼지면 원본이 잘린다. 새 내용의 사본을 먼저 남긴다. 다 쓰면 keepUserSaved가 지운다
+-        keepRecoveryCopy();
++        final boolean kept = keepRecoveryCopy();
+         if (asked == 0)
+             return;
++        final File note = kept && mResolvedFile == null ? noteWriting() : null;
+         if (!copyBackToIntent(mTempFile)) {
+             originalNotWritten();
++            if (note != null)
++                note.delete();
+             return;
+         }
+         mLeftUnsaved = false;
+ 
+         keepUserSaved();
++        if (note != null)
++            note.delete();
+         // An autosave that was already running may finish first. It is not the save that was asked for.
+         long duration = 0;
+         try {

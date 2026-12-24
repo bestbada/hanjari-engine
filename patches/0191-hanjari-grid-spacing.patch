@@ -1,0 +1,785 @@
+diff --git a/browser/mocha_tests/PageGrid.test.ts b/browser/mocha_tests/PageGrid.test.ts
+index 3a1639d..2f59367 100644
+--- a/browser/mocha_tests/PageGrid.test.ts
++++ b/browser/mocha_tests/PageGrid.test.ts
+@@ -86,6 +86,36 @@ describe('The grid of the page', function () {
+ 		(RenderManager as any)._instance = new BitmapTileManager();
+ 	}
+ 
++	// 글머리: 간격을 바꾸면 도형을 눈금선에 맞추는 계산이 쓰는 값도 바뀐다
++	it('takes the spacing that the engine tells', function () {
++		(app as any).impress = {
++			partList: [{ gridCoarseWidth: 1000, innerSpacesX: 2 }, {}],
++		};
++		PageGridSettings.takeSpacing({
++			commandName: '.uno:GridSpacing',
++			state: '250,1',
++		});
++		nodeassert.strictEqual(PageGridSettings.spacing(), 250);
++		nodeassert.deepStrictEqual((app as any).impress.partList[1], {
++			gridCoarseWidth: 250,
++			gridCoarseHeight: 250,
++			innerSpacesX: 1,
++			innerSpacesY: 1,
++		});
++		PageGridSettings.takeSpacing({ commandName: '.uno:GridUse', state: '9' });
++		nodeassert.strictEqual(PageGridSettings.spacing(), 250);
++
++		// 실행 취소로 앱의 처음 간격으로 돌아가면 나눈 칸도 돌아온다
++		PageGridSettings.takeSpacing({
++			commandName: '.uno:GridSpacing',
++			state: '1000,10',
++		});
++		nodeassert.strictEqual(
++			(app as any).impress.partList[0].innerSpacesX,
++			10,
++		);
++	});
++
+ 	describe('settings in a view drawn from vector primitives', function () {
+ 		beforeEach(function () {
+ 			drawFromVectors();
+diff --git a/browser/src/app/PageGridSettings.ts b/browser/src/app/PageGridSettings.ts
+index 70d869e..598615f 100644
+--- a/browser/src/app/PageGridSettings.ts
++++ b/browser/src/app/PageGridSettings.ts
+@@ -51,9 +51,53 @@ class PageGridSettings {
+ 		);
+ 	}
+ 
++	/// 글머리: 지금 눈금선 간격, 1/100mm. 엔진이 슬라이드의 상태와 함께 알려 준다
++	static spacing(): number {
++		return app.impress.partList?.[0]?.gridCoarseWidth ?? 0;
++	}
++
++	/// 글머리: 간격이 바뀌면 엔진이 알려 준다. 도형을 눈금선에 맞추는 계산이 새 간격을 쓰게 한다
++	static takeSpacing(event: { commandName: string; state: string }): void {
++		if (event.commandName !== '.uno:GridSpacing') return;
++		// 간격과, 그 사이를 나눈 칸의 수
++		const [spacing, inner] = event.state.split(',').map(Number);
++		if (!(spacing > 0)) return;
++		for (const part of app.impress.partList ?? [])
++			Object.assign(part, {
++				gridCoarseWidth: spacing,
++				gridCoarseHeight: spacing,
++				innerSpacesX: inner || 1,
++				innerSpacesY: inner || 1,
++			});
++	}
++
++	// 글머리: 기존 한자리의 "격자 설정" 창. 0.1cm부터 5.08cm까지 받는다
++	private static askSpacing(): void {
++		app.map.uiManager.showInputModal(
++			'hanjari-grid-spacing',
++			'격자 설정',
++			'간격(cm)',
++			String(PageGridSettings.spacing() / 1000),
++			_('OK'),
++			(input: string) => {
++				const spacing = Math.round(parseFloat(input.replace(',', '.')) * 1000);
++				if (isNaN(spacing)) return;
++				app.map.sendUnoCommand(
++					'.uno:CapturePoint?Action:string=Grid&Value:long=' +
++						Math.min(Math.max(spacing, 100), 5080),
++				);
++			},
++		);
++	}
++
+ 	/// Switches the setting that the command names, when it is kept here. True when it was
+ 	/// switched, false when the command is left to the engine.
+ 	static toggle(command: string): boolean {
++		// 글머리: 눈금선 간격의 "사용자 정의"는 화면이 묻는다
++		if (command === '.uno:HanjariGridSpacing') {
++			PageGridSettings.askSpacing();
++			return true;
++		}
+ 		if (!PageGridSettings.givesTheState(command)) return false;
+ 		window.prefs.set(
+ 			PageGridSettings.settingKey(command),
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index 2eca673..eab2008 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -16,7 +16,7 @@
+  * '+'로 시작하는 명령은 상태를 묻지 않고 넣는다.
+  */
+ 
+-/* global app JSDialog */
++/* global app JSDialog PageGridSettings */
+ 
+ (function () {
+ 	const EDIT = ['잘라내기=~Cut', '복사=~Copy', '붙여넣기=Paste'];
+@@ -109,6 +109,32 @@
+ 			'현재 스타일 업데이트=StyleUpdateByExample',
+ 		],
+ 	];
++	// 눈금선 간격, 1/100mm. 이름은 기존 한자리와 같다
++	const SPACING = [
++		['1/8', 125],
++		['1/6', 167],
++		['1/5', 200],
++		['1/4', 250],
++		['1/3', 333],
++		['1/2', 500],
++		['1', 1000],
++		['2', 2000],
++		['3', 3000],
++		['4', 4000],
++		['5', 5000],
++	];
++	const SPACING_COMMAND = 'CapturePoint?Action:string=Grid&Value:long=';
++	const grid = (mark) => [
++		'눈금 선',
++		[
++			'눈금선 표시=' + mark + 'GridVisible',
++			'객체를 그리드에 정렬하기=' + mark + 'GridUse',
++			'|',
++			...SPACING.map((x) => x[0] + ' cm=' + SPACING_COMMAND + x[1]),
++			'|',
++			'사용자 정의=HanjariGridSpacing',
++		],
++	];
+ 	// 기존 한자리의 차트 메뉴에는 회전이 없다
+ 	const object = (last, chart) => [
+ 		'누끼따기=!cutout',
+@@ -347,10 +373,7 @@
+ 				'가이드',
+ 				['가이드 표시=!HelplinesVisible', '가이드에 맞추기=!HelplinesUse'],
+ 			],
+-			[
+-				'눈금선',
+-				['눈금선 표시=!GridVisible', '객체를 그리드에 정렬하기=!GridUse'],
+-			],
++			grid('!'),
+ 			'자=!ShowRuler',
+ 		],
+ 	};
+@@ -444,10 +467,7 @@
+ 			'슬라이드 이름 바꾸기=!renameslide',
+ 			'슬라이드 설정=!slideproperties',
+ 			'|',
+-			[
+-				'눈금선',
+-				['눈금선 표시=GridVisible', '객체를 그리드에 정렬하기=GridUse'],
+-			],
++			grid(''),
+ 			'|',
+ 			'구역 추가=!addsection',
+ 			MOVE_FIRST,
+@@ -517,6 +537,18 @@
+ 			return state('.uno:DataFilterAutoFilter') === 'true';
+ 		return state(command) !== 'disabled';
+ 	};
++	/** 엔진의 메뉴에 없는 줄이 지금 켜져 있는지. 체크 표시에 쓴다 */
++	const isOn = (command) => {
++		const spacing = PageGridSettings.spacing();
++		if (command === '.uno:HanjariGridSpacing')
++			return spacing > 0 && !SPACING.some((x) => x[1] === spacing);
++		if (command.startsWith('.uno:' + SPACING_COMMAND))
++			return command === '.uno:' + SPACING_COMMAND + spacing;
++		return (
++			/^\.uno:(Textdirection|Grid)/.test(command) &&
++			app.map.stateChangeHandler.getItemValue(command) === 'true'
++		);
++	};
+ 	const tidy = (list) =>
+ 		list.filter(
+ 			(e, i) =>
+@@ -683,10 +715,8 @@
+ 					// 아래 창으로 여는 메뉴는 흐린 항목을 그리지 못한다
+ 					if (off && window.mode.phoneView()) return null;
+ 					if (off) greyed.add(real(command));
+-					// 엔진의 메뉴에 없는 줄이라 지금 글 방향을 상태에서 읽어 표시한다
+-					const now =
+-						command.startsWith('.uno:Textdirection') &&
+-						app.map.stateChangeHandler.getItemValue(command) === 'true';
++					// 엔진의 메뉴에 없는 줄이라 지금 글 방향이나 간격을 상태에서 읽어 표시한다
++					const now = !item && isOn(command);
+ 					return {
+ 						type: 'command',
+ 						text: name,
+@@ -822,6 +852,7 @@
+ 					// uno가 있으면 명령으로 바로 나가므로 메시지에는 두지 않는다
+ 					uno: command.startsWith('.uno:') ? command : undefined,
+ 					enabled: !off,
++					checked: isOn(command),
+ 					type: 'comboboxentry',
+ 					text: name,
+ 					img: command,
+@@ -864,8 +895,7 @@
+ 	DROPDOWNS[EMPTY] = [
+ 		'새 슬라이드=InsertPage',
+ 		'|',
+-		'눈금선 표시=GridVisible',
+-		'객체를 그리드에 정렬하기=GridUse',
++		grid(''),
+ 		'|',
+ 		MOVE_FIRST,
+ 		'슬라이드 쇼 시작=Presentation',
+diff --git a/browser/src/layer/tile/ImpressTileLayer.js b/browser/src/layer/tile/ImpressTileLayer.js
+index e32ea18..e0a2f72 100644
+--- a/browser/src/layer/tile/ImpressTileLayer.js
++++ b/browser/src/layer/tile/ImpressTileLayer.js
+@@ -278,6 +278,7 @@ window.L.ImpressTileLayer = window.L.CanvasTileLayer.extend({
+ 		map.addControl(this._preview);
+ 		map.on('updateparts', this.onUpdateParts, this);
+ 		map.on('commandstatechanged', this._onSlideSectionsCommandState, this);
++		map.on('commandstatechanged', PageGridSettings.takeSpacing);
+ 		app.events.on('updatepermission', this.onUpdatePermission.bind(this));
+ 
+ 		if (!map._docPreviews) map._docPreviews = {};
+@@ -343,6 +344,7 @@ window.L.ImpressTileLayer = window.L.CanvasTileLayer.extend({
+ 			this._onSlideSectionsCommandState,
+ 			this,
+ 		);
++		this._map.off('commandstatechanged', PageGridSettings.takeSpacing);
+ 		this._preview.onRemove(this._map);
+ 	},
+ 
+diff --git a/engine/sd/Library_sd.mk b/engine/sd/Library_sd.mk
+index 3856b24..b5df1be 100644
+--- a/engine/sd/Library_sd.mk
++++ b/engine/sd/Library_sd.mk
+@@ -440,6 +440,7 @@ $(eval $(call gb_Library_add_exception_objects,sd,\
+ 	sd/source/ui/view/FormShellManager \
+ 	sd/source/ui/view/GraphicObjectBar \
+ 	sd/source/ui/view/GraphicViewShellBase \
++	sd/source/ui/view/HanjariViewProps \
+ 	sd/source/ui/view/ImpressViewShellBase \
+ 	sd/source/ui/view/MediaObjectBar \
+ 	sd/source/ui/view/OutlineViewShellBase \
+diff --git a/engine/sd/qa/unit/uiimpress.cxx b/engine/sd/qa/unit/uiimpress.cxx
+index 276f955..ff129c7 100644
+--- a/engine/sd/qa/unit/uiimpress.cxx
++++ b/engine/sd/qa/unit/uiimpress.cxx
+@@ -10446,6 +10446,40 @@ CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariResetSlide)
+     CPPUNIT_ASSERT_EQUAL(size_t(5), pPage->GetObjCount());
+ }
+ 
++// 글머리: 눈금선 간격은 보기에 들어가고, pptx로 저장했다가 다시 열어도 남는다
++CPPUNIT_TEST_FIXTURE(SdUiImpressTest, testHanjariGridSpacing)
++{
++    createSdImpressDoc("pptx/two-content-both.pptx");
++    auto getGrid = [this]() {
++        auto* pDoc = dynamic_cast<SdXImpressDocument*>(mxComponent.get());
++        return pDoc->GetDocShell()->GetViewShell()->GetView()->GetGridCoarse();
++    };
++    const Size aBefore(getGrid());
++    dispatchCommand(mxComponent, u".uno:CapturePoint"_ustr,
++                    { comphelper::makePropertyValue(u"Action"_ustr, u"Grid"_ustr),
++                      comphelper::makePropertyValue(u"Value"_ustr, sal_Int32(250)) });
++    CPPUNIT_ASSERT_EQUAL(Size(250, 250), getGrid());
++
++    // 실행 취소와 다시 실행. 되돌리면 파일에도 간격을 적지 않는다
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(aBefore, getGrid());
++    save(TestFilter::PPTX);
++    assertXPath(parseExport(u"ppt/viewProps.xml"_ustr), "/p:viewPr/p:gridSpacing", 0);
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(Size(250, 250), getGrid());
++
++    // 다른 보기 설정을 바꿔도 앱 설정의 간격으로 돌아가지 않는다
++    dispatchCommand(mxComponent, u".uno:GridVisible"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(Size(250, 250), getGrid());
++    dispatchCommand(mxComponent, u".uno:GridVisible"_ustr, {});
++
++    saveAndReload(TestFilter::PPTX);
++    xmlDocUniquePtr pView = parseExport(u"ppt/viewProps.xml"_ustr);
++    assertXPath(pView, "/p:viewPr/p:gridSpacing", "cx", u"90000");
++    assertXPath(pView, "/p:viewPr/p:gridSpacing", "cy", u"90000");
++    CPPUNIT_ASSERT_EQUAL(Size(250, 250), getGrid());
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sd/sdi/sdraw.sdi b/engine/sd/sdi/sdraw.sdi
+index ee7e99e..b3ce193 100644
+--- a/engine/sd/sdi/sdraw.sdi
++++ b/engine/sd/sdi/sdraw.sdi
+@@ -218,7 +218,7 @@ SfxVoidItem Break SID_BREAK
+ ]
+ 
+ SfxVoidItem CapturePoint SID_CAPTUREPOINT
+-()
++(SfxStringItem Action FN_PARAM_1, SfxInt32Item Value FN_PARAM_2)
+ [
+     AutoUpdate = FALSE,
+     FastCall = FALSE,
+diff --git a/engine/sd/source/ui/inc/DrawViewShell.hxx b/engine/sd/source/ui/inc/DrawViewShell.hxx
+index 7ad33af..47d73be 100644
+--- a/engine/sd/source/ui/inc/DrawViewShell.hxx
++++ b/engine/sd/source/ui/inc/DrawViewShell.hxx
+@@ -58,6 +58,7 @@ class AbstractSvxObjectNameDialog;
+ namespace sd {
+ 
+ class DrawView;
++struct HanjariViewState;
+ class LayerTabBar;
+ class Ruler;
+ class AnnotationManager;
+@@ -182,6 +183,11 @@ public:
+     void            GetStatusBarState(SfxItemSet& rSet);
+ 
+     void            ExecOptionsBar(SfxRequest& rReq);
++    /// 글머리: 창 없이 눈금선과 안내선을 바꾸는 명령(.uno:CapturePoint?Action:string=...)
++    void            ExecHanjariGuides(const SfxRequest& rReq);
++    HanjariViewState GetHanjariViewState() const;
++    /// 이 보기만 바꾸고 화면에 알린다. 파일과 실행 취소는 ChangeHanjariViewState가 맡는다
++    void            SetHanjariViewState(const HanjariViewState& rState);
+     void            GetOptionsBarState(SfxItemSet& rSet);
+ 
+     void            ExecRuler(SfxRequest& rReq);
+diff --git a/engine/sd/source/ui/inc/HanjariViewProps.hxx b/engine/sd/source/ui/inc/HanjariViewProps.hxx
+new file mode 100644
+index 0000000..dccc1d1
+--- /dev/null
++++ b/engine/sd/source/ui/inc/HanjariViewProps.hxx
+@@ -0,0 +1,48 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
++/*
++ * This file is part of the Collabora Office project.
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#pragma once
++
++#include <rtl/ustring.hxx>
++#include <tools/gen.hxx>
++
++class SdDrawDocument;
++
++namespace sd
++{
++class FrameView;
++
++// 글머리: pptx의 보기 설정(ppt/viewProps.xml). 가져오기가 문서에 통째로 보관했다가 저장할 때
++// 그대로 쓰므로(OOXViewProps), 여기서 고친 값은 따로 내보내지 않아도 파일에 남는다
++
++/// 파일마다 다른 보기 설정. 실행 취소는 이것의 앞뒤를 들고 있다가 통째로 되돌린다
++struct HanjariViewState
++{
++    Size maGridCoarse;
++    Size maGridFine;
++    double mfSnapGridX = 0;
++    double mfSnapGridY = 0;
++    /// 파일에 적힌 눈금선 간격(EMU). 적혀 있지 않으면 비어 있다
++    OUString maStoredSpacing;
++
++    bool operator==(const HanjariViewState&) const = default;
++};
++
++/// 저장된 눈금선 간격을 새로 여는 보기에 넣는다. 없는 값은 건드리지 않는다
++void ReadHanjariViewProps(SdDrawDocument& rDoc, FrameView& rView);
++
++/// 파일에 적힌 눈금선 간격(EMU), 없으면 빈 글
++OUString GetHanjariStoredSpacing(SdDrawDocument& rDoc);
++
++/// 문서를 연 모든 보기와 파일에 적힐 보기 설정을 바꾸고, 실행 취소에 한 번으로 남긴다
++void ChangeHanjariViewState(SdDrawDocument& rDoc, const HanjariViewState& rOld,
++                            const HanjariViewState& rNew);
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sd/source/ui/view/HanjariViewProps.cxx b/engine/sd/source/ui/view/HanjariViewProps.cxx
+new file mode 100644
+index 0000000..b4e34cb
+--- /dev/null
++++ b/engine/sd/source/ui/view/HanjariViewProps.cxx
+@@ -0,0 +1,241 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
++/*
++ * This file is part of the Collabora Office project.
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#include <HanjariViewProps.hxx>
++
++#include <com/sun/star/beans/PropertyValue.hpp>
++#include <com/sun/star/xml/dom/DocumentBuilder.hpp>
++#include <com/sun/star/xml/dom/NodeType.hpp>
++#include <com/sun/star/xml/dom/XDocument.hpp>
++#include <com/sun/star/xml/dom/XElement.hpp>
++#include <com/sun/star/xml/dom/XNode.hpp>
++
++#include <initializer_list>
++#include <memory>
++#include <string_view>
++
++#include <comphelper/diagnose_ex.hxx>
++#include <comphelper/processfactory.hxx>
++#include <comphelper/sequenceashashmap.hxx>
++#include <o3tl/unit_conversion.hxx>
++#include <sfx2/viewsh.hxx>
++#include <svl/undo.hxx>
++
++#include <DrawDocShell.hxx>
++#include <DrawViewShell.hxx>
++#include <FrameView.hxx>
++#include <ViewShellBase.hxx>
++#include <drawdoc.hxx>
++#include <sdundo.hxx>
++#include <unomodel.hxx>
++
++using namespace ::com::sun::star;
++using namespace ::cpo;
++
++namespace sd
++{
++namespace
++{
++constexpr OUString gaPptNamespace
++    = u"http://schemas.openxmlformats.org/presentationml/2006/main"_ustr;
++constexpr OUString gaGrabBag = u"InteropGrabBag"_ustr;
++constexpr OUString gaViewProps = u"OOXViewProps"_ustr;
++
++// PowerPoint의 가장 좁은 간격(0.1cm)과 가장 넓은 간격(5.08cm). 단위는 EMU
++constexpr sal_Int64 gnMinSpacing = 36000;
++constexpr sal_Int64 gnMaxSpacing = 1828800;
++
++uno::Reference<xml::dom::XElement> getRoot(SdXImpressDocument& rModel)
++{
++    const comphelper::SequenceAsHashMap aBag(rModel.getPropertyValue(gaGrabBag));
++    const auto it = aBag.find(gaViewProps);
++    uno::Reference<xml::dom::XDocument> xDocument;
++    if (it != aBag.end())
++        it->second >>= xDocument;
++    if (!xDocument.is())
++        return nullptr;
++    return xDocument->getDocumentElement();
++}
++
++uno::Reference<xml::dom::XElement> findChild(const uno::Reference<xml::dom::XElement>& xParent,
++                                             std::u16string_view rName)
++{
++    if (!xParent.is())
++        return nullptr;
++    for (uno::Reference<xml::dom::XNode> xNode = xParent->getFirstChild(); xNode.is();
++         xNode = xNode->getNextSibling())
++    {
++        if (xNode->getNodeType() == xml::dom::NodeType_ELEMENT_NODE
++            && xNode->getLocalName() == rName)
++            return uno::Reference<xml::dom::XElement>(xNode, uno::UNO_QUERY);
++    }
++    return nullptr;
++}
++
++/// 없으면 만든다. 스키마가 차례를 정해 두어 rFollowing에 든 것보다 앞에 넣는다
++uno::Reference<xml::dom::XElement>
++ensureChild(const uno::Reference<xml::dom::XElement>& xParent, const OUString& rName,
++            std::initializer_list<std::u16string_view> aFollowing)
++{
++    if (uno::Reference<xml::dom::XElement> xFound = findChild(xParent, rName); xFound.is())
++        return xFound;
++
++    uno::Reference<xml::dom::XElement> xNew
++        = xParent->getOwnerDocument()->createElementNS(gaPptNamespace, "p:" + rName);
++    for (std::u16string_view aNext : aFollowing)
++    {
++        if (uno::Reference<xml::dom::XElement> xNext = findChild(xParent, aNext); xNext.is())
++        {
++            xParent->insertBefore(xNew, xNext);
++            return xNew;
++        }
++    }
++    xParent->appendChild(xNew);
++    return xNew;
++}
++}
++
++void ReadHanjariViewProps(SdDrawDocument& rDoc, FrameView& rView)
++{
++    SdXImpressDocument* pModel = rDoc.GetDocSh() ? rDoc.getUnoModel() : nullptr;
++    if (!pModel)
++        return;
++
++    try
++    {
++        const uno::Reference<xml::dom::XElement> xRoot = getRoot(*pModel);
++        if (const uno::Reference<xml::dom::XElement> xGrid = findChild(xRoot, u"gridSpacing");
++            xGrid.is())
++        {
++            const sal_Int64 nEmu = xGrid->getAttribute(u"cx"_ustr).toInt64();
++            if (nEmu >= gnMinSpacing && nEmu <= gnMaxSpacing)
++            {
++                const sal_Int32 nSpacing
++                    = o3tl::convert(nEmu, o3tl::Length::emu, o3tl::Length::mm100);
++                rView.SetGridCoarse(Size(nSpacing, nSpacing));
++                rView.SetGridFine(Size(nSpacing, nSpacing));
++                rView.SetSnapGridWidth(nSpacing, nSpacing);
++            }
++        }
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("sd", "ReadHanjariViewProps");
++    }
++}
++
++OUString GetHanjariStoredSpacing(SdDrawDocument& rDoc)
++{
++    SdXImpressDocument* pModel = rDoc.GetDocSh() ? rDoc.getUnoModel() : nullptr;
++    if (!pModel)
++        return OUString();
++    try
++    {
++        if (const uno::Reference<xml::dom::XElement> xGrid
++            = findChild(getRoot(*pModel), u"gridSpacing");
++            xGrid.is())
++            return xGrid->getAttribute(u"cx"_ustr);
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("sd", "GetHanjariStoredSpacing");
++    }
++    return OUString();
++}
++
++namespace
++{
++void writeViewProps(SdDrawDocument& rDoc, const HanjariViewState& rState)
++{
++    SdXImpressDocument* pModel = rDoc.GetDocSh() ? rDoc.getUnoModel() : nullptr;
++    if (!pModel)
++        return;
++
++    try
++    {
++        uno::Reference<xml::dom::XElement> xRoot = getRoot(*pModel);
++        if (!xRoot.is())
++        {
++            // 보기 설정이 없던 문서(새 문서 등)
++            const uno::Reference<xml::dom::XDocument> xDocument
++                = xml::dom::DocumentBuilder::create(comphelper::getProcessComponentContext())
++                      ->newDocument();
++            xDocument->appendChild(xDocument->createElementNS(gaPptNamespace, u"p:viewPr"_ustr));
++            comphelper::SequenceAsHashMap aBag(pModel->getPropertyValue(gaGrabBag));
++            aBag[gaViewProps] <<= xDocument;
++            pModel->setPropertyValue(gaGrabBag, uno::Any(aBag.getAsConstPropertyValueList()));
++            xRoot = xDocument->getDocumentElement();
++        }
++
++        if (!rState.maStoredSpacing.isEmpty())
++        {
++            const uno::Reference<xml::dom::XElement> xGrid
++                = ensureChild(xRoot, u"gridSpacing"_ustr, { u"extLst" });
++            xGrid->setAttribute(u"cx"_ustr, rState.maStoredSpacing);
++            xGrid->setAttribute(u"cy"_ustr, rState.maStoredSpacing);
++        }
++        else if (const uno::Reference<xml::dom::XElement> xGrid = findChild(xRoot, u"gridSpacing");
++                 xGrid.is())
++            xRoot->removeChild(xGrid);
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("sd", "writeViewProps");
++    }
++}
++
++void applyViewState(SdDrawDocument& rDoc, const HanjariViewState& rState)
++{
++    writeViewProps(rDoc, rState);
++    for (SfxViewShell* pShell = SfxViewShell::GetFirst(); pShell;
++         pShell = SfxViewShell::GetNext(*pShell))
++    {
++        auto* pBase = dynamic_cast<ViewShellBase*>(pShell);
++        if (!pBase || !rDoc.GetDocSh() || pBase->GetDocShell() != rDoc.GetDocSh())
++            continue;
++        if (auto* pView = dynamic_cast<DrawViewShell*>(pBase->GetMainViewShell().get()))
++            pView->SetHanjariViewState(rState);
++    }
++    rDoc.SetChanged();
++}
++
++/// 보기는 그 사이 닫힐 수 있어 붙들지 않고, 되돌릴 때 열려 있는 것을 찾는다
++class HanjariViewUndoAction final : public SdUndoAction
++{
++public:
++    HanjariViewUndoAction(SdDrawDocument& rDoc, const HanjariViewState& rOld,
++                          const HanjariViewState& rNew)
++        : SdUndoAction(rDoc)
++        , maOld(rOld)
++        , maNew(rNew)
++    {
++        SetComment(u"눈금선과 안내선"_ustr);
++    }
++    virtual void Undo() override { applyViewState(mrDoc, maOld); }
++    virtual void Redo() override { applyViewState(mrDoc, maNew); }
++
++private:
++    HanjariViewState maOld;
++    HanjariViewState maNew;
++};
++}
++
++void ChangeHanjariViewState(SdDrawDocument& rDoc, const HanjariViewState& rOld,
++                            const HanjariViewState& rNew)
++{
++    if (rOld == rNew)
++        return;
++    applyViewState(rDoc, rNew);
++    if (rDoc.GetDocSh() && rDoc.GetDocSh()->GetUndoManager())
++        rDoc.GetDocSh()->GetUndoManager()->AddUndoAction(
++            std::make_unique<HanjariViewUndoAction>(rDoc, rOld, rNew));
++}
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sd/source/ui/view/drviews2.cxx b/engine/sd/source/ui/view/drviews2.cxx
+index 0befb33..a571b77 100644
+--- a/engine/sd/source/ui/view/drviews2.cxx
++++ b/engine/sd/source/ui/view/drviews2.cxx
+@@ -4366,6 +4366,14 @@ void DrawViewShell::FuTemporary(SfxRequest& rReq)
+         break;
+ 
+         case SID_CAPTUREPOINT:
++            // 글머리: 할 일이 적혀 있으면 창을 열지 않고 바로 한다
++            if (rReq.GetArg<SfxStringItem>(FN_PARAM_1))
++            {
++                ExecHanjariGuides(rReq);
++                Cancel();
++                rReq.Done();
++                break;
++            }
+             // negative value to signal call from menu
+             maMousePos = Point(-1,-1);
+             [[fallthrough]];
+diff --git a/engine/sd/source/ui/view/drviewsg.cxx b/engine/sd/source/ui/view/drviewsg.cxx
+index 0350e8e..d56fb3f 100644
+--- a/engine/sd/source/ui/view/drviewsg.cxx
++++ b/engine/sd/source/ui/view/drviewsg.cxx
+@@ -17,6 +17,8 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <algorithm>
++
+ #include <DrawViewShell.hxx>
+ #include <ViewShellImplementation.hxx>
+ 
+@@ -29,6 +31,10 @@
+ #include <officecfg/Office/Draw.hxx>
+ #include <officecfg/Office/Impress.hxx>
+ 
++#include <o3tl/unit_conversion.hxx>
++#include <svl/intitem.hxx>
++#include <svl/stritem.hxx>
++
+ #include <app.hrc>
+ 
+ #include <comphelper/kit.hxx>
+@@ -39,6 +45,7 @@
+ #include <sdmod.hxx>
+ #include <optsitem.hxx>
+ #include <FrameView.hxx>
++#include <HanjariViewProps.hxx>
+ #include <drawview.hxx>
+ 
+ namespace sd {
+@@ -232,7 +239,15 @@ void DrawViewShell::ExecOptionsBar( SfxRequest& rReq )
+     // SfxGetpApp()->SaveConfiguration();
+     WriteFrameViewData();
+ 
++    // 글머리: 눈금선 간격은 문서마다 다르므로 앱 설정으로 되돌아가지 않게 한다
++    const Size aGridCoarse(mpFrameView->GetGridCoarse());
++    const Size aGridFine(mpFrameView->GetGridFine());
++    const double fSnapX = mpFrameView->GetSnapGridWidthX();
++    const double fSnapY = mpFrameView->GetSnapGridWidthY();
+     mpFrameView->Update( pOptions );
++    mpFrameView->SetGridCoarse(aGridCoarse);
++    mpFrameView->SetGridFine(aGridFine);
++    mpFrameView->SetSnapGridWidth(fSnapX, fSnapY);
+     ReadFrameViewData( mpFrameView );
+ 
+     Invalidate( nSlot );
+@@ -240,6 +255,62 @@ void DrawViewShell::ExecOptionsBar( SfxRequest& rReq )
+ 
+ }
+ 
++void DrawViewShell::ExecHanjariGuides(const SfxRequest& rReq)
++{
++    const SfxStringItem* pAction = rReq.GetArg<SfxStringItem>(FN_PARAM_1);
++    const SfxInt32Item* pValue = rReq.GetArg<SfxInt32Item>(FN_PARAM_2);
++    if (!pAction)
++        return;
++
++    const HanjariViewState aOld(GetHanjariViewState());
++    HanjariViewState aNew(aOld);
++    if (pAction->GetValue() == "Grid" && pValue)
++    {
++        // 눈금선 간격(1/100mm). PowerPoint와 같이 0.1cm부터 5.08cm까지
++        const sal_Int32 nSpacing = std::clamp<sal_Int32>(pValue->GetValue(), 100, 5080);
++        aNew.maGridCoarse = aNew.maGridFine = Size(nSpacing, nSpacing);
++        aNew.mfSnapGridX = aNew.mfSnapGridY = nSpacing;
++        aNew.maStoredSpacing = OUString::number(
++            o3tl::convert(sal_Int64(nSpacing), o3tl::Length::mm100, o3tl::Length::emu));
++    }
++    else
++        return;
++
++    ChangeHanjariViewState(*GetDoc(), aOld, aNew);
++}
++
++HanjariViewState DrawViewShell::GetHanjariViewState() const
++{
++    HanjariViewState aState;
++    aState.maGridCoarse = mpDrawView->GetGridCoarse();
++    aState.maGridFine = mpDrawView->GetGridFine();
++    aState.mfSnapGridX = mpDrawView->GetSnapGridWidthX();
++    aState.mfSnapGridY = mpDrawView->GetSnapGridWidthY();
++    aState.maStoredSpacing = GetHanjariStoredSpacing(*GetDoc());
++    return aState;
++}
++
++void DrawViewShell::SetHanjariViewState(const HanjariViewState& rState)
++{
++    const bool bGridChanged = mpDrawView->GetGridCoarse() != rState.maGridCoarse
++                              || mpDrawView->GetGridFine() != rState.maGridFine;
++    mpDrawView->SetGridCoarse(rState.maGridCoarse);
++    mpDrawView->SetSnapGridWidth(rState.mfSnapGridX, rState.mfSnapGridY);
++    // 눈금선이 보이면 여기서 다시 그린다
++    mpDrawView->SetGridFine(rState.maGridFine);
++    WriteFrameViewData();
++
++    if (bGridChanged)
++    {
++        // 간격과, 그 사이를 나눈 칸의 수
++        const ::tools::Long nFine = std::max<::tools::Long>(rState.maGridFine.Width(), 1);
++        GetViewShellBase().viewCallback(
++            COKitCallbackType::STATE_CHANGED,
++            ".uno:GridSpacing=" + OString::number(rState.maGridCoarse.Width()) + ","
++                + OString::number(rState.maGridCoarse.Width() / nFine));
++    }
++}
++
+ void DrawViewShell::GetOptionsBarState( SfxItemSet& rSet )
+ {
+     rSet.Put( SfxBoolItem( SID_SOLID_CREATE, mpDrawView->IsSolidDragging() ) );
+diff --git a/engine/sd/source/ui/view/frmview.cxx b/engine/sd/source/ui/view/frmview.cxx
+index 79546f6..ff1c1c1 100644
+--- a/engine/sd/source/ui/view/frmview.cxx
++++ b/engine/sd/source/ui/view/frmview.cxx
+@@ -18,6 +18,7 @@
+  */
+ 
+ #include <FrameView.hxx>
++#include <HanjariViewProps.hxx>
+ 
+ #include <svx/svxids.hrc>
+ #include <framework/AbstractView.hxx>
+@@ -222,6 +223,8 @@ FrameView::FrameView(SdDrawDocument* pDrawDoc)
+         SetDesignMode( bInitDesignMode );
+ 
+         Update(SdModule::get()->GetSdOptions(pDrawDoc->GetDocumentType()));
++        // 글머리: pptx에 저장된 보기 설정이 있으면 그것을 쓴다
++        ReadHanjariViewProps(*pDrawDoc, *this);
+     }
+ 
+ }

@@ -39,8 +39,8 @@ index b4e9e12..b885d4a 100644
 @@ -1,6 +1,6 @@
  # 글머리가 바꿔 넣은 아이콘의 출처와 라이선스
  
--아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 197종 394개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
-+아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 198종 396개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
+-아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 198종 396개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
++아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 199종 398개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
  
  - 저작권: (c) Copyright Ascensio System SIA
  - 라이선스: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), http://creativecommons.org/licenses/by-sa/4.0/legalcode
@@ -698,6 +698,14 @@ diff --git a/engine/sc/source/ui/view/tabvwsh5.cxx b/engine/sc/source/ui/view/ta
 index a7dbe87..4de739a 100644
 --- a/engine/sc/source/ui/view/tabvwsh5.cxx
 +++ b/engine/sc/source/ui/view/tabvwsh5.cxx
+@@ -29,6 +29,7 @@
+ 
+ #include <tabvwsh.hxx>
+ #include <global.hxx>
++#include <sc.hrc>
+ #include <docsh.hxx>
+ #include <document.hxx>
+ #include <formulacell.hxx>
 @@ -251,6 +251,7 @@ void ScTabViewShell::Notify( SfxBroadcaster& rBC, const SfxHint& rHint )
          {
              case SfxHintId::ScDataChanged:

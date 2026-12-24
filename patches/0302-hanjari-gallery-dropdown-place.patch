@@ -1,0 +1,32 @@
+diff --git a/browser/src/control/jsdialog/Widget.NotebookbarIconView.ts b/browser/src/control/jsdialog/Widget.NotebookbarIconView.ts
+index 411dcb5..5424e7f 100644
+--- a/browser/src/control/jsdialog/Widget.NotebookbarIconView.ts
++++ b/browser/src/control/jsdialog/Widget.NotebookbarIconView.ts
+@@ -294,7 +294,7 @@ JSDialog.notebookbarIconViewList = function (
+ 	);
+ 
+ 	// below, when given, is the element the dropdown opens under. Without it the dropdown
+-	// takes the place the stylesheet gives it, over the gallery.
++	// opens over the gallery.
+ 	const setupOpenedDropdown = (
+ 		overlayParent: HTMLElement,
+ 		below?: HTMLElement,
+@@ -312,12 +312,12 @@ JSDialog.notebookbarIconViewList = function (
+ 				overlay.style.position = 'fixed';
+ 				overlay.style.zIndex = '20000';
+ 				overlayParent.appendChild(overlay);
+-				if (below)
+-					expander.style.setProperty(
+-						'margin-top',
+-						below.getBoundingClientRect().bottom + 'px',
+-						'important',
+-					);
++				// 글머리: 스타일시트의 고정 높이(37px)는 머리 줄이 높은 폰에서 목록 윗부분을 가린다. 갤러리의 실제 자리를 잰다
++				const top = below
++					? below.getBoundingClientRect().bottom
++					: rootNode.getBoundingClientRect().top;
++				expander.style.setProperty('margin-top', top + 'px', 'important');
++				expander.style.maxHeight = window.innerHeight - top - 10 + 'px';
+ 
+ 				// setup correct callbacks for rendering actions for fresh instance
+ 				// both in notebookbar and inside dropdown

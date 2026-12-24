@@ -31,7 +31,7 @@ index 8bf717d..2bd719a 100644
  #include <svx/strings.hrc>
  #include <svx/svdmodel.hxx>
  #include <svx/svdoutl.hxx>
-@@ -5061,6 +5068,87 @@ void reportDispatchException(const rtl::Reference<DispatchResultListener>& xList
+@@ -5061,6 +5068,85 @@ void reportDispatchException(const rtl::Reference<DispatchResultListener>& xList
  }
  } // anonymous namespace
  
@@ -89,9 +89,7 @@ index 8bf717d..2bd719a 100644
 +                    comphelper::getProcessComponentContext());
 +                const SdrMarkList& rMarks = pView->GetMarkedObjectList();
 +                for (size_t i = 0; i < rMarks.GetMarkCount(); ++i)
-+                    xShapes->add(cpo::uno::Reference<css::drawing::XShape>(
-+                        rMarks.GetMark(i)->GetMarkedSdrObj()->getUnoShape(),
-+                        cpo::uno::UNO_QUERY_THROW));
++                    xShapes->add(rMarks.GetMark(i)->GetMarkedSdrObj()->getUnoShape());
 +            }
 +            if (!xShapes.is() || xShapes->getCount() == 0)
 +                return;

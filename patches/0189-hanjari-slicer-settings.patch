@@ -1,0 +1,3329 @@
+diff --git a/browser/Makefile.am b/browser/Makefile.am
+index 6945930..c5b20f4 100644
+--- a/browser/Makefile.am
++++ b/browser/Makefile.am
+@@ -666,6 +666,7 @@ COOL_JS_LST =\
+ 	src/canvas/sections/CommentSection.ts \
+ 	src/canvas/sections/CommentListSection.ts \
+ 	src/canvas/sections/CalcGridSection.ts \
++	src/canvas/sections/HanjariSlicerSection.ts \
+ 	src/canvas/sections/SplitSection.ts \
+ 	src/canvas/sections/SplitterLinesSection.ts \
+ 	src/canvas/sections/PixelGridSection.ts \
+diff --git a/browser/mocha_tests/HanjariSlicerSection.test.ts b/browser/mocha_tests/HanjariSlicerSection.test.ts
+new file mode 100644
+index 0000000..eb1077b
+--- /dev/null
++++ b/browser/mocha_tests/HanjariSlicerSection.test.ts
+@@ -0,0 +1,119 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * Copyright the Collabora Office contributors.
++ *
++ * SPDX-License-Identifier: MPL-2.0
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++describe('HanjariSlicerSection', function () {
++	const names = [
++		'map',
++		'socket',
++		'sectionContainer',
++		'activeDocument',
++		'twipsToPixels',
++		'dpiScale',
++		'CSections',
++	];
++	const saved: { [name: string]: any } = {};
++	let rows: number[];
++	let section: any;
++	let viewed: { pX1: number; pY1: number };
++
++	const wheel = (pX: number, pY: number, delta: number, shiftKey = false) =>
++		HanjariSlicerSection.wheel({ pX, pY } as any, [0, delta], {
++			shiftKey,
++		} as any);
++
++	beforeEach(function () {
++		for (const name of names) saved[name] = (app as any)[name];
++		saved.frozenAt = MouseControl.frozenAt;
++		MouseControl.frozenAt = () => [false, false];
++		rows = [];
++		section = null;
++		viewed = { pX1: 0, pY1: 0 };
++		(app as any).CSections = {
++			Overlays: { processingOrder: 1, drawingOrder: 1, zIndex: 5 },
++			Tiles: { name: 'tiles' },
++		};
++		app.twipsToPixels = 0.1;
++		app.dpiScale = 1;
++		(app as any).map = {
++			_docLayer: { _selectedPart: 0, isCalcRTL: () => false },
++		};
++		(app as any).activeDocument = {
++			activeLayout: { viewedRectangle: viewed },
++		};
++		(app as any).socket = {
++			sendMessage: (message: string) =>
++				rows.push(JSON.parse(message.split(' ')[2]).Rows.value),
++		};
++		(app as any).sectionContainer = {
++			doesSectionExist: () => !!section,
++			addSection: (added: any) => (section = added),
++			getSectionWithName: () => section,
++		};
++		// 화면 화소로 x 100~200, y 100~200. 줄은 20화소이고 세 줄을 더 밀 수 있다
++		HanjariSlicerSection.onState({
++			commandName: '.uno:HanjariSlicers0',
++			state: '1000,1000,1000,1000,200,0,3;',
++		});
++		section.myTopLeft = [0, 0];
++		section.size = [500, 500];
++	});
++
++	afterEach(function () {
++		for (const name of names) (app as any)[name] = saved[name];
++		MouseControl.frozenAt = saved.frozenAt;
++	});
++
++	it('scrolls the list under the wheel, and leaves the rest to the sheet', function () {
++		nodeassert.strictEqual(wheel(50, 150, 40), false);
++		nodeassert.strictEqual(wheel(150, 150, 40, true), false);
++		nodeassert.strictEqual(wheel(150, 150, -40), false);
++		nodeassert.strictEqual(wheel(150, 150, 30), true);
++		nodeassert.strictEqual(wheel(150, 150, 10), true);
++		nodeassert.strictEqual(wheel(150, 150, 500), true);
++		nodeassert.deepStrictEqual(rows, [1, 1, 1]);
++		nodeassert.strictEqual(wheel(150, 150, 40), false);
++	});
++
++	it('is hit only on a list of the sheet shown', function () {
++		nodeassert.strictEqual(section.isHit([150, 150]), true);
++		nodeassert.strictEqual(section.isHit([250, 150]), false);
++		viewed.pY1 = 150;
++		nodeassert.strictEqual(section.isHit([150, 150]), false);
++		viewed.pY1 = 0;
++		(app as any).map._docLayer._selectedPart = 1;
++		nodeassert.strictEqual(section.isHit([150, 150]), false);
++	});
++
++	it('pushes the list with a finger and gives a drag of the mouse to the engine', function () {
++		const calls: string[] = [];
++		(app as any).activeDocument.mouseControl = {
++			onMouseDownForEngine: () => calls.push('down'),
++			onMouseMove: () => calls.push('move'),
++			onMouseUp: () => calls.push('up'),
++			onDragCancel: () => calls.push('cancel'),
++		};
++		section.containerObject = { isDraggingSomething: () => true };
++		section.stopPropagating = () => calls.push('stop');
++		const at = (pY: number) => ({ pX: 150, pY, clone: () => at(pY) }) as any;
++
++		section.onMouseDown(at(180), { type: 'touchstart' });
++		section.onMouseMove(at(135), [0, -45], { type: 'touchmove' });
++		section.onMouseUp(at(135), { type: 'touchend' });
++		nodeassert.deepStrictEqual(rows, [2]);
++		nodeassert.deepStrictEqual(calls, ['stop', 'stop', 'cancel']);
++
++		calls.length = 0;
++		section.onMouseDown(at(180), { type: 'mousedown' });
++		section.onMouseMove(at(150), [0, -30], { type: 'mousemove' });
++		section.onMouseUp(at(150), { type: 'mouseup' });
++		nodeassert.deepStrictEqual(calls, ['stop', 'down', 'move', 'stop', 'up']);
++	});
++});
+diff --git a/browser/mocha_tests/main.ts b/browser/mocha_tests/main.ts
+index 864c71d..cb07c27 100644
+--- a/browser/mocha_tests/main.ts
++++ b/browser/mocha_tests/main.ts
+@@ -208,6 +208,7 @@
+ /// <reference path="./BrandingProductName.test.ts" />
+ /// <reference path="./AIFirstUseNotice.test.ts" />
+ /// <reference path="./PageGrid.test.ts" />
++/// <reference path="./HanjariSlicerSection.test.ts" />
+ /// <reference path="./CaretKeys.test.ts" />
+ /// <reference path="./NotebookbarLayout.test.ts" />
+ /// <reference path="./FormulaBarReadingDirection.test.ts" />
+diff --git a/browser/mocha_tests/sources.ts b/browser/mocha_tests/sources.ts
+index 6150ada..f71f9be 100644
+--- a/browser/mocha_tests/sources.ts
++++ b/browser/mocha_tests/sources.ts
+@@ -145,6 +145,7 @@
+ /// <reference path="../src/canvas/sections/CommentSection.ts" />
+ /// <reference path="../src/canvas/sections/CommentListSection.ts" />
+ /// <reference path="../src/canvas/sections/CalcGridSection.ts" />
++/// <reference path="../src/canvas/sections/HanjariSlicerSection.ts" />
+ /// <reference path="../src/canvas/sections/SplitSection.ts" />
+ /// <reference path="../src/canvas/sections/SplitterLinesSection.ts" />
+ /// <reference path="../src/canvas/sections/PixelGridSection.ts" />
+diff --git a/browser/src/canvas/sections/HanjariSlicerSection.ts b/browser/src/canvas/sections/HanjariSlicerSection.ts
+new file mode 100644
+index 0000000..b4c6fc6
+--- /dev/null
++++ b/browser/src/canvas/sections/HanjariSlicerSection.ts
+@@ -0,0 +1,212 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * Copyright the Collabora Office contributors.
++ *
++ * SPDX-License-Identifier: MPL-2.0
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++/// 글머리: 슬라이서 하나의 목록 자리. 길이는 인쇄 트윕
++interface HanjariSlicerList {
++	x: number;
++	y: number;
++	width: number;
++	height: number;
++	step: number; // 줄 사이의 거리
++	top: number; // 지금 첫 줄
++	max: number; // 첫 줄이 갈 수 있는 끝. 다 보이면 0
++}
++
++/*
++	글머리: 슬라이서의 목록 위에서 휠과 손가락은 시트가 아니라 목록을 밀고, 마우스로 끄는 것은
++	도형을 옮기거나 셀을 고르지 않고 엔진의 슬라이서가 받는다. 누르기만 한 것은 그대로 흘려보낸다.
++*/
++class HanjariSlicerSection extends CanvasSectionObject {
++	private static readonly sectionName = 'hanjari slicers';
++	private static readonly command = '.uno:HanjariSlicers';
++	/// 시트의 차례마다 엔진이 그릴 때 알린 목록들
++	private static lists: { [part: number]: HanjariSlicerList[] } = {};
++	private static rest: number = 0;
++
++	interactable: boolean = true;
++	anchor: string[] = ['top', 'left'];
++	processingOrder: number = app.CSections.Overlays.processingOrder + 0.5;
++	drawingOrder: number = app.CSections.Overlays.drawingOrder + 0.5;
++	// 고른 도형의 몸통보다 위, 크기 손잡이(9)보다 아래
++	zIndex: number = app.CSections.Overlays.zIndex + 1;
++	boundToSection: string = app.CSections.Tiles.name;
++
++	private pressed: number = -1;
++	private from: cool.SimplePoint | null = null;
++	private lastY: number = 0;
++	private dragging: boolean = false;
++	private pushed: boolean = false; // 손가락으로 목록을 밀었는가
++
++	constructor() {
++		super(HanjariSlicerSection.sectionName);
++	}
++
++	/// ".uno:HanjariSlicers<시트>"의 상태 "x,y,너비,높이,줄,첫 줄,끝;…"을 받는다
++	public static onState(event: { commandName: string; state: string }): void {
++		if (!event.commandName.startsWith(HanjariSlicerSection.command)) return;
++		const part = parseInt(
++			event.commandName.slice(HanjariSlicerSection.command.length),
++			10,
++		);
++		HanjariSlicerSection.lists[part] = (event.state || '')
++			.split(';')
++			.filter(Boolean)
++			.map((list) => {
++				const [x, y, width, height, step, top, max] = list
++					.split(',')
++					.map(Number);
++				return { x, y, width, height, step, top, max };
++			});
++		if (
++			HanjariSlicerSection.lists[part].length &&
++			!app.sectionContainer.doesSectionExist(HanjariSlicerSection.sectionName)
++		)
++			app.sectionContainer.addSection(new HanjariSlicerSection());
++	}
++
++	private static current(): HanjariSlicerList[] {
++		return (
++			HanjariSlicerSection.lists[app.map._docLayer?._selectedPart as number] ||
++			[]
++		);
++	}
++
++	/// 구역 안의 점에 놓인 목록의 차례, 없으면 -1. 겹치면 위에 그린 것
++	private static listAt(x: number, y: number): number {
++		const lists = HanjariSlicerSection.current();
++		// shortcut: 오른쪽에서 왼쪽으로 쓰는 시트는 받지 않는다, 아랍어나 히브리어를 지원할 때 고친다
++		if (!lists.length || app.map._docLayer.isCalcRTL()) return -1;
++		const [placeX, placeY] = MouseControl.viewToDocument(x, y);
++		for (let i = lists.length - 1; i >= 0; i--) {
++			const corner = new cool.SimplePoint(lists[i].x, lists[i].y);
++			app.map._docLayer.sheetGeometry?.convertToTileTwips(corner);
++			const right = corner.pX + lists[i].width * app.twipsToPixels;
++			const bottom = corner.pY + lists[i].height * app.twipsToPixels;
++			if (
++				placeX >= corner.pX &&
++				placeX <= right &&
++				placeY >= corner.pY &&
++				placeY <= bottom
++			)
++				return i;
++		}
++		return -1;
++	}
++
++	/// 목록을 화소만큼 민다. 한 줄이 못 되는 나머지는 다음에 더한다. 더 갈 곳이 없으면 false
++	private static scroll(index: number, pixels: number): boolean {
++		const list = HanjariSlicerSection.current()[index];
++		if (!list || (pixels > 0 ? list.top >= list.max : list.top <= 0)) {
++			HanjariSlicerSection.rest = 0;
++			return false;
++		}
++		if (HanjariSlicerSection.rest * pixels < 0) HanjariSlicerSection.rest = 0;
++		HanjariSlicerSection.rest += pixels;
++		const step = Math.max(list.step * app.twipsToPixels, 1);
++		const wanted = Math.trunc(HanjariSlicerSection.rest / step);
++		if (!wanted) return true;
++		HanjariSlicerSection.rest -= wanted * step;
++		const top = Math.min(Math.max(list.top + wanted, 0), list.max);
++		const rows = top - list.top;
++		list.top = top;
++		// 보기만 바꾸므로 폰의 보기 모드에서도 보낸다. sendUnoCommand는 그때 막는다
++		app.socket.sendMessage(
++			'uno .uno:SlicerScroll ' +
++				JSON.stringify({
++					Index: { type: 'long', value: index },
++					Rows: { type: 'long', value: rows },
++				}),
++		);
++		return true;
++	}
++
++	/// 휠이 목록 위에 있으면 목록을 밀고 true. 시트를 미는 구역은 전파를 막을 수 없어 먼저 묻는다
++	public static wheel(
++		point: cool.SimplePoint | null,
++		delta: Array<number>,
++		e: WheelEvent,
++	): boolean {
++		const section = app.sectionContainer.getSectionWithName(
++			HanjariSlicerSection.sectionName,
++		);
++		if (!section || !point || e.shiftKey || !delta[1]) return false;
++		if (Math.abs(delta[0]) >= Math.abs(delta[1])) return false;
++		const index = HanjariSlicerSection.listAt(
++			point.pX - section.myTopLeft[0],
++			point.pY - section.myTopLeft[1],
++		);
++		if (index < 0) return false;
++		return HanjariSlicerSection.scroll(index, delta[1] * app.dpiScale);
++	}
++
++	isHit(point: number[]): boolean {
++		return (
++			super.isHit(point) &&
++			HanjariSlicerSection.listAt(
++				point[0] - this.myTopLeft[0],
++				point[1] - this.myTopLeft[1],
++			) >= 0
++		);
++	}
++
++	onMouseDown(point: cool.SimplePoint, e: MouseEvent): void {
++		this.dragging = false;
++		this.pushed = false;
++		this.pressed = HanjariSlicerSection.listAt(point.pX, point.pY);
++		this.from = point.clone();
++		this.lastY = point.pY;
++		HanjariSlicerSection.rest = 0;
++	}
++
++	onMouseMove(
++		point: cool.SimplePoint,
++		dragDistance: Array<number>,
++		e: MouseEvent,
++	): void {
++		const list = HanjariSlicerSection.current()[this.pressed];
++		if (!this.containerObject.isDraggingSomething() || !list || !this.from)
++			return;
++
++		if (e.type === 'touchmove') {
++			// 다 보이는 목록 위에서는 시트를 민다
++			if (!list.max) return;
++			this.stopPropagating();
++			this.pushed = true;
++			HanjariSlicerSection.scroll(this.pressed, this.lastY - point.pY);
++			this.lastY = point.pY;
++			return;
++		}
++
++		const mouseControl = app.activeDocument?.mouseControl;
++		if (!mouseControl) return;
++		this.stopPropagating();
++		if (!this.dragging) {
++			this.dragging = true;
++			mouseControl.onMouseDownForEngine(this.from, e);
++		}
++		mouseControl.onMouseMove(point, dragDistance, e);
++	}
++
++	onMouseUp(point: cool.SimplePoint, e: MouseEvent): void {
++		const mouseControl = app.activeDocument?.mouseControl;
++		if (this.dragging || this.pushed) this.stopPropagating();
++		if (this.dragging) mouseControl?.onMouseUp(point, e);
++		// 민 뒤에 뗀 것을 시트를 튕기는 것으로 알지 않게 누름을 잊게 한다
++		else if (this.pushed) mouseControl?.onDragCancel();
++		this.onDragCancel();
++	}
++
++	onDragCancel(): void {
++		this.dragging = false;
++		this.pushed = false;
++		this.pressed = -1;
++	}
++}
+diff --git a/browser/src/canvas/sections/ScrollSection.ts b/browser/src/canvas/sections/ScrollSection.ts
+index 091bf41..478476e 100644
+--- a/browser/src/canvas/sections/ScrollSection.ts
++++ b/browser/src/canvas/sections/ScrollSection.ts
+@@ -996,6 +996,12 @@ export class ScrollSection extends CanvasSectionObject {
+ 			return;
+ 		}
+ 
++		// 글머리: 슬라이서의 목록 위에서는 목록을 민다
++		if (HanjariSlicerSection.wheel(point, delta, e)) {
++			e.preventDefault();
++			return;
++		}
++
+ 		this.map.fire('closepopups'); // close all popups when scrolling
+ 
+ 		if (e.deltaX !== 0)
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index f5bba47..f5a0d68 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -167,6 +167,7 @@
+ 		'차트 편집=!ObjectMenue?VerbID:short=-1',
+ 		'|',
+ 		last,
++		'슬라이서 고급 설정=!SlicerSettings',
+ 		'|',
+ 		...NOTE,
+ 	];
+diff --git a/browser/src/control/jsdialog/Definitions.MenuCommands.ts b/browser/src/control/jsdialog/Definitions.MenuCommands.ts
+index 5db8176..da33e5b 100644
+--- a/browser/src/control/jsdialog/Definitions.MenuCommands.ts
++++ b/browser/src/control/jsdialog/Definitions.MenuCommands.ts
+@@ -86,7 +86,8 @@ const MenuCommands: MenuCommandsInterface = {
+ 				  'ConvertCalcTableToRange', 'HandleDuplicateRecords', 'RemoveDuplicates',
+ 				  'DatabaseSettings', 'FormatCellDialog', 'DeleteNote', 'SetAnchorToCell', 'SetAnchorToCellResize',
+ 				  'FormatSparklineMenu', 'InsertSparkline', 'DeleteSparkline', 'DeleteSparklineGroup',
+-				  'EditSparklineGroup', 'EditSparkline', 'GroupSparklines', 'UngroupSparklines', 'AutoFill'],
++				  'EditSparklineGroup', 'EditSparkline', 'GroupSparklines', 'UngroupSparklines', 'AutoFill',
++				  'SlicerSettings'],
+ 
+ 		presentation: ['SetDefault', 'TableInsertMenu',
+ 				  'InsertRowsBefore', 'InsertRowsAfter', 'InsertColumnsBefore', 'InsertColumnsAfter',
+diff --git a/browser/src/layer/tile/CalcTileLayer.js b/browser/src/layer/tile/CalcTileLayer.js
+index d2bb690..1c1b77c 100644
+--- a/browser/src/layer/tile/CalcTileLayer.js
++++ b/browser/src/layer/tile/CalcTileLayer.js
+@@ -15,7 +15,7 @@
+ 
+ /* global app cool RenderManager */
+ /* global CellRangeMarkerSection DocumentInventory FocusCellSection SheetInventory SplitterLinesSection */
+-/* global LocalCellCursor CellSelectionMarkers */
++/* global LocalCellCursor CellSelectionMarkers HanjariSlicerSection */
+ 
+ window.L.CalcTileLayer = window.L.CanvasTileLayer.extend({
+ 	options: {
+@@ -69,6 +69,7 @@ window.L.CalcTileLayer = window.L.CanvasTileLayer.extend({
+ 		map.on('zoomend', this._onZoomRowColumns, this);
+ 		map.on('updateparts', this._onUpdateParts, this);
+ 		map.on('commandstatechanged', this._onCommandStateChanged, this);
++		map.on('commandstatechanged', HanjariSlicerSection.onState);
+ 		map.uiManager.initializeSpecializedUI('spreadsheet');
+ 		window.keyboard.applyOnscreenKeyboardMode();
+ 	},
+diff --git a/browser/src/map/handler/Map.KeyboardShortcuts.ts b/browser/src/map/handler/Map.KeyboardShortcuts.ts
+index 1f686a1..39f4ec0 100644
+--- a/browser/src/map/handler/Map.KeyboardShortcuts.ts
++++ b/browser/src/map/handler/Map.KeyboardShortcuts.ts
+@@ -685,6 +685,9 @@ keyboardShortcuts.definitions.set('ko', new Array<ShortcutDescriptor>(
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.ALT, key: 'PageDown', unoAction: '.uno:JumpToNextTable', showViewModeAttention: false }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.SHIFT, key: 'F3', unoAction: '.uno:FunctionDialog' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.ALT, key: 'F5', unoAction: '.uno:RecalcPivotTable' }),
++    // 글머리: 고른 슬라이서의 다중 선택과 필터 지우기. 엑셀, 기존 한자리와 같다
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.ALT, key: 's', unoAction: '.uno:SlicerMultiSelect', condition: () => ['true', 'false'].includes(app.map.stateChangeHandler.getItemValue('.uno:SlicerMultiSelect')) }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.ALT, key: 'c', unoAction: '.uno:SlicerClear', condition: () => app.map.stateChangeHandler.getItemValue('.uno:SlicerClear') === 'enabled' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'F5', unoAction: '.uno:RecalcAllPivotTables' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', key: 'F7', unoAction: '.uno:SpellDialog' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.SHIFT, key: 'F9', unoAction: '.uno:Calculate' }),
+diff --git a/engine/include/svx/svdmodel.hxx b/engine/include/svx/svdmodel.hxx
+index 99e063f..632ff5a 100644
+--- a/engine/include/svx/svdmodel.hxx
++++ b/engine/include/svx/svdmodel.hxx
+@@ -85,6 +85,7 @@ class Theme;
+ namespace sdr
+ {
+ class FillBitmapLinkTracker;
++namespace contact { class ViewObjectContactRedirector; }
+ }
+ 
+ constexpr const sal_Unicode DEGREE_CHAR = u'\x00B0'; /* U+00B0 DEGREE SIGN */
+@@ -644,6 +645,9 @@ public:
+ 
+     virtual sal_Int32 getImagePreferredDPI() const { return 0; }
+ 
++    /// 글머리: 화면 밖에서 도형을 그릴 때(끄는 동안의 미리보기, 그림으로 저장)도 쓸 바꿔 그리기
++    virtual sdr::contact::ViewObjectContactRedirector* GetObjectRedirector() { return nullptr; }
++
+     virtual void dumpAsXml(xmlTextWriterPtr pWriter) const;
+ 
+     bool IsVOCInvalidationIsReliable() const { return mbVOCInvalidationIsReliable; }
+diff --git a/engine/officecfg/registry/data/org/openoffice/Office/UI/CalcCommands.xcu b/engine/officecfg/registry/data/org/openoffice/Office/UI/CalcCommands.xcu
+index a34fa36..839bdc3 100644
+--- a/engine/officecfg/registry/data/org/openoffice/Office/UI/CalcCommands.xcu
++++ b/engine/officecfg/registry/data/org/openoffice/Office/UI/CalcCommands.xcu
+@@ -283,6 +283,14 @@
+           <value>9</value>
+         </prop>
+       </node>
++      <node oor:name=".uno:SlicerSettings" oor:op="replace">
++        <prop oor:name="Label" oor:type="xs:string">
++          <value xml:lang="en-US">슬라이서 고급 설정</value>
++        </prop>
++        <prop oor:name="Properties" oor:type="xs:int">
++          <value>1</value>
++        </prop>
++      </node>
+       <node oor:name=".uno:RenameObject" oor:op="replace">
+         <prop oor:name="Label" oor:type="xs:string">
+           <value xml:lang="en-US">Name...</value>
+diff --git a/engine/sc/UIConfig_scalc.mk b/engine/sc/UIConfig_scalc.mk
+index bc37fa5..18fef5c 100644
+--- a/engine/sc/UIConfig_scalc.mk
++++ b/engine/sc/UIConfig_scalc.mk
+@@ -242,6 +242,7 @@ $(eval $(call gb_UIConfig_add_uifiles,modules/scalc,\
+ 	sc/uiconfig/scalc/ui/sidebarcellappearance \
+ 	sc/uiconfig/scalc/ui/sidebardatabase \
+ 	sc/uiconfig/scalc/ui/simplerefdialog \
++	sc/uiconfig/scalc/ui/slicersettingsdlg \
+ 	sc/uiconfig/scalc/ui/solverdlg \
+ 	sc/uiconfig/scalc/ui/solveroptionsdialog \
+ 	sc/uiconfig/scalc/ui/solverprogressdialog \
+diff --git a/engine/sc/inc/drwlayer.hxx b/engine/sc/inc/drwlayer.hxx
+index 7951d34..9bea711 100644
+--- a/engine/sc/inc/drwlayer.hxx
++++ b/engine/sc/inc/drwlayer.hxx
+@@ -19,6 +19,8 @@
+ 
+ #pragma once
+ 
++#include <memory>
++
+ #include <svx/fmmodel.hxx>
+ #include <svx/svdundo.hxx>
+ #include "global.hxx"
+@@ -30,6 +32,7 @@ class ScDrawObjData;
+ class ScMacroInfo;
+ class ScMarkData;
+ enum class SdrObjKind : sal_uInt16;
++namespace sc::slicer { class Redirector; }
+ 
+ class ScTabDeletedHint final : public SfxHint
+ {
+@@ -96,6 +99,7 @@ private:
+     bool            bRecording;
+     bool            bAdjustEnabled;
+     bool            bHyphenatorSet;
++    std::shared_ptr<sc::slicer::Redirector> mpSlicers;
+ 
+ private:
+     void            MoveCells( SCTAB nTab, SCCOL nCol1,SCROW nRow1, SCCOL nCol2,SCROW nRow2,
+@@ -110,6 +114,8 @@ public:
+     virtual rtl::Reference<SdrPage> AllocPage(bool bMasterPage) override;
+     virtual SdrModel* AllocModel() const override;
+     virtual void    SetChanged( bool bFlg = true ) override;
++    /// 글머리: 슬라이서는 문서의 지금 상태로 그린다
++    virtual sdr::contact::ViewObjectContactRedirector* GetObjectRedirector() override;
+ 
+     void            CreateDefaultStyles();
+     bool            HasObjects() const;
+diff --git a/engine/sc/inc/sc.hrc b/engine/sc/inc/sc.hrc
+index ac0a404..d8022fe 100644
+--- a/engine/sc/inc/sc.hrc
++++ b/engine/sc/inc/sc.hrc
+@@ -157,6 +157,8 @@ class SvxZoomSliderItem;
+ 
+ // #i59082# assign macro to shape
+ #define SID_ASSIGNMACRO                 (SC_VIEW_START + 95)
++// 글머리: 슬라이서의 목록을 휠과 손가락으로 민다
++#define SID_SLICER_SCROLL               (SC_VIEW_START + 96)
+ 
+ // "Zoom / Synchronize sheets" in options dialog
+ #define SID_SC_OPT_SYNCZOOM             TypedWhichId<SfxBoolItem>(SC_VIEW_START + 98)
+@@ -375,8 +377,11 @@ class SvxZoomSliderItem;
+ #define SID_DATA_BY_ACTIVE_CELL (DATA_MENU_START + 9)
+ // 글머리: 슬라이서 넣기. Field가 없으면 열을 고르는 창을 띄운다
+ #define SID_INSERT_SLICER       (DATA_MENU_START + 10)
++#define SID_SLICER_SETTINGS     (DATA_MENU_START + 11)
++#define SID_SLICER_MULTI_SELECT TypedWhichId<SfxBoolItem>(DATA_MENU_START + 12)
+ #define SID_SUBTOTALS           (DATA_MENU_START + 13)
+ #define SID_AUTO_OUTLINE        (DATA_MENU_START + 14)
++#define SID_SLICER_CLEAR        (DATA_MENU_START + 15)
+ #define SID_REIMPORT_DATA       (DATA_MENU_START + 16)
+ #define SID_PIVOT_TABLE         (DATA_MENU_START + 17)
+ #define SID_TABOP               (DATA_MENU_START + 18)
+diff --git a/engine/sc/qa/unit/uicalc/uicalc2.cxx b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+index 59647d8..de07958 100644
+--- a/engine/sc/qa/unit/uicalc/uicalc2.cxx
++++ b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+@@ -9,6 +9,8 @@
+ 
+ #include "../helper/qahelper.hxx"
+ 
++#include <set>
++
+ #include <comphelper/compbase.hxx>
+ #include <docuno.hxx>
+ #include <comphelper/kit.hxx>
+@@ -57,6 +59,7 @@
+ #include <comphelper/propertysequence.hxx>
+ #include <comphelper/propertyvalue.hxx>
+ #include <comphelper/sequence.hxx>
++#include <comphelper/sequenceashashmap.hxx>
+ #include <comphelper/servicehelper.hxx>
+ #include <com/sun/star/awt/Key.hpp>
+ #include <com/sun/star/awt/XDevice.hpp>
+@@ -207,6 +210,187 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariPivotSlicer)
+     CPPUNIT_ASSERT(!isFiltered());
+ }
+ 
++/// 글머리: 슬라이서에 보이는 항목의 수
++static size_t lcl_CountSlicerItems(ScDocument& rDoc, const SdrObject& rObj)
++{
++    std::set<size_t> aItems;
++    const tools::Rectangle& rRect = rObj.GetSnapRect();
++    for (tools::Long nY = rRect.Top(); nY < rRect.Bottom(); nY += 50)
++    {
++        const sc::slicer::Hit aHit
++            = sc::slicer::HitTest(rDoc, rObj, Point(rRect.Left() + 500, nY));
++        if (aHit.meKind == sc::slicer::Hit::Kind::Item)
++            aItems.insert(aHit.mnItem);
++    }
++    return aItems.size();
++}
++
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariSlicerSettings)
++{
++    createScDoc();
++    const char* aFruits[] = { "Fruit", "Apple", "Pear", "Apple", "Plum" };
++    for (SCROW nRow = 0; nRow < 5; ++nRow)
++        getScDoc()->SetString(0, nRow, 0, OUString::createFromAscii(aFruits[nRow]));
++    CPPUNIT_ASSERT(ScDBDocFunc(*getScDocShell())
++                       .AddDBTable(u"Table1"_ustr, ScRange(0, 0, 0, 0, 4, 0), true, true, true,
++                                   u"TableStyleMedium2"_ustr));
++    goToCell(u"A2"_ustr);
++    dispatchCommand(
++        mxComponent, u".uno:InsertSlicer"_ustr,
++        comphelper::InitPropertySequence({ { "Field", cpo::uno::Any(u"Fruit"_ustr) } }));
++    auto getObj = [this]() { return getScDoc()->GetDrawLayer()->GetPage(0)->GetObj(0); };
++    auto getSettings = [&]() { return sc::slicer::GetSettings(*getScDoc(), *getObj()); };
++    auto hasElements = [](const comphelper::SequenceAsHashMap& rProps) {
++        return rProps.find(u"StyleElements"_ustr) != rProps.end();
++    };
++    auto getProps = [&]() {
++        cpo::uno::Any aAny;
++        getObj()->GetGrabBagItem(aAny);
++        return comphelper::SequenceAsHashMap(
++            comphelper::SequenceAsHashMap(aAny)[u"mso-slicer"_ustr]);
++    };
++
++    // 파일에서 온 사용자 정의 스타일처럼 만든다
++    {
++        comphelper::SequenceAsHashMap aProps = getProps();
++        aProps[u"Style"_ustr] <<= u"My Style"_ustr;
++        aProps[u"StyleElements"_ustr] <<= u"x"_ustr;
++        comphelper::SequenceAsHashMap aBag;
++        aBag[u"mso-slicer"_ustr] <<= aProps.getAsConstPropertyValueList();
++        getObj()->SetGrabBagItem(cpo::uno::Any(aBag.getAsConstPropertyValueList()));
++    }
++
++    const sc::slicer::Settings aOld = getSettings();
++    sc::slicer::Settings aNew = aOld;
++    aNew.maName.clear();
++    CPPUNIT_ASSERT(!sc::slicer::ApplySettings(*getViewShell(), *getObj(), aNew));
++    CPPUNIT_ASSERT(aOld == getSettings());
++
++    aNew.maName = u"과일"_ustr;
++    aNew.maCaption = u"과일 고르기"_ustr;
++    aNew.maStyle = u"SlicerStyleDark3"_ustr;
++    aNew.maTitle = u"제목"_ustr;
++    aNew.maDescription = u"설명"_ustr;
++    aNew.maRect.Move(0, 5000);
++    aNew.mnColumns = 2;
++    aNew.mnRowHeight = 900;
++    aNew.meAnchor = SCA_CELL;
++    aNew.mbShowCaption = false;
++    aNew.mbDescending = true;
++    aNew.mbNoDataLast = false;
++    CPPUNIT_ASSERT(sc::slicer::ApplySettings(*getViewShell(), *getObj(), aNew));
++    CPPUNIT_ASSERT(aNew == getSettings());
++    CPPUNIT_ASSERT(!hasElements(getProps()));
++
++    // 한 번에 되돌아간다
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT(aOld == getSettings());
++    CPPUNIT_ASSERT(hasElements(getProps()));
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    CPPUNIT_ASSERT(aNew == getSettings());
++
++    // 셀을 고치면 간직한 항목도 다시 모은다. 내림차순의 첫 항목은 새로 쓴 것이다
++    getScDocShell()->GetDocFunc().SetStringCell(ScAddress(0, 2, 0), u"Zucchini"_ustr, false);
++    const Point aFirst = getObj()->GetSnapRect().TopLeft() + Point(500, 500);
++    const sc::slicer::Hit aHit = sc::slicer::HitTest(*getScDoc(), *getObj(), aFirst);
++    CPPUNIT_ASSERT(sc::slicer::Hit::Kind::Item == aHit.meKind);
++    CPPUNIT_ASSERT_EQUAL(size_t(0), aHit.mnItem);
++    sc::slicer::Execute(*getViewShell(), *getObj(), aHit, aHit, false);
++    CPPUNIT_ASSERT(getScDoc()->RowHidden(1, 0));
++    CPPUNIT_ASSERT(!getScDoc()->RowHidden(2, 0));
++    CPPUNIT_ASSERT(getScDoc()->RowHidden(4, 0));
++
++    saveAndReload(TestFilter::XLSX);
++    const sc::slicer::Settings aSaved = getSettings();
++    CPPUNIT_ASSERT_EQUAL(aNew.maName, aSaved.maName);
++    CPPUNIT_ASSERT_EQUAL(aNew.maCaption, aSaved.maCaption);
++    CPPUNIT_ASSERT_EQUAL(aNew.maStyle, aSaved.maStyle);
++    CPPUNIT_ASSERT_EQUAL(aNew.maTitle, aSaved.maTitle);
++    CPPUNIT_ASSERT_EQUAL(aNew.maDescription, aSaved.maDescription);
++    CPPUNIT_ASSERT_EQUAL(aNew.mnColumns, aSaved.mnColumns);
++    CPPUNIT_ASSERT_EQUAL(aNew.mnRowHeight, aSaved.mnRowHeight);
++    CPPUNIT_ASSERT(!aSaved.mbShowCaption);
++    CPPUNIT_ASSERT(aSaved.mbDescending);
++    CPPUNIT_ASSERT(aSaved.mbIndicateNoData);
++    CPPUNIT_ASSERT(!aSaved.mbNoDataLast);
++}
++
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariSlicerScrollInGroup)
++{
++    createScDoc();
++    getScDoc()->SetString(0, 0, 0, u"No"_ustr);
++    for (SCROW nRow = 1; nRow <= 30; ++nRow)
++        getScDoc()->SetString(0, nRow, 0, "Item" + OUString::number(100 + nRow));
++    CPPUNIT_ASSERT(ScDBDocFunc(*getScDocShell())
++                       .AddDBTable(u"Table1"_ustr, ScRange(0, 0, 0, 0, 30, 0), true, true, true,
++                                   u"TableStyleMedium2"_ustr));
++    goToCell(u"A2"_ustr);
++    dispatchCommand(mxComponent, u".uno:InsertSlicer"_ustr,
++                    comphelper::InitPropertySequence({ { "Field", cpo::uno::Any(u"No"_ustr) } }));
++    ScDrawView* pView = getViewShell()->GetViewData().GetScDrawView();
++    pView->MarkAllObj();
++    pView->GroupMarked();
++    const SdrObjList* pGroup
++        = getScDoc()->GetDrawLayer()->GetPage(0)->GetObj(0)->getChildrenOfSdrObject();
++    CPPUNIT_ASSERT(pGroup);
++    SdrObject* pObj = pGroup->GetObj(0);
++    const tools::Rectangle aRect = pObj->GetSnapRect();
++    auto getHit = [&](tools::Long nX, tools::Long nY) {
++        return sc::slicer::HitTest(*getScDoc(), *pObj, Point(nX, nY));
++    };
++    auto getFirst = [&]() { return getHit(aRect.Left() + 500, aRect.Top() + 1000).mnItem; };
++
++    CPPUNIT_ASSERT_EQUAL(size_t(0), getFirst());
++    sc::slicer::Scroll(*getViewShell(), 0, 3);
++    CPPUNIT_ASSERT_EQUAL(size_t(3), getFirst());
++    sc::slicer::Scroll(*getViewShell(), 0, -100);
++    CPPUNIT_ASSERT_EQUAL(size_t(0), getFirst());
++
++    // 손잡이는 위 화살표 바로 밑에 있다. 끝까지 끌면 마지막 줄이 보인다
++    const tools::Long nBarX = aRect.Right() - 254 - 198;
++    const sc::slicer::Hit aThumb = getHit(nBarX, aRect.Top() + 879 + 397 + 100);
++    CPPUNIT_ASSERT(sc::slicer::Hit::Kind::Thumb == aThumb.meKind);
++    sc::slicer::Drag(*getViewShell(), *pObj, aThumb, aRect.BottomRight());
++    const size_t nLast = getFirst();
++    CPPUNIT_ASSERT_GREATER(size_t(3), nLast);
++    CPPUNIT_ASSERT_EQUAL(size_t(30), nLast + lcl_CountSlicerItems(*getScDoc(), *pObj));
++    sc::slicer::Drag(*getViewShell(), *pObj, aThumb, aRect.TopLeft());
++    CPPUNIT_ASSERT_EQUAL(size_t(0), getFirst());
++}
++
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariPivotSlicerNoData)
++{
++    // 한 주를 고르면 다른 주의 도시는 자료가 없다
++    createScDoc("../../data/xlsx/pivot-slicer.xlsx");
++    SdrObject* pCity = nullptr;
++    SdrObject* pState = nullptr;
++    const SdrPage* pPage = getScDoc()->GetDrawLayer()->GetPage(0);
++    for (size_t i = 0; i < pPage->GetObjCount(); ++i)
++    {
++        const OUString aName = sc::slicer::GetSettings(*getScDoc(), *pPage->GetObj(i)).maName;
++        if (aName == "City")
++            pCity = pPage->GetObj(i);
++        else if (aName == "State")
++            pState = pPage->GetObj(i);
++    }
++    CPPUNIT_ASSERT(pCity);
++    CPPUNIT_ASSERT(pState);
++
++    sc::slicer::Settings aSettings = sc::slicer::GetSettings(*getScDoc(), *pCity);
++    aSettings.maRect.SetSize(Size(5080, 7010));
++    aSettings.mbHideNoData = true;
++    CPPUNIT_ASSERT(sc::slicer::ApplySettings(*getViewShell(), *pCity, aSettings));
++    CPPUNIT_ASSERT_EQUAL(size_t(4), lcl_CountSlicerItems(*getScDoc(), *pCity));
++
++    sc::slicer::Hit aHit;
++    aHit.meKind = sc::slicer::Hit::Kind::Item;
++    sc::slicer::Execute(*getViewShell(), *pState, aHit, aHit, false);
++    CPPUNIT_ASSERT_EQUAL(size_t(2), lcl_CountSlicerItems(*getScDoc(), *pCity));
++    aHit.meKind = sc::slicer::Hit::Kind::Clear;
++    sc::slicer::Execute(*getViewShell(), *pState, aHit, aHit, false);
++    CPPUNIT_ASSERT_EQUAL(size_t(4), lcl_CountSlicerItems(*getScDoc(), *pCity));
++}
++
+ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testTdf158254)
+ {
+     createScDoc();
+diff --git a/engine/sc/sdi/drawsh.sdi b/engine/sc/sdi/drawsh.sdi
+index 46c47e9..b9d2020 100644
+--- a/engine/sc/sdi/drawsh.sdi
++++ b/engine/sc/sdi/drawsh.sdi
+@@ -190,6 +190,9 @@ interface TableDraw
+     // #i68101#
+     SID_TITLE_DESCRIPTION_OBJECT [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+     SID_RENAME_OBJECT       [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
++    SID_SLICER_SETTINGS [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
++    SID_SLICER_MULTI_SELECT [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
++    SID_SLICER_CLEAR [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+ 
+     SID_FORMATPAINTBRUSH    [ ExecMethod = ExecFormatPaintbrush; StateMethod = StateFormatPaintbrush; ]
+ 
+diff --git a/engine/sc/sdi/scalc.sdi b/engine/sc/sdi/scalc.sdi
+index e3c77c1..b0c61dc 100644
+--- a/engine/sc/sdi/scalc.sdi
++++ b/engine/sc/sdi/scalc.sdi
+@@ -4984,6 +4984,66 @@ SfxVoidItem InsertSlicer SID_INSERT_SLICER
+     GroupId = SfxGroupId::Insert;
+ ]
+ 
++SfxVoidItem SlicerSettings SID_SLICER_SETTINGS
++()
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::Edit;
++]
++
++SfxBoolItem SlicerMultiSelect SID_SLICER_MULTI_SELECT
++
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::Edit;
++]
++
++SfxVoidItem SlicerClear SID_SLICER_CLEAR
++()
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::Edit;
++]
++
++SfxVoidItem SlicerScroll SID_SLICER_SCROLL
++(SfxInt32Item Index FN_PARAM_1,SfxInt32Item Rows FN_PARAM_2)
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = TRUE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::View;
++]
++
+ SfxVoidItem SortAscending SID_SORT_ASCENDING
+ ()
+ [
+diff --git a/engine/sc/sdi/tabvwsh.sdi b/engine/sc/sdi/tabvwsh.sdi
+index f440902..8bdef48 100644
+--- a/engine/sc/sdi/tabvwsh.sdi
++++ b/engine/sc/sdi/tabvwsh.sdi
+@@ -44,6 +44,7 @@ interface Tables
+     FID_TABLE_HIDE      [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TABLE_SHOW      [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     SID_SELECT_TABLES   [ ExecMethod = Execute; StateMethod = GetState; ]
++    SID_SLICER_SCROLL   [ ExecMethod = Execute; ]
+     FID_TAB_MENU_SET_TAB_BG_COLOR   [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TAB_EVENTS      [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+ }
+diff --git a/engine/sc/source/core/data/drwlayer.cxx b/engine/sc/source/core/data/drwlayer.cxx
+index 5cd2c84..0ddde37 100644
+--- a/engine/sc/source/core/data/drwlayer.cxx
++++ b/engine/sc/source/core/data/drwlayer.cxx
+@@ -77,6 +77,7 @@
+ #include <document.hxx>
+ #include <docsh.hxx>
+ #include <userdat.hxx>
++#include <slicer.hxx>
+ #include <markdata.hxx>
+ #include <globstr.hrc>
+ #include <scresid.hxx>
+@@ -411,6 +412,13 @@ void ScDrawLayer::CreateDefaultStyles()
+     pSet->Put(aEditSet.Get(EE_CHAR_FONTHEIGHT_CTL));
+ }
+ 
++sdr::contact::ViewObjectContactRedirector* ScDrawLayer::GetObjectRedirector()
++{
++    if (!mpSlicers && pDoc)
++        mpSlicers = std::make_shared<sc::slicer::Redirector>(*pDoc);
++    return mpSlicers.get();
++}
++
+ void ScDrawLayer::UseHyphenator()
+ {
+     if (!bHyphenatorSet)
+diff --git a/engine/sc/source/filter/inc/drawingfragment.hxx b/engine/sc/source/filter/inc/drawingfragment.hxx
+index 5c25838..0fa857c 100644
+--- a/engine/sc/source/filter/inc/drawingfragment.hxx
++++ b/engine/sc/source/filter/inc/drawingfragment.hxx
+@@ -105,6 +105,8 @@ private:
+ 
+     OUString            maSlicerName;           /// 글머리: 읽던 Choice에 든 슬라이서의 이름
+     bool                mbSlicerChoice = false; /// 글머리: 슬라이서의 Choice를 읽는 중
++    OUString            maSlicerTitle;          /// 글머리: 그 대체 텍스트. 엑셀은 Fallback에 적지 않는다
++    OUString            maSlicerDescr;
+ };
+ 
+ /** Fragment handler for a complete sheet drawing. */
+@@ -132,6 +134,8 @@ private:
+     ShapeAnchorRef      mxAnchor;               /// Current anchor of top-level shape.
+     OUString            maSlicerName;           /// 글머리: 지금 앵커에 든 슬라이서의 이름
+     bool                mbSlicerChoice = false; /// 글머리: 슬라이서의 Choice를 읽는 중
++    OUString            maSlicerTitle;          /// 글머리: 그 대체 텍스트. 엑셀은 Fallback에 적지 않는다
++    OUString            maSlicerDescr;
+     ::oox::drawingml::ShapeIdMap maShapeMap;    /// All inserted shapes, by their id.
+     /// Top-level connectors anchored to cells, each with whether it resizes with its cells.
+     ::std::vector< ::std::pair< ::oox::drawingml::ShapePtr, bool > > maCellAnchoredConnectors;
+diff --git a/engine/sc/source/filter/oox/drawingfragment.cxx b/engine/sc/source/filter/oox/drawingfragment.cxx
+index 6b5f0ee..1e55f0f 100644
+--- a/engine/sc/source/filter/oox/drawingfragment.cxx
++++ b/engine/sc/source/filter/oox/drawingfragment.cxx
+@@ -21,6 +21,7 @@
+ 
+ #include <basegfx/matrix/b2dhommatrix.hxx>
+ #include <comphelper/propertyvalue.hxx>
++#include <comphelper/sequenceashashmap.hxx>
+ #include <comphelper/sequence.hxx>
+ 
+ #include <com/sun/star/beans/XPropertySet.hpp>
+@@ -114,6 +115,9 @@ static void lcl_setSlicerProps( const Reference< XShape >& rxShape, const Sequen
+     aGrabBag >>= aProperties;
+     pObj->SetGrabBagItem( Any( comphelper::concatSequences( aProperties,
+         Sequence< PropertyValue >{ comphelper::makePropertyValue( u"mso-slicer"_ustr, rSlicer ) } ) ) );
++    const bool bLocked = comphelper::SequenceAsHashMap( rSlicer ).getUnpackedValueOrDefault( u"LockedPosition"_ustr, false );
++    pObj->SetMoveProtect( bLocked );
++    pObj->SetResizeProtect( bLocked );
+ }
+ 
+ /// 글머리: 화면에 보일 도형을 Fallback에서 만들 슬라이서의 Choice인지. a14는 수식 확인을 거친다
+@@ -347,7 +351,14 @@ ContextHandlerRef DrawingFragment::onCreateContext( sal_Int32 nElement, const At
+ 
+         // 여기로 오는 graphicFrame은 도형으로 만들지 않는 Choice에 든 것뿐이다
+         case XDR_TOKEN( graphicFrame ):
+-            if( nElement == A_TOKEN( graphic ) ) return this;
++            if( nElement == A_TOKEN( graphic ) || nElement == XDR_TOKEN( nvGraphicFramePr ) ) return this;
++        break;
++        case XDR_TOKEN( nvGraphicFramePr ):
++            if( nElement == XDR_TOKEN( cNvPr ) )
++            {
++                maSlicerTitle = rAttribs.getXString( XML_title, OUString() );
++                maSlicerDescr = rAttribs.getXString( XML_descr, OUString() );
++            }
+         break;
+         case A_TOKEN( graphic ):
+             if( nElement == A_TOKEN( graphicData ) ) return this;
+@@ -574,7 +585,16 @@ void DrawingFragment::onEndElement()
+                         aBoxProps.setProperty( PROP_LineStyle, LineStyle_SOLID );
+                     }
+                     if( pSlicer )
++                    {
+                         lcl_setSlicerProps( mxShape->getXShape(), *pSlicer );
++                        if( SdrObject* pObj = SdrObject::getSdrObjectFromXShape( mxShape->getXShape() ) )
++                        {
++                            if( !maSlicerTitle.isEmpty() )
++                                pObj->SetTitle( maSlicerTitle );
++                            if( !maSlicerDescr.isEmpty() )
++                                pObj->SetDescription( maSlicerDescr );
++                        }
++                    }
+ 
+                     /*  Collect all shape positions in the WorksheetHelper base
+                         class. But first, scale EMUs to 1/100 mm. */
+@@ -599,6 +619,8 @@ void DrawingFragment::onEndElement()
+             mxShape.reset();
+             mxAnchor.reset();
+             maSlicerName.clear();
++            maSlicerTitle.clear();
++            maSlicerDescr.clear();
+             mbSlicerChoice = false;
+         }
+         break;
+diff --git a/engine/sc/source/filter/xcl97/xcl97rec.cxx b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+index a2e8f01..7e68932 100644
+--- a/engine/sc/source/filter/xcl97/xcl97rec.cxx
++++ b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+@@ -1486,7 +1486,9 @@ public:
+         pDrawing->startElement( FSNS( XML_xdr, XML_graphicFrame ), XML_macro, "" );
+         pDrawing->startElement( FSNS( XML_xdr, XML_nvGraphicFramePr ) );
+         pDrawing->singleElement( FSNS( XML_xdr, XML_cNvPr ),
+-            XML_id, OString::number( mrStrm.GetUniqueId() ), XML_name, aName );
++            XML_id, OString::number( mrStrm.GetUniqueId() ), XML_name, aName,
++            XML_descr, sax_fastparser::UseIf( pObj->GetDescription(), !pObj->GetDescription().isEmpty() ),
++            XML_title, sax_fastparser::UseIf( pObj->GetTitle(), !pObj->GetTitle().isEmpty() ) );
+         pDrawing->singleElement( FSNS( XML_xdr, XML_cNvGraphicFramePr ) );
+         pDrawing->endElement( FSNS( XML_xdr, XML_nvGraphicFramePr ) );
+         if( pObj->getParentSdrObjectFromSdrObject() )
+diff --git a/engine/sc/source/ui/drawfunc/drawsh2.cxx b/engine/sc/source/ui/drawfunc/drawsh2.cxx
+index 7352497..62e1e19 100644
+--- a/engine/sc/source/ui/drawfunc/drawsh2.cxx
++++ b/engine/sc/source/ui/drawfunc/drawsh2.cxx
+@@ -41,6 +41,7 @@
+ #include <drawview.hxx>
+ #include <viewdata.hxx>
+ #include <sc.hrc>
++#include <slicer.hxx>
+ #include <tabvwsh.hxx>
+ #include <document.hxx>
+ #include <drwlayer.hxx>
+@@ -163,6 +164,7 @@ void ScDrawShell::GetDrawFuncState( SfxItemSet& rSet )      // disable functions
+         rSet.DisableItem( SID_FLIP_HORIZONTAL );
+         rSet.DisableItem( SID_FLIP_VERTICAL );
+     }
++    sc::slicer::GetState(rViewData, rSet);
+ 
+ 
+     if (GetObjectShell()->isContentExtractionLocked())
+diff --git a/engine/sc/source/ui/drawfunc/drawsh5.cxx b/engine/sc/source/ui/drawfunc/drawsh5.cxx
+index d0df9ca..860b045 100644
+--- a/engine/sc/source/ui/drawfunc/drawsh5.cxx
++++ b/engine/sc/source/ui/drawfunc/drawsh5.cxx
+@@ -53,6 +53,7 @@
+ #include <memory>
+ 
+ #include <sc.hrc>
++#include <slicer.hxx>
+ 
+ using namespace com::sun::star;
+ using namespace ::cpo;
+@@ -536,6 +537,12 @@ void ScDrawShell::ExecDrawFunc( SfxRequest& rReq )
+             }
+             break;
+ 
++        case SID_SLICER_SETTINGS:
++        case SID_SLICER_MULTI_SELECT:
++        case SID_SLICER_CLEAR:
++            sc::slicer::ExecuteSlot(*rViewData.GetViewShell(), nSlotId);
++            break;
++
+         case SID_RENAME_OBJECT:
+             {
+                 const SdrMarkList& rMarkList = pView->GetMarkedObjectList();
+diff --git a/engine/sc/source/ui/drawfunc/fusel.cxx b/engine/sc/source/ui/drawfunc/fusel.cxx
+index 8deb84c..1833d89 100644
+--- a/engine/sc/source/ui/drawfunc/fusel.cxx
++++ b/engine/sc/source/ui/drawfunc/fusel.cxx
+@@ -110,7 +110,7 @@ bool FuSelection::MouseButtonDown(const MouseEvent& rMEvt)
+         // 글머리: 슬라이서의 항목과 단추는 도형을 고르지 않고 뗄 때 동작한다
+         SdrPageView* pSlicerPV = nullptr;
+         SdrObject* pSlicer = !bKitReadOnly && !pHdl && !rMEvt.IsMod2()
+-            ? pView->PickObj(aMDPos, pView->getHitTolLog(), pSlicerPV) : nullptr;
++            ? pView->PickObj(aMDPos, pView->getHitTolLog(), pSlicerPV, SdrSearchOptions::DEEP) : nullptr;
+         if (pSlicer)
+         {
+             maSlicerHit = sc::slicer::HitTest(rViewShell.GetViewData().GetDocument(), *pSlicer, aMDPos);
+@@ -352,6 +352,18 @@ bool FuSelection::MouseMove(const MouseEvent& rMEvt)
+         bReturn = true;
+     }
+ 
++    // 글머리: 슬라이서의 스크롤 막대를 끈다
++    if (mxSlicer.is() && maSlicerHit.meKind == sc::slicer::Hit::Kind::Thumb && rMEvt.IsLeft())
++    {
++        Point aPnt(pWindow->PixelToLogic(rMEvt.GetPosPixel()));
++        const ScViewData& rViewData = rViewShell.GetViewData();
++        if (comphelper::COKit::isActive()
++            && rViewData.GetDocument().IsNegativePage(rViewData.CurrentTabForData()))
++            aPnt.setX(-aPnt.X());
++        sc::slicer::Drag(rViewShell, *mxSlicer, maSlicerHit, aPnt);
++        return true;
++    }
++
+     ForcePointer(&rMEvt);
+ 
+     return bReturn;
+diff --git a/engine/sc/source/ui/drawfunc/slicer.cxx b/engine/sc/source/ui/drawfunc/slicer.cxx
+index 1dced1b..e18a85e 100644
+--- a/engine/sc/source/ui/drawfunc/slicer.cxx
++++ b/engine/sc/source/ui/drawfunc/slicer.cxx
+@@ -8,6 +8,9 @@
+ #include <slicer.hxx>
+ 
+ #include <algorithm>
++#include <cmath>
++#include <functional>
++#include <map>
+ #include <memory>
+ #include <set>
+ #include <unordered_map>
+@@ -17,20 +20,28 @@
+ #include <basegfx/matrix/b2dhommatrixtools.hxx>
+ #include <basegfx/polygon/b2dpolygontools.hxx>
+ #include <basegfx/polygon/b2dpolypolygon.hxx>
++#include <comphelper/kit.hxx>
+ #include <comphelper/sequenceashashmap.hxx>
+ #include <docmodel/theme/ColorSet.hxx>
+ #include <docmodel/theme/Theme.hxx>
+ #include <drawinglayer/primitive2d/maskprimitive2d.hxx>
+ #include <drawinglayer/primitive2d/metafileprimitive2d.hxx>
++#include <o3tl/safeint.hxx>
++#include <o3tl/unit_conversion.hxx>
++#include <rtl/strbuf.hxx>
+ #include <sfx2/bindings.hxx>
++#include <svl/eitem.hxx>
++#include <svl/itemset.hxx>
+ #include <svl/numformat.hxx>
+ #include <svl/sharedstringpool.hxx>
+ #include <svl/undo.hxx>
+ #include <svx/sdr/contact/viewcontact.hxx>
+ #include <svx/sdr/contact/viewobjectcontact.hxx>
++#include <svx/svditer.hxx>
+ #include <svx/svdorect.hxx>
+ #include <svx/svdpage.hxx>
+ #include <svx/svdpagv.hxx>
++#include <svx/svdundo.hxx>
+ #include <svx/xfillit0.hxx>
+ #include <svx/xflclit.hxx>
+ #include <svx/xlnclit.hxx>
+@@ -44,8 +55,15 @@
+ #include <dbdocfun.hxx>
+ #include <docsh.hxx>
+ #include <document.hxx>
++#include <dpcache.hxx>
++#include <dpdimsave.hxx>
++#include <dpfilteredcache.hxx>
++#include <dpitemdata.hxx>
+ #include <dpobject.hxx>
+ #include <dpsave.hxx>
++#include <dpshttab.hxx>
++#include <dptabdat.hxx>
++#include <dputil.hxx>
+ #include <drawview.hxx>
+ #include <drwlayer.hxx>
+ #include <filterentries.hxx>
+@@ -115,15 +133,17 @@ struct Source
+     bool isValid() const { return mpTable || !maPivots.empty(); }
+ };
+ 
+-Source findSource(ScDocument& rDoc, const SdrObject& rObj, const OUString& rCacheName)
++Source findSource(ScDocument& rDoc, const SdrObject& rObj,
++                  const comphelper::SequenceAsHashMap& rProps)
+ {
+     Source aSource;
++    const OUString aCacheName = rProps.getUnpackedValueOrDefault(u"Cache"_ustr, OUString());
+     const SdrPage* pPage = rObj.getSdrPageFromSdrObject();
+-    if (rCacheName.isEmpty() || !pPage || !rDoc.GetDBCollection())
++    if (aCacheName.isEmpty() || !pPage || !rDoc.GetDBCollection())
+         return aSource;
+ 
+     const CharClass& rCharClass = ScGlobal::getCharClass();
+-    const OUString aName = rCharClass.uppercase(rCacheName);
++    const OUString aName = rCharClass.uppercase(aCacheName);
+     // 저장할 때처럼 같은 시트의 표가 먼저다(시트를 복사하면 같은 이름이 둘이다)
+     const SCTAB nTab = static_cast<SCTAB>(pPage->GetPageNum());
+     for (const auto& rxTable : rDoc.GetDBCollection()->getNamedDBs())
+@@ -240,8 +260,146 @@ std::vector<Item> getTableItems(ScDocument& rDoc, const ScDBData& rTable, SCCOL
+     return aItems;
+ }
+ 
+-std::vector<Item> getPivotItems(ScDPObject& rPivot, const OUString& rField)
++/// 원본 필드의 항목 번호마다 nField(묶은 필드면 그 묶음)의 항목 이름. rBase는 원본 필드
++std::vector<OUString> getPivotNames(ScDPObject& rPivot, const ScDPCache& rCache,
++                                    const OUString& rField, tools::Long nField, tools::Long& rBase)
+ {
++    rBase = nField < static_cast<tools::Long>(rCache.GetFieldCount())
++                ? nField
++                : rPivot.GetTableData()->GetGroupBase(nField);
++    std::vector<OUString> aNames;
++    if (rBase < 0 || rBase >= static_cast<tools::Long>(rCache.GetFieldCount()))
++        return aNames;
++
++    const ScDPNumGroupInfo* pInfo = rCache.GetNumGroupInfo(nField);
++    const sal_Int32 nPart = rCache.GetGroupType(nField);
++    // 직접 묶은 필드는 원소의 이름으로 묶음을 찾는다
++    std::unordered_map<OUString, OUString> aGroups;
++    const ScDPDimensionSaveData* pDims
++        = rPivot.GetSaveData() ? rPivot.GetSaveData()->GetExistingDimensionData() : nullptr;
++    if (const ScDPSaveGroupDimension* pGroups = pDims ? pDims->GetNamedGroupDim(rField) : nullptr)
++        for (tools::Long i = 0; i < pGroups->GetGroupCount(); ++i)
++        {
++            const ScDPSaveGroupItem& rGroup = pGroups->GetGroupByIndex(i);
++            for (size_t n = 0; n < rGroup.GetElementCount(); ++n)
++                aGroups.emplace(*rGroup.GetElementByIndex(n), rGroup.GetGroupName());
++        }
++
++    const OUString aBaseName = rCache.GetDimensionName(rBase);
++    for (const ScDPItemData& rItem : rCache.GetDimMemberValues(static_cast<SCCOL>(rBase)))
++    {
++        if (pInfo && (nPart || pInfo->mbEnable) && rItem.IsValue())
++        {
++            ScDPItemData aGroup;
++            if (nPart)
++                aGroup = ScDPItemData(nPart, ScDPUtil::getDatePartValue(
++                                                 rItem.GetValue(), pInfo, nPart,
++                                                 rCache.GetDoc().GetFormatTable()));
++            else
++                aGroup.SetRangeStart(ScDPUtil::getNumGroupStartValue(rItem.GetValue(), *pInfo));
++            aNames.push_back(rCache.GetFormattedString(nField, aGroup, false));
++            continue;
++        }
++        const OUString aName = rItem.IsValue()
++                                   ? rPivot.GetFormattedString(aBaseName, rItem.GetValue())
++                                   : rItem.GetString();
++        const auto it = aGroups.find(aName);
++        aNames.push_back(it == aGroups.end() ? aName : it->second);
++    }
++    return aNames;
++}
++
++/// 다른 필드에서 숨긴 항목을 빼고도 원본에 줄이 남는 항목들
++std::unordered_set<OUString> getPivotNamesWithData(ScDPObject& rPivot, const OUString& rField)
++{
++    std::unordered_set<OUString> aWithData;
++    const ScDPSaveData* pSave = rPivot.GetSaveData();
++    const tools::Long nField = rPivot.GetCacheFieldIndex(rField);
++    if (!pSave || nField < 0)
++        return aWithData;
++
++    const ScDPCache& rCache = rPivot.GetTableData()->GetCacheTable().getCache();
++    struct Column
++    {
++        const ScDPCache::IndexArrayType* mpRows = nullptr;
++        std::vector<OUString> maNames;
++        std::vector<bool> maVisible;
++    };
++    const auto makeColumn = [&](const OUString& rName, tools::Long nDim) {
++        Column aColumn;
++        tools::Long nBase = -1;
++        aColumn.maNames = getPivotNames(rPivot, rCache, rName, nDim, nBase);
++        if (!aColumn.maNames.empty())
++            aColumn.mpRows = rCache.GetFieldIndexArray(nBase);
++        return aColumn;
++    };
++    const Column aOwn = makeColumn(rField, nField);
++    if (!aOwn.mpRows)
++        return aWithData;
++
++    std::vector<Column> aFilters;
++    for (const auto& rxDim : pSave->GetDimensions())
++    {
++        const OUString& rName = rxDim->GetName();
++        const bool bHidden = rxDim->GetOrientation() == sheet::DataPilotFieldOrientation_HIDDEN
++                             || rxDim->GetOrientation() == sheet::DataPilotFieldOrientation_DATA;
++        const std::vector<ScSlicerCache>& rCaches = rPivot.GetSlicerCaches();
++        // 축에도 슬라이서에도 없는 필드는 거르지 않는다
++        if (rxDim->IsDataLayout() || rName == rField || !rxDim->HasInvisibleMember()
++            || (bHidden
++                && std::none_of(rCaches.begin(), rCaches.end(), [&rName](const ScSlicerCache& r) {
++                       return r.maField == rName;
++                   })))
++            continue;
++        const tools::Long nDim = rPivot.GetCacheFieldIndex(rName);
++        if (nDim < 0)
++            continue;
++        std::unordered_set<OUString> aHiddenNames;
++        for (const ScDPSaveMember* pMember : rxDim->GetMembers())
++            if (!pMember->GetIsVisible())
++                aHiddenNames.insert(pMember->GetName());
++        Column aColumn = makeColumn(rName, nDim);
++        if (!aColumn.mpRows)
++            continue;
++        for (const OUString& rItem : aColumn.maNames)
++            aColumn.maVisible.push_back(!aHiddenNames.contains(rItem));
++        aFilters.push_back(std::move(aColumn));
++    }
++
++    const ScQueryParam& rQuery = rPivot.GetSheetDesc()->GetQueryParam();
++    std::vector<bool> aFound(aOwn.maNames.size());
++    const auto getItem = [](const Column& rColumn, SCROW nRow) {
++        const size_t nCount = rColumn.mpRows->size();
++        const SCROW nItem = o3tl::make_unsigned(nRow) < nCount ? (*rColumn.mpRows)[nRow] : -1;
++        return nItem >= 0 && o3tl::make_unsigned(nItem) < rColumn.maNames.size() ? nItem : -1;
++    };
++    for (SCROW nRow = 0, nRows = rCache.GetDataSize(); nRow < nRows; ++nRow)
++    {
++        const SCROW nItem = getItem(aOwn, nRow);
++        if (nItem < 0 || aFound[nItem])
++            continue;
++        aFound[nItem]
++            = std::all_of(aFilters.begin(), aFilters.end(),
++                          [&](const Column& rColumn) {
++                              const SCROW nOther = getItem(rColumn, nRow);
++                              return nOther < 0 || rColumn.maVisible[nOther];
++                          })
++              && rCache.ValidQuery(nRow, rQuery);
++    }
++    for (size_t i = 0; i < aFound.size(); ++i)
++        if (aFound[i])
++            aWithData.insert(aOwn.maNames[i]);
++    return aWithData;
++}
++
++std::vector<Item> getPivotItems(const std::vector<ScDPObject*>& rPivots, const OUString& rField)
++{
++    ScDPObject& rPivot = *rPivots.front();
++    // 이어진 피벗 가운데 하나에라도 자료가 있으면 있는 것이다
++    std::unordered_set<OUString> aWithData;
++    for (ScDPObject* pPivot : rPivots)
++        aWithData.merge(getPivotNamesWithData(*pPivot, rField));
++
+     std::vector<Item> aItems;
+     for (tools::Long nDim = 0, nCount = rPivot.GetDimCount(); nDim < nCount; ++nDim)
+     {
+@@ -252,11 +410,11 @@ std::vector<Item> getPivotItems(ScDPObject& rPivot, const OUString& rField)
+         rPivot.GetMembers(nDim, rPivot.GetUsedHierarchy(nDim), aMembers);
+         for (const ScDPLabelData::Member& rMember : aMembers)
+         {
+-            // shortcut: 자료 없는 항목을 흐리게 하지 않는다, 피벗끼리 교차해 셀 때 고친다
+             Item aItem;
+             aItem.maName = rMember.maName;
+             aItem.maText = rMember.getDisplayName();
+             aItem.mbSelected = rMember.mbVisible;
++            aItem.mbHasData = aWithData.contains(rMember.maName);
+             aItems.push_back(aItem);
+         }
+         break;
+@@ -264,19 +422,68 @@ std::vector<Item> getPivotItems(ScDPObject& rPivot, const OUString& rField)
+     return aItems;
+ }
+ 
++}
++
++/// 표 하나의 열이나 피벗 필드 하나의 항목. 정렬과 숨기기는 하기 전이다
++struct Redirector::Store
++{
++    struct Entry
++    {
++        ScRange maArea;
++        SCCOL mnCol = -1;
++        OUString maField;
++        std::vector<ScDPObject*> maPivots;
++        std::vector<Item> maItems;
++    };
++    std::map<std::pair<OUString, SCTAB>, Entry> maEntries; ///< 캐시 이름과 표의 시트(피벗은 -1)
++    std::map<std::pair<sal_Int32, SCTAB>, OString> maTold; ///< 보기와 시트마다 마지막으로 알린 목록
++    bool mbKeep = false; ///< 스크롤처럼 항목이 그대로인 다시 그리기
++};
++
++namespace
++{
++/// 슬라이서 도형이 있으면 그리기 층도 있다
++Redirector::Store& getStore(ScDocument& rDoc)
++{
++    return *static_cast<Redirector*>(rDoc.GetDrawLayer()->GetObjectRedirector())->mpStore;
++}
++
++/// 표의 줄을 모두 훑으므로 문서가 바뀔 때만 다시 모은다(Invalidate가 버린다)
++const std::vector<Item>& getAllItems(ScDocument& rDoc, const Source& rSource)
++{
++    const ScSlicerCache& rCache = rSource.maCache;
++    const ScRange aArea = rSource.mpTable ? getArea(*rSource.mpTable) : ScRange();
++    const auto [it, bNew] = getStore(rDoc).maEntries.try_emplace(
++        { ScGlobal::getCharClass().uppercase(rCache.maName),
++          rSource.mpTable ? aArea.aStart.Tab() : SCTAB(-1) });
++    Redirector::Store::Entry& rEntry = it->second;
++    if (bNew || rEntry.maArea != aArea || rEntry.mnCol != rCache.mnCol
++        || rEntry.maField != rCache.maField || rEntry.maPivots != rSource.maPivots)
++    {
++        rEntry.maArea = aArea;
++        rEntry.mnCol = rCache.mnCol;
++        rEntry.maField = rCache.maField;
++        rEntry.maPivots = rSource.maPivots;
++        rEntry.maItems = rSource.mpTable ? getTableItems(rDoc, *rSource.mpTable, rCache.mnCol)
++                                         : getPivotItems(rSource.maPivots, rCache.maField);
++        for (Item& rItem : rEntry.maItems)
++            if (rItem.maText.isEmpty())
++                rItem.maText = ScResId(STR_EMPTYDATA);
++    }
++    return rEntry.maItems;
++}
++
+ std::vector<Item> getItems(ScDocument& rDoc, const Source& rSource)
+ {
+     const ScSlicerCache& rCache = rSource.maCache;
+-    std::vector<Item> aItems = rSource.mpTable
+-                                   ? getTableItems(rDoc, *rSource.mpTable, rCache.mnCol)
+-                                   : getPivotItems(*rSource.maPivots.front(), rCache.maField);
+-    for (Item& rItem : aItems)
+-        if (rItem.maText.isEmpty())
+-            rItem.maText = ScResId(STR_EMPTYDATA);
++    std::vector<Item> aItems = getAllItems(rDoc, rSource);
+     if (rCache.mbDescending)
+         std::reverse(aItems.begin(), aItems.end());
+     if (rCache.mbHideItemsWithNoData)
+         std::erase_if(aItems, [](const Item& rItem) { return !rItem.mbHasData; });
++    else if (rCache.maCrossFilter == "none")
++        for (Item& rItem : aItems)
++            rItem.mbHasData = true;
+     else if (rCache.maCrossFilter.isEmpty() || rCache.maCrossFilter == "showItemsWithDataAtTop")
+         std::stable_partition(aItems.begin(), aItems.end(),
+                               [](const Item& rItem) { return rItem.mbHasData; });
+@@ -514,8 +721,7 @@ drawinglayer::primitive2d::Primitive2DContainer createPrimitives(ScDocument& rDo
+                                                                  const SdrObject& rObj)
+ {
+     const comphelper::SequenceAsHashMap aProps = getProps(rObj);
+-    const Source aSource = findSource(
+-        rDoc, rObj, aProps.getUnpackedValueOrDefault(u"Cache"_ustr, OUString()));
++    const Source aSource = findSource(rDoc, rObj, aProps);
+     const tools::Rectangle& rRect = rObj.GetSnapRect();
+     if (!aSource.isValid() || rRect.IsEmpty())
+         return drawinglayer::primitive2d::Primitive2DContainer();
+@@ -633,8 +839,11 @@ void filterPivots(ScTabViewShell& rViewShell, const Source& rSource,
+     std::unordered_map<OUString, bool> aVisible;
+     for (const Item& rItem : rItems)
+         aVisible.emplace(rItem.maName, rItem.mbSelected);
+-
+     ScDocShell& rDocSh = *rViewShell.GetViewData().GetDocShell();
++    // 자료가 없어 목록에서 감춘 항목은 고르지 않은 것이다
++    for (const Item& rItem : getAllItems(rDocSh.GetDocument(), rSource))
++        aVisible.emplace(rItem.maName, isAllSelected(rItems));
++
+     enterListAction(rViewShell, ScResId(STR_UNDO_QUERY));
+     // 이어진 피벗의 거른 상태가 서로 다르면 저장되지 않으므로 모두 같게 한다
+     for (ScDPObject* pPivot : rSource.maPivots)
+@@ -742,11 +951,30 @@ OUString makeCacheName(ScDocument& rDoc, const OUString& rField)
+     return aName;
+ }
+ 
++/// 표나 피벗의 캐시 목록을 실행 취소할 수 있게 바꾼다. 둘 가운데 하나만 준다
++bool changeCaches(ScDocShell& rDocSh, const ScDBData* pTable, ScDPObject* pPivot,
++                  std::vector<ScSlicerCache>&& rCaches)
++{
++    if (pTable)
++    {
++        ScDBData aNew(*pTable);
++        aNew.SetSlicerCaches(std::move(rCaches));
++        aNew.SetAutoFilter(true);
++        ScDBDocFunc(rDocSh).ModifyDBData(aNew);
++        return true;
++    }
++    const ScDPObject aOld(*pPivot);
++    pPivot->SetSlicerCaches(std::move(rCaches));
++    if (ScDBDocFunc(rDocSh).UpdatePivotTable(*pPivot, true, false, &aOld))
++        return true;
++    pPivot->SetSlicerCaches(std::vector<ScSlicerCache>(aOld.GetSlicerCaches()));
++    return false;
++}
++
+ /// 열의 캐시 이름. 없으면 실행 취소할 수 있게 만든다
+ OUString ensureCache(ScDocShell& rDocSh, const Target& rTarget, size_t nField,
+                      const OUString& rField)
+ {
+-    ScDocument& rDoc = rDocSh.GetDocument();
+     ScSlicerCache aCache;
+     if (rTarget.mpTable)
+         aCache.mnCol = getArea(*rTarget.mpTable).aStart.Col() + static_cast<SCCOL>(nField);
+@@ -754,28 +982,19 @@ OUString ensureCache(ScDocShell& rDocSh, const Target& rTarget, size_t nField,
+         aCache.maField = rField;
+     std::vector<ScSlicerCache> aCaches = rTarget.mpTable ? rTarget.mpTable->GetSlicerCaches()
+                                                          : rTarget.mpPivot->GetSlicerCaches();
+-    for (const ScSlicerCache& rCache : aCaches)
+-        if (rCache.mnCol == aCache.mnCol && rCache.maField == aCache.maField)
+-            return rCache.maName;
+-
+-    aCache.maName = makeCacheName(rDoc, rField);
+-    aCaches.push_back(aCache);
+-    if (rTarget.mpTable)
+-    {
+-        ScDBData aNew(*rTarget.mpTable);
+-        aNew.SetSlicerCaches(std::move(aCaches));
+-        aNew.SetAutoFilter(true);
+-        ScDBDocFunc(rDocSh).ModifyDBData(aNew);
+-        return aCache.maName;
+-    }
+-    const ScDPObject aOld(*rTarget.mpPivot);
+-    rTarget.mpPivot->SetSlicerCaches(std::move(aCaches));
+-    if (!ScDBDocFunc(rDocSh).UpdatePivotTable(*rTarget.mpPivot, true, false, &aOld))
+-    {
+-        rTarget.mpPivot->SetSlicerCaches(std::vector<ScSlicerCache>(aOld.GetSlicerCaches()));
+-        return OUString();
+-    }
+-    return aCache.maName;
++    auto it = std::find_if(aCaches.begin(), aCaches.end(), [&aCache](const ScSlicerCache& r) {
++        return r.mnCol == aCache.mnCol && r.maField == aCache.maField;
++    });
++    if (it != aCaches.end() && !it->maName.isEmpty())
++        return it->maName;
++
++    // 도형 없이 거르기만 남은 캐시는 이름이 비어 있다. 그것에 이름을 붙여 쓴다
++    if (it == aCaches.end())
++        it = aCaches.insert(aCaches.end(), aCache);
++    const OUString aName = makeCacheName(rDocSh.GetDocument(), rField);
++    it->maName = aName;
++    return changeCaches(rDocSh, rTarget.mpTable, rTarget.mpPivot, std::move(aCaches)) ? aName
++                                                                                     : OUString();
+ }
+ 
+ void insertSlicers(ScTabViewShell& rViewShell, const Target& rTarget,
+@@ -824,6 +1043,158 @@ void insertSlicers(ScTabViewShell& rViewShell, const Target& rTarget,
+     rDocSh.SetDrawModified();
+ }
+ 
++/// 시트에 있는 살아 있는 슬라이서들. 묶음 안의 것도 든다
++std::vector<SdrObject*> getSlicers(ScDocument& rDoc, SCTAB nTab)
++{
++    std::vector<SdrObject*> aSlicers;
++    // 슬라이서가 없는 문서는 도형을 훑지 않는다
++    bool bAny = false;
++    if (rDoc.GetDBCollection())
++        for (const auto& rxTable : rDoc.GetDBCollection()->getNamedDBs())
++            bAny = bAny || !rxTable->GetSlicerCaches().empty();
++    if (!bAny && rDoc.HasPivotTable())
++        for (size_t i = 0; i < rDoc.GetDPCollection()->GetCount(); ++i)
++            bAny = bAny || !(*rDoc.GetDPCollection())[i].GetSlicerCaches().empty();
++    ScDrawLayer* pDrawLayer = rDoc.GetDrawLayer();
++    const SdrPage* pPage
++        = bAny && pDrawLayer ? pDrawLayer->GetPage(static_cast<sal_uInt16>(nTab)) : nullptr;
++    if (!pPage)
++        return aSlicers;
++    SdrObjListIter aIter(pPage, SdrIterMode::DeepNoGroups);
++    while (SdrObject* pObj = aIter.Next())
++        if (IsLive(rDoc, *pObj))
++            aSlicers.push_back(pObj);
++    return aSlicers;
++}
++
++void repaint(ScDocShell& rDocSh, const SdrObject& rObj)
++{
++    rObj.ActionChanged();
++    const SdrPage* pPage = rObj.getSdrPageFromSdrObject();
++    if (!pPage)
++        return;
++    ScDocument& rDoc = rDocSh.GetDocument();
++    getStore(rDoc).mbKeep = true;
++    rDocSh.PostPaint(rDoc.GetRange(static_cast<SCTAB>(pPage->GetPageNum()), rObj.GetSnapRect()),
++                     PaintPartFlags::Grid);
++    getStore(rDoc).mbKeep = false;
++}
++
++/// 스크롤과 다중 선택은 보는 상태라 실행 취소도 저장도 하지 않는다
++void setTopRow(ScDocShell& rDocSh, SdrObject& rObj, comphelper::SequenceAsHashMap& rProps,
++               const Layout& rLayout, tools::Long nTop)
++{
++    nTop = std::clamp<tools::Long>(nTop, 0, rLayout.mnMaxTop);
++    if (nTop == rLayout.mnTop)
++        return;
++    rProps[u"TopRow"_ustr] <<= static_cast<sal_Int32>(nTop);
++    setProps(rObj, rProps);
++    repaint(rDocSh, rObj);
++}
++
++/// 슬라이서의 이름은 통합 문서에서 하나뿐이어야 한다
++bool isNameFree(ScDocument& rDoc, const SdrObject& rObj, const OUString& rName)
++{
++    if (rName.trim().isEmpty())
++        return false;
++    const CharClass& rCharClass = ScGlobal::getCharClass();
++    const OUString aName = rCharClass.uppercase(rName);
++    for (SCTAB nTab = 0; nTab < rDoc.GetTableCount(); ++nTab)
++        for (const SdrObject* pOther : getSlicers(rDoc, nTab))
++            if (pOther != &rObj
++                && rCharClass.uppercase(
++                       getProps(*pOther).getUnpackedValueOrDefault(u"Name"_ustr, OUString()))
++                       == aName)
++                return false;
++    return true;
++}
++
++/// 설정이 바꾸는 도형의 상태. 실행 취소가 통째로 되돌린다
++struct ShapeState
++{
++    cpo::uno::Any maBag;
++    OUString maName;
++    OUString maTitle;
++    OUString maDescription;
++    tools::Rectangle maRect;
++    ScAnchorType meAnchor;
++    bool mbLocked;
++
++    explicit ShapeState(const SdrObject& rObj)
++        : maName(rObj.GetName())
++        , maTitle(rObj.GetTitle())
++        , maDescription(rObj.GetDescription())
++        , maRect(rObj.GetSnapRect())
++        , meAnchor(ScDrawLayer::GetAnchorType(rObj))
++        , mbLocked(rObj.IsMoveProtect())
++    {
++        rObj.GetGrabBagItem(maBag);
++    }
++
++    void apply(ScDocShell& rDocSh, SdrObject& rObj) const
++    {
++        ScDocument& rDoc = rDocSh.GetDocument();
++        // SetName 등이 저마다 실행 취소를 넣지 않게 한다
++        SdrModel& rModel = rObj.getSdrModelFromSdrObject();
++        const bool bUndo = rModel.IsUndoEnabled();
++        rModel.EnableUndo(false);
++        repaint(rDocSh, rObj);
++        rObj.SetGrabBagItem(maBag);
++        rObj.SetName(maName);
++        rObj.SetTitle(maTitle);
++        rObj.SetDescription(maDescription);
++        rObj.SetMoveProtect(mbLocked);
++        rObj.SetResizeProtect(mbLocked);
++        if (rObj.GetSnapRect() != maRect)
++            rObj.SetSnapRect(maRect);
++        const SdrPage* pPage = rObj.getSdrPageFromSdrObject();
++        // 묶음 안의 도형은 묶음이 셀에 묶인다
++        if (pPage && !rObj.getParentSdrObjectFromSdrObject())
++        {
++            if (meAnchor == SCA_PAGE)
++                ScDrawLayer::SetPageAnchored(rObj);
++            else
++                ScDrawLayer::SetCellAnchoredFromPosition(rObj, rDoc,
++                                                         static_cast<SCTAB>(pPage->GetPageNum()),
++                                                         meAnchor == SCA_CELL_RESIZE);
++        }
++        rObj.SetChanged();
++        rObj.BroadcastObjectChange();
++        repaint(rDocSh, rObj);
++        rModel.EnableUndo(bUndo);
++        rDocSh.SetDrawModified();
++    }
++};
++
++class UndoSettings final : public SdrUndoObj
++{
++    ScDocShell& mrDocSh;
++    ShapeState maOld;
++    ShapeState maNew;
++
++public:
++    UndoSettings(ScDocShell& rDocSh, SdrObject& rObj, const ShapeState& rOld,
++                 const ShapeState& rNew)
++        : SdrUndoObj(rObj)
++        , mrDocSh(rDocSh)
++        , maOld(rOld)
++        , maNew(rNew)
++    {
++    }
++    void Undo() override { maOld.apply(mrDocSh, *mxObj); }
++    void Redo() override { maNew.apply(mrDocSh, *mxObj); }
++};
++
++/// 고른 도형이 살아 있는 슬라이서 하나이면 그것
++SdrObject* getSelected(ScViewData& rViewData)
++{
++    const ScDrawView* pView = rViewData.GetScDrawView();
++    if (!pView || pView->GetMarkedObjectList().GetMarkCount() != 1)
++        return nullptr;
++    SdrObject* pObj = pView->GetMarkedObjectList().GetMark(0)->GetMarkedSdrObj();
++    return pObj && IsLive(rViewData.GetDocument(), *pObj) ? pObj : nullptr;
++}
++
+ /// 중복 제거 창의 체크 목록만 쓴다. 새 .ui의 등록과 번역이 필요 없다
+ class InsertDialog final : public weld::GenericDialogController
+ {
+@@ -868,8 +1239,290 @@ public:
+         return aPicked;
+     }
+ };
++
++class SettingsDialog final : public weld::GenericDialogController
++{
++    Settings maSettings;
++    std::function<bool(const OUString&)> maIsNameFree;
++    size_t mnItems;
++    bool mbNegative; ///< 오른쪽에서 왼쪽으로 쓰는 시트는 가로 자리가 음수다
++    double mfRatio;
++
++    std::unique_ptr<weld::Entry> mxCaption;
++    std::unique_ptr<weld::CheckButton> mxShowCaption;
++    std::unique_ptr<weld::ComboBox> mxStyle;
++    std::unique_ptr<weld::MetricSpinButton> mxWidth;
++    std::unique_ptr<weld::MetricSpinButton> mxHeight;
++    std::unique_ptr<weld::CheckButton> mxRatio;
++    std::unique_ptr<weld::MetricSpinButton> mxPosX;
++    std::unique_ptr<weld::MetricSpinButton> mxPosY;
++    std::unique_ptr<weld::SpinButton> mxColumns;
++    std::unique_ptr<weld::MetricSpinButton> mxButtonWidth;
++    std::unique_ptr<weld::MetricSpinButton> mxButtonHeight;
++    std::unique_ptr<weld::RadioButton> mxAscending;
++    std::unique_ptr<weld::RadioButton> mxDescending;
++    std::unique_ptr<weld::CheckButton> mxHideNoData;
++    std::unique_ptr<weld::CheckButton> mxIndicateNoData;
++    std::unique_ptr<weld::CheckButton> mxNoDataLast;
++    std::unique_ptr<weld::Entry> mxName;
++    std::unique_ptr<weld::Label> mxCacheName;
++    std::unique_ptr<weld::Label> mxSourceName;
++    std::unique_ptr<weld::RadioButton> mxMoveAndSize;
++    std::unique_ptr<weld::RadioButton> mxMove;
++    std::unique_ptr<weld::RadioButton> mxAbsolute;
++    std::unique_ptr<weld::CheckButton> mxLocked;
++    std::unique_ptr<weld::Entry> mxTitle;
++    std::unique_ptr<weld::TextView> mxDescription;
++    std::unique_ptr<weld::Label> mxError;
++    std::unique_ptr<weld::Button> mxOk;
++
++    std::unique_ptr<weld::MetricSpinButton> weldLength(const OUString& rId, tools::Long nMin,
++                                                       tools::Long nMax, tools::Long nValue)
++    {
++        auto xField = m_xBuilder->weld_metric_spin_button(rId, FieldUnit::CM);
++        xField->set_range(nMin, nMax, FieldUnit::MM_100TH);
++        xField->set_value(nValue, FieldUnit::MM_100TH);
++        xField->save_value();
++        return xField;
++    }
++
++    /// 창은 0.01 cm까지만 보이므로 손대지 않은 값은 처음 것을 쓴다
++    static tools::Long getLength(const weld::MetricSpinButton& rField, tools::Long nOld)
++    {
++        return rField.get_value_changed_from_saved()
++                   ? static_cast<tools::Long>(rField.get_value(FieldUnit::MM_100TH))
++                   : nOld;
++    }
++
++    tools::Long getWidth() const { return getLength(*mxWidth, maSettings.maRect.GetWidth()); }
++    tools::Long getHeight() const { return getLength(*mxHeight, maSettings.maRect.GetHeight()); }
++
++    /// 지금 창의 값으로 셈한 단추 하나의 너비
++    tools::Long getButtonWidth() const
++    {
++        comphelper::SequenceAsHashMap aProps;
++        aProps[u"ShowCaption"_ustr] <<= mxShowCaption->get_active();
++        aProps[u"ColumnCount"_ustr] <<= static_cast<sal_Int32>(mxColumns->get_value());
++        aProps[u"RowHeight"_ustr] <<= static_cast<sal_Int32>(
++            getLength(*mxButtonHeight, maSettings.mnRowHeight) * 360);
++        return Layout(tools::Rectangle(Point(), Size(getWidth(), getHeight())), aProps, mnItems)
++            .mnCellWidth;
++    }
++
++    void updateButtonWidth() { mxButtonWidth->set_value(getButtonWidth(), FieldUnit::MM_100TH); }
++
++    void updateNoData()
++    {
++        const bool bHide = mxHideNoData->get_active();
++        mxIndicateNoData->set_sensitive(!bHide);
++        mxNoDataLast->set_sensitive(!bHide && mxIndicateNoData->get_active());
++    }
++
++    DECL_LINK(SizeHdl, weld::MetricSpinButton&, void);
++    DECL_LINK(ButtonWidthHdl, weld::MetricSpinButton&, void);
++    DECL_LINK(ColumnsHdl, weld::SpinButton&, void);
++    DECL_LINK(ToggleHdl, weld::Toggleable&, void);
++    DECL_LINK(OkHdl, weld::Button&, void);
++
++public:
++    SettingsDialog(weld::Window* pParent, const Settings& rSettings, const Source& rSource,
++                   size_t nItems, bool bInGroup, bool bNegative,
++                   std::function<bool(const OUString&)> aIsNameFree)
++        : GenericDialogController(pParent, u"modules/scalc/ui/slicersettingsdlg.ui"_ustr,
++                                  u"SlicerSettingsDialog"_ustr)
++        , maSettings(rSettings)
++        , maIsNameFree(std::move(aIsNameFree))
++        , mnItems(nItems)
++        , mbNegative(bNegative)
++        , mfRatio(double(rSettings.maRect.GetHeight())
++                  / std::max<tools::Long>(rSettings.maRect.GetWidth(), 1))
++        , mxCaption(m_xBuilder->weld_entry(u"caption"_ustr))
++        , mxShowCaption(m_xBuilder->weld_check_button(u"showcaption"_ustr))
++        , mxStyle(m_xBuilder->weld_combo_box(u"style"_ustr))
++        , mxWidth(weldLength(u"width"_ustr, 500, 100000, rSettings.maRect.GetWidth()))
++        , mxHeight(weldLength(u"height"_ustr, 500, 100000, rSettings.maRect.GetHeight()))
++        , mxRatio(m_xBuilder->weld_check_button(u"ratio"_ustr))
++        , mxPosX(weldLength(u"posx"_ustr, 0, 10000000,
++                            bNegative ? -rSettings.maRect.Right() : rSettings.maRect.Left()))
++        , mxPosY(weldLength(u"posy"_ustr, 0, 100000000, rSettings.maRect.Top()))
++        , mxColumns(m_xBuilder->weld_spin_button(u"columns"_ustr))
++        , mxButtonWidth(weldLength(u"buttonwidth"_ustr, 1, 100000, 1))
++        , mxButtonHeight(weldLength(u"buttonheight"_ustr, 100, 100000, rSettings.mnRowHeight))
++        , mxAscending(m_xBuilder->weld_radio_button(u"ascending"_ustr))
++        , mxDescending(m_xBuilder->weld_radio_button(u"descending"_ustr))
++        , mxHideNoData(m_xBuilder->weld_check_button(u"hidenodata"_ustr))
++        , mxIndicateNoData(m_xBuilder->weld_check_button(u"indicatenodata"_ustr))
++        , mxNoDataLast(m_xBuilder->weld_check_button(u"nodatalast"_ustr))
++        , mxName(m_xBuilder->weld_entry(u"name"_ustr))
++        , mxCacheName(m_xBuilder->weld_label(u"cachename"_ustr))
++        , mxSourceName(m_xBuilder->weld_label(u"sourcename"_ustr))
++        , mxMoveAndSize(m_xBuilder->weld_radio_button(u"moveandsize"_ustr))
++        , mxMove(m_xBuilder->weld_radio_button(u"move"_ustr))
++        , mxAbsolute(m_xBuilder->weld_radio_button(u"absolute"_ustr))
++        , mxLocked(m_xBuilder->weld_check_button(u"locked"_ustr))
++        , mxTitle(m_xBuilder->weld_entry(u"title"_ustr))
++        , mxDescription(m_xBuilder->weld_text_view(u"description"_ustr))
++        , mxError(m_xBuilder->weld_label(u"error"_ustr))
++        , mxOk(m_xBuilder->weld_button(u"ok"_ustr))
++    {
++        mxCaption->set_text(rSettings.maCaption);
++        mxShowCaption->set_active(rSettings.mbShowCaption);
++        for (sal_Int32 i = 1; i <= 6; ++i)
++            mxStyle->append("SlicerStyleLight" + OUString::number(i),
++                            u"밝게 "_ustr + OUString::number(i));
++        for (sal_Int32 i = 1; i <= 2; ++i)
++            mxStyle->append("SlicerStyleOther" + OUString::number(i),
++                            u"기타 "_ustr + OUString::number(i));
++        for (sal_Int32 i = 1; i <= 6; ++i)
++            mxStyle->append("SlicerStyleDark" + OUString::number(i),
++                            u"어둡게 "_ustr + OUString::number(i));
++        // 파일에 든 사용자 정의 스타일은 고르지 않는 한 그대로 둔다
++        if (mxStyle->find_id(rSettings.maStyle) == -1)
++            mxStyle->append(rSettings.maStyle, rSettings.maStyle.isEmpty() ? u"기본"_ustr
++                                                                           : rSettings.maStyle);
++        mxStyle->set_active_id(rSettings.maStyle);
++        mxColumns->set_range(1, 20000);
++        mxColumns->set_value(rSettings.mnColumns);
++        updateButtonWidth();
++        (rSettings.mbDescending ? mxDescending : mxAscending)->set_active(true);
++        mxHideNoData->set_active(rSettings.mbHideNoData);
++        mxIndicateNoData->set_active(rSettings.mbIndicateNoData);
++        mxNoDataLast->set_active(rSettings.mbNoDataLast);
++        updateNoData();
++        mxName->set_text(rSettings.maName);
++        mxCacheName->set_label(rSource.maCache.maName);
++        mxSourceName->set_label(rSource.mpTable
++                                    ? rSource.mpTable->GetName()
++                                    : rSource.maPivots.front()->GetName() + " - "
++                                          + rSource.maCache.maField);
++        (rSettings.meAnchor == SCA_CELL_RESIZE ? mxMoveAndSize
++         : rSettings.meAnchor == SCA_CELL      ? mxMove
++                                               : mxAbsolute)
++            ->set_active(true);
++        // 묶음 안의 도형은 묶음이 셀에 묶인다
++        for (weld::RadioButton* pRadio : { mxMoveAndSize.get(), mxMove.get(), mxAbsolute.get() })
++            pRadio->set_sensitive(!bInGroup);
++        mxLocked->set_active(rSettings.mbLocked);
++        mxTitle->set_text(rSettings.maTitle);
++        mxDescription->set_text(rSettings.maDescription);
++        mxError->hide();
++
++        mxWidth->connect_value_changed(LINK(this, SettingsDialog, SizeHdl));
++        mxHeight->connect_value_changed(LINK(this, SettingsDialog, SizeHdl));
++        mxButtonHeight->connect_value_changed(LINK(this, SettingsDialog, SizeHdl));
++        mxButtonWidth->connect_value_changed(LINK(this, SettingsDialog, ButtonWidthHdl));
++        mxColumns->connect_value_changed(LINK(this, SettingsDialog, ColumnsHdl));
++        for (weld::CheckButton* pCheck :
++             { mxShowCaption.get(), mxHideNoData.get(), mxIndicateNoData.get(), mxRatio.get() })
++            pCheck->connect_toggled(LINK(this, SettingsDialog, ToggleHdl));
++        mxOk->connect_clicked(LINK(this, SettingsDialog, OkHdl));
++    }
++
++    Settings getSettings() const
++    {
++        Settings aNew(maSettings);
++        aNew.maName = mxName->get_text();
++        aNew.maCaption = mxCaption->get_text();
++        aNew.maStyle = mxStyle->get_active_id();
++        aNew.maTitle = mxTitle->get_text();
++        aNew.maDescription = mxDescription->get_text();
++        const Size aSize(getWidth(), getHeight());
++        const tools::Long nOldX = mbNegative ? -maSettings.maRect.Right() : maSettings.maRect.Left();
++        const tools::Long nX = getLength(*mxPosX, nOldX);
++        aNew.maRect = tools::Rectangle(Point(mbNegative ? 1 - nX - aSize.Width() : nX,
++                                             getLength(*mxPosY, maSettings.maRect.Top())),
++                                       aSize);
++        aNew.mnColumns = mxColumns->get_value();
++        aNew.mnRowHeight = getLength(*mxButtonHeight, maSettings.mnRowHeight);
++        if (mxMoveAndSize->get_sensitive())
++            aNew.meAnchor = mxMoveAndSize->get_active() ? SCA_CELL_RESIZE
++                            : mxMove->get_active()      ? SCA_CELL
++                                                        : SCA_PAGE;
++        aNew.mbShowCaption = mxShowCaption->get_active();
++        aNew.mbLocked = mxLocked->get_active();
++        aNew.mbDescending = mxDescending->get_active();
++        aNew.mbHideNoData = mxHideNoData->get_active();
++        aNew.mbIndicateNoData = mxIndicateNoData->get_active();
++        aNew.mbNoDataLast = aNew.mbIndicateNoData && mxNoDataLast->get_active();
++        return aNew;
++    }
++};
++
++IMPL_LINK(SettingsDialog, SizeHdl, weld::MetricSpinButton&, rField, void)
++{
++    if (mxRatio->get_active())
++    {
++        if (&rField == mxWidth.get())
++            mxHeight->set_value(std::lround(getWidth() * mfRatio), FieldUnit::MM_100TH);
++        else if (&rField == mxHeight.get() && mfRatio > 0)
++            mxWidth->set_value(std::lround(getHeight() / mfRatio), FieldUnit::MM_100TH);
++    }
++    updateButtonWidth();
+ }
+ 
++IMPL_LINK_NOARG(SettingsDialog, ButtonWidthHdl, weld::MetricSpinButton&, void)
++{
++    // 단추의 너비는 저장되지 않는다. 그 너비가 나오게 슬라이서의 너비를 바꾼다
++    const tools::Long nWanted
++        = static_cast<tools::Long>(mxButtonWidth->get_value(FieldUnit::MM_100TH));
++    mxWidth->set_value(getWidth() + (nWanted - getButtonWidth()) * mxColumns->get_value(),
++                       FieldUnit::MM_100TH);
++    if (mxRatio->get_active())
++        mxHeight->set_value(std::lround(getWidth() * mfRatio), FieldUnit::MM_100TH);
++}
++
++IMPL_LINK_NOARG(SettingsDialog, ColumnsHdl, weld::SpinButton&, void) { updateButtonWidth(); }
++
++IMPL_LINK(SettingsDialog, ToggleHdl, weld::Toggleable&, rButton, void)
++{
++    if (&rButton == mxRatio.get())
++        mfRatio = double(getHeight()) / std::max<tools::Long>(getWidth(), 1);
++    updateNoData();
++    updateButtonWidth();
++}
++
++IMPL_LINK_NOARG(SettingsDialog, OkHdl, weld::Button&, void)
++{
++    const OUString aName = mxName->get_text();
++    if (aName != maSettings.maName && !maIsNameFree(aName))
++    {
++        mxError->set_label(aName.trim().isEmpty()
++                               ? u"슬라이서의 이름을 입력하십시오."_ustr
++                               : u"같은 이름의 슬라이서가 있습니다. 다른 이름을 입력하십시오."_ustr);
++        mxError->show();
++        mxName->grab_focus();
++        return;
++    }
++    m_xDialog->response(RET_OK);
++}
++
++void openSettings(ScTabViewShell& rViewShell, SdrObject& rObj)
++{
++    ScDocument& rDoc = rViewShell.GetViewData().GetDocument();
++    const Source aSource = findSource(rDoc, rObj, getProps(rObj));
++    const SdrPage* pPage = rObj.getSdrPageFromSdrObject();
++    const rtl::Reference<SdrObject> xObj(&rObj);
++    auto pDialog = std::make_shared<SettingsDialog>(
++        rViewShell.GetFrameWeld(), GetSettings(rDoc, rObj), aSource,
++        getItems(rDoc, aSource).size(), rObj.getParentSdrObjectFromSdrObject() != nullptr,
++        pPage && rDoc.IsNegativePage(static_cast<SCTAB>(pPage->GetPageNum())),
++        [&rDoc, xObj](const OUString& rName) { return isNameFree(rDoc, *xObj, rName); });
++    weld::DialogController::runAsync(pDialog, [&rViewShell, pDialog, xObj](sal_Int32 nResult) {
++        // 창이 떠 있는 동안 지워진 슬라이서는 쪽이 없어 IsLive가 아니다
++        if (nResult == RET_OK && IsLive(rViewShell.GetViewData().GetDocument(), *xObj))
++            ApplySettings(rViewShell, *xObj, pDialog->getSettings());
++    });
++}
++}
++
++Redirector::Redirector(ScDocument& rDoc)
++    : mrDoc(rDoc)
++    , mpStore(std::make_unique<Store>())
++{
++}
++
++Redirector::~Redirector() = default;
++
+ void Redirector::createRedirectedPrimitive2DSequence(
+     const sdr::contact::ViewObjectContact& rOriginal,
+     const sdr::contact::DisplayInfo& rDisplayInfo,
+@@ -890,17 +1543,14 @@ void Redirector::createRedirectedPrimitive2DSequence(
+ 
+ bool IsLive(ScDocument& rDoc, const SdrObject& rObj)
+ {
+-    return findSource(rDoc, rObj,
+-                      getProps(rObj).getUnpackedValueOrDefault(u"Cache"_ustr, OUString()))
+-        .isValid();
++    return findSource(rDoc, rObj, getProps(rObj)).isValid();
+ }
+ 
+ Hit HitTest(ScDocument& rDoc, const SdrObject& rObj, const Point& rPos)
+ {
+     Hit aHit;
+     const comphelper::SequenceAsHashMap aProps = getProps(rObj);
+-    const Source aSource = findSource(
+-        rDoc, rObj, aProps.getUnpackedValueOrDefault(u"Cache"_ustr, OUString()));
++    const Source aSource = findSource(rDoc, rObj, aProps);
+     if (!aSource.isValid() || !rObj.GetSnapRect().Contains(rPos))
+         return aHit;
+ 
+@@ -914,9 +1564,13 @@ Hit HitTest(ScDocument& rDoc, const SdrObject& rObj, const Point& rPos)
+         aHit.meKind = Hit::Kind::Up;
+     else if (aLayout.maDown.Contains(rPos))
+         aHit.meKind = Hit::Kind::Down;
++    else if (aLayout.maThumb.Contains(rPos))
++    {
++        aHit.meKind = Hit::Kind::Thumb;
++        aHit.mnGrab = rPos.Y() - aLayout.maThumb.Top();
++    }
+     else if (aLayout.maTrack.Contains(rPos))
+-        aHit.meKind = rPos.Y() < aLayout.maThumb.Center().Y() ? Hit::Kind::PageUp
+-                                                              : Hit::Kind::PageDown;
++        aHit.meKind = rPos.Y() < aLayout.maThumb.Top() ? Hit::Kind::PageUp : Hit::Kind::PageDown;
+     else
+     {
+         for (size_t i = aLayout.firstItem(); i < aLayout.endItem(nItems); ++i)
+@@ -938,8 +1592,7 @@ void Execute(ScTabViewShell& rViewShell, SdrObject& rObj, const Hit& rDown, cons
+     ScDocShell& rDocSh = *rViewShell.GetViewData().GetDocShell();
+     ScDocument& rDoc = rDocSh.GetDocument();
+     comphelper::SequenceAsHashMap aProps = getProps(rObj);
+-    const Source aSource = findSource(
+-        rDoc, rObj, aProps.getUnpackedValueOrDefault(u"Cache"_ustr, OUString()));
++    const Source aSource = findSource(rDoc, rObj, aProps);
+     if (!aSource.isValid() || rDown.meKind != rUp.meKind)
+         return;
+ 
+@@ -969,43 +1622,201 @@ void Execute(ScTabViewShell& rViewShell, SdrObject& rObj, const Hit& rDown, cons
+         return;
+     }
+ 
+-    // 스크롤과 다중 선택은 보는 상태라 실행 취소도 저장도 하지 않는다
+     const Layout aLayout(rObj.GetSnapRect(), aProps, aItems.size());
+-    tools::Long nTop = aLayout.mnTop;
+     switch (rDown.meKind)
+     {
+         case Hit::Kind::MultiSelect:
+             aProps[u"MultiSelect"_ustr] <<= !bMulti;
++            setProps(rObj, aProps);
++            repaint(rDocSh, rObj);
++            rViewShell.GetViewData().GetBindings().Invalidate(SID_SLICER_MULTI_SELECT);
+             break;
+         case Hit::Kind::Up:
+-            --nTop;
++            setTopRow(rDocSh, rObj, aProps, aLayout, aLayout.mnTop - 1);
+             break;
+         case Hit::Kind::Down:
+-            ++nTop;
++            setTopRow(rDocSh, rObj, aProps, aLayout, aLayout.mnTop + 1);
+             break;
+         case Hit::Kind::PageUp:
+-            nTop -= aLayout.mnVisible;
++            setTopRow(rDocSh, rObj, aProps, aLayout, aLayout.mnTop - aLayout.mnVisible);
+             break;
+         case Hit::Kind::PageDown:
+-            nTop += aLayout.mnVisible;
++            setTopRow(rDocSh, rObj, aProps, aLayout, aLayout.mnTop + aLayout.mnVisible);
+             break;
+         default:
+-            return;
++            break;
+     }
+-    aProps[u"TopRow"_ustr]
+-        <<= static_cast<sal_Int32>(std::clamp<tools::Long>(nTop, 0, aLayout.mnMaxTop));
++}
++
++void Drag(ScTabViewShell& rViewShell, SdrObject& rObj, const Hit& rDown, const Point& rPos)
++{
++    ScDocShell& rDocSh = *rViewShell.GetViewData().GetDocShell();
++    comphelper::SequenceAsHashMap aProps = getProps(rObj);
++    const Source aSource = findSource(rDocSh.GetDocument(), rObj, aProps);
++    if (!aSource.isValid() || rDown.meKind != Hit::Kind::Thumb)
++        return;
++    const Layout aLayout(rObj.GetSnapRect(), aProps,
++                         getItems(rDocSh.GetDocument(), aSource).size());
++    const tools::Long nSpace = aLayout.maTrack.GetHeight() - aLayout.maThumb.GetHeight();
++    if (nSpace > 0)
++        setTopRow(rDocSh, rObj, aProps, aLayout,
++                  std::lround(double(rPos.Y() - rDown.mnGrab - aLayout.maTrack.Top())
++                              * aLayout.mnMaxTop / nSpace));
++}
++
++void Scroll(ScTabViewShell& rViewShell, sal_Int32 nIndex, sal_Int32 nRows)
++{
++    ScDocShell& rDocSh = *rViewShell.GetViewData().GetDocShell();
++    ScDocument& rDoc = rDocSh.GetDocument();
++    const std::vector<SdrObject*> aSlicers
++        = getSlicers(rDoc, rViewShell.GetViewData().CurrentTabForData());
++    if (nIndex < 0 || o3tl::make_unsigned(nIndex) >= aSlicers.size())
++        return;
++    SdrObject& rObj = *aSlicers[nIndex];
++    comphelper::SequenceAsHashMap aProps = getProps(rObj);
++    const Layout aLayout(rObj.GetSnapRect(), aProps,
++                         getItems(rDoc, findSource(rDoc, rObj, aProps)).size());
++    setTopRow(rDocSh, rObj, aProps, aLayout, aLayout.mnTop + nRows);
++}
++
++void NotifyList(ScTabViewShell& rViewShell, ScDocument& rDoc, SCTAB nTab)
++{
++    if (!comphelper::COKit::isActive() || !rDoc.GetDrawLayer())
++        return;
++    OStringBuffer aList;
++    for (const SdrObject* pObj : getSlicers(rDoc, nTab))
++    {
++        const comphelper::SequenceAsHashMap aProps = getProps(*pObj);
++        const tools::Rectangle& rFrame = pObj->GetSnapRect();
++        const Layout aLayout(rFrame, aProps,
++                             getItems(rDoc, findSource(rDoc, *pObj, aProps)).size());
++        const auto append = [&aList](tools::Long nValue) {
++            aList.append(OString::number(nValue) + ",");
++        };
++        const auto appendLength = [&append](tools::Long nValue) {
++            append(o3tl::convert(nValue, o3tl::Length::mm100, o3tl::Length::twip));
++        };
++        appendLength(rFrame.Left());
++        appendLength(aLayout.maFirst.Y());
++        appendLength(rFrame.GetWidth());
++        appendLength(std::max<tools::Long>(rFrame.Bottom() - aLayout.maFirst.Y(), 0));
++        appendLength(aLayout.mnRowHeight + GAP);
++        append(aLayout.mnTop);
++        aList.append(OString::number(aLayout.mnMaxTop) + ";");
++    }
++    const OString aNew = aList.makeStringAndClear();
++    OString& rTold
++        = getStore(rDoc).maTold[{ static_cast<sal_Int32>(rViewShell.GetViewShellId()), nTab }];
++    if (rTold == aNew)
++        return;
++    rTold = aNew;
++    rViewShell.viewCallback(COKitCallbackType::STATE_CHANGED,
++                            ".uno:HanjariSlicers" + OString::number(nTab) + "=" + aNew);
++}
++
++Settings GetSettings(ScDocument& rDoc, const SdrObject& rObj)
++{
++    const comphelper::SequenceAsHashMap aProps = getProps(rObj);
++    const ScSlicerCache aCache = findSource(rDoc, rObj, aProps).maCache;
++    Settings aSettings;
++    aSettings.maName = aProps.getUnpackedValueOrDefault(u"Name"_ustr, OUString());
++    aSettings.maCaption
++        = aProps.getUnpackedValueOrDefault(u"Caption"_ustr, aSettings.maName);
++    aSettings.maStyle = aProps.getUnpackedValueOrDefault(u"Style"_ustr, OUString());
++    aSettings.maTitle = rObj.GetTitle();
++    aSettings.maDescription = rObj.GetDescription();
++    aSettings.maRect = rObj.GetSnapRect();
++    const Layout aLayout(aSettings.maRect, aProps, 0);
++    aSettings.mnColumns = aLayout.mnColumns;
++    aSettings.mnRowHeight = aLayout.mnRowHeight;
++    aSettings.meAnchor = ScDrawLayer::GetAnchorType(rObj);
++    aSettings.mbShowCaption = aProps.getUnpackedValueOrDefault(u"ShowCaption"_ustr, true);
++    aSettings.mbLocked = aProps.getUnpackedValueOrDefault(u"LockedPosition"_ustr, false);
++    aSettings.mbDescending = aCache.mbDescending;
++    aSettings.mbHideNoData = aCache.mbHideItemsWithNoData;
++    aSettings.mbIndicateNoData = aCache.maCrossFilter != "none";
++    aSettings.mbNoDataLast = aCache.maCrossFilter.isEmpty()
++                             || aCache.maCrossFilter == "showItemsWithDataAtTop";
++    return aSettings;
++}
++
++bool ApplySettings(ScTabViewShell& rViewShell, SdrObject& rObj, const Settings& rSettings)
++{
++    ScDocShell& rDocSh = *rViewShell.GetViewData().GetDocShell();
++    ScDocument& rDoc = rDocSh.GetDocument();
++    const Settings aOld = GetSettings(rDoc, rObj);
++    if (aOld == rSettings)
++        return true;
++    // 시트를 복사해 이미 겹친 이름은 다른 설정을 막지 않는다
++    if (aOld.maName != rSettings.maName && !isNameFree(rDoc, rObj, rSettings.maName))
++        return false;
++
++    enterListAction(rViewShell, u"슬라이서 설정"_ustr);
++    comphelper::SequenceAsHashMap aProps = getProps(rObj);
++    const Source aSource = findSource(rDoc, rObj, aProps);
++    if (aOld.mbDescending != rSettings.mbDescending || aOld.mbHideNoData != rSettings.mbHideNoData
++        || aOld.mbIndicateNoData != rSettings.mbIndicateNoData
++        || aOld.mbNoDataLast != rSettings.mbNoDataLast)
++    {
++        const CharClass& rCharClass = ScGlobal::getCharClass();
++        const OUString aCacheName = rCharClass.uppercase(aSource.maCache.maName);
++        const auto change = [&](const ScDBData* pTable, ScDPObject* pPivot) {
++            std::vector<ScSlicerCache> aCaches
++                = pTable ? pTable->GetSlicerCaches() : pPivot->GetSlicerCaches();
++            for (ScSlicerCache& rCache : aCaches)
++            {
++                if (rCharClass.uppercase(rCache.maName) != aCacheName)
++                    continue;
++                rCache.mbDescending = rSettings.mbDescending;
++                rCache.mbHideItemsWithNoData = rSettings.mbHideNoData;
++                rCache.maCrossFilter = !rSettings.mbIndicateNoData ? u"none"_ustr
++                                       : rSettings.mbNoDataLast ? u"showItemsWithDataAtTop"_ustr
++                                                                : u"showItemsWithNoData"_ustr;
++            }
++            return changeCaches(rDocSh, pTable, pPivot, std::move(aCaches));
++        };
++        if (aSource.mpTable)
++            change(aSource.mpTable, nullptr);
++        for (ScDPObject* pPivot : aSource.maPivots)
++            if (!change(nullptr, pPivot))
++                break;
++    }
++
++    aProps[u"Name"_ustr] <<= rSettings.maName;
++    aProps[u"Caption"_ustr] <<= rSettings.maCaption;
++    aProps[u"ShowCaption"_ustr] <<= rSettings.mbShowCaption;
++    aProps[u"LockedPosition"_ustr] <<= rSettings.mbLocked;
++    aProps[u"ColumnCount"_ustr] <<= static_cast<sal_Int32>(rSettings.mnColumns);
++    // 바꾸지 않은 높이는 파일의 EMU 값을 그대로 둔다
++    if (aOld.mnRowHeight != rSettings.mnRowHeight)
++        aProps[u"RowHeight"_ustr] <<= static_cast<sal_Int32>(rSettings.mnRowHeight * 360);
++    if (aOld.maStyle != rSettings.maStyle)
++    {
++        aProps[u"Style"_ustr] <<= rSettings.maStyle;
++        // 파일의 사용자 정의 스타일에 딸린 서식
++        aProps.erase(u"StyleElements"_ustr);
++    }
++
++    const ShapeState aBefore(rObj);
+     setProps(rObj, aProps);
+-    rObj.ActionChanged();
+-    if (const SdrPage* pPage = rObj.getSdrPageFromSdrObject())
+-        rDocSh.PostPaint(
+-            rDoc.GetRange(static_cast<SCTAB>(pPage->GetPageNum()), rObj.GetSnapRect()),
+-            PaintPartFlags::Grid);
++    ShapeState aAfter(rObj);
++    aAfter.maName = rSettings.maName;
++    aAfter.maTitle = rSettings.maTitle;
++    aAfter.maDescription = rSettings.maDescription;
++    aAfter.maRect = rSettings.maRect;
++    aAfter.meAnchor = rSettings.meAnchor;
++    aAfter.mbLocked = rSettings.mbLocked;
++    aAfter.apply(rDocSh, rObj);
++    rDocSh.GetUndoManager()->AddUndoAction(
++        std::make_unique<UndoSettings>(rDocSh, rObj, aBefore, aAfter));
++    rDocSh.GetUndoManager()->LeaveListAction();
++    return true;
+ }
+ 
+ void Invalidate(ScDocument& rDoc, ScRangeList& rRanges)
+ {
+     ScDrawLayer* pDrawLayer = rDoc.GetDrawLayer();
+-    if (!pDrawLayer || !rDoc.GetDBCollection())
++    if (!pDrawLayer || !rDoc.GetDBCollection() || getStore(rDoc).mbKeep)
+         return;
+ 
+     // 슬라이서가 없는 문서는 여기서 끝난다
+@@ -1013,7 +1824,8 @@ void Invalidate(ScDocument& rDoc, ScRangeList& rRanges)
+     const auto collect = [&](const ScRange& rArea, const std::vector<ScSlicerCache>& rCaches) {
+         if (!rCaches.empty() && rRanges.Intersects(rArea))
+             for (const ScSlicerCache& rCache : rCaches)
+-                aNames.insert(ScGlobal::getCharClass().uppercase(rCache.maName));
++                if (!rCache.maName.isEmpty())
++                    aNames.insert(ScGlobal::getCharClass().uppercase(rCache.maName));
+     };
+     for (const auto& rxTable : rDoc.GetDBCollection()->getNamedDBs())
+         collect(getArea(*rxTable), rxTable->GetSlicerCaches());
+@@ -1025,13 +1837,17 @@ void Invalidate(ScDocument& rDoc, ScRangeList& rRanges)
+     }
+     if (aNames.empty())
+         return;
++    std::erase_if(getStore(rDoc).maEntries,
++                  [&aNames](const auto& rEntry) { return aNames.contains(rEntry.first.first); });
+ 
+     for (SCTAB nTab = 0; nTab < rDoc.GetTableCount(); ++nTab)
+     {
+         const SdrPage* pPage = pDrawLayer->GetPage(static_cast<sal_uInt16>(nTab));
+-        for (size_t i = 0, nCount = pPage ? pPage->GetObjCount() : 0; i < nCount; ++i)
++        if (!pPage)
++            continue;
++        SdrObjListIter aIter(pPage, SdrIterMode::DeepNoGroups);
++        while (const SdrObject* pObj = aIter.Next())
+         {
+-            const SdrObject* pObj = pPage->GetObj(i);
+             const OUString aCache
+                 = getProps(*pObj).getUnpackedValueOrDefault(u"Cache"_ustr, OUString());
+             if (aCache.isEmpty() || !aNames.contains(ScGlobal::getCharClass().uppercase(aCache)))
+@@ -1042,6 +1858,39 @@ void Invalidate(ScDocument& rDoc, ScRangeList& rRanges)
+     }
+ }
+ 
++void GetState(ScViewData& rViewData, SfxItemSet& rSet)
++{
++    const SdrObject* pObj
++        = rViewData.GetDocShell()->IsReadOnly() ? nullptr : getSelected(rViewData);
++    if (!pObj)
++    {
++        rSet.DisableItem(SID_SLICER_SETTINGS);
++        rSet.DisableItem(SID_SLICER_MULTI_SELECT);
++        rSet.DisableItem(SID_SLICER_CLEAR);
++        return;
++    }
++    if (rViewData.GetDocument().IsTabProtected(rViewData.CurrentTabForData()))
++        rSet.DisableItem(SID_SLICER_SETTINGS);
++    if (rSet.GetItemState(SID_SLICER_MULTI_SELECT) != SfxItemState::UNKNOWN)
++        rSet.Put(SfxBoolItem(SID_SLICER_MULTI_SELECT, getProps(*pObj).getUnpackedValueOrDefault(
++                                                          u"MultiSelect"_ustr, false)));
++}
++
++void ExecuteSlot(ScTabViewShell& rViewShell, sal_uInt16 nSlot)
++{
++    SdrObject* pObj = getSelected(rViewShell.GetViewData());
++    if (!pObj)
++        return;
++    if (nSlot == SID_SLICER_SETTINGS)
++    {
++        openSettings(rViewShell, *pObj);
++        return;
++    }
++    Hit aHit;
++    aHit.meKind = nSlot == SID_SLICER_CLEAR ? Hit::Kind::Clear : Hit::Kind::MultiSelect;
++    Execute(rViewShell, *pObj, aHit, aHit, false);
++}
++
+ bool CanInsert(ScViewData& rViewData)
+ {
+     const Target aTarget(rViewData);
+diff --git a/engine/sc/source/ui/inc/slicer.hxx b/engine/sc/source/ui/inc/slicer.hxx
+index fdb9f42..ff9e445 100644
+--- a/engine/sc/source/ui/inc/slicer.hxx
++++ b/engine/sc/source/ui/inc/slicer.hxx
+@@ -9,16 +9,21 @@
+ 
+ #pragma once
+ 
++#include <memory>
++
+ #include <svx/sdr/contact/viewobjectcontactredirector.hxx>
+ #include <rtl/ustring.hxx>
++#include <tools/gen.hxx>
++#include <tools/long.hxx>
++#include <global.hxx>
+ #include <scdllapi.h>
+ 
+-class Point;
+ class ScDocument;
+ class ScRangeList;
+ class ScTabViewShell;
+ class ScViewData;
+ class SdrObject;
++class SfxItemSet;
+ 
+ namespace sc::slicer
+ {
+@@ -33,22 +38,26 @@ struct Hit
+         Up,
+         Down,
+         PageUp,
+-        PageDown
++        PageDown,
++        Thumb
+     };
+     Kind meKind = Kind::None;
+     size_t mnItem = 0;
++    tools::Long mnGrab = 0; ///< Thumb에서 잡은 곳. 손잡이 위 끝에서 잰다
+ };
+ 
+-/// 이어진 표나 피벗이 있는 슬라이서 도형을 문서의 지금 상태로 바꿔 그린다
++/// 이어진 표나 피벗이 있는 슬라이서 도형을 문서의 지금 상태로 바꿔 그린다. ScDrawLayer가 하나 갖는다
+ class Redirector final : public sdr::contact::ViewObjectContactRedirector
+ {
+     ScDocument& mrDoc;
+ 
+ public:
+-    explicit Redirector(ScDocument& rDoc)
+-        : mrDoc(rDoc)
+-    {
+-    }
++    /// 문서가 바뀔 때까지 간직하는 항목들
++    struct Store;
++    const std::unique_ptr<Store> mpStore;
++
++    explicit Redirector(ScDocument& rDoc);
++    ~Redirector() override;
+     void createRedirectedPrimitive2DSequence(
+         const sdr::contact::ViewObjectContact& rOriginal,
+         const sdr::contact::DisplayInfo& rDisplayInfo,
+@@ -65,6 +74,48 @@ SC_DLLPUBLIC Hit HitTest(ScDocument& rDoc, const SdrObject& rObj, const Point& r
+ SC_DLLPUBLIC void Execute(ScTabViewShell& rViewShell, SdrObject& rObj, const Hit& rDown,
+                           const Hit& rUp, bool bToggle);
+ 
++/// 스크롤 막대의 손잡이를 rPos까지 끈다
++SC_DLLPUBLIC void Drag(ScTabViewShell& rViewShell, SdrObject& rObj, const Hit& rDown,
++                       const Point& rPos);
++
++/// 지금 시트의 nIndex째 슬라이서를 nRows줄 스크롤한다. 차례는 NotifyList가 알린 것이다
++SC_DLLPUBLIC void Scroll(ScTabViewShell& rViewShell, sal_Int32 nIndex, sal_Int32 nRows);
++
++/// 시트에 있는 슬라이서 목록의 자리와 줄 수를, 바뀌었을 때만 화면에 알린다
++void NotifyList(ScTabViewShell& rViewShell, ScDocument& rDoc, SCTAB nTab);
++
++/// 설정 창에서 바꾸는 것들. 길이는 1/100 mm
++struct Settings
++{
++    OUString maName;
++    OUString maCaption;
++    OUString maStyle;
++    OUString maTitle; ///< 대체 텍스트
++    OUString maDescription;
++    tools::Rectangle maRect;
++    tools::Long mnColumns = 1;
++    tools::Long mnRowHeight = 0;
++    ScAnchorType meAnchor = SCA_PAGE;
++    bool mbShowCaption = true;
++    bool mbLocked = false;
++    bool mbDescending = false;
++    bool mbHideNoData = false;
++    bool mbIndicateNoData = true; ///< 자료 없는 항목을 흐리게
++    bool mbNoDataLast = true;
++
++    bool operator==(const Settings&) const = default;
++};
++
++SC_DLLPUBLIC Settings GetSettings(ScDocument& rDoc, const SdrObject& rObj);
++
++/// 한 번에 실행 취소할 수 있게 바꾼다. 이름이 비었거나 다른 슬라이서와 겹치면 바꾸지 않고 false
++SC_DLLPUBLIC bool ApplySettings(ScTabViewShell& rViewShell, SdrObject& rObj,
++                                const Settings& rSettings);
++
++/// 고른 슬라이서 하나에 대한 명령의 상태와 실행
++void GetState(ScViewData& rViewData, SfxItemSet& rSet);
++void ExecuteSlot(ScTabViewShell& rViewShell, sal_uInt16 nSlot);
++
+ /// 바뀐 범위에 이어진 슬라이서를 다시 그리게 하고, 그 자리를 rRanges에 더한다
+ void Invalidate(ScDocument& rDoc, ScRangeList& rRanges);
+ 
+diff --git a/engine/sc/source/ui/view/output3.cxx b/engine/sc/source/ui/view/output3.cxx
+index 4ff1aea..1b1d9c8 100644
+--- a/engine/sc/source/ui/view/output3.cxx
++++ b/engine/sc/source/ui/view/output3.cxx
+@@ -226,13 +226,17 @@ void ScOutputData::DrawSelectiveObjects(SdrLayerID nLayer)
+                 // pre-render device fetched from SdrPaintWindow::GetTargetOutputDevice
+                 // and thus the test if target is a registered PageWindow would fail
+                 // 글머리: 슬라이서는 문서의 지금 상태로 그린다
+-                sc::slicer::Redirector aSlicers(*mpDoc);
++                ScDrawLayer* pDrawLayer = mpDoc->GetDrawLayer();
++                sdr::contact::ViewObjectContactRedirector* pSlicers
++                    = pDrawLayer ? pDrawLayer->GetObjectRedirector() : nullptr;
++                if (mpViewShell && pDrawLayer && nLayer == SC_LAYER_FRONT)
++                    sc::slicer::NotifyList(*mpViewShell, *mpDoc, nTab);
+                 assert(nullptr != mpOriginalTargetDevice && "mpOriginalTargetDevice *must* be set when constructing ScOutputData (!)");
+                 if (nullptr != pPageView->FindPageWindow(*mpOriginalTargetDevice))
+                 {
+                     // Target OutputDevice is registered for this view
+                     // (as it should be), we can just render
+-                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev, &aSlicers);
++                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev, pSlicers);
+                 }
+                 else if (0 != pPageView->PageWindowCount())
+                 {
+@@ -264,7 +268,7 @@ void ScOutputData::DrawSelectiveObjects(SdrLayerID nLayer)
+                     assert(nullptr != patchedPageWindow && "SdrPageWindow *must* exist when 0 != PageWindowCount()");
+                     SdrPaintWindow temporaryPaintWindow(*pLocalDrawView, *mpDev);
+                     SdrPaintWindow* previousPaintWindow(patchedPageWindow->patchPaintWindow(temporaryPaintWindow));
+-                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev, &aSlicers);
++                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev, pSlicers);
+                     patchedPageWindow->unpatchPaintWindow(previousPaintWindow);
+                 }
+                 else
+@@ -277,7 +281,7 @@ void ScOutputData::DrawSelectiveObjects(SdrLayerID nLayer)
+                     // somewhat 'expensive'.
+                     // You will also get a warning about it (see OSL_FAIL in
+                     // SdrPageView::DrawLayer)
+-                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev, &aSlicers);
++                    pPageView->DrawLayer(sal::static_int_cast<SdrLayerID>(nLayer), mpDev, pSlicers);
+                 }
+             }
+         }
+diff --git a/engine/sc/source/ui/view/tabvwsh3.cxx b/engine/sc/source/ui/view/tabvwsh3.cxx
+index 3d78e4e..378939c 100644
+--- a/engine/sc/source/ui/view/tabvwsh3.cxx
++++ b/engine/sc/source/ui/view/tabvwsh3.cxx
+@@ -41,6 +41,7 @@
+ #include <document.hxx>
+ #include <dbdata.hxx>
+ #include <sc.hrc>
++#include <slicer.hxx>
+ #include <svx/seclabel/SecLabelStore.hxx>
+ #include <svx/seclabel/SecurityLabelDialog.hxx>
+ #include <vcl/abstdlg.hxx>
+@@ -1385,6 +1386,15 @@ void ScTabViewShell::Execute( SfxRequest& rReq )
+             rReq.Done();
+             break;
+ 
++        case SID_SLICER_SCROLL:
++        {
++            const SfxInt32Item* pIndex = rReq.GetArg<SfxInt32Item>(FN_PARAM_1);
++            const SfxInt32Item* pRows = rReq.GetArg<SfxInt32Item>(FN_PARAM_2);
++            if (pIndex && pRows)
++                sc::slicer::Scroll(*this, pIndex->GetValue(), pRows->GetValue());
++            break;
++        }
++
+         case SID_SELECT_TABLES:
+         {
+             ScViewData& rViewData = GetViewData();
+diff --git a/engine/sc/uiconfig/scalc/popupmenu/draw.xml b/engine/sc/uiconfig/scalc/popupmenu/draw.xml
+index ff20926..0cbdcbe 100644
+--- a/engine/sc/uiconfig/scalc/popupmenu/draw.xml
++++ b/engine/sc/uiconfig/scalc/popupmenu/draw.xml
+@@ -17,6 +17,7 @@
+   <menu:menuseparator/>
+   <menu:menuitem menu:id=".uno:FitCellSize"/>
+   <menu:menuitem menu:id=".uno:TransformDialog"/>
++  <menu:menuitem menu:id=".uno:SlicerSettings"/>
+   <menu:menuitem menu:id=".uno:FormatLine"/>
+   <menu:menuitem menu:id=".uno:FormatArea"/>
+   <menu:menuitem menu:id=".uno:TextAttributes"/>
+diff --git a/engine/sc/uiconfig/scalc/ui/slicersettingsdlg.ui b/engine/sc/uiconfig/scalc/ui/slicersettingsdlg.ui
+new file mode 100644
+index 0000000..fb55d52
+--- /dev/null
++++ b/engine/sc/uiconfig/scalc/ui/slicersettingsdlg.ui
+@@ -0,0 +1,800 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<interface domain="sc">
++  <requires lib="gtk+" version="3.24"/>
++  <object class="GtkAdjustment" id="adj_width">
++    <property name="lower">0</property>
++    <property name="upper">1000000</property>
++    <property name="value">0</property>
++    <property name="step-increment">0.1</property>
++    <property name="page-increment">1</property>
++  </object>
++  <object class="GtkAdjustment" id="adj_height">
++    <property name="lower">0</property>
++    <property name="upper">1000000</property>
++    <property name="value">0</property>
++    <property name="step-increment">0.1</property>
++    <property name="page-increment">1</property>
++  </object>
++  <object class="GtkAdjustment" id="adj_posx">
++    <property name="lower">0</property>
++    <property name="upper">1000000</property>
++    <property name="value">0</property>
++    <property name="step-increment">0.1</property>
++    <property name="page-increment">1</property>
++  </object>
++  <object class="GtkAdjustment" id="adj_posy">
++    <property name="lower">0</property>
++    <property name="upper">1000000</property>
++    <property name="value">0</property>
++    <property name="step-increment">0.1</property>
++    <property name="page-increment">1</property>
++  </object>
++  <object class="GtkAdjustment" id="adj_columns">
++    <property name="lower">1</property>
++    <property name="upper">20000</property>
++    <property name="value">1</property>
++    <property name="step-increment">1</property>
++    <property name="page-increment">5</property>
++  </object>
++  <object class="GtkAdjustment" id="adj_buttonwidth">
++    <property name="lower">0</property>
++    <property name="upper">1000000</property>
++    <property name="value">0</property>
++    <property name="step-increment">0.1</property>
++    <property name="page-increment">1</property>
++  </object>
++  <object class="GtkAdjustment" id="adj_buttonheight">
++    <property name="lower">0</property>
++    <property name="upper">1000000</property>
++    <property name="value">0</property>
++    <property name="step-increment">0.1</property>
++    <property name="page-increment">1</property>
++  </object>
++  <object class="GtkDialog" id="SlicerSettingsDialog">
++    <property name="can-focus">False</property>
++    <property name="border-width">6</property>
++    <property name="title">슬라이서 고급 설정</property>
++    <property name="modal">True</property>
++    <property name="default-width">0</property>
++    <property name="default-height">0</property>
++    <property name="type-hint">dialog</property>
++    <child internal-child="vbox">
++      <object class="GtkBox">
++        <property name="can-focus">False</property>
++        <property name="orientation">vertical</property>
++        <property name="spacing">6</property>
++        <child internal-child="action_area">
++          <object class="GtkButtonBox">
++            <property name="can-focus">False</property>
++            <property name="layout-style">end</property>
++            <child>
++              <object class="GtkButton" id="ok">
++                <property name="label" translatable="yes" context="stock">_OK</property>
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="receives-default">True</property>
++                <property name="use-underline">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">0</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkButton" id="cancel">
++                <property name="label" translatable="yes" context="stock">_Cancel</property>
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="receives-default">True</property>
++                <property name="use-underline">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">1</property>
++              </packing>
++            </child>
++          </object>
++          <packing>
++            <property name="expand">False</property>
++            <property name="fill">True</property>
++            <property name="pack-type">end</property>
++            <property name="position">0</property>
++          </packing>
++        </child>
++        <child>
++          <object class="GtkNotebook" id="tabcontrol">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="hexpand">True</property>
++            <property name="vexpand">True</property>
++            <child>
++              <object class="GtkGrid">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="border-width">6</property>
++                <property name="row-spacing">6</property>
++                <property name="column-spacing">12</property>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">머리글</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">caption</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkEntry" id="caption">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="activates-default">True</property>
++                    <property name="truncate-multiline">True</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkCheckButton" id="showcaption">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="label">제목 표시</property>
++                    <property name="receives-default">False</property>
++                    <property name="halign">start</property>
++                    <property name="draw-indicator">True</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">1</property>
++                    <property name="width">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">스타일</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">style</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkComboBoxText" id="style">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">너비</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">width</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">3</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkSpinButton" id="width">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="activates-default">True</property>
++                    <property name="truncate-multiline">True</property>
++                    <property name="adjustment">adj_width</property>
++                    <property name="digits">2</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">3</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">높이</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">height</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">4</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkSpinButton" id="height">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="activates-default">True</property>
++                    <property name="truncate-multiline">True</property>
++                    <property name="adjustment">adj_height</property>
++                    <property name="digits">2</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">4</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkCheckButton" id="ratio">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="label">일정 비율</property>
++                    <property name="receives-default">False</property>
++                    <property name="halign">start</property>
++                    <property name="draw-indicator">True</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">5</property>
++                    <property name="width">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">가로 위치</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">posx</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">6</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkSpinButton" id="posx">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="activates-default">True</property>
++                    <property name="truncate-multiline">True</property>
++                    <property name="adjustment">adj_posx</property>
++                    <property name="digits">2</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">6</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">세로 위치</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">posy</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">7</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkSpinButton" id="posy">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="activates-default">True</property>
++                    <property name="truncate-multiline">True</property>
++                    <property name="adjustment">adj_posy</property>
++                    <property name="digits">2</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">7</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">열</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">columns</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">8</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkSpinButton" id="columns">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="activates-default">True</property>
++                    <property name="truncate-multiline">True</property>
++                    <property name="adjustment">adj_columns</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">8</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">버튼 너비</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">buttonwidth</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">9</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkSpinButton" id="buttonwidth">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="activates-default">True</property>
++                    <property name="truncate-multiline">True</property>
++                    <property name="adjustment">adj_buttonwidth</property>
++                    <property name="digits">2</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">9</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">버튼 높이</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">buttonheight</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">10</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkSpinButton" id="buttonheight">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="activates-default">True</property>
++                    <property name="truncate-multiline">True</property>
++                    <property name="adjustment">adj_buttonheight</property>
++                    <property name="digits">2</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">10</property>
++                  </packing>
++                </child>
++              </object>
++            </child>
++            <child type="tab">
++              <object class="GtkLabel" id="styletab">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="label">스타일 및 크기</property>
++              </object>
++              <packing>
++                <property name="tab-fill">False</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkGrid">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="border-width">6</property>
++                <property name="row-spacing">6</property>
++                <property name="column-spacing">12</property>
++                <child>
++                  <object class="GtkRadioButton" id="ascending">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="label">오름차순</property>
++                    <property name="receives-default">False</property>
++                    <property name="halign">start</property>
++                    <property name="draw-indicator">True</property>
++                    <property name="active">True</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">0</property>
++                    <property name="width">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkRadioButton" id="descending">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="label">내림차순</property>
++                    <property name="receives-default">False</property>
++                    <property name="halign">start</property>
++                    <property name="draw-indicator">True</property>
++                    <property name="group">ascending</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">1</property>
++                    <property name="width">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkCheckButton" id="hidenodata">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="label">데이터가 없는 항목 숨기기</property>
++                    <property name="receives-default">False</property>
++                    <property name="halign">start</property>
++                    <property name="draw-indicator">True</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">2</property>
++                    <property name="width">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkCheckButton" id="indicatenodata">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="label">데이터가 없는 항목을 시각적으로 표시</property>
++                    <property name="receives-default">False</property>
++                    <property name="halign">start</property>
++                    <property name="draw-indicator">True</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">3</property>
++                    <property name="width">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkCheckButton" id="nodatalast">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="label">데이터가 없는 항목을 마지막에 표시</property>
++                    <property name="receives-default">False</property>
++                    <property name="halign">start</property>
++                    <property name="draw-indicator">True</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">4</property>
++                    <property name="width">2</property>
++                  </packing>
++                </child>
++              </object>
++              <packing>
++                <property name="position">1</property>
++              </packing>
++            </child>
++            <child type="tab">
++              <object class="GtkLabel" id="sorttab">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="label">정렬 및 필터</property>
++              </object>
++              <packing>
++                <property name="position">1</property>
++                <property name="tab-fill">False</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkGrid">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="border-width">6</property>
++                <property name="row-spacing">6</property>
++                <property name="column-spacing">12</property>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">이름</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">name</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkEntry" id="name">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="activates-default">True</property>
++                    <property name="truncate-multiline">True</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">수식에 사용할 이름</property>
++                    <property name="xalign">0</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">1</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel" id="cachename">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label"></property>
++                    <property name="xalign">0</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">1</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">소스 이름</property>
++                    <property name="xalign">0</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel" id="sourcename">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label"></property>
++                    <property name="xalign">0</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">2</property>
++                  </packing>
++                </child>
++              </object>
++              <packing>
++                <property name="position">2</property>
++              </packing>
++            </child>
++            <child type="tab">
++              <object class="GtkLabel" id="reftab">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="label">참조</property>
++              </object>
++              <packing>
++                <property name="position">2</property>
++                <property name="tab-fill">False</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkGrid">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="border-width">6</property>
++                <property name="row-spacing">6</property>
++                <property name="column-spacing">12</property>
++                <child>
++                  <object class="GtkRadioButton" id="moveandsize">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="label">셀과 함께 이동하고 크기 조정</property>
++                    <property name="receives-default">False</property>
++                    <property name="halign">start</property>
++                    <property name="draw-indicator">True</property>
++                    <property name="active">True</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">0</property>
++                    <property name="width">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkRadioButton" id="move">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="label">셀과 함께 이동하지만 크기는 조정하지 않음</property>
++                    <property name="receives-default">False</property>
++                    <property name="halign">start</property>
++                    <property name="draw-indicator">True</property>
++                    <property name="group">moveandsize</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">1</property>
++                    <property name="width">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkRadioButton" id="absolute">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="label">셀과 함께 이동하거나 크기를 조정하지 않음</property>
++                    <property name="receives-default">False</property>
++                    <property name="halign">start</property>
++                    <property name="draw-indicator">True</property>
++                    <property name="group">moveandsize</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">2</property>
++                    <property name="width">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkCheckButton" id="locked">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="label">크기 조정 및 이동 비활성화</property>
++                    <property name="receives-default">False</property>
++                    <property name="halign">start</property>
++                    <property name="draw-indicator">True</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">3</property>
++                    <property name="width">2</property>
++                  </packing>
++                </child>
++              </object>
++              <packing>
++                <property name="position">3</property>
++              </packing>
++            </child>
++            <child type="tab">
++              <object class="GtkLabel" id="snaptab">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="label">셀 잠그기</property>
++              </object>
++              <packing>
++                <property name="position">3</property>
++                <property name="tab-fill">False</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkGrid">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="border-width">6</property>
++                <property name="row-spacing">6</property>
++                <property name="column-spacing">12</property>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">제목</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">title</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkEntry" id="title">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="activates-default">True</property>
++                    <property name="truncate-multiline">True</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">설명</property>
++                    <property name="xalign">0</property>
++                    <property name="use-underline">True</property>
++                    <property name="mnemonic-widget">description</property>
++                  </object>
++                  <packing>
++                    <property name="left-attach">0</property>
++                    <property name="top-attach">1</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkScrolledWindow">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="hexpand">True</property>
++                    <property name="vexpand">True</property>
++                    <property name="shadow-type">in</property>
++                    <child>
++                      <object class="GtkTextView" id="description">
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="wrap-mode">word</property>
++                        <property name="accepts-tab">False</property>
++                      </object>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="left-attach">1</property>
++                    <property name="top-attach">1</property>
++                  </packing>
++                </child>
++              </object>
++              <packing>
++                <property name="position">4</property>
++              </packing>
++            </child>
++            <child type="tab">
++              <object class="GtkLabel" id="alttab">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="label">대체 텍스트</property>
++              </object>
++              <packing>
++                <property name="position">4</property>
++                <property name="tab-fill">False</property>
++              </packing>
++            </child>
++          </object>
++          <packing>
++            <property name="expand">True</property>
++            <property name="fill">True</property>
++            <property name="position">0</property>
++          </packing>
++        </child>
++        <child>
++          <object class="GtkLabel" id="error">
++            <property name="can-focus">False</property>
++            <property name="label"></property>
++            <property name="xalign">0</property>
++            <property name="wrap">True</property>
++          </object>
++          <packing>
++            <property name="expand">False</property>
++            <property name="fill">True</property>
++            <property name="position">1</property>
++          </packing>
++        </child>
++      </object>
++    </child>
++    <action-widgets>
++      <action-widget response="-5">ok</action-widget>
++      <action-widget response="-6">cancel</action-widget>
++    </action-widgets>
++  </object>
++</interface>
+diff --git a/engine/sfx2/source/control/unoctitm.cxx b/engine/sfx2/source/control/unoctitm.cxx
+index 0bac7d3..d2841c6 100644
+--- a/engine/sfx2/source/control/unoctitm.cxx
++++ b/engine/sfx2/source/control/unoctitm.cxx
+@@ -1487,6 +1487,9 @@ const std::map<std::u16string_view, KitUnoCommand>& GetKitUnoCommandList()
+         { u"HandleDuplicateRecords", { PayloadType::EnabledPayload, true } },
+         { u"InsertSparkline", { PayloadType::EnabledPayload, true } },
+         { u"InsertSlicer", { PayloadType::EnabledPayload, true } },
++        { u"SlicerSettings", { PayloadType::EnabledPayload, true } },
++        { u"SlicerMultiSelect", { PayloadType::BooleanOrDisabledPayload, true } },
++        { u"SlicerClear", { PayloadType::EnabledPayload, true } },
+         { u"DeleteSparkline", { PayloadType::EnabledPayload, true } },
+         { u"DeleteSparklineGroup", { PayloadType::EnabledPayload, true } },
+         { u"EditSparklineGroup", { PayloadType::EnabledPayload, true } },
+diff --git a/engine/svx/source/svdraw/svdobj.cxx b/engine/svx/source/svdraw/svdobj.cxx
+index 0cc8e2e..e0c0db9 100644
+--- a/engine/svx/source/svdraw/svdobj.cxx
++++ b/engine/svx/source/svdraw/svdobj.cxx
+@@ -1188,6 +1188,8 @@ void SdrObject::SingleObjectPainter(OutputDevice& rOut) const
+     sdr::contact::ObjectContactOfObjListPainter aPainter(rOut, std::move(aObjectVector), getSdrPageFromSdrObject());
+     sdr::contact::DisplayInfo aDisplayInfo;
+ 
++    // 글머리: 슬라이서를 화면과 같게 그린다
++    aPainter.SetViewObjectContactRedirector(getSdrModelFromSdrObject().GetObjectRedirector());
+     aPainter.ProcessDisplay(aDisplayInfo);
+ }
+ 
+diff --git a/engine/svx/source/unodraw/UnoGraphicExporter.cxx b/engine/svx/source/unodraw/UnoGraphicExporter.cxx
+index 9451565..54724e7 100644
+--- a/engine/svx/source/unodraw/UnoGraphicExporter.cxx
++++ b/engine/svx/source/unodraw/UnoGraphicExporter.cxx
+@@ -230,6 +230,9 @@ void ImplExportCheckVisisbilityRedirector::createRedirectedPrimitive2DSequence(
+ 
+         if( (pPage == nullptr) || pPage->checkVisibility(rOriginal, rDisplayInfo, false) )
+         {
++            // 글머리: 슬라이서를 화면과 같게 그린다
++            if (auto pRedirector = pObject->getSdrModelFromSdrObject().GetObjectRedirector())
++                return pRedirector->createRedirectedPrimitive2DSequence(rOriginal, rDisplayInfo, rVisitor);
+             return sdr::contact::ViewObjectContactRedirector::createRedirectedPrimitive2DSequence(rOriginal, rDisplayInfo, rVisitor);
+         }
+ 
+diff --git a/engine/vcl/jsdialog/enabled.cxx b/engine/vcl/jsdialog/enabled.cxx
+index fd56ee0..80fdf1c 100644
+--- a/engine/vcl/jsdialog/enabled.cxx
++++ b/engine/vcl/jsdialog/enabled.cxx
+@@ -254,6 +254,7 @@ constexpr auto ScalcDialogList
+         { u"modules/scalc/ui/sheetprintpage.ui" },
+         { u"modules/scalc/ui/showchangesdialog.ui" },
+         { u"modules/scalc/ui/simplerefdialog.ui" },
++        { u"modules/scalc/ui/slicersettingsdlg.ui" },
+         { u"modules/scalc/ui/solverdlg.ui" },
+         { u"modules/scalc/ui/solveroptionsdialog.ui" },
+         { u"modules/scalc/ui/solverprogressdialog.ui" },

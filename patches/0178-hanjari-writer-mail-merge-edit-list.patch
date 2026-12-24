@@ -1,0 +1,569 @@
+diff --git a/engine/sw/source/uibase/dbui/filemailmerge.cxx b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+--- a/engine/sw/source/uibase/dbui/filemailmerge.cxx
++++ b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+@@ -102,6 +102,21 @@
+     return aRet.makeStringAndClear();
+ }
+ 
++/// 필드 이름은 한 줄이다
++OUString lcl_CleanName(const OUString& rName)
++{
++    return lcl_CleanValue(rName).replace('\n', ' ').replace('\t', ' ').trim();
++}
++
++/// 이 이름의 필드가 몇 번째인지. 대소문자는 가리지 않는다. 없으면 -1.
++sal_Int32 lcl_FindField(const std::vector<OUString>& rFields, const OUString& rName)
++{
++    for (size_t n = 0; n < rFields.size(); ++n)
++        if (rFields[n].equalsIgnoreAsciiCase(rName))
++            return n;
++    return -1;
++}
++
+ bool lcl_IsBlankRow(const std::vector<OUString>& rRow)
+ {
+     return std::all_of(rRow.begin(), rRow.end(),
+@@ -134,16 +149,11 @@
+             }))
+             continue;
+         // 이름이 빈 열은 F와 열 번호로 부르고, 겹치는 이름에는 번호를 붙인다
+-        OUString aBase = getCell(*itHead, n).replace('\n', ' ').replace('\t', ' ').trim();
++        OUString aBase = lcl_CleanName(getCell(*itHead, n));
+         if (aBase.isEmpty())
+             aBase = "F" + OUString::number(n + 1);
+         OUString aName = aBase;
+-        const auto isTaken = [&aRet](const OUString& rName) {
+-            return std::any_of(
+-                aRet.aFields.begin(), aRet.aFields.end(),
+-                [&rName](const OUString& rField) { return rField.equalsIgnoreAsciiCase(rName); });
+-        };
+-        for (sal_Int32 i = 1; isTaken(aName); ++i)
++        for (sal_Int32 i = 1; lcl_FindField(aRet.aFields, aName) != -1; ++i)
+             aName = aBase + OUString::number(i);
+         aRet.aFields.push_back(aName);
+         aUsed.push_back(n);
+@@ -370,10 +380,7 @@
+ /// 받는 사람 목록에서 이 필드의 열을 찾는다. 없으면 -1.
+ sal_Int32 lcl_FindColumn(const MergeTable& rTable, const SwDBFieldType& rType)
+ {
+-    for (size_t n = 0; n < rTable.aFields.size(); ++n)
+-        if (rTable.aFields[n].equalsIgnoreAsciiCase(rType.GetColumnName()))
+-            return n;
+-    return -1;
++    return lcl_FindField(rTable.aFields, rType.GetColumnName());
+ }
+ 
+ /// 아직 필드로 남아 있는 병합 필드를 이 레코드의 글로 바꾼다. 목록에 없는 필드는 그대로 둔다.
+@@ -554,6 +561,14 @@
+     std::unique_ptr<weld::SpinButton> m_xRecord;
+     std::unique_ptr<weld::Button> m_xNext;
+     std::unique_ptr<weld::Button> m_xLast;
++    std::unique_ptr<weld::ComboBox> m_xEditField;
++    std::unique_ptr<weld::Entry> m_xEditName;
++    std::unique_ptr<weld::Button> m_xAddField;
++    std::unique_ptr<weld::Button> m_xRename;
++    std::unique_ptr<weld::Button> m_xRemoveField;
++    std::unique_ptr<weld::TextView> m_xEditValue;
++    std::unique_ptr<weld::Button> m_xAdd;
++    std::unique_ptr<weld::Button> m_xRemove;
+     std::unique_ptr<weld::ComboBox> m_xFormat;
+     std::unique_ptr<weld::RadioButton> m_xAll;
+     std::unique_ptr<weld::RadioButton> m_xCurrent;
+@@ -562,6 +577,8 @@
+     std::unique_ptr<weld::SpinButton> m_xTo;
+     std::unique_ptr<weld::Button> m_xMerge;
+ 
++    OUString m_aSourceName;
++
+     /// 병합한 파일이 든 폴더. 받는 사람의 개인정보라 다시 병합하거나 창을 닫으면 지운다.
+     std::unique_ptr<utl::TempFileNamed> m_xFolder;
+     bool m_bMerging = false;
+@@ -572,6 +589,10 @@
+     DECL_LINK(ToggleHdl, weld::Toggleable&, void);
+     DECL_LINK(MoveHdl, weld::Button&, void);
+     DECL_LINK(RecordHdl, weld::SpinButton&, void);
++    DECL_LINK(EditFieldHdl, weld::ComboBox&, void);
++    DECL_LINK(FieldButtonHdl, weld::Button&, void);
++    DECL_LINK(EditValueHdl, weld::TextView&, void);
++    DECL_LINK(AddRemoveHdl, weld::Button&, void);
+     DECL_LINK(RangeHdl, weld::Toggleable&, void);
+     DECL_LINK(MergeHdl, weld::Button&, void);
+ 
+@@ -580,6 +601,10 @@
+     void ShowMessage(const OUString& rText);
+     void LoadTable(const OUString& rURL);
+     void UpdateControls();
++    size_t GetRecordIndex() const;
++    void SetRecordCount(sal_Int64 nRecord);
++    void ShowFields(int nField);
++    void ShowRecord();
+     void ApplyToDocument();
+     void ClearDocument();
+     void Merge(size_t nFrom, size_t nTo);
+@@ -607,6 +632,14 @@
+     , m_xRecord(m_xBuilder->weld_spin_button(u"record"_ustr))
+     , m_xNext(m_xBuilder->weld_button(u"next"_ustr))
+     , m_xLast(m_xBuilder->weld_button(u"last"_ustr))
++    , m_xEditField(m_xBuilder->weld_combo_box(u"editfield"_ustr))
++    , m_xEditName(m_xBuilder->weld_entry(u"editname"_ustr))
++    , m_xAddField(m_xBuilder->weld_button(u"addfield"_ustr))
++    , m_xRename(m_xBuilder->weld_button(u"rename"_ustr))
++    , m_xRemoveField(m_xBuilder->weld_button(u"removefield"_ustr))
++    , m_xEditValue(m_xBuilder->weld_text_view(u"editvalue"_ustr))
++    , m_xAdd(m_xBuilder->weld_button(u"add"_ustr))
++    , m_xRemove(m_xBuilder->weld_button(u"remove"_ustr))
+     , m_xFormat(m_xBuilder->weld_combo_box(u"format"_ustr))
+     , m_xAll(m_xBuilder->weld_radio_button(u"all"_ustr))
+     , m_xCurrent(m_xBuilder->weld_radio_button(u"current"_ustr))
+@@ -623,6 +656,12 @@
+     for (weld::Button* pButton : { m_xFirst.get(), m_xPrevious.get(), m_xNext.get(), m_xLast.get() })
+         pButton->connect_clicked(LINK(this, FileMailMergeDlg, MoveHdl));
+     m_xRecord->connect_value_changed(LINK(this, FileMailMergeDlg, RecordHdl));
++    m_xEditField->connect_changed(LINK(this, FileMailMergeDlg, EditFieldHdl));
++    for (weld::Button* pButton : { m_xAddField.get(), m_xRename.get(), m_xRemoveField.get() })
++        pButton->connect_clicked(LINK(this, FileMailMergeDlg, FieldButtonHdl));
++    m_xEditValue->connect_changed(LINK(this, FileMailMergeDlg, EditValueHdl));
++    m_xAdd->connect_clicked(LINK(this, FileMailMergeDlg, AddRemoveHdl));
++    m_xRemove->connect_clicked(LINK(this, FileMailMergeDlg, AddRemoveHdl));
+     m_xRange->connect_toggled(LINK(this, FileMailMergeDlg, RangeHdl));
+     m_xMerge->connect_clicked(LINK(this, FileMailMergeDlg, MergeHdl));
+     UpdateControls();
+@@ -673,6 +712,14 @@
+     m_xPrevious->set_sensitive(bTable && nRecord > 1);
+     m_xNext->set_sensitive(bTable && nRecord < nCount);
+     m_xLast->set_sensitive(bTable && nRecord < nCount);
++    m_xEditField->set_sensitive(bTable);
++    m_xEditName->set_sensitive(bTable);
++    m_xAddField->set_sensitive(bTable && m_aTable.aFields.size() < size_t(MAX_COLUMNS));
++    m_xRename->set_sensitive(bTable);
++    m_xRemoveField->set_sensitive(bTable && m_aTable.aFields.size() > 1);
++    m_xEditValue->set_sensitive(bTable);
++    m_xAdd->set_sensitive(bTable && nCount < MAX_ROWS);
++    m_xRemove->set_sensitive(nCount > 1);
+     m_xFormat->set_sensitive(bTable);
+     m_xAll->set_sensitive(bTable);
+     m_xCurrent->set_sensitive(bTable);
+@@ -682,6 +729,53 @@
+     m_xMerge->set_sensitive(bTable);
+ }
+ 
++/// 지금 레코드의 줄. 목록이 비어 있지 않을 때만 부른다.
++size_t FileMailMergeDlg::GetRecordIndex() const
++{
++    return std::clamp<sal_Int64>(m_xRecord->get_value(), 1, m_aTable.aRows.size()) - 1;
++}
++
++/// 레코드 수가 바뀐 뒤 숫자 칸들을 맞추고 nRecord(1부터)로 간다
++void FileMailMergeDlg::SetRecordCount(sal_Int64 nRecord)
++{
++    const sal_Int64 nCount = m_aTable.aRows.size();
++    m_xSource->set_label(m_aSourceName + " (" + OUString::number(nCount) + u"명)");
++    sal_Int64 nMin;
++    sal_Int64 nOldCount;
++    m_xTo->get_range(nMin, nOldCount);
++    const sal_Int64 nFrom = m_xFrom->get_value();
++    const sal_Int64 nTo = m_xTo->get_value() == nOldCount ? nCount : m_xTo->get_value();
++    for (weld::SpinButton* pSpin : { m_xRecord.get(), m_xFrom.get(), m_xTo.get() })
++        pSpin->set_range(1, nCount);
++    m_xRecord->set_value(nRecord);
++    m_xFrom->set_value(std::min(nFrom, nCount));
++    m_xTo->set_value(std::min(nTo, nCount));
++    ShowRecord();
++}
++
++/// 필드 목록이 바뀐 뒤 두 목록을 다시 채우고, 고치는 쪽은 nField를 고른다
++void FileMailMergeDlg::ShowFields(int nField)
++{
++    const int nInsert = m_xFields->get_active();
++    for (weld::ComboBox* pFields : { m_xFields.get(), m_xEditField.get() })
++    {
++        pFields->clear();
++        for (const OUString& rField : m_aTable.aFields)
++            pFields->append_text(rField);
++    }
++    m_xFields->set_active(std::clamp<int>(nInsert, 0, m_aTable.aFields.size() - 1));
++    m_xEditField->set_active(nField);
++}
++
++/// 지금 필드의 이름과 지금 레코드의 값을 고치는 칸과 문서에 보인다
++void FileMailMergeDlg::ShowRecord()
++{
++    const int nField = m_xEditField->get_active();
++    m_xEditName->set_text(nField == -1 ? OUString() : m_aTable.aFields[nField]);
++    m_xEditValue->set_text(nField == -1 ? OUString() : m_aTable.aRows[GetRecordIndex()][nField]);
++    ApplyToDocument();
++}
++
+ void FileMailMergeDlg::ApplyToDocument()
+ {
+     UpdateControls();
+@@ -690,9 +784,7 @@
+     const bool bHighlight = m_xHighlight->get_active();
+     const std::vector<OUString>* pRow = nullptr;
+     if (m_xPreview->get_active())
+-        pRow = &m_aTable.aRows[std::clamp<sal_Int64>(m_xRecord->get_value(), 1,
+-                                                    m_aTable.aRows.size())
+-                              - 1];
++        pRow = &m_aTable.aRows[GetRecordIndex()];
+     lcl_ForEachMergeField(*m_xDoc, [&](SwDBFieldType& rType) {
+         rType.SetHighlight(bHighlight);
+         std::optional<OUString> oPreview;
+@@ -721,20 +813,13 @@
+     m_aTable = std::move(aTable);
+ 
+     const INetURLObject aURL(rURL);
+-    m_xSource->set_label(aURL.getName(INetURLObject::LAST_SEGMENT, true,
+-                                      INetURLObject::DecodeMechanism::WithCharset)
+-                         + " (" + OUString::number(m_aTable.aRows.size()) + u"명)");
+-    m_xFields->clear();
+-    for (const OUString& rField : m_aTable.aFields)
+-        m_xFields->append_text(rField);
++    m_aSourceName = aURL.getName(INetURLObject::LAST_SEGMENT, true,
++                                 INetURLObject::DecodeMechanism::WithCharset);
++    ShowFields(0);
+     m_xFields->set_active(0);
+-    for (weld::SpinButton* pSpin : { m_xRecord.get(), m_xFrom.get(), m_xTo.get() })
+-    {
+-        pSpin->set_range(1, m_aTable.aRows.size());
+-        pSpin->set_value(1);
+-    }
++    SetRecordCount(1);
++    m_xFrom->set_value(1);
+     m_xTo->set_value(m_aTable.aRows.size());
+-    ApplyToDocument();
+ }
+ 
+ IMPL_LINK_NOARG(FileMailMergeDlg, BrowseHdl, weld::Button&, void) { Browse(); }
+@@ -785,7 +870,86 @@
+ 
+ IMPL_LINK_NOARG(FileMailMergeDlg, ToggleHdl, weld::Toggleable&, void) { ApplyToDocument(); }
+ 
+-IMPL_LINK_NOARG(FileMailMergeDlg, RecordHdl, weld::SpinButton&, void) { ApplyToDocument(); }
++IMPL_LINK_NOARG(FileMailMergeDlg, RecordHdl, weld::SpinButton&, void) { ShowRecord(); }
++
++IMPL_LINK_NOARG(FileMailMergeDlg, EditFieldHdl, weld::ComboBox&, void) { ShowRecord(); }
++
++IMPL_LINK(FileMailMergeDlg, FieldButtonHdl, weld::Button&, rButton, void)
++{
++    int nField = m_xEditField->get_active();
++    if (m_aTable.aRows.empty() || nField == -1)
++        return;
++    std::vector<OUString>& rFields = m_aTable.aFields;
++    if (&rButton == m_xRemoveField.get())
++    {
++        if (rFields.size() < 2)
++            return;
++        rFields.erase(rFields.begin() + nField);
++        for (std::vector<OUString>& rRow : m_aTable.aRows)
++            rRow.erase(rRow.begin() + nField);
++        nField = std::min<int>(nField, rFields.size() - 1);
++    }
++    else
++    {
++        const bool bAdd = &rButton == m_xAddField.get();
++        const OUString aName = lcl_CleanName(m_xEditName->get_text());
++        const sal_Int32 nSame = lcl_FindField(rFields, aName);
++        // 이름 바꾸기에서는 자기 이름의 대소문자만 바꿀 수도 있다
++        if (aName.isEmpty() || (nSame != -1 && (bAdd || nSame != nField)))
++        {
++            ShowMessage(aName.isEmpty() ? u"필드 이름을 쓰세요."_ustr
++                                        : u"같은 이름의 필드가 있습니다. 다른 이름을 쓰세요."_ustr);
++            return;
++        }
++        if (bAdd)
++        {
++            if (rFields.size() >= size_t(MAX_COLUMNS))
++                return;
++            rFields.push_back(aName);
++            for (std::vector<OUString>& rRow : m_aTable.aRows)
++                rRow.emplace_back();
++            nField = rFields.size() - 1;
++        }
++        else
++            rFields[nField] = aName;
++    }
++    ShowFields(nField);
++    ShowRecord();
++}
++
++IMPL_LINK_NOARG(FileMailMergeDlg, EditValueHdl, weld::TextView&, void)
++{
++    const int nField = m_xEditField->get_active();
++    if (m_aTable.aRows.empty() || nField == -1)
++        return;
++    OUString& rValue = m_aTable.aRows[GetRecordIndex()][nField];
++    // 앱은 커서만 움직여도 이 알림을 보낸다
++    const OUString aNew = lcl_CleanValue(m_xEditValue->get_text());
++    if (aNew == rValue)
++        return;
++    rValue = aNew;
++    if (m_xPreview->get_active())
++        ApplyToDocument();
++}
++
++IMPL_LINK(FileMailMergeDlg, AddRemoveHdl, weld::Button&, rButton, void)
++{
++    if (m_aTable.aRows.empty())
++        return;
++    size_t nRow = GetRecordIndex();
++    if (&rButton == m_xAdd.get())
++    {
++        ++nRow;
++        m_aTable.aRows.insert(m_aTable.aRows.begin() + nRow,
++                              std::vector<OUString>(m_aTable.aFields.size()));
++    }
++    else if (m_aTable.aRows.size() > 1)
++    {
++        m_aTable.aRows.erase(m_aTable.aRows.begin() + nRow);
++        nRow = std::min(nRow, m_aTable.aRows.size() - 1);
++    }
++    SetRecordCount(nRow + 1);
++}
+ 
+ IMPL_LINK_NOARG(FileMailMergeDlg, RangeHdl, weld::Toggleable&, void) { UpdateControls(); }
+ 
+@@ -832,7 +996,8 @@
+     try
+     {
+         SwWait aWait(*rView.GetDocShell(), true);
+-        xMerged = lcl_Merge(rView.GetWrtShell(), m_aTable, nFrom, nTo);
++        // 병합하는 동안 사용자가 목록을 고쳐도 괜찮게 사본을 넘긴다
++        xMerged = lcl_Merge(rView.GetWrtShell(), MergeTable(m_aTable), nFrom, nTo);
+         // PDF는 쪽 배치가 있어야 만들 수 있다. docx는 화면 없이 저장한다.
+         if (bPdf)
+         {
+@@ -894,7 +1059,7 @@
+     else
+         nRecord += &rButton == m_xNext.get() ? 1 : -1;
+     m_xRecord->set_value(std::clamp<sal_Int64>(nRecord, 1, nLast));
+-    ApplyToDocument();
++    ShowRecord();
+ }
+ 
+ }
+diff --git a/engine/sw/uiconfig/swriter/ui/mailmergefile.ui b/engine/sw/uiconfig/swriter/ui/mailmergefile.ui
+--- a/engine/sw/uiconfig/swriter/ui/mailmergefile.ui
++++ b/engine/sw/uiconfig/swriter/ui/mailmergefile.ui
+@@ -281,6 +281,186 @@
+               </packing>
+             </child>
+             <child>
++              <object class="GtkExpander" id="edit">
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="resize-toplevel">True</property>
++                <child>
++                  <object class="GtkBox" id="editbox">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="orientation">vertical</property>
++                    <property name="spacing">6</property>
++                    <child>
++                      <object class="GtkComboBoxText" id="editfield">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <child internal-child="accessible">
++                          <object class="AtkObject" id="editfield-atkobject">
++                            <property name="AtkObject::accessible-name">고칠 필드</property>
++                          </object>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkEntry" id="editname">
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <child internal-child="accessible">
++                          <object class="AtkObject" id="editname-atkobject">
++                            <property name="AtkObject::accessible-name">필드 이름</property>
++                          </object>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkBox" id="fieldbuttons">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="spacing">6</property>
++                        <child>
++                          <object class="GtkButton" id="addfield">
++                            <property name="label">필드 추가</property>
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                            <property name="receives-default">False</property>
++                          </object>
++                          <packing>
++                            <property name="expand">False</property>
++                            <property name="fill">True</property>
++                            <property name="position">0</property>
++                          </packing>
++                        </child>
++                        <child>
++                          <object class="GtkButton" id="rename">
++                            <property name="label">이름 변경</property>
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                            <property name="receives-default">False</property>
++                          </object>
++                          <packing>
++                            <property name="expand">False</property>
++                            <property name="fill">True</property>
++                            <property name="position">1</property>
++                          </packing>
++                        </child>
++                        <child>
++                          <object class="GtkButton" id="removefield">
++                            <property name="label">필드 삭제</property>
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                            <property name="receives-default">False</property>
++                          </object>
++                          <packing>
++                            <property name="expand">False</property>
++                            <property name="fill">True</property>
++                            <property name="position">2</property>
++                          </packing>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">2</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkTextView" id="editvalue">
++                        <property name="height-request">50</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="accepts-tab">False</property>
++                        <child internal-child="accessible">
++                          <object class="AtkObject" id="editvalue-atkobject">
++                            <property name="AtkObject::accessible-name">현재 레코드의 값</property>
++                          </object>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">3</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkBox" id="editbuttons">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="spacing">6</property>
++                        <child>
++                          <object class="GtkButton" id="add">
++                            <property name="label">레코드 추가</property>
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                            <property name="receives-default">False</property>
++                          </object>
++                          <packing>
++                            <property name="expand">False</property>
++                            <property name="fill">True</property>
++                            <property name="position">0</property>
++                          </packing>
++                        </child>
++                        <child>
++                          <object class="GtkButton" id="remove">
++                            <property name="label">레코드 삭제</property>
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                            <property name="receives-default">False</property>
++                          </object>
++                          <packing>
++                            <property name="expand">False</property>
++                            <property name="fill">True</property>
++                            <property name="position">1</property>
++                          </packing>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">4</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkLabel" id="editnote">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="label">고친 목록은 병합에만 쓰이고 원본 파일은 바뀌지 않습니다. 필드의 이름을 바꾸거나 필드를 지우면, 문서에 이미 넣은 그 필드는 값으로 바뀌지 않고 «이름» 그대로 남습니다.</property>
++                        <property name="wrap">True</property>
++                        <property name="xalign">0</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">5</property>
++                      </packing>
++                    </child>
++                  </object>
++                </child>
++                <child type="label">
++                  <object class="GtkLabel" id="editlabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label">받는 사람 목록 편집</property>
++                  </object>
++                </child>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">5</property>
++              </packing>
++            </child>
++            <child>
+               <object class="GtkRadioButton" id="all">
+                 <property name="label">모든 레코드</property>
+                 <property name="visible">True</property>
+@@ -292,7 +472,7 @@
+               <packing>
+                 <property name="expand">False</property>
+                 <property name="fill">True</property>
+-                <property name="position">5</property>
++                <property name="position">6</property>
+               </packing>
+             </child>
+             <child>
+@@ -308,7 +488,7 @@
+               <packing>
+                 <property name="expand">False</property>
+                 <property name="fill">True</property>
+-                <property name="position">6</property>
++                <property name="position">7</property>
+               </packing>
+             </child>
+             <child>
+@@ -372,7 +552,7 @@
+               <packing>
+                 <property name="expand">False</property>
+                 <property name="fill">True</property>
+-                <property name="position">7</property>
++                <property name="position">8</property>
+               </packing>
+             </child>
+             <child>
+@@ -418,7 +598,7 @@
+               <packing>
+                 <property name="expand">False</property>
+                 <property name="fill">True</property>
+-                <property name="position">8</property>
++                <property name="position">9</property>
+               </packing>
+             </child>
+           </object>

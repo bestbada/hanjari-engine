@@ -1,0 +1,680 @@
+diff --git a/engine/sc/qa/unit/data/xlsx/pivot-separate-date-groups.xlsx b/engine/sc/qa/unit/data/xlsx/pivot-separate-date-groups.xlsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..bba94ad3520c8f2f70c0b549c7a6185ef7673153
+GIT binary patch
+literal 12834
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sc/qa/unit/subsequent_export_test2.cxx b/engine/sc/qa/unit/subsequent_export_test2.cxx
+index f6cf444..56f032a 100644
+--- a/engine/sc/qa/unit/subsequent_export_test2.cxx
++++ b/engine/sc/qa/unit/subsequent_export_test2.cxx
+@@ -2662,6 +2662,56 @@ CPPUNIT_TEST_FIXTURE(ScExportTest2, testHeaderlessTableSlicerXLSX)
+     assertXPath(pDrawing, "//mc:Choice[@Requires='sle15']/xdr:graphicFrame", 1);
+ }
+ 
++// 글머리: 슬라이서가 없어도, 파일을 만든 언어가 달라도 묶은 필드에서 숨긴 항목을 지킨다
++CPPUNIT_TEST_FIXTURE(ScExportTest2, testPivotGroupHiddenItemsXLSX)
++{
++    // 러시아어 엑셀이 10월만 남긴 파일이다. 기댓값은 엑셀이 시트에 저장한 숫자다
++    createScDoc("xlsx/tdf89139_pivot_table.xlsx");
++    for (int i = 0; i < 3; ++i)
++    {
++        ScDocument* pDoc = getScDoc();
++        CPPUNIT_ASSERT_EQUAL(u"Dept1"_ustr, pDoc->GetString(ScAddress(0, 3, 1)));
++        CPPUNIT_ASSERT_EQUAL(1.0, pDoc->GetValue(ScAddress(1, 3, 1)));
++        CPPUNIT_ASSERT_EQUAL(u"Dept2"_ustr, pDoc->GetString(ScAddress(0, 4, 1)));
++        CPPUNIT_ASSERT_EQUAL(1.0, pDoc->GetValue(ScAddress(1, 4, 1)));
++        CPPUNIT_ASSERT_EQUAL(2.0, pDoc->GetValue(ScAddress(1, 5, 1)));
++
++        saveAndReload(TestFilter::XLSX);
++        xmlDocUniquePtr pPivot = parseExport(u"xl/pivotTables/pivotTable1.xml"_ustr);
++        assertXPath(pPivot, "//x:pivotField[4]", "multipleItemSelectionAllowed", u"1");
++        assertXPath(pPivot, "//x:pivotField[4]/x:items/x:item[@h='1']", 13);
++    }
++}
++
++// 글머리: 날짜 필드를 그대로 두고 날짜 묶음을 모두 새 필드로 둔 엑셀 365 꼴
++CPPUNIT_TEST_FIXTURE(ScExportTest2, testPivotSeparateDateGroupsXLSX)
++{
++    // 쪽 필드 Months (Date)는 10월만, 행은 Years (Date)와 묶지 않은 Date
++    createScDoc("xlsx/pivot-separate-date-groups.xlsx");
++    for (int i = 0; i < 3; ++i)
++    {
++        ScDocument* pDoc = getScDoc();
++        CPPUNIT_ASSERT_EQUAL(u"Months (Date)"_ustr, pDoc->GetString(ScAddress(0, 0, 1)));
++        // 해마다 10월 날짜가 하나씩이다. 다른 해의 날짜가 섞이면 줄이 밀린다
++        CPPUNIT_ASSERT_EQUAL(u"2001"_ustr, pDoc->GetString(ScAddress(0, 3, 1)));
++        CPPUNIT_ASSERT_EQUAL(2.0, pDoc->GetValue(ScAddress(2, 3, 1)));
++        CPPUNIT_ASSERT_EQUAL(u"2002"_ustr, pDoc->GetString(ScAddress(0, 4, 1)));
++        CPPUNIT_ASSERT_EQUAL(1.0, pDoc->GetValue(ScAddress(2, 4, 1)));
++        CPPUNIT_ASSERT_EQUAL(3.0, pDoc->GetValue(ScAddress(2, 5, 1)));
++
++        saveAndReload(TestFilter::XLSX);
++        xmlDocUniquePtr pCache = parseExport(u"xl/pivotCache/pivotCacheDefinition1.xml"_ustr);
++        assertXPath(pCache, "//x:cacheField", 7);
++        assertXPath(pCache, "//x:cacheField[4]/x:fieldGroup", "par", u"6");
++        assertXPath(pCache, "//x:cacheField[4]/x:fieldGroup/x:rangePr", 0);
++        assertXPath(pCache, "//x:cacheField[5]", "name", u"Months (Date)");
++        assertXPath(pCache, "//x:cacheField[5]/x:fieldGroup", "base", u"3");
++        assertXPath(pCache, "//x:cacheField[5]/x:fieldGroup/x:rangePr", "groupBy", u"months");
++        assertXPath(pCache, "//x:cacheField[7]", "name", u"Years (Date)");
++        assertXPath(pCache, "//x:cacheField[7]/x:fieldGroup/x:rangePr", "groupBy", u"years");
++    }
++}
++
+ // 글머리: 시간 막대와 날짜 거르기는 고쳐 저장해도, 옮겨도 남고, 막대를 지우면 거르기만 남는다
+ CPPUNIT_TEST_FIXTURE(ScExportTest2, testPivotTimelineXLSX)
+ {
+diff --git a/engine/sc/source/core/data/dpgroup.cxx b/engine/sc/source/core/data/dpgroup.cxx
+index 483ccc1..e3f603d 100644
+--- a/engine/sc/source/core/data/dpgroup.cxx
++++ b/engine/sc/source/core/data/dpgroup.cxx
+@@ -923,6 +923,11 @@ void ScDPGroupTableData::FillGroupValues(std::vector<SCROW>& rItems, const std::
+                 ScDPItemData aItem(nDatePart, nPartValue);
+                 rItems[i] = rCache.GetIdByItemData(nColumn, aItem);
+             }
++            else if (nColumn >= nSourceCount)
++            {
++                // 글머리: 새 필드에는 밑 필드의 항목 번호가 없다. 날짜가 아닌 칸은 엑셀처럼 첫 항목에 든다
++                rItems[i] = rCache.GetIdByItemData(nColumn, ScDPItemData(nDatePart, ScDPItemData::DateFirst));
++            }
+         }
+ 
+         ++i;
+@@ -974,6 +979,16 @@ bool ScDPGroupTableData::IsInGroup( const ScDPItemData& rGroupData, sal_Int32 nG
+         const ScDPGroupDimension& rDim = *aIter;
+         if (rDim.IsDateDimension())
+         {
++            // 글머리: 밑 필드를 묶지 않았으면 그 날짜가 드는 묶음만 맞는다
++            const ScDPCache& rCache = GetCacheTable().getCache();
++            const ScDPNumGroupInfo* pNumInfo = rCache.GetNumGroupInfo(nGroupIndex);
++            if (pNumInfo && rGroupData.GetType() == ScDPItemData::GroupValue
++                && rBaseData.GetType() != ScDPItemData::GroupValue)
++                return rGroupData.GetGroupValue().mnValue
++                       == (rBaseData.IsValue()
++                               ? ScDPUtil::getDatePartValue(rBaseData.GetValue(), pNumInfo,
++                                                            rCache.GetGroupType(nGroupIndex), pDoc->GetFormatTable())
++                               : ScDPItemData::DateFirst);
+             return isDateInGroup(rGroupData, rBaseData);
+         }
+         else
+diff --git a/engine/sc/source/filter/excel/xepivotxml.cxx b/engine/sc/source/filter/excel/xepivotxml.cxx
+index c54df41..9f227b6 100644
+--- a/engine/sc/source/filter/excel/xepivotxml.cxx
++++ b/engine/sc/source/filter/excel/xepivotxml.cxx
+@@ -1692,8 +1692,8 @@ void XclExpXmlPivotTables::SavePivotTableXml( XclExpXmlStream& rStrm, const ScDP
+ 
+         pAttList->add(XML_showAll, ToPsz10(false));
+ 
+-        // 글머리: 슬라이서가 거르는 페이지 필드는 숨긴 항목으로 거른다는 것을 밝힌다
+-        if (bSlicerField && eOrient == sheet::DataPilotFieldOrientation_PAGE
++        // 글머리: 슬라이서가 거르거나 묶은 페이지 필드는 숨긴 항목으로 거른다는 것을 밝힌다
++        if ((bSlicerField || i >= rCache.GetFieldCount() || rCache.GetGroupType(i)) && eOrient == sheet::DataPilotFieldOrientation_PAGE
+             && std::any_of(aMemberSequence.begin(), aMemberSequence.end(), [](const auto& r) { return r.second; }))
+             pAttList->add(XML_multipleItemSelectionAllowed, ToPsz10(true));
+ 
+diff --git a/engine/sc/source/filter/inc/pivotcachebuffer.hxx b/engine/sc/source/filter/inc/pivotcachebuffer.hxx
+index daa5d99..0be2e31 100644
+--- a/engine/sc/source/filter/inc/pivotcachebuffer.hxx
++++ b/engine/sc/source/filter/inc/pivotcachebuffer.hxx
+@@ -19,6 +19,7 @@
+ 
+ #pragma once
+ 
++#include <com/sun/star/sheet/DataPilotFieldGroupInfo.hpp>
+ #include <com/sun/star/util/DateTime.hpp>
+ #include <oox/helper/containerhelper.hxx>
+ #include <oox/helper/refvector.hxx>
+@@ -318,6 +319,8 @@ public:
+     /** Creates inplace date grouping settings or a new date group field. */
+     OUString     createDateGroupField(
+                             const rtl::Reference< ScDataPilotFieldObj >& rxBaseDPField ) const;
++    /** 글머리: 묶지 않은 날짜 필드 위에 이 묶음을 파일의 이름 그대로 새 필드로 만든다. 못 만들면 빈 이름 */
++    OUString            createSeparateDateGroupField( ScDPObject& rDPObj, const OUString& rBaseName ) const;
+     /** Creates a new grouped DataPilot field and returns its name. */
+     OUString     createParentGroupField(
+                             const rtl::Reference< ScDataPilotFieldObj >& rxBaseDPField,
+@@ -339,6 +342,8 @@ private:
+     /** Tries to write the passed value to the passed sheet position. */
+     static void         writeItemToSourceDataCell( const WorksheetHelper& rSheetHelper,
+                             sal_Int32 nCol, sal_Int32 nRow, const PivotCacheItem& rItem );
++    css::sheet::DataPilotFieldGroupInfo getDateGroupInfo() const;
++
+     /** Tries to write the value of a shared item to the passed sheet position. */
+     void                writeSharedItemToSourceDataCell( const WorksheetHelper& rSheetHelper,
+                             sal_Int32 nCol, sal_Int32 nRow, sal_Int32 nItemIdx ) const;
+diff --git a/engine/sc/source/filter/inc/pivottablebuffer.hxx b/engine/sc/source/filter/inc/pivottablebuffer.hxx
+index 59a8818..04943dd 100644
+--- a/engine/sc/source/filter/inc/pivottablebuffer.hxx
++++ b/engine/sc/source/filter/inc/pivottablebuffer.hxx
+@@ -160,6 +160,8 @@ public:
+ 
+     /** Returns the name of the DataPilot field in the fields collection. */
+     const OUString& getDPFieldName() const { return maDPFieldName; }
++    /** 글머리: 숨기거나 접은 항목이 있는지 */
++    bool                hasItemSettings() const;
+ 
+     /** Converts dimension and other settings for a row field. */
+     void                convertRowField();
+@@ -176,7 +178,7 @@ private:
+     /** Converts dimension and other settings for row, column, page, or hidden fields. */
+     rtl::Reference< ScDataPilotFieldObj >
+                         convertRowColPageField( sal_Int32 nAxis );
+-    /** 글머리: 캐시 항목의 Calc 이름. 슬라이서를 이은 묶은 필드는 번호로 찾는다 */
++    /** 글머리: 캐시 항목의 Calc 이름. 날짜·숫자로 묶은 필드는 번호로 찾는다 */
+     OUString            getItemName( const ScDPSaveDimension& rSaveDim,
+                             const PivotCacheItem& rItem, sal_Int32 nCacheItem ) const;
+ 
+@@ -383,7 +385,9 @@ public:
+ 
+     /** 글머리: 슬라이서가 거르는 필드(Calc 이름)인지 */
+     bool                isSlicerField( const OUString& rDPFieldName ) const;
+-    /** 글머리: 슬라이서를 이은 날짜·숫자 묶음의 항목 이름을 캐시 번호 차례로, 없으면 nullptr */
++    /** 글머리: 엑셀 365처럼 묶지 않은 날짜 필드 위에 날짜 묶음이 모두 새 필드로 있는지 */
++    bool                hasSeparateDateGroups( sal_Int32 nBaseFieldIdx ) const;
++    /** 글머리: 날짜·숫자 묶음의 항목 이름을 캐시 번호 차례로, 마련하지 않았으면 nullptr */
+     const std::vector< OUString >* getGroupItemNames( const OUString& rDPFieldName ) const;
+ 
+     ScDPObject* getDPObject() { return mpDPObject; }
+@@ -407,6 +411,8 @@ private:
+     void                prepareSlicerCaches();
+     /** 글머리: 이 피벗의 날짜 거르기와 시간 막대를 필드마다 모은다 */
+     std::vector< ScPivotDateFilter > collectDateFilters() const;
++    /** 글머리: 날짜·숫자 묶음의 Calc 항목 이름을 마련한다. 그런 묶음이 아니면 거짓 */
++    bool                prepareGroupItemNames( sal_Int32 nField );
+ 
+     /** Reads a field index for the row or column dimension. */
+     static void         importField( IndexVector& orFields, const AttributeList& rAttribs );
+diff --git a/engine/sc/source/filter/oox/pivotcachebuffer.cxx b/engine/sc/source/filter/oox/pivotcachebuffer.cxx
+index 600199d..2171e11 100644
+--- a/engine/sc/source/filter/oox/pivotcachebuffer.cxx
++++ b/engine/sc/source/filter/oox/pivotcachebuffer.cxx
+@@ -46,7 +46,9 @@
+ #include <unitconverter.hxx>
+ #include <worksheetbuffer.hxx>
+ #include <document.hxx>
++#include <dpdimsave.hxx>
+ #include <dpitemdata.hxx>
++#include <dpnumgroupinfo.hxx>
+ #include <dpobject.hxx>
+ #include <dpsave.hxx>
+ #include <tools/datetime.hxx>
+@@ -736,6 +738,33 @@ void PivotCacheField::convertNumericGrouping( const rtl::Reference< ScDataPilotF
+     }
+ }
+ 
++DataPilotFieldGroupInfo PivotCacheField::getDateGroupInfo() const
++{
++    bool bDayRanges = (maFieldGroupModel.mnGroupBy == XML_days) && (maFieldGroupModel.mfInterval >= 2.0);
++
++    DataPilotFieldGroupInfo aGroupInfo;
++    aGroupInfo.HasAutoStart  = maFieldGroupModel.mbAutoStart;
++    aGroupInfo.HasAutoEnd    = maFieldGroupModel.mbAutoEnd;
++    aGroupInfo.HasDateValues = true;
++    aGroupInfo.Start         = getUnitConverter().calcSerialFromDateTime( maFieldGroupModel.maStartDate );
++    aGroupInfo.End           = getUnitConverter().calcSerialFromDateTime( maFieldGroupModel.maEndDate );
++    aGroupInfo.Step          = bDayRanges ? maFieldGroupModel.mfInterval : 0.0;
++
++    using namespace ::com::sun::star::sheet::DataPilotFieldGroupBy;
++    switch( maFieldGroupModel.mnGroupBy )
++    {
++        case XML_years:     aGroupInfo.GroupBy = YEARS;     break;
++        case XML_quarters:  aGroupInfo.GroupBy = QUARTERS;  break;
++        case XML_months:    aGroupInfo.GroupBy = MONTHS;    break;
++        case XML_days:      aGroupInfo.GroupBy = DAYS;      break;
++        case XML_hours:     aGroupInfo.GroupBy = HOURS;     break;
++        case XML_minutes:   aGroupInfo.GroupBy = MINUTES;   break;
++        case XML_seconds:   aGroupInfo.GroupBy = SECONDS;   break;
++        default:    OSL_FAIL( "PivotCacheField::convertRangeGrouping - unknown date/time interval" );
++    }
++    return aGroupInfo;
++}
++
+ OUString PivotCacheField::createDateGroupField( const rtl::Reference< ScDataPilotFieldObj >& rxBaseDPField ) const
+ {
+     OSL_ENSURE( hasGroupItems() && hasDateGrouping(), "PivotCacheField::createDateGroupField - not a numeric group field" );
+@@ -743,32 +772,9 @@ OUString PivotCacheField::createDateGroupField( const rtl::Reference< ScDataPilo
+     PropertySet aPropSet(( cpo::uno::Reference< css::beans::XPropertySet >(rxBaseDPField) ));
+     if( hasGroupItems() && hasDateGrouping() && aPropSet.is() )
+     {
+-        bool bDayRanges = (maFieldGroupModel.mnGroupBy == XML_days) && (maFieldGroupModel.mfInterval >= 2.0);
+-
+-        DataPilotFieldGroupInfo aGroupInfo;
+-        aGroupInfo.HasAutoStart  = maFieldGroupModel.mbAutoStart;
+-        aGroupInfo.HasAutoEnd    = maFieldGroupModel.mbAutoEnd;
+-        aGroupInfo.HasDateValues = true;
+-        aGroupInfo.Start         = getUnitConverter().calcSerialFromDateTime( maFieldGroupModel.maStartDate );
+-        aGroupInfo.End           = getUnitConverter().calcSerialFromDateTime( maFieldGroupModel.maEndDate );
+-        aGroupInfo.Step          = bDayRanges ? maFieldGroupModel.mfInterval : 0.0;
+-
+-        using namespace ::com::sun::star::sheet::DataPilotFieldGroupBy;
+-        switch( maFieldGroupModel.mnGroupBy )
+-        {
+-            case XML_years:     aGroupInfo.GroupBy = YEARS;     break;
+-            case XML_quarters:  aGroupInfo.GroupBy = QUARTERS;  break;
+-            case XML_months:    aGroupInfo.GroupBy = MONTHS;    break;
+-            case XML_days:      aGroupInfo.GroupBy = DAYS;      break;
+-            case XML_hours:     aGroupInfo.GroupBy = HOURS;     break;
+-            case XML_minutes:   aGroupInfo.GroupBy = MINUTES;   break;
+-            case XML_seconds:   aGroupInfo.GroupBy = SECONDS;   break;
+-            default:    OSL_FAIL( "PivotCacheField::convertRangeGrouping - unknown date/time interval" );
+-        }
+-
+         try
+         {
+-            xDPGroupField = rxBaseDPField->createScDateGroup( aGroupInfo );
++            xDPGroupField = rxBaseDPField->createScDateGroup( getDateGroupInfo() );
+         }
+         catch( cpo::uno::Exception& )
+         {
+@@ -778,6 +784,29 @@ OUString PivotCacheField::createDateGroupField( const rtl::Reference< ScDataPilo
+     return xDPGroupField.is() ? xDPGroupField->getName() : OUString();
+ }
+ 
++OUString PivotCacheField::createSeparateDateGroupField( ScDPObject& rDPObj, const OUString& rBaseName ) const
++{
++    const DataPilotFieldGroupInfo aGroupInfo = getDateGroupInfo();
++    ScDPSaveData* pSaveData = rDPObj.GetSaveData();
++    // shortcut: 며칠씩 묶은 것은 Calc가 따로 둔 필드로 만들지 못한다. 그런 파일이 나오면 밑 필드에서 묶는다
++    if( !hasGroupItems() || getName().isEmpty() || !pSaveData || aGroupInfo.GroupBy == 0 || aGroupInfo.Step != 0.0
++        || (!aGroupInfo.HasAutoStart && !aGroupInfo.HasAutoEnd && aGroupInfo.Start > aGroupInfo.End) )
++        return OUString();
++
++    ScDPNumGroupInfo aInfo;
++    aInfo.mbEnable = true;
++    aInfo.mbAutoStart = aGroupInfo.HasAutoStart;
++    aInfo.mbAutoEnd = aGroupInfo.HasAutoEnd;
++    aInfo.mfStart = aGroupInfo.Start;
++    aInfo.mfEnd = aGroupInfo.End;
++    aInfo.mfStep = 0.0;
++    ScDPSaveGroupDimension aGroupDim( rBaseName, getName() );
++    aGroupDim.SetDateInfo( aInfo, aGroupInfo.GroupBy );
++    pSaveData->GetDimensionData()->AddGroupDimension( aGroupDim );
++    rDPObj.ReloadGroupTableData();
++    return getName();
++}
++
+ OUString PivotCacheField::createParentGroupField( const rtl::Reference< ScDataPilotFieldObj >& rxBaseDPField, const PivotCacheField& rBaseCacheField, PivotCacheGroupItemVector& orItemNames ) const
+ {
+     SAL_WARN_IF( !hasGroupItems() || maDiscreteItems.empty(), "sc", "PivotCacheField::createParentGroupField - not a group field" );
+diff --git a/engine/sc/source/filter/oox/pivottablebuffer.cxx b/engine/sc/source/filter/oox/pivottablebuffer.cxx
+index af1b4e9..50477e2 100644
+--- a/engine/sc/source/filter/oox/pivottablebuffer.cxx
++++ b/engine/sc/source/filter/oox/pivottablebuffer.cxx
+@@ -518,6 +518,11 @@ void PivotTableField::finalizeImport(const rtl::Reference<ScDataPilotDescriptorB
+                 // create all nested group fields (if any)
+                 mrPivotTable.finalizeDateGroupingImport( xDPField, mnFieldIndex );
+             }
++            else if( mrPivotTable.hasSeparateDateGroups( mnFieldIndex ) )
++            {
++                // 글머리: 엑셀 365는 날짜 필드를 그대로 두고 "Months (Date)" 꼴의 묶음을 모두 새 필드로 둔다
++                mrPivotTable.finalizeDateGroupingImport( xDPField, mnFieldIndex );
++            }
+             else if( pCacheField->hasParentGrouping() )
+             {
+ 
+@@ -551,7 +556,11 @@ void PivotTableField::finalizeDateGroupingImport( const rtl::Reference< ScDataPi
+         {
+             if( !pCacheField->isDatabaseField() && pCacheField->hasDateGrouping() && (pCacheField->getGroupBaseField() == nBaseFieldIdx) )
+             {
+-                maDPFieldName = pCacheField->createDateGroupField( rxBaseDPField );
++                ScDPObject* pDPObj = mrPivotTable.getDPObject();
++                if( !mrPivotTable.hasSeparateDateGroups( nBaseFieldIdx ) )
++                    maDPFieldName = pCacheField->createDateGroupField( rxBaseDPField );
++                else if( pDPObj && rxBaseDPField.is() )
++                    maDPFieldName = pCacheField->createSeparateDateGroupField( *pDPObj, rxBaseDPField->getName() );
+                 pCacheField->setFinalGroupName(maDPFieldName);
+                 OSL_ENSURE( !maDPFieldName.isEmpty(), "PivotTableField::finalizeDateGroupingImport - cannot create date group field" );
+             }
+@@ -685,8 +694,7 @@ void PivotTableField::convertPageField( const PTPageFieldModel& rPageField )
+         {
+             ScDPObject* pDPObj = mrPivotTable.getDPObject();
+             ScDPSaveData* pSaveData = pDPObj->GetSaveData();
+-            ScDPSaveDimension* pDim = pSaveData->GetDimensionByName(
+-                mrPivotTable.isSlicerField( maDPFieldName ) ? maDPFieldName : pCacheField->getName());
++            ScDPSaveDimension* pDim = pSaveData->GetDimensionByName(maDPFieldName);
+             OUString aSelectedPage = getItemName( *pDim, *pSharedItem, nCacheItem );
+             aPropSet.setProperty( PROP_SelectedPage, aSelectedPage );
+         }
+@@ -903,9 +911,8 @@ rtl::Reference< ScDataPilotFieldObj > PivotTableField::convertRowColPageField( s
+             if (const PivotCacheField* pCacheField = mrPivotTable.getCacheField(mnFieldIndex))
+             {
+                 ScDPSaveData* pSaveData = pDPObj->GetSaveData();
+-                // 글머리: Calc가 새로 이름 지은 묶음 필드도 슬라이서가 거르면 숨긴 항목을 읽는다
+-                ScDPSaveDimension* pDim = pSaveData->GetDimensionByName(
+-                    mrPivotTable.isSlicerField( maDPFieldName ) ? maDPFieldName : pCacheField->getName());
++                // 글머리: Calc가 새로 이름 지은 묶음 필드의 숨긴 항목도 읽는다
++                ScDPSaveDimension* pDim = pSaveData->GetDimensionByName(maDPFieldName);
+                 SAL_WARN_IF(!pDim, "sc.filter", "PivotTableField::convertRowColPageField - no Dimension found for: " << pCacheField->getName());
+ 
+                 if (pDim) try
+@@ -946,6 +953,12 @@ OUString PivotTableField::getItemName( const ScDPSaveDimension& rSaveDim, const
+     return rItem.getFormattedName( rSaveDim, mrPivotTable.getDPObject(), Date( getWorkbookSettings().getNullDate() ) );
+ }
+ 
++bool PivotTableField::hasItemSettings() const
++{
++    return std::any_of( maItems.begin(), maItems.end(),
++        []( const PTFieldItemModel& rItem ) { return rItem.mbHidden || !rItem.mbShowDetails; } );
++}
++
+ PTFilterModel::PTFilterModel() :
+     mfValue( 0.0 ),
+     mnField( -1 ),
+@@ -1680,6 +1693,17 @@ bool PivotTable::isSlicerField( const OUString& rDPFieldName ) const
+         [&]( const ScSlicerCache& rCache ) { return rCache.maField == rDPFieldName; } );
+ }
+ 
++bool PivotTable::hasSeparateDateGroups( sal_Int32 nBaseFieldIdx ) const
++{
++    const PivotCacheField* pBase = getCacheField( nBaseFieldIdx );
++    if( !pBase || pBase->hasDateGrouping() || pBase->hasNumericGrouping() )
++        return false;
++    for( sal_Int32 nField = 0; const PivotCacheField* pField = getCacheField( nField ); ++nField )
++        if( !pField->isDatabaseField() && pField->hasDateGrouping() && pField->getGroupBaseField() == nBaseFieldIdx )
++            return true;
++    return false;
++}
++
+ const std::vector< OUString >* PivotTable::getGroupItemNames( const OUString& rDPFieldName ) const
+ {
+     const auto it = maGroupItemNames.find( rDPFieldName );
+@@ -1703,7 +1727,6 @@ void PivotTable::prepareSlicerCaches()
+     for( const auto& rHidden : maHiddenItems )
+         aCaches.emplace_back( rHidden.first, ScSlicerCache() );
+ 
+-    const ScDPCache* pCache = nullptr;
+     for( auto& [ nField, rCache ] : aCaches )
+     {
+         const PivotCacheField* pCacheField = getCacheField( nField );
+@@ -1715,32 +1738,15 @@ void PivotTable::prepareSlicerCaches()
+         rCache.maField = pTableField->getDPFieldName();
+         if( rCache.maName.isEmpty() && isSlicerField( rCache.maField ) )
+             continue;
+-
+-        if( pCacheField->hasDateGrouping() || pCacheField->hasNumericGrouping() )
+-        {
+-            // 묶음 항목의 글은 파일을 만든 언어를 따르므로 차례로 맞춘다
+-            const ScSheetSourceDesc* pDesc = mpDPObject->GetSheetDesc();
+-            const ScDPSaveData* pSaveData = mpDPObject->GetSaveData();
+-            if( !pCache && pDesc && pSaveData )
+-                pCache = pDesc->CreateCache( pSaveData->GetExistingDimensionData(), pSaveData->GetExistingDimCalcData() );
+-            const tools::Long nDim = pCache ? mpDPObject->GetCacheFieldIndex( rCache.maField ) : -1;
+-            std::vector< OUString > aNames, aFileNames;
+-            if( nDim >= 0 )
+-                aNames = pCache->GetGroupItemNames( nDim );
+-            pCacheField->getCacheItemNames( aFileNames );
+-            if( aNames.size() < 2 || aFileNames.size() < 2 )
+-                continue;
+-            // 연도는 파일과 Calc의 첫 해가 다를 수 있지만 글이 어디서나 같다
+-            if( pCache->GetGroupType( nDim ) == DataPilotFieldGroupBy::YEARS || aNames.size() != aFileNames.size() )
+-            {
+-                aFileNames.front() = aNames.front();
+-                aFileNames.back() = aNames.back();
+-                aNames.swap( aFileNames );
+-            }
+-            maGroupItemNames[ rCache.maField ] = std::move( aNames );
+-        }
++        if( (pCacheField->hasDateGrouping() || pCacheField->hasNumericGrouping()) && !prepareGroupItemNames( nField ) )
++            continue;
+         maSlicerCaches.push_back( std::move( rCache ) );
+     }
++
++    // 글머리: 슬라이서가 없어도 항목을 숨기거나 접은 묶음은 항목을 번호로 찾는다
++    for( sal_Int32 nField = 0; const PivotTableField* pTableField = maFields.get( nField ).get(); ++nField )
++        if( pTableField->hasItemSettings() )
++            prepareGroupItemNames( nField );
+ }
+ 
+ std::vector< ScPivotDateFilter > PivotTable::collectDateFilters() const
+@@ -1776,6 +1782,39 @@ std::vector< ScPivotDateFilter > PivotTable::collectDateFilters() const
+     return aFilters;
+ }
+ 
++bool PivotTable::prepareGroupItemNames( sal_Int32 nField )
++{
++    const PivotCacheField* pCacheField = getCacheField( nField );
++    const PivotTableField* pTableField = maFields.get( nField ).get();
++    const ScSheetSourceDesc* pDesc = mpDPObject->GetSheetDesc();
++    const ScDPSaveData* pSaveData = mpDPObject->GetSaveData();
++    if( !pCacheField || !pTableField || pTableField->getDPFieldName().isEmpty() || !pDesc || !pSaveData
++        || (!pCacheField->hasDateGrouping() && !pCacheField->hasNumericGrouping()) )
++        return false;
++    const OUString& rName = pTableField->getDPFieldName();
++    if( getGroupItemNames( rName ) )
++        return true;
++
++    // 묶음 항목의 글은 파일을 만든 언어를 따르므로 차례로 맞춘다
++    const ScDPCache* pCache = pDesc->CreateCache( pSaveData->GetExistingDimensionData(), pSaveData->GetExistingDimCalcData() );
++    const tools::Long nDim = pCache ? mpDPObject->GetCacheFieldIndex( rName ) : -1;
++    std::vector< OUString > aNames, aFileNames;
++    if( nDim >= 0 )
++        aNames = pCache->GetGroupItemNames( nDim );
++    pCacheField->getCacheItemNames( aFileNames );
++    if( aNames.size() < 2 || aFileNames.size() < 2 )
++        return false;
++    // 연도는 파일과 Calc의 첫 해가 다를 수 있지만 글이 어디서나 같다
++    if( pCache->GetGroupType( nDim ) == DataPilotFieldGroupBy::YEARS || aNames.size() != aFileNames.size() )
++    {
++        aFileNames.front() = aNames.front();
++        aFileNames.back() = aNames.back();
++        aNames.swap( aFileNames );
++    }
++    maGroupItemNames[ rName ] = std::move( aNames );
++    return true;
++}
++
+ PivotTableField* PivotTable::getTableField( sal_Int32 nFieldIdx )
+ {
+     return (nFieldIdx == OOX_PT_DATALAYOUTFIELD) ? &maDataField : maFields.get( nFieldIdx ).get();

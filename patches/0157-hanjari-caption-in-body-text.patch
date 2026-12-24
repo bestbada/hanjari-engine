@@ -7,7 +7,7 @@ diff --git a/engine/sw/source/ui/frmdlg/cption.cxx b/engine/sw/source/ui/frmdlg/
      SwPoolFormatId nPoolId = SwPoolFormatId::ZERO;
 -    if (eType & SelectionType::Graphic)
 +    // 글머리: 본문에서 열면 커서가 있는 문단의 위나 아래에 넣는다(SwView::InsertCaption)
-+    const bool bBody = !(eType & ~(SelectionType::Text | SelectionType::NumberList))
++    const bool bBody = !(eType & ~SelectionType(SelectionType::Text | SelectionType::NumberList))
 +                       && !rSh.GetFlyFrameFormat();
 +    if (bBody)
 +    {
@@ -116,7 +116,7 @@ diff --git a/engine/sw/source/uibase/uiview/viewdlg2.cxx b/engine/sw/source/uiba
      SelectionType eType = rSh.GetSelectionType();
      if (eType & SelectionType::Ole)
          eType = SelectionType::Graphic;
-+    const bool bBody = !(eType & ~(SelectionType::Text | SelectionType::NumberList))
++    const bool bBody = !(eType & ~SelectionType(SelectionType::Text | SelectionType::NumberList))
 +                       && !rSh.GetFlyFrameFormat();
  
      const SwLabelType eT = (eType & SelectionType::Table) ? SwLabelType::Table :
@@ -152,7 +152,7 @@ diff --git a/engine/sw/source/uibase/uiview/viewstat.cxx b/engine/sw/source/uiba
 -                        m_nSelectionType & SelectionType::DrawObject) )
 +                        m_nSelectionType & SelectionType::DrawObject ||
 +                        // 글머리: 기존 한자리처럼 본문에서도 넣을 수 있다
-+                        (!(m_nSelectionType & ~(SelectionType::Text | SelectionType::NumberList)) &&
++                        (!(m_nSelectionType & ~SelectionType(SelectionType::Text | SelectionType::NumberList)) &&
 +                         !(eFrameType & (FrameTypeFlags::HEADER | FrameTypeFlags::FOOTER | FrameTypeFlags::FOOTNOTE)) &&
 +                         !m_pWrtShell->HasReadonlySel())) )
                      {
