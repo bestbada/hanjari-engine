@@ -1,0 +1,110 @@
+diff --git a/engine/sc/source/ui/docshell/docsh4.cxx b/engine/sc/source/ui/docshell/docsh4.cxx
+--- a/engine/sc/source/ui/docshell/docsh4.cxx
++++ b/engine/sc/source/ui/docshell/docsh4.cxx
+@@ -22,6 +22,8 @@
+ #include <com/sun/star/frame/Desktop.hpp>
+ 
+ #include <scitems.hxx>
++#include <attrib.hxx>
++#include <editeng/editobj.hxx>
+ #include <sfx2/viewfrm.hxx>
+ #include <drawview.hxx>
+ #include <editeng/flstitem.hxx>
+@@ -2229,6 +2231,30 @@
+     }
+ }
+ 
++namespace
++{
++/// 글머리: 꺼져 있던 머리말이나 꼬리말에 글을 넣었으면 켠다.
++void lcl_TurnOnFilledHF(SfxItemSet& rOut, const SfxItemSet& rStyleSet,
++                        TypedWhichId<SvxSetItem> nSetWhich,
++                        std::initializer_list<TypedWhichId<ScPageHFItem>> aContents)
++{
++    const auto hasText = [](const EditTextObject* pText)
++    { return pText && !pText->GetText().isEmpty(); };
++    for (const auto nWhich : aContents)
++    {
++        const ScPageHFItem* pItem = rOut.GetItemIfSet(nWhich, false);
++        if (!pItem
++            || !(hasText(pItem->GetLeftArea()) || hasText(pItem->GetCenterArea())
++                 || hasText(pItem->GetRightArea())))
++            continue;
++        SvxSetItem aSetItem(rStyleSet.Get(nSetWhich));
++        aSetItem.GetItemSet().Put(SfxBoolItem(ATTR_PAGE_ON, true));
++        rOut.Put(aSetItem);
++        return;
++    }
++}
++}
++
+ void ScDocShell::ExecutePageStyle( const SfxViewShell& rCaller,
+                                    SfxRequest&   rReq,
+                                    SCTAB         nCurTab )
+@@ -2333,6 +2359,20 @@
+                     {
+                         SfxItemSet&  rStyleSet = pStyleSheet->GetItemSet();
+ 
++                        // 글머리: 꺼진 쪽도 창에 보인다. 원본은 둘 다 꺼진 시트에서는 단추까지 꺼
++                        // 머리말을 새로 넣을 수 없었다. 꺼진 쪽에 남은 글은 비우고 연다
++                        bool bOldHeaderOn = false;
++                        bool bOldFooterOn = false;
++                        GetPageOnFromPageStyleSet( &rStyleSet, nCurTab, bOldHeaderOn, bOldFooterOn );
++                        m_bHeaderOn = m_bFooterOn = true;
++                        SfxItemSet aDlgSet( rStyleSet );
++                        if ( !bOldHeaderOn )
++                            for ( auto nWhich : { ATTR_PAGE_HEADERLEFT, ATTR_PAGE_HEADERRIGHT, ATTR_PAGE_HEADERFIRST } )
++                                aDlgSet.Put( ScPageHFItem( nWhich ) );
++                        if ( !bOldFooterOn )
++                            for ( auto nWhich : { ATTR_PAGE_FOOTERLEFT, ATTR_PAGE_FOOTERRIGHT, ATTR_PAGE_FOOTERFIRST } )
++                                aDlgSet.Put( ScPageHFItem( nWhich ) );
++
+                         SvxPageUsage eUsage = rStyleSet.Get( ATTR_PAGE ).GetPageUsage();
+                         bool bShareHeader = rStyleSet
+                                                     .Get(ATTR_PAGE_HEADERSET)
+@@ -2425,17 +2465,30 @@
+ 
+                         VclPtr<SfxAbstractTabDialog> pDlg(pFact->CreateScHFEditDlg(
+                                                                                 GetActiveDialogParent(),
+-                                                                                rStyleSet,
++                                                                                aDlgSet,
+                                                                                 aStr,
+                                                                                 nResId));
+                         auto xRequest = std::make_shared<SfxRequest>(rReq);
+-                        pDlg->StartExecuteAsync([this, pDlg, pStyleSheet, xRequest=std::move(xRequest)](sal_Int32 nResult){
++                        pDlg->StartExecuteAsync([this, pDlg, pStyleSheet, aStr, bOldHeaderOn, bOldFooterOn,
++                                                 xRequest=std::move(xRequest)](sal_Int32 nResult){
+                             if ( nResult == RET_OK )
+                             {
+                                 const SfxItemSet* pOutSet = pDlg->GetOutputItemSet();
+ 
+                                 if ( pOutSet )
+-                                    m_pDocument->ModifyStyleSheet( *pStyleSheet, *pOutSet );
++                                {
++                                    const SfxItemSet& rSet = pStyleSheet->GetItemSet();
++                                    SfxItemSet aOut( *rSet.GetPool(), rSet.GetRanges() );
++                                    aOut.Put( *pOutSet );
++                                    if ( !bOldHeaderOn )
++                                        lcl_TurnOnFilledHF( aOut, rSet, ATTR_PAGE_HEADERSET,
++                                            { ATTR_PAGE_HEADERLEFT, ATTR_PAGE_HEADERRIGHT, ATTR_PAGE_HEADERFIRST } );
++                                    if ( !bOldFooterOn )
++                                        lcl_TurnOnFilledHF( aOut, rSet, ATTR_PAGE_FOOTERSET,
++                                            { ATTR_PAGE_FOOTERLEFT, ATTR_PAGE_FOOTERRIGHT, ATTR_PAGE_FOOTERFIRST } );
++                                    m_pDocument->ModifyStyleSheet( *pStyleSheet, aOut );
++                                    PageStyleModified( aStr, false );
++                                }
+ 
+                                 SetDocumentModified();
+                                 xRequest->Done();
+@@ -2476,10 +2529,8 @@
+                     if ( pStyleSheet )
+                     {
+                         SfxItemSet& rStyleSet = pStyleSheet->GetItemSet();
++                        // 글머리: 둘 다 꺼져 있어도 단추를 끄지 않는다. 창에서 글을 넣으면 켜진다
+                         GetPageOnFromPageStyleSet( &rStyleSet, nCurTab, m_bHeaderOn, m_bFooterOn );
+-
+-                        if ( !m_bHeaderOn && !m_bFooterOn )
+-                            rSet.DisableItem( nWhich );
+                     }
+                 }
+                 break;

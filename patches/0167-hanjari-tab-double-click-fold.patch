@@ -1,0 +1,42 @@
+diff --git a/browser/src/control/Control.NotebookbarBuilder.js b/browser/src/control/Control.NotebookbarBuilder.js
+index 59a71ab..eee826f 100644
+--- a/browser/src/control/Control.NotebookbarBuilder.js
++++ b/browser/src/control/Control.NotebookbarBuilder.js
+@@ -245,7 +245,8 @@ window.L.Control.NotebookbarBuilder = window.L.Control.JSDialogBuilder.extend({
+ 	{
+ 		const desktopView = window.mode.desktopView();
+ 		const tooltipCollapsed = desktopView ? _('Click to expand') : _('Tap to expand');
+-		const tooltipExpanded = desktopView ? _('Click to collapse') : _('Tap to collapse');
++		// 한자리: 한 번 눌러서는 접히지 않으므로 '눌러서 접기'라고 알리지 않는다
++		const tooltipExpanded = '';
+ 
+ 
+ 		var isFileTab = tabIds[t] === 'File-tab-label' || tabIds[t] === 'File';
+@@ -294,7 +295,17 @@ window.L.Control.NotebookbarBuilder = window.L.Control.JSDialogBuilder.extend({
+ 				}
+ 			}
+ 
+-			if (tabIsSelected && !notebookbarIsCollapsed && !accessibilityInputElementHasFocus) {
++			// 한자리: 기존처럼 열려 있던 탭은 두 번 눌러야 접힌다. 두 번 누르기의 첫 번이
++			// 탭을 고르거나 펼친 것이면 접지 않는다
++			const tabWasOpen = tabIsSelected && !notebookbarIsCollapsed && !accessibilityInputElementHasFocus;
++			// (손가락은 detail이 2로 온다는 보장이 없어 시각으로 잰다. 자판으로 누르면 detail이 0이다)
++			const last = builder.hanjariLastTabPress;
++			const inTime = last && last.tab === t && event.timeStamp - last.time < 400;
++			const foldNow = tabWasOpen && event.detail > 0 && inTime && last.wasOpen;
++			builder.hanjariLastTabPress = event.detail > 0 && !foldNow
++				? { tab: t, time: event.timeStamp, wasOpen: tabWasOpen && (!inTime || last.wasOpen) } : null;
++
++			if (foldNow) {
+ 				builder.wizard.collapse();
+ 				for (i = 0; i < tabs.length; i++)
+ 					tabs[i].setAttribute('data-cooltip', tooltipCollapsed);
+@@ -346,7 +357,7 @@ window.L.Control.NotebookbarBuilder = window.L.Control.JSDialogBuilder.extend({
+ 	_overriddenTabsControlHandler: function(parentContainer, data, builder) {
+ 		data.isNotebookbar = true;
+ 		data.tabs = builder.wizard.getTabs();
+-		return builder._tabsControlHandler(parentContainer, data, builder, _('Tap to collapse'));
++		return builder._tabsControlHandler(parentContainer, data, builder, '');
+ 	},
+ 
+ 	_overriddenTabPageHandler: function(parentContainer, data, builder) {

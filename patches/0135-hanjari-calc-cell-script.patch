@@ -1,0 +1,327 @@
+diff --git a/engine/sc/qa/unit/uicalc/uicalc2.cxx b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+index 16bb4ca..099f5b4 100644
+--- a/engine/sc/qa/unit/uicalc/uicalc2.cxx
++++ b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+@@ -15,9 +15,12 @@
+ #include <editeng/brushitem.hxx>
+ #include <editeng/editview.hxx>
+ #include <editeng/editobj.hxx>
++#include <editeng/eeitem.hxx>
++#include <editeng/escapementitem.hxx>
+ #include <editeng/fhgtitem.hxx>
+ #include <editeng/flditem.hxx>
+ #include <editeng/outliner.hxx>
++#include <editeng/section.hxx>
+ #include <COKit/COKit.hxx>
+ #include <sfx2/bindings.hxx>
+ #include <sfx2/dispatch.hxx>
+@@ -74,6 +77,7 @@
+ #include <rangeutl.hxx>
+ #include <scitems.hxx>
+ #include <scmod.hxx>
++#include <tabprotection.hxx>
+ #include <tabvwsh.hxx>
+ #include <undomanager.hxx>
+ #include <viewdata.hxx>
+@@ -3178,6 +3182,86 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHeaderWithoutMarkingCanBeChanged)
+                          rStyleSet.Get(ATTR_PAGE_HEADERRIGHT).GetCenterArea()->GetText(0));
+ }
+ 
++// 셀의 글 전체에 걸린 첨자. 일부에만 걸려 있으면 실패한다.
++static SvxEscapement getWholeCellEscapement(const ScDocument& rDoc, const ScAddress& rPos)
++{
++    const EditTextObject* pText = rDoc.GetEditText(rPos);
++    if (!pText)
++        return SvxEscapement::Off;
++    std::vector<editeng::Section> aSections;
++    pText->GetAllSections(aSections);
++    CPPUNIT_ASSERT_EQUAL(size_t(1), aSections.size());
++    for (const SfxPoolItem* pItem : aSections[0].maAttributes)
++        if (pItem->Which() == EE_CHAR_ESCAPEMENT)
++            return static_cast<const SvxEscapementItem*>(pItem)->GetEscapement();
++    return SvxEscapement::Off;
++}
++
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariSuperSubScriptOnSelectedCells)
++{
++    createScDoc();
++    ScDocument* pDoc = getScDoc();
++    const ScAddress aText1(0, 0, 0);
++    const ScAddress aText2(0, 1, 0);
++    const ScAddress aNumber(0, 2, 0);
++    const ScAddress aFormula(0, 3, 0);
++    pDoc->SetString(aText1, u"H2O"_ustr);
++    pDoc->SetString(aText2, u"x2"_ustr);
++    pDoc->SetValue(aNumber, 12.0);
++    pDoc->SetString(aFormula, u"=A3*2"_ustr);
++
++    // 셀을 편집하지 않고 고르기만 한 채 누른다
++    goToCell(u"A1:A4"_ustr);
++    dispatchCommand(mxComponent, u".uno:SuperScript"_ustr, {});
++    // 고치기 전에는 아무 일도 없었다
++    CPPUNIT_ASSERT(SvxEscapement::Superscript == getWholeCellEscapement(*pDoc, aText1));
++    CPPUNIT_ASSERT(SvxEscapement::Superscript == getWholeCellEscapement(*pDoc, aText2));
++    CPPUNIT_ASSERT_EQUAL(u"H2O"_ustr, pDoc->GetString(aText1));
++    // 숫자와 수식은 그대로다
++    CPPUNIT_ASSERT_EQUAL(CELLTYPE_VALUE, pDoc->GetCellType(aNumber));
++    CPPUNIT_ASSERT_EQUAL(CELLTYPE_FORMULA, pDoc->GetCellType(aFormula));
++
++    // 단추가 눌린 모양이다
++    ScTabViewShell* pView = getViewShell();
++    std::unique_ptr<SfxPoolItem> pState;
++    pView->GetViewFrame().GetBindings().QueryState(SID_SET_SUPER_SCRIPT, pState);
++    auto pPressed = dynamic_cast<const SfxBoolItem*>(pState.get());
++    CPPUNIT_ASSERT(pPressed);
++    CPPUNIT_ASSERT(pPressed->GetValue());
++
++    // 실행 취소 한 번에 모두 돌아온다
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(CELLTYPE_STRING, pDoc->GetCellType(aText1));
++    CPPUNIT_ASSERT_EQUAL(CELLTYPE_STRING, pDoc->GetCellType(aText2));
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    CPPUNIT_ASSERT(SvxEscapement::Superscript == getWholeCellEscapement(*pDoc, aText2));
++
++    // 아래 첨자를 누르면 바뀌고, 다시 누르면 풀린다
++    goToCell(u"A1:A4"_ustr);
++    dispatchCommand(mxComponent, u".uno:SubScript"_ustr, {});
++    CPPUNIT_ASSERT(SvxEscapement::Subscript == getWholeCellEscapement(*pDoc, aText1));
++    CPPUNIT_ASSERT(SvxEscapement::Subscript == getWholeCellEscapement(*pDoc, aText2));
++    goToCell(u"A2"_ustr);
++    dispatchCommand(mxComponent, u".uno:SubScript"_ustr, {});
++    CPPUNIT_ASSERT(SvxEscapement::Off == getWholeCellEscapement(*pDoc, aText2));
++    CPPUNIT_ASSERT_EQUAL(u"x2"_ustr, pDoc->GetString(aText2));
++
++    // xlsx로 저장했다 열어도 남는다
++    saveAndReload(TestFilter::XLSX);
++    pDoc = getScDoc();
++    CPPUNIT_ASSERT(SvxEscapement::Subscript == getWholeCellEscapement(*pDoc, aText1));
++    CPPUNIT_ASSERT(SvxEscapement::Off == getWholeCellEscapement(*pDoc, aText2));
++    CPPUNIT_ASSERT_EQUAL(CELLTYPE_VALUE, pDoc->GetCellType(aNumber));
++
++    // 보호된 셀은 바뀌지 않는다
++    ScTableProtection aProtection;
++    aProtection.setProtected(true);
++    pDoc->SetTabProtection(0, &aProtection);
++    goToCell(u"A1"_ustr);
++    dispatchCommand(mxComponent, u".uno:SubScript"_ustr, {});
++    CPPUNIT_ASSERT(SvxEscapement::Subscript == getWholeCellEscapement(*pDoc, aText1));
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/sdi/formatsh.sdi b/engine/sc/sdi/formatsh.sdi
+index d928f2f..0bf7452 100644
+--- a/engine/sc/sdi/formatsh.sdi
++++ b/engine/sc/sdi/formatsh.sdi
+@@ -33,6 +33,9 @@ interface TableFont
+     SID_ULINE_VAL_SINGLE    [ ExecMethod = ExecuteTextAttr; StateMethod = GetTextAttrState; ]
+     SID_ULINE_VAL_DOUBLE    [ ExecMethod = ExecuteTextAttr; StateMethod = GetTextAttrState; ]
+     SID_ULINE_VAL_DOTTED    [ ExecMethod = ExecuteTextAttr; StateMethod = GetTextAttrState; ]
++    // 글머리: 셀을 편집하지 않고 골랐을 때의 위 첨자·아래 첨자
++    SID_SET_SUPER_SCRIPT    [ ExecMethod = ExecuteTextAttr; StateMethod = GetTextAttrState; ]
++    SID_SET_SUB_SCRIPT      [ ExecMethod = ExecuteTextAttr; StateMethod = GetTextAttrState; ]
+ }
+ 
+ 
+diff --git a/engine/sc/source/ui/view/formatsh.cxx b/engine/sc/source/ui/view/formatsh.cxx
+index 37d4ca4..70c578a 100644
+--- a/engine/sc/source/ui/view/formatsh.cxx
++++ b/engine/sc/source/ui/view/formatsh.cxx
+@@ -45,6 +45,10 @@
+ #include <editeng/lineitem.hxx>
+ #include <editeng/colritem.hxx>
+ #include <editeng/brushitem.hxx>
++#include <editeng/editobj.hxx>
++#include <editeng/eeitem.hxx>
++#include <editeng/escapementitem.hxx>
++#include <editeng/section.hxx>
+ #include <editeng/frmdiritem.hxx>
+ #include <editeng/scriptsetitem.hxx>
+ #include <editeng/shaditem.hxx>
+@@ -56,6 +60,14 @@
+ #include <COKit/COKit.hxx>
+ 
+ #include <formatsh.hxx>
++#include <cellvalue.hxx>
++#include <docfunc.hxx>
++#include <editable.hxx>
++#include <editutil.hxx>
++#include <globstr.hrc>
++#include <markdata.hxx>
++#include <scresid.hxx>
++#include <viewutil.hxx>
+ #include <sc.hrc>
+ #include <docsh.hxx>
+ #include <patattr.hxx>
+@@ -75,6 +87,8 @@
+ #include <sfx2/classificationhelper.hxx>
+ 
+ #include <memory>
++#include <optional>
++#include <vector>
+ 
+ namespace {
+ 
+@@ -107,6 +121,120 @@ SvxCellVerJustify lclConvertSlotToVAlign( sal_uInt16 nSlot )
+     return eVJustify;
+ }
+ 
++// 글머리: 셀의 글 전체가 같은 첨자일 때만 그 첨자를 준다. 섞여 있으면 Off.
++SvxEscapement lclGetCellEscapement( ScDocument& rDoc, const ScAddress& rPos )
++{
++    ScRefCellValue aCell( rDoc, rPos );
++    if ( aCell.getType() != CELLTYPE_EDIT )
++        return SvxEscapement::Off;
++
++    std::vector<editeng::Section> aSections;
++    aCell.getEditText()->GetAllSections( aSections );
++    std::optional<SvxEscapement> oCommon;
++    for ( const editeng::Section& rSection : aSections )
++    {
++        if ( rSection.mnStart == rSection.mnEnd )
++            continue;       // 빈 문단
++
++        SvxEscapement eSection = SvxEscapement::Off;
++        for ( const SfxPoolItem* pItem : rSection.maAttributes )
++        {
++            if ( pItem->Which() == EE_CHAR_ESCAPEMENT )
++                eSection = static_cast<const SvxEscapementItem*>( pItem )->GetEscapement();
++        }
++        if ( oCommon && *oCommon != eSection )
++            return SvxEscapement::Off;
++        oCommon = eSection;
++    }
++    return oCommon.value_or( SvxEscapement::Off );
++}
++
++// 글머리: 고른 글 셀 전체에 첨자를 붙이거나, 이미 그 첨자면 푼다.
++// 첨자는 셀 서식에 담을 곳이 없고 글자 서식에만 있어서, 숫자·수식 셀은 건드리지 않는다.
++void lclToggleCellEscapement( ScViewData& rViewData, SvxEscapement eEscapement )
++{
++    ScDocument& rDoc = rViewData.GetDocument();
++    ScDocShell* pDocSh = rViewData.GetDocShell();
++    ScTabViewShell* pViewShell = rViewData.GetViewShell();
++    const ScAddress aCursor( rViewData.GetCurPos() );
++
++    ScMarkData aMark( rViewData.GetMarkData() );
++    ScViewUtil::UnmarkFiltered( aMark, rDoc );
++    if ( !aMark.IsMarked() && !aMark.IsMultiMarked() )
++        aMark.SetMarkArea( ScRange( aCursor ) );
++    aMark.SetMarking( false );      // MarkToMulti가 듣게
++    aMark.MarkToMulti();
++
++    ScEditableTester aTester = ScEditableTester::CreateAndTestSelection( rDoc, aMark );
++    if ( !aTester.IsFormatEditable() )
++    {
++        pViewShell->ErrorMessage( aTester.GetMessageId() );
++        return;
++    }
++
++    std::vector<ScAddress> aTextCells;
++    const SCTAB nTabCount = rDoc.GetTableCount();
++    for ( const SCTAB nTab : aMark )
++    {
++        if ( nTab >= nTabCount )
++            break;
++
++        SCCOL nCol = 0;
++        SCROW nRow = 0;
++        bool bFound = aMark.IsCellMarked( nCol, nRow )
++                      || rDoc.GetNextMarkedCell( nCol, nRow, nTab, aMark );
++        while ( bFound )
++        {
++            const ScAddress aPos( nCol, nRow, nTab );
++            const CellType eType = rDoc.GetCellType( aPos );
++            if ( eType == CELLTYPE_STRING || eType == CELLTYPE_EDIT )
++                aTextCells.push_back( aPos );
++            bFound = rDoc.GetNextMarkedCell( nCol, nRow, nTab, aMark );
++        }
++    }
++    if ( aTextCells.empty() )
++        return;
++
++    // 켤지 끌지는 커서 셀이 정한다(단추의 눌린 모양과 같게). 커서 셀이 글이 아니면 첫 글 셀.
++    const CellType eCursorType = rDoc.GetCellType( aCursor );
++    const bool bCursorIsText = eCursorType == CELLTYPE_STRING || eCursorType == CELLTYPE_EDIT;
++    const bool bRemove
++        = lclGetCellEscapement( rDoc, bCursorIsText ? aCursor : aTextCells.front() ) == eEscapement;
++
++    ScFieldEditEngine aEngine( &rDoc, rDoc.GetEditEnginePool() );
++    SfxItemSet aSet( aEngine.GetEmptyItemSet() );
++    aSet.Put( SvxEscapementItem( eEscapement, EE_CHAR_ESCAPEMENT ) );
++
++    // shortcut: 셀마다 실행 취소를 하나씩 만들어 묶는다. 글 셀 수만 개에서 느리면 TransliterateTextOperation처럼 한 덩어리로 바꾼다.
++    const OUString aUndo = ScResId( STR_UNDO_CURSORATTR );
++    pDocSh->GetUndoManager()->EnterListAction( aUndo, aUndo, 0, pViewShell->GetViewShellId() );
++    for ( const ScAddress& rPos : aTextCells )
++    {
++        ScRefCellValue aCell( rDoc, rPos );
++        if ( bRemove )
++        {
++            if ( aCell.getType() != CELLTYPE_EDIT )
++                continue;
++            // 문자열 셀로 되돌리면 "123" 같은 글에 텍스트 표시 형식이 붙으므로 그대로 둔다
++            EditTextObject aText( *aCell.getEditText() );
++            aText.RemoveCharAttribs( EE_CHAR_ESCAPEMENT );
++            pDocSh->GetDocFunc().SetEditCell( rPos, aText, true );
++        }
++        else
++        {
++            if ( aCell.getType() == CELLTYPE_EDIT )
++                aEngine.SetText( *aCell.getEditText() );
++            else
++                aEngine.SetText( aCell.getString( rDoc ) );
++            aEngine.QuickSetAttribs( aSet, ESelection::All() );
++            pDocSh->GetDocFunc().SetEditCell( rPos, aEngine.CreateTextObject(), true );
++        }
++    }
++    pDocSh->GetUndoManager()->LeaveListAction();
++
++    pViewShell->UpdateInputHandler();
++}
++
+ } // namespace
+ 
+ 
+@@ -686,7 +814,9 @@ void ScFormatShell::ExecuteTextAttr( SfxRequest& rReq )
+         ||(nSlot == SID_ULINE_VAL_NONE)
+         ||(nSlot == SID_ULINE_VAL_SINGLE)
+         ||(nSlot == SID_ULINE_VAL_DOUBLE)
+-        ||(nSlot == SID_ULINE_VAL_DOTTED) )
++        ||(nSlot == SID_ULINE_VAL_DOTTED)
++        ||(nSlot == SID_SET_SUPER_SCRIPT)
++        ||(nSlot == SID_SET_SUB_SCRIPT) )
+     {
+         pNewSet.emplace( GetPool() );
+ 
+@@ -804,6 +934,16 @@ void ScFormatShell::ExecuteTextAttr( SfxRequest& rReq )
+                 }
+                 break;
+ 
++            case SID_SET_SUPER_SCRIPT:
++            case SID_SET_SUB_SCRIPT:
++                lclToggleCellEscapement( GetViewData(), nSlot == SID_SET_SUPER_SCRIPT
++                                                            ? SvxEscapement::Superscript
++                                                            : SvxEscapement::Subscript );
++                // 위·아래를 바꿔 누르면 다른 단추도 바뀐다
++                rBindings.Invalidate( SID_SET_SUPER_SCRIPT );
++                rBindings.Invalidate( SID_SET_SUB_SCRIPT );
++                break;
++
+             default:
+                 break;
+         }
+@@ -1581,6 +1721,12 @@ void ScFormatShell::GetTextAttrState( SfxItemSet& rSet )
+         rSet.Put(SfxBoolItem(SID_ULINE_VAL_NONE, eUnderline == LINESTYLE_NONE));
+     }
+ 
++    // 글머리: 첨자 단추의 눌린 모양은 커서 셀을 따른다
++    const SvxEscapement eEscapement
++        = lclGetCellEscapement( GetViewData().GetDocument(), GetViewData().GetCurPos() );
++    rSet.Put(SfxBoolItem(SID_SET_SUPER_SCRIPT, eEscapement == SvxEscapement::Superscript));
++    rSet.Put(SfxBoolItem(SID_SET_SUB_SCRIPT, eEscapement == SvxEscapement::Subscript));
++
+     // horizontal alignment
+ 
+     const SvxHorJustifyItem* pHorJustify = nullptr;

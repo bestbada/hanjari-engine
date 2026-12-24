@@ -1,0 +1,134 @@
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+index 8bf717d..2bd719a 100644
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -219,7 +219,11 @@
+ #include <com/sun/star/i18n/ScriptType.hpp>
+ #include <com/sun/star/i18n/BreakIterator.hpp>
+ #include <com/sun/star/lang/DisposedException.hpp>
++#include <com/sun/star/document/XEmbeddedObjectSupplier2.hpp>
++#include <com/sun/star/drawing/GraphicExportFilter.hpp>
++#include <com/sun/star/drawing/ShapeCollection.hpp>
+ #include <com/sun/star/drawing/XShape.hpp>
++#include <com/sun/star/drawing/XShapes.hpp>
+ #include <com/sun/star/util/XModifiable.hpp>
+ #include <com/sun/star/view/XSelectionSupplier.hpp>
+ 
+@@ -241,6 +245,8 @@
+ #include <sfx2/ipclient.hxx>
+ #include <svl/stritem.hxx>
+ #include <vcl/filter/PDFiumLibrary.hxx>
++#include <vcl/outdev.hxx>
++#include <vcl/graph.hxx>
+ #include <vcl/pdf/HybridPDF.hxx>
+ #include <sfx2/viewsh.hxx>
+ #include <sfx2/viewfrm.hxx>
+@@ -254,6 +260,7 @@
+ #include <sfx2/kit/unocommandlist.hxx>
+ #include <svl/numformat.hxx>
+ #include <svx/dialmgr.hxx>
++#include <svx/xoutbmp.hxx>
+ #include <svx/strings.hrc>
+ #include <svx/svdmodel.hxx>
+ #include <svx/svdoutl.hxx>
+@@ -5061,6 +5068,87 @@ void reportDispatchException(const rtl::Reference<DispatchResultListener>& xList
+ }
+ } // anonymous namespace
+ 
++namespace
++{
++/// 글머리: 고른 도형이나 차트를 PNG 파일로 만들어 앱에 넘긴다(기존 한자리의 "그림으로 저장").
++/// 그림은 원본 그대로 저장하는 .uno:SaveGraphic이 따로 있다
++void exportSelectionAsPicture(SfxViewShell& rViewShell)
++{
++    SfxObjectShell* pDocSh = rViewShell.GetObjectShell();
++    if (!pDocSh || pDocSh->isExportLocked())
++        return;
++
++    try
++    {
++        cpo::uno::Reference<css::view::XSelectionSupplier> xSupplier(rViewShell.GetController(),
++                                                                    cpo::uno::UNO_QUERY);
++        if (!xSupplier.is())
++            return;
++        cpo::uno::Reference<cpo::uno::XInterface> xSelection;
++        xSupplier->getSelection() >>= xSelection;
++
++        OUString aURL;
++        osl::FileBase::getTempDirURL(aURL);
++        aURL += "/image.png";
++
++        cpo::uno::Reference<css::document::XEmbeddedObjectSupplier2> xEmbedded(
++            xSelection, cpo::uno::UNO_QUERY);
++        if (xEmbedded.is())
++        {
++            // Word의 차트는 도형이 아니어서 화면에 보이는 그림을 쓴다. 두 배 크기로 또렷하게 한다
++            const Graphic aGraphic(xEmbedded->getReplacementGraphic());
++            if (aGraphic.GetType() == GraphicType::NONE)
++                return;
++            const Size aLogic(OutputDevice::LogicToLogic(aGraphic.GetPrefSize(),
++                                                         aGraphic.GetPrefMapMode(),
++                                                         MapMode(MapUnit::Map100thMM)));
++            const Size aSize(aLogic.Width() * 2, aLogic.Height() * 2);
++            if (XOutBitmap::WriteGraphic(aGraphic, aURL, u"png"_ustr,
++                                         XOutFlags::DontExpandFilename | XOutFlags::DontAddExtension,
++                                         &aSize)
++                != ERRCODE_NONE)
++                return;
++        }
++        else
++        {
++            cpo::uno::Reference<css::drawing::XShapes> xShapes(xSelection, cpo::uno::UNO_QUERY);
++            if (SdrView* pView = xShapes.is() ? nullptr : rViewShell.GetDrawView())
++            {
++                // 표의 칸이나 도형 안의 글에 커서가 있으면 고른 것이 글로 나온다. 담고 있는
++                // 표나 도형을 쓴다. 치던 글이 빠지지 않게 글 편집을 먼저 끝낸다
++                if (pView->IsTextEdit())
++                    pView->SdrEndTextEdit();
++                xShapes = css::drawing::ShapeCollection::create(
++                    comphelper::getProcessComponentContext());
++                const SdrMarkList& rMarks = pView->GetMarkedObjectList();
++                for (size_t i = 0; i < rMarks.GetMarkCount(); ++i)
++                    xShapes->add(cpo::uno::Reference<css::drawing::XShape>(
++                        rMarks.GetMark(i)->GetMarkedSdrObj()->getUnoShape(),
++                        cpo::uno::UNO_QUERY_THROW));
++            }
++            if (!xShapes.is() || xShapes->getCount() == 0)
++                return;
++            cpo::uno::Sequence<css::beans::PropertyValue> aDescriptor{
++                comphelper::makePropertyValue(u"MediaType"_ustr, u"image/png"_ustr),
++                comphelper::makePropertyValue(u"URL"_ustr, aURL)
++            };
++            cpo::uno::Reference<css::drawing::XGraphicExportFilter> xExporter
++                = css::drawing::GraphicExportFilter::create(
++                    comphelper::getProcessComponentContext());
++            xExporter->setSourceDocument(cpo::uno::Reference<css::lang::XComponent>(
++                xShapes, cpo::uno::UNO_QUERY_THROW));
++            if (!xExporter->filter(aDescriptor))
++                return;
++        }
++        rViewShell.viewCallback(COKitCallbackType::EXPORT_FILE, aURL.toUtf8());
++    }
++    catch (const cpo::uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("kit", "exportSelectionAsPicture");
++    }
++}
++} // anonymous namespace
++
+ void COKitDocumentImpl::postUnoCommand(const char* pCommand, const char* pArguments,
+                                        bool bNotifyWhenFinished)
+ {
+@@ -5146,6 +5234,12 @@ void COKitDocumentImpl::postUnoCommand(const char* pCommand, const char* pArgume
+ 
+     KitHelper::ensureCommandAuthor(pViewShell, aCommand, aPropertyValuesVector);
+ 
++    if (aCommand == ".uno:HanjariExportAsPicture")
++    {
++        exportSelectionAsPicture(*pViewShell);
++        return;
++    }
++
+     if (gImpl && aCommand == ".uno:ToggleOrientation")
+     {
+         ExecuteOrientationChange();

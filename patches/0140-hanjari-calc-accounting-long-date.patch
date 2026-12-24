@@ -1,0 +1,23 @@
+diff --git a/engine/sc/source/ui/view/formatsh.cxx b/engine/sc/source/ui/view/formatsh.cxx
+--- a/engine/sc/source/ui/view/formatsh.cxx
++++ b/engine/sc/source/ui/view/formatsh.cxx
+@@ -538,6 +538,19 @@
+                     case 9:
+                         pTabViewShell->SetNumberFormat( SvNumFormatType::TEXT );
+                         break;
++                    case 10: // 글머리: 확장된 날짜
++                    {
++                        SvNumberFormatter* pFormatter
++                            = GetViewData().GetDocument().GetFormatTable();
++                        if (const SvNumberformat* pLong = pFormatter->GetEntry(
++                                pFormatter->GetFormatIndex(NF_DATE_SYSTEM_LONG, ScGlobal::eLnge)))
++                            pTabViewShell->SetNumFmtByStr(pLong->GetFormatstring());
++                        break;
++                    }
++                    case 11: // 글머리: 회계. 엑셀의 기본 회계 형식(44번)과 같은 꼴
++                        pTabViewShell->SetNumFmtByStr(
++                            u"_-\"\u20A9\"* #,##0.00_-;-\"\u20A9\"* #,##0.00_-;_-\"\u20A9\"* \"-\"??_-;_-@_-"_ustr);
++                        break;
+                     default:
+                         ;
+                     }

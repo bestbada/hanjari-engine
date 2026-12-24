@@ -1,0 +1,169 @@
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index 721f604..e5fc655 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -311,10 +311,11 @@
+ 		'셀 서식=FormatCellDialog',
+ 		NUMBER,
+ 		CONDITION,
++		'드롭다운 목록에서 선택=DataSelect',
+ 		'|',
+ 		[
+ 			name[2] + ' 설정',
+-			[name[2] + ' 자동 맞춤=' + best, '사용자 정의 ' + name[2] + '=' + size],
++			[name[3] + '=' + best, '사용자 정의 ' + name[2] + '=' + size],
+ 		],
+ 		'숨기기=' + hide,
+ 		'숨기기 취소=' + show,
+@@ -330,7 +331,7 @@
+ 			'!SetOptimalColumnWidth',
+ 			'!HideColumn',
+ 			'!ShowColumn',
+-			['왼쪽에 삽입', '오른쪽에 삽입', '열 너비'],
++			['왼쪽에 삽입', '오른쪽에 삽입', '열 너비', '자동 맞춤 열 너비'],
+ 		),
+ 		'row-header-menu': HEADER(
+ 			'!InsertRowsBefore',
+@@ -340,7 +341,7 @@
+ 			'!SetOptimalRowHeight',
+ 			'!HideRow',
+ 			'!ShowRow',
+-			['위에 삽입', '아래에 삽입', '행 높이'],
++			['위의 행 삽입', '아래 행 삽입', '행 높이', '행 높이 자동 맞춤'],
+ 		),
+ 		'spreadsheet-tab-menu': [
+ 			'삽입=!insertsheetbefore',
+@@ -380,6 +381,17 @@
+ 		],
+ 	};
+ 
++	// 무료판에 없는 항목. 폰에서는 메뉴가 길어지지 않게 "더 보기"로 옮긴다
++	const MORE = [
++		'오른쪽에 삽입',
++		'아래 행 삽입',
++		'뒤에 삽입',
++		'시트 복제',
++		'탭 색상 지우기',
++		'왼쪽으로 이동',
++		'오른쪽으로 이동',
++	];
++
+ 	const on = () => document.documentElement.lang.startsWith('ko');
+ 	const uno = (name) => (/^[A-Z]/.test(name) ? '.uno:' + name : name);
+ 	const tidy = (list) =>
+@@ -537,6 +549,47 @@
+ 				);
+ 			return made.list;
+ 		},
++
++		on: on,
++
++		/** 폰은 열·행 머리와 시트 탭의 메뉴를 아래 창으로 연다. 그 창의 항목을 같은 표로 묶는다. */
++		wizard: function (id, data) {
++			if (!on()) return data;
++			// 폰의 창은 나눔 선을 그리지 않는다
++			const plain = (list) => list.filter((m) => m.type !== 'separator');
++			const group = (name, below) => ({
++				type: 'submenu',
++				enabled: true,
++				text: name,
++				executionType: 'menu',
++				children: plain(below),
++			});
++			const made = arrange(
++				DROPDOWNS[id],
++				(command) => data.children.find((m) => m.command === command),
++				(name, command, item) =>
++					Object.assign(
++						{
++							type: 'menuitem',
++							enabled: true,
++							executionType: 'command',
++							command: command,
++							hyperlink: true,
++							children: [],
++						},
++						item,
++						{ text: name },
++					),
++				group,
++			);
++			const list = plain(made.list);
++			const more = list
++				.filter((m) => MORE.includes(m.text))
++				.concat(data.children.filter((m) => !made.used.has(m.command)));
++			const children = list.filter((m) => !MORE.includes(m.text));
++			if (more.length) children.push(group('더 보기', more));
++			return Object.assign({}, data, { children: children });
++		},
+ 	};
+ 
+ 	// 열·행 머리, 시트 탭, 슬라이드 목록의 메뉴는 화면이 스스로 만들어 이 함수로 연다
+diff --git a/browser/src/control/Control.Header.ts b/browser/src/control/Control.Header.ts
+index 8e45271..caaf482 100644
+--- a/browser/src/control/Control.Header.ts
++++ b/browser/src/control/Control.Header.ts
+@@ -177,12 +177,18 @@ export class Header extends CanvasSectionObject {
+ 	}
+ 
+ 	private _showHeaderContextMenu(posEl: HTMLElement): void {
++		// 한자리: 잘라내기, 지우기 같은 항목은 고른 곳에 듣는다. 무료판처럼 누른 열이나 행을 먼저 고른다
++		const wholeSelected = this._isColumn ? this._map.wholeColumnSelected : this._map.wholeRowSelected;
++		if (JSDialog.HanjariContextMenu.on() && this._lastMouseOverIndex !== undefined
++			&& !(wholeSelected && this._isRowColumnInSelectedRange(this._lastMouseOverIndex)))
++			this.selectIndex(this._lastMouseOverIndex, 0);
++
+ 		if (window.mode.phoneView()) {
+ 			window.contextMenuWizard = true;
+ 			const menuData = Object.assign({}, this._menuData);
+ 			menuData.children = this._menuData.children.filter(
+ 				(child: any) => this._isHeaderCommandUsable(child.command));
+-			this._map.fire('mobilewizard', {data: menuData});
++			this._map.fire('mobilewizard', {data: JSDialog.HanjariContextMenu.wizard(this._headerMenuID, menuData)});
+ 		}
+ 		else {
+ 			const entries = this._getDropdownEntries();
+diff --git a/browser/src/control/Control.Tabs.js b/browser/src/control/Control.Tabs.js
+index 5ab0118..7d70652 100644
+--- a/browser/src/control/Control.Tabs.js
++++ b/browser/src/control/Control.Tabs.js
+@@ -81,6 +81,7 @@ window.L.Control.Tabs = window.L.Control.extend({
+ 					return !this._isProtectedSheet(this._tabForContextMenu);
+ 				}.bind(this),
+ 				_uno: '.uno:RenameTable',
++				command: '.uno:RenameTable',
+ 				_image: 'RenameTable',
+ 			},
+ 			'.uno:DuplicateSheet': {
+@@ -305,8 +306,10 @@ window.L.Control.Tabs = window.L.Control.extend({
+ 											window.contextMenuWizard = true;
+ 											// Build the structure now, so entries that depend on the
+ 											// pressed tab like "Protect Sheet..." get a valid state.
+-											const menuData = window.L.Control.JSDialogBuilder.getMenuStructureForMobileWizard(menuItemMobile, true, '');
+-											this._map.fire('mobilewizard', {data: menuData});
++											// 한자리: 무료판의 이름과 순서로 묶는다. 탭 색상도 있어야 하므로 전체 항목에서 고른다
++											const menuData = window.L.Control.JSDialogBuilder.getMenuStructureForMobileWizard(
++												JSDialog.HanjariContextMenu.on() ? this._menuItem : menuItemMobile, true, '');
++											this._map.fire('mobilewizard', {data: JSDialog.HanjariContextMenu.wizard('spreadsheet-tab-menu', menuData)});
+ 										} else {
+ 											this._openTabContextMenu(e);
+ 										}
+@@ -816,6 +819,18 @@ window.L.Control.Tabs = window.L.Control.extend({
+ 	_setTabColor: function() {
+ 		if (this._setPartIndex(this._tabForContextMenu)) return;
+ 		const tabIdx = this._tabForContextMenu;
++		// 한자리: 폰에서는 글꼴 색처럼 아래 창에서 색을 고른다
++		if (window.mode.phoneView()) {
++			this._map.fire('mobilewizard', {data: {
++				id: 'colorpicker',
++				type: 'window',
++				text: _UNO('.uno:SetTabBgColor', 'spreadsheet', true),
++				enabled: 'true',
++				children: [{ type: 'colorlistbox', text: '', command: '.uno:TabBgColor', nosubmenu: true }],
++				vertical: 'true',
++			}});
++			return;
++		}
+ 		const anchor = window.L.DomUtil.get('spreadsheet-tab' + tabIdx) || this._menuPosEl;
+ 		if (!anchor) return;
+ 		const self = this;

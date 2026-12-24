@@ -1,0 +1,77 @@
+diff --git a/engine/drawinglayer/source/primitive2d/controlprimitive2d.cxx b/engine/drawinglayer/source/primitive2d/controlprimitive2d.cxx
+index 47bdb99..fc715f9 100644
+--- a/engine/drawinglayer/source/primitive2d/controlprimitive2d.cxx
++++ b/engine/drawinglayer/source/primitive2d/controlprimitive2d.cxx
+@@ -257,7 +257,15 @@ namespace drawinglayer::primitive2d
+         {
+             if(!mxXControl.is())
+             {
+-                const_cast< ControlPrimitive2D* >(this)->createXControl();
++                // 컨트롤을 못 만들면 예외가 그리기 밖으로 나가 앱이 죽는다. 비워 두면 회색 테두리로 그린다
++                try
++                {
++                    const_cast< ControlPrimitive2D* >(this)->createXControl();
++                }
++                catch (const cpo::uno::Exception&)
++                {
++                    DBG_UNHANDLED_EXCEPTION("drawinglayer");
++                }
+             }
+ 
+             return mxXControl;
+diff --git a/engine/solenv/bin/native-code.py b/engine/solenv/bin/native-code.py
+index 6b59642..1cfad5f 100755
+--- a/engine/solenv/bin/native-code.py
++++ b/engine/solenv/bin/native-code.py
+@@ -170,6 +170,9 @@ core_constructor_list = [
+     "filter_XmlFilterAdaptor_get_implementation",
+ # filter/source/storagefilterdetect/storagefd.component
+     "filter_StorageFilterDetect_get_implementation",
++# filter/source/msfilter/msfilter.component
++# 빠지면 매크로 문서를 열 때 단추에 연결된 매크로가 조용히 끊긴다
++    "filter_VBAMacroResolver_get_implementation",
+ # forms/util/frm.component
+     ("com_sun_star_comp_form_ONavigationBarControl_get_implementation", "#if HAVE_FEATURE_DBCONNECTIVITY"),
+     ("com_sun_star_comp_form_ONavigationBarModel_get_implementation", "#if HAVE_FEATURE_DBCONNECTIVITY"),
+@@ -248,6 +251,8 @@ core_constructor_list = [
+     "com_sun_star_comp_framework_URLTransformer_get_implementation",
+     "com_sun_star_comp_framework_WindowStateConfiguration_get_implementation",
+     "com_sun_star_comp_framework_ModuleAcceleratorConfiguration_get_implementation",
++# 빠지면 차트 편집 중 Esc 키를 누를 때 예외를 받아 주는 곳이 없다
++    "framework_DispatchHelper_get_implementation",
+     "org_apache_openoffice_comp_framework_ContextChangeEventMultiplexer_get_implementation",
+ # i18npool/util/i18npool.component
+     "com_sun_star_i18n_BreakIterator_get_implementation",
+@@ -258,6 +263,8 @@ core_constructor_list = [
+     "com_sun_star_i18n_LocaleDataImpl_get_implementation",
+     "com_sun_star_i18n_NativeNumberSupplier_get_implementation",
+     "com_sun_star_i18n_NumberFormatCodeMapper_get_implementation",
++# 빠지면 한글/한자 변환을 시작할 때 예외를 받아 주는 곳이 없다
++    "com_sun_star_i18n_TextConversion_get_implementation",
+     "com_sun_star_i18n_Transliteration_get_implementation",
+     "com_sun_star_i18n_Transliteration_IGNORE_CASE_get_implementation",
+     "com_sun_star_i18n_Transliteration_IGNORE_KANA_get_implementation",
+@@ -458,6 +465,23 @@ core_constructor_list = [
+     "stardiv_Toolkit_VCLXPointer_get_implementation",
+     "stardiv_Toolkit_VCLXPopupMenu_get_implementation",
+     "stardiv_Toolkit_VCLXToolkit_get_implementation",
++# 아래가 빠지면 양식의 레이블, 스크롤 막대, 스핀 단추가 안 보이고 PDF로 못 만들며, 그림과 시간 등의 컨트롤은 문서를 열 때 사라진다
++    "stardiv_Toolkit_UnoControlCurrencyFieldModel_get_implementation",
++    "stardiv_Toolkit_UnoControlEditModel_get_implementation",
++    "stardiv_Toolkit_UnoControlFileControlModel_get_implementation",
++    "stardiv_Toolkit_UnoControlImageControlModel_get_implementation",
++    "stardiv_Toolkit_UnoControlPatternFieldModel_get_implementation",
++    "stardiv_Toolkit_UnoControlTimeFieldModel_get_implementation",
++    "stardiv_Toolkit_UnoCurrencyFieldControl_get_implementation",
++    "stardiv_Toolkit_UnoEditControl_get_implementation",
++    "stardiv_Toolkit_UnoFileControl_get_implementation",
++    "stardiv_Toolkit_UnoFixedTextControl_get_implementation",
++    "stardiv_Toolkit_UnoFormattedFieldControl_get_implementation",
++    "stardiv_Toolkit_UnoImageControlControl_get_implementation",
++    "stardiv_Toolkit_UnoPatternFieldControl_get_implementation",
++    "stardiv_Toolkit_UnoScrollBarControl_get_implementation",
++    "stardiv_Toolkit_UnoSpinButtonControl_get_implementation",
++    "stardiv_Toolkit_UnoTimeFieldControl_get_implementation",
+ # ucb/source/core/ucb1.component
+     "ucb_UcbCommandEnvironment_get_implementation",
+     "ucb_UcbContentProviderProxyFactory_get_implementation",

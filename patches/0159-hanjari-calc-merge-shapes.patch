@@ -1,0 +1,128 @@
+diff --git a/engine/sc/inc/sc.hrc b/engine/sc/inc/sc.hrc
+index b3231b6..0cd124d 100644
+--- a/engine/sc/inc/sc.hrc
++++ b/engine/sc/inc/sc.hrc
+@@ -348,6 +348,8 @@ class SvxZoomSliderItem;
+ #define FID_PROTECT_DOC         (EXTRA_MENU_START + 7)
+ #define SID_SHARE_DOC           (EXTRA_MENU_START + 11)
+ #define SID_SCENARIOS           TypedWhichId<SfxStringItem>(EXTRA_MENU_START + 12)
++// 글머리: PPT의 결합(SID_COMBINE)과 같은 이름의 엑셀 명령
++#define SID_DRAW_COMBINE        (EXTRA_MENU_START + 13)
+ #define SID_PIVOT_RECALC        (EXTRA_MENU_START + 14)
+ #define SID_PIVOT_KILL          (EXTRA_MENU_START + 15)
+ #define SID_PIVOT_CALCFIELD     (EXTRA_MENU_START + 16)
+diff --git a/engine/sc/sdi/drawsh.sdi b/engine/sc/sdi/drawsh.sdi
+index 52d0860..46c47e9 100644
+--- a/engine/sc/sdi/drawsh.sdi
++++ b/engine/sc/sdi/drawsh.sdi
+@@ -137,6 +137,11 @@ interface TableDraw
+     SID_UNGROUP         [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+     SID_ENTER_GROUP     [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+     SID_LEAVE_GROUP     [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
++    // 글머리: 도형 병합
++    SID_POLY_MERGE [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
++    SID_POLY_SUBSTRACT [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
++    SID_POLY_INTERSECT [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
++    SID_DRAW_COMBINE [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+     SID_REGENERATE_DIAGRAM [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+     SID_DIAGRAM_TO_GROUP [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+     SID_EDIT_DIAGRAM    [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+diff --git a/engine/sc/sdi/scalc.sdi b/engine/sc/sdi/scalc.sdi
+index 5bca2e9..612b565 100644
+--- a/engine/sc/sdi/scalc.sdi
++++ b/engine/sc/sdi/scalc.sdi
+@@ -648,6 +648,22 @@ SfxVoidItem ChangePrintArea SID_CHANGE_PRINTAREA
+ ]
+ 
+ 
++SfxVoidItem Combine SID_DRAW_COMBINE
++()
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = TRUE,
++    MenuConfig = TRUE,
++    ToolBoxConfig = TRUE,
++    GroupId = SfxGroupId::Modify;
++]
++
++
+ SfxVoidItem ChooseDesign SID_CHOOSE_DESIGN
+ ()
+ [
+diff --git a/engine/sc/source/ui/drawfunc/drawsh2.cxx b/engine/sc/source/ui/drawfunc/drawsh2.cxx
+index 8a3b79a..7352497 100644
+--- a/engine/sc/source/ui/drawfunc/drawsh2.cxx
++++ b/engine/sc/source/ui/drawfunc/drawsh2.cxx
+@@ -176,6 +176,13 @@ void ScDrawShell::GetDrawFuncState( SfxItemSet& rSet )      // disable functions
+ 
+     if ( nMarkCount <= 1 || !pView->IsGroupPossible() )
+         rSet.DisableItem( SID_GROUP );
++    if ( !pView->IsCombinePossible() || pView->HasMarkedControl() || pView->HasMarkedInternal() )
++    {
++        rSet.DisableItem( SID_POLY_MERGE );
++        rSet.DisableItem( SID_POLY_SUBSTRACT );
++        rSet.DisableItem( SID_POLY_INTERSECT );
++        rSet.DisableItem( SID_DRAW_COMBINE );
++    }
+     if ( nMarkCount == 0 || !pView->IsUnGroupPossible() )
+         rSet.DisableItem( SID_UNGROUP );
+     if ( nMarkCount != 1 || !pView->IsGroupEnterPossible() )
+diff --git a/engine/sc/source/ui/drawfunc/drawsh5.cxx b/engine/sc/source/ui/drawfunc/drawsh5.cxx
+index 7ced06e..d0df9ca 100644
+--- a/engine/sc/source/ui/drawfunc/drawsh5.cxx
++++ b/engine/sc/source/ui/drawfunc/drawsh5.cxx
+@@ -31,6 +31,9 @@
+ #include <svx/extrusionbar.hxx>
+ #include <svx/fontworkbar.hxx>
+ #include <svx/svdogrp.hxx>
++#include <svx/dialmgr.hxx>
++#include <svx/strings.hrc>
++#include <svx/svxids.hrc>
+ #include <sfx2/docfile.hxx>
+ #include <osl/diagnose.h>
+ #include <svx/diagram/DiagramHelper_svx.hxx>
+@@ -276,6 +279,39 @@ void ScDrawShell::ExecDrawFunc( SfxRequest& rReq )
+             pView->LeaveOneGroup();
+             break;
+ 
++        // 글머리: 도형 병합. PPT(drviews2.cxx)와 같은 함수를 쓰고, 새 도형은 원래 도형처럼 칸에 붙인다
++        case SID_POLY_MERGE:
++        case SID_POLY_SUBSTRACT:
++        case SID_POLY_INTERSECT:
++        case SID_DRAW_COMBINE:
++            {
++                if (pView->IsTextEdit())
++                    pView->SdrEndTextEdit();
++
++                const ScAnchorType eAnchor = pView->GetAnchorType();
++                const SfxBoolItem* pFragment = rReq.GetArg<SfxBoolItem>(FN_PARAM_1);
++                const TranslateId pUndo = nSlotId == SID_POLY_SUBSTRACT ? STR_EditMergeSubstractPoly
++                                          : nSlotId == SID_POLY_INTERSECT ? STR_EditMergeIntersectPoly
++                                          : nSlotId == SID_DRAW_COMBINE ? STR_EditCombine_PolyPoly
++                                                                        : STR_EditMergeMergePoly;
++                pView->BegUndo(SvxResId(pUndo), pView->GetMarkedObjectList().GetMarkDescription());
++                if (nSlotId == SID_DRAW_COMBINE)
++                    pView->CombineMarkedObjects(false);
++                else if (nSlotId == SID_POLY_SUBSTRACT)
++                    pView->MergeMarkedObjects(SdrMergeMode::Subtract);
++                else if (nSlotId == SID_POLY_INTERSECT)
++                    pView->MergeMarkedObjects(SdrMergeMode::Intersect);
++                else if (pFragment && pFragment->GetValue())
++                    pView->FragmentMarkedObjects();
++                else
++                    pView->MergeMarkedObjects(SdrMergeMode::Merge);
++                if (eAnchor != SCA_PAGE)
++                    pView->SetCellAnchored(eAnchor != SCA_CELL);
++                pView->EndUndo();
++                rReq.Done();
++            }
++            break;
++
+         case SID_REGENERATE_DIAGRAM:
+         case SID_DIAGRAM_TO_GROUP:
+         case SID_EDIT_DIAGRAM:

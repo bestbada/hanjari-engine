@@ -1,0 +1,119 @@
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index 90d487b..5aa6a32 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -49,7 +49,13 @@
+ 	];
+ 	const MERGE = [
+ 		'도형 병합',
+-		['병합=!Merge', '결합=!Combine', '빼기=!Substract', '교차=!Intersect'],
++		[
++			'병합=!Merge',
++			'결합=!Combine',
++			'조각=!Merge?Fragment:bool=true',
++			'교차=!Intersect',
++			'빼기=!Substract',
++		],
+ 	];
+ 	const WRAP = [
+ 		'배치 스타일',
+@@ -71,7 +77,6 @@
+ 		[
+ 			'오른쪽으로 90도 회전=!RotateRight,!RotateRight?Handle',
+ 			'왼쪽으로 90도 회전=!RotateLeft,!RotateLeft?Handle',
+-			'자유 회전=!ToggleObjectRotateMode',
+ 			'|',
+ 			'좌우대칭=!FlipHorizontal,!ObjectMirrorHorizontal,!MirrorHorz',
+ 			'상하대칭=!FlipVertical,!ObjectMirrorVertical,!MirrorVert',
+@@ -180,6 +185,15 @@
+ 		'선택',
+ 		['행=+EntireRow', '열=+EntireColumn', '셀=+EntireCell', '표=+SelectTable'],
+ 	];
++	// 선택과 같은 까닭으로 상태를 묻지 않는다
++	const CELL_DIRECTION = [
++		'텍스트 방향',
++		[
++			'수평=+TextdirectionLeftToRight',
++			'텍스트 아래로 회전=+TextdirectionTopToBottom',
++			'텍스트 위로 회전=+TextdirectionBottomToTop',
++		],
++	];
+ 
+ 	const TABLES = {
+ 		textText: [
+@@ -220,6 +234,7 @@
+ 			'열 너비 균등 분배=~DistributeColumns',
+ 			'|',
+ 			CELL_ALIGN,
++			CELL_DIRECTION,
+ 			'|',
+ 			'캡션 삽입=!InsertCaptionDialog',
+ 			'표 고급 설정=!TableDialog',
+@@ -294,6 +309,7 @@
+ 				[
+ 					'수평=TextdirectionLeftToRight',
+ 					'텍스트 아래로 회전=TextdirectionTopToBottom',
++					'텍스트 위로 회전=~TextdirectionBottomToTop',
+ 				],
+ 			],
+ 			'|',
+@@ -613,6 +629,13 @@
+ 				enabled('RemoveHyperlink')
+ 			)
+ 				all['.uno:RemoveHyperlink'].enabled = 'false';
++			// 엔진 메뉴에 없는 조각은 병합과 같을 때 쓸 수 있다
++			const fragment = '.uno:Merge?Fragment:bool=true';
++			if (all['.uno:Merge'])
++				all[fragment] = {
++					command: fragment,
++					enabled: all['.uno:Merge'].enabled,
++				};
+ 			if (
+ 				!all['.uno:RotateRight'] &&
+ 				['FlipHorizontal', 'ObjectMirrorHorizontal', 'MirrorHorz'].some(enabled)
+@@ -629,6 +652,10 @@
+ 					// 아래 창으로 여는 메뉴는 흐린 항목을 그리지 못한다
+ 					if (off && window.mode.phoneView()) return null;
+ 					if (off) greyed.add(real(command));
++					// 엔진의 메뉴에 없는 줄이라 지금 글 방향을 상태에서 읽어 표시한다
++					const now =
++						command.startsWith('.uno:Textdirection') &&
++						app.map.stateChangeHandler.getItemValue(command) === 'true';
+ 					return {
+ 						type: 'command',
+ 						text: name,
+@@ -636,8 +663,8 @@
+ 						command: real(command),
+ 						enabled: 'true',
+ 						icon: item && item.icon,
+-						checktype: item && item.checktype,
+-						checked: item && item.checked,
++						checktype: now ? 'radio' : item && item.checktype,
++						checked: now ? 'true' : item && item.checked,
+ 					};
+ 				},
+ 				(name, below) => ({
+@@ -653,6 +680,8 @@
+ 				tidy(
+ 					list
+ 						.filter((m) => m.type === 'separator' || !made.used.has(m.command))
++						// 기존에 없는 줄. 회전 손잡이는 이 명령 없이도 나온다
++						.filter((m) => m.command !== '.uno:ToggleObjectRotateMode')
+ 						.flatMap((m) => {
+ 							if (RENAME[m.command])
+ 								return Object.assign({}, m, {
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index 3be1070..970a14b 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -159,8 +159,9 @@
+ 		HanjariMerge: [
+ 			['병합', '.uno:Merge'],
+ 			['결합', '.uno:Combine'],
+-			['빼기', '.uno:Substract'],
++			['조각', '.uno:Merge?Fragment:bool=true'],
+ 			['교차', '.uno:Intersect'],
++			['빼기', '.uno:Substract'],
+ 		],
+ 		HanjariCase: [
+ 			['문장의 첫 글자를 대문자로', '.uno:ChangeCaseToSentenceCase'],

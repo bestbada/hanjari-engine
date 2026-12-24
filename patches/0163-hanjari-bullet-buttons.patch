@@ -1,0 +1,150 @@
+diff --git a/engine/sd/source/ui/func/fuolbull.cxx b/engine/sd/source/ui/func/fuolbull.cxx
+--- a/engine/sd/source/ui/func/fuolbull.cxx
++++ b/engine/sd/source/ui/func/fuolbull.cxx
+@@ -41,6 +41,7 @@
+ #include <svx/nbdtmgfact.hxx>
+ #include <svx/svdoutl.hxx>
+ #include <memory>
++#include <vcl/font.hxx>
+ #include <vcl/outdev.hxx>
+ 
+ using namespace svx::sidebar;
+@@ -287,6 +288,17 @@
+                         // If changing to a bullet, then make its format and indent has a good
+                         // default, similar to what the master page offers:
+                         SdStyleSheetPool::setDefaultOutlineNumberFormatBulletAndIndent(i, aFmt);
++                        // 글머리: 기존 한자리의 기본 글머리 기호
++                        vcl::Font aFont(u"Arial"_ustr, Size());
++                        aFmt.SetBulletFont(&aFont);
++                        aFmt.SetBulletChar(0x2022);
++                        aFmt.SetBulletRelSize(100);
++                    }
++                    else if (bToggle)
++                    {
++                        // 글머리: 한국어 번호 목록의 첫 줄은 "a."이므로 기존 한자리처럼 "1."로 시작한다
++                        aFmt.SetNumberingType(SVX_NUM_ARABIC);
++                        aFmt.SetListFormat(u""_ustr, u"."_ustr, i);
+                     }
+                     pNumRule->SetLevel(i, aFmt);
+                 }
+diff --git a/engine/sw/uiconfig/swriter/ui/notebookbar_online.ui b/engine/sw/uiconfig/swriter/ui/notebookbar_online.ui
+--- a/engine/sw/uiconfig/swriter/ui/notebookbar_online.ui
++++ b/engine/sw/uiconfig/swriter/ui/notebookbar_online.ui
+@@ -89,7 +89,34 @@
+             <property name="toolbar_style">icons</property>
+             <property name="show_arrow">False</property>
+             <child>
+-              <placeholder/>
++              <object class="GtkMenuToolButton" id=".uno:DefaultBullet">
++                <property name="visible">True</property>
++                <property name="use-underline">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="homogeneous">False</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkMenuToolButton" id=".uno:DefaultNumbering">
++                <property name="visible">True</property>
++                <property name="use-underline">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="homogeneous">False</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkMenuToolButton" id=".uno:SetOutline">
++                <property name="visible">True</property>
++                <property name="use-underline">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="homogeneous">False</property>
++              </packing>
+             </child>
+           </object>
+           <packing>
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index 970a14b..09888b2 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -1575,7 +1575,7 @@
+ 			'overflowmanager',
+ 			'tabpage',
+ 		].includes(n.type);
+-	const empty = () => ({ items: {}, groups: {}, pages: {} });
++	const empty = () => ({ items: {}, groups: {}, pages: {}, boxes: {} });
+ 	const walk = (nodes, found) => {
+ 		for (const n of nodes || []) {
+ 			if (!n || n.type === 'separator' || n.type === 'spacer') continue;
+@@ -1584,10 +1584,40 @@
+ 				if (n.id && !found.items[n.id]) found.items[n.id] = n;
+ 				if (!found.first) found.first = n;
+ 			} else walk(n.children, found);
++			// 엔진은 펼침 단추의 누름과 화살표를 이 상자의 이름으로 받는다
++			if (n.type === 'toolbox' && /WeldedToolbar$/.test(n.id))
++				for (const c of n.children || []) found.boxes[c.id] = n.id;
+ 		}
+ 		return found;
+ 	};
+ 
++	/** 엔진과 짝이 맞아야 하는 단추를 그 상자에 다시 담는다. Word의 상자는 0163이 엔진에 만든다. */
++	const BULLETS = /^\.uno:(DefaultBullet|DefaultNumbering|SetOutline)$/;
++	const boxed = {};
++	const intoBox = (buttons, found) => {
++		const out = [];
++		for (const b of buttons) {
++			const id =
++				found.boxes[b.id] || (BULLETS.test(b.command) && 'WeldedToolbar');
++			const last = out[out.length - 1];
++			if (!id) out.push(b);
++			else if (last && last.id === id) last.children.push(b);
++			else out.push((boxed[id] = { type: 'toolbox', id: id, children: [b] }));
++		}
++		return out;
++	};
++	/** 엔진이 상자를 새로 보내면 단추의 id·이름·그림이 엔진 것으로 바뀌므로 우리 것을 다시 적는다. */
++	const rename = (control) => {
++		const own = control.type === 'toolbox' && boxed[control.id];
++		if (!own || !control.children) return;
++		for (const c of control.children) {
++			const mine = own.children.find((b) => b.command === c.command);
++			if (!mine) continue;
++			for (const key of ['id', 'text', 'icon', 'accessibility'])
++				if (mine[key]) c[key] = mine[key];
++		}
++	};
++
+ 	/** 한 탭을 순서표대로 다시 묶는다. used에는 자리를 찾은 엔진 단추를 적는다. */
+ 	function build(tab, groups, found, used, missing) {
+ 		const seen = new Set();
+@@ -1682,7 +1712,10 @@
+ 				.map((row) => ({
+ 					type: 'container',
+ 					vertical: 'false',
+-					children: row.map((x) => make(x, how)).filter(Boolean),
++					children: intoBox(
++						row.map((x) => make(x, how)).filter(Boolean),
++						found,
++					),
+ 				}))
+ 				.filter((r) => r.children.length),
+ 		});
+@@ -1783,8 +1816,14 @@
+ 			showRecent();
+ 		},
+ 		attach: function (notebookbar) {
+-			const { getTabs, getTabsJSON } = notebookbar;
++			const { getTabs, getTabsJSON, onCoreWidgetUpdate } = notebookbar;
+ 			if (!getTabs || !getTabsJSON) return;
++			notebookbar.onCoreWidgetUpdate = function (control) {
++				if (on()) rename(control);
++				return onCoreWidgetUpdate ?
++						onCoreWidgetUpdate.call(this, control)
++					:	false;
++			};
+ 			notebookbar.getTabs = function () {
+ 				const tabs = getTabs.call(this);
+ 				return on() ? JSDialog.HanjariRibbon.tabs(typeOf(tabs), tabs) : tabs;

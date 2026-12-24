@@ -1,0 +1,233 @@
+diff --git a/browser/css/backstage.css b/browser/css/backstage.css
+index db4029b..f814a96 100644
+--- a/browser/css/backstage.css
++++ b/browser/css/backstage.css
+@@ -1801,3 +1801,19 @@ body:not([data-doctype]) .backstage-view {
+ 	justify-content: flex-end;
+ 	margin-top: 4px;
+ }
++
++/* 한자리: 폰에서는 위에 저장 줄과 탭 줄이 남으므로(top은 Control.BackstageView.ts) 제목 띠를 두지 않는다 */
++.hanjari-phone .backstage-header {
++	display: none;
++}
++
++/* 좁은 폰에서 파일 이름이 확장자 가운데서 꺾이지 않게 이름표 아래에 값을 쓴다 */
++@media (max-width: 480px) {
++	.hanjari-phone .backstage-info-properties {
++		padding: 1rem;
++	}
++
++	.hanjari-phone .backstage-property-item {
++		flex-direction: column;
++	}
++}
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+index 1761dc6..6c56ec0 100644
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -11,8 +11,8 @@ html:not(.hanjari-phone):lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .
+ html:not(.hanjari-phone):lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-big.has-dropdown .unolabel::after { content: ''; position: absolute; margin: 2px 0 0 4px; }
+ html:not(.hanjari-phone):lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-big.hanjari-one.has-dropdown .unolabel::after { position: static; display: block; margin: 2px auto 0; }
+ html:not(.hanjari-phone):lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-big.has-dropdown:not(.hanjari-one) .unobutton { padding: 2px 9px 0; }
+-/* 폰의 칸 높이는 0050이 정한 것을 그대로 쓴다 */
+-html.hanjari-phone:lang(ko) { --hanjari-side-height: var(--notebookbar-element-height); }
++/* 폰의 칸(72px)에 두 줄이 들어가게 다른 작은 단추(notebookbar.css)와 같은 높이로 한다 */
++html.hanjari-phone:lang(ko) { --hanjari-side-height: 34px; }
+ html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-side.unotoolbutton { height: var(--hanjari-side-height); }
+ html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-side .unobutton { display: flex; flex-direction: row; width: auto; height: var(--hanjari-side-height) !important; min-height: 0; margin: 0; padding: 0 6px; gap: 6px; }
+ html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-side .unobutton img { width: 20px !important; height: 20px !important; margin: 0 !important; }
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index 9493565..43dab91 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6357,6 +6357,34 @@ img#collab-choice-avatar {
+ 	background-color: var(--color-background-lighter) !important;
+ }
+ 
++/* 메뉴를 누른 자리에 손가락의 :hover가 남아 고르지 않은 탭이 켜진 것처럼 보인다. id는 위 마우스용 규칙을 이기려고 쓴다 */
++.hanjari-phone .ui-tab.jsdialog:not(.selected, #hanjari-top):hover {
++	background-color: transparent !important;
++	color: var(--color-text-dark) !important;
++}
++
++/* 길게 누른 메뉴: 아이콘 칸의 폭을 모든 줄에서 같게 해 글자 시작 자리를 맞춘다 */
++.hanjari-phone [id^='jsd-context-menu'][id$='-entries'] .ui-combobox-entry > img {
++	flex: none;
++	width: var(--btn-size);
++}
++
++.hanjari-phone [id^='jsd-context-menu'][id$='-entries'] .ui-combobox-entry.ui-has-menu.ui-has-img {
++	grid-template-columns: calc(var(--btn-size) + 2px) 1fr 25px; /* 2px는 아이콘 테두리 */
++}
++
++/* 앱 화면은 file://이라 mask 그림을 읽지 못한다. 아래 메뉴 화살표를 테두리로 그린다 */
++.hanjari-phone .ui-combobox-entry.ui-has-menu::after {
++	width: 6px;
++	height: 6px;
++	border: solid currentColor;
++	border-width: 1.5px 1.5px 0 0;
++	background: none;
++	-webkit-mask: none;
++	mask: none;
++	transform: rotate(45deg);
++}
++
+ /* 특수 문자: 검색·글꼴·범위가 한 줄에 놓여 화면 밖으로 나갔다 */
+ .hanjari-phone #SpecialCharactersDialog #grid1 {
+ 	display: flex;
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+index d428ee6..feb9a28 100644
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1941,6 +1941,22 @@ html.hanjari-phone {
+ 	--color-text-darker: #fff;
+ }
+ 
++/* 파일 화면이 열려 있는 동안에는 파일 탭이 켜진 탭으로 보인다 */
++.hanjari-phone body:has(> .backstage-view:not(.hidden)) .main-nav.hasnotebookbar .ui-tab.selected.notebookbar {
++	--color-text-darker: #fff;
++	background-color: transparent;
++}
++
++.hanjari-phone body:has(> .backstage-view:not(.hidden)) .main-nav.hasnotebookbar .ui-tab.notebookbar[id^='File-tab-label'] {
++	--color-text-darker: #1c1f26;
++	background-color: var(--hanjari-toolbar);
++	color: var(--color-text-darker);
++}
++
++.hanjari-phone[data-theme='dark'] body:has(> .backstage-view:not(.hidden)) .main-nav.hasnotebookbar .ui-tab.notebookbar[id^='File-tab-label'] {
++	--color-text-darker: #fff;
++}
++
+ .hanjari-phone #toolbar-wrapper.hasnotebookbar,
+ .hanjari-phone #toolbar-wrapper.hasnotebookbar .toolbar-row {
+ 	background: var(--hanjari-toolbar);
+diff --git a/browser/src/control/Control.BackstageView.ts b/browser/src/control/Control.BackstageView.ts
+index 49d66f1..28e716b 100644
+--- a/browser/src/control/Control.BackstageView.ts
++++ b/browser/src/control/Control.BackstageView.ts
+@@ -73,6 +73,7 @@ class BackstageView extends window.L.Class {
+ 		this.isStarterMode = window.starterScreen;
+ 		this.container = this.createContainer();
+ 		document.body.appendChild(this.container);
++		this.keepBelowPhoneTabs();
+ 		this.map?.on('commandstatechanged', this.onCommandStateChanged, this);
+ 		this.boundOnKeyDown = (e: KeyboardEvent) => this.onKeyDown(e);
+ 		document.addEventListener('keydown', this.boundOnKeyDown);
+@@ -130,6 +131,16 @@ class BackstageView extends window.L.Class {
+ 		);
+ 	}
+ 
++	// 한자리: 폰에서는 기존 한자리처럼 저장 줄과 탭 줄을 남기고 그 아래에 연다
++	private keepBelowPhoneTabs(): void {
++		const nav = document.querySelector('.main-nav');
++		if (!nav || !document.documentElement.classList.contains('hanjari-phone'))
++			return;
++		new ResizeObserver(() => {
++			this.container.style.top = nav.getBoundingClientRect().bottom + 'px';
++		}).observe(nav);
++	}
++
+ 	private createContainer(): HTMLElement {
+ 		const container = BackstageTemplates.shell({
+ 			isStarterMode: this.isStarterMode,
+@@ -1523,6 +1534,15 @@ class BackstageView extends window.L.Class {
+ 			});
+ 		}
+ 
++		// 한자리: 기존 한자리의 통계 가운데 화면이 아는 단어·글자 수를 폰 첫 화면에 보인다
++		if (document.documentElement.classList.contains('hanjari-phone'))
++			properties.push({
++				label: _('Word Counter'),
++				value: this.map?.stateChangeHandler?.getItemValue(
++					'.uno:StateWordCount',
++				),
++			});
++
+ 		return properties;
+ 	}
+ 
+diff --git a/browser/src/control/Control.JSDialog.js b/browser/src/control/Control.JSDialog.js
+index f5342bb..39bb352 100644
+--- a/browser/src/control/Control.JSDialog.js
++++ b/browser/src/control/Control.JSDialog.js
+@@ -67,10 +67,19 @@ window.L.Control.JSDialog = window.L.Control.extend({
+ 					JSDialog.FitListsToDialog(instance.content);
+ 				else if (instance.isSnackbar)
+ 					instance.updatePos();
++				jsdialog.keepOnPhoneScreen(instance);
+ 			}
+ 		});
+ 	},
+ 
++	// 한자리: 폰에서 긴 탭으로 바꾸거나 자판이 올라와 창이 화면 아래로 넘치면 다시 가운데로 옮긴다
++	keepOnPhoneScreen: function (instance) {
++		if (instance.nonModal && !instance.popoutWindow && instance.form && instance.form.isConnected
++			&& document.documentElement.classList.contains('hanjari-phone')
++			&& instance.form.getBoundingClientRect().bottom > window.innerHeight)
++			this.centerDialogPosition(instance);
++	},
++
+ 	hasDialogOpened: function() {
+ 		var dialogs = this.dialogs;
+ 		return Object.keys(dialogs)
+@@ -1537,12 +1546,18 @@ window.L.Control.JSDialog = window.L.Control.extend({
+ 					instance.updatePos();
+ 				}
+ 
+-				// 한자리: 폰에서 긴 탭으로 바꿔 창이 화면 아래로 넘치면 다시 가운데로 옮긴다
+ 				if (instance.nonModal && !instance.popoutWindow
+ 					&& document.documentElement.classList.contains('hanjari-phone')) {
+ 					new ResizeObserver(() => {
+-						if (instance.form.getBoundingClientRect().bottom > window.innerHeight)
+-							this.centerDialogPosition(instance);
++						this.keepOnPhoneScreen(instance);
++						// 엔진은 마지막에 쓴 탭으로 창을 연다. 그 탭이 탭 줄 밖에 있으면 보이는 곳까지 민다
++						const tab = instance.form.querySelector('.ui-tabs > .ui-tab.selected');
++						if (!tab)
++							return;
++						const row = tab.parentElement.getBoundingClientRect();
++						const { left, right } = tab.getBoundingClientRect();
++						if (left < row.left || right > row.right)
++							tab.parentElement.scrollLeft += left - row.left;
+ 					}).observe(instance.form);
+ 				}
+ 
+diff --git a/browser/src/control/Control.NotebookbarBuilder.js b/browser/src/control/Control.NotebookbarBuilder.js
+index 5b80ee5..6feeb4d 100644
+--- a/browser/src/control/Control.NotebookbarBuilder.js
++++ b/browser/src/control/Control.NotebookbarBuilder.js
+@@ -277,6 +277,12 @@ window.L.Control.NotebookbarBuilder = window.L.Control.JSDialogBuilder.extend({
+ 			}
+ 
+ 			var tabIsSelected = $(tabs[t]).hasClass('selected');
++			// 한자리: 폰에서는 파일 화면 위에 탭 줄이 남는다. 다른 탭을 누르면 파일 화면을 닫는다
++			if (document.documentElement.classList.contains('hanjari-phone')
++				&& builder.map.backstageView && builder.map.backstageView.isOpen()) {
++				builder.map.backstageView.hide();
++				if (tabIsSelected) return;
++			}
+ 			var notebookbarIsCollapsed = builder.wizard.isCollapsed();
+ 
+ 			var accessibilityInputElementHasFocus = app.UI.notebookbarAccessibility && app.UI.notebookbarAccessibility.accessibilityInputElement === document.activeElement ? true: false;
+diff --git a/browser/src/control/Control.SaveState.tsx b/browser/src/control/Control.SaveState.tsx
+index efe8a1d..e1e8a84 100644
+--- a/browser/src/control/Control.SaveState.tsx
++++ b/browser/src/control/Control.SaveState.tsx
+@@ -150,9 +150,13 @@ class SaveState {
+     this.saveEle.removeAttribute('disabled');
+   }
+ 
+-  // 한자리: 폰에서는 원래 저장 단추를 숨기므로 보이는 저장 단추 옆에 띄운다.
++  // 한자리: 폰에서는 원래 저장 단추를 숨기고, 보이는 저장 단추 아래에는 탭이 있으므로
++  // 화면 아래의 상태 줄 위에 띄운다.
+   private savedTooltipAnchor(): HTMLElement {
+-    return document.getElementById('hanjari-save') || this.saveEle;
++    const phoneSave = document.getElementById('hanjari-save');
++    const statusBar = document.getElementById('toolbar-down');
++    if (phoneSave && statusBar && statusBar.offsetHeight) return statusBar;
++    return phoneSave || this.saveEle;
+   }
+ 
+   // Shows the standard tooltip with a "Saved" message under the save button. It goes away on

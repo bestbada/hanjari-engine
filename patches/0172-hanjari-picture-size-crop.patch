@@ -1,0 +1,378 @@
+diff --git a/engine/include/svx/hanjaricrop.hxx b/engine/include/svx/hanjaricrop.hxx
+new file mode 100644
+--- /dev/null
++++ b/engine/include/svx/hanjaricrop.hxx
+@@ -0,0 +1,58 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#pragma once
++
++#include <algorithm>
++
++#include <svl/itemset.hxx>
++#include <svx/sdgcpitm.hxx>
++#include <svx/svddef.hxx>
++#include <svx/svdograf.hxx>
++#include <svx/svdview.hxx>
++#include <tools/gen.hxx>
++
++/// 글머리: 자르기의 "채우기"와 "맞춤". 틀은 그대로 두고 그림의 비율을 지켜 가운데에 놓는다.
++namespace hanjari
++{
++/** 한쪽에서 잘라 낼 폭과 높이(그림의 원래 크기 단위). 채우기는 틀을 꽉 채우게 넘치는 쪽을 자르고,
++    맞춤은 그림이 다 보이게 모자라는 쪽에 음수로 여백을 둔다. */
++inline Size cropToFrame(const Size& rPicture, const Size& rFrame, bool bFill)
++{
++    if (rPicture.IsEmpty() || rFrame.IsEmpty())
++        return Size();
++    const double fX = double(rFrame.Width()) / rPicture.Width();
++    const double fY = double(rFrame.Height()) / rPicture.Height();
++    const double fScale = bFill ? std::max(fX, fY) : std::min(fX, fY);
++    return Size(tools::Long((rPicture.Width() - rFrame.Width() / fScale) / 2),
++                tools::Long((rPicture.Height() - rFrame.Height() / fScale) / 2));
++}
++
++/// 고른 그림 하나에 적용한다(엑셀, PPT)
++inline void cropMarkedGraphic(SdrView& rView, bool bFill)
++{
++    const SdrMarkList& rMarkList = rView.GetMarkedObjectList();
++    if (rMarkList.GetMarkCount() != 1)
++        return;
++    const SdrGrafObj* pObj = dynamic_cast<const SdrGrafObj*>(rMarkList.GetMark(0)->GetMarkedSdrObj());
++    if (!pObj)
++        return;
++
++    // getOriginalSize()는 지금 잘린 만큼 뺀 크기다
++    const SdrGrafCropItem& rOld = pObj->GetMergedItem(SDRATTR_GRAFCROP);
++    Size aPicture(pObj->getOriginalSize());
++    aPicture.AdjustWidth(rOld.GetLeft() + rOld.GetRight());
++    aPicture.AdjustHeight(rOld.GetTop() + rOld.GetBottom());
++
++    const Size aCrop(cropToFrame(aPicture, pObj->GetLogicRect().GetSize(), bFill));
++    SfxItemSetFixed<SDRATTR_GRAFCROP, SDRATTR_GRAFCROP> aSet(rView.GetModel().GetItemPool());
++    aSet.Put(SdrGrafCropItem(aCrop.Width(), aCrop.Height(), aCrop.Width(), aCrop.Height()));
++    rView.SetAttributes(aSet);
++}
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/ui/drawfunc/graphsh.cxx b/engine/sc/source/ui/drawfunc/graphsh.cxx
+--- a/engine/sc/source/ui/drawfunc/graphsh.cxx
++++ b/engine/sc/source/ui/drawfunc/graphsh.cxx
+@@ -29,6 +29,8 @@
+ #include <svx/grafctrl.hxx>
+ #include <svx/compressgraphicdialog.hxx>
+ #include <svx/graphichelper.hxx>
++#include <svx/hanjaricrop.hxx>
++#include <svl/eitem.hxx>
+ #include <comphelper/kit.hxx>
+ #include <COKit/COKit.hxx>
+ #include <sfx2/viewsh.hxx>
+@@ -253,9 +255,17 @@
+         rSet.DisableItem( SID_OBJECT_CROP );
+ }
+ 
+-void ScGraphicShell::ExecuteCropGraphic( SAL_UNUSED_PARAMETER SfxRequest& )
++void ScGraphicShell::ExecuteCropGraphic( SfxRequest& rReq )
+ {
+     ScDrawView* pView = GetViewData().GetScDrawView();
++    if (const SfxBoolItem* pFill = rReq.GetArg<SfxBoolItem>(FN_PARAM_1))
++    {
++        hanjari::cropMarkedGraphic(*pView, pFill->GetValue());
++        if (pView->GetDragMode() == SdrDragMode::Crop)
++            pView->SetDragMode(SdrDragMode::Move);
++        Invalidate();
++        return;
++    }
+     const SdrMarkList& rMarkList = pView->GetMarkedObjectList();
+ 
+     if( rMarkList.GetMarkCount() == 1 )
+diff --git a/engine/sd/source/ui/view/drviewse.cxx b/engine/sd/source/ui/view/drviewse.cxx
+--- a/engine/sd/source/ui/view/drviewse.cxx
++++ b/engine/sd/source/ui/view/drviewse.cxx
+@@ -49,6 +49,7 @@
+ #include <basegfx/matrix/b2dhommatrixtools.hxx>
+ #include <basegfx/polygon/b2dpolypolygon.hxx>
+ #include <basegfx/polygon/b2dpolygon.hxx>
++#include <svx/hanjaricrop.hxx>
+ #include <svx/svdundo.hxx>
+ #include <svx/svdorect.hxx>
+ #include <svx/svdotext.hxx>
+@@ -506,6 +507,17 @@
+     // whether a text made at once grows in width too
+     bool bTextGrows = false;
+ 
++    // 글머리: 자르기의 "채우기"와 "맞춤"은 바로 적용하고 고르기로 돌아간다
++    if (nSId == SID_OBJECT_CROP)
++    {
++        if (const SfxBoolItem* pFill = rReq.GetArg<SfxBoolItem>(FN_PARAM_1))
++        {
++            hanjari::cropMarkedGraphic(*mpDrawView, pFill->GetValue());
++            nSId = SID_OBJECT_SELECT;
++            rReq.SetSlot(nSId);
++        }
++    }
++
+     switch ( nSId )
+     {
+         case SID_TEXTEDIT:  // BASIC ???
+diff --git a/engine/svx/sdi/svx.sdi b/engine/svx/sdi/svx.sdi
+--- a/engine/svx/sdi/svx.sdi
++++ b/engine/svx/sdi/svx.sdi
+@@ -4101,7 +4101,7 @@
+ ]
+ 
+ SfxBoolItem Crop SID_OBJECT_CROP
+-()
++(SfxBoolItem Fill FN_PARAM_1)
+ [
+     AutoUpdate = TRUE,
+     FastCall = FALSE,
+diff --git a/engine/sw/inc/cmdid.h b/engine/sw/inc/cmdid.h
+--- a/engine/sw/inc/cmdid.h
++++ b/engine/sw/inc/cmdid.h
+@@ -494,6 +494,8 @@
+ 
+ // 글머리: PPT의 결합(SID_COMBINE)과 같은 이름의 Word 명령
+ #define FN_DRAW_COMBINE              (FN_FORMAT2 + 16)
++// 글머리: 엑셀·PPT의 "실제 크기"와 같은 이름의 Word 명령
++#define FN_GRAPHIC_ORIGINAL_SIZE     (FN_FORMAT2 + 17)
+ 
+ #define FN_NUMBER_FORMAT                    TypedWhichId<SfxStringItem>(FN_FORMAT2 + 120) /* set Boxes/NumberFormatter */
+ #define FN_NUMBER_STANDARD                  (FN_FORMAT2 + 121)
+diff --git a/engine/sw/sdi/_grfsh.sdi b/engine/sw/sdi/_grfsh.sdi
+--- a/engine/sw/sdi/_grfsh.sdi
++++ b/engine/sw/sdi/_grfsh.sdi
+@@ -107,6 +107,13 @@
+         DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
+     ]
+ 
++    FN_GRAPHIC_ORIGINAL_SIZE
++    [
++        ExecMethod = Execute ;
++        StateMethod = GetAttrState ;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
++
+     SID_OBJECT_CROP
+     [
+         ExecMethod = Execute ;
+diff --git a/engine/sw/sdi/swriter.sdi b/engine/sw/sdi/swriter.sdi
+--- a/engine/sw/sdi/swriter.sdi
++++ b/engine/sw/sdi/swriter.sdi
+@@ -574,6 +574,21 @@
+     GroupId = SfxGroupId::View;
+ ]
+ 
++SfxVoidItem OriginalSize FN_GRAPHIC_ORIGINAL_SIZE
++()
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = TRUE,
++    MenuConfig = TRUE,
++    ToolBoxConfig = TRUE,
++    GroupId = SfxGroupId::Modify;
++]
++
+ SfxVoidItem Combine FN_DRAW_COMBINE
+ ()
+ [
+diff --git a/engine/sw/source/uibase/shells/grfsh.cxx b/engine/sw/source/uibase/shells/grfsh.cxx
+--- a/engine/sw/source/uibase/shells/grfsh.cxx
++++ b/engine/sw/source/uibase/shells/grfsh.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <svl/eitem.hxx>
+ #include <svl/intitem.hxx>
+ #include <vcl/GraphicAttributes.hxx>
+ #include <cmdid.h>
+@@ -34,6 +35,7 @@
+ #include <sfx2/request.hxx>
+ #include <vcl/EnumContext.hxx>
+ #include <sfx2/htmlmode.hxx>
++#include <svx/hanjaricrop.hxx>
+ #include <svx/svdview.hxx>
+ #include <editeng/brushitem.hxx>
+ #include <svx/grfflt.hxx>
+@@ -53,6 +55,8 @@
+ #include <frmmgr.hxx>
+ #include <frmfmt.hxx>
+ #include <grfatr.hxx>
++#include <ndgrf.hxx>
++#include <editeng/boxitem.hxx>
+ #include <swwait.hxx>
+ #include <svx/extedit.hxx>
+ #include <svx/graphichelper.hxx>
+@@ -109,6 +113,71 @@
+     GetStaticInterface()->RegisterObjectBar(SFX_OBJECTBAR_OBJECT, SfxVisibilityFlags::Invisible, ToolbarId::Grafik_Toolbox);
+ }
+ 
++namespace
++{
++/// 고른 그림의 자르지 않은 원래 크기(twip). 그림이 아니면 빈 크기
++Size lcl_GetPictureSize(SwWrtShell& rSh)
++{
++    const SwGrfNode* pNode = rSh.GetCurrentShellCursor().GetPoint()->GetNode().GetGrfNode();
++    return pNode ? pNode->GetTwipSize() : Size();
++}
++
++/// 틀에서 그림이 아닌 테두리와 안쪽 여백의 크기
++Size lcl_GetFrameBorder(const SwFlyFrameAttrMgr& rMgr)
++{
++    const SvxBoxItem& rBox = rMgr.GetAttrSet().Get(RES_BOX);
++    return Size(rBox.CalcLineSpace(SvxBoxItemLine::LEFT) + rBox.CalcLineSpace(SvxBoxItemLine::RIGHT),
++                rBox.CalcLineSpace(SvxBoxItemLine::TOP) + rBox.CalcLineSpace(SvxBoxItemLine::BOTTOM));
++}
++
++SwCropGrf lcl_GetCrop(SwWrtShell& rSh)
++{
++    SfxItemSetFixed<RES_GRFATR_CROPGRF, RES_GRFATR_CROPGRF> aSet(rSh.GetAttrPool());
++    rSh.GetCurAttr(aSet);
++    return aSet.Get(RES_GRFATR_CROPGRF);
++}
++
++/// "실제 크기": 잘린 그림은 남은 부분의 원래 크기로 돌린다(PPT의 SdrGrafObj::getOriginalSize()와 같음)
++void lcl_SetOriginalSize(SwWrtShell& rSh)
++{
++    Size aSize(lcl_GetPictureSize(rSh));
++    const SwCropGrf aCrop(lcl_GetCrop(rSh));
++    aSize.AdjustWidth(-(aCrop.GetLeft() + aCrop.GetRight()));
++    aSize.AdjustHeight(-(aCrop.GetTop() + aCrop.GetBottom()));
++    if (aSize.IsEmpty())
++        return;
++
++    SwFlyFrameAttrMgr aMgr(false, &rSh, Frmmgr_Type::NONE, nullptr);
++    const Size aBorder(lcl_GetFrameBorder(aMgr));
++    SwFormatFrameSize aFrameSize(aMgr.GetAttrSet().Get(RES_FRM_SIZE));
++    aFrameSize.SetWidthPercent(0);
++    aFrameSize.SetHeightPercent(0);
++    aFrameSize.SetWidth(aSize.Width() + aBorder.Width());
++    aFrameSize.SetHeight(aSize.Height() + aBorder.Height());
++    SfxItemSetFixed<RES_FRM_SIZE, RES_FRM_SIZE> aSet(rSh.GetAttrPool());
++    aSet.Put(aFrameSize);
++    aMgr.SetAttrSet(aSet);
++    aMgr.UpdateFlyFrame();
++}
++
++/// 자르기의 "채우기"(bFill)와 "맞춤"
++void lcl_CropToFrame(SwWrtShell& rSh, bool bFill)
++{
++    const Size aPicture(lcl_GetPictureSize(rSh));
++    SwFlyFrameAttrMgr aMgr(false, &rSh, Frmmgr_Type::NONE, nullptr);
++    const Size aBorder(lcl_GetFrameBorder(aMgr));
++    const Size aFrame(aMgr.GetSize().Width() - aBorder.Width(),
++                      aMgr.GetSize().Height() - aBorder.Height());
++    if (aPicture.IsEmpty() || aFrame.IsEmpty())
++        return;
++
++    const Size aCrop(hanjari::cropToFrame(aPicture, aFrame, bFill));
++    rSh.SetAttrItem(SwCropGrf(aCrop.Width(), aCrop.Width(), aCrop.Height(), aCrop.Height()));
++    if (SdrView* pView = rSh.GetDrawView(); pView && pView->GetDragMode() == SdrDragMode::Crop)
++        pView->SetDragMode(SdrDragMode::Move);
++}
++}
++
+ void SwGrfShell::Execute(SfxRequest &rReq)
+ {
+     SwWrtShell &rSh = GetShell();
+@@ -581,8 +650,17 @@
+         }
+         break;
+ 
++        case FN_GRAPHIC_ORIGINAL_SIZE:
++            lcl_SetOriginalSize(rSh);
++        break;
++
+         case SID_OBJECT_CROP:
+         {
++            if (const SfxBoolItem* pFill = rReq.GetArg<SfxBoolItem>(FN_PARAM_1))
++            {
++                lcl_CropToFrame(rSh, pFill->GetValue());
++                break;
++            }
+             GraphicObject const *pGraphicObject = rSh.GetGraphicObj();
+             if (nullptr != pGraphicObject  && SdrDragMode::Crop != rSh.GetDragMode()) {
+                 rSh.StartCropImage();
+@@ -991,6 +1069,11 @@
+             }
+             break;
+ 
++        case FN_GRAPHIC_ORIGINAL_SIZE:
++            bDisable = FlyProtectFlags::NONE != rSh.IsSelObjProtected( FlyProtectFlags::Size|FlyProtectFlags::Parent )
++                       || lcl_GetPictureSize(rSh).IsEmpty();
++            break;
++
+         case SID_OBJECT_CROP:
+             {
+                 bDisable = FlyProtectFlags::NONE != rSh.IsSelObjProtected( FlyProtectFlags::Content|FlyProtectFlags::Parent );
+diff --git a/engine/sw/uiconfig/swriter/popupmenu/graphic.xml b/engine/sw/uiconfig/swriter/popupmenu/graphic.xml
+--- a/engine/sw/uiconfig/swriter/popupmenu/graphic.xml
++++ b/engine/sw/uiconfig/swriter/popupmenu/graphic.xml
+@@ -14,6 +14,7 @@
+   <menu:menuseparator/>
+   <menu:menuitem menu:id=".uno:Crop"/>
+   <menu:menuitem menu:id=".uno:ExternalEdit" menu:style="text"/>
++  <menu:menuitem menu:id=".uno:OriginalSize"/>
+   <menu:menuitem menu:id=".uno:ChangePicture"/>
+   <menu:menuitem menu:id=".uno:CompressGraphic"/>
+   <menu:menu menu:id=".uno:ProtectGraphicMenu">
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index 6799b2a..cdb537f 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -127,7 +127,14 @@
+ 		'그림으로 저장=!SaveGraphic,+HanjariExportAsPicture',
+ 		...LINK,
+ 		'|',
+-		'자르기=!Crop',
++		[
++			'자르기',
++			[
++				'자르기=!Crop',
++				'채우기=!Crop?Fill:bool=true',
++				'맞춤=!Crop?Fill:bool=false',
++			],
++		],
+ 		'실제 크기=!OriginalSize',
+ 		'이미지 바꾸기=!ChangePicture',
+ 		'꼭짓점 수정=!ToggleObjectBezierMode',
+@@ -642,6 +649,15 @@
+ 					if (app.map.stateChangeHandler.getItemValue(command) === 'enabled')
+ 						all[command] = { command: command, enabled: 'true' };
+ 				}
++			// 채우기와 맞춤도 엔진 메뉴에 없고, 자르기와 같을 때 쓸 수 있다
++			if (all['.uno:Crop'])
++				for (const fill of ['true', 'false']) {
++					const command = '.uno:Crop?Fill:bool=' + fill;
++					all[command] = {
++						command: command,
++						enabled: all['.uno:Crop'].enabled,
++					};
++				}
+ 			// 엔진 메뉴에 없는 조각은 병합과 같을 때 쓸 수 있다
+ 			const fragment = '.uno:Merge?Fragment:bool=true';
+ 			if (all['.uno:Merge'])
+diff --git a/browser/src/control/jsdialog/Definitions.MenuCommands.ts b/browser/src/control/jsdialog/Definitions.MenuCommands.ts
+index 391eb37..2fb3bb9 100644
+--- a/browser/src/control/jsdialog/Definitions.MenuCommands.ts
++++ b/browser/src/control/jsdialog/Definitions.MenuCommands.ts
+@@ -76,6 +76,7 @@ const MenuCommands: MenuCommandsInterface = {
+ 			   'ReplyComment', 'DeleteComment', 'DeleteAuthor', 'DeleteAllNotes',
+ 			   'SpellingAndGrammarDialog', 'FontDialog', 'FontDialogForParagraph', 'TableDialog',
+ 			   'SpellCheckIgnore', 'FrameDialog', 'UnfloatFrame', 'ContentControlProperties', 'DeleteContentControl',
++			   'OriginalSize',
+ 			   'AddToWordbook'],
+ 
+ 		spreadsheet: ['MergeCells', 'SplitCell', 'InsertCell', 'DeleteCell',

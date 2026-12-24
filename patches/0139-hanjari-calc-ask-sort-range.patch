@@ -1,0 +1,30 @@
+diff --git a/engine/sc/source/ui/view/cellsh2.cxx b/engine/sc/source/ui/view/cellsh2.cxx
+index e8c9db7..e9c4d1a 100644
+--- a/engine/sc/source/ui/view/cellsh2.cxx
++++ b/engine/sc/source/ui/view/cellsh2.cxx
+@@ -176,10 +176,9 @@ static bool lcl_GetSortParam( const ScViewData& rData, const ScSortParam& rSortP
+     aExternalRange.aEnd.SetRow( nEndRow );
+     aExternalRange.aEnd.SetCol( nEndCol );
+ 
+-    // with COKit, don't try to interact with the user
+-    if (!comphelper::COKit::isActive() &&
+-        ((rSortParam.nCol1 == rSortParam.nCol2 && aExternalRange.aStart.Col() != aExternalRange.aEnd.Col()) ||
+-         (rSortParam.nRow1 == rSortParam.nRow2 && aExternalRange.aStart.Row() != aExternalRange.aEnd.Row())))
++    // 글머리: 원본은 COKit에서 묻지 않아, 표의 한 열만 고르고 정렬하면 그 열만 바뀌고 행이 말없이 뒤섞인다
++    if ((rSortParam.nCol1 == rSortParam.nCol2 && aExternalRange.aStart.Col() != aExternalRange.aEnd.Col()) ||
++        (rSortParam.nRow1 == rSortParam.nRow2 && aExternalRange.aStart.Row() != aExternalRange.aEnd.Row()))
+     {
+         pTabViewShell->AddHighlightRange( aExternalRange,COL_LIGHTBLUE );
+         OUString aExtendStr( aExternalRange.Format(rDoc, ScRefFlags::VALID));
+diff --git a/engine/vcl/jsdialog/enabled.cxx b/engine/vcl/jsdialog/enabled.cxx
+index 3cca2c2..d794681 100644
+--- a/engine/vcl/jsdialog/enabled.cxx
++++ b/engine/vcl/jsdialog/enabled.cxx
+@@ -256,6 +256,7 @@ constexpr auto ScalcDialogList
+         { u"modules/scalc/ui/sortdialog.ui" },
+         { u"modules/scalc/ui/sortkey.ui" },
+         { u"modules/scalc/ui/sortoptionspage.ui" },
++        { u"modules/scalc/ui/sortwarning.ui" },
+         { u"modules/scalc/ui/sparklinedatarangedialog.ui" },
+         { u"modules/scalc/ui/sparklinedialog.ui" },
+         { u"modules/scalc/ui/standardfilterdialog.ui" },

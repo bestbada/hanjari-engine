@@ -1,0 +1,117 @@
+diff --git a/engine/sc/inc/sc.hrc b/engine/sc/inc/sc.hrc
+index b3231b6..140481e 100644
+--- a/engine/sc/inc/sc.hrc
++++ b/engine/sc/inc/sc.hrc
+@@ -351,6 +351,7 @@ class SvxZoomSliderItem;
+ #define SID_PIVOT_RECALC        (EXTRA_MENU_START + 14)
+ #define SID_PIVOT_KILL          (EXTRA_MENU_START + 15)
+ #define SID_PIVOT_CALCFIELD     (EXTRA_MENU_START + 16)
++#define SID_PIVOT_RECALC_ALL    (EXTRA_MENU_START + 17)
+ 
+ #define FID_HARD_RECALC         (EXTRA_MENU_START + 18)
+ #define FID_AUTOCOMPLETE        (EXTRA_MENU_START + 19)
+diff --git a/engine/sc/sdi/cellsh.sdi b/engine/sc/sdi/cellsh.sdi
+index 3626e0b..d421c22 100644
+--- a/engine/sc/sdi/cellsh.sdi
++++ b/engine/sc/sdi/cellsh.sdi
+@@ -31,6 +31,7 @@ interface CellSelection
+     SID_FILTER                  [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+     SID_SPECIAL_FILTER          [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+     SID_DEFINE_DBNAME           [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
++    SID_PIVOT_RECALC_ALL        [ ExecMethod = Execute; StateMethod = GetState; ]
+     SID_OPENDLG_CONSOLIDATE     [ ExecMethod = Execute; StateMethod = GetState; ]
+     SID_VIEW_DATA_SOURCE_BROWSER [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+     SID_OPENDLG_FUNCTION        [ ExecMethod = Execute; StateMethod = GetCellState; ]
+diff --git a/engine/sc/sdi/scalc.sdi b/engine/sc/sdi/scalc.sdi
+index 5bca2e9..1e9ba5d 100644
+--- a/engine/sc/sdi/scalc.sdi
++++ b/engine/sc/sdi/scalc.sdi
+@@ -4095,6 +4095,22 @@ SfxVoidItem RecalcPivotTable SID_PIVOT_RECALC
+ ]
+ 
+ 
++SfxVoidItem RecalcAllPivotTables SID_PIVOT_RECALC_ALL
++()
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = TRUE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::Data;
++]
++
++
+ SfxVoidItem CalculatedFieldRun SID_PIVOT_CALCFIELD
+ ()
+ [
+diff --git a/engine/sc/source/ui/inc/dbfunc.hxx b/engine/sc/source/ui/inc/dbfunc.hxx
+index 1422d76..96146a7 100644
+--- a/engine/sc/source/ui/inc/dbfunc.hxx
++++ b/engine/sc/source/ui/inc/dbfunc.hxx
+@@ -84,6 +84,7 @@ public:
+ 
+     void            DeletePivotTable();
+     void            RecalcPivotTable();
++    void            RecalcAllPivotTables();
+     bool HasSelectionForDateGroup( ScDPNumGroupInfo& rOldInfo, sal_Int32& rParts );
+     bool HasSelectionForNumGroup( ScDPNumGroupInfo& rOldInfo );
+     void            GroupDataPilot();
+diff --git a/engine/sc/source/ui/view/cellsh1.cxx b/engine/sc/source/ui/view/cellsh1.cxx
+index 581355e..dfeb0e0 100644
+--- a/engine/sc/source/ui/view/cellsh1.cxx
++++ b/engine/sc/source/ui/view/cellsh1.cxx
+@@ -2159,6 +2159,11 @@ void ScCellShell::ExecuteEdit( SfxRequest& rReq )
+             }
+             break;
+ 
++        case SID_PIVOT_RECALC_ALL:
++            pTabViewShell->RecalcAllPivotTables();
++            rReq.Done();
++            break;
++
+         case SID_CONSOLIDATE:
+             {
+                 const ScConsolidateItem* pItem;
+diff --git a/engine/sc/source/ui/view/dbfunc3.cxx b/engine/sc/source/ui/view/dbfunc3.cxx
+index f117fc9..bbe312e 100644
+--- a/engine/sc/source/ui/view/dbfunc3.cxx
++++ b/engine/sc/source/ui/view/dbfunc3.cxx
+@@ -791,6 +791,33 @@ void ScDBFunc::RecalcPivotTable()
+         ErrorMessage(STR_PIVOT_NOTFOUND);
+ }
+ 
++void ScDBFunc::RecalcAllPivotTables()
++{
++    ScDocShell* pDocSh = GetViewData().GetDocShell();
++    ScDPCollection* pDPs = GetViewData().GetDocument().GetDPCollection();
++    if (!pDPs)
++        return;
++
++    // 글머리: 같은 자료를 쓰는 표는 한 번에 갱신되므로 이미 한 표는 건너뛴다
++    ScDBDocFunc aFunc(*pDocSh);
++    o3tl::sorted_vector<ScDPObject*> aDone;
++    for (size_t i = 0; i < pDPs->GetCount(); ++i)
++    {
++        ScDPObject* pDPObj = &(*pDPs)[i];
++        if (aDone.find(pDPObj) != aDone.end())
++            continue;
++        o3tl::sorted_vector<ScDPObject*> aRefs;
++        if (pDPs->ReloadCache(pDPObj, aRefs))
++            continue; // 원본 범위가 없어진 표는 그대로 둔다
++        for (ScDPObject* pObj : aRefs)
++        {
++            aFunc.UpdatePivotTable(*pObj, false, true);
++            aDone.insert(pObj);
++        }
++    }
++    CursorPosChanged(); // shells may be switched
++}
++
+ void ScDBFunc::GetSelectedMemberList(ScDPUniqueStringSet& rEntries, tools::Long& rDimension)
+ {
+     ScDPObject* pDPObj = GetViewData().GetDocument().GetDPAtCursor( GetViewData().GetCurX(),

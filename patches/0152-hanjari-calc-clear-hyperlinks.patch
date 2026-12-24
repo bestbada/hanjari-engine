@@ -1,0 +1,124 @@
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index 95a72cc..90d487b 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -152,6 +152,7 @@
+ 			'텍스트=Delete?Flags:string=SVDF',
+ 			'서식=ResetAttributes',
+ 			'코멘트=Delete?Flags:string=N',
++			'하이퍼링크=Delete?Flags:string=H',
+ 		],
+ 	];
+ 	const NUMBER = [
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index bcff21b..3be1070 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -222,6 +222,7 @@
+ 			['텍스트', '.uno:Delete?Flags:string=SVDF'],
+ 			['서식', '.uno:ResetAttributes'],
+ 			['코멘트', '.uno:Delete?Flags:string=N'],
++			['하이퍼링크', '.uno:Delete?Flags:string=H'],
+ 		],
+ 		HanjariInsertCells: [
+ 			['셀을 오른쪽으로 이동', '.uno:InsertCellsRight'],
+diff --git a/engine/sc/source/ui/view/cellsh1.cxx b/engine/sc/source/ui/view/cellsh1.cxx
+--- a/engine/sc/source/ui/view/cellsh1.cxx
++++ b/engine/sc/source/ui/view/cellsh1.cxx
+@@ -50,7 +50,9 @@
+ #include <svx/clipfmtitem.hxx>
+ #include <svx/hlnkitem.hxx>
+ #include <basic/sbxcore.hxx>
++#include <editeng/editobj.hxx>
+ #include <editeng/editview.hxx>
++#include <editeng/flditem.hxx>
+ #include <editeng/urlfieldhelper.hxx>
+ #include <svtools/cliplistener.hxx>
+ #include <tools/Guid.hxx>
+@@ -71,6 +73,9 @@
+ #include <transobj.hxx>
+ #include <drwtrans.hxx>
+ #include <docfunc.hxx>
++#include <dociter.hxx>
++#include <editutil.hxx>
++#include <viewutil.hxx>
+ #include <editable.hxx>
+ #include <dpobject.hxx>
+ #include <dpsave.hxx>
+@@ -105,6 +110,7 @@
+ #include <com/sun/star/ui/dialogs/XExecutableDialog.hpp>
+ #include <com/sun/star/lang/XInitialization.hpp>
+ #include <com/sun/star/beans/XPropertySet.hpp>
++#include <com/sun/star/text/textfield/Type.hpp>
+ #include <cpo/uno/XComponentContext.hpp>
+ #include <o3tl/string_view.hxx>
+ 
+@@ -326,6 +332,54 @@
+         }
+     }
+ }
++
++/// 글머리: 고른 칸의 하이퍼링크만 없애고 글은 남긴다(기존 한자리의 "지우기 > 하이퍼링크")
++void ClearHyperlinks(ScViewData& rViewData)
++{
++    ScDocument& rDoc = rViewData.GetDocument();
++    ScMarkData aMark(rViewData.GetMarkData());
++    ScViewUtil::UnmarkFiltered(aMark, rDoc);
++    if (!aMark.IsMarked() && !aMark.IsMultiMarked())
++        aMark.SetMarkArea(ScRange(rViewData.GetCurPos()));
++
++    ScRangeList aRanges;
++    aMark.FillRangeListWithMarks(&aRanges, false);
++
++    // 칸을 바꾸면 반복자가 무효가 되므로 먼저 모은다
++    std::vector<std::pair<ScAddress, EditTextObject>> aCells;
++    ScFieldEditEngine& rEngine = rDoc.GetEditEngine();
++    for (const SCTAB nTab : aMark)
++    {
++        for (size_t i = 0; i < aRanges.size(); ++i)
++        {
++            ScRange aRange(aRanges[i]);
++            aRange.aStart.SetTab(nTab);
++            aRange.aEnd.SetTab(nTab);
++            ScCellIterator aIter(rDoc, aRange);
++            for (bool bHas = aIter.first(); bHas; bHas = aIter.next())
++            {
++                const EditTextObject* pText
++                    = aIter.getType() == CELLTYPE_EDIT ? aIter.getEditText() : nullptr;
++                if (!pText || !pText->HasField(css::text::textfield::Type::URL))
++                    continue;
++                rEngine.SetTextCurrentDefaults(*pText);
++                rEngine.RemoveFields([](const SvxFieldData* pField) {
++                    return dynamic_cast<const SvxURLField*>(pField) != nullptr;
++                });
++                aCells.emplace_back(aIter.GetPos(), rEngine.CreateTextObject());
++            }
++        }
++    }
++
++    ScDocFunc& rFunc = rViewData.GetDocShell()->GetDocFunc();
++    rFunc.EnterListAction(STR_UNDO_DELETECONTENTS);
++    for (const auto& [rPos, rText] : aCells)
++        rFunc.SetEditCell(rPos, rText, true);
++    // xlsx에서 읽은 숫자·수식·빈 칸의 링크는 글이 아니라 칸 속성에 있다
++    const sal_uInt16 aWhich[] = { ATTR_HYPERLINK, 0 };
++    rFunc.ClearItems(aMark, aWhich, false);
++    rFunc.EndListAction();
++}
+ }
+ 
+ void ScCellShell::ExecuteEdit( SfxRequest& rReq )
+@@ -534,6 +588,13 @@
+                     if( pReqArgs->HasItem( SID_DELETE, &pItem ) )
+                         aFlags = static_cast<const SfxStringItem*>(pItem)->GetValue();
+ 
++                    if (aFlags.equalsIgnoreAsciiCase("H"))
++                    {
++                        ClearHyperlinks(GetViewData());
++                        rReq.Done();
++                        break;
++                    }
++
+                     nFlags |= FlagsFromString(aFlags, InsertDeleteFlags::ALL);
+ 
+                     DeleteContents(pTabViewShell, rReq, nFlags);

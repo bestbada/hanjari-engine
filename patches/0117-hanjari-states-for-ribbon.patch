@@ -1,0 +1,181 @@
+diff --git a/engine/sfx2/source/control/unoctitm.cxx b/engine/sfx2/source/control/unoctitm.cxx
+--- a/engine/sfx2/source/control/unoctitm.cxx
++++ b/engine/sfx2/source/control/unoctitm.cxx
+@@ -53,6 +53,7 @@
+ #include <sfx2/frame.hxx>
+ #include <sfx2/ctrlitem.hxx>
+ #include <sfx2/sfxuno.hxx>
++#include <com/sun/star/util/CellProtection.hpp>
+ #include <com/sun/star/util/URLTransformer.hpp>
+ #include <sfx2/bindings.hxx>
+ #include <sfx2/msgpool.hxx>
+@@ -958,6 +959,19 @@
+     return IsActivePayload(nSID, pViewFrame, aEvent, pState);
+ }
+ 
++// 글머리: 셀 보호의 네 값(잠금, 수식 숨기기, 숨기기, 인쇄할 때 숨기기)을 0과 1로. 고른 셀마다 다르면 빈 글
++OString CellProtectionPayload(sal_uInt16, SfxViewFrame*, const css::frame::FeatureStateEvent& aEvent,
++                              const SfxPoolItem*)
++{
++    OString aResult = aEvent.FeatureURL.Complete.toUtf8() + "=";
++    css::util::CellProtection aProtection;
++    if (aEvent.State >>= aProtection)
++        for (bool bValue : { bool(aProtection.IsLocked), bool(aProtection.IsFormulaHidden),
++                             bool(aProtection.IsHidden), bool(aProtection.IsPrintHidden) })
++            aResult += bValue ? "1"_ostr : "0"_ostr;
++    return aResult;
++}
++
+ OString FontNamePayload(sal_uInt16, SfxViewFrame*, const css::frame::FeatureStateEvent& aEvent,
+                         const SfxPoolItem*)
+ {
+@@ -1255,6 +1269,7 @@
+     { PayloadType::StrSeqPayload, StrSeqPayload },
+     { PayloadType::TableSizePayload, TableSizePayload },
+     { PayloadType::TableStylePayload, TableStylePayload },
++    { PayloadType::CellProtectionPayload, CellProtectionPayload },
+ });
+ }
+ 
+@@ -1309,7 +1324,10 @@
+         { u"SpacePara2", { PayloadType::IsActivePayload, true } },
+         { u"DataFilterAutoFilter", { PayloadType::IsActivePayload, true } },
+         { u"CellProtection", { PayloadType::IsActivePayload, true } },
+-        { u"NormalMultiPaneGUI", { PayloadType::IsActivePayload, false } },
++        { u"Protection", { PayloadType::CellProtectionPayload, true } },
++        { u"NormalViewMode", { PayloadType::IsActivePayload, true } },
++        { u"PagebreakMode", { PayloadType::IsActivePayload, true } },
++        { u"NormalMultiPaneGUI", { PayloadType::IsActivePayload, true } },
+         { u"NotesMode", { PayloadType::IsActivePayload, false } },
+         { u"SlideMasterPage", { PayloadType::IsActivePayload, false } },
+ 
+@@ -1642,6 +1660,12 @@
+         if (const SfxSlot* pSlot = rSlotPool.GetUnoSlot(aCommandURL.Path))
+             rViewFrame.GetBindings().GetDispatch(pSlot, aCommandURL, false);
+     }
++
++    // 글머리: 단락 간격은 값이 둘이라 위의 표에 두지 않고, KitHelper::sendUnoStatus가 JSON으로 보내게 한다
++    aCommandURL.Complete = u".uno:ULSpacing"_ustr;
++    xParser->parseStrict(aCommandURL);
++    if (const SfxSlot* pSlot = rSlotPool.GetUnoSlot(aCommandURL.Path))
++        rViewFrame.GetBindings().GetDispatch(pSlot, aCommandURL, false);
+ }
+ 
+ static void InterceptKitStateChangeEvent(sal_uInt16 nSID, SfxViewFrame* pViewFrame, const css::frame::FeatureStateEvent& aEvent, const SfxPoolItem* pState)
+@@ -1675,6 +1699,16 @@
+     auto handler = rUnoCommandList.find(aEvent.FeatureURL.Path);
+     if (handler == rUnoCommandList.end())
+     {
++        // 글머리: 값이 섞였거나 쓸 수 없으면 sendUnoStatus가 아무것도 보내지 않아 화면에 옛 값이 남는다
++        if ((aEvent.FeatureURL.Path == "ULSpacing"
++             || aEvent.FeatureURL.Path == "LeftRightParaMargin")
++            && (!pState || IsInvalidItem(pState)))
++        {
++            pViewShell->viewCallback(COKitCallbackType::STATE_CHANGED,
++                                     aEvent.FeatureURL.Complete.toUtf8() + "=");
++            return;
++        }
++
+         // Try to send JSON state version
+         KitHelper::sendUnoStatus(pViewShell, pState);
+ 
+diff --git a/engine/include/sfx2/kit/unocommandlist.hxx b/engine/include/sfx2/kit/unocommandlist.hxx
+--- a/engine/include/sfx2/kit/unocommandlist.hxx
++++ b/engine/include/sfx2/kit/unocommandlist.hxx
+@@ -39,6 +39,7 @@
+     StrSeqPayload,
+     TableSizePayload,
+     TableStylePayload,
++    CellProtectionPayload,
+ };
+ 
+ struct KitUnoCommand
+diff --git a/engine/editeng/source/items/frmitems.cxx b/engine/editeng/source/items/frmitems.cxx
+--- a/engine/editeng/source/items/frmitems.cxx
++++ b/engine/editeng/source/items/frmitems.cxx
+@@ -2174,6 +2174,10 @@
+     aState.put("right", sRight);
+     aState.put("firstline", sFirstline);
+     aState.put("unit", "inch");
++    // 글머리: 위의 글자는 0.01인치로 반올림한 것이라, 되돌려 보낼 때 쓸 원래 값도 함께 준다
++    aState.put("leftTwip", ResolveLeft({}));
++    aState.put("rightTwip", ResolveRight({}));
++    aState.put("firstlineTwip", ResolveTextFirstLineOffset({}));
+ 
+     aTree.push_back(std::make_pair("state", aState));
+ 
+@@ -2427,6 +2431,10 @@
+     aState.put("upper", sUpper);
+     aState.put("lower", sLower);
+     aState.put("unit", "inch");
++    // 글머리: 한 값만 고칠 때 나머지를 그대로 되돌려 보내려면 원래 값과 "같은 스타일 사이 간격 없음"이 있어야 한다
++    aState.put("upperTwip", GetUpper());
++    aState.put("lowerTwip", GetLower());
++    aState.put("context", bContext);
+ 
+     aTree.push_back(std::make_pair("state", aState));
+ 
+diff --git a/engine/sw/source/uibase/uiview/viewtab.cxx b/engine/sw/source/uibase/uiview/viewtab.cxx
+--- a/engine/sw/source/uibase/uiview/viewtab.cxx
++++ b/engine/sw/source/uibase/uiview/viewtab.cxx
+@@ -582,7 +582,8 @@
+                 nCount = 3;
+             }
+ 
+-            const sal_uInt16 nGutterWidth = 0;
++            // 글머리: 단 사이를 띄운다(1.25 cm). 0이면 두 단의 글이 맞붙는다
++            const sal_uInt16 nGutterWidth = nCount ? 709 : 0;
+ 
+             const SvxLRSpaceItem aLR( rDesc.GetMaster().GetLRSpace() );
+             const tools::Long nLeft = aLR.ResolveLeft({});
+@@ -599,14 +600,15 @@
+             tools::Long nColumnRight = 0;
+             if ( nPageColumnType == 4 )
+             {
+-                nColumnRight = static_cast<tools::Long>(nWidth/3);
++                // 간격의 반씩을 양쪽 단이 품으므로, 그것을 뺀 글 너비가 2:1이 되게 한다
++                nColumnRight = (nWidth - nGutterWidth) / 3 + nGutterWidth / 2;
+                 nColumnLeft = nWidth - nColumnRight;
+                 aCols.GetColumns()[0].SetWishWidth( nColumnLeft );
+                 aCols.GetColumns()[1].SetWishWidth( nColumnRight );
+             }
+             else if ( nPageColumnType == 5 )
+             {
+-                nColumnLeft = static_cast<tools::Long>(nWidth/3);
++                nColumnLeft = (nWidth - nGutterWidth) / 3 + nGutterWidth / 2;
+                 nColumnRight = nWidth - nColumnLeft;
+                 aCols.GetColumns()[0].SetWishWidth( nColumnLeft );
+                 aCols.GetColumns()[1].SetWishWidth( nColumnRight );
+@@ -1676,6 +1678,15 @@
+             {
+                 rSet.DisableItem(nWhich);
+             }
++            // 글머리: 들여쓰기가 다른 단락을 함께 고르면 아래의 Get은 섞인 값을 기본값으로 바꿔 준다.
++            // 화면이 그것을 진짜 값으로 알고 되돌려 보내지 않게 한다
++            else if (comphelper::COKit::isActive() && SID_ATTR_PARA_LRSPACE == nWhich
++                     && (aCoreSet.GetItemState(RES_MARGIN_FIRSTLINE) == SfxItemState::INVALID
++                         || aCoreSet.GetItemState(RES_MARGIN_TEXTLEFT) == SfxItemState::INVALID
++                         || aCoreSet.GetItemState(RES_MARGIN_RIGHT) == SfxItemState::INVALID))
++            {
++                rSet.InvalidateItem(nWhich);
++            }
+             else
+             {
+                 std::shared_ptr<SvxLRSpaceItem> aLR(std::make_shared<SvxLRSpaceItem>(RES_LR_SPACE));
+diff --git a/engine/sc/source/core/data/docpool.cxx b/engine/sc/source/core/data/docpool.cxx
+--- a/engine/sc/source/core/data/docpool.cxx
++++ b/engine/sc/source/core/data/docpool.cxx
+@@ -489,6 +489,13 @@
+         }
+         break;
+ 
++        // 글머리: 이름 없이 값만 있어 페이지 스타일 요약에 'FALSE'가 그대로 나온다
++        case ATTR_PAGE_HORCENTER:
++        case ATTR_PAGE_VERCENTER:
++        case ATTR_HIDDEN:
++            ePresentationRet = false;
++        break;
++
+         default:
+             ePresentationRet = rItem.GetPresentation( SfxItemPresentation::Complete, GetMetric( nW ), ePresentationMetric, rText, rIntl );
+         break;

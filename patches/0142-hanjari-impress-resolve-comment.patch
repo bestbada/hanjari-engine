@@ -1,0 +1,18 @@
+diff --git a/engine/sd/source/ui/annotations/annotationmanager.cxx b/engine/sd/source/ui/annotations/annotationmanager.cxx
+--- a/engine/sd/source/ui/annotations/annotationmanager.cxx
++++ b/engine/sd/source/ui/annotations/annotationmanager.cxx
+@@ -385,11 +385,10 @@
+         return;
+     sal_uInt32 nId = pIdItem->GetValue().toUInt32();
+     auto xAnnotation = GetAnnotationById(nId);
+-    // Only threaded annotations carry a meaningful resolved state. For Draw/Impress the
+-    // threaded flag is set by the PDF filter; non-PDF docs leave it false and this slot
+-    // is a no-op.
+-    if (!xAnnotation || !xAnnotation->IsThreaded())
++    if (!xAnnotation)
+         return;
++    // 글머리: 새로 넣은 코멘트는 threaded가 아니라 해결할 수 없었다. 해결한 것은 pptx에 새 형식으로 저장된다
++    xAnnotation->SetThreaded(true);
+     xAnnotation->SetResolved(!xAnnotation->IsResolved());
+     sdr::annotation::KitCommentNotifyAll(sdr::annotation::CommentNotificationType::Modify,
+                                          *xAnnotation);

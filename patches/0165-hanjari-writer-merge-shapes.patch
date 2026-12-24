@@ -1,0 +1,447 @@
+diff --git a/engine/sw/inc/cmdid.h b/engine/sw/inc/cmdid.h
+--- a/engine/sw/inc/cmdid.h
++++ b/engine/sw/inc/cmdid.h
+@@ -492,6 +492,9 @@
+ 
+ #define FN_TITLE_DESCRIPTION_SHAPE   (FN_FORMAT2 + 15)  /* shape title and description */
+ 
++// 글머리: PPT의 결합(SID_COMBINE)과 같은 이름의 Word 명령
++#define FN_DRAW_COMBINE              (FN_FORMAT2 + 16)
++
+ #define FN_NUMBER_FORMAT                    TypedWhichId<SfxStringItem>(FN_FORMAT2 + 120) /* set Boxes/NumberFormatter */
+ #define FN_NUMBER_STANDARD                  (FN_FORMAT2 + 121)
+ #define FN_NUMBER_TWODEC                    (FN_FORMAT2 + 123)
+diff --git a/engine/sw/inc/fesh.hxx b/engine/sw/inc/fesh.hxx
+--- a/engine/sw/inc/fesh.hxx
++++ b/engine/sw/inc/fesh.hxx
+@@ -33,6 +33,7 @@
+ #include <o3tl/typed_flags_set.hxx>
+ #include <comphelper/interfacecontainer3.hxx>
+ 
++#include <functional>
+ #include <vector>
+ #include <memory>
+ 
+@@ -595,6 +596,10 @@
+     bool IsGroupAllowed() const;
+     bool IsUnGroupAllowed() const;
+ 
++    /// 글머리: 도형 병합. rMerge는 고른 도형을 옮겨 담은 임시 문서의 보기에서 병합한다.
++    bool IsMergeShapesAllowed() const;
++    void MergeShapes(const std::function<void(SdrView&)>& rMerge);
++
+     void MirrorSelection( bool bHorizontal );   ///< Vertical if FALSE.
+ 
+     /** frmatr.hxx. Here no enum because of dependencies.
+diff --git a/engine/sw/sdi/drwbassh.sdi b/engine/sw/sdi/drwbassh.sdi
+--- a/engine/sw/sdi/drwbassh.sdi
++++ b/engine/sw/sdi/drwbassh.sdi
+@@ -26,6 +26,32 @@
+     import TextDrawBase;
+     import Sidebar;
+ 
++    // 글머리: 도형 병합
++    SID_POLY_MERGE
++    [
++        ExecMethod = Execute;
++        StateMethod = GetState;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
++    SID_POLY_SUBSTRACT
++    [
++        ExecMethod = Execute;
++        StateMethod = GetState;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
++    SID_POLY_INTERSECT
++    [
++        ExecMethod = Execute;
++        StateMethod = GetState;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
++    FN_DRAW_COMBINE
++    [
++        ExecMethod = Execute;
++        StateMethod = GetState;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
++
+     SID_OBJECT_ALIGN
+     [
+         StateMethod = GetState ;
+diff --git a/engine/sw/sdi/swriter.sdi b/engine/sw/sdi/swriter.sdi
+--- a/engine/sw/sdi/swriter.sdi
++++ b/engine/sw/sdi/swriter.sdi
+@@ -574,6 +574,21 @@
+     GroupId = SfxGroupId::View;
+ ]
+ 
++SfxVoidItem Combine FN_DRAW_COMBINE
++()
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = TRUE,
++    MenuConfig = TRUE,
++    ToolBoxConfig = TRUE,
++    GroupId = SfxGroupId::Modify;
++]
++
+ SfxVoidItem CommentChangeTracking FN_REDLINE_COMMENT
+ (SfxUInt32Item ChangeTrackingId FN_REDLINE_COMMENT,SvxPostItTextItem Text SID_ATTR_POSTIT_TEXT)
+ [
+diff --git a/engine/sw/source/core/frmedt/feshview.cxx b/engine/sw/source/core/frmedt/feshview.cxx
+--- a/engine/sw/source/core/frmedt/feshview.cxx
++++ b/engine/sw/source/core/frmedt/feshview.cxx
+@@ -19,6 +19,7 @@
+ 
+ #include <hintids.hxx>
+ #include <algorithm>
++#include <set>
+ #include <svx/constructhelper.hxx>
+ #include <svx/strings.hrc>
+ #include <svx/sdrobjectfilter.hxx>
+@@ -44,6 +45,16 @@
+ #include <editeng/protitem.hxx>
+ #include <svx/svdpage.hxx>
+ #include <svx/svdpagv.hxx>
++#include <svx/svdview.hxx>
++#include <editeng/adjustitem.hxx>
++#include <editeng/brushitem.hxx>
++#include <editeng/charhiddenitem.hxx>
++#include <editeng/colritem.hxx>
++#include <editeng/eeitem.hxx>
++#include <editeng/outlobj.hxx>
++#include <rtl/ustrbuf.hxx>
++#include <svx/svdoutl.hxx>
++#include <vcl/virdev.hxx>
+ #include <svx/dialmgr.hxx>
+ #include <svx/diagram/DiagramHelper_svx.hxx>
+ #include <tools/globname.hxx>
+@@ -81,6 +92,7 @@
+ #include <pam.hxx>
+ #include <ndole.hxx>
+ #include <ndgrf.hxx>
++#include <ndhints.hxx>
+ #include <ndtxt.hxx>
+ #include <viewopt.hxx>
+ #include <swundo.hxx>
+@@ -2740,6 +2752,242 @@
+     }
+ }
+ 
++bool SwFEShell::IsMergeShapesAllowed() const
++{
++    if (!IsGroupAllowed())
++        return false;
++
++    // 기존 한자리처럼 그룹, 그룹 안의 도형, 연결선이 섞이면 막는다
++    const SdrView* pView = Imp()->GetDrawView();
++    const SdrMarkList& rMarkList = pView->GetMarkedObjectList();
++    for (size_t i = 0; i < rMarkList.GetMarkCount(); ++i)
++    {
++        const SdrObject* pObj = rMarkList.GetMark(i)->GetMarkedSdrObj();
++        if (pObj->getParentSdrObjectFromSdrObject() || pObj->IsGroupObject()
++            || pObj->GetObjIdentifier() == SdrObjKind::Edge || DynCastSwVirtFlyDrawObj(pObj)
++            || dynamic_cast<const SdrUnoObj*>(pObj))
++            return false;
++    }
++    return pView->IsCombinePossible();
++}
++
++namespace
++{
++/// Word와 도형 글은 서식의 종류가 같고 번호만 다르다
++constexpr std::pair<sal_uInt16, sal_uInt16> aTextBoxItems[] = {
++    { RES_CHRATR_CASEMAP, EE_CHAR_CASEMAP },
++    { RES_CHRATR_COLOR, EE_CHAR_COLOR },
++    { RES_CHRATR_CONTOUR, EE_CHAR_OUTLINE },
++    { RES_CHRATR_CROSSEDOUT, EE_CHAR_STRIKEOUT },
++    { RES_CHRATR_ESCAPEMENT, EE_CHAR_ESCAPEMENT },
++    { RES_CHRATR_FONT, EE_CHAR_FONTINFO },
++    { RES_CHRATR_FONTSIZE, EE_CHAR_FONTHEIGHT },
++    { RES_CHRATR_KERNING, EE_CHAR_KERNING },
++    { RES_CHRATR_LANGUAGE, EE_CHAR_LANGUAGE },
++    { RES_CHRATR_POSTURE, EE_CHAR_ITALIC },
++    { RES_CHRATR_SHADOWED, EE_CHAR_SHADOW },
++    { RES_CHRATR_UNDERLINE, EE_CHAR_UNDERLINE },
++    { RES_CHRATR_WEIGHT, EE_CHAR_WEIGHT },
++    { RES_CHRATR_CJK_FONT, EE_CHAR_FONTINFO_CJK },
++    { RES_CHRATR_CJK_FONTSIZE, EE_CHAR_FONTHEIGHT_CJK },
++    { RES_CHRATR_CJK_LANGUAGE, EE_CHAR_LANGUAGE_CJK },
++    { RES_CHRATR_CJK_POSTURE, EE_CHAR_ITALIC_CJK },
++    { RES_CHRATR_CJK_WEIGHT, EE_CHAR_WEIGHT_CJK },
++    { RES_CHRATR_CTL_FONT, EE_CHAR_FONTINFO_CTL },
++    { RES_CHRATR_CTL_FONTSIZE, EE_CHAR_FONTHEIGHT_CTL },
++    { RES_CHRATR_CTL_LANGUAGE, EE_CHAR_LANGUAGE_CTL },
++    { RES_CHRATR_CTL_POSTURE, EE_CHAR_ITALIC_CTL },
++    { RES_CHRATR_CTL_WEIGHT, EE_CHAR_WEIGHT_CTL },
++    { RES_CHRATR_SCALEW, EE_CHAR_FONTWIDTH },
++    { RES_PARATR_LINESPACING, EE_PARA_SBL },
++    { RES_PARATR_ADJUST, EE_PARA_JUST },
++    { RES_UL_SPACE, EE_PARA_ULSPACE },
++};
++
++using TextBoxItemSet = SfxItemSetFixed<RES_CHRATR_BEGIN, RES_CHRATR_END - 1, RES_PARATR_LINESPACING,
++                                       RES_PARATR_ADJUST, RES_UL_SPACE, RES_UL_SPACE>;
++
++SfxItemSet lcl_ToOutlinerItems(const TextBoxItemSet& rSet, const SdrOutliner& rOutliner, bool bPara)
++{
++    SfxItemSet aRet(rOutliner.GetEmptyItemSet());
++    for (const auto& [nFrom, nTo] : aTextBoxItems)
++    {
++        if (bPara || nFrom < RES_CHRATR_END)
++            aRet.Put(rSet.Get(nFrom).CloneSetWhich(nTo));
++    }
++    // 형광펜이 글자 배경보다 앞선다
++    for (sal_uInt16 nWhich : { sal_uInt16(RES_CHRATR_BACKGROUND), sal_uInt16(RES_CHRATR_HIGHLIGHT) })
++    {
++        const Color aColor = static_cast<const SvxBrushItem&>(rSet.Get(nWhich)).GetColor();
++        if (aColor != COL_TRANSPARENT)
++            aRet.Put(SvxColorItem(aColor, EE_CHAR_BKGCOLOR));
++    }
++    return aRet;
++}
++
++/// Word 도형의 글은 도형이 아니라 딸린 글상자에 있다. 서식과 함께 rOutliner의 끝에 더한다.
++// shortcut: 글머리 기호·탭 자리·글 안의 그림은 옮기지 않는다. 필요해지면 글상자를 새 도형에 옮겨 붙인다
++void lcl_AppendTextBox(SdrOutliner& rOutliner, const SdrObject& rObj, SfxItemPool& rPool,
++                       const SwRootFrame* pLayout)
++{
++    const SwFrameFormat* pFormat = ::FindFrameFormat(&rObj);
++    const SwFrameFormat* pTextBox
++        = pFormat ? SwTextBoxHelper::getOtherTextBoxFormat(pFormat, RES_DRAWFRMFMT, &rObj) : nullptr;
++    const SwNodeIndex* pStart = pTextBox ? pTextBox->GetContent().GetContentIdx() : nullptr;
++    if (!pStart)
++        return;
++
++    std::vector<const SwTextNode*> aNodes;
++    bool bHasText = false;
++    const SwNodeOffset nEndNode = pStart->GetNode().EndOfSectionIndex();
++    for (SwNodeOffset n = pStart->GetIndex() + 1; n < nEndNode; ++n)
++    {
++        if (const SwTextNode* pNode = pStart->GetNodes()[n]->GetTextNode())
++        {
++            aNodes.push_back(pNode);
++            bHasText = bHasText || !pNode->GetText().isEmpty();
++        }
++    }
++    if (!bHasText)
++        return;
++
++    for (const SwTextNode* pNode : aNodes)
++    {
++        // 서식이 바뀌는 자리마다 끊는다
++        const sal_Int32 nLen = pNode->GetText().getLength();
++        std::set<sal_Int32> aCuts{ 0, nLen };
++        if (const SwpHints* pHints = pNode->GetpSwpHints())
++        {
++            for (size_t i = 0; i < pHints->Count(); ++i)
++            {
++                aCuts.insert(pHints->Get(i)->GetStart());
++                aCuts.insert(pHints->Get(i)->GetAnyEnd());
++            }
++        }
++
++        OUStringBuffer aText;
++        std::vector<std::pair<sal_Int32, SfxItemSet>> aPortions; // 끝나는 자리와 서식
++        for (auto it = aCuts.begin(); std::next(it) != aCuts.end(); ++it)
++        {
++            const sal_Int32 nStart = *it;
++            const sal_Int32 nEnd = *std::next(it);
++            TextBoxItemSet aSet(rPool);
++            pNode->GetParaAttr(aSet, nStart, nEnd, false, true, false, pLayout);
++            if (aSet.Get(RES_CHRATR_HIDDEN).GetValue())
++                continue;
++            aText.append(pNode->GetExpandText(pLayout, nStart, nEnd - nStart));
++            aPortions.emplace_back(aText.getLength(), lcl_ToOutlinerItems(aSet, rOutliner, false));
++        }
++
++        // 줄 바꿈을 그대로 넣으면 단락이 나뉘므로 빈칸으로 넣고 바꾼다
++        const OUString aPara = aText.makeStringAndClear();
++        const sal_Int32 nPara = rOutliner.Insert(aPara.replace('\n', ' '), EE_PARA_MAX, -1);
++        TextBoxItemSet aParaSet(rPool);
++        pNode->GetParaAttr(aParaSet, 0, 0, false, true, false, pLayout);
++        rOutliner.SetParaAttribs(nPara, lcl_ToOutlinerItems(aParaSet, rOutliner, true));
++        for (sal_Int32 i = aPara.indexOf('\n'); i != -1; i = aPara.indexOf('\n', i + 1))
++            rOutliner.QuickInsertLineBreak(ESelection(nPara, i, nPara, i + 1));
++        sal_Int32 nPos = 0;
++        for (const auto& [nEnd, rSet] : aPortions)
++        {
++            if (nPos < nEnd)
++                rOutliner.QuickSetAttribs(rSet, ESelection(nPara, nPos, nPara, nEnd));
++            nPos = nEnd;
++        }
++    }
++}
++}
++
++void SwFEShell::MergeShapes(const std::function<void(SdrView&)>& rMerge)
++{
++    if (!IsMergeShapesAllowed())
++        return;
++
++    // Word의 도형은 저마다 앵커와 서식을 가지므로 SdrEditView의 병합을 문서에서 바로 쓸 수 없다.
++    // 임시 문서에서 병합하고, 원래 도형을 지운 뒤 결과를 붙여넣기처럼 넣는다.
++    SwDrawView* pView = Imp()->GetDrawView();
++    SwDrawView::ReplaceMarkedDrawVirtObjs(*pView);
++    std::unique_ptr<SdrModel> pModel(pView->CreateMarkedObjModel());
++    pModel->EnableUndo(false);
++    SdrPage* pPage = pModel->GetPage(0);
++
++    const SdrMarkList& rMarkList = pView->GetMarkedObjectList();
++    for (size_t i = 0; i < pPage->GetObjCount(); ++i)
++        pPage->GetObj(i)->ImpSetAnchorPos(Point());
++
++    std::vector<rtl::Reference<SdrObject>> aResults;
++    {
++        ScopedVclPtrInstance<VirtualDevice> pDevice;
++        SdrView aView(*pModel, pDevice.get());
++        aView.MarkAllObj(aView.ShowSdrPage(pPage));
++        rMerge(aView);
++
++        // 남는 자리가 없으면(겹치지 않은 도형의 교차 등) 원래 도형을 그대로 둔다
++        for (size_t i = 0; i < pPage->GetObjCount(); ++i)
++        {
++            const SdrPathObj* pPath = dynamic_cast<const SdrPathObj*>(pPage->GetObj(i));
++            if (pPath && pPath->GetPathPoly().count())
++                aResults.push_back(pPath->CloneSdrObject(pView->GetModel()));
++        }
++        if (aResults.empty() || aResults.size() != pPage->GetObjCount())
++            return;
++    }
++
++    if (SdrTextObj* pTextObj = DynCastSdrTextObj(aResults.front().get()))
++    {
++        SdrOutliner& rOutliner = pView->GetModel().GetDrawOutliner(pTextObj);
++        rOutliner.SetUpdateLayout(false);
++        rOutliner.Init(OutlinerMode::TextObject);
++        const OutlinerParaObject* pOld = pTextObj->GetOutlinerParaObject();
++        if (pOld)
++            rOutliner.SetText(*pOld);
++        const sal_Int32 nOldCount = pOld ? rOutliner.GetParagraphCount() : 0;
++        for (size_t i = 0; i < rMarkList.GetMarkCount(); ++i)
++            lcl_AppendTextBox(rOutliner, *rMarkList.GetMark(i)->GetMarkedSdrObj(), GetAttrPool(),
++                              GetLayout());
++        if (rOutliner.GetParagraphCount() > nOldCount && rOutliner.GetEditEngine().GetTextLen())
++            pTextObj->NbcSetOutlinerParaObject(rOutliner.CreateParaObject());
++        rOutliner.Clear();
++    }
++
++    const SdrObject* pLowest = rMarkList.GetMark(0)->GetMarkedSdrObj();
++    const bool bHell = pLowest->GetLayer() == getIDocumentDrawModelAccess().GetHellId();
++    SfxItemSetFixed<RES_SURROUND, RES_SURROUND> aSurround(GetDoc()->GetAttrPool());
++    aSurround.Put(::FindFrameFormat(pLowest)->GetSurround());
++
++    CurrShell aCurr(this);
++    StartAllAction();
++    StartUndo(SwUndoId::START);
++    DelSelectedObj();
++
++    std::vector<SdrObject*> aInserted;
++    for (const rtl::Reference<SdrObject>& xResult : aResults)
++    {
++        xResult->SetName(OUString());
++        xResult->SetLayer(getIDocumentDrawModelAccess().GetHeavenId());
++        pView->UnmarkAll();
++        {
++            ::sw::DrawUndoGuard aGuard(GetDoc()->GetIDocumentUndoRedo());
++            pView->InsertObjectAtView(xResult.get(), *Imp()->GetPageView());
++            ImpEndCreate();
++        }
++        SetObjAttr(aSurround);
++        if (bHell)
++            SelectionToHell();
++        for (size_t i = 0; i < rMarkList.GetMarkCount(); ++i)
++            aInserted.push_back(rMarkList.GetMark(i)->GetMarkedSdrObj());
++    }
++    if (aInserted.size() > 1)
++    {
++        pView->UnmarkAll();
++        for (SdrObject* pObj : aInserted)
++            pView->MarkObj(pObj, Imp()->GetPageView());
++    }
++
++    EndUndo(SwUndoId::END);
++    EndAllAction();
++}
++
+ // The individual objects get a copy of the anchor and the contactobject of the group
+ void SwFEShell::UnGroupSelection()
+ {
+diff --git a/engine/sw/source/uibase/shells/drwbassh.cxx b/engine/sw/source/uibase/shells/drwbassh.cxx
+--- a/engine/sw/source/uibase/shells/drwbassh.cxx
++++ b/engine/sw/source/uibase/shells/drwbassh.cxx
+@@ -24,6 +24,8 @@
+ #include <sfx2/bindings.hxx>
+ #include <sfx2/viewfrm.hxx>
+ #include <svx/svdview.hxx>
++#include <svx/svxids.hrc>
++#include <svl/eitem.hxx>
+ #include <svl/whiter.hxx>
+ #include <svx/swframevalidation.hxx>
+ #include <svx/anchorid.hxx>
+@@ -455,6 +457,30 @@
+             }
+             break;
+ 
++        // 글머리: 도형 병합. PPT(drviews2.cxx)와 같은 함수를 쓴다
++        case SID_POLY_MERGE:
++        case SID_POLY_SUBSTRACT:
++        case SID_POLY_INTERSECT:
++        case FN_DRAW_COMBINE:
++            {
++                const SfxBoolItem* pFragment = rReq.GetArg<SfxBoolItem>(FN_PARAM_1);
++                const bool bFragment = pFragment && pFragment->GetValue();
++                pSh->MergeShapes([nSlotId, bFragment](SdrView& rView) {
++                    if (nSlotId == FN_DRAW_COMBINE)
++                        rView.CombineMarkedObjects(false);
++                    else if (nSlotId == SID_POLY_SUBSTRACT)
++                        rView.MergeMarkedObjects(SdrMergeMode::Subtract);
++                    else if (nSlotId == SID_POLY_INTERSECT)
++                        rView.MergeMarkedObjects(SdrMergeMode::Intersect);
++                    else if (bFragment)
++                        rView.FragmentMarkedObjects();
++                    else
++                        rView.MergeMarkedObjects(SdrMergeMode::Merge);
++                });
++                rBind.InvalidateAll(false);
++            }
++            break;
++
+         case SID_ENTER_GROUP:
+             if (pSh->IsGroupSelected(false))
+             {
+@@ -819,6 +845,13 @@
+                 if ( rSh.GetSelectedObjCount() < 2 || bProtected || !rSh.IsGroupAllowed() )
+                     rSet.DisableItem( nWhich );
+                 break;
++            case SID_POLY_MERGE:
++            case SID_POLY_SUBSTRACT:
++            case SID_POLY_INTERSECT:
++            case FN_DRAW_COMBINE:
++                if ( bProtected || !rSh.IsMergeShapesAllowed() )
++                    rSet.DisableItem( nWhich );
++                break;
+             case SID_UNGROUP:
+                 if ( !rSh.IsGroupSelected(true) || bProtected || !rSh.IsUnGroupAllowed() )
+                     rSet.DisableItem( nWhich );
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index 1d1b638..6799b2a 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -635,8 +635,8 @@
+ 				enabled('RemoveHyperlink')
+ 			)
+ 				all['.uno:RemoveHyperlink'].enabled = 'false';
+-			// 엑셀의 엔진 메뉴에는 도형 병합이 없어 상태를 보고 넣는다
+-			if (type === 'spreadsheet')
++			// Word와 엑셀의 엔진 메뉴에는 도형 병합이 없어 상태를 보고 넣는다
++			if (type !== 'presentation')
+ 				for (const name of ['Merge', 'Combine', 'Intersect', 'Substract']) {
+ 					const command = '.uno:' + name;
+ 					if (app.map.stateChangeHandler.getItemValue(command) === 'enabled')

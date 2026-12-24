@@ -1,0 +1,1236 @@
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+index d428ee6..f21cc56 100644
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1101,7 +1101,7 @@ label.notebookbar.ui-checkbox-label {
+ 	display: grid;
+ }
+ 
+-#Animation.notebookbar .ui-grid button {
++#Animation.notebookbar .ui-grid .ui-pushbutton {
+ 	width: 100%;
+ 	justify-content: start;
+ 	margin: 0px;
+diff --git a/browser/src/control/Control.NotebookbarImpress.js b/browser/src/control/Control.NotebookbarImpress.js
+index e3e0d4e..1863331 100644
+--- a/browser/src/control/Control.NotebookbarImpress.js
++++ b/browser/src/control/Control.NotebookbarImpress.js
+@@ -70,7 +70,42 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 		return optionsToolItems;
+ 	},
+ 
++	// 한자리: 엔진은 애니메이션 탭을 처음 볼 때 그 칸을 만들고, 다른 탭에서는 이동 경로 선을 감춘다
++	selectedTab: function(tabName) {
++		const wasShown = this._isAnimationTabShown();
++		window.L.Control.NotebookbarWriter.prototype.selectedTab.call(this, tabName);
++		if (wasShown || this._isAnimationTabShown())
++			this._reportAnimationTabShown();
++	},
++
++	// 한자리: 엔진이 탭보다 늦게 준비되면 이 칸의 상태를 보내 온다. 그때 다시 알린다
++	onCoreWidgetUpdate: function(control) {
++		if (control.id !== 'animation_tab_shown')
++			return window.L.Control.NotebookbarWriter.prototype.onCoreWidgetUpdate.call(this, control);
++
++		if (control.checked !== this._isAnimationTabShown())
++			this._reportAnimationTabShown();
++		return true;
++	},
++
++	_isAnimationTabShown: function() {
++		return this.isTabSelected(JSDialog.ImpressAnimationTab.getName());
++	},
++
++	_reportAnimationTabShown: function() {
++		app.socket.sendMessage('dialogevent ' + WindowId.Notebookbar + ' ' + JSON.stringify({
++			id: 'animation_tab_shown',
++			cmd: 'change',
++			data: this._isAnimationTabShown() ? 'true' : 'false',
++			type: 'checkbox'
++		}));
++	},
++
+ 	onCallback: function(objectType, eventType, object, data, builder) {
++		// 한자리: 애니메이션 탭의 칸은 사이드바 창과 id가 같다. 창 번호를 못박아 사이드바로 새지 않게 한다
++		if (this._isAnimationTabShown())
++			builder.setWindowId(WindowId.Notebookbar);
++
+ 		// save present from and presentation view preferences
+ 		const setting = this._getSlideshowSetting(object.id);
+ 		if (objectType === 'combobox' && setting) {
+@@ -555,8 +590,9 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 	},
+ 
+ 	getAnimationTab: function() {
+-		// 한자리: tab.getContent()의 칸은 엔진이 채워 주지 않아 비어 보인다. 대신 엔진의 애니메이션 창을 연다
+-		return this.getTabPage(JSDialog.ImpressAnimationTab.getName(), [
++		return this.getTabPage(JSDialog.ImpressAnimationTab.getName(), JSDialog.ImpressAnimationTab.getContent().concat([
++			{ type: 'separator', id: 'animation-pane-break', orientation: 'vertical' },
++			// 한자리: 적용한 효과의 목록은 엔진의 애니메이션 창에 있다
+ 			{
+ 				'id': 'animation-custom-animation',
+ 				'type': 'bigtoolitem',
+@@ -564,7 +600,7 @@ window.L.Control.NotebookbarImpress = window.L.Control.NotebookbarWriter.extend(
+ 				'command': '.uno:CustomAnimation',
+ 				'accessibility': { focusBack: true, combination: 'CA', de: null }
+ 			},
+-		]);
++		]));
+ 	},
+ 
+ 	// The setting that the Present From or the View listbox of the Slide Show tab shows: its
+diff --git a/browser/src/control/Notebookbar.ImpressAnimationTab.ts b/browser/src/control/Notebookbar.ImpressAnimationTab.ts
+index 5e4ee75..eb70626 100644
+--- a/browser/src/control/Notebookbar.ImpressAnimationTab.ts
++++ b/browser/src/control/Notebookbar.ImpressAnimationTab.ts
+@@ -33,121 +33,236 @@ class ImpressAnimationTab implements NotebookbarTab {
+ 	}
+ 
+ 	/* ids have to match animation pane ids from the .ui in the core */
++	// 한자리: 순서는 무료판을 따른다(효과, 매개 변수, 추가, 미리 보기, 시작·시간). animation_tab_로 시작하는 칸은 animationtab.ui에 있다
+ 	public getContent(): NotebookbarTabContent {
+ 		const content = [
+ 			{
+-				id: 'animations-group',
+-				type: 'overflowgroup',
+-				nofold: true,
+-				name: _('Applied Animations'),
++				id: 'animation-effect-group',
++				type: 'grid',
++				rows: 2,
++				cols: 2,
+ 				children: [
+ 					{
+-						id: 'custom_animation_list',
+-						type: 'treelistbox',
+-						entries: [] as any,
+-					} as TreeWidgetJSON,
++						id: 'categorylabel',
++						type: 'fixedtext',
++						text: _('Category'),
++						top: '0',
++						left: '0',
++					} as TextWidget,
++					{
++						id: 'categorylb',
++						type: 'listbox',
++						text: '',
++						entries: [],
++						top: '0',
++						left: '1',
++						labelledBy: 'categorylabel',
++						accessibility: { focusBack: true, combination: 'AC', de: null },
++					} as ListBoxWidget,
++					{
++						id: 'animation_tab_effect_label',
++						type: 'fixedtext',
++						text: _('Effect'),
++						top: '1',
++						left: '0',
++					} as TextWidget,
++					{
++						id: 'animation_tab_effect',
++						type: 'listbox',
++						text: '',
++						entries: [],
++						top: '1',
++						left: '1',
++						labelledBy: 'animation_tab_effect_label',
++						accessibility: { focusBack: true, combination: 'AE', de: null },
++					} as ListBoxWidget,
+ 				],
+-			} as OverflowGroupWidgetJSON,
++			} as GridWidgetJSON,
+ 			{
+-				id: 'animation-addremove-group',
++				id: 'animation-effect-separator',
++				type: 'separator',
++				orientation: 'vertical',
++			} as SeparatorWidgetJSON,
++			{
++				id: 'animation-property-group',
+ 				type: 'grid',
+ 				rows: 2,
+ 				cols: 2,
+ 				children: [
+ 					{
+-						id: 'move_up',
+-						type: 'pushbutton',
+-						text: _('Move Up'),
+-						image: 'images/lc_moveup.svg',
++						id: 'effect_property',
++						type: 'fixedtext',
++						text: _('Direction'),
++						top: '0',
++						left: '0',
++					} as TextWidget,
++					// 엔진이 효과에 맞는 칸(방향, 색, 각도 등)으로 통째로 바꾼다
++					{
++						id: 'EffectFragment',
++						type: 'listbox',
++						text: '',
++						entries: [],
+ 						top: '0',
++						left: '1',
++						labelledBy: 'effect_property',
++						accessibility: { focusBack: true, combination: 'AD', de: null },
++					} as ListBoxWidget,
++					{
++						id: 'more_properties',
++						type: 'pushbutton',
++						text: _('Options'),
++						icon: 'lc_effectpropertypanel.svg',
++						top: '1',
+ 						left: '0',
++						width: '2',
+ 					} as PushButtonWidget,
++				],
++			} as GridWidgetJSON,
++			{
++				id: 'animation-property-separator',
++				type: 'separator',
++				orientation: 'vertical',
++			} as SeparatorWidgetJSON,
++			{
++				id: 'animation-addremove-group',
++				type: 'grid',
++				rows: 2,
++				cols: 2,
++				children: [
+ 					{
+ 						id: 'add_effect',
+ 						type: 'pushbutton',
+ 						text: _('Add'),
+-						image: 'images/lc_insertsheet.svg',
++						icon: 'lc_animationeffects.svg',
++						top: '0',
++						left: '0',
++					} as PushButtonWidget,
++					{
++						id: 'move_up',
++						type: 'pushbutton',
++						text: _('Move Up'),
++						icon: 'lc_moveup.svg',
+ 						top: '0',
+ 						left: '1',
+ 					} as PushButtonWidget,
+ 					{
+-						id: 'move_down',
++						id: 'remove_effect',
+ 						type: 'pushbutton',
+-						text: _('Move Down'),
+-						image: 'images/lc_movedown.svg',
++						text: _('Remove'),
++						icon: 'lc_delete.svg',
+ 						top: '1',
+ 						left: '0',
+ 					} as PushButtonWidget,
+ 					{
+-						id: 'remove_effect',
++						id: 'move_down',
+ 						type: 'pushbutton',
+-						text: _('Remove'),
+-						image: 'images/lc_delete.svg',
++						text: _('Move Down'),
++						icon: 'lc_movedown.svg',
+ 						top: '1',
+ 						left: '1',
+ 					} as PushButtonWidget,
+ 				],
+ 			} as GridWidgetJSON,
+ 			{
+-				id: 'animations-group',
+-				type: 'overflowgroup',
+-				nofold: true,
+-				name: '',
+-				children: [
+-					{
+-						id: 'animation-new-group',
+-						type: 'grid',
+-						rows: 2,
+-						cols: 2,
+-						children: [
+-							{
+-								id: 'categorylabel',
+-								type: 'fixedtext',
+-								text: _('Category'),
+-								top: '0',
+-								left: '0',
+-							} as TextWidget,
+-							{
+-								id: 'categorylb',
+-								type: 'listbox',
+-								text: '',
+-								entries: [],
+-								top: '0',
+-								left: '1',
+-							} as ListBoxWidget,
+-							{
+-								id: 'start_effect',
+-								type: 'fixedtext',
+-								text: _('Start'),
+-								top: '1',
+-								left: '0',
+-							} as TextWidget,
+-							{
+-								id: 'start_effect_list',
+-								type: 'listbox',
+-								text: '',
+-								entries: [],
+-								top: '1',
+-								left: '1',
+-							} as ListBoxWidget,
+-						],
+-					} as GridWidgetJSON,
+-				],
+-			} as OverflowGroupWidgetJSON,
++				id: 'animation-addremove-separator',
++				type: 'separator',
++				orientation: 'vertical',
++			} as SeparatorWidgetJSON,
++			// 엔진은 온라인에서 미리 보기를 꺼 두었다. 지금 슬라이드부터 쇼를 시작해 보여 준다
++			{
++				id: 'animation-preview',
++				type: 'bigcustomtoolitem',
++				text: _('Preview'),
++				tooltip: _('Present Current Slide'),
++				icon: 'lc_presentation-currentslide.svg',
++				command: 'presentation-currentslide',
++				accessibility: { focusBack: true, combination: 'AP', de: null },
++			} as ToolItemWidgetJSON,
++			{
++				id: 'animation-preview-separator',
++				type: 'separator',
++				orientation: 'vertical',
++			} as SeparatorWidgetJSON,
+ 			{
+-				id: 'animations-group',
+-				type: 'overflowgroup',
+-				nofold: true,
+-				name: _('Effect'),
++				id: 'animation-timing-group',
++				type: 'grid',
++				rows: 2,
++				cols: 5,
+ 				children: [
+ 					{
+-						id: 'effect_list',
++						id: 'start_effect',
++						type: 'fixedtext',
++						text: _('Start'),
++						top: '0',
++						left: '0',
++					} as TextWidget,
++					{
++						id: 'start_effect_list',
+ 						type: 'listbox',
+ 						text: '',
+ 						entries: [],
++						top: '0',
++						left: '1',
++						labelledBy: 'start_effect',
++						accessibility: { focusBack: true, combination: 'AS', de: null },
++					} as ListBoxWidget,
++					{
++						id: 'effect_duration',
++						type: 'fixedtext',
++						text: _('Duration'),
++						top: '0',
++						left: '2',
++					} as TextWidget,
++					{
++						id: 'anim_duration',
++						type: 'formattedfield',
++						text: '',
++						top: '0',
++						left: '3',
++						labelledBy: 'effect_duration',
++					},
++					{
++						id: 'animation_tab_rewind',
++						type: 'checkbox',
++						text: _('Rewind'),
++						top: '0',
++						left: '4',
++						accessibility: { focusBack: true, combination: 'AW', de: null },
++					} as CheckboxWidgetJSON,
++					{
++						id: 'animation_tab_repeat_label',
++						type: 'fixedtext',
++						text: _('Repeat'),
++						top: '1',
++						left: '0',
++					} as TextWidget,
++					{
++						id: 'animation_tab_repeat',
++						type: 'listbox',
++						text: '',
++						entries: [],
++						top: '1',
++						left: '1',
++						labelledBy: 'animation_tab_repeat_label',
++						accessibility: { focusBack: true, combination: 'AR', de: null },
+ 					} as ListBoxWidget,
++					{
++						id: 'delay_label',
++						type: 'fixedtext',
++						text: _('Delay'),
++						top: '1',
++						left: '2',
++					} as TextWidget,
++					{
++						id: 'delay_value',
++						type: 'formattedfield',
++						text: '',
++						top: '1',
++						left: '3',
++						labelledBy: 'delay_label',
++					},
+ 				],
+-			} as OverflowGroupWidgetJSON,
++			} as GridWidgetJSON,
+ 		];
+ 
+ 		return content as NotebookbarTabContent;
+diff --git a/engine/officecfg/registry/data/org/openoffice/Office/UI/Controller.xcu b/engine/officecfg/registry/data/org/openoffice/Office/UI/Controller.xcu
+index dcfd69e..51a8dd7 100644
+--- a/engine/officecfg/registry/data/org/openoffice/Office/UI/Controller.xcu
++++ b/engine/officecfg/registry/data/org/openoffice/Office/UI/Controller.xcu
+@@ -1075,6 +1075,17 @@
+             <value>com.sun.star.comp.sd.SlideTransitionsToolBoxControl</value>
+           </prop>
+       </node>
++      <node oor:name="CustomAnimationTab" oor:op="replace">
++        <prop oor:name="Command">
++          <value>.uno:CustomAnimationTab</value>
++        </prop>
++        <prop oor:name="Module">
++          <value>com.sun.star.presentation.PresentationDocument</value>
++        </prop>
++        <prop oor:name="Controller">
++          <value>com.sun.star.comp.sd.SlideTransitionsToolBoxControl</value>
++        </prop>
++      </node>
+       <node oor:name="NumberingToolBox" oor:op="replace">
+         <prop oor:name="Command">
+           <value>.uno:DefaultNumbering</value>
+diff --git a/engine/officecfg/registry/data/org/openoffice/Office/UI/GenericCommands.xcu b/engine/officecfg/registry/data/org/openoffice/Office/UI/GenericCommands.xcu
+index 4515d7f..bd2d13f 100644
+--- a/engine/officecfg/registry/data/org/openoffice/Office/UI/GenericCommands.xcu
++++ b/engine/officecfg/registry/data/org/openoffice/Office/UI/GenericCommands.xcu
+@@ -3487,6 +3487,14 @@ bit 3 (0x8): #define UICOMMANDDESCRIPTION_PROPERTIES_TOGGLEBUTTON 8
+           <value>1</value>
+         </prop>
+       </node>
++      <node oor:name=".uno:CustomAnimationTab" oor:op="replace">
++        <prop oor:name="Label" oor:type="xs:string">
++          <value xml:lang="en-US">Animation</value>
++        </prop>
++        <prop oor:name="Properties" oor:type="xs:int">
++          <value>1</value>
++        </prop>
++      </node>
+       <node oor:name=".uno:SlideTransitionsPane" oor:op="replace">
+         <prop oor:name="Label" oor:type="xs:string">
+           <value xml:lang="en-US">Slide Transitions</value>
+diff --git a/engine/sd/UIConfig_simpress.mk b/engine/sd/UIConfig_simpress.mk
+index f1eebb0..b9022a7 100644
+--- a/engine/sd/UIConfig_simpress.mk
++++ b/engine/sd/UIConfig_simpress.mk
+@@ -107,6 +107,7 @@ $(eval $(call gb_UIConfig_add_toolbarfiles,modules/simpress,\
+ ))
+ 
+ $(eval $(call gb_UIConfig_add_uifiles,modules/simpress,\
++	sd/uiconfig/simpress/ui/animationtab \
+ 	sd/uiconfig/simpress/ui/annotation \
+ 	sd/uiconfig/simpress/ui/annotationtagmenu \
+ 	sd/uiconfig/simpress/ui/clientboxfragment \
+diff --git a/engine/sd/source/ui/animations/CustomAnimationDialog.hxx b/engine/sd/source/ui/animations/CustomAnimationDialog.hxx
+index 4e070a0..d289a71 100644
+--- a/engine/sd/source/ui/animations/CustomAnimationDialog.hxx
++++ b/engine/sd/source/ui/animations/CustomAnimationDialog.hxx
+@@ -99,6 +99,9 @@ public:
+     virtual             cpo::uno::Any getValue() = 0;
+     virtual             void setValue( const cpo::uno::Any& rValue, const OUString& rPresetId ) = 0;
+ 
++    // 한자리: 탭 메뉴에는 창 전체를 다시 보내는 길이 없어 이 칸만 통째로 보낸다
++    void sendToTab() { mxContainer->freeze(); mxContainer->thaw(); }
++
+     static std::unique_ptr<SdPropertySubControl>
+                         create( sal_Int32 nType,
+                                 weld::Label* pLabel,
+diff --git a/engine/sd/source/ui/animations/CustomAnimationPane.cxx b/engine/sd/source/ui/animations/CustomAnimationPane.cxx
+index 8737a7b..b05a738 100644
+--- a/engine/sd/source/ui/animations/CustomAnimationPane.cxx
++++ b/engine/sd/source/ui/animations/CustomAnimationPane.cxx
+@@ -28,7 +28,11 @@
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ #include <com/sun/star/presentation/EffectNodeType.hpp>
+ #include <com/sun/star/presentation/EffectCommands.hpp>
++#include <com/sun/star/animations/AnimationFill.hpp>
+ #include <com/sun/star/animations/AnimationTransformType.hpp>
++#include <com/sun/star/animations/Event.hpp>
++#include <com/sun/star/animations/EventTrigger.hpp>
++#include <com/sun/star/animations/Timing.hpp>
+ #include <com/sun/star/text/XTextRangeCompare.hpp>
+ #include <com/sun/star/container/XEnumerationAccess.hpp>
+ #include <com/sun/star/container/XIndexAccess.hpp>
+@@ -124,7 +128,10 @@ void fillRepeatComboBox(weld::ComboBox& rBox)
+     rBox.append_text(aEndOfSlide);
+ }
+ 
+-CustomAnimationPane::CustomAnimationPane( weld::Widget* pParent, ViewShellBase& rBase )
++// 한자리: 열려 있는 애니메이션 창. 같은 뷰의 탭 메뉴 창과 사이드바 창이 서로를 찾는다
++static std::vector<CustomAnimationPane*> gaOpenPanes;
++
++CustomAnimationPane::CustomAnimationPane( weld::Widget* pParent, ViewShellBase& rBase, weld::Builder* pTabBuilder )
+     : PanelLayout(pParent, u"CustomAnimationsPanel"_ustr, u"modules/simpress/ui/customanimationspanel.ui"_ustr)
+     , mrBase(rBase)
+     // load resources
+@@ -150,6 +157,10 @@ CustomAnimationPane::CustomAnimationPane( weld::Widget* pParent, ViewShellBase&
+     , mxMFStartDelay(m_xBuilder->weld_metric_spin_button(u"delay_value"_ustr, FieldUnit::SECOND))
+     , mxCBAutoPreview(m_xBuilder->weld_check_button(u"auto_preview"_ustr))
+     , mxPBPlay(m_xBuilder->weld_button(u"play"_ustr))
++    , mxLBTabEffect(pTabBuilder ? pTabBuilder->weld_combo_box(u"animation_tab_effect"_ustr) : nullptr)
++    , mxLBTabRepeat(pTabBuilder ? pTabBuilder->weld_combo_box(u"animation_tab_repeat"_ustr) : nullptr)
++    , mxCBTabRewind(pTabBuilder ? pTabBuilder->weld_check_button(u"animation_tab_rewind"_ustr) : nullptr)
++    , mbTabShown(true)
+     , maIdle("sd idle treeview select")
+     , mnLastSelectedAnimation(-1)
+     , mnPropertyType(nPropertyTypeNone)
+@@ -159,7 +170,24 @@ CustomAnimationPane::CustomAnimationPane( weld::Widget* pParent, ViewShellBase&
+     , mnFreeformPathPos(-1)
+     , maLateInitTimer("sd CustomAnimationPane maLateInitTimer")
+ {
++    gaOpenPanes.push_back(this);
++
++    if (isInTab())
++    {
++        fillRepeatComboBox(*mxLBTabRepeat);
++        mxLBTabEffect->connect_changed(LINK(this, CustomAnimationPane, TabEffectHdl));
++        mxLBTabRepeat->connect_changed(LINK(this, CustomAnimationPane, TabRepeatHdl));
++        mxCBTabRewind->connect_toggled(LINK(this, CustomAnimationPane, TabRewindHdl));
++    }
++
+     initialize();
++
++    if (isInTab())
++        sendTabFields();
++
++    // 사이드바 창이 열리면 이동 경로 선은 그쪽이 그린다
++    if (CustomAnimationPane* pTab = isInTab() ? nullptr : getPartner())
++        pTab->updateMotionPathTags();
+ }
+ 
+ css::ui::LayoutSize CustomAnimationPane::GetHeightForWidth(const sal_Int32 /*nWidth*/)
+@@ -223,6 +251,11 @@ CustomAnimationPane::~CustomAnimationPane()
+ {
+     maLateInitTimer.Stop();
+ 
++    std::erase(gaOpenPanes, this);
++    // 한자리: 사이드바 창이 닫히면 잠시 뒤 탭 메뉴 창이 이동 경로 선을 이어 그린다
++    if (CustomAnimationPane* pTab = isInTab() ? nullptr : getPartner())
++        pTab->maLateInitTimer.Start();
++
+     removeListener();
+ 
+     MotionPathTagVector aTags;
+@@ -251,6 +284,56 @@ CustomAnimationPane::~CustomAnimationPane()
+     mxLBCategory.reset();
+     mxFTAnimation.reset();
+     mxLBAnimation.reset();
++    mxLBTabEffect.reset();
++    mxLBTabRepeat.reset();
++    mxCBTabRewind.reset();
++}
++
++weld::Window* CustomAnimationPane::GetFrameWeld() const
++{
++    return isInTab() ? mrBase.GetFrameWeld() : PanelLayout::GetFrameWeld();
++}
++
++void CustomAnimationPane::sendTabFields()
++{
++    // 단위와 범위, 매개 변수 칸의 모양은 바뀔 때만 가므로 탭이 보일 때 통째로 보낸다
++    for (weld::MetricSpinButton* pSpin : { mxCBXDuration.get(), mxMFStartDelay.get() })
++    {
++        pSpin->get_widget().freeze();
++        pSpin->get_widget().thaw();
++    }
++    if (mxLBSubControl)
++        mxLBSubControl->sendToTab();
++}
++
++void CustomAnimationPane::setTabShown( bool bShown )
++{
++    mbTabShown = bShown;
++    if (bShown)
++    {
++        onSelectionChanged();
++        sendTabFields();
++    }
++    else
++        updateMotionPathTags();
++}
++
++CustomAnimationPane* CustomAnimationPane::getPartner() const
++{
++    for (CustomAnimationPane* pPane : gaOpenPanes)
++    {
++        if (&pPane->mrBase == &mrBase && pPane->isInTab() != isInTab())
++            return pPane;
++    }
++    return nullptr;
++}
++
++void CustomAnimationPane::selectEffects( const EffectSequence& rEffects )
++{
++    mxCustomAnimationList->unselect_all();
++    for (const CustomAnimationEffectPtr& pEffect : rEffects)
++        mxCustomAnimationList->select(pEffect);
++    maListSelection = rEffects;
+ }
+ 
+ void CustomAnimationPane::addUndo()
+@@ -267,13 +350,15 @@ void CustomAnimationPane::addUndo()
+ void CustomAnimationPane::addListener()
+ {
+     Link<sdtools::EventMultiplexerEvent&,void> aLink( LINK(this,CustomAnimationPane,EventMultiplexerListener) );
+-    mrBase.GetEventMultiplexer()->AddEventListener(aLink);
++    mpEventMultiplexer = mrBase.GetEventMultiplexer();
++    mpEventMultiplexer->AddEventListener(aLink);
+ }
+ 
+ void CustomAnimationPane::removeListener()
+ {
+     Link<sdtools::EventMultiplexerEvent&,void> aLink( LINK(this,CustomAnimationPane,EventMultiplexerListener) );
+-    mrBase.GetEventMultiplexer()->RemoveEventListener( aLink );
++    if (mpEventMultiplexer)
++        mpEventMultiplexer->RemoveEventListener( aLink );
+ }
+ 
+ IMPL_LINK(CustomAnimationPane,EventMultiplexerListener,
+@@ -446,6 +531,10 @@ OUString getPropertyName( sal_Int32 nPropertyType )
+ 
+ void CustomAnimationPane::updateControls()
+ {
++    // 한자리: 보이지 않는 탭은 고치지 않는다. 다시 보일 때 setTabShown이 맞춘다
++    if (isInTab() && !mbTabShown)
++        return;
++
+     mxFTDuration->set_sensitive(mxView.is());
+     mxCBXDuration->set_sensitive(mxView.is());
+     mxCustomAnimationList->set_sensitive(mxView.is());
+@@ -479,6 +568,12 @@ void CustomAnimationPane::updateControls()
+         mxLBAnimation->clear();
+         mnLastSelectedAnimation = -1;
+         mxCustomAnimationList->clear();
++        if (isInTab())
++        {
++            mxLBTabEffect->set_sensitive(false);
++            mxLBTabRepeat->set_sensitive(false);
++            mxCBTabRewind->set_sensitive(false);
++        }
+         return;
+     }
+ 
+@@ -487,8 +582,10 @@ void CustomAnimationPane::updateControls()
+     mxPBAddEffect->set_sensitive( maViewSelection.hasValue() );
+     mxPBRemoveEffect->set_sensitive(nSelectionCount != 0);
+     bool bIsSelected = (nSelectionCount > 0);
++    // 한자리: 탭 메뉴에서는 효과가 없는 도형에도 효과를 바로 고를 수 있다
++    const bool bCanAdd = isInTab() && !bIsSelected && maViewSelection.hasValue();
+ 
+-    if(bIsSelected)
++    if(bIsSelected || bCanAdd)
+     {
+         mxFTAnimation->set_sensitive(true);
+         mxLBAnimation->set_sensitive(true);
+@@ -501,8 +598,10 @@ void CustomAnimationPane::updateControls()
+         mnLastSelectedAnimation = -1;
+     }
+ 
+-    mxLBCategory->set_sensitive(bIsSelected);
+-    mxFTCategory->set_sensitive(bIsSelected);
++    mxLBCategory->set_sensitive(bIsSelected || bCanAdd);
++    mxFTCategory->set_sensitive(bIsSelected || bCanAdd);
++    if (isInTab())
++        mxLBTabEffect->set_sensitive(bIsSelected || bCanAdd);
+ 
+     mxFTStart->set_sensitive(nSelectionCount > 0);
+     mxLBStart->set_sensitive(nSelectionCount > 0);
+@@ -547,6 +646,8 @@ void CustomAnimationPane::updateControls()
+             // then create new control, to keep correct pointers for actions
+             mxLBSubControl = SdPropertySubControl::create(nNewPropertyType, mxFTProperty.get(), mxPlaceholderBox.get(), GetFrameWeld(), aValue, pEffect->getPresetId(), LINK(this, CustomAnimationPane, implPropertyHdl));
+             mnSubControlType = nNewPropertyType;
++            if (isInTab() && mxLBSubControl)
++                mxLBSubControl->sendToTab();
+         }
+         else
+         {
+@@ -652,9 +753,45 @@ void CustomAnimationPane::updateControls()
+         mxMFStartDelay->set_sensitive(true);
+         double fBegin = pEffect->getBegin();
+         mxMFStartDelay->set_value(fBegin*10.0, FieldUnit::NONE);
++
++        if (isInTab())
++        {
++            mxLBTabEffect->set_active(
++                mxLBTabEffect->find_id(OUString::number(mnLastSelectedAnimation)));
++
++            // 값의 뜻은 CustomAnimationDurationTabPage와 같다
++            const Any aRepeat(pEffect->getRepeatCount());
++            double fRepeat = 0.0;
++            int nRepeatPos = 0;
++            if (aRepeat.hasValue() && !(aRepeat >>= fRepeat))
++                nRepeatPos = pEffect->getEnd().hasValue() ? 6 : 7;
++            else if (fRepeat != 0.0)
++                nRepeatPos = mxLBTabRepeat->find_text(OUString::number(fRepeat));
++            mxLBTabRepeat->set_active(nRepeatPos);
++            mxCBTabRewind->set_active(pEffect->getFill() == AnimationFill::REMOVE);
++            mxLBTabRepeat->set_sensitive(bHasSpeed);
++            mxCBTabRewind->set_sensitive(bHasSpeed);
++        }
+     }
+     else
+     {
++        if (isInTab())
++        {
++            if (bCanAdd)
++            {
++                if (mxLBCategory->get_active() == -1)
++                    mxLBCategory->set_active(0);
++                // shortcut: 글자 전용 효과는 효과를 하나 넣은 뒤에 보인다, 도형의 글자를 여기서 살피면 없앤다
++                fillAnimationLB(false);
++            }
++            else
++                mxLBTabEffect->set_active(-1);
++            mxLBTabRepeat->set_active(-1);
++            mxCBTabRewind->set_active(false);
++            mxLBTabRepeat->set_sensitive(false);
++            mxCBTabRewind->set_sensitive(false);
++        }
++
+         // use an empty direction box to fill the space
+         if (!mxLBSubControl || mnSubControlType != nPropertyTypeDirection)
+         {
+@@ -663,6 +800,8 @@ void CustomAnimationPane::updateControls()
+             // then create new control, to keep correct pointers for actions
+             mxLBSubControl = SdPropertySubControl::create(nPropertyTypeDirection, mxFTProperty.get(), mxPlaceholderBox.get(), GetFrameWeld(), cpo::uno::Any(), OUString(), LINK(this, CustomAnimationPane, implPropertyHdl));
+             mnSubControlType = nPropertyTypeDirection;
++            if (isInTab() && mxLBSubControl)
++                mxLBSubControl->sendToTab();
+         }
+         else
+             mxLBSubControl->setValue(cpo::uno::Any(), OUString());
+@@ -740,6 +879,14 @@ void CustomAnimationPane::updateControls()
+     mxCBAutoPreview->set_active(pOptions->IsPreviewChangedEffects());
+ 
+     updateMotionPathTags();
++
++    // 한자리: 두 창이 있으면 목록이 있는 사이드바 창에서 고른 효과를 탭 메뉴 창이 따른다
++    CustomAnimationPane* pTab = isInTab() ? nullptr : getPartner();
++    if (pTab && pTab->maListSelection != maListSelection)
++    {
++        pTab->selectEffects(maListSelection);
++        pTab->updateControls();
++    }
+ }
+ 
+ static bool updateMotionPathImpl( CustomAnimationPane& rPane, ::sd::View& rView,  EffectSequence::iterator aIter, const EffectSequence::iterator& aEnd, MotionPathTagVector& rOldTags, MotionPathTagVector& rNewTags )
+@@ -795,7 +942,8 @@ void CustomAnimationPane::updateMotionPathTags()
+             pView = xViewShell->GetView();
+     }
+ 
+-    if (mpMainSequence && pView)
++    // 한자리: 탭 메뉴 창은 애니메이션 탭이 보이고 사이드바 창이 없을 때만 그린다
++    if (mpMainSequence && pView && (!isInTab() || (mbTabShown && !getPartner())))
+     {
+         bChanges = updateMotionPathImpl( *this, *pView, mpMainSequence->getBegin(), mpMainSequence->getEnd(), aTags, maMotionPathTags );
+ 
+@@ -821,7 +969,7 @@ void CustomAnimationPane::updateMotionPathTags()
+ 
+ void CustomAnimationPane::onSelectionChanged()
+ {
+-    if( maSelectionLock.isLocked() )
++    if( maSelectionLock.isLocked() || (isInTab() && !mbTabShown) )
+         return;
+ 
+     ScopeLockGuard aGuard( maSelectionLock );
+@@ -829,7 +977,10 @@ void CustomAnimationPane::onSelectionChanged()
+     if( mxView.is() ) try
+     {
+         maViewSelection = mxView->getSelection();
+-        mxCustomAnimationList->onSelectionChanged( maViewSelection );
++        if (CustomAnimationPane* pSidebar = isInTab() ? getPartner() : nullptr)
++            selectEffects( pSidebar->maListSelection );
++        else
++            mxCustomAnimationList->onSelectionChanged( maViewSelection );
+         updateControls();
+     }
+     catch( cpo::uno::Exception& )
+@@ -1865,6 +2016,13 @@ void CustomAnimationPane::onAdd()
+     mrBase.GetDocShell()->SetModified();
+ 
+     updateControls();
++
++    // 한자리: 탭 메뉴에서 넣은 효과를 사이드바 창도 고른다
++    if (CustomAnimationPane* pSidebar = isInTab() ? getPartner() : nullptr)
++    {
++        pSidebar->selectEffects(mxCustomAnimationList->getSelection());
++        pSidebar->updateControls();
++    }
+ }
+ 
+ void CustomAnimationPane::onRemove()
+@@ -2104,6 +2262,69 @@ IMPL_LINK_NOARG(CustomAnimationPane, implPropertyHdl, LinkParamNone*, void)
+ IMPL_LINK_NOARG(CustomAnimationPane, DelayModifiedHdl, weld::MetricSpinButton&, void)
+ {
+     addUndo();
++    // 한자리: 폰에서 +/-만 누르면 칸에 들어간 적이 없어 나가는 알림도 오지 않는다
++    if (isInTab())
++        DelayLoseFocusHdl(mxMFStartDelay->get_widget());
++}
++
++// 한자리: 여기부터 셋은 탭 메뉴에만 있는 칸
++IMPL_LINK_NOARG(CustomAnimationPane, TabEffectHdl, weld::ComboBox&, void)
++{
++    const OUString sRow = mxLBTabEffect->get_active_id();
++    if (sRow.isEmpty()) // 없음
++    {
++        onRemove();
++        return;
++    }
++
++    mxLBAnimation->select(sRow.toInt32());
++    if (maListSelection.empty())
++        onAdd();
++    else
++        maIdle.Start();
++}
++
++IMPL_LINK_NOARG(CustomAnimationPane, TabRepeatHdl, weld::ComboBox&, void)
++{
++    const int nPos = mxLBTabRepeat->get_active();
++    if (nPos == -1)
++        return;
++
++    // 값의 뜻은 CustomAnimationDurationTabPage와 같다
++    Any aRepeat;
++    Any aEnd;
++    if (nPos == 6)
++    {
++        css::animations::Event aEvent;
++        aEvent.Trigger = EventTrigger::ON_NEXT;
++        aEvent.Repeat = 0;
++        aEnd <<= aEvent;
++    }
++    if (nPos >= 6)
++        aRepeat <<= Timing_INDEFINITE;
++    else if (nPos > 0)
++        aRepeat <<= mxLBTabRepeat->get_active_text().toDouble();
++
++    setEffectTiming(nHandleRepeat, aRepeat, aEnd);
++}
++
++IMPL_LINK_NOARG(CustomAnimationPane, TabRewindHdl, weld::Toggleable&, void)
++{
++    setEffectTiming(nHandleRewind,
++                    Any(mxCBTabRewind->get_active() ? AnimationFill::REMOVE : AnimationFill::HOLD),
++                    Any());
++}
++
++void CustomAnimationPane::setEffectTiming( sal_Int32 nHandle, const Any& rValue, const Any& rEnd )
++{
++    std::unique_ptr<STLPropertySet> pSet = CustomAnimationDialog::createDefaultSet();
++    pSet->setPropertyValue(nHandle, rValue);
++    if (nHandle == nHandleRepeat)
++        pSet->setPropertyValue(nHandleEnd, rEnd);
++
++    addUndo();
++    changeSelection(pSet.get(), pSet.get());
++    updateControls();
+ }
+ 
+ IMPL_LINK_NOARG(CustomAnimationPane, DelayLoseFocusHdl, weld::Widget&, void)
+@@ -2316,6 +2537,22 @@ sal_Int32 CustomAnimationPane::fillAnimationLB( bool bHasText )
+     if (mxLBAnimation->n_children() == nOldEntryCount)
+         mxLBAnimation->vadjustment_set_value(nOldScrollPos);
+ 
++    // 한자리: 탭 메뉴에서는 같은 목록을 한 줄 상자로 보인다. id는 목록의 줄 번호이고 "없음"은 비어 있다
++    if (isInTab())
++    {
++        mxLBTabEffect->freeze();
++        mxLBTabEffect->clear();
++        mxLBTabEffect->append_text(SdResId(STR_CUSTOMANIMATION_REPEAT_NONE));
++        for (int nRow = 0; nRow < mxLBAnimation->n_children(); ++nRow)
++        {
++            if (!mxLBAnimation->get_text_emphasis(nRow, 0))
++                mxLBTabEffect->append(OUString::number(nRow), mxLBAnimation->get_text(nRow));
++        }
++        mxLBTabEffect->thaw();
++        if (maListSelection.empty())
++            mxLBTabEffect->set_active(0);
++    }
++
+     return nFirstEffect;
+ }
+ 
+@@ -2469,6 +2706,10 @@ void CustomAnimationPane::onSelect()
+     maListSelection = mxCustomAnimationList->getSelection();
+     updateControls();
+ 
++    // 한자리: 탭 메뉴에는 목록이 보이지 않는다. 슬라이드의 선택은 사용자가 고른 대로 둔다
++    if( isInTab() )
++        return;
++
+     // mark shapes from selected effects
+     if( maSelectionLock.isLocked() )
+         return;
+diff --git a/engine/sd/source/ui/controller/SlideTransitionsToolBoxControl.cxx b/engine/sd/source/ui/controller/SlideTransitionsToolBoxControl.cxx
+index 79b202e..43e82dd 100644
+--- a/engine/sd/source/ui/controller/SlideTransitionsToolBoxControl.cxx
++++ b/engine/sd/source/ui/controller/SlideTransitionsToolBoxControl.cxx
+@@ -12,6 +12,7 @@
+ #include <vcl/svapp.hxx>
+ #include <toolkit/helper/vclunohelper.hxx>
+ #include <SlideTransitionPane.hxx>
++#include <CustomAnimationPane.hxx>
+ #include <ViewShellBase.hxx>
+ #include <sfx2/viewsh.hxx>
+ #include "SlideTransitionsToolBoxControl.hxx"
+@@ -63,7 +64,10 @@ cpo::uno::Reference<css::awt::XWindow> SlideTransitionsToolBoxControl::createIte
+ 
+         if (pViewShellBase)
+         {
+-            m_xVclBox = VclPtr<SlideTransitionsPaneWrapper>::Create(pParent, *pViewShellBase);
++            if (m_aCommandURL == ".uno:CustomAnimationTab")
++                m_xVclBox = VclPtr<CustomAnimationTabWrapper>::Create(pParent, *pViewShellBase);
++            else
++                m_xVclBox = VclPtr<SlideTransitionsPaneWrapper>::Create(pParent, *pViewShellBase);
+             xItemWindow = VCLUnoHelper::GetInterface(m_xVclBox.get());
+         }
+     }
+@@ -122,4 +126,37 @@ void SlideTransitionsPaneWrapper::dispose()
+     InterimItemWindow::dispose();
+ }
+ 
++CustomAnimationTabWrapper::CustomAnimationTabWrapper(vcl::Window* pParent,
++                                                     sd::ViewShellBase& rBase)
++    : InterimItemWindow(pParent, u"modules/simpress/ui/animationtab.ui"_ustr,
++                        u"AnimationTab"_ustr, true,
++                        reinterpret_cast<sal_uInt64>(SfxViewShell::Current()))
++    , m_rBase(rBase)
++    , m_xShown(m_xBuilder->weld_check_button(u"animation_tab_shown"_ustr))
++{
++    m_xShown->connect_toggled(LINK(this, CustomAnimationTabWrapper, ShownHdl));
++    // 이미 애니메이션 탭을 보고 있던 화면은 이 알림을 받고 보고 있다고 답한다
++    m_xShown->set_active(false);
++    SetSizePixel(GetOptimalSize());
++}
++
++CustomAnimationTabWrapper::~CustomAnimationTabWrapper() { disposeOnce(); }
++
++void CustomAnimationTabWrapper::dispose()
++{
++    m_xAnimationPane.reset();
++    m_xShown.reset();
++    InterimItemWindow::dispose();
++}
++
++IMPL_LINK(CustomAnimationTabWrapper, ShownHdl, weld::Toggleable&, rButton, void)
++{
++    const bool bShown = rButton.get_active();
++    if (m_xAnimationPane)
++        m_xAnimationPane->setTabShown(bShown);
++    else if (bShown)
++        m_xAnimationPane = std::make_unique<sd::CustomAnimationPane>(m_xContainer.get(), m_rBase,
++                                                                     m_xBuilder.get());
++}
++
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/sd/source/ui/controller/SlideTransitionsToolBoxControl.hxx b/engine/sd/source/ui/controller/SlideTransitionsToolBoxControl.hxx
+index 1291c75..90e1315 100644
+--- a/engine/sd/source/ui/controller/SlideTransitionsToolBoxControl.hxx
++++ b/engine/sd/source/ui/controller/SlideTransitionsToolBoxControl.hxx
+@@ -11,6 +11,7 @@
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+ #include <vcl/vclptr.hxx>
+ #include <SlideTransitionPane.hxx>
++#include <CustomAnimationPane.hxx>
+ #include <vcl/InterimItemWindow.hxx>
+ 
+ // Used to put transition pane to the notebookbar
+@@ -27,12 +28,28 @@ public:
+     void SetOptimalSize(); // Add this method
+ };
+ 
++// 한자리: 애니메이션 창을 탭 메뉴에 넣는다. 여는 시간이 늘지 않게 탭을 처음 볼 때 만든다
++class CustomAnimationTabWrapper final : public InterimItemWindow
++{
++private:
++    sd::ViewShellBase& m_rBase;
++    std::unique_ptr<weld::CheckButton> m_xShown;
++    std::unique_ptr<sd::CustomAnimationPane> m_xAnimationPane;
++
++    DECL_LINK(ShownHdl, weld::Toggleable&, void);
++
++public:
++    CustomAnimationTabWrapper(vcl::Window* pParent, sd::ViewShellBase& rBase);
++    virtual ~CustomAnimationTabWrapper() override;
++    virtual void dispose() override;
++};
++
+ using SlideTransitionsToolBoxControl_Base
+     = cppu::ImplInheritanceHelper<svt::ToolboxController, css::lang::XServiceInfo>;
+ 
+ class SlideTransitionsToolBoxControl final : public SlideTransitionsToolBoxControl_Base
+ {
+-    VclPtr<SlideTransitionsPaneWrapper> m_xVclBox;
++    VclPtr<InterimItemWindow> m_xVclBox;
+ 
+ public:
+     SlideTransitionsToolBoxControl();
+diff --git a/engine/sd/source/ui/inc/CustomAnimationPane.hxx b/engine/sd/source/ui/inc/CustomAnimationPane.hxx
+index d854f0e..d189fd9 100644
+--- a/engine/sd/source/ui/inc/CustomAnimationPane.hxx
++++ b/engine/sd/source/ui/inc/CustomAnimationPane.hxx
+@@ -28,9 +28,9 @@
+ #include <vector>
+ 
+ namespace com::sun::star::drawing { class XDrawPage; }
+-namespace weld { class ComboBox; }
++namespace weld { class Builder; class CheckButton; class ComboBox; }
+ namespace com::sun::star::animations { class XAnimationNode; }
+-namespace sdtools { class EventMultiplexerEvent; }
++namespace sdtools { class EventMultiplexer; class EventMultiplexerEvent; }
+ 
+ enum class PathKind { NONE, CURVE, POLYGON, FREEFORM };
+ 
+@@ -50,7 +50,9 @@ class CustomAnimationPane final : public PanelLayout
+ {
+     friend class MotionPathTag;
+ public:
+-    CustomAnimationPane(weld::Widget* pParent, ViewShellBase& rBase);
++    /// 한자리: pTabBuilder는 탭 메뉴에 넣을 때만 준다(animationtab.ui)
++    CustomAnimationPane(weld::Widget* pParent, ViewShellBase& rBase,
++                        weld::Builder* pTabBuilder = nullptr);
+     virtual ~CustomAnimationPane() override;
+ 
+     // ILayoutableWindow
+@@ -79,7 +81,20 @@ public:
+     double getDuration() const;
+     void updatePathFromMotionPathTag( const rtl::Reference< MotionPathTag >& xTag );
+ 
++    /// 한자리: 애니메이션 탭이 보이는지 알린다. 다른 탭에서는 이동 경로 선을 감춘다
++    void setTabShown( bool bShown );
++
+ private:
++    virtual weld::Window* GetFrameWeld() const override;
++
++    // 한자리: 탭 메뉴 창과 사이드바 창이 같이 있을 때 고른 효과를 서로 맞춘다
++    bool isInTab() const { return mxLBTabEffect != nullptr; }
++    CustomAnimationPane* getPartner() const;
++    void sendTabFields();
++    void selectEffects( const EffectSequence& rEffects );
++    void setEffectTiming( sal_Int32 nHandle, const cpo::uno::Any& rValue,
++                          const cpo::uno::Any& rEnd );
++
+     void initialize();
+     void addListener();
+     void removeListener();
+@@ -111,10 +126,15 @@ private:
+     DECL_LINK( UpdateAnimationLB, weld::ComboBox&, void );
+     DECL_LINK( AnimationSelectHdl, weld::TreeView&, void );
+     DECL_LINK( SelectionHandler, Timer*, void );
++    DECL_LINK( TabEffectHdl, weld::ComboBox&, void );
++    DECL_LINK( TabRepeatHdl, weld::ComboBox&, void );
++    DECL_LINK( TabRewindHdl, weld::Toggleable&, void );
+     void implControlHdl(const weld::Widget* pControl);
+ 
+ private:
+     ViewShellBase& mrBase;
++    // 한자리: 탭 메뉴는 문서보다 늦게 닫힐 수 있어 전환 창처럼 쥐고 있는다
++    std::shared_ptr<sdtools::EventMultiplexer> mpEventMultiplexer;
+ 
+     // UI Elements
+     std::unique_ptr<weld::Label> mxFTAnimation;
+@@ -139,6 +159,12 @@ private:
+     std::unique_ptr<weld::CheckButton> mxCBAutoPreview;
+     std::unique_ptr<weld::Button> mxPBPlay;
+ 
++    // 한자리: 탭 메뉴에만 있는 칸
++    std::unique_ptr<weld::ComboBox> mxLBTabEffect;
++    std::unique_ptr<weld::ComboBox> mxLBTabRepeat;
++    std::unique_ptr<weld::CheckButton> mxCBTabRewind;
++    bool mbTabShown;
++
+     Idle maIdle;
+ 
+     OUString    maStrProperty;
+diff --git a/engine/sd/uiconfig/simpress/ui/animationtab.ui b/engine/sd/uiconfig/simpress/ui/animationtab.ui
+new file mode 100644
+index 0000000..68adafb
+--- /dev/null
++++ b/engine/sd/uiconfig/simpress/ui/animationtab.ui
+@@ -0,0 +1,70 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!-- 한자리: 애니메이션 탭에만 있는 칸. 보이는 이름은 browser의 ImpressAnimationTab이 붙인다 -->
++<interface domain="sd">
++  <requires lib="gtk+" version="3.24"/>
++  <object class="GtkBox" id="AnimationTab">
++    <property name="visible">True</property>
++    <property name="can-focus">False</property>
++    <property name="orientation">vertical</property>
++    <child>
++      <object class="GtkCheckButton" id="animation_tab_shown">
++        <property name="label">Shown</property>
++        <property name="visible">True</property>
++        <property name="can-focus">True</property>
++        <property name="receives-default">False</property>
++        <property name="draw-indicator">True</property>
++      </object>
++      <packing>
++        <property name="expand">False</property>
++        <property name="fill">True</property>
++        <property name="position">0</property>
++      </packing>
++    </child>
++    <child>
++      <object class="GtkComboBoxText" id="animation_tab_effect">
++        <property name="visible">True</property>
++        <property name="can-focus">False</property>
++        <child internal-child="accessible">
++          <object class="AtkObject" id="animation_tab_effect-atkobject">
++            <property name="AtkObject::accessible-name">Effect</property>
++          </object>
++        </child>
++      </object>
++      <packing>
++        <property name="expand">False</property>
++        <property name="fill">True</property>
++        <property name="position">1</property>
++      </packing>
++    </child>
++    <child>
++      <object class="GtkComboBoxText" id="animation_tab_repeat">
++        <property name="visible">True</property>
++        <property name="can-focus">False</property>
++        <child internal-child="accessible">
++          <object class="AtkObject" id="animation_tab_repeat-atkobject">
++            <property name="AtkObject::accessible-name">Repeat</property>
++          </object>
++        </child>
++      </object>
++      <packing>
++        <property name="expand">False</property>
++        <property name="fill">True</property>
++        <property name="position">2</property>
++      </packing>
++    </child>
++    <child>
++      <object class="GtkCheckButton" id="animation_tab_rewind">
++        <property name="label">Rewind</property>
++        <property name="visible">True</property>
++        <property name="can-focus">True</property>
++        <property name="receives-default">False</property>
++        <property name="draw-indicator">True</property>
++      </object>
++      <packing>
++        <property name="expand">False</property>
++        <property name="fill">True</property>
++        <property name="position">3</property>
++      </packing>
++    </child>
++  </object>
++</interface>
+diff --git a/engine/sd/uiconfig/simpress/ui/notebookbar_online.ui b/engine/sd/uiconfig/simpress/ui/notebookbar_online.ui
+index ba15588..39734e7 100644
+--- a/engine/sd/uiconfig/simpress/ui/notebookbar_online.ui
++++ b/engine/sd/uiconfig/simpress/ui/notebookbar_online.ui
+@@ -141,6 +141,30 @@
+             <property name="position">2</property>
+           </packing>
+         </child>
++        <child>
++          <object class="sfxlo-NotebookbarToolBox" id="custom_animation_tab">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="margin-start">5</property>
++            <child>
++              <object class="GtkToolButton" id="Animation-CustomAnimationTab">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="action-name">.uno:CustomAnimationTab</property>
++                <property name="use-underline">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="homogeneous">True</property>
++              </packing>
++            </child>
++          </object>
++          <packing>
++            <property name="expand">False</property>
++            <property name="fill">True</property>
++            <property name="position">2</property>
++          </packing>
++        </child>
+         <child>
+           <object class="sfxlo-NotebookbarToolBox" id="theme_colors_pane">
+             <property name="visible">True</property>
+diff --git a/engine/solenv/sanitizers/ui/modules/simpress.suppr b/engine/solenv/sanitizers/ui/modules/simpress.suppr
+index d9c78f4..32dfd23 100644
+--- a/engine/solenv/sanitizers/ui/modules/simpress.suppr
++++ b/engine/solenv/sanitizers/ui/modules/simpress.suppr
+@@ -21,5 +21,6 @@ sd/uiconfig/simpress/ui/notebookbar_online.ui://GtkToolButton[@id='Home-CharFont
+ sd/uiconfig/simpress/ui/notebookbar_online.ui://GtkToolButton[@id='Home-FontHeight'] button-no-label
+ sd/uiconfig/simpress/ui/notebookbar_online.ui://GtkToolButton[@id='MasterSlide-MasterSlidePane'] button-no-label
+ sd/uiconfig/simpress/ui/notebookbar_online.ui://GtkToolButton[@id='Transitions-SlideTransitionsPane'] button-no-label
++sd/uiconfig/simpress/ui/notebookbar_online.ui://GtkToolButton[@id='Animation-CustomAnimationTab'] button-no-label
+ sd/uiconfig/simpress/ui/notebookbar_online.ui://GtkToolButton[@id='Theme-ThemeColorsPane'] button-no-label
+ 
+diff --git a/engine/vcl/jsdialog/enabled.cxx b/engine/vcl/jsdialog/enabled.cxx
+index cbcd3d7..5594ac7 100644
+--- a/engine/vcl/jsdialog/enabled.cxx
++++ b/engine/vcl/jsdialog/enabled.cxx
+@@ -633,6 +633,7 @@ constexpr auto NotebookbarList
+         { u"svx/ui/fontsizebox.ui" },
+         { u"svx/ui/stylespreview.ui" },
+         { u"svx/ui/themeselectorpanel.ui" },
++        { u"modules/simpress/ui/animationtab.ui" },
+         // not interim builder, but regular builder:
+         { u"modules/simpress/ui/masterpagepanelall.ui" },
+         { u"modules/simpress/ui/masterpagepanel.ui" },
+diff --git a/engine/vcl/jsdialog/jsdialogbuilder.cxx b/engine/vcl/jsdialog/jsdialogbuilder.cxx
+index 8bf8f23..c7a3bc6 100644
+--- a/engine/vcl/jsdialog/jsdialogbuilder.cxx
++++ b/engine/vcl/jsdialog/jsdialogbuilder.cxx
+@@ -13,6 +13,7 @@
+ #include <iconview.hxx>
+ #include <customwidget.hxx>
+ #include <vcl/menu.hxx>
++#include <vcl/notebookbar/notebookbar.hxx>
+ #include <vcl/settings.hxx>
+ #include <vcl/svapp.hxx>
+ #include <vcl/toolbox.hxx>
+@@ -350,9 +351,18 @@ std::unique_ptr<JSInstanceBuilder> JSInstanceBuilder::CreateSidebarBuilder(weld:
+                                                                            const OUString& jsonType,
+                                                                            sal_uInt64 nKitWindowId)
+ {
++    // 한자리: 탭 메뉴 안에 만든 사이드바 창(애니메이션)은 탭 메뉴의 칸으로 보낸다
++    bool bInNotebookbar = false;
++    if (jsonType == "sidebar")
++    {
++        for (vcl::Window* pWindow = extract_sal_widget(pParent); pWindow && !bInNotebookbar;
++             pWindow = pWindow->GetParent())
++            bInNotebookbar = dynamic_cast<NotebookBar*>(pWindow) != nullptr;
++    }
++
+     return std::make_unique<JSInstanceBuilder>(pParent, nullptr, rUIRoot, rUIFile,
+                                                JSInstanceBuilder::Type::Sidebar, nKitWindowId,
+-                                               jsonType);
++                                               bInNotebookbar ? u"notebookbar"_ustr : jsonType);
+ }
+ 
+ std::unique_ptr<JSInstanceBuilder> JSInstanceBuilder::CreatePopupBuilder(weld::Widget* pParent,

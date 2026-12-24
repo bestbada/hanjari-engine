@@ -1,0 +1,238 @@
+diff --git a/browser/mocha_tests/Shortcuts.test.ts b/browser/mocha_tests/Shortcuts.test.ts
+index 2215d19..d53657e 100644
+--- a/browser/mocha_tests/Shortcuts.test.ts
++++ b/browser/mocha_tests/Shortcuts.test.ts
+@@ -220,9 +220,10 @@ describe('KeyboardShortcuts', function () {
+ 	describe('getLanguageLabels()', function () {
+ 		const labels = (docType: string) => {
+ 			const found: Record<string, string[]> = {};
+-			for (const entry of (
+-				window as any
+-			).KeyboardShortcuts.getLanguageLabels('ko-KR', docType))
++			for (const entry of (window as any).KeyboardShortcuts.getLanguageLabels(
++				'ko-KR',
++				docType,
++			))
+ 				found[entry.command] = entry.labels;
+ 			return found;
+ 		};
+@@ -237,6 +238,14 @@ describe('KeyboardShortcuts', function () {
+ 			nodeassert.deepStrictEqual(calc['.uno:SelectColumn'], ['Ctrl+Space']);
+ 		});
+ 
++		it('uses the commands that the document type has', function () {
++			const impress = labels('presentation');
++			nodeassert.deepStrictEqual(impress['.uno:SetDefault'], ['Ctrl+Space']);
++			nodeassert.strictEqual(impress['.uno:ResetAttributes'], undefined);
++			for (const docType of ['text', 'spreadsheet', 'presentation'])
++				nodeassert.deepStrictEqual(labels(docType)['.uno:Grow'], ['Ctrl+]']);
++		});
++
+ 		it('keeps to the document type', function () {
+ 			nodeassert.strictEqual(labels('text')['.uno:DeleteCell'], undefined);
+ 			nodeassert.deepStrictEqual(labels('text')['.uno:ControlCodes'], [
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+index 03f4f65..50e8b78 100644
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -591,6 +591,26 @@ class Dispatcher {
+ 			app.map.uiManager.toggleRuler();
+ 		};
+ 
++		this.actionsMap['hanjarifiletab'] = () => {
++			document.getElementById('File-tab-label')?.click();
++		};
++
++		// 방금 붙여넣은 것을 되돌리고 다르게 붙인다. 글자 커서가 없으면 그림이나 도형이라 글만 남길 수 없다
++		this.actionsMap['hanjarirepaste'] = () => {
++			app.map.keyboard.justPasted = false;
++			const command =
++				app.file.textCursor.visible ? '.uno:PasteUnformatted'
++				: (
++					app.map.getDocType() === 'spreadsheet' &&
++					!GraphicSelection.hasActiveSelection()
++				) ?
++					'.uno:PasteTransposed'
++				:	'';
++			if (!command) return;
++			app.map.sendUnoCommand('.uno:Undo');
++			app.map.sendUnoCommand(command);
++		};
++
+ 		this.actionsMap['togglenavigator'] = () => {
+ 			app.map.navigator?.toggleFromShortcut();
+ 		};
+diff --git a/browser/src/map/handler/Map.Keyboard.js b/browser/src/map/handler/Map.Keyboard.js
+index 586eee4..8603051 100644
+--- a/browser/src/map/handler/Map.Keyboard.js
++++ b/browser/src/map/handler/Map.Keyboard.js
+@@ -458,6 +458,7 @@ window.L.Map.Keyboard = window.L.Handler.extend({
+ 	_isRangeExtendKeystroke: function (ev) {
+ 		return this._isShiftOnly(ev) && [
+ 			this.keyCodes.UP, this.keyCodes.DOWN,
++			this.keyCodes.PAGEUP, this.keyCodes.PAGEDOWN,
+ 			this.keyCodes.HOME, this.keyCodes.END
+ 		].includes(ev.keyCode);
+ 	},
+@@ -579,6 +580,7 @@ window.L.Map.Keyboard = window.L.Handler.extend({
+ 	// the accessibility helpers of both user interfaces record that a mouse button went down. The
+ 	// event itself is left untouched.
+ 	_globalMouseDown: function() {
++		this.justPasted = false;
+ 		this._clearLastPressExtendsSelection();
+ 
+ 		if (app.UI.notebookbarAccessibility) {
+@@ -620,6 +622,13 @@ window.L.Map.Keyboard = window.L.Handler.extend({
+ 
+ 		this._updateAccessibilityOnKeyDown(ev);
+ 
++		// 글머리: Ctrl+T는 바로 앞에서 문서에 붙여넣었을 때만 듣는다
++		if (ev.type === 'keydown' && !['Control', 'Shift', 'Alt', 'Meta'].includes(ev.key) &&
++		    !(this._isCtrlKey(ev) && ev.keyCode === this.keyCodes.T))
++			this.justPasted = this._map.hasFocus() && this._isCtrlKey(ev) && !ev.shiftKey && !ev.altKey &&
++				this._letterKeyCode(ev) === this.keyCodes.V[0] &&
++				this._map.stateChangeHandler.getItemValue('.uno:Paste') !== 'disabled';
++
+ 		if (ev.shortCutActivated === true) {
+ 			window.app.console.log('Shortcut for: ' + ev.code + ' already handled');
+ 			return;
+@@ -689,6 +698,9 @@ window.L.Map.Keyboard = window.L.Handler.extend({
+ 		if (this._isRangeExtendKeystroke(ev) && ev.type === 'keydown') {
+ 			this._extendPartRange(ev);
+ 		}
++		else if (ev.type === 'keydown' && this._moveSelectedParts(ev)) {
++			ev.preventDefault();
++		}
+ 
+ 		// this.modifier belongs to _onKeyDown, which never runs while the
+ 		// sorter has the focus, so it would hold whatever the document
+@@ -715,12 +727,39 @@ window.L.Map.Keyboard = window.L.Handler.extend({
+ 		}
+ 	},
+ 
++	// 글머리: 기존 한자리처럼 Ctrl+↑·↓로 고른 슬라이드를 한 칸, Shift를 더하면(PageUp·PageDown도) 맨 앞이나 맨 뒤로 옮긴다.
++	_moveSelectedParts: function (ev) {
++		const page = ev.keyCode === this.keyCodes.PAGEUP || ev.keyCode === this.keyCodes.PAGEDOWN;
++		const up = ev.keyCode === this.keyCodes.UP || ev.keyCode === this.keyCodes.PAGEUP;
++		if (!this._isCtrlKey(ev) || ev.altKey || (page && !ev.shiftKey) ||
++		    !(up || page || ev.keyCode === this.keyCodes.DOWN))
++			return false;
++		if (!this._map.isEditMode() || app.file.fileBasedView)
++			return true;
++
++		const parts = app.impress.partList;
++		const current = this._map._docLayer._selectedPart;
++		const selected = parts.map((part, id) => id).filter((id) => id === current || parts[id].selected);
++		const first = selected[0], last = selected[selected.length - 1];
++		// 이 번호의 슬라이드 뒤로 간다. -1은 맨 앞이다
++		let after;
++		if (up)
++			after = ev.shiftKey ? -1 : Math.max(first - 2, -1);
++		else
++			after = ev.shiftKey ? parts.length - 1 : Math.min(last + 1, parts.length - 1);
++		// 이미 끝에 모여 있으면 옮길 것이 없다
++		const together = last - first === selected.length - 1;
++		if (!together || (up ? first > 0 : last < parts.length - 1))
++			app.socket.sendMessage('moveselectedclientparts position=' + after);
++		return true;
++	},
++
+ 	// _extendPartRange - grows the range of selected parts towards the key that was pressed,
+ 	// or out to the first or the last part.
+ 	_extendPartRange: function (ev) {
+-		if (ev.keyCode === this.keyCodes.UP)
++		if (ev.keyCode === this.keyCodes.UP || ev.keyCode === this.keyCodes.PAGEUP)
+ 			this._map._docLayer._preview._modifySelectedPartRange("UP");
+-		else if (ev.keyCode === this.keyCodes.DOWN)
++		else if (ev.keyCode === this.keyCodes.DOWN || ev.keyCode === this.keyCodes.PAGEDOWN)
+ 			this._map._docLayer._preview._modifySelectedPartRange("DOWN");
+ 		else if (ev.keyCode === this.keyCodes.HOME)
+ 			this._map._docLayer._preview._selectPartRange(undefined, 0);
+@@ -924,6 +963,14 @@ window.L.Map.Keyboard = window.L.Handler.extend({
+ 			}
+ 		}
+ 
++		// 글머리: 고른 도형은 Ctrl+화살표로 한 픽셀씩 움직인다. 엔진에서는 그것이 Alt+화살표다.
++		if (this.modifier === app.UNOModifier.CTRL && ev.keyCode >= this.keyCodes.LEFT && ev.keyCode <= this.keyCodes.DOWN &&
++		    String(app.UI.language.fromURL).startsWith('ko') &&
++		    GraphicSelection.hasActiveSelection() && !app.file.textCursor.visible) {
++			ctrl = 0;
++			alt = this.modifier = app.UNOModifier.ALT;
++		}
++
+ 		// On Windows, pressing AltGr = Alt + Ctrl
+ 		// Presence of AltGr is detected if previous Ctrl + Alt 'location' === 2 (i.e right)
+ 		// because Ctrl + Alt + <some char> won't give any 'location' information.
+diff --git a/browser/src/map/handler/Map.KeyboardShortcuts.ts b/browser/src/map/handler/Map.KeyboardShortcuts.ts
+index a2fc188..1f686a1 100644
+--- a/browser/src/map/handler/Map.KeyboardShortcuts.ts
++++ b/browser/src/map/handler/Map.KeyboardShortcuts.ts
+@@ -633,6 +633,13 @@ keyboardShortcuts.definitions.set('ko', new Array<ShortcutDescriptor>(
+     new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, keyCode: 188, unoAction: '.uno:SuperScript' }),
+     new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, key: 'h', unoAction: '.uno:SearchDialog' }),
+     new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.ALT, key: 'h', dispatchAction: 'insertcomment', viewType: ViewType.Edit }),
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, keyCode: 221, unoAction: '.uno:Grow' }),
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, keyCode: 219, unoAction: '.uno:Shrink' }),
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.ALT, key: 'f', dispatchAction: 'hanjarifiletab' }),
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, key: 'H', dispatchAction: 'showcommentsnavigator' }),
++    // 기존 한자리의 Ctrl+T는 방금 붙여넣은 것을 바꾼다: 글만 남기기, 엑셀은 행과 열 바꾸기
++    new ShortcutDescriptor({ eventType: 'keydown', modifier: Mod.CTRL, key: 't', dispatchAction: 'hanjarirepaste', viewType: ViewType.Edit,
++        condition: () => app.map.keyboard.justPasted }),
+ 
+     // Writer.
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 109, unoAction: '.uno:InsertText?Text:string=–' }),
+@@ -642,12 +649,15 @@ keyboardShortcuts.definitions.set('ko', new Array<ShortcutDescriptor>(
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'r', unoAction: '.uno:InsertText?Text:string=®' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 't', unoAction: '.uno:InsertText?Text:string=™' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, keyCode: 190, unoAction: '.uno:InsertText?Text:string=…' }),
+-    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'c', unoAction: '.uno:FormatPaintbrush' }),
++    // Mode 1은 서식을 담기만 하고 2는 지금 고른 것에 입힌다. Mode 없이 보내면 마우스 붓이 켜진다
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'c', unoAction: '.uno:FormatPaintbrush?Mode:short=1' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'v', unoAction: '.uno:FormatPaintbrush?Mode:short=2' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'f', unoAction: '.uno:InsertFootnote' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.ALT, key: '1', unoAction: '.uno:StyleApply?Style:string=Heading%201&FamilyName:string=ParagraphStyles' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.ALT, key: '2', unoAction: '.uno:StyleApply?Style:string=Heading%202&FamilyName:string=ParagraphStyles' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.ALT, key: '3', unoAction: '.uno:StyleApply?Style:string=Heading%203&FamilyName:string=ParagraphStyles' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.ALT, key: 'x', unoAction: '.uno:UnicodeNotationToggle' }),
++    new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.ALT, keyCode: 187, unoAction: '.uno:InsertObjectStarMath' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 32, unoAction: '.uno:ResetAttributes' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL, key: 'm', unoAction: '.uno:IncrementIndent' }),
+     new ShortcutDescriptor({ docType: 'text', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, key: 'M', unoAction: '.uno:DecrementIndent' }),
+@@ -666,8 +676,6 @@ keyboardShortcuts.definitions.set('ko', new Array<ShortcutDescriptor>(
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 109, dispatchAction: 'zoomout' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: [187, 107], unoAction: '.uno:InsertCell' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: [189, 109], unoAction: '.uno:DeleteCell' }),
+-    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 221, unoAction: '.uno:Grow' }),
+-    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 219, unoAction: '.uno:Shrink' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 192, unoAction: '.uno:ToggleFormula' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL, key: 'l', unoAction: '.uno:InsertCalcTable' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, key: 'r', unoAction: '.uno:TableTotalRow' }),
+@@ -676,6 +684,9 @@ keyboardShortcuts.definitions.set('ko', new Array<ShortcutDescriptor>(
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.ALT, key: 'PageUp', unoAction: '.uno:JumpToPrevTable', showViewModeAttention: false }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.ALT, key: 'PageDown', unoAction: '.uno:JumpToNextTable', showViewModeAttention: false }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.SHIFT, key: 'F3', unoAction: '.uno:FunctionDialog' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.ALT, key: 'F5', unoAction: '.uno:RecalcPivotTable' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'F5', unoAction: '.uno:RecalcAllPivotTables' }),
++    new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', key: 'F7', unoAction: '.uno:SpellDialog' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.SHIFT, key: 'F9', unoAction: '.uno:Calculate' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', key: 'F4', dispatchAction: 'togglerelative', viewType: ViewType.Edit }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 192, unoAction: '.uno:NumberFormatStandard' }),
+@@ -686,11 +697,13 @@ keyboardShortcuts.definitions.set('ko', new Array<ShortcutDescriptor>(
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 53, unoAction: '.uno:NumberFormatPercent' }),
+     new ShortcutDescriptor({ docType: 'spreadsheet', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 54, unoAction: '.uno:NumberFormatScientific' }),
+ 
+-    // Impress.
+-    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'c', unoAction: '.uno:FormatPaintbrush' }),
+-    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'e', unoAction: '.uno:InsertText?Text:string=€' }),
+-    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 189, unoAction: '.uno:InsertText?Text:string=–' }),
+-    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 32, unoAction: '.uno:ResetAttributes' }),
++    // Impress. InsertText와 ResetAttributes는 Word와 엑셀에만 있는 명령이다
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', key: 'F7', unoAction: '.uno:SpellDialog' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'c', unoAction: '.uno:FormatPaintbrush?Mode:short=1' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'v', unoAction: '.uno:FormatPaintbrush?Mode:short=2' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.ALT, key: 'e', unoAction: '.uno:InsertSymbol?Symbols:string=€' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL | Mod.SHIFT, keyCode: 189, unoAction: '.uno:InsertSymbol?Symbols:string=–' }),
++    new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL, keyCode: 32, unoAction: '.uno:SetDefault' }),
+     new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL, key: 'm', dispatchAction: 'insertpage', viewType: ViewType.Edit,
+         condition: () => !app.file.textCursor.visible }),
+     new ShortcutDescriptor({ docType: 'presentation', eventType: 'keydown', modifier: Mod.CTRL, key: 'm', unoAction: '.uno:IncrementIndent',

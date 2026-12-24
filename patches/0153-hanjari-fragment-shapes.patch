@@ -1,0 +1,192 @@
+diff --git a/engine/include/svx/svdedtv.hxx b/engine/include/svx/svdedtv.hxx
+index a730369..d17e7fe 100644
+--- a/engine/include/svx/svdedtv.hxx
++++ b/engine/include/svx/svdedtv.hxx
+@@ -315,6 +315,9 @@ public:
+     // SID_POLY_MERGE, SID_POLY_SUBSTRACT, SID_POLY_INTERSECT
+     void MergeMarkedObjects(SdrMergeMode eMode);
+ 
++    // 글머리: 겹친 자리와 겹치지 않은 자리를 모두 따로 떼어 도형으로 만든다(도형 병합의 "조각")
++    void FragmentMarkedObjects();
++
+     // for distribution dialog function
+     void DistributeMarkedObjects(sal_uInt16 SlotID);
+ 
+diff --git a/engine/sd/source/ui/view/drviews2.cxx b/engine/sd/source/ui/view/drviews2.cxx
+index 281d4b2..17af145 100644
+--- a/engine/sd/source/ui/view/drviews2.cxx
++++ b/engine/sd/source/ui/view/drviews2.cxx
+@@ -5476,7 +5476,11 @@ void DrawViewShell::FuTemporary(SfxRequest& rReq)
+             else
+             {
+                 weld::WaitObject aWait(GetFrameWeld());
+-                mpDrawView->MergeMarkedObjects(SdrMergeMode::Merge);
++                const SfxBoolItem* pFragment = rReq.GetArg<SfxBoolItem>(FN_PARAM_1);
++                if (pFragment && pFragment->GetValue())
++                    mpDrawView->FragmentMarkedObjects();
++                else
++                    mpDrawView->MergeMarkedObjects(SdrMergeMode::Merge);
+             }
+             Cancel();
+             rReq.Done ();
+diff --git a/engine/svx/sdi/svx.sdi b/engine/svx/sdi/svx.sdi
+index e5bf672..90e8b03 100644
+--- a/engine/svx/sdi/svx.sdi
++++ b/engine/svx/sdi/svx.sdi
+@@ -5375,7 +5375,7 @@ SfxBoolItem InsertListbox SID_INSERT_LISTBOX
+ 
+ 
+ SfxVoidItem Merge SID_POLY_MERGE
+-()
++(SfxBoolItem Fragment FN_PARAM_1)
+ [
+     AutoUpdate = FALSE,
+     FastCall = FALSE,
+diff --git a/engine/svx/source/svdraw/svdedtv2.cxx b/engine/svx/source/svdraw/svdedtv2.cxx
+index 20a85ea..9f27915 100644
+--- a/engine/svx/source/svdraw/svdedtv2.cxx
++++ b/engine/svx/source/svdraw/svdedtv2.cxx
+@@ -1049,6 +1049,143 @@ rtl::Reference<SdrObject> lcl_attributesOf(const SdrObject& rObject)
+ }
+ }
+ 
++namespace
++{
++/// 떨어져 있는 조각마다 하나씩 나눈다. 구멍은 자기를 담은 가장 작은 바깥선에 붙인다
++std::vector<basegfx::B2DPolyPolygon> lcl_splitPieces(const basegfx::B2DPolyPolygon& rArea)
++{
++    std::vector<basegfx::B2DPolyPolygon> aPieces;
++    std::vector<basegfx::B2DPolygon> aHoles;
++    for (const basegfx::B2DPolygon& rPart : basegfx::utils::correctOrientations(rArea))
++    {
++        // 맞닿은 도형에서 생기는 넓이 없는 부스러기는 버린다
++        if (basegfx::utils::getArea(rPart) < 1.0)
++            continue;
++        if (basegfx::utils::getOrientation(rPart) == basegfx::B2VectorOrientation::Negative)
++            aHoles.push_back(rPart);
++        else
++            aPieces.emplace_back(rPart);
++    }
++    for (const basegfx::B2DPolygon& rHole : aHoles)
++    {
++        basegfx::B2DPolyPolygon* pOwner = nullptr;
++        double fOwnerArea = 0.0;
++        for (basegfx::B2DPolyPolygon& rPiece : aPieces)
++        {
++            const basegfx::B2DPolygon aOutline(rPiece.getB2DPolygon(0));
++            const double fArea = basegfx::utils::getArea(aOutline);
++            if ((!pOwner || fArea < fOwnerArea)
++                && basegfx::utils::isInside(aOutline, rHole, true))
++            {
++                pOwner = &rPiece;
++                fOwnerArea = fArea;
++            }
++        }
++        if (pOwner)
++            pOwner->append(rHole);
++    }
++    return aPieces;
++}
++}
++
++void SdrEditView::FragmentMarkedObjects()
++{
++    const SdrMarkList& rMarkList = GetMarkedObjectList();
++    rMarkList.ForceSort();
++
++    SdrMarkList aRemove;
++    rtl::Reference<SdrObject> xAttributes;
++    size_t nInsPos = SAL_MAX_SIZE;
++    SdrObjList* pInsOL = nullptr;
++    SdrPageView* pInsPV = nullptr;
++    std::vector<basegfx::B2DPolyPolygon> aRegions;
++    basegfx::B2DPolyPolygon aCovered;
++
++    for (size_t a = 0; a < rMarkList.GetMarkCount(); ++a)
++    {
++        SdrMark* pM = rMarkList.GetMark(a);
++        SdrObject* pObj = pM->GetMarkedSdrObj();
++        if (!ImpCanConvertForCombine(pObj))
++            continue;
++
++        basegfx::B2DPolyPolygon aShape;
++        SdrObjListIter aIter(*pObj, SdrIterMode::DeepNoGroups);
++        while (aIter.IsMore())
++        {
++            basegfx::B2DPolyPolygon aPart;
++            for (const basegfx::B2DPolygon& rPart : ImpGetPolyPolygon1(aIter.Next()))
++                if (rPart.isClosed())
++                    aPart.append(rPart);
++            if (!aPart.count())
++                continue;
++            aPart = basegfx::utils::prepareForPolygonOperation(
++                basegfx::utils::simplifyCurveSegments(aPart));
++            aShape = aShape.count() ? basegfx::utils::solvePolygonOperationOr(aShape, aPart) : aPart;
++        }
++        if (!aShape.count())
++            continue; // 선처럼 넓이가 없는 도형은 그대로 둔다
++
++        if (!xAttributes.is())
++            xAttributes = lcl_attributesOf(*pObj);
++        nInsPos = pObj->GetOrdNum() + 1;
++        pInsPV = pM->GetPageView();
++        pInsOL = pObj->getParentSdrObjListFromSdrObject();
++        aRemove.InsertEntry(SdrMark(pObj, pInsPV));
++
++        // 지금까지의 조각을 새 도형과 겹친 곳과 겹치지 않은 곳으로 다시 나눈다
++        std::vector<basegfx::B2DPolyPolygon> aNext;
++        for (const basegfx::B2DPolyPolygon& rRegion : aRegions)
++        {
++            aNext.push_back(basegfx::utils::solvePolygonOperationDiff(rRegion, aShape));
++            aNext.push_back(basegfx::utils::solvePolygonOperationAnd(rRegion, aShape));
++        }
++        aNext.push_back(aCovered.count()
++                            ? basegfx::utils::solvePolygonOperationDiff(aShape, aCovered)
++                            : aShape);
++        aCovered = aCovered.count() ? basegfx::utils::solvePolygonOperationOr(aCovered, aShape)
++                                    : aShape;
++        std::erase_if(aNext, [](const basegfx::B2DPolyPolygon& r) { return r.count() == 0; });
++        aRegions = std::move(aNext);
++    }
++
++    std::vector<basegfx::B2DPolyPolygon> aPieces;
++    for (const basegfx::B2DPolyPolygon& rRegion : aRegions)
++        for (basegfx::B2DPolyPolygon& rPiece : lcl_splitPieces(rRegion))
++            aPieces.push_back(std::move(rPiece));
++
++    if (aRemove.GetMarkCount() < 2 || aPieces.empty() || !pInsOL)
++        return;
++
++    aRemove.ForceSort();
++    const bool bUndo = IsUndoEnabled();
++    if (bUndo)
++        BegUndo(SvxResId(STR_EditMergeMergePoly), aRemove.GetMarkDescription());
++
++    // 도형 안의 글은 잃지 않게 첫 조각에 모은다(다른 병합도 글을 한 도형에 모은다)
++    std::optional<OutlinerParaObject> oText = lcl_joinedTexts(aRemove, GetModel());
++
++    UnmarkAllObj(pInsPV);
++    for (basegfx::B2DPolyPolygon& rPiece : aPieces)
++    {
++        rtl::Reference<SdrPathObj> pPath = new SdrPathObj(
++            xAttributes->getSdrModelFromSdrObject(), SdrObjKind::PathFill, std::move(rPiece));
++        ImpCopyAttributes(xAttributes.get(), pPath.get());
++        if (oText)
++        {
++            pPath->SetOutlinerParaObject(std::move(oText));
++            oText.reset();
++        }
++        pInsOL->InsertObject(pPath.get(), nInsPos++);
++        if (bUndo)
++            AddUndo(SdrUndoFactory::CreateUndoNewObject(*pPath));
++        MarkObj(pPath.get(), pInsPV);
++    }
++    DeleteMarkedList(aRemove);
++
++    if (bUndo)
++        EndUndo();
++}
++
+ void SdrEditView::MergeMarkedObjects(SdrMergeMode eMode)
+ {
+     const SdrMarkList& rMarkList = GetMarkedObjectList();

@@ -1,0 +1,22 @@
+diff --git a/engine/vcl/jsdialog/enabled.cxx b/engine/vcl/jsdialog/enabled.cxx
+--- a/engine/vcl/jsdialog/enabled.cxx
++++ b/engine/vcl/jsdialog/enabled.cxx
+@@ -104,6 +104,7 @@
+         { u"cui/ui/hyperlinkmarkdialog.ui" },
+         { u"cui/ui/hyperlinkdocpage.ui" },
+         { u"cui/ui/imagetabpage.ui" },
++        { u"cui/ui/insertrowcolumn.ui" },
+         { u"cui/ui/jsearchoptionsdialog.ui" },
+         { u"cui/ui/linedialog.ui" },
+         { u"cui/ui/lineendstabpage.ui" },
+@@ -152,6 +153,10 @@
+         { u"cui/ui/spelloptionsdialog.ui" },
+         { u"cui/ui/splitcellsdialog.ui" },
+         { u"cui/ui/swpossizepage.ui" },
++        { u"cui/ui/textanimtabpage.ui" },
++        { u"cui/ui/textattrtabpage.ui" },
++        { u"cui/ui/textcolumnstabpage.ui" },
++        { u"cui/ui/textdialog.ui" },
+         { u"cui/ui/textflowpage.ui" },
+         { u"cui/ui/thesaurus.ui" },
+         { u"cui/ui/transparencytabpage.ui" },

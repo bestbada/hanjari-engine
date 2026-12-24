@@ -1,0 +1,39 @@
+diff --git a/engine/embeddedobj/source/commonembedding/embedobj.cxx b/engine/embeddedobj/source/commonembedding/embedobj.cxx
+--- a/engine/embeddedobj/source/commonembedding/embedobj.cxx
++++ b/engine/embeddedobj/source/commonembedding/embedobj.cxx
+@@ -227,7 +227,8 @@
+                                  std::u16string_view sLinkURL,
+                                  std::u16string_view sOwner )
+ {
+-    std::locale aResLocale = Translate::Create( "emo" );
++    // 글머리: emo 번역 파일은 만들어지지 않아 docholder.cxx처럼 sfx의 것을 쓴다
++    std::locale aResLocale = Translate::Create( "sfx" );
+     OUString aMsg = Translate::get( STR_LINK_SOURCE_LOCKED, aResLocale );
+ 
+     OUString aLinkURL( sLinkURL );
+diff --git a/engine/embeddedobj/source/commonembedding/miscobj.cxx b/engine/embeddedobj/source/commonembedding/miscobj.cxx
+--- a/engine/embeddedobj/source/commonembedding/miscobj.cxx
++++ b/engine/embeddedobj/source/commonembedding/miscobj.cxx
+@@ -354,7 +354,8 @@
+ 
+ int OCommonEmbeddedObject::ShowMsgDialog(TranslateId Msg, const OUString& sFileName)
+ {
+-    std::locale aResLocale = Translate::Create( "emo" );
++    // 글머리: emo 번역 파일은 만들어지지 않아 docholder.cxx처럼 sfx의 것을 쓴다
++    std::locale aResLocale = Translate::Create( "sfx" );
+     OUString aMsg  = Translate::get( Msg, aResLocale );
+     OUString aBtn  = Translate::get( BTN_OVERWRITE_TEXT, aResLocale );
+     OUString aTemp = sFileName;
+diff --git a/engine/sw/source/ui/table/tabledlg.cxx b/engine/sw/source/ui/table/tabledlg.cxx
+--- a/engine/sw/source/ui/table/tabledlg.cxx
++++ b/engine/sw/source/ui/table/tabledlg.cxx
+@@ -1228,7 +1228,8 @@
+     SfxAbstractDialogFactory* pFact = SfxAbstractDialogFactory::Create();
+     AddTabPage(u"table"_ustr, TabResId(RID_TAB_TABLE.aLabel), &SwFormatTablePage::Create,
+                RID_L + RID_TAB_TABLE.sIconName);
+-    AddTabPage(u"columns"_ustr, TabResId(RID_TAB_COLUMNS.aLabel), &SwTableColumnPage::Create,
++    // 글머리: 페이지의 "단"과 표의 "열"은 한국어가 달라 같은 문구를 함께 쓸 수 없다
++    AddTabPage(u"columns"_ustr, SwResId(STR_COLS), &SwTableColumnPage::Create,
+                RID_L + RID_TAB_COLUMNS.sIconName);
+     AddTabPage(u"borders"_ustr, TabResId(RID_TAB_BORDER.aLabel),
+                pFact->GetTabPageCreatorFunc(RID_SVXPAGE_BORDER), RID_L + RID_TAB_BORDER.sIconName);

@@ -1,0 +1,34 @@
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+index 8d25587..8cbf00c 100644
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -2152,3 +2152,29 @@ html.hanjari-phone {
+ 		height: 36px;
+ 	}
+ }
++
++/* 한자리: 묶음 사이의 세로줄이 바탕과 같은 색이라 안 보인다 */
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .notebookbar.ui-separator.vertical {
++	background-color: var(--color-border-darker);
++}
++
++/* 누르면 단추 전체가 펼쳐지는 큰 단추는 화살표를 이름 아래에 둔다. 누르는 자리의 너비는 화살표가 옆에 있던 때만큼 둔다 */
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .menubutton.hanjari-big:not(.splitbutton) .arrowbackground {
++	display: none;
++}
++
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .unotoolbutton.notebookbar.menubutton.hanjari-big:not(.splitbutton) .unobutton {
++	min-width: 90px;
++}
++
++.hanjari-phone:lang(ko) .notebookbar-scroll-wrapper .menubutton.hanjari-big:not(.splitbutton) .unolabel::after {
++	content: '';
++	display: block;
++	box-sizing: border-box;
++	width: 7px;
++	height: 7px;
++	margin: 2px auto 0;
++	border: solid var(--color-main-text);
++	border-width: 0 1px 1px 0;
++	transform: rotate(45deg);
++}

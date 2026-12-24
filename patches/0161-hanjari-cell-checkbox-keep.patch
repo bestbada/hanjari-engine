@@ -1,0 +1,843 @@
+diff --git a/engine/include/oox/token/relationship.hxx b/engine/include/oox/token/relationship.hxx
+index 263df4a..8747dd4 100644
+--- a/engine/include/oox/token/relationship.hxx
++++ b/engine/include/oox/token/relationship.hxx
+@@ -46,6 +46,7 @@ enum class Relationship
+     EXTERNALLINKPATH,
+     MISSINGEXTERNALLINKPATH,
+     XLSTARTUPEXTERNALLINKPATH,
++    FEATUREPROPERTYBAG,
+     FONT,
+     FONTTABLE,
+     FOOTER,
+diff --git a/engine/oox/source/core/xmlfilterbase.cxx b/engine/oox/source/core/xmlfilterbase.cxx
+index 9910442..11e5d67 100644
+--- a/engine/oox/source/core/xmlfilterbase.cxx
++++ b/engine/oox/source/core/xmlfilterbase.cxx
+@@ -174,6 +174,7 @@ const Sequence< beans::Pair< OUString, sal_Int32 > >& NamespaceIds()
+             {u"http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray"_ustr, NMSP_xda},
+             {u"http://schemas.microsoft.com/office/spreadsheetml/2017/richdata"_ustr, NMSP_xlrd},
+             {u"http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel"_ustr, NMSP_xlrvr},
++            {u"http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag"_ustr, NMSP_xfpb},
+         };
+     return SINGLETON;
+ };
+diff --git a/engine/oox/source/token/namespaces-strict.txt b/engine/oox/source/token/namespaces-strict.txt
+index 875832f..88276d0 100644
+--- a/engine/oox/source/token/namespaces-strict.txt
++++ b/engine/oox/source/token/namespaces-strict.txt
+@@ -120,6 +120,7 @@ xda                     http://schemas.microsoft.com/office/spreadsheetml/2017/d
+ xlrd                    http://schemas.microsoft.com/office/spreadsheetml/2017/richdata
+ xlrd2                   http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
+ xlrvr                   http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel
++xfpb                    http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag
+ 
+ # xls14Lst for features introduced by excel 2010
+ xls14Lst               http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
+diff --git a/engine/oox/source/token/namespaces.hxx.tail b/engine/oox/source/token/namespaces.hxx.tail
+index 3a63a69..29ba07c 100644
+--- a/engine/oox/source/token/namespaces.hxx.tail
++++ b/engine/oox/source/token/namespaces.hxx.tail
+@@ -76,6 +76,7 @@ inline sal_Int32 getNamespace( sal_Int32 nToken ) { return nToken & NMSP_MASK; }
+ #define XLRD_TOKEN(token)       OOX_TOKEN(xlrd, token)
+ #define XLRD2_TOKEN(token)      OOX_TOKEN(xlrd2, token)
+ #define XLRVR_TOKEN(token)      OOX_TOKEN(xlrvr, token)
++#define XFPB_TOKEN(token)       OOX_TOKEN(xfpb, token)
+ 
+ 
+ } // namespace oox
+diff --git a/engine/oox/source/token/namespaces.txt b/engine/oox/source/token/namespaces.txt
+index 884532d..753a9cc 100644
+--- a/engine/oox/source/token/namespaces.txt
++++ b/engine/oox/source/token/namespaces.txt
+@@ -118,6 +118,7 @@ xda                     http://schemas.microsoft.com/office/spreadsheetml/2017/d
+ xlrd                    http://schemas.microsoft.com/office/spreadsheetml/2017/richdata
+ xlrd2                   http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
+ xlrvr                   http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel
++xfpb                    http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag
+ 
+ # xls14Lst for features introduced by excel 2010
+ xls14Lst               http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
+diff --git a/engine/oox/source/token/relationship.inc b/engine/oox/source/token/relationship.inc
+index b225b04..56d4373 100644
+--- a/engine/oox/source/token/relationship.inc
++++ b/engine/oox/source/token/relationship.inc
+@@ -26,6 +26,7 @@
+ {Relationship::EXTERNALLINKPATH, u"http://schemas.openxmlformats.org/officeDocument/2006/relationships/externalLinkPath"},
+ {Relationship::MISSINGEXTERNALLINKPATH, u"http://schemas.microsoft.com/office/2006/relationships/xlExternalLinkPath/xlPathMissing"},
+ {Relationship::XLSTARTUPEXTERNALLINKPATH, u"http://schemas.microsoft.com/office/2006/relationships/xlExternalLinkPath/xlStartup"},
++{Relationship::FEATUREPROPERTYBAG, u"http://schemas.microsoft.com/office/2022/11/relationships/FeaturePropertyBag"},
+ {Relationship::FONT, u"http://schemas.openxmlformats.org/officeDocument/2006/relationships/font"},
+ {Relationship::FONTTABLE, u"http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable"},
+ {Relationship::FOOTER, u"http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer"},
+diff --git a/engine/oox/source/token/tokens.txt b/engine/oox/source/token/tokens.txt
+index b62a722..5f6e84c 100644
+--- a/engine/oox/source/token/tokens.txt
++++ b/engine/oox/source/token/tokens.txt
+@@ -150,6 +150,7 @@ Extension
+ External
+ Fallback
+ False
++FeaturePropertyBags
+ FieldCodes
+ FileBinding
+ FileBindingName
+@@ -795,6 +796,8 @@ backupFile
+ backward
+ backwardCompatible
+ backwards
++bag
++bagId
+ bal
+ balanceSingleByteDoubleByteWidth
+ balanced
+@@ -2247,6 +2250,7 @@ expression
+ ext
+ extCalcPr
+ extLst
++extRef
+ extend
+ extendable
+ extent
+@@ -6068,8 +6072,10 @@ xWindow
+ xda
+ xdr
+ xf
++xfComplement
+ xfDxf
+ xfId
++xfpb
+ xfrm
+ xfrmType
+ xl2000
+diff --git a/engine/sc/qa/unit/data/xlsx/cell-checkbox.xlsx b/engine/sc/qa/unit/data/xlsx/cell-checkbox.xlsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..8ea0d63ff4476079fdb91b369acc395ecddd78ec
+GIT binary patch
+literal 5925
+zcmZ`-2RzjO|3B%BY&m;H<ZL=y%FO2MQ4!9WXJ?P>5snCDhS1q0BQqmpM{zdU91$}A
+zSABoK{`viWcaP8K^LTt7kLUC5{e110wi@nbDgXdLfW58(<njZ;>~R193LpS*75m0i
+z-U;CjL%5sic{{`0?(=&&I+W;jBiaPX8xMHc%uwxv^7{Ih^AKIsMSHk-zLf-BHPYdn
+zfo5==Hy|K)ZF}^xqh-8w+GujL=t?0(61HH~&i1M8gU&Me*yvrmCodbBNw6@z?ig#u
+z_?}&*4X+N>hvzy5UQQT^8&Gp#5^ap6p6~+q_T1;Mlfg!^aVOT0`mb#^@e^H5qvj*s
+zSFOtpWPD2BKVoUmVWYma-!jGnGcVx=9%?T$@CDYjhsaZ=GKEJE4|@Ovn?C21oHz<@
+zPq%f~>R3SVm(6mnaPh~cN?AtX`?(sywA7!%@>{YiN-uG=iXs*0(5zAYDYd<RgQm0*
+z=VCLN&|aCL3WIdNTx35YxmX^l$9km7(YQhZXIUaV#vD4FYc5636}X`Cg-~i@=u#D6
+zzD#Q~?p4gQ-G(zdtAfCd9wKM1nMR_4mJX-0hW!Lax?nS@^n=_9={rsE^-w=hhY^up
+zcMG$1v$0&0MoR;Y;}KB%FWY>}QkhuA+C=RV06>I&nz_Op+ywZ4-b)f&HQx&o-@*7P
+zE*?KeC==x5H?ZbSaYAHTt|J)U#OAh#Y+<61cZg$c@#9=Jmf^kYebTXOu{!&V#Jnha
+zDqwGaM1M=~nXL;MHxXV0JHD`U9`TDM>r-`h)uQgkcw><A2RxsI!)%Y5TN<f6aa288
+zy|!}TflsTEk6PmPUYBCrkGg}FLW^qp?@ZKl6rKtVi#Q-momLYzAHHOTo1FA;S*bHc
+zJ@)>DNe?$%%Hh@?T)uDcx#8qiL8kIxPIgVY4TWxz=6tV7vj-#kKH>7f6E(TF=XH$F
+z!-Cm8jR`GJgokg44f+B8R>Z5Bhm{)Zt;V<j06kU_F9(6&qIf#F+FLj|+5hy{-vT}D
+zwR<l}u6S^ICC8r+?XRu6aR>Z(L-j>K5VDKRLdDv8cr4H?p*m{h`YWQc_Q{7^w?gv9
+zPkL+Sagp>G;WUK`s@W$3^oFo+{%>jnkikX`a&M<)Iel3r2Fk3<2JJ|1>WMK$na^`Q
+z6>&Q#q)MYNe)Yj~R<2;rMkIogXVkW83{(h-!+=O{Sp_VDpDA*>7+=>ZJ|aC^*zBzo
+z+TQ5v3|_cNu{N^s+zvqcik@dyeTzc}%^nqu(p!Ew41Os7u?@${bgLa2{sK%Fc`SNw
+zh1tR|zGFs{-poF9K33>m&9x3~=8(DufF(mnreAl$&VB^@VnLB=;%x$=!FRG=t>pmM
+z^E?#pUGHJtf?<Iy$s>v%Vt=c7t#I#+4OY!5tbft|R`aKhZZ<HOyPLqThtN+!V|7fm
+z+61Wr4h$jwDRC5^kdBw{MarboI$>Z^X!@GWd_MK_#sWnGoU8s)DVVXRoVx?1FeyQU
+z9L*nIR4#b+Ejp``UolRob*cX1r}asEcFI3!jARB%6LI=FMFDXMK{a5f^mVx0mzR$<
+zCn)x_ZFO^2^K!>Nwe90s(J9~Ondhpf$k2O^0a-8IrZ>`m9mE*ph(EEZNL)P(^+Oj<
+zf8zy%Hcxz0A9H_=+2PGnfVL|>ySz&V47pX5_H^CQCdXNOm{5Gz$&?*&@-0E>F*koL
+z3b{UBPRU*8I7LKCmc7=Q@L_M|nc9u2_SqJ7^0$q9%k%>l(I$s;!LQnPhCGdvBAL=a
+zw;S@|mzl4P;RwmFT`pqIUzo{D*#Vw@oDGPNJQq!6RM_o~FBHFf$itE@?-qXb2F)sr
+zL~Hnys_B@V;?~g0vzt}7%?p|KbDq1_C@q&uxs#l-3pV9)fnG{MrdJPdRyqA`oe)|(
+z4rQ!$II-3t`(vGdd3h|f7n=dd-|d3Nrfr$+*iA%=+ST;rf)s2AIHw^7Oj4Ch!)LeF
+z^}x;x)i)QWhWdT#Bt@hBb3BGu7!y^9i9KvXKOHm5h{k^wYe`==afU&boaOLQ^LFD5
+zzK4*d7MlkRjCL5bB2`^wXLv)DEp$W;=J5U&v?2bUeFBjo`;n5OEh8NIK0mzbecM^r
+zd%a}do#~|eArn~|yxd#1zJ|SHvK7U7ZJQG03y#Na3?|2gLEx>E5G1oAsqV{HUAKcb
+zC(xR&?^y2;znrK1)+hWJgh`qiw9A#s;K_JpOD!q?*}wu55Pk{PmGP-<Pa;pZe#6$P
+zo7m{~Yz9>m=e3w+noYv5P5Tlbt9VJ5h6E1g0xV%Z1P9E{a_3ZQ&-ZUQ&?E-kkFj#5
+z?NTjORlV9Xn5qfyW;7ZFd)%Es1&I0y63AO7&NKWiI!-zxO(s_C8tnD6NMaL=o6SR4
+zn3b-(t1SZV_A?wrVk=0n^-$6GRe9+RQYwOLXfQGrfLERvViY~l>M1Koz(E-zNVyRN
+z=9)S8@p)C(DSKbgP1))pbTk_|@d+qtEWY8nE5b#smBB)p6UHD6L0G3Mf|9?;2?!&q
+zmuk9J>QvcvyyL)k1%SIMyQxE-lkBRDdzGbzl1F#4Cm;z)yoFJ1-ff#%8FRBwY6nh>
+zrsGqF=AWEt)Q3*d{CyrVhz>U;)`3j1<(=f8^SFCEz<wR%s~$QUElBQ<F(hcbp_z`h
+zu4vrAyA<XKcA!4uMklflb|^2HzulXWs%)$)=L_4f5Xc-#OUoTPRPL5Xfh1g(^F_cJ
+zTJR)i-7h-Nx%0~+P8Z`S$v!5j8^70`aM5C^B#VmB+(}_yzJqK%Ok&1aJLdY<kzl`6
+zP_u-`-X_@xNGXl>+Z5;V=NjgYhF5vyr9mKSp(3*?4;gU3v=dlGohxaoUlT5XKBF=)
+zz6)6OR+eiQ?2CB9q$}(x929I@RF4yfJLm~nvb8NHGKXvoGQ=zD6uIFFF$M7!(E&WI
+z<B5ciB1$_qNk}cTS9i~l_a(;q7Dn}Dot$ST>nS4w{r7NsC_8}WkDrbT8I^lb1p^Fn
+zbyW?F-|J=jp=g=%_-b_o=E(d(Vv{ATuZDa{SbCG@%Sa0X-70d1m~6roXPd1VYRhbB
+z0u|LvT$auw)_CXmq<vTTY}3_O52iSqOr1nyx?OMjrt>azHFQ6!Gu5bBFBsjjt+>~>
+z@SRMuaK8!Uai&>sLf!AfV{S5ATtZ$si)m-*N|+_4@3N0D@f`eGyatCZD>qct8*oYC
+zD#Y2vmUqpeJsIE3H;W%{c*5hAIPQ0US1N`lh5BX=56pp~DLBY?30LxdglQ*KIS9~i
+z=C-){RUjV8#w8MsafzpgfEy39yub{Nx8VK>H;639Is!?>+?%$fYNcbwwf=S<+9M^s
+za;)R%F#PTfvBBVO19OD^zW*u>o5mXPXa(A)T^^;Tw{cgc`bwXdh>qulZPuWsstdcK
+zZdDY}`4*>jBi!USDF_Ln<TTe2jO5xy$+bylRoa&o*UV<W-%Z@HuI#Ic0lbm8p1HFd
+z5O~P6y!HlPNdB&Za?jJ6ulGugBd^Pl*-+M$NQIo`KMTuiQwgHeQbs?gw7ri$n&qC>
+zqlhBB^i2UVUjqUsBPMG09y0XyN^=lSGPqD!0@Wxc9=CM0h+02tG_ao#dKDE$$%y+I
+zolEhZklu>7q=aslIiyUX+u=QYesF+ejY>k4R%$#xy@&tm3PDv3(DhP)G%HzB811tw
+zi0TrPvx<!p)P8zo5vZE}{_XQ5cMe&>(q(rx#(u(#rUn-nyubOuwpr(QpGL$$+HNn-
+zmxERvIN|!fsV2Nr7Z;S$`>sKxY{_7U{=AbiAa`Wdivi?k`PegMyToK<s?>0M>k@`<
+zeP(>?(F@SKw=H5R+owDX8gHWqWGQmHy$CZp+?dlOtlGy(*xv!S$9Qq5xlDUYgJqy7
+zSH8}Jx)oejGJXSytljfOihZ2V9Xs0E>4YsWF57!X^O^BG!YYw_Kn;EL5m$#c1<?o8
+z^6hs%XH<<oXN!w-RZk;sXG#0Gf7`x+J4ccpDmmASkvU&~p*5JL)$IS{Q0?Y}wZoZ!
+zlfBPoO@g?|q<%Z2PiL}jdGCCO2l}0V0nAW)6~4!Za8gdOb*%(-nZJ+)&_(Y;iP_Y7
+zsKhVj;e64B0=?{`(+EFb(_fwf4Fc3#)}J1O?vt?#K|cW|W9P3p$GeTqwb}F|IMu}9
+ziJ{hW7B3e_1!aW0w=%CdIwi_+>R#<dC~(_t-Ha3^Rgt6W+1e4hhF9sEWN=b{*T0p6
+z1?(RGlJu2Q3h|0|S`=cCc3xNnOpsH0XpP}tbGEi<mXCX_%ti1~otF?*yCa#&#mFGi
+zDKwHGRuQeP%B&e?=2ELizKRr#^TA0NR&X;_=ULmbSW)OK$5hzfQ@o<s#kr{Qu`X_M
+zZUGUx@Tu^o1{>3H4x@auMfE^3l<+|b(t*UKrMt&@CSM_=tQa#WD11Zt5uB~3^!{qI
+zkVd~<=My=xfSD)oZAULin(Dke(SxvK7SU-YX_bA##iQe<<0ec~jK8NoUm4nwhGcAP
+zc|P6jovSi4w3Bo+DdB~%Qy*m#=}~!_fa}X2>X}N;#?h!*xyQTq*K3bbU#|$Zfg@d9
+z33GUjBPjFlwW+k2bW7dV)De`K*|mn>xnudJE5xE9CyQj+;hR2}hivSV*7`Pj!)eV_
+zUBKt0B`<5+>9k>oz8Bgg1aSPo0%HLM`A&1C;Exz!h_MmBw1RLO4%l*$mc)hLzP{wU
+zPnqqoD817S#|+lh`AN|HJEBM(N3iO?t3+j9y<Aszvf%;m;zG4!ta)N^uQ)J3*#1sx
+zm<sxvzHN_v%#Z5UrD}IO9+J{X<uE-dBPF1Ifc^g3b>kJYgUOF%G?qa*3?&7MxnECW
+zOuiJzt0}S1qd-zIFz<LRDvAiG^OJA~Hd4WrP3m!wHsQdNBZq6*a#O-PuanITT2~Dr
+zFc0%*O0^p*e0=*r>E_IJWEtf92B^L{2OLWT>G1W`=oY5w98*HF6q*y0)50VsYHGD9
+zBKVV(K4FMx8C{LDX@V<1=*jW=&ZMuZ#!>sDW}%QeK^=UELa<zcZUU>7S@NT%@HE}e
+zS!FksU|DG>o{@P^<v0Qct5NjFjkns6b<TWt*U8oF@mFi~;iu=@iwmWxe*Mg3)WMUx
+zAK6OB_TJoW?L-$j_uqA#a&Vb4J%+w$o5O{f4b~QIk6Sb`ZR1ADJl9Ghpxn_x@izZh
+zB6mmFcEXC!#)a%Cg2$r0%oewcBpNE(#^Eu(Zg5{bGhcYa!~=e)snmx>RQ~PE!)=)l
+z(~m=jL&3)HG<*Pe`?fX&aAz$Al;57={hi<?O;M7Z*cMY8+aXY3y8|mHOKn#tXEy;$
+zCs)|dRwpB|?`M-4ijh`a^qs$6a>Yo68)q#_Rrxa1rE0^`p5pw2Xr8xkdbNfr_(t4%
+z+UcW5UoE_m8hb=zge9s;9N_3XLVaNq$t$@JI>@+OGr2VxO0pH0#H)+9u2>U{P)`?&
+znl}PyfJoQSG|J6JvCEcS`>aK3!SX;CR7svp(xV6x*o-^AxYh{p*(|sqbDo*@MM9*e
+za=%jEkBUCPEU`Q;Ws;}3ny}xFPx-KhC~;4+?v)w3)auNRA%ABJNR8u*>Z(@yZ*Z@w
+z0Dl&P*swLN4uC!o9%`KZ0R6h<v!eJt`3$p&t4_e}0{)e&P6di_{w=xWL5vHT$phoN
+zYK?OGnM*O^y$gO13gWM4J>5G)v3QRJ;`EFl1FsGQS#F`Vv`=yV7WF}W!H6eTRC4T$
+zO8);vedz4`Thms}^`Da|c67hxp>u6dPeQ3M$Y@(3pW284K5Qgj^Of%9v$8IgQRF3_
+z%KDpb9{$2LwG(ed*I8fglv;K0!s)~}c@}Cod?zL|&MoN@U6U)PWxMx-HdHgC^!ISs
+z=vsI=#CeV7si@O)5!w3UYL+RSZ{kZ{>UHuRcsN2Py-uft*<}WH)kvi-8OnMvciwrV
+ze9wLF^I*?<CRvu)G4fkpEom!#3D;@fiIe-@ihU2llfHO%Bu81+eh@P>_+TkmORZw8
+zr%f2xYhrx4wV8gNS+BV&S(qY!#b)R+C(BI;i><xevqtVv<^rpXXe9{?d~^<NHHk8`
+z>F_X|1duap>4wzB=)E8^CJw)@8S8gh<%r6~^1~&WF&@w=&Af%Gv|u^mLj5vNz&4ZC
+z(X+-qM{RySWc*rdt(e~xhQM5cxOHjAXpdYry;ZzUk9ZQ7tlF2Gr@cybe0p~W24n+&
+z3`F4b$Nb>cnsHw4%A7TGG7h-(w~@-V4dVB(#u>mGiuZS4Yz=$p?%@ji82~U>cW=3e
+zaDo4P^=lkPYN)jfl80l?qLB?6Z*Le*@YWh_vqo}x^}QM)6E(9^vORCCm>R9zXjQ|T
+zPV=4?)7?_C|3ag{_zrc**(-rt;D58WbROgMeUk~U+#}NCg%8RC{Lq|E65%>}vQ6n9
+zq&yO`hU7?kAAO)O_kiHjEu*kBCafV$d#c~Iz1_@~HIK}u-@y4m4_#EeHW5av*&ec1
+z%RAC*bEVsBCPaq$<U@zaY2m>%bPq3Ot{|LggqPNBxbCBxkl5lqffPqU^VT6Bf0C&a
+zdxnuwC7-Z;xd4M}{!1<h4*c)(S#OqlPWveqA06A*C(R3lO5#%(5`4o>NjR6NaR2w(
+z5G&!YPY_nm|GGrHNN{nt^&1WV1mUD(DgNK4>mu;t3g{286r08V_d@6*&&B1(AD$Cz
+z;9`0H>nh|T%f%u656g3G<NOcHzee_p;ETiNA21pIe;++BGF%+*{xHn^!|?B6?;`YK
+zbN>g*c;(lRUu^X+5?m}Ee+W*o>x%y<B^Tir)8rqx4z?8i8~#tyyokOSzkkpNl)wJ{
+be}?Y=h-PgyAl^?j5%xQQ^&pX-P7e4#<Twzx
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sc/qa/unit/subsequent_export_test2.cxx b/engine/sc/qa/unit/subsequent_export_test2.cxx
+index 8b91291..2c33602 100644
+--- a/engine/sc/qa/unit/subsequent_export_test2.cxx
++++ b/engine/sc/qa/unit/subsequent_export_test2.cxx
+@@ -16,6 +16,7 @@
+ 
+ #include <docsh.hxx>
+ #include <global.hxx>
++#include <scitems.hxx>
+ #include <dpcache.hxx>
+ #include <dpobject.hxx>
+ #include <clipparam.hxx>
+@@ -27,6 +28,7 @@
+ 
+ #include <editeng/editobj.hxx>
+ #include <editeng/flditem.hxx>
++#include <editeng/xmlcnitm.hxx>
+ #include <comphelper/scopeguard.hxx>
+ #include <comphelper/processfactory.hxx>
+ #include <comphelper/propertyvalue.hxx>
+@@ -57,6 +59,41 @@ ScExportTest2::ScExportTest2()
+ {
+ }
+ 
++// 글머리: 다른 칸만 고쳐 저장해도 엑셀의 셀 체크박스가 남아야 한다
++CPPUNIT_TEST_FIXTURE(ScExportTest2, testCellCheckboxXLSX)
++{
++    createScDoc("xlsx/cell-checkbox.xlsx");
++    ScDocument* pDoc = getScDoc();
++    pDoc->SetString(ScAddress(0, 0, 0), u"changed"_ustr);
++    // 글머리: 행을 끼워 넣으면 표시도 칸을 따라 한 줄씩 내려간다
++    pDoc->InsertRow(ScRange(0, 0, 0, pDoc->MaxCol(), 0, 0));
++    saveAndReload(TestFilter::XLSX);
++    pDoc = getScDoc();
++
++    auto isCheckbox = [pDoc](SCCOL nCol, SCROW nRow) {
++        return pDoc->GetAttr(nCol, nRow, 0, ATTR_USERDEF).GetAttrCount() == 1;
++    };
++    CPPUNIT_ASSERT(isCheckbox(1, 1));
++    CPPUNIT_ASSERT(isCheckbox(1, 2));
++    // 글머리: 값이 없는 체크박스는 자료의 오른쪽과 아래로 멀리 있어도 남는다
++    CPPUNIT_ASSERT(isCheckbox(3, 3));
++    CPPUNIT_ASSERT(isCheckbox(1, 3000));
++    // 글머리: 없는 묶음을 가리키는 서식(C2)과 보통 칸은 체크박스가 아니다
++    CPPUNIT_ASSERT(!isCheckbox(2, 2));
++    CPPUNIT_ASSERT(!isCheckbox(0, 1));
++    CPPUNIT_ASSERT_EQUAL(CELLTYPE_VALUE, pDoc->GetCellType(ScAddress(1, 1, 0)));
++    CPPUNIT_ASSERT_EQUAL(u"TRUE"_ustr, pDoc->GetString(ScAddress(1, 1, 0)));
++    CPPUNIT_ASSERT_EQUAL(u"FALSE"_ustr, pDoc->GetString(ScAddress(1, 2, 0)));
++
++    xmlDocUniquePtr pSheet = parseExport(u"xl/worksheets/sheet1.xml"_ustr);
++    CPPUNIT_ASSERT(pSheet);
++    assertXPath(pSheet, "//x:c[@r='B2']", "t", u"b");
++    assertXPath(pSheet, "//x:c[@r='B2']/x:f", 0);
++    xmlDocUniquePtr pBags = parseExport(u"xl/featurePropertyBag/featurePropertyBag.xml"_ustr);
++    CPPUNIT_ASSERT(pBags);
++    assertXPath(pBags, "/*[local-name()='FeaturePropertyBags']/*[local-name()='bag']", 4);
++}
++
+ CPPUNIT_TEST_FIXTURE(ScExportTest2, testGroupShape)
+ {
+     createScDoc("xlsx/groupShape.xlsx");
+diff --git a/engine/sc/source/filter/excel/xestyle.cxx b/engine/sc/source/filter/excel/xestyle.cxx
+index f746a9f..a8f5c75 100644
+--- a/engine/sc/source/filter/excel/xestyle.cxx
++++ b/engine/sc/source/filter/excel/xestyle.cxx
+@@ -2145,7 +2145,7 @@ bool XclExpXF::Equals( const XclExpXF& rCmpXF ) const
+         (maProtection == rCmpXF.maProtection) && (maAlignment  == rCmpXF.maAlignment) &&
+         (maBorder     == rCmpXF.maBorder)     && (maArea       == rCmpXF.maArea)      &&
+         (mnXclFont    == rCmpXF.mnXclFont)    && (mnXclNumFmt  == rCmpXF.mnXclNumFmt) &&
+-        (mnParentXFId == rCmpXF.mnParentXFId);
++        (mnParentXFId == rCmpXF.mnParentXFId) && (mbCheckbox   == rCmpXF.mbCheckbox);
+ }
+ 
+ void XclExpXF::InitDefault()
+@@ -2154,6 +2154,7 @@ void XclExpXF::InitDefault()
+     mpItemSet = nullptr;
+     mnScNumFmt = NUMBERFORMAT_ENTRY_NOT_FOUND;
+     mnXclFont = mnXclNumFmt = 0;
++    mbCheckbox = false;
+     SetXmlIds(0, 0);
+ }
+ 
+@@ -2206,7 +2207,10 @@ void XclExpXF::Init( const SfxItemSet& rItemSet, sal_Int16 nScript,
+         if (mnScNumFmt >= SV_COUNTRY_LANGUAGE_OFFSET || nLang != LANGUAGE_SYSTEM)
+             mnScNumFmt = GetFormatter().GetFormatForLanguageIfBuiltIn( mnScNumFmt, nLang);
+     }
+-    mnXclNumFmt = GetNumFmtBuffer().Insert( mnScNumFmt );
++    mbCheckbox = IsCellXF() && (GetOutput() == EXC_OUTPUT_XML_2007) && ScfTools::IsCheckbox( rItemSet );
++    // 글머리: 가져올 때 넣은 참/거짓 표시 형식은 엑셀에 없으므로 일반으로 되돌려 쓴다
++    const bool bGeneral = mbCheckbox && (GetFormatter().GetType( mnScNumFmt ) == SvNumFormatType::LOGICAL);
++    mnXclNumFmt = GetNumFmtBuffer().Insert( bGeneral ? GetNumFmtBuffer().GetStandardFormat() : mnScNumFmt );
+     mbFmtUsed = ScfTools::CheckItem( rItemSet, ATTR_VALUE_FORMAT, IsStyleXF() );
+ 
+     // alignment
+@@ -2327,6 +2331,17 @@ void XclExpXF::SaveXml( XclExpXmlStream& rStrm )
+         pStyleXF->GetProtectionData().SaveXml( rStrm );
+ 
+     // OOXTODO: XML_extLst
++    if( mbCheckbox )
++    {
++        rStyleSheet->startElement( XML_extLst );
++        rStyleSheet->startElement( XML_ext,
++                XML_uri, "{C7286773-470A-42A8-94C5-96B5CB345126}",
++                FSNS( XML_xmlns, XML_xfpb ), rStrm.getNamespaceURL( OOX_NS( xfpb ) ) );
++        // 글머리: lcl_WriteCheckboxBag이 쓰는 목록의 첫 항목(번호 0)을 가리킨다
++        rStyleSheet->singleElementNS( XML_xfpb, XML_xfComplement, XML_i, "0" );
++        rStyleSheet->endElement( XML_ext );
++        rStyleSheet->endElement( XML_extLst );
++    }
+     rStyleSheet->endElement( XML_xf );
+ }
+ 
+@@ -2686,6 +2701,14 @@ sal_Int32 XclExpXFBuffer::GetXmlCellIndex( sal_uInt32 nXFIndex ) const
+     return maCellIndexes[ nXFIndex ];
+ }
+ 
++bool XclExpXFBuffer::HasCheckbox() const
++{
++    for( size_t nPos = 0, nSize = maSortedXFList.GetSize(); nPos < nSize; ++nPos )
++        if( maSortedXFList.GetRecord( nPos )->IsCheckbox() )
++            return true;
++    return false;
++}
++
+ void XclExpXFBuffer::Save( XclExpStream& rStrm )
+ {
+     // save all XF records contained in the maSortedXFList vector (sorted by XF index)
+@@ -3519,6 +3542,38 @@ XclExpXmlStyleSheet::XclExpXmlStyleSheet( const XclExpRoot& rRoot )
+ {
+ }
+ 
++// 글머리: 원본 조각을 되쓰면 번호가 어긋나므로 체크박스 하나를 뜻하는 조각을 새로 쓴다. bagId는 bag의 순서(0부터)다
++static void lcl_WriteCheckboxBag( XclExpXmlStream& rStrm )
++{
++    sax_fastparser::FSHelperPtr pBags = rStrm.CreateOutputStream(
++            u"xl/featurePropertyBag/featurePropertyBag.xml"_ustr,
++            u"featurePropertyBag/featurePropertyBag.xml",
++            rStrm.GetCurrentStream()->getOutputStream(),
++            "application/vnd.ms-excel.featurepropertybag+xml",
++            oox::getRelationship(Relationship::FEATUREPROPERTYBAG));
++    auto writeBagId = [&pBags]( const char* pKey, const char* pId )
++    {
++        pBags->startElement(XML_bagId, XML_k, pKey);
++        pBags->write(pId);
++        pBags->endElement(XML_bagId);
++    };
++
++    pBags->startElement(XML_FeaturePropertyBags, XML_xmlns, rStrm.getNamespaceURL(OOX_NS(xfpb)));
++    pBags->singleElement(XML_bag, XML_type, "Checkbox");
++    pBags->startElement(XML_bag, XML_type, "XFControls");
++    writeBagId("CellControl", "0");
++    pBags->endElement(XML_bag);
++    pBags->startElement(XML_bag, XML_type, "XFComplement");
++    writeBagId("XFControls", "1");
++    pBags->endElement(XML_bag);
++    pBags->startElement(XML_bag, XML_type, "XFComplements", XML_extRef, "XFComplementsMapperExtRef");
++    pBags->startElement(XML_a, XML_k, "MappedFeaturePropertyBags");
++    writeBagId(nullptr, "2");
++    pBags->endElement(XML_a);
++    pBags->endElement(XML_bag);
++    pBags->endElement(XML_FeaturePropertyBags);
++}
++
+ void XclExpXmlStyleSheet::SaveXml( XclExpXmlStream& rStrm )
+ {
+     sax_fastparser::FSHelperPtr aStyleSheet = rStrm.CreateOutputStream(
+@@ -3541,6 +3596,9 @@ void XclExpXmlStyleSheet::SaveXml( XclExpXmlStream& rStrm )
+     aStyleSheet->endElement( XML_styleSheet );
+ 
+     rStrm.PopStream();
++
++    if( GetXFBuffer().HasCheckbox() )
++        lcl_WriteCheckboxBag( rStrm );
+ }
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/filter/excel/xetable.cxx b/engine/sc/source/filter/excel/xetable.cxx
+index a397cc6..0cf9b72 100644
+--- a/engine/sc/source/filter/excel/xetable.cxx
++++ b/engine/sc/source/filter/excel/xetable.cxx
+@@ -33,6 +33,7 @@
+ #include <svx/svdograf.hxx>
+ #include <svx/svdpage.hxx>
+ #include <document.hxx>
++#include <docpool.hxx>
+ #include <dociter.hxx>
+ #include <drwlayer.hxx>
+ #include <userdat.hxx>
+@@ -2998,6 +2999,24 @@ XclExpCellTable::XclExpCellTable( const XclExpRoot& rRoot ) :
+     // check extra blank rows to avoid of losing their not default settings (workaround for tdf#41425)
+     nLastUsedScRow += 1000;
+ 
++    // 글머리: 빈 체크박스 칸은 엔진에게 안 보이는 서식이라 쓰는 범위 밖이면 저장에서 빠진다
++    if( (GetOutput() == EXC_OUTPUT_XML_2007) && !rDoc.GetPool()->GetItemSurrogates( ATTR_USERDEF ).empty() )
++    {
++        const SCCOL nLastCol = std::min< SCCOL >( rDoc.GetAllocatedColumnsCount( nScTab ) - 1, nMaxScCol );
++        ScDocAttrIterator aAttrIt( rDoc, nScTab, 0, 0, nLastCol, nMaxScRow );
++        SCCOL nCol;
++        SCROW nRow1, nRow2;
++        while( const ScPatternAttr* pPattern = aAttrIt.GetNext( nCol, nRow1, nRow2 ) )
++        {
++            if( !ScfTools::IsCheckbox( pPattern->GetItemSet() ) )
++                continue;
++            nLastUsedScCol = std::max( nLastUsedScCol, nCol );
++            // 글머리: 마지막 행까지 이어진 서식은 열의 기본 서식으로 쓰인다
++            if( nRow2 < nMaxScRow )
++                nLastUsedScRow = std::max( nLastUsedScRow, nRow2 );
++        }
++    }
++
+     if(nLastUsedScRow > nMaxScRow)
+         nLastUsedScRow = nMaxScRow;
+ 
+@@ -3191,7 +3210,9 @@ XclExpCellTable::XclExpCellTable( const XclExpRoot& rRoot ) :
+                     if( pPattern && ((fValue == 0.0) || (fValue == 1.0)) )
+                     {
+                         sal_uInt32 nScNumFmt = pPattern->GetItem( ATTR_VALUE_FORMAT ).GetValue();
+-                        if( rFormatter.GetType( nScNumFmt ) == SvNumFormatType::LOGICAL )
++                        // 글머리: 체크박스 칸은 표시 형식을 바꿨어도 참/거짓이어야 엑셀이 체크박스로 그린다
++                        if( rFormatter.GetType( nScNumFmt ) == SvNumFormatType::LOGICAL
++                            || (GetOutput() == EXC_OUTPUT_XML_2007 && ScfTools::IsCheckbox( pPattern->GetItemSet() )) )
+                             xCell = new XclExpBooleanCell(
+                                 GetRoot(), aXclPos, pPattern, nMergeBaseXFId, fValue != 0.0 );
+                     }
+diff --git a/engine/sc/source/filter/ftools/ftools.cxx b/engine/sc/source/filter/ftools/ftools.cxx
+index d14f9bd..d2c7b8c 100644
+--- a/engine/sc/source/filter/ftools/ftools.cxx
++++ b/engine/sc/source/filter/ftools/ftools.cxx
+@@ -21,6 +21,7 @@
+ #include <osl/diagnose.h>
+ #include <osl/thread.h>
+ #include <tools/color.hxx>
++#include <editeng/xmlcnitm.hxx>
+ #include <unotools/charclass.hxx>
+ #include <svl/itempool.hxx>
+ #include <svl/itemset.hxx>
+@@ -30,6 +31,7 @@
+ 
+ #include <math.h>
+ #include <global.hxx>
++#include <scitems.hxx>
+ #include <stlpool.hxx>
+ #include <stlsheet.hxx>
+ #include <compiler.hxx>
+@@ -233,6 +235,28 @@ void ScfTools::PutItem( SfxItemSet& rItemSet, const SfxPoolItem& rItem, bool bSk
+     PutItem( rItemSet, rItem, rItem.Which(), bSkipPoolDef );
+ }
+ 
++// 글머리: 셀 체크박스 표시를 모르는 속성을 담는 칸 서식(ATTR_USERDEF)에 두어 복사, 옮기기, 끼워 넣기를 따라가게 한다
++constexpr OUString gaCheckboxNamespace
++    = u"http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag"_ustr;
++constexpr OUString gaCheckboxName = u"xfComplement"_ustr;
++
++void ScfTools::PutCheckbox( SfxItemSet& rItemSet )
++{
++    SvXMLAttrContainerItem aItem( ATTR_USERDEF );
++    aItem.AddAttr( u"xfpb"_ustr, gaCheckboxNamespace, gaCheckboxName, u"Checkbox"_ustr );
++    rItemSet.Put( aItem );
++}
++
++bool ScfTools::IsCheckbox( const SfxItemSet& rItemSet )
++{
++    const SvXMLAttrContainerItem& rItem = rItemSet.Get( ATTR_USERDEF );
++    for( sal_uInt16 nAttr = 0, nCount = rItem.GetAttrCount(); nAttr < nCount; ++nAttr )
++        if( rItem.GetAttrLName( nAttr ) == gaCheckboxName
++            && rItem.GetAttrNamespace( nAttr ) == gaCheckboxNamespace )
++            return true;
++    return false;
++}
++
+ // *** style sheet handling *** -----------------------------------------------
+ 
+ namespace {
+diff --git a/engine/sc/source/filter/inc/ftools.hxx b/engine/sc/source/filter/inc/ftools.hxx
+index 58647d4..62cf29a 100644
+--- a/engine/sc/source/filter/inc/ftools.hxx
++++ b/engine/sc/source/filter/inc/ftools.hxx
+@@ -194,6 +194,11 @@ public:
+         @param bSkipPoolDef  true = Do not put item if it is equal to pool default; false = Always put the item. */
+     static void         PutItem( SfxItemSet& rItemSet, const SfxPoolItem& rItem, bool bSkipPoolDef );
+ 
++    /** Marks the cell format as an Excel cell checkbox. */
++    static void         PutCheckbox( SfxItemSet& rItemSet );
++    /** Returns true, if the cell format is marked as an Excel cell checkbox. */
++    static bool         IsCheckbox( const SfxItemSet& rItemSet );
++
+ // *** style sheet handling *** -----------------------------------------------
+ 
+     /** Creates and returns a cell style sheet and inserts it into the pool.
+diff --git a/engine/sc/source/filter/inc/stylesbuffer.hxx b/engine/sc/source/filter/inc/stylesbuffer.hxx
+index 94351dc..b3f6f62 100644
+--- a/engine/sc/source/filter/inc/stylesbuffer.hxx
++++ b/engine/sc/source/filter/inc/stylesbuffer.hxx
+@@ -34,6 +34,8 @@
+ #include <editeng/frmdir.hxx>
+ #include <docmodel/color/ComplexColor.hxx>
+ #include <attarray.hxx>
++#include <o3tl/safeint.hxx>
++#include <utility>
+ #include <vector>
+ #include <unordered_set>
+ 
+@@ -619,6 +621,7 @@ struct XfModel
+     bool                mbProtUsed;         /// True = cell protection used.
+     bool                mbBorderUsed;       /// True = border data used.
+     bool                mbAreaUsed;         /// True = area data used.
++    bool                mbCheckbox;         /// True = Excel cell checkbox.
+ 
+     explicit            XfModel();
+ };
+@@ -653,6 +656,8 @@ public:
+     void                importAlignment( const AttributeList& rAttribs );
+     /** Sets all attributes from the protection element. */
+     void                importProtection( const AttributeList& rAttribs );
++    /** Reads the reference to a feature property bag, which may make the cell a checkbox. */
++    void                importComplement( const AttributeList& rAttribs );
+ 
+     /** Imports the XF record from the passed stream. */
+     void                importXf( SequenceInputStream& rStrm, bool bCellXf );
+@@ -664,6 +669,8 @@ public:
+     bool         isCellXf() const { return maModel.mbCellXf; }
+     /** Returns true, if the XF applies its font (applyFont). */
+     bool         isFontUsed() const { return maModel.mbFontUsed; }
++    /** Returns true, if the XF shows its cells as checkboxes. */
++    bool         isCheckbox() const { return maModel.mbCheckbox; }
+ 
+     /** Returns the referred font object. */
+     FontRef             getFont() const;
+@@ -891,6 +898,11 @@ public:
+     /** The formats the document states, to look one up by the identifier it is stated under. */
+     const NumberFormatsBuffer& getNumberFormats() const { return maNumFmts; }
+ 
++    /** Sets which of the XF complements of the feature property bags are checkboxes. */
++    void                setCheckboxComplements( std::vector< bool >&& rComplements ) { maCheckboxComplements = std::move( rComplements ); }
++    bool                isCheckboxComplement( sal_Int32 nIndex ) const
++                            { return nIndex >= 0 && o3tl::make_unsigned( nIndex ) < maCheckboxComplements.size() && maCheckboxComplements[ nIndex ]; }
++
+     /** Reads the tableStyles element attributes (the document default table style name). */
+     void                importTableStylesAttribs( const AttributeList& rAttribs );
+ 
+@@ -973,6 +985,7 @@ private:
+     DxfVector           maExtDxfs;          /// List of differential extlst cell styles.
+     mutable DxfStyleMap maDxfStyles;        /// Maps DXF identifiers to Calc style sheet names.
+     TableStyleVector    maTableStyles;
++    std::vector< bool > maCheckboxComplements; /// XF complements that are checkboxes.
+     OUString            maDefaultTableStyleName;  /// Document default table style name from the tableStyles element.
+     mutable std::unordered_set<sal_Int32> maExtConditionalStyles;  /// DXF identifiers for ExtCondition which have been mapped to styles.
+ };
+diff --git a/engine/sc/source/filter/inc/stylesfragment.hxx b/engine/sc/source/filter/inc/stylesfragment.hxx
+index 36f8d80..b98c493 100644
+--- a/engine/sc/source/filter/inc/stylesfragment.hxx
++++ b/engine/sc/source/filter/inc/stylesfragment.hxx
+@@ -20,6 +20,7 @@
+ #pragma once
+ 
+ #include <utility>
++#include <vector>
+ 
+ #include "excelhandlers.hxx"
+ #include "stylesbuffer.hxx"
+@@ -125,6 +126,29 @@ protected:
+     virtual void        finalizeImport() override;
+ };
+ 
++/** Reads which XF complements of the feature property bags make a cell a checkbox. */
++class FeaturePropertyBagFragment final : public WorkbookFragmentBase
++{
++public:
++    explicit            FeaturePropertyBagFragment(
++                            const WorkbookHelper& rHelper,
++                            const OUString& rFragmentPath );
++
++private:
++    virtual ::oox::core::ContextHandlerRef onCreateContext( sal_Int32 nElement, const AttributeList& rAttribs ) override;
++    virtual void        onCharacters( const OUString& rChars ) override;
++    virtual void        finalizeImport() override;
++
++    struct Bag
++    {
++        OUString            maType;
++        sal_Int32           mnControl = -1;     /// Bag that XFControls or CellControl refers to.
++    };
++    std::vector< Bag >  maBags;
++    std::vector< sal_Int32 > maComplements;     /// Bags that the complement indexes of the XFs lead to.
++    sal_Int32*          mpBagId = nullptr;      /// Receives the text of the current bagId element.
++};
++
+ class TableStyleContext : public WorkbookContextBase
+ {
+ public:
+diff --git a/engine/sc/source/filter/inc/xestyle.hxx b/engine/sc/source/filter/inc/xestyle.hxx
+index 982fc45..3869c84 100644
+--- a/engine/sc/source/filter/inc/xestyle.hxx
++++ b/engine/sc/source/filter/inc/xestyle.hxx
+@@ -496,6 +496,8 @@ public:
+     virtual void        SaveXml( XclExpXmlStream& rStrm ) override;
+ 
+     const SfxItemSet*   GetItemSet() const { return mpItemSet; }
++    /** Returns true, if this XF is written as an Excel cell checkbox. */
++    bool                IsCheckbox() const { return mbCheckbox; }
+ 
+     sal_uInt32          GetScNumFmt() const { return mnScNumFmt; }
+     sal_uInt16          GetXclFont() const { return mnXclFont; }
+@@ -516,6 +518,7 @@ protected:  // access for XclExpDefaultXF
+     sal_uInt16          mnXclNumFmt;        /// Excel number format index.
+     sal_Int32           mnBorderId;         /// OOXML Border Index
+     sal_Int32           mnFillId;           /// OOXML Fill Index
++    bool                mbCheckbox;         /// true = Excel cell checkbox (OOXML only).
+ 
+ private:
+     using               XclXFBase::Equals;
+@@ -647,6 +650,8 @@ public:
+ 
+     sal_Int32           GetXmlStyleIndex( sal_uInt32 nXFId ) const;
+     sal_Int32           GetXmlCellIndex( sal_uInt32 nXFId ) const;
++    /** Returns true, if at least one written XF is an Excel cell checkbox. */
++    bool                HasCheckbox() const;
+ 
+     /** Writes all XF records contained in this buffer. */
+     virtual void        Save( XclExpStream& rStrm ) override;
+diff --git a/engine/sc/source/filter/oox/sheetdatabuffer.cxx b/engine/sc/source/filter/oox/sheetdatabuffer.cxx
+index e7b3f71..5d42bd9 100644
+--- a/engine/sc/source/filter/oox/sheetdatabuffer.cxx
++++ b/engine/sc/source/filter/oox/sheetdatabuffer.cxx
+@@ -170,6 +170,14 @@ void SheetDataBuffer::setDateTimeCell( const CellModel& rModel, const css::util:
+ 
+ void SheetDataBuffer::setBooleanCell( const CellModel& rModel, bool bValue )
+ {
++    // 글머리: 엑셀은 수식이 든 체크박스를 누를 수 없으므로 체크박스 칸에는 값으로 넣는다
++    const Xf* pXf = getStyles().getCellXf( rModel.mnXfId ).get();
++    if( pXf && pXf->isCheckbox() )
++    {
++        setValueCell( rModel, bValue ? 1.0 : 0.0 );
++        return;
++    }
++
+     getFormulaBuffer().setCellFormula(
+         rModel.maCellAddr, bValue ? u"TRUE()"_ustr : u"FALSE()"_ustr);
+ 
+diff --git a/engine/sc/source/filter/oox/stylesbuffer.cxx b/engine/sc/source/filter/oox/stylesbuffer.cxx
+index f35750f..6448556 100644
+--- a/engine/sc/source/filter/oox/stylesbuffer.cxx
++++ b/engine/sc/source/filter/oox/stylesbuffer.cxx
+@@ -54,6 +54,8 @@
+ #include <editeng/boxitem.hxx>
+ #include <editeng/lineitem.hxx>
+ #include <editeng/brushitem.hxx>
++#include <svl/intitem.hxx>
++#include <svl/numformat.hxx>
+ #include <svx/pageitem.hxx>
+ #include <svx/rotmodit.hxx>
+ #include <tools/fontenum.hxx>
+@@ -2105,7 +2107,8 @@ XfModel::XfModel() :
+     mbAlignUsed( false ),
+     mbProtUsed( false ),
+     mbBorderUsed( false ),
+-    mbAreaUsed( false )
++    mbAreaUsed( false ),
++    mbCheckbox( false )
+ {
+ }
+ 
+@@ -2194,6 +2197,12 @@ void Xf::importProtection( const AttributeList& rAttribs )
+         maModel.mbProtUsed = true;
+ }
+ 
++void Xf::importComplement( const AttributeList& rAttribs )
++{
++    maModel.mbCheckbox = maModel.mbCellXf
++        && getStyles().isCheckboxComplement( rAttribs.getInteger( XML_i, -1 ) );
++}
++
+ void Xf::importXf( SequenceInputStream& rStrm, bool bCellXf )
+ {
+     maModel.mbCellXf = bCellXf;
+@@ -2384,7 +2393,16 @@ Xf::createPattern( bool bSkipPoolDefs )
+     }
+ 
+     // value format
+-    if( maModel.mbNumFmtUsed )
++    if( maModel.mbCheckbox )
++    {
++        ScfTools::PutCheckbox( rItemSet );
++        // 글머리: 값을 수식이 아닌 1/0으로 넣으므로 TRUE/FALSE로 보이고 참/거짓으로 저장되게 한다
++        SvNumberFormatter& rFormatter = *getScDocument().GetFormatTable();
++        mnScNumFmt = rFormatter.GetStandardFormat( SvNumFormatType::LOGICAL, ScGlobal::eLnge );
++        rItemSet.Put( SfxUInt32Item( ATTR_VALUE_FORMAT, mnScNumFmt ) );
++        ScGlobal::AddLanguage( rItemSet, rFormatter );
++    }
++    else if( maModel.mbNumFmtUsed )
+     {
+         mnScNumFmt = rStyles.writeNumFmtToItemSet( rItemSet, maModel.mnNumFmtId, bSkipPoolDefs );
+     }
+@@ -3329,6 +3347,7 @@ bool operator==( const XfModel& rXfModel1,  const XfModel& rXfModel2 )
+         rXfModel1.mnBorderId == rXfModel2.mnBorderId &&
+         rXfModel1.mbAreaUsed == rXfModel2.mbAreaUsed &&
+         rXfModel1.mnFillId == rXfModel2.mnFillId &&
++        rXfModel1.mbCheckbox == rXfModel2.mbCheckbox &&
+         rXfModel1.mbProtUsed == rXfModel2.mbProtUsed );
+ }
+ 
+diff --git a/engine/sc/source/filter/oox/stylesfragment.cxx b/engine/sc/source/filter/oox/stylesfragment.cxx
+index c5f0dc0..f9b0f1c 100644
+--- a/engine/sc/source/filter/oox/stylesfragment.cxx
++++ b/engine/sc/source/filter/oox/stylesfragment.cxx
+@@ -23,6 +23,7 @@
+ #include <oox/helper/attributelist.hxx>
+ #include <oox/token/namespaces.hxx>
+ #include <oox/token/tokens.hxx>
++#include <o3tl/safeint.hxx>
+ 
+ namespace oox::xls {
+ 
+@@ -131,8 +132,15 @@ ContextHandlerRef XfContext::onCreateContext( sal_Int32 nElement, const Attribut
+             {
+                 case XLS_TOKEN( alignment ):    mxXf->importAlignment( rAttribs );  break;
+                 case XLS_TOKEN( protection ):   mxXf->importProtection( rAttribs ); break;
++                case XLS_TOKEN( extLst ):       return this;
+             }
+         break;
++        case XLS_TOKEN( extLst ):
++            if( nElement == XLS_TOKEN( ext ) ) return this;
++        break;
++        case XLS_TOKEN( ext ):
++            if( nElement == XFPB_TOKEN( xfComplement ) ) mxXf->importComplement( rAttribs );
++        break;
+     }
+     return nullptr;
+ }
+@@ -344,6 +352,73 @@ void StylesFragment::finalizeImport()
+     getStyles().finalizeImport();
+ }
+ 
++FeaturePropertyBagFragment::FeaturePropertyBagFragment( const WorkbookHelper& rHelper, const OUString& rFragmentPath ) :
++    WorkbookFragmentBase( rHelper, rFragmentPath )
++{
++}
++
++ContextHandlerRef FeaturePropertyBagFragment::onCreateContext( sal_Int32 nElement, const AttributeList& rAttribs )
++{
++    mpBagId = nullptr;
++    switch( getCurrentElement() )
++    {
++        case XML_ROOT_CONTEXT:
++            if( nElement == XFPB_TOKEN( FeaturePropertyBags ) ) return this;
++        break;
++        case XFPB_TOKEN( FeaturePropertyBags ):
++            if( nElement == XFPB_TOKEN( bag ) )
++            {
++                maBags.push_back( { rAttribs.getStringDefaulted( XML_type ) } );
++                return this;
++            }
++        break;
++        case XFPB_TOKEN( bag ):
++        {
++            const OUString aKey = rAttribs.getStringDefaulted( XML_k );
++            if( nElement == XFPB_TOKEN( bagId ) && (aKey == "XFControls" || aKey == "CellControl") )
++            {
++                mpBagId = &maBags.back().mnControl;
++                return this;
++            }
++            if( nElement == XFPB_TOKEN( a ) && aKey == "MappedFeaturePropertyBags" && maBags.back().maType == "XFComplements" )
++                return this;
++        }
++        break;
++        case XFPB_TOKEN( a ):
++            if( nElement == XFPB_TOKEN( bagId ) )
++            {
++                mpBagId = &maComplements.emplace_back( -1 );
++                return this;
++            }
++        break;
++    }
++    return nullptr;
++}
++
++void FeaturePropertyBagFragment::onCharacters( const OUString& rChars )
++{
++    if( mpBagId && isCurrentElement( XFPB_TOKEN( bagId ) ) )
++        *mpBagId = rChars.toInt32();
++}
++
++void FeaturePropertyBagFragment::finalizeImport()
++{
++    // 글머리: 번호는 파일에서 온 값이라 범위와 종류를 단계마다 확인한다
++    auto getControl = [this]( sal_Int32 nBag, std::u16string_view aType ) -> sal_Int32
++    {
++        return (nBag >= 0 && o3tl::make_unsigned( nBag ) < maBags.size() && maBags[ nBag ].maType == aType)
++            ? maBags[ nBag ].mnControl : -1;
++    };
++    std::vector< bool > aCheckboxes;
++    for( sal_Int32 nBag : maComplements )
++    {
++        const sal_Int32 nControl = getControl( getControl( nBag, u"XFComplement" ), u"XFControls" );
++        aCheckboxes.push_back( nControl >= 0 && o3tl::make_unsigned( nControl ) < maBags.size()
++                               && maBags[ nControl ].maType == "Checkbox" );
++    }
++    getStyles().setCheckboxComplements( std::move( aCheckboxes ) );
++}
++
+ } // namespace oox::xls
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/filter/oox/workbookfragment.cxx b/engine/sc/source/filter/oox/workbookfragment.cxx
+index 6ca5504..72c31d4 100644
+--- a/engine/sc/source/filter/oox/workbookfragment.cxx
++++ b/engine/sc/source/filter/oox/workbookfragment.cxx
+@@ -390,6 +390,12 @@ void WorkbookFragment::finalizeImport()
+     if (pTheme && pTheme->getColorSet())
+         ScTableStyleGenerator::generateDefaultStyles(getScDocument(), *pTheme->getColorSet());
+ 
++    // 글머리: 칸 서식이 셀 체크박스인지 가리려면 스타일보다 먼저 읽어야 한다
++    const OUString aBagFragmentPath
++        = getFragmentPathFromFirstType(getRelationship(Relationship::FEATUREPROPERTYBAG));
++    if (!aBagFragmentPath.isEmpty())
++        importOoxFragment(new FeaturePropertyBagFragment(*this, aBagFragmentPath));
++
+     // read the styles substream (requires finalized theme buffer)
+     OUString aStylesFragmentPath = getFragmentPathFromFirstTypeFromOfficeDoc( u"styles" );
+     if( !aStylesFragmentPath.isEmpty() )

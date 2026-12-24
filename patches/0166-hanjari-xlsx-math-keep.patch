@@ -1,0 +1,673 @@
+diff --git a/engine/include/oox/core/contexthandler2.hxx b/engine/include/oox/core/contexthandler2.hxx
+index e17ddc3..9dafe13 100644
+--- a/engine/include/oox/core/contexthandler2.hxx
++++ b/engine/include/oox/core/contexthandler2.hxx
+@@ -205,9 +205,16 @@ protected:
+     enum class MCE_STATE
+     {
+         Started,
+-        FoundChoice
++        FoundChoice,
++        CheckingMathChoice, ///< 글머리: a14 Choice를 읽는 중이며 아직 받아들이지 않았다
++        RejectedMathChoice  ///< 글머리: 읽던 a14 Choice에 수식 도형 하나가 아닌 것이 있다
+     };
+ 
++    /** 글머리: a14 Choice를 읽어 보고 수식 하나뿐인지 스스로 가리는 처리기만 true를 돌려준다. */
++    virtual bool        canCheckMathChoice() const { return false; }
++    /** 글머리: 바로 위 요소가 아직 받아들이지 않은 a14 Choice인지 돌려준다. */
++    bool                isInUncheckedMathChoice() const;
++
+     MCE_STATE           getMCEState() const { return aMceState.back(); }
+     void                setMCEState( MCE_STATE aState ) { aMceState.back() = aState; }
+     void                addMCEState( MCE_STATE aState ) { aMceState.push_back( aState ); }
+diff --git a/engine/include/oox/drawingml/shape.hxx b/engine/include/oox/drawingml/shape.hxx
+index 4319f19..fef910f 100644
+--- a/engine/include/oox/drawingml/shape.hxx
++++ b/engine/include/oox/drawingml/shape.hxx
+@@ -228,6 +228,8 @@ public:
+ 
+     SAL_DLLPRIVATE void setTextBody(const TextBodyPtr & pTextBody);
+     const TextBodyPtr&  getTextBody() const { return mpTextBody;}
++    /** 글머리: 잃는 것 없이 수식 개체로 바꿀 수 있는, 수식 하나뿐인 도형인지 돌려준다. */
++    bool                isMathOnly( const ::oox::core::XmlFilterBase& rFilter ) const;
+     SAL_DLLPRIVATE void setMasterTextListStyle( const TextListStylePtr& pMasterTextListStyle );
+     const TextListStylePtr&  getMasterTextListStyle() const { return mpMasterTextListStyle; }
+ 
+diff --git a/engine/include/oox/drawingml/shapegroupcontext.hxx b/engine/include/oox/drawingml/shapegroupcontext.hxx
+index 7b7b9b7..e349e9c 100644
+--- a/engine/include/oox/drawingml/shapegroupcontext.hxx
++++ b/engine/include/oox/drawingml/shapegroupcontext.hxx
+@@ -33,9 +33,14 @@ public:
+     ShapeGroupContext( ::oox::core::FragmentHandler2 const & rParent, ShapePtr const & pMasterShapePtr, ShapePtr pGroupShapePtr );
+     virtual ~ShapeGroupContext() override;
+     virtual ::oox::core::ContextHandlerRef onCreateContext( ::sal_Int32 Element, const ::oox::AttributeList& rAttribs ) override;
++    virtual void        onEndElement() override;
+ 
+ protected:
++    /** 글머리: a14 Choice 안에서 첫 도형이 아닌 것을 만나면 그 Choice를 버리고 true를 돌려준다. */
++    bool                rejectMathChoice( bool bIsShape );
++
+     ShapePtr            mpGroupShapePtr;
++    ShapePtr            mpMathChoiceShape; ///< 글머리: 읽어 보는 중이라 묶음에 아직 넣지 않은 도형
+ };
+ 
+ }
+diff --git a/engine/include/oox/ppt/pptshapegroupcontext.hxx b/engine/include/oox/ppt/pptshapegroupcontext.hxx
+index 8e01723..423d690 100644
+--- a/engine/include/oox/ppt/pptshapegroupcontext.hxx
++++ b/engine/include/oox/ppt/pptshapegroupcontext.hxx
+@@ -54,7 +54,7 @@ public:
+     void importExtDrawings();
+ 
+ protected:
+-
++    virtual bool canCheckMathChoice() const override { return true; }
+ };
+ 
+ }
+diff --git a/engine/oox/source/core/contexthandler2.cxx b/engine/oox/source/core/contexthandler2.cxx
+index f8201a8..0b8ad56 100644
+--- a/engine/oox/source/core/contexthandler2.cxx
++++ b/engine/oox/source/core/contexthandler2.cxx
+@@ -219,6 +219,13 @@ void ContextHandler2::endFastElement( sal_Int32 nElement )
+     implEndElement( nElement );
+ }
+ 
++bool ContextHandler2Helper::isInUncheckedMathChoice() const
++{
++    return !isMCEStateEmpty() && getCurrentElementWithMce() == MCE_TOKEN( Choice )
++           && ( getMCEState() == MCE_STATE::CheckingMathChoice
++                || getMCEState() == MCE_STATE::RejectedMathChoice );
++}
++
+ bool ContextHandler2Helper::prepareMceContext( sal_Int32 nElement, const AttributeList& rAttribs )
+ {
+     switch( nElement )
+@@ -235,6 +242,7 @@ bool ContextHandler2Helper::prepareMceContext( sal_Int32 nElement, const Attribu
+                 // At this point we can't access namespaces as the correct xml filter
+                 // is long gone. For now let's decide depending on a list of supported
+                 // namespaces like we do in writerfilter
++                bool bMath = false;
+ 
+                 static constexpr std::u16string_view aSupportedNS[] =
+                 {
+@@ -253,11 +261,17 @@ bool ContextHandler2Helper::prepareMceContext( sal_Int32 nElement, const Attribu
+                 {
+                     // 'Requires' is a space-separated list
+                     auto ns = o3tl::getToken(aRequires, u' ', pos);
++                    // 글머리: 수식 하나뿐인 도형은 수식으로 읽도록 a14 Choice를 먼저 읽어 본다
++                    if (ns == u"a14" && canCheckMathChoice())
++                    {
++                        bMath = true;
++                        continue;
++                    }
+                     if (!ns.empty() && std::find(std::begin(aSupportedNS), std::end(aSupportedNS), ns) == std::end(aSupportedNS))
+                         return false;
+                 }
+ 
+-                setMCEState( MCE_STATE::FoundChoice ) ;
++                setMCEState( bMath ? MCE_STATE::CheckingMathChoice : MCE_STATE::FoundChoice );
+                 break;
+             }
+             return false;
+diff --git a/engine/oox/source/drawingml/shape.cxx b/engine/oox/source/drawingml/shape.cxx
+index 1e434b1..e4bde55 100644
+--- a/engine/oox/source/drawingml/shape.cxx
++++ b/engine/oox/source/drawingml/shape.cxx
+@@ -58,8 +58,10 @@
+ #include <oox/helper/modelobjecthelper.hxx>
+ #include <oox/mathml/imexport.hxx>
+ #include <oox/mathml/importutils.hxx>
++#include <oox/token/namespaces.hxx>
+ #include <oox/token/properties.hxx>
+ #include <oox/token/tokenmap.hxx>
++#include <oox/token/tokens.hxx>
+ #include "diagram/datamodel_oox.hxx"
+ #include <oox/drawingml/diagram/diagramhelper_oox.hxx>
+ 
+@@ -1401,6 +1403,76 @@ void lcl_setShapeEffects(const uno::Reference<beans::XPropertySet>& xShape,
+ }
+ }
+ 
++bool Shape::isMathOnly( const ::oox::core::XmlFilterBase& rFilter ) const
++{
++    if( !mpTextBody || mpTextBody->getParagraphs().size() != 1 || !mpTextBody->isEmpty()
++        || !mpTextBody->getParagraphs()[0]->HasMathXml() )
++        return false;
++
++    // 글머리: 수식 개체가 담지 못하는 자리 표시자, 회전, 링크, 채우기, 선, 효과가 있으면 그림으로 둔다
++    const auto isPainted = [this]( const std::optional<sal_Int32>& roFillType, sal_Int32 nRefType )
++    {
++        if( roFillType )
++            return *roFillType != XML_noFill;
++        const ShapeStyleRef* pRef = getShapeStyleRef( nRefType );
++        return pRef && pRef->mnThemedIdx != 0;
++    };
++    if( mnSubType || moSubTypeIndex || !msDiagramDataModelID.isEmpty()
++        || mnRotation || mbFlipH || mbFlipV
++        || !msMacro.isEmpty() || !maMacroLinks.empty()
++        || maShapeProperties.hasProperty( PROP_URL ) || maShapeProperties.hasProperty( PROP_Action )
++        || isPainted( mpFillPropertiesPtr->moFillType, XML_fillRef )
++        || isPainted( mpLinePropertiesPtr->maLineFill.moFillType, XML_lnRef )
++        || !mpEffectPropertiesPtr->m_Effects.empty() )
++        return false;
++
++    formulaimport::XmlStream aStream( mpTextBody->getParagraphs()[0]->GetMathXml() );
++    sal_Int32 nDepth = 0;
++    sal_Int32 nFormulas = 0;
++    bool bHasText = false;
++    bool bHasRunProperties = false;
++    for( ; !aStream.atEnd(); aStream.moveToNextTag() )
++    {
++        const formulaimport::XmlStream::Tag aTag = aStream.currentTag();
++        if( aTag.token & formulaimport::TAG_CLOSING )
++        {
++            --nDepth;
++            continue;
++        }
++        // 글머리: 수식 읽기는 재귀라서 지나치게 깊은 파일은 읽지 않는다
++        if( ++nDepth > 256 )
++            return false;
++        switch( aTag.token & ~formulaimport::TAG_OPENING )
++        {
++            case M_TOKEN( oMath ):
++                ++nFormulas;
++                break;
++            case M_TOKEN( t ):
++                bHasText = bHasText || !aTag.text.isEmpty();
++                break;
++            case A_TOKEN( rPr ):
++                bHasRunProperties = true;
++                break;
++            case A_TOKEN( schemeClr ):
++                if( aTag.attribute( XML_val ) != "tx1" )
++                    return false;
++                break;
++            // 글머리: StarMath로 옮기면 사라지는 것들
++            case M_TOKEN( phant ):
++            case A_TOKEN( srgbClr ):
++            case A_TOKEN( scrgbClr ):
++            case A_TOKEN( hslClr ):
++            case A_TOKEN( sysClr ):
++            case A_TOKEN( prstClr ):
++                return false;
++        }
++    }
++    // 글머리: 수식 개체는 검게 그려지므로 글자색이 밝은 테마의 오피스 수식은 그림으로 둔다
++    return nFormulas == 1 && bHasText
++           && ( !bHasRunProperties
++                || rFilter.getGraphicHelper().getSchemeColor( XML_tx1 ).GetLuminance() < 128 );
++}
++
+ Reference< XShape > const & Shape::createAndInsert(
+         ::oox::core::XmlFilterBase& rFilterBase,
+         const OUString& rServiceName,
+@@ -1416,6 +1488,7 @@ Reference< XShape > const & Shape::createAndInsert(
+     SAL_INFO("oox.drawingml", "Shape::createAndInsert: id='" << msId << "' service='" << rServiceName << "'");
+ 
+     formulaimport::XmlStreamBuilder * pMathXml(nullptr);
++    uno::Reference<cpo::uno::XInterface> xMathModel;
+     if (mpTextBody)
+     {
+         for (auto const& it : mpTextBody->getParagraphs())
+@@ -1943,11 +2016,10 @@ Reference< XShape > const & Shape::createAndInsert(
+                 mxShape->getPropertyValue(u"EmbeddedObject"_ustr), uno::UNO_QUERY);
+             if (xObj.is())
+             {
+-                uno::Reference<cpo::uno::XInterface> const xMathModel(xObj->getComponent());
+-                oox::FormulaImExportBase *const pMagic(
+-                        dynamic_cast<oox::FormulaImExportBase*>(xMathModel.get()));
+-                assert(pMagic);
+-                pMagic->readFormulaOoxml(*pMathXml);
++                xMathModel = xObj->getComponent();
++                // 글머리: 수식 부품을 못 불러와도 죽지 않는다
++                if (auto* const pMagic = dynamic_cast<oox::FormulaImExportBase*>(xMathModel.get()))
++                    pMagic->readFormulaOoxml(*pMathXml);
+             }
+         }
+ 
+@@ -2740,6 +2812,31 @@ Reference< XShape > const & Shape::createAndInsert(
+                 aPropertySet.setAnyProperty(PROP_GraphicClipPolyPolygon, Any(*oClip));
+         }
+ 
++        // 글머리: 오피스 글상자는 수식보다 크므로, 늘어나지 않게 글자 크기대로 상자 가운데에 놓는다
++        if (auto* const pMagic = dynamic_cast<oox::FormulaImExportBase*>(xMathModel.get()))
++        {
++            const std::vector<OUString> aSizes
++                = pMathXml->tagAttributesWithin(M_TOKEN(oMath), A_TOKEN(rPr), XML_sz);
++            if (!aSizes.empty())
++            {
++                sal_Int32 nSize = 0; // 1/100pt
++                for (const OUString& rSize : aSizes)
++                    nSize = std::max(nSize, rSize.toInt32());
++                pMagic->setFormulaFontSizeInHalfPoints(
++                    (nSize >= 100 ? std::min<sal_Int32>(nSize, 400000) : 1800) / 50);
++                const ::Size aFormulaSize = pMagic->getFormulaSize();
++                if (aFormulaSize.Width() > 0 && aFormulaSize.Height() > 0)
++                {
++                    const awt::Point aBoxPos = mxShape->getPosition();
++                    const awt::Size aBoxSize = mxShape->getSize();
++                    mxShape->setSize(awt::Size(aFormulaSize.Width(), aFormulaSize.Height()));
++                    mxShape->setPosition(
++                        awt::Point(aBoxPos.X + (aBoxSize.Width - aFormulaSize.Width()) / 2,
++                                   aBoxPos.Y + (aBoxSize.Height - aFormulaSize.Height()) / 2));
++                }
++            }
++        }
++
+         // The frame the shape states, kept for the text to be measured against below. It is taken
+         // here, once the geometry of the shape is in place, because a shape that is flipped is
+         // held as a turn and a mirror, and the frame of a turned shape starts at another corner.
+diff --git a/engine/oox/source/drawingml/shapegroupcontext.cxx b/engine/oox/source/drawingml/shapegroupcontext.cxx
+index 565490f..491deb5 100644
+--- a/engine/oox/source/drawingml/shapegroupcontext.cxx
++++ b/engine/oox/source/drawingml/shapegroupcontext.cxx
+@@ -64,6 +64,33 @@ ShapeGroupContext::~ShapeGroupContext()
+ {
+ }
+ 
++bool ShapeGroupContext::rejectMathChoice( bool bIsShape )
++{
++    if( !isInUncheckedMathChoice() )
++        return false;
++    if( bIsShape && getMCEState() == MCE_STATE::CheckingMathChoice && !mpMathChoiceShape )
++        return false;
++    setMCEState( MCE_STATE::RejectedMathChoice );
++    return true;
++}
++
++void ShapeGroupContext::onEndElement()
++{
++    if( !isInUncheckedMathChoice() )
++        return;
++
++    // 글머리: 수식 하나뿐이면 묶음에 넣고, 아니면 버리고 Fallback을 읽는다
++    if( getMCEState() == MCE_STATE::CheckingMathChoice && mpMathChoiceShape
++        && mpMathChoiceShape->isMathOnly( getFilter() ) )
++    {
++        mpGroupShapePtr->addChild( mpMathChoiceShape );
++        setMCEState( MCE_STATE::FoundChoice );
++    }
++    else
++        setMCEState( MCE_STATE::Started );
++    mpMathChoiceShape.reset();
++}
++
+ ContextHandlerRef ShapeGroupContext::onCreateContext( sal_Int32 aElementToken, const AttributeList& rAttribs )
+ {
+     switch( getBaseToken( aElementToken ) )
+diff --git a/engine/oox/source/export/shapes.cxx b/engine/oox/source/export/shapes.cxx
+index 8c9bcc0..32dc636 100644
+--- a/engine/oox/source/export/shapes.cxx
++++ b/engine/oox/source/export/shapes.cxx
+@@ -2996,80 +2996,107 @@ void ShapeExport::WriteMathShape(Reference<XShape> const& xShape)
+     assert(xShape.is());
+     Reference<XModel> xMathModel;
+     xShape->getPropertyValue(u"Model"_ustr) >>= xMathModel;
+-    assert(xMathModel.is());
+     assert(GetDocumentType() != DOCUMENT_DOCX); // should be written in DocxAttributeOutput
+-    SAL_WARN_IF(GetDocumentType() == DOCUMENT_XLSX, "oox.shape", "Math export to XLSX isn't tested, should it happen here?");
++    // 글머리: 수식 부품을 못 불러왔으면 죽지 않고 그림 도형만 쓴다
++    oox::FormulaImExportBase *const pMagic(
++        dynamic_cast<oox::FormulaImExportBase*>(xMathModel.get()));
++    const bool bXlsx = GetDocumentType() == DOCUMENT_XLSX;
+     const OString cNvPr_id = OString::number(GetNewShapeID(xShape));
+     const OUString shapeName = GetShapeName(xShape);
+ 
+     // ECMA standard does not actually allow oMath outside of
+     // WordProcessingML so write a MCE like PPT 2010 does
+-    mpFS->startElementNS(XML_mc, XML_AlternateContent);
+-    mpFS->startElementNS(XML_mc, XML_Choice,
+-        FSNS(XML_xmlns, XML_a14), mpFB->getNamespaceURL(OOX_NS(a14)),
+-        XML_Requires, "a14");
+-    mpFS->startElementNS(mnXmlNamespace, XML_sp);
+-    mpFS->startElementNS(mnXmlNamespace, XML_nvSpPr);
+-    mpFS->startElementNS(mnXmlNamespace, XML_cNvPr, XML_id, cNvPr_id, XML_name, shapeName);
+-    AddExtLst(mpFS, xShape);
+-    mpFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+-    mpFS->singleElementNS(mnXmlNamespace, XML_cNvSpPr, XML_txBox, "1");
+-    mpFS->singleElementNS(mnXmlNamespace, XML_nvPr);
+-    mpFS->endElementNS(mnXmlNamespace, XML_nvSpPr);
+-    mpFS->startElementNS(mnXmlNamespace, XML_spPr);
+-    WriteShapeTransformation(xShape, XML_a);
+-    WritePresetShape("rect"_ostr);
+-    mpFS->endElementNS(mnXmlNamespace, XML_spPr);
+-    mpFS->startElementNS(mnXmlNamespace, XML_txBody);
+-    mpFS->startElementNS(XML_a, XML_bodyPr);
+-    mpFS->endElementNS(XML_a, XML_bodyPr);
+-    mpFS->startElementNS(XML_a, XML_p);
+-    mpFS->startElementNS(XML_a14, XML_m);
+-
+-    oox::FormulaImExportBase *const pMagic(
+-        dynamic_cast<oox::FormulaImExportBase*>(xMathModel.get()));
+-    assert(pMagic);
+-    pMagic->writeFormulaOoxml(GetFS(), GetFB()->getVersion(), GetDocumentType(),
+-        FormulaImExportBase::eFormulaAlign::INLINE);
+-
+-    mpFS->endElementNS(XML_a14, XML_m);
+-    mpFS->endElementNS(XML_a, XML_p);
+-    mpFS->endElementNS(mnXmlNamespace, XML_txBody);
+-    mpFS->endElementNS(mnXmlNamespace, XML_sp);
+-    mpFS->endElementNS(XML_mc, XML_Choice);
+-    mpFS->startElementNS(XML_mc, XML_Fallback);
++    if (pMagic)
++    {
++        // 글머리: 엑셀 그리기의 머리에는 mc가 선언돼 있지 않다
++        mpFS->startElementNS(XML_mc, XML_AlternateContent, FSNS(XML_xmlns, XML_mc),
++                             sax_fastparser::UseIf(mpFB->getNamespaceURL(OOX_NS(mce)), bXlsx));
++        mpFS->startElementNS(XML_mc, XML_Choice,
++            FSNS(XML_xmlns, XML_a14), mpFB->getNamespaceURL(OOX_NS(a14)),
++            XML_Requires, "a14");
++        mpFS->startElementNS(mnXmlNamespace, XML_sp);
++        mpFS->startElementNS(mnXmlNamespace, XML_nvSpPr);
++        mpFS->startElementNS(mnXmlNamespace, XML_cNvPr, XML_id, cNvPr_id, XML_name, shapeName,
++            XML_descr, GetOptionalString(xShape, u"Description"_ustr),
++            XML_hidden, sax_fastparser::UseIf("1", IsHiddenShape(xShape)),
++            XML_title, GetOptionalString(xShape, u"Title"_ustr));
++        AddExtLst(mpFS, xShape);
++        mpFS->endElementNS(mnXmlNamespace, XML_cNvPr);
++        mpFS->singleElementNS(mnXmlNamespace, XML_cNvSpPr, XML_txBox, "1");
++        if (!bXlsx) // 글머리: spreadsheetDrawing에는 nvPr가 없다
++            mpFS->singleElementNS(mnXmlNamespace, XML_nvPr);
++        mpFS->endElementNS(mnXmlNamespace, XML_nvSpPr);
++        mpFS->startElementNS(mnXmlNamespace, XML_spPr);
++        WriteShapeTransformation(xShape, XML_a);
++        WritePresetShape("rect"_ostr);
++        mpFS->endElementNS(mnXmlNamespace, XML_spPr);
++        mpFS->startElementNS(mnXmlNamespace, XML_txBody);
++        // 글머리: 상자가 수식 크기에 딱 맞으므로 엑셀에서 안쪽 여백 때문에 줄이 나뉘지 않게 한다
++        mpFS->startElementNS(XML_a, XML_bodyPr,
++            XML_wrap, sax_fastparser::UseIf("none", bXlsx),
++            XML_lIns, sax_fastparser::UseIf("0", bXlsx), XML_tIns, sax_fastparser::UseIf("0", bXlsx),
++            XML_rIns, sax_fastparser::UseIf("0", bXlsx), XML_bIns, sax_fastparser::UseIf("0", bXlsx));
++        mpFS->endElementNS(XML_a, XML_bodyPr);
++        mpFS->startElementNS(XML_a, XML_p);
++        mpFS->startElementNS(XML_a14, XML_m);
++
++        pMagic->writeFormulaOoxml(GetFS(), GetFB()->getVersion(), GetDocumentType(),
++            FormulaImExportBase::eFormulaAlign::INLINE);
++
++        mpFS->endElementNS(XML_a14, XML_m);
++        mpFS->endElementNS(XML_a, XML_p);
++        mpFS->endElementNS(mnXmlNamespace, XML_txBody);
++        mpFS->endElementNS(mnXmlNamespace, XML_sp);
++        mpFS->endElementNS(XML_mc, XML_Choice);
++        mpFS->startElementNS(XML_mc, XML_Fallback);
++    }
+ 
+     svt::EmbeddedObjectRef ref(
+         xShape->getPropertyValue(u"EmbeddedObject"_ustr).query<css::embed::XEmbeddedObject>(),
+         embed::Aspects::MSOLE_CONTENT);
+-    if (auto* graphic = ref.GetGraphic(); graphic && graphic->GetType() != GraphicType::NONE)
+-    {
+-        if (OUString r_id = writeGraphicToStorage(*graphic); !r_id.isEmpty())
+-        {
+-            mpFS->startElementNS(mnXmlNamespace, XML_sp);
+-            mpFS->startElementNS(mnXmlNamespace, XML_nvSpPr);
+-            mpFS->startElementNS(mnXmlNamespace, XML_cNvPr, XML_id, cNvPr_id, XML_name, shapeName);
+-            AddExtLst(mpFS, xShape);
+-            mpFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+-            mpFS->singleElementNS(mnXmlNamespace, XML_cNvSpPr, XML_txBox, "1");
++    const Graphic* graphic = ref.GetGraphic();
++    if (!graphic)
++        if (auto pOle2Obj = dynamic_cast<SdrOle2Obj*>(SdrObject::getSdrObjectFromXShape(xShape)))
++            graphic = pOle2Obj->GetGraphic();
++    OUString r_id;
++    if (graphic && graphic->GetType() != GraphicType::NONE)
++        r_id = writeGraphicToStorage(*graphic);
++    // 글머리: 수식도 그림도 없으면 엑셀 앵커가 비어 파일이 깨지므로 빈 도형이라도 쓴다
++    if (!r_id.isEmpty() || !pMagic)
++    {
++        mpFS->startElementNS(mnXmlNamespace, XML_sp);
++        mpFS->startElementNS(mnXmlNamespace, XML_nvSpPr);
++        mpFS->startElementNS(mnXmlNamespace, XML_cNvPr, XML_id, cNvPr_id, XML_name, shapeName,
++            XML_descr, GetOptionalString(xShape, u"Description"_ustr),
++            XML_hidden, sax_fastparser::UseIf("1", IsHiddenShape(xShape)),
++            XML_title, GetOptionalString(xShape, u"Title"_ustr));
++        AddExtLst(mpFS, xShape);
++        mpFS->endElementNS(mnXmlNamespace, XML_cNvPr);
++        mpFS->singleElementNS(mnXmlNamespace, XML_cNvSpPr, XML_txBox, "1");
++        if (!bXlsx) // 글머리: spreadsheetDrawing에는 nvPr가 없다
+             mpFS->singleElementNS(mnXmlNamespace, XML_nvPr);
+-            mpFS->endElementNS(mnXmlNamespace, XML_nvSpPr);
+-            mpFS->startElementNS(mnXmlNamespace, XML_spPr);
+-            WriteShapeTransformation(xShape, XML_a);
+-            WritePresetShape("rect"_ostr);
++        mpFS->endElementNS(mnXmlNamespace, XML_nvSpPr);
++        mpFS->startElementNS(mnXmlNamespace, XML_spPr);
++        WriteShapeTransformation(xShape, XML_a);
++        WritePresetShape("rect"_ostr);
++        if (!r_id.isEmpty())
++        {
+             mpFS->startElementNS(XML_a, XML_blipFill);
+             mpFS->singleElementNS(XML_a, XML_blip, FSNS(XML_r, XML_embed), r_id);
+             mpFS->startElementNS(XML_a, XML_stretch);
+             mpFS->singleElementNS(XML_a, XML_fillRect);
+             mpFS->endElementNS(XML_a, XML_stretch);
+             mpFS->endElementNS(XML_a, XML_blipFill);
+-            mpFS->endElementNS(mnXmlNamespace, XML_spPr);
+-            mpFS->endElementNS(mnXmlNamespace, XML_sp);
+         }
++        mpFS->endElementNS(mnXmlNamespace, XML_spPr);
++        mpFS->endElementNS(mnXmlNamespace, XML_sp);
+     }
+ 
+-    mpFS->endElementNS(XML_mc, XML_Fallback);
+-    mpFS->endElementNS(XML_mc, XML_AlternateContent);
++    if (pMagic)
++    {
++        mpFS->endElementNS(XML_mc, XML_Fallback);
++        mpFS->endElementNS(XML_mc, XML_AlternateContent);
++    }
+ }
+ 
+ static void WriteEmptyGraphic(FSHelperPtr const& pFS, sal_Int32 nGraphicId)
+diff --git a/engine/oox/source/mathml/imexport.cxx b/engine/oox/source/mathml/imexport.cxx
+index a23cc3e..e95f7c0 100644
+--- a/engine/oox/source/mathml/imexport.cxx
++++ b/engine/oox/source/mathml/imexport.cxx
+@@ -91,13 +91,43 @@ LazyMathBufferingContext::createFastChildContext(sal_Int32 const,
+     return this;
+ }
+ 
++// 글머리: 오피스는 기울인 수식 글자를 따로 된 유니코드로 적는데, StarMath는 보통 글자를 기울여 그린다
++static OUString lcl_plainMathLetters(OUString const& rChars)
++{
++    static constexpr sal_Unicode aGreekSymbols[]
++        = { 0x2202, 0x03F5, 0x03D1, 0x03F0, 0x03D5, 0x03F1, 0x03D6 };
++    OUStringBuffer aBuf(rChars.getLength());
++    for (sal_Int32 i = 0; i < rChars.getLength();)
++    {
++        sal_uInt32 c = rChars.iterateCodePoints(&i);
++        if (c == 0x210E)
++            c = 'h';
++        else if (c >= 0x1D434 && c <= 0x1D44D)
++            c = 'A' + (c - 0x1D434);
++        else if (c >= 0x1D44E && c <= 0x1D467)
++            c = 'a' + (c - 0x1D44E);
++        else if (c == 0x1D6F3)
++            c = 0x03F4;
++        else if (c >= 0x1D6E2 && c <= 0x1D6FA)
++            c = 0x0391 + (c - 0x1D6E2);
++        else if (c == 0x1D6FB)
++            c = 0x2207;
++        else if (c >= 0x1D6FC && c <= 0x1D714)
++            c = 0x03B1 + (c - 0x1D6FC);
++        else if (c >= 0x1D715 && c <= 0x1D71B)
++            c = aGreekSymbols[c - 0x1D715];
++        aBuf.appendUtf32(c);
++    }
++    return aBuf.makeStringAndClear();
++}
++
+ void LazyMathBufferingContext::characters(OUString const& rChars)
+ {
+     if (0 < m_OpenElements.size()) // ignore a14:m
+     {
+         if (m_OpenElements.back() == OOX_TOKEN(officeMath, t))
+         {
+-            m_rBuilder.appendCharacters(rChars);
++            m_rBuilder.appendCharacters(lcl_plainMathLetters(rChars));
+         }
+     }
+ }
+diff --git a/engine/oox/source/ppt/pptshapegroupcontext.cxx b/engine/oox/source/ppt/pptshapegroupcontext.cxx
+index 555216d..c19f895 100644
+--- a/engine/oox/source/ppt/pptshapegroupcontext.cxx
++++ b/engine/oox/source/ppt/pptshapegroupcontext.cxx
+@@ -60,6 +60,9 @@ ContextHandlerRef PPTShapeGroupContext::onCreateContext( sal_Int32 aElementToken
+     if( getNamespace( aElementToken ) == NMSP_dsp )
+         aElementToken = NMSP_ppt | getBaseToken( aElementToken );
+ 
++    if( rejectMathChoice( aElementToken == PPT_TOKEN( sp ) ) )
++        return nullptr;
++
+     switch( aElementToken )
+     {
+     case OOX_TOKEN(dml, extLst):
+@@ -127,6 +130,13 @@ ContextHandlerRef PPTShapeGroupContext::onCreateContext( sal_Int32 aElementToken
+             // DiagramHelper model changes
+             pShape->setDiagramDataModelID(aModelID);
+ 
++            // 글머리: 수식 하나뿐인지 알기 전에는 묶음에 넣지 않는다
++            if( isInUncheckedMathChoice() )
++            {
++                mpMathChoiceShape = pShape;
++                return new PPTShapeContext( *this, mpSlidePersistPtr, nullptr, pShape );
++            }
++
+             return new PPTShapeContext( *this, mpSlidePersistPtr, mpGroupShapePtr, pShape );
+         }
+     case PPT_TOKEN( pic ):          // CT_Picture
+diff --git a/engine/sc/source/filter/inc/drawingfragment.hxx b/engine/sc/source/filter/inc/drawingfragment.hxx
+index 9330606..f4ee0b1 100644
+--- a/engine/sc/source/filter/inc/drawingfragment.hxx
++++ b/engine/sc/source/filter/inc/drawingfragment.hxx
+@@ -90,6 +90,7 @@ public:
+                             ::oox::drawingml::ShapePtr* pxShape = nullptr );
+ 
+ private:
++    virtual bool        canCheckMathChoice() const override { return true; }
+     virtual ::oox::core::ContextHandlerRef
+                         onCreateContext(
+                             sal_Int32 nElement,
+@@ -105,6 +106,7 @@ public:
+                             const OUString& rFragmentPath );
+ 
+ private:
++    virtual bool        canCheckMathChoice() const override;
+     virtual ::oox::core::ContextHandlerRef onCreateContext( sal_Int32 nElement, const AttributeList& rAttribs ) override;
+     virtual void        onCharacters( const OUString& rChars ) override;
+     virtual void        onEndElement() override;
+diff --git a/engine/sc/source/filter/oox/drawingfragment.cxx b/engine/sc/source/filter/oox/drawingfragment.cxx
+index 5acc94e..1f8a17d 100644
+--- a/engine/sc/source/filter/oox/drawingfragment.cxx
++++ b/engine/sc/source/filter/oox/drawingfragment.cxx
+@@ -195,6 +195,12 @@ GroupShapeContext::GroupShapeContext( const FragmentHandler2& rParent,
+ ContextHandlerRef GroupShapeContext::onCreateContext(
+         sal_Int32 nElement, const AttributeList& rAttribs )
+ {
++    if( rejectMathChoice( nElement == XDR_TOKEN( sp ) ) )
++        return nullptr;
++    // 글머리: 수식 하나뿐인지 알기 전에는 묶음에 넣지 않는다
++    if( isInUncheckedMathChoice() )
++        return createShapeContext( *this, *this, nElement, rAttribs, ShapePtr(), &mpMathChoiceShape );
++
+     ContextHandlerRef xContext = createShapeContext( *this, *this, nElement, rAttribs, mpGroupShapePtr );
+     return xContext ? xContext : ShapeGroupContext::onCreateContext( nElement, rAttribs );
+ }
+@@ -206,6 +212,13 @@ DrawingFragment::DrawingFragment( const WorksheetHelper& rHelper, const OUString
+     OSL_ENSURE( mxDrawPage.is(), "DrawingFragment::DrawingFragment - missing drawing page" );
+ }
+ 
++bool DrawingFragment::canCheckMathChoice() const
++{
++    // 글머리: 앵커 밖의 a14 Choice는 양식 컨트롤이라 지금처럼 건너뛴다
++    return isCurrentElement( XDR_TOKEN( oneCellAnchor ), XDR_TOKEN( twoCellAnchor ) )
++           || isCurrentElement( XDR_TOKEN( absoluteAnchor ) );
++}
++
+ ContextHandlerRef DrawingFragment::onCreateContext( sal_Int32 nElement, const AttributeList& rAttribs )
+ {
+     switch( getCurrentElement() )
+@@ -239,7 +252,14 @@ ContextHandlerRef DrawingFragment::onCreateContext( sal_Int32 nElement, const At
+                 case XDR_TOKEN( ext ):          if( mxAnchor ) mxAnchor->importExt( rAttribs );           break;
+                 case XDR_TOKEN( clientData ):   if( mxAnchor ) mxAnchor->importClientData( rAttribs );    break;
+ 
+-                default:                        return GroupShapeContext::createShapeContext( *this, *this, nElement, rAttribs, ShapePtr(), &mxShape );
++                default:
++                    // 글머리: a14 Choice에 도형 하나가 아닌 것이 있으면 Fallback을 읽는다
++                    if( isInUncheckedMathChoice() && ( nElement != XDR_TOKEN( sp ) || mxShape ) )
++                    {
++                        setMCEState( MCE_STATE::RejectedMathChoice );
++                        return nullptr;
++                    }
++                    return GroupShapeContext::createShapeContext( *this, *this, nElement, rAttribs, ShapePtr(), &mxShape );
+             }
+         }
+         break;
+@@ -273,6 +293,19 @@ void DrawingFragment::onCharacters( const OUString& rChars )
+ 
+ void DrawingFragment::onEndElement()
+ {
++    // 글머리: 수식 하나뿐인 a14 Choice만 받아들이고, 아니면 버리고 Fallback을 읽는다
++    if( isInUncheckedMathChoice() )
++    {
++        if( getMCEState() != MCE_STATE::CheckingMathChoice || !mxShape
++            || !mxShape->isMathOnly( getFilter() ) )
++        {
++            setMCEState( MCE_STATE::Started );
++            mxShape.reset();
++            return;
++        }
++        setMCEState( MCE_STATE::FoundChoice );
++    }
++
+     switch( getCurrentElement() )
+     {
+         case XDR_TOKEN( absoluteAnchor ):
+diff --git a/engine/sc/source/filter/xcl97/xcl97esc.cxx b/engine/sc/source/filter/xcl97/xcl97esc.cxx
+index fbd3615..2a0a7d7 100644
+--- a/engine/sc/source/filter/xcl97/xcl97esc.cxx
++++ b/engine/sc/source/filter/xcl97/xcl97esc.cxx
+@@ -218,6 +218,9 @@ EscherExHostAppData* XclEscherEx::StartShape( const Reference< XShape >& rxShape
+                         mrObjMgr.AddObj( std::make_unique<XclExpChartObj>( mrObjMgr, rxShape, pChildAnchor, &GetDoc() ) );
+                         pCurrXclObj = nullptr;     // no metafile or whatsoever
+                     }
++                    else if ( GetOutput() == EXC_OUTPUT_XML_2007 && SotExchange::IsMath( aObjClsId ) )
++                        // 글머리: XclObjOle은 xlsx에 아무것도 쓰지 않아 수식이 사라진다
++                        pCurrXclObj = new XclObjAny( mrObjMgr, rxShape, &GetDoc() );
+                     else    // metafile and OLE object
+                         pCurrXclObj = new XclObjOle( mrObjMgr, *static_cast<SdrOle2Obj*>(pObj) );
+                 }
+diff --git a/engine/sd/qa/unit/export-tests-ooxml2.cxx b/engine/sd/qa/unit/export-tests-ooxml2.cxx
+index f2443f1..2c58896 100644
+--- a/engine/sd/qa/unit/export-tests-ooxml2.cxx
++++ b/engine/sd/qa/unit/export-tests-ooxml2.cxx
+@@ -365,6 +365,12 @@ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest2, testMathObject)
+         CPPUNIT_ASSERT_MESSAGE("no object", pObj != nullptr);
+         CPPUNIT_ASSERT_EQUAL(SdrObjKind::OLE2, pObj->GetObjIdentifier());
+     }
++
++    // 글머리: 저장한 파일을 다시 열어도 수식 개체로 남는다
++    saveAndReload(TestFilter::PPTX);
++    const SdrObject* pReloaded = GetPage(1)->GetObj(0);
++    CPPUNIT_ASSERT_MESSAGE("no object", pReloaded != nullptr);
++    CPPUNIT_ASSERT_EQUAL(SdrObjKind::OLE2, pReloaded->GetObjIdentifier());
+ }
+ 
+ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest2, testMathObjectColorOmittedInSlide)
+diff --git a/engine/sd/qa/unit/export-tests-ooxml4.cxx b/engine/sd/qa/unit/export-tests-ooxml4.cxx
+index 0db7abb..0b0b021 100644
+--- a/engine/sd/qa/unit/export-tests-ooxml4.cxx
++++ b/engine/sd/qa/unit/export-tests-ooxml4.cxx
+@@ -886,7 +886,8 @@ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest4, testTdf129372)
+ 
+     const SdrObject* pObj = pPage->GetObj(0);
+     CPPUNIT_ASSERT_MESSAGE("no object", pObj != nullptr);
+-    CPPUNIT_ASSERT_EQUAL(SdrObjKind::CustomShape, pObj->GetObjIdentifier());
++    // 글머리: 수식 하나뿐인 도형은 그림이 아니라 수식 개체로 읽는다
++    CPPUNIT_ASSERT_EQUAL(SdrObjKind::OLE2, pObj->GetObjIdentifier());
+ }
+ 
+ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest4, testShapeGlowEffect)

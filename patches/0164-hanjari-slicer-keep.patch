@@ -1,0 +1,1597 @@
+diff --git a/engine/include/oox/core/contexthandler2.hxx b/engine/include/oox/core/contexthandler2.hxx
+index e17ddc3..706218f 100644
+--- a/engine/include/oox/core/contexthandler2.hxx
++++ b/engine/include/oox/core/contexthandler2.hxx
+@@ -200,7 +200,8 @@ protected:
+     /** Must be called from endRecord() in derived classes. */
+     void                implEndRecord( sal_Int32 nRecId );
+ 
+-    bool                prepareMceContext( sal_Int32 nElement, const AttributeList& rAttribs );
++    // 글머리: 시트 그리기가 슬라이서의 Choice만 따로 읽을 수 있게 가상으로 둔다
++    virtual bool        prepareMceContext( sal_Int32 nElement, const AttributeList& rAttribs );
+ 
+     enum class MCE_STATE
+     {
+diff --git a/engine/oox/source/core/xmlfilterbase.cxx b/engine/oox/source/core/xmlfilterbase.cxx
+index 11e5d67..2b1d30b 100644
+--- a/engine/oox/source/core/xmlfilterbase.cxx
++++ b/engine/oox/source/core/xmlfilterbase.cxx
+@@ -175,6 +175,7 @@ const Sequence< beans::Pair< OUString, sal_Int32 > >& NamespaceIds()
+             {u"http://schemas.microsoft.com/office/spreadsheetml/2017/richdata"_ustr, NMSP_xlrd},
+             {u"http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel"_ustr, NMSP_xlrvr},
+             {u"http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag"_ustr, NMSP_xfpb},
++            {u"http://schemas.microsoft.com/office/drawing/2010/slicer"_ustr, NMSP_sle},
+         };
+     return SINGLETON;
+ };
+diff --git a/engine/oox/source/token/namespaces-strict.txt b/engine/oox/source/token/namespaces-strict.txt
+index 88276d0..75931ef 100644
+--- a/engine/oox/source/token/namespaces-strict.txt
++++ b/engine/oox/source/token/namespaces-strict.txt
+@@ -121,6 +121,7 @@ xlrd                    http://schemas.microsoft.com/office/spreadsheetml/2017/r
+ xlrd2                   http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2
+ xlrvr                   http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel
+ xfpb                    http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag
++sle                     http://schemas.microsoft.com/office/drawing/2010/slicer
+ 
+ # xls14Lst for features introduced by excel 2010
+ xls14Lst               http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
+diff --git a/engine/oox/source/token/namespaces.hxx.tail b/engine/oox/source/token/namespaces.hxx.tail
+index 29ba07c..d5b5889 100644
+--- a/engine/oox/source/token/namespaces.hxx.tail
++++ b/engine/oox/source/token/namespaces.hxx.tail
+@@ -77,6 +77,7 @@ inline sal_Int32 getNamespace( sal_Int32 nToken ) { return nToken & NMSP_MASK; }
+ #define XLRD2_TOKEN(token)      OOX_TOKEN(xlrd2, token)
+ #define XLRVR_TOKEN(token)      OOX_TOKEN(xlrvr, token)
+ #define XFPB_TOKEN(token)       OOX_TOKEN(xfpb, token)
++#define SLE_TOKEN(token)        OOX_TOKEN(sle, token)
+ 
+ 
+ } // namespace oox
+diff --git a/engine/oox/source/token/namespaces.txt b/engine/oox/source/token/namespaces.txt
+index 753a9cc..53f629e 100644
+--- a/engine/oox/source/token/namespaces.txt
++++ b/engine/oox/source/token/namespaces.txt
+@@ -101,6 +101,7 @@ xr6                     http://schemas.microsoft.com/office/spreadsheetml/2016/r
+ xr10                    http://schemas.microsoft.com/office/spreadsheetml/2016/revision10
+ xr16                    http://schemas.microsoft.com/office/spreadsheetml/2017/revision16
+ cs                      http://schemas.microsoft.com/office/drawing/2012/chartStyle
++sle                     http://schemas.microsoft.com/office/drawing/2010/slicer
+ 
+ # MSO 2014 extensions ---------------------------------------------------------
+ 
+diff --git a/engine/oox/source/token/tokens.txt b/engine/oox/source/token/tokens.txt
+index 5f6e84c..6cbdeab 100644
+--- a/engine/oox/source/token/tokens.txt
++++ b/engine/oox/source/token/tokens.txt
+@@ -224,6 +224,7 @@ ListStyle
+ LockText
+ Locked
+ LockedField
++lockedPosition
+ M1
+ M10
+ M11
+@@ -1074,6 +1075,7 @@ cTn
+ cViewPr
+ ca
+ cabins
++cache
+ cacheField
+ cacheFields
+ cacheHierarchies
+@@ -1354,6 +1356,7 @@ colorsDefHdr
+ colorsDefHdrLst
+ cols
+ column
++columnCount
+ columnFilter
+ columnSort
+ comb
+@@ -1517,6 +1520,7 @@ crossBetween
+ crossStitch
+ crosses
+ crossesAt
++crossFilter
+ cryptAlgorithmClass
+ cryptAlgorithmSid
+ cryptAlgorithmType
+@@ -4588,6 +4592,7 @@ rowDrillCount
+ rowFields
+ rowGrandTotals
+ rowHeaderCaption
++rowHeight
+ rowHidden
+ rowHierarchiesUsage
+ rowHierarchyUsage
+@@ -4855,6 +4860,7 @@ showBreaksInFrames
+ showBubbleSize
+ showButton
+ showCalcMbrs
++showCaption
+ showCaptions
+ showCatName
+ showCell
+@@ -5003,6 +5009,15 @@ sldSz
+ sldTgt
+ sldThumbnailView
+ sldView
++sle
++sle15
++slicer
++slicerCache
++slicerCacheDefinition
++slicerCacheHideItemsWithNoData
++slicerCaches
++slicerList
++slicers
+ slideViewPr
+ slides
+ slope
+@@ -5058,6 +5073,7 @@ sortBy
+ sortByTuple
+ sortCondition
+ sortMethod
++sortOrder
+ sortRule
+ sortRules
+ sortState
+@@ -5358,6 +5374,7 @@ tableType
+ tablelimits
+ tableproperties
+ tables
++tableSlicerCache
+ tabs
+ tag
+ tagLst
+diff --git a/engine/sc/inc/dbdata.hxx b/engine/sc/inc/dbdata.hxx
+index 4184fe5..c243cd1 100644
+--- a/engine/sc/inc/dbdata.hxx
++++ b/engine/sc/inc/dbdata.hxx
+@@ -118,6 +118,17 @@ struct TableColumnModel
+     explicit            TableColumnModel();
+ };
+ 
++/** 글머리: 저장할 때 되살릴 표 슬라이서 캐시. 표가 바뀌어도 열을 따라간다 */
++struct ScSlicerCache
++{
++    OUString maName;
++    OUString maCrossFilter;          ///< 비면 기본값
++    SCCOL mnCol = 0;                 ///< 시트에서의 열
++    bool mbDescending = false;
++    bool mbCustomListSort = true;
++    bool mbHideItemsWithNoData = false;
++};
++
+ /** Container base class to provide selected access for ScDBData. */
+ class ScDBDataContainerBase
+ {
+@@ -212,6 +223,8 @@ private:
+     /// Default header names ("Column#") wrote into empty header cells.
+     std::set<OUString> maGeneratedHeaderNames;
+ 
++    std::vector<ScSlicerCache> maSlicerCaches;
++
+     using ScRefreshTimer::operator==;
+ 
+ public:
+@@ -304,6 +317,8 @@ public:
+         maTableColumnModel.push_back(std::move(rModel));
+     }
+     SC_DLLPUBLIC const ::std::vector< TableColumnModel >& GetTableColumnModel() const { return maTableColumnModel; }
++    const std::vector<ScSlicerCache>& GetSlicerCaches() const { return maSlicerCaches; }
++    void        SetSlicerCaches( std::vector<ScSlicerCache>&& rCaches ) { maSlicerCaches = std::move(rCaches); }
+     bool        AreTableColumnNamesDirty() const { return mbTableColumnNamesDirty; }
+ 
+     /** Refresh/update the column names with the header row's cell contents. */
+diff --git a/engine/sc/qa/unit/data/xlsx/table-slicer.xlsx b/engine/sc/qa/unit/data/xlsx/table-slicer.xlsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..76e802d243f7a1c3c1474075a9b281efbb5eec28
+GIT binary patch
+literal 7258
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sc/qa/unit/subsequent_export_test2.cxx b/engine/sc/qa/unit/subsequent_export_test2.cxx
+index 2c33602..5198282 100644
+--- a/engine/sc/qa/unit/subsequent_export_test2.cxx
++++ b/engine/sc/qa/unit/subsequent_export_test2.cxx
+@@ -14,6 +14,7 @@
+ #include <com/sun/star/packages/zip/ZipFileAccess.hpp>
+ #include <drwlayer.hxx>
+ 
++#include <docfunc.hxx>
+ #include <docsh.hxx>
+ #include <global.hxx>
+ #include <scitems.hxx>
+@@ -2463,6 +2464,46 @@ CPPUNIT_TEST_FIXTURE(ScExportTest2, testXLSXTableReferenceFormulasStayPlain)
+     }
+ }
+ 
++// 글머리: 표 슬라이서는 열을 따라가며 남고, 그 열이 없어지면 부품까지 깨끗이 빠져야 한다
++CPPUNIT_TEST_FIXTURE(ScExportTest2, testTableSlicerXLSX)
++{
++    createScDoc("xlsx/table-slicer.xlsx");
++    ScDocument* pDoc = getScDoc();
++    // 표 앞에 두 칸을 끼워 넣는다
++    pDoc->InsertCol(ScRange(0, 0, 0, 1, pDoc->MaxRow(), 0));
++    for (int i = 0; i < 2; ++i)
++    {
++        saveAndReload(TestFilter::XLSX);
++
++        xmlDocUniquePtr pWorkbook = parseExport(u"xl/workbook.xml"_ustr);
++        assertXPath(pWorkbook, "//x15:slicerCaches/x14:slicerCache", 1);
++        assertXPath(pWorkbook, "//x:definedName[@name='Slicer_fruit']", 1);
++        assertXPathContent(pWorkbook, "//x:definedName[@name='Slicer_fruit']", u"#N/A");
++        xmlDocUniquePtr pSheet = parseExport(u"xl/worksheets/sheet1.xml"_ustr);
++        assertXPath(pSheet, "//x14:slicerList/x14:slicer", 1);
++        xmlDocUniquePtr pSlicer = parseExport(u"xl/slicers/slicer1.xml"_ustr);
++        assertXPath(pSlicer, "//x14:slicer", "cache", u"Slicer_fruit");
++        assertXPath(pSlicer, "//x14:slicer", "rowHeight", u"241300");
++        xmlDocUniquePtr pCache = parseExport(u"xl/slicerCaches/slicerCache1.xml"_ustr);
++        assertXPath(pCache, "//x15:tableSlicerCache", "tableId", u"1");
++        assertXPath(pCache, "//x15:tableSlicerCache", "column", u"1");
++        xmlDocUniquePtr pDrawing = parseExport(u"xl/drawings/drawing1.xml"_ustr);
++        assertXPath(pDrawing, "//mc:Choice/xdr:graphicFrame", 1);
++        assertXPath(pDrawing, "//mc:Fallback/xdr:sp", 1);
++    }
++
++    pDoc = getScDoc();
++    getScDocShell()->GetDocFunc().DeleteCells(ScRange(2, 0, 0, 2, pDoc->MaxRow(), 0), nullptr,
++                                              DelCellCmd::Cols, true);
++    save(TestFilter::XLSX);
++    xmlDocUniquePtr pWorkbook = parseExport(u"xl/workbook.xml"_ustr);
++    assertXPath(pWorkbook, "//x15:slicerCaches", 0);
++    xmlDocUniquePtr pSheet = parseExport(u"xl/worksheets/sheet1.xml"_ustr);
++    assertXPath(pSheet, "//x14:slicerList", 0);
++    xmlDocUniquePtr pDrawing = parseExport(u"xl/drawings/drawing1.xml"_ustr);
++    assertXPath(pDrawing, "//xdr:twoCellAnchor", 0);
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/core/data/document.cxx b/engine/sc/source/core/data/document.cxx
+index 809bfc8..320a4f8 100644
+--- a/engine/sc/source/core/data/document.cxx
++++ b/engine/sc/source/core/data/document.cxx
+@@ -2753,6 +2753,7 @@ void ScDocument::CopyDBsFromClip(const ScRange& rDestRange, const ScRange& rClip
+ 
+         auto pClone = std::make_unique<ScDBData>(*rxClip);
+         pClone->SetIndex(0); // let the destination assign a fresh, collision-free index
++        pClone->SetSlicerCaches({}); // 글머리: 슬라이서는 원래 표에만 이어진다
+         if (!aFreshName.isEmpty())
+             pClone->SetName(aFreshName);
+ 
+diff --git a/engine/sc/source/core/tool/dbdata.cxx b/engine/sc/source/core/tool/dbdata.cxx
+index 6287dc9..23c0022 100644
+--- a/engine/sc/source/core/tool/dbdata.cxx
++++ b/engine/sc/source/core/tool/dbdata.cxx
+@@ -455,7 +455,8 @@ ScDBData::ScDBData( const ScDBData& rData ) :
+     maRegisteredHeaderRange(ScAddress::INITIALIZE_INVALID),
+     maRegisteredRowBand(ScAddress::INITIALIZE_INVALID),
+     maRegisteredColBand(ScAddress::INITIALIZE_INVALID),
+-    maGeneratedHeaderNames(rData.maGeneratedHeaderNames)
++    maGeneratedHeaderNames(rData.maGeneratedHeaderNames),
++    maSlicerCaches(rData.maSlicerCaches)
+ {
+     if (rData.mpTableStyles)
+         mpTableStyles.reset(new ScTableStyleParam(*rData.mpTableStyles));
+@@ -500,7 +501,8 @@ ScDBData::ScDBData( const OUString& rName, const ScDBData& rData ) :
+     maRegisteredHeaderRange(ScAddress::INITIALIZE_INVALID),
+     maRegisteredRowBand(ScAddress::INITIALIZE_INVALID),
+     maRegisteredColBand(ScAddress::INITIALIZE_INVALID),
+-    maGeneratedHeaderNames(rData.maGeneratedHeaderNames)
++    maGeneratedHeaderNames(rData.maGeneratedHeaderNames),
++    maSlicerCaches(rData.maSlicerCaches)
+ {
+     aUpper = ScGlobal::getCharClass().uppercase(aUpper);
+     if (rData.mpTableStyles)
+@@ -560,6 +562,7 @@ ScDBData& ScDBData::operator= (const ScDBData& rData)
+             mpTableStyles.reset();
+ 
+         maGeneratedHeaderNames = rData.maGeneratedHeaderNames;
++        maSlicerCaches = rData.maSlicerCaches;
+ 
+         if (bHeaderRangeDiffers)
+             InvalidateTableColumnNames( true);
+@@ -1499,6 +1502,7 @@ bool ScDBData::UpdateReference(const ScDocument& rDoc, UpdateRefMode eUpdateRefM
+     GetArea( theTab1, theCol1, theRow1, theCol2, theRow2 );
+     theTab2 = theTab1;
+     SCCOL nOldCol1 = theCol1, nOldCol2 = theCol2;
++    const SCROW nOldRow1 = theRow1, nOldRow2 = theRow2;
+ 
+     ScRefUpdateRes eRet
+         = ScRefUpdate::Update(rDoc, eUpdateRefMode, nCol1, nRow1, nTab1, nCol2, nRow2, nTab2, nDx,
+@@ -1506,6 +1510,32 @@ bool ScDBData::UpdateReference(const ScDocument& rDoc, UpdateRefMode eUpdateRefM
+ 
+     bool bDoUpdate = eRet != UR_NOTHING;
+ 
++    // 글머리: 슬라이서는 번호가 아니라 열을 따라가고, 그 열이 지워지면 함께 없어진다
++    if (eUpdateRefMode == URM_INSDEL && nDx)
++    {
++        for (auto it = maSlicerCaches.begin(); it != maSlicerCaches.end();)
++        {
++            SCCOL nCacheCol1 = it->mnCol, nCacheCol2 = it->mnCol;
++            SCROW nCacheRow1 = nOldRow1, nCacheRow2 = nOldRow2;
++            SCTAB nCacheTab1 = nTable, nCacheTab2 = nTable;
++            if (ScRefUpdate::Update(rDoc, eUpdateRefMode, nCol1, nRow1, nTab1, nCol2, nRow2, nTab2,
++                                    nDx, nDy, nDz, nCacheCol1, nCacheRow1, nCacheTab1, nCacheCol2,
++                                    nCacheRow2, nCacheTab2)
++                == UR_INVALID)
++            {
++                it = maSlicerCaches.erase(it);
++                continue;
++            }
++            it->mnCol = nCacheCol1;
++            ++it;
++        }
++    }
++    else if (eUpdateRefMode == URM_MOVE && bDoUpdate)
++    {
++        for (ScSlicerCache& rCache : maSlicerCaches)
++            rCache.mnCol += theCol1 - nOldCol1;
++    }
++
+     if (bDoUpdate && eRet != UR_INVALID)
+     {
+         // MoveTo() invalidates column names via SetArea(); adjust, remember and set new.
+diff --git a/engine/sc/source/filter/excel/excdoc.cxx b/engine/sc/source/filter/excel/excdoc.cxx
+index 9a422bb..178fab1 100644
+--- a/engine/sc/source/filter/excel/excdoc.cxx
++++ b/engine/sc/source/filter/excel/excdoc.cxx
+@@ -893,6 +893,8 @@ void ExcTable::FillAsTableXml()
+ 
+     aRecList.AppendNewRecord(new xcl::exp::NamedSheetViews(GetRoot(), mnScTab));
+ 
++    if (GetTablesManager().HasSlicers( mnScTab ))
++        xExtLst->AddRecord( new XclExpExtSlicer( GetRoot(), mnScTab ) );
+     aRecList.AppendRecord( xExtLst );
+ }
+ 
+@@ -1698,16 +1700,19 @@ void ExcDocument::WriteXml( XclExpXmlStream& rStrm )
+         rStrm.PopStream();
+     }
+ 
++    // 글머리: extLst는 하나만 있어야 하므로 슬라이서 캐시와 함께 담는다
++    XclExtLstRef xExtLst = new XclExtLst( GetRoot()  );
+     // write if it has been read|imported or explicitly changed
+     // or if ref syntax isn't what would be native for our file format
+     // i.e. ExcelA1 in this case
+     if ( rCalcConfig.mbHasStringRefSyntax ||
+          (eConv != formula::FormulaGrammar::CONV_XL_A1) )
+     {
+-        XclExtLstRef xExtLst = new XclExtLst( GetRoot()  );
+         xExtLst->AddRecord( new XclExpExtCalcPr( GetRoot(), eConv )  );
+-        xExtLst->SaveXml(rStrm);
+     }
++    if (GetTablesManager().HasSlicers())
++        xExtLst->AddRecord( new XclExpExtSlicer( GetRoot() ) );
++    xExtLst->SaveXml(rStrm);
+ 
+     // Write persons part for threaded comments.
+     const auto& rPersonList = rDoc.GetPersonList();
+diff --git a/engine/sc/source/filter/excel/xedbdata.cxx b/engine/sc/source/filter/excel/xedbdata.cxx
+index 5e9852a..7513f05 100644
+--- a/engine/sc/source/filter/excel/xedbdata.cxx
++++ b/engine/sc/source/filter/excel/xedbdata.cxx
+@@ -11,12 +11,20 @@
+ #include <excrecds.hxx>
+ #include <dbdata.hxx>
+ #include <document.hxx>
++#include <drwlayer.hxx>
+ #include <querytablebuffer.hxx>
+ #include <tablestyle.hxx>
+ #include <xelink.hxx>
++#include <xename.hxx>
++#include <com/sun/star/beans/PropertyValue.hpp>
+ #include <oox/export/utils.hxx>
+ #include <oox/token/namespaces.hxx>
+ #include <sax/fastattribs.hxx>
++#include <svx/svdobj.hxx>
++#include <svx/svdpage.hxx>
++#include <unotools/charclass.hxx>
++
++#include <set>
+ 
+ using namespace oox;
+ 
+@@ -159,7 +167,218 @@ void XclExpTablesManager::Initialize()
+             it = ins.first;
+         }
+         it->second->AppendTable( pDBData, ++nTableId);
++
++        // 글머리: Excel이 받지 않는 표(머리글이나 자료 줄이 없는 표)의 슬라이서는 저장하지 않는다
++        if (GetBiff() != EXC_BIFF8 || GetOutput() == EXC_OUTPUT_BINARY || !pDBData->HasHeader()
++            || !GetTabInfo().IsExportTab(nTab)
++            || aRange.aEnd.Row() - aRange.aStart.Row() + 1 < (pDBData->HasTotals() ? 3 : 2))
++            continue;
++        const std::vector<OUString>& rColNames = pDBData->GetTableColumnNames();
++        for (const ScSlicerCache& rCache : pDBData->GetSlicerCaches())
++        {
++            const sal_Int32 nCol = rCache.mnCol - aRange.aStart.Col();
++            if (nCol >= 0 && rCache.mnCol <= aRange.aEnd.Col()
++                && static_cast<size_t>(nCol) < rColNames.size() && !rColNames[nCol].isEmpty())
++                maSlicerCaches.push_back({ rCache, OUString(), rColNames[nCol], nTab, nTableId, nCol + 1 });
++        }
++    }
++
++    if (!maSlicerCaches.empty())
++        InitializeSlicers();
++}
++
++static cpo::uno::Sequence<css::beans::PropertyValue> lcl_GetSlicerProps( const SdrObject& rObj )
++{
++    cpo::uno::Any aGrabBag;
++    rObj.GetGrabBagItem( aGrabBag );
++    cpo::uno::Sequence<css::beans::PropertyValue> aProps, aSlicer;
++    aGrabBag >>= aProps;
++    for (const css::beans::PropertyValue& rProp : aProps)
++        if (rProp.Name == "mso-slicer")
++            rProp.Value >>= aSlicer;
++    return aSlicer;
++}
++
++void XclExpTablesManager::InitializeSlicers()
++{
++    ScDrawLayer* pDrawLayer = GetDoc().GetDrawLayer();
++    if (!pDrawLayer)
++        return;
++
++    const CharClass& rCharClass = ScGlobal::getCharClass();
++    std::set<OUString> aCacheNames, aSlicerNames;
++    sal_Int32 nSuffix = 0; // 줄어들지 않으므로 겹치는 이름이 많아도 빨리 끝난다
++    for (SCTAB nTab = 0, nTabCount = GetDoc().GetTableCount(); nTab < nTabCount; ++nTab)
++    {
++        const SdrPage* pPage = GetTabInfo().IsExportTab( nTab ) ? pDrawLayer->GetPage( static_cast<sal_uInt16>(nTab) ) : nullptr;
++        for (size_t i = 0, nCount = pPage ? pPage->GetObjCount() : 0; i < nCount; ++i)
++        {
++            const SdrObject* pObj = pPage->GetObj( i );
++            XclExpSlicer aSlicer;
++            aSlicer.maProps << lcl_GetSlicerProps( *pObj );
++            const OUString aCache = aSlicer.maProps.getUnpackedValueOrDefault( u"Cache"_ustr, OUString() );
++            const OUString aName = aSlicer.maProps.getUnpackedValueOrDefault( u"Name"_ustr, OUString() );
++            if (aCache.isEmpty() || aName.isEmpty())
++                continue;
++
++            // 시트를 복사하면 같은 캐시 이름이 두 표에 있다. 같은 시트의 표가 먼저다
++            const OUString aUpperCache = rCharClass.uppercase( aCache );
++            size_t nCache = maSlicerCaches.size();
++            for (size_t n = 0; n < maSlicerCaches.size(); ++n)
++            {
++                if (rCharClass.uppercase( maSlicerCaches[n].maData.maName ) != aUpperCache)
++                    continue;
++                if (nCache == maSlicerCaches.size() || maSlicerCaches[n].mnTab == nTab)
++                    nCache = n;
++                if (maSlicerCaches[n].mnTab == nTab)
++                    break;
++            }
++            if (nCache == maSlicerCaches.size())
++                continue;
++
++            XclExpSlicerCache& rCache = maSlicerCaches[nCache];
++            for (int nTry = 0; rCache.maName.isEmpty() && nTry < 1000; ++nTry)
++            {
++                const OUString aTry = nTry ? rCache.maData.maName + OUString::number( ++nSuffix ) : rCache.maData.maName;
++                if (aTry.getLength() <= 255 && !aCacheNames.contains( rCharClass.uppercase( aTry ) )
++                    && GetNameManager().InsertSlicerName( aTry ))
++                {
++                    aCacheNames.insert( rCharClass.uppercase( aTry ) );
++                    rCache.maName = aTry;
++                }
++            }
++            if (rCache.maName.isEmpty())
++                continue;
++
++            aSlicer.maName = aName;
++            while (!aSlicerNames.insert( rCharClass.uppercase( aSlicer.maName ) ).second)
++                aSlicer.maName = aName + " " + OUString::number( ++nSuffix );
++            aSlicer.mnCache = nCache;
++            maSlicers.emplace( std::pair( nTab, pObj->GetOrdNum() ), std::move( aSlicer ) );
++        }
++    }
++}
++
++bool XclExpTablesManager::IsSlicer( const SdrObject& rObj )
++{
++    return lcl_GetSlicerProps( rObj ).hasElements();
++}
++
++OUString XclExpTablesManager::TakeSlicerName( SCTAB nTab, const SdrObject& rObj )
++{
++    auto it = maSlicers.find( { nTab, rObj.GetOrdNum() } );
++    if (it == maSlicers.end())
++        return OUString();
++    it->second.mbSaved = true;
++    return it->second.maName;
++}
++
++bool XclExpTablesManager::HasSlicers( SCTAB nTab ) const
++{
++    auto it = maSlicers.lower_bound( { nTab, 0 } );
++    return it != maSlicers.end() && it->first.first == nTab;
++}
++
++void XclExpTablesManager::SaveSlicersXml( XclExpXmlStream& rStrm, SCTAB nTab )
++{
++    sax_fastparser::FSHelperPtr pSlicers;
++    OUString aRelId;
++    for (auto it = maSlicers.lower_bound( { nTab, 0 } ); it != maSlicers.end() && it->first.first == nTab; ++it)
++    {
++        const XclExpSlicer& rSlicer = it->second;
++        if (!rSlicer.mbSaved)
++            continue;
++        if (!pSlicers)
++        {
++            pSlicers = rStrm.CreateOutputStream(
++                XclXmlUtils::GetStreamName( "xl/slicers/", "slicer", nTab + 1 ),
++                XclXmlUtils::GetStreamName( "../slicers/", "slicer", nTab + 1 ),
++                rStrm.GetCurrentStream()->getOutputStream(), "application/vnd.ms-excel.slicer+xml",
++                u"http://schemas.microsoft.com/office/2007/relationships/slicer"_ustr, &aRelId );
++            pSlicers->startElement( XML_slicers, XML_xmlns, rStrm.getNamespaceURL( OOX_NS( xls14Lst ) ) );
++        }
++        maSlicerCaches[rSlicer.mnCache].mbSaved = true;
++        const OUString aCaption = rSlicer.maProps.getUnpackedValueOrDefault( u"Caption"_ustr, OUString() );
++        const OUString aStyle = rSlicer.maProps.getUnpackedValueOrDefault( u"Style"_ustr, OUString() );
++        pSlicers->singleElement( XML_slicer,
++            XML_name, rSlicer.maName,
++            XML_cache, maSlicerCaches[rSlicer.mnCache].maName,
++            XML_caption, sax_fastparser::UseIf( aCaption, !aCaption.isEmpty() ),
++            XML_columnCount, OString::number( rSlicer.maProps.getUnpackedValueOrDefault( u"ColumnCount"_ustr, sal_Int32( 1 ) ) ),
++            XML_showCaption, ToPsz10( rSlicer.maProps.getUnpackedValueOrDefault( u"ShowCaption"_ustr, true ) ),
++            XML_style, sax_fastparser::UseIf( aStyle, !aStyle.isEmpty() ),
++            XML_lockedPosition, ToPsz10( rSlicer.maProps.getUnpackedValueOrDefault( u"LockedPosition"_ustr, false ) ),
++            XML_rowHeight, OString::number( rSlicer.maProps.getUnpackedValueOrDefault( u"RowHeight"_ustr, sal_Int32( 241300 ) ) ) );
+     }
++    if (!pSlicers)
++        return;
++    pSlicers->endElement( XML_slicers );
++
++    sax_fastparser::FSHelperPtr& pWorksheet = rStrm.GetCurrentStream();
++    pWorksheet->startElement( XML_ext,
++        FSNS( XML_xmlns, XML_x15 ), rStrm.getNamespaceURL( OOX_NS( x15 ) ),
++        XML_uri, "{3A4CF648-6AED-40f4-86FF-DC5316D8AED3}" );
++    pWorksheet->startElement( FSNS( XML_x14, XML_slicerList ),
++        FSNS( XML_xmlns, XML_x14 ), rStrm.getNamespaceURL( OOX_NS( xls14Lst ) ) );
++    pWorksheet->singleElement( FSNS( XML_x14, XML_slicer ), FSNS( XML_r, XML_id ), aRelId );
++    pWorksheet->endElement( FSNS( XML_x14, XML_slicerList ) );
++    pWorksheet->endElement( XML_ext );
++}
++
++void XclExpTablesManager::SaveSlicerCachesXml( XclExpXmlStream& rStrm )
++{
++    std::vector<OUString> aRelIds;
++    for (const XclExpSlicerCache& rCache : maSlicerCaches)
++    {
++        if (!rCache.mbSaved)
++            continue;
++        const sal_Int32 nPart = static_cast<sal_Int32>( aRelIds.size() ) + 1;
++        sax_fastparser::FSHelperPtr pCache = rStrm.CreateOutputStream(
++            XclXmlUtils::GetStreamName( "xl/slicerCaches/", "slicerCache", nPart ),
++            XclXmlUtils::GetStreamName( "slicerCaches/", "slicerCache", nPart ),
++            rStrm.GetCurrentStream()->getOutputStream(), "application/vnd.ms-excel.slicerCache+xml",
++            u"http://schemas.microsoft.com/office/2007/relationships/slicerCache"_ustr,
++            &aRelIds.emplace_back() );
++        pCache->startElement( XML_slicerCacheDefinition,
++            XML_xmlns, rStrm.getNamespaceURL( OOX_NS( xls14Lst ) ),
++            FSNS( XML_xmlns, XML_x ), rStrm.getNamespaceURL( OOX_NS( xls ) ),
++            XML_name, rCache.maName,
++            XML_sourceName, rCache.maSourceName );
++        pCache->startElement( XML_extLst );
++        pCache->startElement( FSNS( XML_x, XML_ext ),
++            FSNS( XML_xmlns, XML_x15 ), rStrm.getNamespaceURL( OOX_NS( x15 ) ),
++            XML_uri, "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}" );
++        pCache->singleElement( FSNS( XML_x15, XML_tableSlicerCache ),
++            XML_tableId, OString::number( rCache.mnTableId ),
++            XML_column, OString::number( rCache.mnColumnId ),
++            XML_sortOrder, sax_fastparser::UseIf( "descending", rCache.maData.mbDescending ),
++            XML_customListSort, sax_fastparser::UseIf( "0", !rCache.maData.mbCustomListSort ),
++            XML_crossFilter, sax_fastparser::UseIf( rCache.maData.maCrossFilter, !rCache.maData.maCrossFilter.isEmpty() ) );
++        pCache->endElement( FSNS( XML_x, XML_ext ) );
++        if (rCache.maData.mbHideItemsWithNoData)
++        {
++            pCache->startElement( FSNS( XML_x, XML_ext ),
++                FSNS( XML_xmlns, XML_x15 ), rStrm.getNamespaceURL( OOX_NS( x15 ) ),
++                XML_uri, "{470722E0-AACD-4C17-9CDC-17EF765DBC7E}" );
++            pCache->singleElement( FSNS( XML_x15, XML_slicerCacheHideItemsWithNoData ) );
++            pCache->endElement( FSNS( XML_x, XML_ext ) );
++        }
++        pCache->endElement( XML_extLst );
++        pCache->endElement( XML_slicerCacheDefinition );
++    }
++    if (aRelIds.empty())
++        return;
++
++    sax_fastparser::FSHelperPtr& pWorkbook = rStrm.GetCurrentStream();
++    pWorkbook->startElement( XML_ext,
++        FSNS( XML_xmlns, XML_x15 ), rStrm.getNamespaceURL( OOX_NS( x15 ) ),
++        XML_uri, "{46BE6895-7355-4a93-B00E-2C351335B9C9}" );
++    pWorkbook->startElement( FSNS( XML_x15, XML_slicerCaches ),
++        FSNS( XML_xmlns, XML_x14 ), rStrm.getNamespaceURL( OOX_NS( xls14Lst ) ) );
++    for (const OUString& rRelId : aRelIds)
++        pWorkbook->singleElement( FSNS( XML_x14, XML_slicerCache ), FSNS( XML_r, XML_id ), rRelId );
++    pWorkbook->endElement( FSNS( XML_x15, XML_slicerCaches ) );
++    pWorkbook->endElement( XML_ext );
+ }
+ 
+ rtl::Reference< XclExpTables > XclExpTablesManager::GetTablesBySheet( SCTAB nTab )
+diff --git a/engine/sc/source/filter/excel/xeextlst.cxx b/engine/sc/source/filter/excel/xeextlst.cxx
+index 50c9758..11117d6 100644
+--- a/engine/sc/source/filter/excel/xeextlst.cxx
++++ b/engine/sc/source/filter/excel/xeextlst.cxx
+@@ -15,6 +15,7 @@
+ #include <xeextlst.hxx>
+ #include <xeformula.hxx>
+ #include <xeroot.hxx>
++#include <xedbdata.hxx>
+ #include <xlformula.hxx>
+ #include <xestyle.hxx>
+ #include <stlpool.hxx>
+@@ -554,6 +555,20 @@ void XclExpExtConditionalFormatting::SaveXml( XclExpXmlStream& rStrm )
+     rWorksheet->endElementNS( XML_x14, XML_conditionalFormatting );
+ }
+ 
++XclExpExtSlicer::XclExpExtSlicer( const XclExpRoot& rRoot, std::optional<SCTAB> oTab ):
++    XclExpExt( rRoot ),
++    moTab( oTab )
++{
++}
++
++void XclExpExtSlicer::SaveXml( XclExpXmlStream& rStrm )
++{
++    if (moTab)
++        GetTablesManager().SaveSlicersXml( rStrm, *moTab );
++    else
++        GetTablesManager().SaveSlicerCachesXml( rStrm );
++}
++
+ XclExpExtCalcPr::XclExpExtCalcPr( const XclExpRoot& rRoot, formula::FormulaGrammar::AddressConvention eConv ):
+     XclExpExt( rRoot )
+ {
+diff --git a/engine/sc/source/filter/excel/xename.cxx b/engine/sc/source/filter/excel/xename.cxx
+index d2bc597..fbdae3f 100644
+--- a/engine/sc/source/filter/excel/xename.cxx
++++ b/engine/sc/source/filter/excel/xename.cxx
+@@ -23,6 +23,7 @@
+ 
+ #include <charthelper.hxx>
+ #include <compiler.hxx>
++#include <dbdata.hxx>
+ #include <document.hxx>
+ #include <global.hxx>
+ #include <drwlayer.hxx>
+@@ -162,6 +163,7 @@ public:
+     sal_uInt16          InsertUniqueName( const OUString& rName, const XclTokenArrayRef& xTokArr, SCTAB nScTab );
+     /** Returns index of an existing name, or creates a name without definition. */
+     sal_uInt16          InsertRawName( const OUString& rName );
++    bool                InsertSlicerName( const OUString& rName );
+     /** Searches or inserts a defined name describing a macro name.
+         @param bVBasic  true = Visual Basic macro; false = Sheet macro.
+         @param bFunc  true = Macro function; false = Macro procedure. */
+@@ -624,6 +626,27 @@ sal_uInt16 XclExpNameManagerImpl::InsertRawName( const OUString& rName )
+     return Append( xName );
+ }
+ 
++bool XclExpNameManagerImpl::InsertSlicerName( const OUString& rName )
++{
++    const CharClass& rCharClass = ScGlobal::getCharClass();
++    const OUString aUpperName = rCharClass.uppercase( rName );
++    ScDBCollection* pDBColl = GetDoc().GetDBCollection();
++    if( ScCompiler::SanitizeDefinedName( rName, GetDoc() ) != rName
++        || ( pDBColl && pDBColl->getNamedDBs().findByUpperName( aUpperName ) ) )
++        return false;
++
++    for( size_t nPos = 0, nSize = maNameList.GetSize(); nPos < nSize; ++nPos )
++    {
++        XclExpNameRef xName = maNameList.GetRecord( nPos );
++        if( xName->IsGlobal() && rCharClass.uppercase( xName->GetOrigName() ) == aUpperName )
++            return xName->GetSymbol() == "#N/A";
++    }
++
++    XclExpNameRef xName = new XclExpName( GetRoot(), rName );
++    xName->SetSymbol( u"#N/A"_ustr );
++    return Append( xName ) != 0;
++}
++
+ sal_uInt16 XclExpNameManagerImpl::InsertMacroCall( const OUString& rMacroName, bool bVBasic, bool bFunc, bool bHidden )
+ {
+     // empty name? may occur in broken external Calc tokens
+@@ -1177,6 +1200,11 @@ sal_uInt16 XclExpNameManager::InsertRawName( const OUString& rName )
+     return mxImpl->InsertRawName( rName );
+ }
+ 
++bool XclExpNameManager::InsertSlicerName( const OUString& rName )
++{
++    return mxImpl->InsertSlicerName( rName );
++}
++
+ sal_uInt16 XclExpNameManager::InsertMacroCall( const OUString& rMacroName, bool bVBasic, bool bFunc, bool bHidden )
+ {
+     return mxImpl->InsertMacroCall( rMacroName, bVBasic, bFunc, bHidden );
+diff --git a/engine/sc/source/filter/excel/xeroot.cxx b/engine/sc/source/filter/excel/xeroot.cxx
+index 05bda7c..c89bd95 100644
+--- a/engine/sc/source/filter/excel/xeroot.cxx
++++ b/engine/sc/source/filter/excel/xeroot.cxx
+@@ -177,7 +177,7 @@ XclExpXmlPivotTableManager& XclExpRoot::GetXmlPivotTableManager()
+     return *mrExpData.mxXmlPTableMgr;
+ }
+ 
+-XclExpTablesManager& XclExpRoot::GetTablesManager()
++XclExpTablesManager& XclExpRoot::GetTablesManager() const
+ {
+     assert(mrExpData.mxTablesMgr);
+     return *mrExpData.mxTablesMgr;
+diff --git a/engine/sc/source/filter/inc/drawingfragment.hxx b/engine/sc/source/filter/inc/drawingfragment.hxx
+index 9330606..e131181 100644
+--- a/engine/sc/source/filter/inc/drawingfragment.hxx
++++ b/engine/sc/source/filter/inc/drawingfragment.hxx
+@@ -109,6 +109,7 @@ private:
+     virtual void        onCharacters( const OUString& rChars ) override;
+     virtual void        onEndElement() override;
+     virtual void        finalizeImport() override;
++    virtual bool        prepareMceContext( sal_Int32 nElement, const AttributeList& rAttribs ) override;
+ 
+     typedef ::std::unique_ptr< ShapeAnchor > ShapeAnchorRef;
+ 
+@@ -116,6 +117,8 @@ private:
+                         mxDrawPage;             /// Drawing page of this sheet.
+     ::oox::drawingml::ShapePtr mxShape;         /// Current top-level shape.
+     ShapeAnchorRef      mxAnchor;               /// Current anchor of top-level shape.
++    OUString            maSlicerName;           /// 글머리: 지금 앵커에 든 표 슬라이서의 이름
++    bool                mbSlicerChoice = false; /// 글머리: 슬라이서의 Choice를 읽는 중
+     ::oox::drawingml::ShapeIdMap maShapeMap;    /// All inserted shapes, by their id.
+     /// Top-level connectors anchored to cells, each with whether it resizes with its cells.
+     ::std::vector< ::std::pair< ::oox::drawingml::ShapePtr, bool > > maCellAnchoredConnectors;
+diff --git a/engine/sc/source/filter/inc/tablebuffer.hxx b/engine/sc/source/filter/inc/tablebuffer.hxx
+index cf72a55..efdda0d 100644
+--- a/engine/sc/source/filter/inc/tablebuffer.hxx
++++ b/engine/sc/source/filter/inc/tablebuffer.hxx
+@@ -24,6 +24,11 @@
+ #include "tablecolumnsbuffer.hxx"
+ #include "workbookhelper.hxx"
+ 
++#include <com/sun/star/beans/PropertyValue.hpp>
++#include <dbdata.hxx>
++
++#include <map>
++#include <set>
+ #include <vector>
+ 
+ namespace oox::xls {
+@@ -95,6 +100,9 @@ public:
+     /** Returns true, if the database range of this table gets an auto filter. */
+     bool         hasAutoFilter() const { return !maDBRangeName.isEmpty() && maAutoFilters.hasAutoFilter(); }
+ 
++    /** 글머리: 이 표의 열에 이어진 슬라이서 캐시를 붙인다 */
++    bool         addSlicerCache( ScSlicerCache aCache, sal_Int32 nColumnId );
++
+ private:
+     TableModel          maModel;
+     TableStyleInfo      maStyleInfo;        /// Table style information.
+@@ -129,6 +137,13 @@ public:
+         already before applyAutoFilters, while the sheets are imported. */
+     std::vector<ScRange> getAutoFilterRanges( SCTAB nSheet ) const;
+ 
++    /** 글머리: 슬라이서 보기 하나를 읽어 둔다 */
++    void                importSlicer( const AttributeList& rAttribs );
++    void                insertSlicerCache( const ScSlicerCache& rCache, sal_Int32 nTableId, sal_Int32 nColumnId );
++    /** 글머리: 표에 이어진 슬라이서의 설정, 없으면 nullptr */
++    const cpo::uno::Sequence< css::beans::PropertyValue >*
++                        getSlicer( const OUString& rName ) const;
++
+ private:
+     /** Inserts the passed table into the maps according to its identifier and name. */
+     void                insertTableToMaps( const TableRef& rxTable );
+@@ -139,6 +154,8 @@ private:
+     TableVector         maTables;
+     RefMap< sal_Int32, Table >  maIdTables;
+     RefMap< OUString, Table >   maNameTables;
++    std::map< OUString, cpo::uno::Sequence< css::beans::PropertyValue > > maSlicers; /// 대문자 이름별
++    std::set< OUString >        maSlicerCacheNames; /// 표에 이어진 캐시의 대문자 이름
+ };
+ 
+ } // namespace oox::xls
+diff --git a/engine/sc/source/filter/inc/tablecolumnsbuffer.hxx b/engine/sc/source/filter/inc/tablecolumnsbuffer.hxx
+index d1fd24b..97b5093 100644
+--- a/engine/sc/source/filter/inc/tablecolumnsbuffer.hxx
++++ b/engine/sc/source/filter/inc/tablecolumnsbuffer.hxx
+@@ -42,6 +42,7 @@ public:
+     void                importTableColumn( SequenceInputStream& rStrm );
+     /** Gets the name of this column. */
+     const OUString&     getName() const;
++    sal_Int32           getId() const { return mnId; }
+     /** Imports XML column properties for the xmlColumnPr element. */
+     void                importXmlColumnPr(const AttributeList& rAttribs);
+     /** Returns access to the table column model data. */
+@@ -83,6 +84,9 @@ public:
+     /** Applies the columns to the passed database range. */
+     bool                finalizeImport( ScDBData* pDBData, bool bQueryTable );
+ 
++    /** 글머리: 열 id의 자리(0부터), 없으면 -1 */
++    sal_Int32           getColumnIndex( sal_Int32 nId ) const;
++
+ private:
+     typedef RefVector< TableColumn > TableColumnVector;
+ 
+@@ -101,6 +105,8 @@ public:
+     /** Applies the table columns to the passed database range. */
+     void                finalizeImport( ScDBData* pDBData, bool bQueryTable );
+ 
++    sal_Int32           getColumnIndex( sal_Int32 nId );
++
+ private:
+     /** Returns the table columns object used. */
+     TableColumns*       getActiveTableColumns();
+diff --git a/engine/sc/source/filter/inc/tablefragment.hxx b/engine/sc/source/filter/inc/tablefragment.hxx
+index 97f3fe2..112d888 100644
+--- a/engine/sc/source/filter/inc/tablefragment.hxx
++++ b/engine/sc/source/filter/inc/tablefragment.hxx
+@@ -19,8 +19,11 @@
+ 
+ #pragma once
+ 
++#include <dbdata.hxx>
+ #include "excelhandlers.hxx"
+ 
++#include <string_view>
++
+ namespace oox::xls {
+ 
+ class Table;
+@@ -42,6 +45,28 @@ private:
+     Table&              mrTable;
+ };
+ 
++/** 글머리: 슬라이서와 슬라이서 캐시 부품을 읽는다. 표에 이어진 것만 남긴다 */
++class SlicerFragment : public WorkbookFragmentBase
++{
++public:
++    explicit            SlicerFragment(
++                            const WorkbookHelper& rHelper,
++                            const OUString& rFragmentPath );
++
++    /** 관계에 걸린 부품을 모두 읽는다. rType은 slicer나 slicerCache */
++    static void         importParts( WorkbookHelper& rHelper, const ::oox::core::Relations& rRelations,
++                            std::u16string_view rType );
++
++protected:
++    virtual ::oox::core::ContextHandlerRef onCreateContext( sal_Int32 nElement, const AttributeList& rAttribs ) override;
++    virtual void        finalizeImport() override;
++
++private:
++    ScSlicerCache       maCache;
++    sal_Int32           mnTableId = 0;
++    sal_Int32           mnColumnId = 0;
++};
++
+ } // namespace oox::xls
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/filter/inc/xedbdata.hxx b/engine/sc/source/filter/inc/xedbdata.hxx
+index 94f9d00..8e0b050 100644
+--- a/engine/sc/source/filter/inc/xedbdata.hxx
++++ b/engine/sc/source/filter/inc/xedbdata.hxx
+@@ -22,7 +22,34 @@
+ #include "xeroot.hxx"
+ #include "xerecord.hxx"
+ 
+-class ScDBData;
++#include <comphelper/sequenceashashmap.hxx>
++#include <dbdata.hxx>
++
++#include <map>
++#include <vector>
++
++class SdrObject;
++
++/** 글머리: 새로 매긴 표 번호와 열 번호에 맞춘 슬라이서 캐시 */
++struct XclExpSlicerCache
++{
++    ScSlicerCache   maData;
++    OUString        maName;             /// 저장할 이름, 보기가 하나도 없으면 비어 있다
++    OUString        maSourceName;       /// 지금의 열 이름
++    SCTAB           mnTab;
++    sal_Int32       mnTableId;
++    sal_Int32       mnColumnId;
++    bool            mbSaved = false;    /// 이 캐시를 쓰는 보기를 실제로 저장했다
++};
++
++/** 글머리: 저장할 슬라이서 보기 하나 */
++struct XclExpSlicer
++{
++    OUString        maName;             /// 통합 문서에서 하나뿐인 이름
++    size_t          mnCache = 0;         /// maSlicerCaches의 자리
++    comphelper::SequenceAsHashMap maProps;
++    bool            mbSaved = false;    /// 그리기에 실제로 썼다
++};
+ 
+ class XclExpTables : public XclExpRecordBase, protected XclExpRoot
+ {
+@@ -59,7 +86,23 @@ public:
+     void                Initialize();
+     rtl::Reference< XclExpTables > GetTablesBySheet( SCTAB nTab );
+ 
++    /** 글머리: 읽을 때 슬라이서 설정을 달아 둔 도형인지 */
++    static bool         IsSlicer( const SdrObject& rObj );
++    /** 글머리: 저장할 수 있는 슬라이서면 "썼음"으로 표시하고 저장할 이름을 돌려준다, 아니면 빈 글 */
++    OUString            TakeSlicerName( SCTAB nTab, const SdrObject& rObj );
++    bool                HasSlicers( SCTAB nTab ) const;
++    bool                HasSlicers() const { return !maSlicers.empty(); }
++    /** 글머리: 시트의 슬라이서 부품과 그 확장 요소를 쓴다 */
++    void                SaveSlicersXml( XclExpXmlStream& rStrm, SCTAB nTab );
++    /** 글머리: 슬라이서 캐시 부품들과 통합 문서의 확장 요소를 쓴다 */
++    void                SaveSlicerCachesXml( XclExpXmlStream& rStrm );
++
+ private:
++    void                InitializeSlicers();
++
++    std::vector< XclExpSlicerCache > maSlicerCaches;
++    std::map< std::pair< SCTAB, sal_uInt32 >, XclExpSlicer > maSlicers; /// 시트와 도형 차례별
++
+     typedef ::std::map< SCTAB, rtl::Reference< XclExpTables > > TablesMapType;
+     TablesMapType maTablesMap;
+ };
+diff --git a/engine/sc/source/filter/inc/xeextlst.hxx b/engine/sc/source/filter/inc/xeextlst.hxx
+index e50f7da..af5ab36 100644
+--- a/engine/sc/source/filter/inc/xeextlst.hxx
++++ b/engine/sc/source/filter/inc/xeextlst.hxx
+@@ -15,12 +15,14 @@
+ #include <colorscale.hxx>
+ 
+ #include <memory>
++#include <optional>
+ 
+ enum XclExpExtType
+ {
+     XclExpExtDataBarType,
+     XclExpExtDataFooType,
+     XclExpExtSparklineType,
++    XclExpExtSlicerType,
+ };
+ 
+ struct XclExpExtCondFormatData
+@@ -176,6 +178,19 @@ private:
+     XclExpRecordList< XclExpExtConditionalFormatting > maCF;
+ };
+ 
++/** 글머리: 슬라이서 확장 요소. 시트를 주면 그 시트의 슬라이서, 안 주면 통합 문서의 캐시 */
++class XclExpExtSlicer : public XclExpExt
++{
++public:
++    explicit XclExpExtSlicer( const XclExpRoot& rRoot, std::optional<SCTAB> oTab = std::nullopt );
++    virtual void SaveXml( XclExpXmlStream& rStrm ) override;
++
++    virtual XclExpExtType GetType() override { return XclExpExtSlicerType; }
++
++private:
++    std::optional<SCTAB> moTab;
++};
++
+ class XclExpExtCalcPr : public XclExpExt
+ {
+ public:
+diff --git a/engine/sc/source/filter/inc/xename.hxx b/engine/sc/source/filter/inc/xename.hxx
+index 35ccf21..e78d12e 100644
+--- a/engine/sc/source/filter/inc/xename.hxx
++++ b/engine/sc/source/filter/inc/xename.hxx
+@@ -58,6 +58,8 @@ public:
+     OUString     GetOrigName( sal_uInt16 nNameIdx ) const;
+     /** Returns the Calc sheet of a local defined name, or SCTAB_GLOBAL for global defined names. */
+     SCTAB               GetScTab( sal_uInt16 nNameIdx ) const;
++    /** 글머리: 슬라이서 캐시가 쓸 "#N/A" 이름을 마련한다. 다른 뜻으로 이미 쓰였으면 false */
++    bool                InsertSlicerName( const OUString& rName );
+     /** Returns true, if the specified defined name is volatile. */
+     bool                IsVolatile( sal_uInt16 nNameIdx ) const;
+ 
+diff --git a/engine/sc/source/filter/inc/xeroot.hxx b/engine/sc/source/filter/inc/xeroot.hxx
+index 0636986..52bfac1 100644
+--- a/engine/sc/source/filter/inc/xeroot.hxx
++++ b/engine/sc/source/filter/inc/xeroot.hxx
+@@ -164,7 +164,7 @@ public:
+ 
+     XclExpXmlPivotTableManager& GetXmlPivotTableManager();
+ 
+-    XclExpTablesManager& GetTablesManager();
++    XclExpTablesManager& GetTablesManager() const;
+     XclExpQueryTablesManager& GetQueryTablesManager();
+ 
+     /** Is called when export filter starts to create the Excel document (all BIFF versions). */
+diff --git a/engine/sc/source/filter/oox/drawingfragment.cxx b/engine/sc/source/filter/oox/drawingfragment.cxx
+index 5acc94e..b009106 100644
+--- a/engine/sc/source/filter/oox/drawingfragment.cxx
++++ b/engine/sc/source/filter/oox/drawingfragment.cxx
+@@ -21,12 +21,15 @@
+ 
+ #include <basegfx/matrix/b2dhommatrix.hxx>
+ #include <comphelper/propertyvalue.hxx>
++#include <comphelper/sequence.hxx>
+ 
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ #include <com/sun/star/container/XIndexAccess.hpp>
+ #include <com/sun/star/container/XIndexContainer.hpp>
+ #include <com/sun/star/container/XNameReplace.hpp>
+ #include <com/sun/star/document/XEventsSupplier.hpp>
++#include <com/sun/star/drawing/FillStyle.hpp>
++#include <com/sun/star/drawing/LineStyle.hpp>
+ #include <com/sun/star/drawing/XControlShape.hpp>
+ #include <com/sun/star/drawing/XDrawPage.hpp>
+ #include <com/sun/star/drawing/XShapes.hpp>
+@@ -54,6 +57,7 @@
+ #include <o3tl/string_view.hxx>
+ #include <formulaparser.hxx>
+ #include <stylesbuffer.hxx>
++#include <tablebuffer.hxx>
+ #include <themebuffer.hxx>
+ #include <worksheetbuffer.hxx>
+ 
+@@ -230,6 +234,9 @@ ContextHandlerRef DrawingFragment::onCreateContext( sal_Int32 nElement, const At
+         case XDR_TOKEN( oneCellAnchor ):
+         case XDR_TOKEN( twoCellAnchor ):
+         {
++            if( mbSlicerChoice && getCurrentElementWithMce() == MCE_TOKEN( Choice ) )
++                return nElement == XDR_TOKEN( graphicFrame ) ? this : nullptr;
++
+             switch( nElement )
+             {
+                 case XDR_TOKEN( from ):
+@@ -244,6 +251,18 @@ ContextHandlerRef DrawingFragment::onCreateContext( sal_Int32 nElement, const At
+         }
+         break;
+ 
++        // 여기로 오는 graphicFrame은 슬라이서의 Choice뿐이다
++        case XDR_TOKEN( graphicFrame ):
++            if( nElement == A_TOKEN( graphic ) ) return this;
++        break;
++        case A_TOKEN( graphic ):
++            if( nElement == A_TOKEN( graphicData ) ) return this;
++        break;
++        case A_TOKEN( graphicData ):
++            if( nElement == SLE_TOKEN( slicer ) )
++                maSlicerName = rAttribs.getXString( XML_name, OUString() );
++        break;
++
+         case XDR_TOKEN( from ):
+         case XDR_TOKEN( to ):
+             switch( nElement )
+@@ -258,6 +277,19 @@ ContextHandlerRef DrawingFragment::onCreateContext( sal_Int32 nElement, const At
+     return nullptr;
+ }
+ 
++bool DrawingFragment::prepareMceContext( sal_Int32 nElement, const AttributeList& rAttribs )
++{
++    // 글머리: 슬라이서의 Choice에서는 이름만 읽고, 화면에 보일 도형은 이어지는 Fallback에서 만든다
++    if( nElement == MCE_TOKEN( Choice ) && mxAnchor && !mbSlicerChoice && !isMCEStateEmpty()
++        && getMCEState() == MCE_STATE::Started
++        && rAttribs.getStringDefaulted( XML_Requires ) == "sle15" )
++    {
++        mbSlicerChoice = true;
++        return true;
++    }
++    return WorksheetFragmentBase::prepareMceContext( nElement, rAttribs );
++}
++
+ void DrawingFragment::onCharacters( const OUString& rChars )
+ {
+     switch( getCurrentElement() )
+@@ -278,6 +310,22 @@ void DrawingFragment::onEndElement()
+         case XDR_TOKEN( absoluteAnchor ):
+         case XDR_TOKEN( oneCellAnchor ):
+         case XDR_TOKEN( twoCellAnchor ):
++        {
++            // Choice가 끝날 때도 여기로 온다. 이어지는 Fallback이 쓰도록 앵커를 남겨 둔다
++            if( mbSlicerChoice && getCurrentElementWithMce() == MCE_TOKEN( Choice ) )
++            {
++                mbSlicerChoice = false;
++                break;
++            }
++
++            const Sequence< PropertyValue >* pSlicer = maSlicerName.isEmpty() ? nullptr : getTables().getSlicer( maSlicerName );
++            const bool bSlicerBox = pSlicer && !mxShape;
++            if( bSlicerBox )
++            {
++                // Fallback이 빈 파일에서도 슬라이서 자리를 잡아 둔다
++                mxShape = std::make_shared< ::oox::drawingml::Shape >( u"com.sun.star.drawing.RectangleShape"_ustr );
++                mxShape->setName( maSlicerName );
++            }
+             if( mxDrawPage.is() && mxShape && mxAnchor )
+             {
+                 EmuRectangle aShapeRectEmu = mxAnchor->calcAnchorRectEmu( getDrawPageSize() );
+@@ -398,6 +446,23 @@ void DrawingFragment::onEndElement()
+                     mxShape->addShape( getOoxFilter(), &getTheme(), mxDrawPage, aTransformation,
+                                        mxShape->getFillProperties(), &maShapeMap );
+ 
++                    if( bSlicerBox )
++                    {
++                        PropertySet aBoxProps( mxShape->getXShape() );
++                        aBoxProps.setProperty( PROP_FillStyle, FillStyle_SOLID );
++                        aBoxProps.setProperty( PROP_FillColor, COL_WHITE );
++                        aBoxProps.setProperty( PROP_LineStyle, LineStyle_SOLID );
++                    }
++                    if( SdrObject* pObj = pSlicer ? SdrObject::getSdrObjectFromXShape( mxShape->getXShape() ) : nullptr )
++                    {
++                        Any aGrabBag;
++                        pObj->GetGrabBagItem( aGrabBag );
++                        Sequence< PropertyValue > aProperties;
++                        aGrabBag >>= aProperties;
++                        pObj->SetGrabBagItem( Any( comphelper::concatSequences( aProperties,
++                            Sequence< PropertyValue >{ comphelper::makePropertyValue( u"mso-slicer"_ustr, *pSlicer ) } ) ) );
++                    }
++
+                     /*  Collect all shape positions in the WorksheetHelper base
+                         class. But first, scale EMUs to 1/100 mm. */
+                     Rectangle aShapeRectHmm(
+@@ -420,6 +485,9 @@ void DrawingFragment::onEndElement()
+             }
+             mxShape.reset();
+             mxAnchor.reset();
++            maSlicerName.clear();
++            mbSlicerChoice = false;
++        }
+         break;
+     }
+ }
+diff --git a/engine/sc/source/filter/oox/tablebuffer.cxx b/engine/sc/source/filter/oox/tablebuffer.cxx
+index 6ad5b50..0334bd9 100644
+--- a/engine/sc/source/filter/oox/tablebuffer.cxx
++++ b/engine/sc/source/filter/oox/tablebuffer.cxx
+@@ -23,6 +23,8 @@
+ #include <com/sun/star/sheet/XDatabaseRange.hpp>
+ #include <com/sun/star/sheet/XDatabaseRanges.hpp>
+ #include <com/sun/star/sheet/XSpreadsheetDocument.hpp>
++#include <comphelper/propertyvalue.hxx>
++#include <comphelper/sequenceashashmap.hxx>
+ #include <osl/diagnose.h>
+ #include <sal/log.hxx>
+ #include <oox/helper/attributelist.hxx>
+@@ -34,6 +36,13 @@
+ #include <biffhelper.hxx>
+ #include <docuno.hxx>
+ #include <datauno.hxx>
++#include <dbdata.hxx>
++#include <global.hxx>
++#include <unotools/charclass.hxx>
++
++#include <algorithm>
++#include <string_view>
++
+ namespace oox::xls {
+ 
+ using namespace ::com::sun::star::sheet;
+@@ -200,6 +209,20 @@ void Table::applyTableColumns()
+                                   maModel.mnType == XML_queryTable);
+ }
+ 
++bool Table::addSlicerCache( ScSlicerCache aCache, sal_Int32 nColumnId )
++{
++    ScDBData* pDBData = findDatabaseRangeByIndex( mnTokenIndex );
++    const sal_Int32 nIndex = maTableColumns.getColumnIndex( nColumnId );
++    if( !pDBData || nIndex < 0 || nIndex >= getWidth() )
++        return false;
++
++    aCache.mnCol = maDestRange.aStart.Col() + static_cast< SCCOL >( nIndex );
++    std::vector< ScSlicerCache > aCaches( pDBData->GetSlicerCaches() );
++    aCaches.push_back( std::move( aCache ) );
++    pDBData->SetSlicerCaches( std::move( aCaches ) );
++    return true;
++}
++
+ TableBuffer::TableBuffer( const WorkbookHelper& rHelper ) :
+     WorkbookHelper( rHelper )
+ {
+@@ -252,6 +275,62 @@ TableRef TableBuffer::getTable( const OUString& rDispName ) const
+     return maNameTables.get( rDispName );
+ }
+ 
++void TableBuffer::importSlicer( const AttributeList& rAttribs )
++{
++    const OUString aName = rAttribs.getXString( XML_name, OUString() );
++    const OUString aCache = rAttribs.getXString( XML_cache, OUString() );
++    const OUString aCaption = rAttribs.getXString( XML_caption, OUString() );
++    // 32767자가 한도이고, 저장할 때 이름 뒤에 번호를 붙일 자리를 남긴다
++    if( aName.isEmpty() || aName.getLength() > 32000 || aCache.isEmpty() || aCaption.getLength() > 32767 )
++        return;
++
++    const sal_uInt32 nColumns = rAttribs.getUnsigned( XML_columnCount, 1 );
++    const sal_uInt32 nRowHeight = rAttribs.getUnsigned( XML_rowHeight, 0 );
++    // 글머리: 사용자 정의 슬라이서 스타일은 저장하지 않으므로 이름도 남기지 않는다(기본 모양이 된다)
++    static constexpr std::u16string_view aStyles[] = {
++        u"SlicerStyleLight1", u"SlicerStyleLight2", u"SlicerStyleLight3", u"SlicerStyleLight4",
++        u"SlicerStyleLight5", u"SlicerStyleLight6", u"SlicerStyleOther1", u"SlicerStyleOther2",
++        u"SlicerStyleDark1",  u"SlicerStyleDark2",  u"SlicerStyleDark3",  u"SlicerStyleDark4",
++        u"SlicerStyleDark5",  u"SlicerStyleDark6" };
++    OUString aStyle = rAttribs.getXString( XML_style, OUString() );
++    if( std::find( std::begin( aStyles ), std::end( aStyles ), std::u16string_view( aStyle ) ) == std::end( aStyles ) )
++        aStyle.clear();
++
++    maSlicers.try_emplace( ScGlobal::getCharClass().uppercase( aName ),
++        Sequence< css::beans::PropertyValue >{
++            comphelper::makePropertyValue( u"Name"_ustr, aName ),
++            comphelper::makePropertyValue( u"Cache"_ustr, aCache ),
++            comphelper::makePropertyValue( u"Caption"_ustr, aCaption ),
++            comphelper::makePropertyValue( u"Style"_ustr, aStyle ),
++            comphelper::makePropertyValue( u"ColumnCount"_ustr,
++                static_cast< sal_Int32 >( nColumns >= 1 && nColumns <= 20000 ? nColumns : 1 ) ),
++            comphelper::makePropertyValue( u"RowHeight"_ustr,
++                static_cast< sal_Int32 >( nRowHeight >= 1 && nRowHeight <= SAL_MAX_INT32 ? nRowHeight : 241300 ) ),
++            comphelper::makePropertyValue( u"ShowCaption"_ustr, rAttribs.getBool( XML_showCaption, true ) ),
++            comphelper::makePropertyValue( u"LockedPosition"_ustr, rAttribs.getBool( XML_lockedPosition, false ) ) } );
++}
++
++void TableBuffer::insertSlicerCache( const ScSlicerCache& rCache, sal_Int32 nTableId, sal_Int32 nColumnId )
++{
++    const OUString aUpperName = ScGlobal::getCharClass().uppercase( rCache.maName );
++    TableRef xTable = getTable( nTableId );
++    // Excel은 정의된 이름을 255자까지만 받는다
++    if( !xTable || aUpperName.isEmpty() || aUpperName.getLength() > 255 || maSlicerCacheNames.contains( aUpperName ) )
++        return;
++    if( xTable->addSlicerCache( rCache, nColumnId ) )
++        maSlicerCacheNames.insert( aUpperName );
++}
++
++const Sequence< css::beans::PropertyValue >* TableBuffer::getSlicer( const OUString& rName ) const
++{
++    const CharClass& rCharClass = ScGlobal::getCharClass();
++    auto it = maSlicers.find( rCharClass.uppercase( rName ) );
++    if( it == maSlicers.end() )
++        return nullptr;
++    const OUString aCache = comphelper::SequenceAsHashMap( it->second ).getUnpackedValueOrDefault( u"Cache"_ustr, OUString() );
++    return maSlicerCacheNames.contains( rCharClass.uppercase( aCache ) ) ? &it->second : nullptr;
++}
++
+ // private --------------------------------------------------------------------
+ 
+ void TableBuffer::insertTableToMaps( const TableRef& rxTable )
+diff --git a/engine/sc/source/filter/oox/tablecolumnsbuffer.cxx b/engine/sc/source/filter/oox/tablecolumnsbuffer.cxx
+index ceea1ee..0ace713 100644
+--- a/engine/sc/source/filter/oox/tablecolumnsbuffer.cxx
++++ b/engine/sc/source/filter/oox/tablecolumnsbuffer.cxx
+@@ -203,6 +203,14 @@ bool TableColumns::finalizeImport( ScDBData* pDBData, bool bQueryTable )
+     return false;
+ }
+ 
++sal_Int32 TableColumns::getColumnIndex( sal_Int32 nId ) const
++{
++    for (size_t i = 0; i < maTableColumnVector.size(); ++i)
++        if (maTableColumnVector[i]->getId() == nId)
++            return static_cast<sal_Int32>(i);
++    return -1;
++}
++
+ TableColumnsBuffer::TableColumnsBuffer( const WorkbookHelper& rHelper ) :
+     WorkbookHelper( rHelper )
+ {
+@@ -222,6 +230,12 @@ void TableColumnsBuffer::finalizeImport( ScDBData* pDBData, bool bQueryTable )
+         pTableColumns->finalizeImport( pDBData, bQueryTable );
+ }
+ 
++sal_Int32 TableColumnsBuffer::getColumnIndex( sal_Int32 nId )
++{
++    TableColumns* pTableColumns = getActiveTableColumns();
++    return pTableColumns ? pTableColumns->getColumnIndex( nId ) : -1;
++}
++
+ TableColumns* TableColumnsBuffer::getActiveTableColumns()
+ {
+     // not more than one table columns descriptor per table
+diff --git a/engine/sc/source/filter/oox/tablefragment.cxx b/engine/sc/source/filter/oox/tablefragment.cxx
+index c57903f..49d4b97 100644
+--- a/engine/sc/source/filter/oox/tablefragment.cxx
++++ b/engine/sc/source/filter/oox/tablefragment.cxx
+@@ -23,7 +23,12 @@
+ #include <autofiltercontext.hxx>
+ #include <tablecolumnscontext.hxx>
+ #include <tablebuffer.hxx>
++#include <oox/core/relations.hxx>
++#include <oox/helper/attributelist.hxx>
+ #include <oox/token/namespaces.hxx>
++#include <oox/token/tokens.hxx>
++
++#include <set>
+ 
+ namespace oox::xls {
+ 
+@@ -94,6 +99,74 @@ const RecordInfo* TableFragment::getRecordInfos() const
+     return spRecInfos;
+ }
+ 
++SlicerFragment::SlicerFragment( const WorkbookHelper& rHelper, const OUString& rFragmentPath ) :
++    WorkbookFragmentBase( rHelper, rFragmentPath )
++{
++}
++
++void SlicerFragment::importParts( WorkbookHelper& rHelper, const Relations& rRelations, std::u16string_view rType )
++{
++    const OUString aType = OUString::Concat( u"http://schemas.microsoft.com/office/2007/relationships/" ) + rType;
++    std::set< OUString > aDone;
++    for( const auto& rEntry : rRelations )
++    {
++        if( rEntry.second.maType != aType )
++            continue;
++        // 바깥을 가리키는 관계는 빈 경로가 된다
++        const OUString aPath = rRelations.getFragmentPathFromRelation( rEntry.second );
++        if( aPath.endsWithIgnoreAsciiCase( ".xml" ) && aDone.insert( aPath ).second )
++            rHelper.importOoxFragment( new SlicerFragment( rHelper, aPath ) );
++    }
++}
++
++ContextHandlerRef SlicerFragment::onCreateContext( sal_Int32 nElement, const AttributeList& rAttribs )
++{
++    switch( getCurrentElement() )
++    {
++        case XML_ROOT_CONTEXT:
++            if( nElement == XLS14_TOKEN( slicerCacheDefinition ) )
++                maCache.maName = rAttribs.getXString( XML_name, OUString() );
++            if( nElement == XLS14_TOKEN( slicerCacheDefinition ) || nElement == XLS14_TOKEN( slicers ) )
++                return this;
++        break;
++        case XLS14_TOKEN( slicers ):
++            if( nElement == XLS14_TOKEN( slicer ) )
++                getTables().importSlicer( rAttribs );
++        break;
++        case XLS14_TOKEN( slicerCacheDefinition ):
++            if( nElement == XLS14_TOKEN( extLst ) || nElement == XLS_TOKEN( extLst ) )
++                return this;
++        break;
++        case XLS14_TOKEN( extLst ):
++        case XLS_TOKEN( extLst ):
++            if( nElement == XLS14_TOKEN( ext ) || nElement == XLS_TOKEN( ext ) )
++                return this;
++        break;
++        case XLS14_TOKEN( ext ):
++        case XLS_TOKEN( ext ):
++            if( nElement == X15_TOKEN( tableSlicerCache ) )
++            {
++                mnTableId = rAttribs.getInteger( XML_tableId, 0 );
++                mnColumnId = rAttribs.getInteger( XML_column, 0 );
++                maCache.mbDescending = rAttribs.getToken( XML_sortOrder, XML_ascending ) == XML_descending;
++                maCache.mbCustomListSort = rAttribs.getBool( XML_customListSort, true );
++                const OUString aCrossFilter = rAttribs.getStringDefaulted( XML_crossFilter );
++                if( aCrossFilter == "none" || aCrossFilter == "showItemsWithNoData" )
++                    maCache.maCrossFilter = aCrossFilter;
++            }
++            else if( nElement == X15_TOKEN( slicerCacheHideItemsWithNoData ) )
++                maCache.mbHideItemsWithNoData = true;
++        break;
++    }
++    return nullptr;
++}
++
++void SlicerFragment::finalizeImport()
++{
++    if( mnTableId > 0 && mnColumnId > 0 )
++        getTables().insertSlicerCache( maCache, mnTableId, mnColumnId );
++}
++
+ } // namespace oox::xls
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/filter/oox/workbookfragment.cxx b/engine/sc/source/filter/oox/workbookfragment.cxx
+index 72c31d4..df4dc04 100644
+--- a/engine/sc/source/filter/oox/workbookfragment.cxx
++++ b/engine/sc/source/filter/oox/workbookfragment.cxx
+@@ -43,6 +43,7 @@
+ #include <revisionfragment.hxx>
+ #include <stylesfragment.hxx>
+ #include <tablebuffer.hxx>
++#include <tablefragment.hxx>
+ #include <themebuffer.hxx>
+ #include <viewsettings.hxx>
+ #include <workbooksettings.hxx>
+@@ -561,6 +562,7 @@ void WorkbookFragment::finalizeImport()
+     // create all database ranges and defined names, in that order
+     getTables().finalizeImport();
+     getTables().applyTableColumns();
++    SlicerFragment::importParts( *this, getRelations(), u"slicerCache" );
+     getDefinedNames().finalizeImport();
+     // open the VBA project storage
+     OUString aVbaFragmentPath = getFragmentPathFromFirstType( CREATE_MSOFFICE_RELATION_TYPE( "vbaProject" ) );
+diff --git a/engine/sc/source/filter/oox/worksheetfragment.cxx b/engine/sc/source/filter/oox/worksheetfragment.cxx
+index 8e4f84a..50620e3 100644
+--- a/engine/sc/source/filter/oox/worksheetfragment.cxx
++++ b/engine/sc/source/filter/oox/worksheetfragment.cxx
+@@ -346,6 +346,8 @@ WorksheetFragment::WorksheetFragment( const WorksheetHelper& rHelper, const OUSt
+     for( const auto& rEntry : *xTableRels )
+         importOoxFragment( new TableFragment( *this, getFragmentPathFromRelation( rEntry.second ) ) );
+ 
++    SlicerFragment::importParts( *this, getRelations(), u"slicer" );
++
+     // import comments related to this worksheet
+     OUString aCommentsFragmentPath = getFragmentPathFromFirstTypeFromOfficeDoc( u"comments" );
+     if( !aCommentsFragmentPath.isEmpty() )
+diff --git a/engine/sc/source/filter/xcl97/xcl97rec.cxx b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+index c983cba..63a394b 100644
+--- a/engine/sc/source/filter/xcl97/xcl97rec.cxx
++++ b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+@@ -43,6 +43,7 @@
+ #include <xcl97rec.hxx>
+ #include <xcl97esc.hxx>
+ #include <xeescher.hxx>
++#include <xedbdata.hxx>
+ #include <xehelper.hxx>
+ #include <xelink.hxx>
+ #include <xlcontent.hxx>
+@@ -1421,6 +1422,15 @@ void XclObjAny::SaveXml( XclExpXmlStream& rStrm )
+             return;
+     }
+ 
++    // 글머리: 이어진 표나 열이 없어진 슬라이서는 엑셀에서처럼 도형째 뺀다
++    OUString aSlicerName;
++    if (pObject && XclExpTablesManager::IsSlicer(*pObject))
++    {
++        aSlicerName = rStrm.GetRoot().GetTablesManager().TakeSlicerName(mnScTab, *pObject);
++        if (aSlicerName.isEmpty())
++            return;
++    }
++
+     sax_fastparser::FSHelperPtr pDrawing = rStrm.GetCurrentStream();
+ 
+     // All shapes share one id map, so that a connector names the same id as the shape it
+@@ -1461,10 +1471,45 @@ void XclObjAny::SaveXml( XclExpXmlStream& rStrm )
+             }
+         }
+ 
++        if (!aSlicerName.isEmpty())
++        {
++            static constexpr OString aSlicerNS = "http://schemas.microsoft.com/office/drawing/2010/slicer"_ostr;
++            pDrawing->startElement(FSNS(XML_mc, XML_AlternateContent),
++                FSNS(XML_xmlns, XML_mc), rStrm.getNamespaceURL(OOX_NS(mce)));
++            pDrawing->startElement(FSNS(XML_mc, XML_Choice),
++                FSNS(XML_xmlns, XML_sle15), "http://schemas.microsoft.com/office/drawing/2012/slicer",
++                XML_Requires, "sle15");
++            pDrawing->startElement(FSNS(XML_xdr, XML_graphicFrame), XML_macro, "");
++            pDrawing->startElement(FSNS(XML_xdr, XML_nvGraphicFramePr));
++            pDrawing->singleElement(FSNS(XML_xdr, XML_cNvPr),
++                XML_id, OString::number(rStrm.GetUniqueId()), XML_name, aSlicerName);
++            pDrawing->singleElement(FSNS(XML_xdr, XML_cNvGraphicFramePr));
++            pDrawing->endElement(FSNS(XML_xdr, XML_nvGraphicFramePr));
++            pDrawing->startElement(FSNS(XML_xdr, XML_xfrm));
++            pDrawing->singleElement(FSNS(XML_a, XML_off), XML_x, "0", XML_y, "0");
++            pDrawing->singleElement(FSNS(XML_a, XML_ext), XML_cx, "0", XML_cy, "0");
++            pDrawing->endElement(FSNS(XML_xdr, XML_xfrm));
++            pDrawing->startElement(FSNS(XML_a, XML_graphic));
++            pDrawing->startElement(FSNS(XML_a, XML_graphicData), XML_uri, aSlicerNS);
++            pDrawing->singleElement(FSNS(XML_sle, XML_slicer),
++                FSNS(XML_xmlns, XML_sle), aSlicerNS, XML_name, aSlicerName);
++            pDrawing->endElement(FSNS(XML_a, XML_graphicData));
++            pDrawing->endElement(FSNS(XML_a, XML_graphic));
++            pDrawing->endElement(FSNS(XML_xdr, XML_graphicFrame));
++            pDrawing->endElement(FSNS(XML_mc, XML_Choice));
++            pDrawing->startElement(FSNS(XML_mc, XML_Fallback));
++        }
++
+         if (bWriteAsShape)
+         {
+             aDML.WriteShape( mxShape );
+         }
++
++        if (!aSlicerName.isEmpty())
++        {
++            pDrawing->endElement(FSNS(XML_mc, XML_Fallback));
++            pDrawing->endElement(FSNS(XML_mc, XML_AlternateContent));
++        }
+     }
+ 
+     pDrawing->singleElement( FSNS( XML_xdr, XML_clientData)

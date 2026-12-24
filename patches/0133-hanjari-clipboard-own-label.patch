@@ -1,0 +1,38 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/SystemClipboard.java b/android/lib/src/main/java/org/libreoffice/androidlib/SystemClipboard.java
+index ae8ba41..f67ebb9 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/SystemClipboard.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/SystemClipboard.java
+@@ -49,9 +49,11 @@ public class SystemClipboard {
+     private static final String MIME_HTML = "text/html";
+     private static final String MIME_PLAIN_UTF8 = "text/plain;charset=utf-8";
+ 
++    /// 글머리: 앱 이름까지 넣는다. 같은 엔진을 쓰는 다른 앱의 복사물을 우리 것으로 알고 읽으면 안드로이드가 붙여넣기 알림을 띄운다
++    private static String sPrefix = SIGNATURE_PREFIX;
++
+     /// label of the clips this process writes: the prefix plus an id of this process
+-    private static final String sSignature =
+-        SIGNATURE_PREFIX + Process.myPid() + "-" + SystemClock.elapsedRealtime();
++    private static String sSignature = SIGNATURE_PREFIX;
+ 
+     private static Context sContext;
+     private static ClipboardManager sClipboardManager;
+@@ -62,6 +64,10 @@ public class SystemClipboard {
+ 
+     public static void initialize(Context context) {
+         sContext = context.getApplicationContext();
++        if (sPrefix.equals(SIGNATURE_PREFIX)) {
++            sPrefix = SIGNATURE_PREFIX + sContext.getPackageName() + "-";
++            sSignature = sPrefix + Process.myPid() + "-" + SystemClock.elapsedRealtime();
++        }
+         sClipboardManager = (ClipboardManager) sContext.getSystemService(Context.CLIPBOARD_SERVICE);
+     }
+ 
+@@ -244,7 +250,7 @@ public class SystemClipboard {
+     }
+ 
+     private static boolean isEarlierProcessLabel(CharSequence label) {
+-        return label != null && label.toString().startsWith(SIGNATURE_PREFIX)
++        return label != null && label.toString().startsWith(sPrefix)
+             && !sSignature.contentEquals(label);
+     }
+ 

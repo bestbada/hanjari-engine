@@ -1,0 +1,14 @@
+diff --git a/engine/sd/source/ui/func/fuinsert.cxx b/engine/sd/source/ui/func/fuinsert.cxx
+index d678294..bab1d21 100644
+--- a/engine/sd/source/ui/func/fuinsert.cxx
++++ b/engine/sd/source/ui/func/fuinsert.cxx
+@@ -426,7 +426,8 @@ void FuInsertOLE::DoExecute( SfxRequest& rReq )
+             else
+                 bRet = mpView->InsertObjectAtView(pOleObj.get(), *pPV, SdrInsertFlags::SETDEFLAYER);
+ 
+-            if (bRet && !comphelper::COKit::isActive())
++            // 글머리: 수식은 넣자마자 편집을 켠다(Word와 같음). 켜지 않으면 친 글이 수식이 되지 않고 저장되지도 않는다
++            if (bRet && (!comphelper::COKit::isActive() || nSlotId == SID_INSERT_MATH))
+             {
+                 // Let the chart be activated after the inserting (unless
+                 // via COKit)

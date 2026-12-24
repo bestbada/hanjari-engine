@@ -1,0 +1,1463 @@
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+index 1761dc6..3008c80 100644
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -18,6 +18,23 @@ html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-side .unobut
+ html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-side .unobutton img { width: 20px !important; height: 20px !important; margin: 0 !important; }
+ html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-side .unolabel { max-width: none; white-space: nowrap; padding: 0 !important; font-size: 13px; }
+ html:not(.hanjari-phone):lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .ui-overflow-group .vertical.notebookbar { justify-items: start; grid-gap: 2px; grid-auto-rows: 30px; }
++/* 배율: 위는 값과 화살표, 아래는 이름 */
++html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-zoom .unobutton img { display: none; }
++html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-zoom .unolabel { min-width: 38px; }
++html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper #hj-zoomname { width: 100%; text-align: center; font-size: 13px; }
++/* 이름과 숫자 칸 */
++html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-spin { display: grid; grid-template-columns: 92px 92px; align-items: center; height: var(--hanjari-side-height); font-size: 13px; }
++html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-spin label { white-space: nowrap; }
++html:not(.hanjari-phone):lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .hanjari-spin .spinfieldcontainer { height: 24px; }
++/* 펜마다 지금 색을 아이콘 밑에 */
++html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper #hj-pen1 .unobutton img { border-bottom: 3px solid var(--hanjari-pen, #3d8a44); box-sizing: border-box; }
++html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper #hj-pen2 .unobutton img { border-bottom: 3px solid var(--hanjari-pen2, #d43230); box-sizing: border-box; }
++html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper #hj-highlighter .unobutton img { border-bottom: 3px solid var(--hanjari-highlighter, #fffc54); box-sizing: border-box; }
++/* 기존 앱의 엑셀 아래 줄에는 언어 칸이 없다 */
++html:lang(ko) [data-doctype='spreadsheet'] #languagestatus, html:lang(ko) [data-doctype='spreadsheet'] #languagestatusbreak { display: none !important; }
++/* 전환 탭: 이름이 두 줄로 꺾이거나 시간 칸이 잘리지 않게 */
++html:lang(ko) #transition-modify-group label, html:lang(ko) #transition-modify-group span, html:lang(ko) #Transition-advance-group label { white-space: nowrap; }
++html:not(.hanjari-phone):lang(ko) #transition-modify-group .spinfieldcontainer, html:not(.hanjari-phone):lang(ko) #Transition-advance-group .spinfieldcontainer { height: 24px; }
+ /* 왼쪽 끝의 복사·붙여넣기 칸. 무료판과 같은 자리에 온다 */
+ html:not(.hanjari-phone):lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper [id^='hj-'][id$='-group0'] { margin-left: 26px; }
+ html:not(.hanjari-phone):lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper [id^='hj-'][id$='-group0'] .vertical .horizontal.notebookbar { grid-auto-columns: 37px; grid-gap: 0; }
+@@ -63,3 +80,21 @@ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='StyleA
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='StyleApplyGood'] > button:first-child::after { content: '좋음'; }
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='StyleApplyNeutral'] > button:first-child::after { content: '중립'; }
+ html.hanjari-phone:lang(ko) .unotoolbutton.notebookbar.no-label[modelid$='StyleApplyBad'] > button:first-child::after { content: '나쁨'; }
++/* 우클릭 메뉴: 엔진의 원래 그림은 칸을 꽉 채워 기존 계열 그림(칸의 6할)보다 커 보인다 */
++html:lang(ko) [id^='jsd-context-menu'][id$='-entries'] .ui-combobox-entry > img:is([src$='lc_tablemenu.svg'], [src$='lc_splitcell.svg'], [src$='lc_paragraphdialog.svg'], [src$='lc_insertcaptiondialog.svg'], [src$='lc_transformdialog.svg']) { transform: scale(0.72); }
++/* 열·행 머리, 시트 탭, 슬라이드 메뉴: 그림이 없는 항목도 글자 시작 자리를 그림이 있는 항목과 맞춘다 */
++html:lang(ko) :is([id^='col-header-menu'], [id^='row-header-menu'], [id^='spreadsheet-tab-menu'], [id^='slide-img-menu'], [id^='hanjari-slides-menu'])[id$='-entries'] .ui-combobox-entry > img { flex: none; }
++html:lang(ko) :is([id^='col-header-menu'], [id^='row-header-menu'], [id^='spreadsheet-tab-menu'], [id^='slide-img-menu'], [id^='hanjari-slides-menu'])[id$='-entries']:has(.ui-combobox-entry > img) .ui-combobox-entry:not(:has(> img)) > span:first-of-type { padding-inline-start: calc(var(--btn-size) + 7px); /* 그림 칸과 테두리 2px, 글자의 원래 여백 5px */ }
++/* 한 줄에 하나뿐인 작은 단추(도형 정렬)가 묶음의 폭만큼 늘어나 펼침 화살표가 이름에서 멀어진다 */
++html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .unotoolbutton.notebookbar.no-label.has-dropdown { width: max-content; justify-self: start; }
++/* 문서 종류를 알기 전에 뜨는 창(암호, 매크로 경고)의 단추가 엔진의 기본 파랑으로 나온다 */
++:root { --doc-type: 31, 111, 120; --doc-type-fill: 31, 111, 120; }
++/* 초점 테두리, 링크, 입력 칸, 창 안의 강조: 엔진의 기본 파랑 대신 기존처럼 청록(진한 것은 #185860) */
++html:root { --color-primary: #1f6f78; --color-primary-rgb: 31, 111, 120; --color-primary-dark: #185860; --color-primary-darker: #124349; --color-primary-lighter: #a5c5c9; }
++/* 창의 목록에서 고른 줄은 기존처럼 회색에 흰 글씨 */
++.ui-treeview-entry.selected { background-color: #7d858c; border-color: #7d858c; }
++:where(.ui-treeview:not(.disabled)) .ui-treeview-entry.selected:not(:hover) { color: #fff; }
++/* 세로 눈금자의 길이를 화면 너비로만 잡아, 세로로 든 폰에서는 중간에서 끊긴다 */
++.cool-ruler.vruler { width: max(100vw, 100vh); }
++/* 엑셀: 그리기 안내 띠가 위에 있으면 열 머리와 1·2행을 가리고, 더 밀어 내릴 수 없어 거기에는 그리지 못한다 */
++[data-doctype='spreadsheet'] #interaction-mode-bar { top: auto; bottom: 16px; }
+diff --git a/browser/images/dark/lc_chart2restypecorrelationcircle_16.svg b/browser/images/dark/lc_chart2restypecorrelationcircle_16.svg
+new file mode 100644
+index 0000000..941f887
+--- /dev/null
++++ b/browser/images/dark/lc_chart2restypecorrelationcircle_16.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 8A7.5 7.5 0 1 1 0.5 8A7.5 7.5 0 1 1 15.5 8ZM14.5 8A6.5 6.5 0 1 1 1.5 8A6.5 6.5 0 1 1 14.5 8Z" fill="#fafafa" fill-rule="evenodd"/><path d="M8.33 8.37L12.83 4.37L12.17 3.63L7.67 7.63Z" fill="#83beec"/><path d="M13.5 4A1 1 0 1 1 11.5 4A1 1 0 1 1 13.5 4Z" fill="#83beec"/><path d="M8.19 7.54L3.19 5.54L2.81 6.46L7.81 8.46Z" fill="#f8db8f"/><path d="M4 6A1 1 0 1 1 2 6A1 1 0 1 1 4 6Z" fill="#f8db8f"/></svg>
+diff --git a/browser/images/dark/lc_chart2restypestatistical_16.svg b/browser/images/dark/lc_chart2restypestatistical_16.svg
+new file mode 100644
+index 0000000..14ba340
+--- /dev/null
++++ b/browser/images/dark/lc_chart2restypestatistical_16.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="m2 9h4v5h-4z" fill="#83beec"/><path d="m3 10h2v3h-2z" fill="#0063b1"/><path d="m5 4h4v10h-4z" fill="#83beec"/><path d="m6 5h2v8h-2z" fill="#0063b1"/><path d="m8 1h4v13h-4z" fill="#83beec"/><path d="m9 2h2v11h-2z" fill="#0063b1"/><path d="m11 6h4v8h-4z" fill="#83beec"/><path d="m12 7h2v6h-2z" fill="#0063b1"/><g fill="#fafafa"><path d="m0 0h1v16h-1z"/><path d="m0 15h16v1h-16z"/></g></svg>
+diff --git a/browser/images/lc_chart2restypecorrelationcircle_16.svg b/browser/images/lc_chart2restypecorrelationcircle_16.svg
+new file mode 100644
+index 0000000..e29a3a6
+--- /dev/null
++++ b/browser/images/lc_chart2restypecorrelationcircle_16.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 8A7.5 7.5 0 1 1 0.5 8A7.5 7.5 0 1 1 15.5 8ZM14.5 8A6.5 6.5 0 1 1 1.5 8A6.5 6.5 0 1 1 14.5 8Z" fill="#3a3a38" fill-rule="evenodd"/><path d="M8.33 8.37L12.83 4.37L12.17 3.63L7.67 7.63Z" fill="#0063b1"/><path d="M13.5 4A1 1 0 1 1 11.5 4A1 1 0 1 1 13.5 4Z" fill="#0063b1"/><path d="M8.19 7.54L3.19 5.54L2.81 6.46L7.81 8.46Z" fill="#ed8733"/><path d="M4 6A1 1 0 1 1 2 6A1 1 0 1 1 4 6Z" fill="#ed8733"/></svg>
+diff --git a/browser/images/lc_chart2restypestatistical_16.svg b/browser/images/lc_chart2restypestatistical_16.svg
+new file mode 100644
+index 0000000..67a4332
+--- /dev/null
++++ b/browser/images/lc_chart2restypestatistical_16.svg
+@@ -0,0 +1 @@
++<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="m2 9h4v5h-4z" fill="#0063b1"/><path d="m3 10h2v3h-2z" fill="#83beec"/><path d="m5 4h4v10h-4z" fill="#0063b1"/><path d="m6 5h2v8h-2z" fill="#83beec"/><path d="m8 1h4v13h-4z" fill="#0063b1"/><path d="m9 2h2v11h-2z" fill="#83beec"/><path d="m11 6h4v8h-4z" fill="#0063b1"/><path d="m12 7h2v6h-2z" fill="#83beec"/><g fill="#3a3a38"><path d="m0 0h1v16h-1z"/><path d="m0 15h16v1h-16z"/></g></svg>
+diff --git a/browser/src/app/HanjariPenMode.ts b/browser/src/app/HanjariPenMode.ts
+index 9b6a04d..e11c774 100644
+--- a/browser/src/app/HanjariPenMode.ts
++++ b/browser/src/app/HanjariPenMode.ts
+@@ -12,7 +12,7 @@
+ 	색과 굵기를 보내므로, 만들기가 실패해도 다른 개체의 모양이 바뀌지 않는다.
+ */
+ 
+-type HanjariPenTool = 'pen' | 'highlighter' | 'eraser';
++type HanjariPenTool = 'pen' | 'pen2' | 'highlighter' | 'eraser';
+ 
+ /// 그린 획 하나. 자리는 문서의 twip이다. id는 엔진이 만든 뒤에 안다.
+ interface HanjariStroke {
+@@ -20,13 +20,16 @@ interface HanjariStroke {
+ 	tool: HanjariPenTool;
+ 	part: number;
+ 	id?: number;
++	/// 그을 때의 색. 엔진에 넣기 전에 색을 바꿔도 이미 그은 획은 그대로다
++	color: number;
+ }
+ 
+ class HanjariPenMode extends ClassicCreateContext {
+ 	/// 색, 굵기(twip), 투명도(%)
+ 	private static readonly looks = {
+-		pen: { color: 0x000000, width: 30, transparency: 0 },
+-		highlighter: { color: 0xffe000, width: 240, transparency: 50 },
++		pen: { color: 0x3d8a44, width: 30, transparency: 0 },
++		pen2: { color: 0xd43230, width: 30, transparency: 0 },
++		highlighter: { color: 0xfffc54, width: 240, transparency: 50 },
+ 	};
+ 
+ 	/// 지우개가 획에 닿았다고 보는 거리(CSS 픽셀)
+@@ -54,6 +57,18 @@ class HanjariPenMode extends ClassicCreateContext {
+ 		Interaction.enterMode(new HanjariPenMode(tool));
+ 	}
+ 
++	public static setColor(
++		tool: Exclude<HanjariPenTool, 'eraser'>,
++		color: number,
++	): void {
++		HanjariPenMode.looks[tool].color = color;
++		// 단추 아래의 색 막대(hanjari-ribbon.css)
++		document.documentElement.style.setProperty(
++			'--hanjari-' + tool,
++			'#' + color.toString(16).padStart(6, '0'),
++		);
++	}
++
+ 	/// 펜이 켜져 있거나 획을 아직 엔진에 넣는 중인지
+ 	public static busy(): boolean {
+ 		return (
+@@ -90,6 +105,7 @@ class HanjariPenMode extends ClassicCreateContext {
+ 		this.stroke = {
+ 			points: [at],
+ 			tool: this.tool,
++			color: HanjariPenMode.looks[this.tool].color,
+ 			part: app.map._docLayer._selectedPart,
+ 		};
+ 	}
+@@ -169,7 +185,7 @@ class HanjariPenMode extends ClassicCreateContext {
+ 		for (const stroke of HanjariPenMode.pending.concat(this.stroke ?? [])) {
+ 			if (stroke.part !== part || stroke.tool === 'eraser') continue;
+ 			const look = HanjariPenMode.looks[stroke.tool];
+-			context.strokeStyle = '#' + look.color.toString(16).padStart(6, '0');
++			context.strokeStyle = '#' + stroke.color.toString(16).padStart(6, '0');
+ 			context.globalAlpha = 1 - look.transparency / 100;
+ 			context.lineWidth = Math.max(1, look.width * app.twipsToPixels);
+ 			context.beginPath();
+@@ -276,13 +292,13 @@ class HanjariPenMode extends ClassicCreateContext {
+ 			}
+ 			stroke.id = GraphicSelection.selectedObjectIDs[0];
+ 
+-			const look = HanjariPenMode.looks[stroke.tool as 'pen' | 'highlighter'];
++			const look = HanjariPenMode.looks[stroke.tool as 'pen'];
+ 			// 선 굵기의 단위는 Word가 twip, 나머지가 1/100 mm다
+ 			const width =
+ 				docLayer._docType === 'text' ?
+ 					look.width
+ 				:	Math.round((look.width * 2540) / 1440);
+-			HanjariPenMode.send('XLineColor', 'long', look.color);
++			HanjariPenMode.send('XLineColor', 'long', stroke.color);
+ 			HanjariPenMode.send('LineWidth', 'long', width);
+ 			if (look.transparency)
+ 				HanjariPenMode.send('LineTransparence', 'short', look.transparency);
+diff --git a/browser/src/app/Socket.ts b/browser/src/app/Socket.ts
+index a90d081..cc757af 100644
+--- a/browser/src/app/Socket.ts
++++ b/browser/src/app/Socket.ts
+@@ -2181,7 +2181,7 @@ class Socket {
+ 
+ 		this._map.uiManager.showInputModal(
+ 			'password-popup',
+-			'',
++			_('Protected File'),
+ 			msg,
+ 			'',
+ 			_('OK'),
+diff --git a/browser/src/control/Control.NavigatorPanel.ts b/browser/src/control/Control.NavigatorPanel.ts
+index 11a660d..8b41ac9 100644
+--- a/browser/src/control/Control.NavigatorPanel.ts
++++ b/browser/src/control/Control.NavigatorPanel.ts
+@@ -601,6 +601,7 @@ class NavigatorPanel extends SidebarBase {
+ 	showNavigationPanel(setFocus: boolean) {
+ 		app.layoutingService.appendLayoutingTask(() => {
+ 			this.navigationPanel.classList.add('visible');
++			this.map.uiManager.reportToggleState('togglenavigator', true);
+ 			this.floatingNavIcon.classList.remove('visible');
+ 			// this will update the indentation marks for elements like ruler
+ 			app.map.fire('fixruleroffset');
+@@ -743,6 +744,7 @@ class NavigatorPanel extends SidebarBase {
+ 			this.map.paneExpander.onPanelClosing('navigation-sidebar');
+ 		app.layoutingService.appendLayoutingTask(() => {
+ 			this.navigationPanel.classList.remove('visible');
++			this.map.uiManager.reportToggleState('togglenavigator', false);
+ 			this.floatingNavIcon.classList.add('visible');
+ 			this.updateFloatingButtonVisibility(); // on close panel we should check if we can display nav icon or not based on zoom level
+ 		});
+diff --git a/browser/src/control/Control.NotebookbarBuilder.js b/browser/src/control/Control.NotebookbarBuilder.js
+index 5b80ee5..b88fc9f 100644
+--- a/browser/src/control/Control.NotebookbarBuilder.js
++++ b/browser/src/control/Control.NotebookbarBuilder.js
+@@ -64,6 +64,8 @@ window.L.Control.NotebookbarBuilder = window.L.Control.JSDialogBuilder.extend({
+ 		this._toolitemHandlers['.uno:About'] = this._onlineHelpControl;
+ 		this._toolitemHandlers['.uno:FullScreen'] = this._onlineHelpControl;
+ 
++		this._toolitemHandlers['hanjarispin'] = JSDialog.HanjariSpin;
++
+ 		this._toolitemHandlers['.uno:Zoom'] = function() {};
+ 		this._toolitemHandlers['.uno:InsertObject'] = function() {};
+ 		this._toolitemHandlers['.uno:Gallery'] = function() {};
+@@ -95,7 +97,6 @@ window.L.Control.NotebookbarBuilder = window.L.Control.JSDialogBuilder.extend({
+ 		this._toolitemHandlers['.uno:PresentationLayout'] = function() {};
+ 		this._toolitemHandlers['.uno:CapturePoint'] = function() {};
+ 		this._toolitemHandlers['.uno:Objects3DToolbox'] = function() {};
+-		this._toolitemHandlers['.uno:InsertMath'] = function() {};
+ 		this._toolitemHandlers['.uno:ShowAnnotations'] = function() {};
+ 		this._toolitemHandlers['.uno:DeleteAnnotation'] = function() {};
+ 		this._toolitemHandlers['.uno:NextAnnotation'] = function() {};
+diff --git a/browser/src/control/Control.UIManager.ts b/browser/src/control/Control.UIManager.ts
+index bbf7ef0..32459ac 100644
+--- a/browser/src/control/Control.UIManager.ts
++++ b/browser/src/control/Control.UIManager.ts
+@@ -2534,6 +2534,7 @@ class UIManager extends window.L.Control {
+ 		$('#toolbar-row').css('display', 'none');
+ 
+ 		$('#document-container').addClass('tabs-collapsed');
++		this.reportToggleState('hanjarikeeptoolbar', false);
+ 	}
+ 
+ 	/**
+@@ -2548,6 +2549,7 @@ class UIManager extends window.L.Control {
+ 		$('#toolbar-row').css('display', '');
+ 
+ 		$('#document-container').removeClass('tabs-collapsed');
++		this.reportToggleState('hanjarikeeptoolbar', true);
+ 	}
+ 
+ 	/**
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index e059c49..bcff21b 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -13,10 +13,13 @@
+  *   { big: [단추…] }          큰 아이콘 아래에 이름
+  *   { rows: [[단추…], […]] }  아이콘만 두 줄
+  *   { stack: [단추, 단추] }   아이콘 옆에 이름, 위아래로
++ *   { checks: [단추, 단추] }  체크 칸. 줄을 여럿 두려면 [[…], […]]
++ *   { spins: [[칸, 칸], …] }  이름과 숫자 칸(cm)
++ * name은 창이 좁아 묶음이 접혔을 때의 이름, pc: true는 폰에서 빼는 묶음이다.
+  * 단추는 '엔진 단추의 id' 또는 'id=이름', 새로 만드는 것은 { id, text, command, menu, icon }
+  */
+ 
+-/* global JSDialog */
++/* global app JSDialog */
+ 
+ (function () {
+ 	const item = (id, text, command, icon, menu) => ({
+@@ -26,7 +29,8 @@
+ 		icon: icon,
+ 		menu: menu,
+ 	});
+-	const iconFile = (name) => 'hanjari-' + name + '.svg';
++	const iconFile = (name) =>
++		(name.startsWith('lc_') ? name : 'hanjari-' + name) + '.svg';
+ 	const COPY = item('copy', '복사', '.uno:Copy');
+ 	const PASTE = item('paste', '붙여넣기', '.uno:Paste');
+ 	const BRUSH = item('brush', '서식 복사', '.uno:FormatPaintbrush');
+@@ -36,7 +40,7 @@
+ 			['home-undo', 'home-redo', BRUSH],
+ 		],
+ 	};
+-	// 폰은 실행 취소를 탭마다 맨 앞에, 복사 묶음은 홈 맨 뒤에 둔다
++	// 폰은 탭마다 실행 취소를 맨 앞에, 복사 묶음을 맨 뒤에 둔다
+ 	const UNDO = { rows: [['home-undo'], ['home-redo']] };
+ 	const CLIP = {
+ 		rows: [
+@@ -46,12 +50,58 @@
+ 	};
+ 	const phone = () =>
+ 		document.documentElement.classList.contains('hanjari-phone');
+-	const arrange = (tab, groups) =>
++	const arrange = (groups) =>
+ 		!phone() ?
+ 			[LEFT].concat(groups)
+-		:	[UNDO].concat(groups, tab === 'Home' ? [CLIP] : []);
++		:	[UNDO].concat(
++				groups.filter((g) => !g.pc),
++				[CLIP],
++			);
+ 
+-	// 메뉴: [이름, 명령]. '.uno:'로 시작하지 않는 명령은 화면 쪽 동작이다
++	// SetBorderStyle은 Word 본문에서 듣지 않아 바깥 선만 BorderOuter로 보낸다. 선 0.5pt, 간격 1pt(1/100 mm)
++	const box = (left, right, bottom, top) => {
++		const on = [left, right, bottom, top];
++		const long = (value) => ({ type: 'long', value: value });
++		const short = (value) => ({ type: 'short', value: value });
++		const line = (width) => ({
++			type: 'com.sun.star.table.BorderLine2',
++			value: {
++				Color: { type: 'com.sun.star.util.Color', value: 0 },
++				InnerLineWidth: short(0),
++				OuterLineWidth: short(width),
++				LineDistance: short(0),
++				LineStyle: short(0),
++				LineWidth: { type: 'unsigned long', value: 0 },
++			},
++		});
++		const gap = [0, top, bottom, left, right].map((x) => long(x * 35));
++		return (
++			'.uno:BorderOuter ' +
++			JSON.stringify({
++				BorderOuter: {
++					type: '[]any',
++					value: on.map((x) => line(x * 18)).concat(gap),
++				},
++			})
++		);
++	};
++	const COLORS = [
++		['검정', 0x000000],
++		['빨강', 0xd43230],
++		['주황', 0xf28c28],
++		['노랑', 0xfffc54],
++		['초록', 0x3d8a44],
++		['파랑', 0x2f6fd6],
++		['보라', 0x7b4fb5],
++	];
++	const penColors = (tool) =>
++		COLORS.map(([text, color]) => [
++			text,
++			'hanjaridrawcolor',
++			{ tool: tool, color: color },
++		]);
++
++	// 메뉴: [이름, 명령, 동작에 넘길 값]. '.uno:'로 시작하지 않는 명령은 화면 쪽 동작이다
+ 	const MENUS = {
+ 		HanjariBreak: [
+ 			['페이지 나누기', '.uno:InsertPagebreak'],
+@@ -64,38 +114,41 @@
+ 			['모든 페이지 나누기 재설정', '.uno:DeleteAllBreaks'],
+ 		],
+ 		HanjariWrap: [
+-			['없음', '.uno:WrapOff'],
+-			['평행', '.uno:WrapOn'],
+-			['최적', '.uno:WrapIdeal'],
+-			['앞', '.uno:WrapLeft'],
+-			['뒤', '.uno:WrapRight'],
+-			['관통', '.uno:WrapThrough'],
++			['정사각형', '.uno:WrapOn'],
++			['빽빽하게', '.uno:WrapContour'],
++			['텍스트 앞에', '.uno:WrapThrough'],
++			['상단 및 하단', '.uno:WrapOff'],
++			['텍스트 뒤', '.uno:WrapThroughTransparencyToggle'],
++			['왼쪽에만', '.uno:WrapLeft'],
++			['오른쪽에만', '.uno:WrapRight'],
+ 			['텍스트 배치...', '.uno:TextWrap'],
+ 			['윤곽 편집...', '.uno:ContourDialog'],
+ 		],
+ 		HanjariForward: [
+-			['앞으로', '.uno:ObjectForwardOne'],
++			['앞으로 보내기', '.uno:ObjectForwardOne'],
+ 			['맨 앞으로 보내기', '.uno:BringToFront'],
+ 		],
+ 		HanjariBackward: [
+-			['뒤로', '.uno:ObjectBackOne'],
++			['뒤로 보내기', '.uno:ObjectBackOne'],
+ 			['맨 뒤로 보내기', '.uno:SendToBack'],
+ 		],
+ 		HanjariArrange: [
+ 			['맨 앞으로 보내기', '.uno:BringToFront'],
+ 			['맨 뒤로 보내기', '.uno:SendToBack'],
+-			['앞으로', '.uno:ObjectForwardOne'],
+-			['뒤로', '.uno:ObjectBackOne'],
++			['앞으로 보내기', '.uno:ObjectForwardOne'],
++			['뒤로 보내기', '.uno:ObjectBackOne'],
+ 			['그룹', '.uno:FormatGroup'],
+ 			['그룹 해제', '.uno:FormatUngroup'],
+ 		],
+ 		HanjariAlign: [
+-			['왼쪽', '.uno:ObjectAlignLeft'],
+-			['가운데', '.uno:AlignCenter'],
+-			['오른쪽', '.uno:ObjectAlignRight'],
+-			['위', '.uno:AlignUp'],
+-			['중간', '.uno:AlignMiddle'],
+-			['아래', '.uno:AlignDown'],
++			['왼쪽 정렬', '.uno:ObjectAlignLeft'],
++			['가운데 정렬', '.uno:AlignCenter'],
++			['오른쪽 정렬', '.uno:ObjectAlignRight'],
++			['위쪽 정렬', '.uno:AlignUp'],
++			['중간 정렬', '.uno:AlignMiddle'],
++			['아래쪽 정렬', '.uno:AlignDown'],
++			['수평 분포', '.uno:DistributeHorzDistance'],
++			['수직 분포', '.uno:DistributeVertDistance'],
+ 		],
+ 		HanjariGroup: [
+ 			['그룹', '.uno:FormatGroup'],
+@@ -104,7 +157,8 @@
+ 			['그룹 종료', '.uno:LeaveGroup'],
+ 		],
+ 		HanjariMerge: [
+-			['합치기', '.uno:Merge'],
++			['병합', '.uno:Merge'],
++			['결합', '.uno:Combine'],
+ 			['빼기', '.uno:Substract'],
+ 			['교차', '.uno:Intersect'],
+ 		],
+@@ -120,7 +174,7 @@
+ 			['오른쪽에서 왼쪽으로', '.uno:ParaRightToLeft'],
+ 		],
+ 		HanjariHeaderFooter: [
+-			['머리글', '.uno:InsertPageHeader'],
++			['머리말', '.uno:InsertPageHeader'],
+ 			['꼬리말', '.uno:InsertPageFooter'],
+ 		],
+ 		HanjariNotes: [
+@@ -139,10 +193,10 @@
+ 		HanjariControls: [
+ 			['리치 텍스트', '.uno:InsertContentControl'],
+ 			['체크박스', '.uno:InsertCheckboxContentControl'],
+-			['드롭다운', '.uno:InsertDropdownContentControl'],
+-			['이미지', '.uno:InsertPictureContentControl'],
++			['드롭 다운 메뉴', '.uno:InsertDropdownContentControl'],
++			['그림', '.uno:InsertPictureContentControl'],
+ 			['날짜', '.uno:InsertDateContentControl'],
+-			['속성', '.uno:ContentControlProperties'],
++			['제어 설정', '.uno:ContentControlProperties'],
+ 		],
+ 		HanjariDeleteNote: [
+ 			['현재 코멘트 삭제', 'hanjaricommentdelete'],
+@@ -161,7 +215,7 @@
+ 		],
+ 		HanjariNames: [
+ 			['이름 정의...', '.uno:AddName'],
+-			['관리...', '.uno:DefineName'],
++			['이름 관리자', '.uno:DefineName'],
+ 		],
+ 		HanjariClear: [
+ 			['모두', '.uno:Delete?Flags:string=SVDFNTO'],
+@@ -182,9 +236,9 @@
+ 		],
+ 		HanjariFormatCells: [
+ 			['행 높이...', '.uno:RowHeight'],
+-			['행 자동 맞춤', '.uno:SetOptimalRowHeight'],
++			['행 자동 맞춤', '.uno:SetOptimalRowHeight?aExtraHeight:short=0'],
+ 			['열 너비...', '.uno:ColumnWidth'],
+-			['열 자동 맞춤', '.uno:SetOptimalColumnWidth'],
++			['열 자동 맞춤', '.uno:SetOptimalColumnWidth?aExtraWidth:short=200'],
+ 			['셀 서식 지정...', '.uno:FormatCellDialog'],
+ 		],
+ 		HanjariMergeCells: [
+@@ -210,8 +264,8 @@
+ 		],
+ 		HanjariFreeze: [
+ 			['창 고정', '.uno:FreezePanes'],
+-			['첫 열 고정', '.uno:FreezePanesColumn'],
+-			['첫 행 고정', '.uno:FreezePanesRow'],
++			['첫 번째 열 고정', '.uno:FreezePanesColumn'],
++			['첫 번째 행 고정', '.uno:FreezePanesRow'],
+ 		],
+ 		HanjariSlideDate: [
+ 			['날짜(고정)', '.uno:InsertDateFieldFix'],
+@@ -219,6 +273,47 @@
+ 			['시간(고정)', '.uno:InsertTimeFieldFix'],
+ 			['시간(변동)', '.uno:InsertTimeFieldVar'],
+ 		],
++		HanjariBorders: [
++			['테두리 없음', box(0, 0, 0, 0)],
++			['바깥쪽 테두리', box(1, 1, 1, 1)],
++			['위쪽 테두리', box(0, 0, 0, 1)],
++			['아래쪽 테두리', box(0, 0, 1, 0)],
++			['왼쪽 테두리', box(1, 0, 0, 0)],
++			['오른쪽 테두리', box(0, 1, 0, 0)],
++			['테두리 설정...', '.uno:BorderDialog'],
++		],
++		HanjariColumns: [
++			['하나', '.uno:PageColumnType?PageColumnType:short=1'],
++			['둘', '.uno:PageColumnType?PageColumnType:short=2'],
++			['셋', '.uno:PageColumnType?PageColumnType:short=3'],
++			['왼쪽', '.uno:PageColumnType?PageColumnType:short=5'],
++			['오른쪽', '.uno:PageColumnType?PageColumnType:short=4'],
++			['사용자 정의 열...', '.uno:FormatColumns'],
++		],
++		HanjariContents: [
++			['목차 삽입...', '.uno:InsertMultiIndex'],
++			['목차 삭제', '.uno:RemoveTableOf'],
++		],
++		HanjariUpdate: [
++			['이 표 업데이트', '.uno:UpdateCurIndex'],
++			['모든 표 업데이트', '.uno:UpdateAllIndexes'],
++		],
++		HanjariGuides: [
++			['가이드 표시', '.uno:HelplinesVisible'],
++			['가이드에 맞추기', '.uno:HelplinesUse'],
++		],
++		HanjariGrid: [
++			['눈금선 표시', '.uno:GridVisible'],
++			['눈금선에 맞추기', '.uno:GridUse'],
++		],
++		HanjariZoom: [50, 70, 85, 100, 120, 150, 170, 200, 280].map((percent) => [
++			percent + '%',
++			'hanjarizoom',
++			{ percent: percent },
++		]),
++		HanjariPen1: penColors('pen'),
++		HanjariPen2: penColors('pen2'),
++		HanjariHighlighter: penColors('highlighter'),
+ 	};
+ 	const ARRANGE = [
+ 		item(
+@@ -279,22 +374,50 @@
+ 		'preview',
+ 		'HanjariShow',
+ 	);
++	// 누르면 바로 그리고, 화살표는 색을 고른다
++	const pen = (id, text, command, icon, menu) =>
++		Object.assign(item(id, text, command, icon, menu), { apply: command });
+ 	const DRAW = [
+ 		{
+ 			big: [
+-				item('select', '선택', '.uno:SelectObject', 'select-tool'),
+-				'hanjari-draw-pen=펜@pen-tool',
+-				'hanjari-draw-highlighter=하이라이터@highlighter-tool',
+-				'hanjari-draw-eraser=지우개@eraser',
++				item('select', '선택', 'hanjaridrawselect', 'select-tool'),
++				pen('pen1', '펜', 'hanjaridrawpen', 'pen-tool', 'HanjariPen1'),
++				pen('pen2', '펜', 'hanjaridrawpen2', 'pen-tool', 'HanjariPen2'),
++				pen(
++					'highlighter',
++					'하이라이터',
++					'hanjaridrawhighlighter',
++					'highlighter-tool',
++					'HanjariHighlighter',
++				),
++				item('eraser', '지우개', 'hanjaridraweraser', 'eraser'),
+ 			],
+ 		},
+ 	];
+ 	const theme = {
+ 		big: [
+-			'toggledarktheme=인터페이스 테마@day',
++			// 안드로이드 앱에는 엔진의 이 단추가 없어 새로 만든다
++			item('theme', '인터페이스 테마', 'toggledarktheme', 'day'),
+ 			'invertbackground=어두운 문서@dark-mode',
+ 		],
+ 	};
++	const zoom = {
++		stack: [
++			item('zoom', '100%', 'hanjarizoom', '', 'HanjariZoom'),
++			{ id: 'zoomname', text: '확대/축소', type: 'fixedtext' },
++		],
++	};
++	const panels = [
++		[
++			item('keeptoolbar', '항상 도구 모음 표시', 'hanjarikeeptoolbar'),
++			'showstatusbar=상태 바',
++		],
++		[
++			item('leftpanel', '왼쪽 패널', 'togglenavigator'),
++			item('rightpanel', '오른쪽 패널', '.uno:SidebarDeck.PropertyDeck'),
++		],
++	];
++	const spin = (id, text) => ({ id: id, text: text, type: 'spin' });
+ 
+ 	const TABS = {
+ 		text: {
+@@ -326,11 +449,14 @@
+ 						[
+ 							'home-default-bullet',
+ 							'home-default-numbering',
+-							item(
+-								'multilevel',
+-								'다단계 목록',
+-								'.uno:OutlineBullet',
+-								'multilevels',
++							Object.assign(
++								item(
++									'multilevel',
++									'다단계 목록',
++									'.uno:SetOutline',
++									'multilevels',
++								),
++								{ dropdown: true },
+ 							),
+ 							'home-decrement-indent',
+ 							'home-increment-indent',
+@@ -344,7 +470,13 @@
+ 							'home-justify-para',
+ 							'home-control-codes',
+ 							'home-background-color:ColorPickerMenu',
+-							item('borders', '테두리', '.uno:BorderDialog', 'border-out'),
++							item(
++								'borders',
++								'테두리',
++								'.uno:BorderOuter',
++								'border-out',
++								'HanjariBorders',
++							),
+ 						],
+ 					],
+ 				},
+@@ -354,7 +486,7 @@
+ 			Insert: [
+ 				{
+ 					big: [
+-						item('blankpage', '빈 페이지', '.uno:InsertPagebreak', 'blankpage'),
++						item('blankpage', '빈 페이지', 'hanjariblankpage', 'blankpage'),
+ 						breaks,
+ 					],
+ 				},
+@@ -430,12 +562,31 @@
+ 						'Layout-MarginMenu:MenuMargins=여백@pagemargins',
+ 						'Layout-OrientationMenu:MenuOrientation=방향@pageorient',
+ 						'Layout-SizeMenu:MenuPageSizesWriter=크기@pagesize',
+-						'layout-format-columns=열@columns',
++						item(
++							'pagecolumns',
++							'열',
++							'.uno:FormatColumns',
++							'columns',
++							'HanjariColumns',
++						),
+ 						breaks,
+ 						'layout-line-numbering-dialog=행번호@line-numbering',
+ 						'layout-hyphenate=하이픈@hyphenation',
+ 					],
+ 				},
++				{
++					name: '들여쓰기 및 간격',
++					spins: [
++						[
++							spin('indentleft', '왼쪽 들여쓰기'),
++							spin('indentright', '오른쪽 들여쓰기'),
++						],
++						[
++							spin('spaceupper', '단락 앞 간격'),
++							spin('spacelower', '단락 뒤 간격'),
++						],
++					],
++				},
+ 				{
+ 					big: [
+ 						item('wrap', '포장', '.uno:TextWrap', 'img-wrap', 'HanjariWrap'),
+@@ -451,10 +602,24 @@
+ 			],
+ 			References: [
+ 				{
+-					big: ['references-insert-multi-index=목차@big-contents'],
++					big: [
++						item(
++							'contents',
++							'목차',
++							'.uno:InsertMultiIndex',
++							'big-contents',
++							'HanjariContents',
++						),
++					],
+ 					stack: [
+ 						'references-insert-indexes-entry=텍스트 추가@add-text',
+-						'references-update-current-index=표 업데이트@update',
++						item(
++							'updateindex',
++							'표 업데이트',
++							'.uno:UpdateCurIndex',
++							'update',
++							'HanjariUpdate',
++						),
+ 					],
+ 				},
+ 				{
+@@ -509,21 +674,33 @@
+ 			],
+ 			View: [
+ 				{ big: ['view-navigator=제목@big-menu-navigation'] },
++				zoom,
+ 				{
+ 					stack: [
++						item(
++							'fitpage',
++							'페이지에 맞춤',
++							'hanjarifitpage',
++							'ic-zoomtoslide',
++						),
+ 						'fitwidthzoom=너비에 맞춤@ic-zoomtowidth',
++					],
++				},
++				{
++					stack: [
++						'zoomreset=원래 크기로@zoom-100',
+ 						'multipageview=여러 페이지@multiple-pages',
+ 					],
+ 				},
+-				{ stack: ['zoomreset=원래 크기로@zoom-100', 'zoomin=확대@zoomup'] },
+ 				theme,
+-				{ checks: ['showstatusbar=상태 바', 'showruler=자'] },
+-				{ big: ['view-sidebar-property-deck=오른쪽 패널'] },
++				{ name: '표시', checks: panels },
++				{ checks: ['showruler=자'] },
+ 			],
+ 		},
+ 		spreadsheet: {
+ 			Home: [
+ 				{
++					name: '글꼴',
+ 					rows: [
+ 						[
+ 							'fontnamecombobox',
+@@ -546,6 +723,7 @@
+ 					],
+ 				},
+ 				{
++					name: '맞춤',
+ 					rows: [
+ 						[
+ 							'home-align-top',
+@@ -572,6 +750,7 @@
+ 					],
+ 				},
+ 				{
++					name: '편집',
+ 					rows: [
+ 						[
+ 							'Formula-AutoSumMenu:AutoSumMenu=합계@autosum',
+@@ -596,6 +775,7 @@
+ 					],
+ 				},
+ 				{
++					name: '정렬 및 필터',
+ 					rows: [
+ 						['data-sort-ascending@sort-down', 'data-sort-descending@sort-up'],
+ 						[
+@@ -605,6 +785,7 @@
+ 					],
+ 				},
+ 				{
++					name: '숫자 형식',
+ 					rows: [
+ 						['numbertype'],
+ 						[
+@@ -617,6 +798,7 @@
+ 					],
+ 				},
+ 				{
++					name: '셀',
+ 					rows: [
+ 						[
+ 							item(
+@@ -639,6 +821,7 @@
+ 					],
+ 				},
+ 				{
++					name: '서식',
+ 					rows: [
+ 						[
+ 							item(
+@@ -651,16 +834,23 @@
+ 						],
+ 						[
+ 							'home-conditional-format-menu:ConditionalFormatMenu=조건부 서식@cond-format',
++							item(
++								'tableformat',
++								'표 서식',
++								'.uno:InsertCalcTable',
++								'inserttable',
++							),
+ 						],
+ 					],
+ 				},
+ 				{
++					name: '스타일',
+ 					rows: [
+ 						['StyleApplyDefault', 'StyleApplyHeading1', 'StyleApplyHeading2'],
+ 						['StyleApplyGood', 'StyleApplyNeutral', 'StyleApplyBad'],
+ 					],
+ 				},
+-				{ rows: [['home-search-dialog'], [selectAll]] },
++				{ name: '찾기', rows: [['home-search-dialog'], [selectAll]] },
+ 			],
+ 			Insert: [
+ 				{
+@@ -746,13 +936,22 @@
+ 					checks: ['view-toggleprintgrid=눈금 선 인쇄'],
+ 				},
+ 				{ big: ARRANGE },
+-				{ keep: 'iconview_theme_colors-iconview-list' },
++				{
++					big: [item('colors', '색상', '.uno:ThemeDialog', 'big-colorschemas')],
++				},
+ 			],
+ 			Formula: [
+ 				{ big: ['Formula-InsertFunction=함수@function'] },
+ 				{
+ 					big: [
+ 						'Formula-AutoSumMenu:AutoSumMenu=자동 합계@autosum',
++						item(
++							'recent',
++							'최근_사용한 함수',
++							'hanjarifunction',
++							'function',
++							'HanjariRecent',
++						),
+ 						'Formula-FinancialFunctions:FinancialFunctionsMenu=재무@finance',
+ 						'Formula-LogicalFunctions:LogicalFunctionsMenu=논리적@logic',
+ 						'Formula-TextFunctions:TextFunctionsMenu=텍스트_및 데이터@func-text',
+@@ -848,12 +1047,16 @@
+ 					big: [
+ 						item(
+ 							'protectbook',
+-							'통합 문서 보호',
++							'통합_문서 보호',
+ 							'.uno:ToolProtectionDocument',
+ 							'protect-workbook',
+ 						),
+ 						'review-protect-sheet=시트 보호@protect-sheet',
+ 					],
++					checks: [
++						item('lockcell', '셀 잠금', '.uno:CellProtection'),
++						item('hideformula', '수식 숨기기', 'hanjarihideformula'),
++					],
+ 				},
+ 			],
+ 			View: [
+@@ -870,7 +1073,7 @@
+ 						'view-pagebreak=페이지_나누기 미리보기@page-break-preview',
+ 					],
+ 				},
+-				{ stack: ['zoomreset=원래 크기로@zoom-100', 'zoomin=확대@zoomup'] },
++				zoom,
+ 				theme,
+ 				{
+ 					big: [
+@@ -884,13 +1087,15 @@
+ 					],
+ 				},
+ 				{
++					name: '표시',
+ 					checks: [
+-						'view-togglegrid=눈금선',
+-						item('headers', '제목', '.uno:ViewRowColumnHeaders'),
+-					],
++						[
++							item('formulabar', '수식 입력줄', 'hanjariformulabar'),
++							item('headers', '제목', 'hanjariheaders'),
++						],
++						['view-togglegrid=눈금선'],
++					].concat(panels),
+ 				},
+-				{ checks: ['showstatusbar=상태 바'] },
+-				{ big: ['view-sidebardeck=오른쪽 패널'] },
+ 			],
+ 		},
+ 		presentation: {
+@@ -963,6 +1168,49 @@
+ 						'home-basic-shapes:InsertShapesMenu=도형@insertshape',
+ 					],
+ 				},
++				{
++					pc: true,
++					name: '도형 견본',
++					rows: [
++						[
++							item('line', '선', '.uno:Line', 'lc_line_diagonal'),
++							item('rect', '직사각형', '.uno:Rect', 'lc_basicshapes.rectangle'),
++							item(
++								'roundrect',
++								'모서리가 둥근 직사각형',
++								'.uno:BasicShapes.round-rectangle',
++								'lc_basicshapes.round-rectangle',
++							),
++							item(
++								'rightarrow',
++								'오른쪽 화살표',
++								'.uno:ArrowShapes.right-arrow',
++								'lc_arrowshapes.right-arrow',
++							),
++						],
++						[
++							item('ellipse', '타원', '.uno:Ellipse', 'lc_basicshapes.ellipse'),
++							item(
++								'triangle',
++								'이등변 삼각형',
++								'.uno:BasicShapes.isosceles-triangle',
++								'lc_basicshapes.isosceles-triangle',
++							),
++							item(
++								'diamond',
++								'다이아몬드',
++								'.uno:BasicShapes.diamond',
++								'lc_basicshapes.diamond',
++							),
++							item(
++								'leftarrow',
++								'왼쪽 화살표',
++								'.uno:ArrowShapes.left-arrow',
++								'lc_arrowshapes.left-arrow',
++							),
++						],
++					],
++				},
+ 				{
+ 					rows: [
+ 						[
+@@ -1035,16 +1283,16 @@
+ 				},
+ 				{
+ 					big: [
+-						item(
+-							'equation',
+-							'수식',
+-							'.uno:InsertObjectStarMath',
+-							'insertequation',
+-						),
++						item('equation', '수식', '.uno:InsertMath', 'insertequation'),
+ 						'CharmapControl=기호@symbol',
+ 					],
+ 				},
+-				{ big: ['insert-insert-multimedia:InsertMultimediaMenu=영상@video'] },
++				{
++					big: [
++						// 안드로이드 앱에는 엔진의 이 단추가 없어 새로 만든다
++						item('video', '영상', 'insertmultimedia', 'video'),
++					],
++				},
+ 			],
+ 			HanjariDraw: DRAW,
+ 			Design: [
+@@ -1053,7 +1301,9 @@
+ 					rows: [['home-change-layout:ChangeSlideLayoutMenu'], [show]],
+ 				},
+ 				{ keep: 'masterpagenb' },
+-				{ keep: 'iconview_theme_colors-iconview-list' },
++				{
++					big: [item('colors', '색상', '.uno:ThemeDialog', 'big-colorschemas')],
++				},
+ 				{ big: ['design-slide-size:SlideSizeMenu=슬라이드 크기@slidesize'] },
+ 			],
+ 			Transition: [{ all: true }],
+@@ -1080,23 +1330,44 @@
+ 						'view-master-view=슬라이드 마스터@slide-master',
+ 					],
+ 				},
++				zoom,
+ 				{
+ 					stack: [
+-						'zoomreset=슬라이드에 맞추기@ic-zoomtoslide',
+-						'zoomin=확대@zoomup',
++						item(
++							'fitslide',
++							'슬라이드에 맞추기',
++							'fitwidthzoom',
++							'ic-zoomtoslide',
++						),
++						item(
++							'fitslidewidth',
++							'너비에 맞춤',
++							'hanjarifitwidth',
++							'ic-zoomtowidth',
++						),
+ 					],
+ 				},
+ 				theme,
+ 				{
+-					checks: ['showruler=자'],
++					checks: [item('notespanel', '메모', 'notespanel'), 'showruler=자'],
+ 					big: [
+-						'view-notes-menu=메모@notes',
+-						'home-grid-visible=눈금선@gridlines',
++						item(
++							'guides',
++							'가이드',
++							'.uno:HelplinesVisible',
++							'lc_griduse',
++							'HanjariGuides',
++						),
++						item(
++							'gridlines',
++							'눈금선',
++							'.uno:GridVisible',
++							'gridlines',
++							'HanjariGrid',
++						),
+ 					],
+ 				},
+-				{ checks: ['showstatusbar=상태 바'] },
+-				{ big: ['view-side-bar=오른쪽 패널'] },
+-				{ keep: 'slide-presenting-options' },
++				{ name: '표시', checks: panels },
+ 			],
+ 		},
+ 	};
+@@ -1118,13 +1389,181 @@
+ 	for (const name in MENUS)
+ 		JSDialog.MenuDefinitions.set(
+ 			name,
+-			MENUS[name].map(([text, uno], i) =>
+-				uno.startsWith('.uno:') ?
+-					{ id: name + i, text: text, uno: uno }
+-				:	{ id: name + i, text: text, action: uno },
++			MENUS[name].map(([text, uno, more], i) =>
++				Object.assign(
++					{ id: name + i, text: text },
++					uno.startsWith('.uno:') ? { uno: uno } : { action: uno },
++					more,
++				),
+ 			),
+ 		);
+ 
++	// 최근 사용한 함수. 함수 메뉴에서 고른 것을 적어 두고 앞에서부터 보여 준다
++	const RECENT = 'hanjariRecentFunctions';
++	const functionEntry = (text, insert) => ({
++		text: text,
++		action: 'hanjarifunction',
++		insert: insert,
++	});
++	const known = {};
++	for (const name of [
++		'Financial',
++		'Logical',
++		'Text',
++		'DateAndTime',
++		'LookupAndRef',
++		'MathAndTrig',
++		'More',
++	]) {
++		const menu = JSDialog.MenuDefinitions.get(name + 'FunctionsMenu');
++		if (!menu) continue;
++		const entries = menu.map((e) => (e.uno ? functionEntry(e.text, e.uno) : e));
++		for (const e of entries) if (!known[e.text]) known[e.text] = e;
++		JSDialog.MenuDefinitions.set(name + 'FunctionsMenu', entries);
++	}
++	const recentNames = () => {
++		const saved = (window.prefs.get(RECENT, '') || '').split(',');
++		return saved
++			.concat(['SUM', 'AVERAGE', 'IF', 'COUNT', 'MAX'])
++			.filter((name, i, all) => known[name] && all.indexOf(name) === i)
++			.slice(0, 10);
++	};
++	const showRecent = () =>
++		JSDialog.MenuDefinitions.set(
++			'HanjariRecent',
++			recentNames().map((name) => Object.assign({}, known[name])),
++		);
++
++	/** 단락의 들여쓰기와 간격. 두 명령 모두 짝이 되는 값을 함께 보내지 않으면 0으로 바뀐다. */
++	const SPINS = {
++		'hj-indentleft': { command: '.uno:LeftRightParaMargin', part: 'left' },
++		'hj-indentright': { command: '.uno:LeftRightParaMargin', part: 'right' },
++		'hj-spaceupper': { command: '.uno:ULSpacing', part: 'upper' },
++		'hj-spacelower': { command: '.uno:ULSpacing', part: 'lower' },
++	};
++	/** 엔진이 알린 값을 1/100 mm로. 모르거나, 고른 단락마다 값이 다르면 null */
++	const spacing = (map, command) => {
++		const state = map.stateChangeHandler.getItemValue(command);
++		if (!state || typeof state !== 'object') return null;
++		const value = {};
++		for (const part of ['left', 'right', 'firstline', 'upper', 'lower'])
++			if (state[part + 'Twip'] !== undefined)
++				value[part] = (parseFloat(state[part + 'Twip']) * 2540) / 1440;
++		value.context = String(state.context) === 'true';
++		// 엔진의 left에는 내어쓰기가 들어 있다
++		if (value.firstline < 0) value.left -= value.firstline;
++		return value;
++	};
++	const spacingArgs = (command, value) => {
++		const args =
++			command === '.uno:ULSpacing' ?
++				{
++					'ULSpacing.TopMargin': value.upper,
++					'ULSpacing.BottomMargin': value.lower,
++				}
++			:	{
++					'LRSpace.FirstLineIndent': value.firstline,
++					'LRSpace.TextLeftMargin': value.left,
++					'LRSpace.RightMargin': value.right,
++				};
++		for (const name in args)
++			args[name] = { type: 'long', value: Math.round(args[name]) };
++		// 빼고 보내면 "같은 스타일 단락 사이 간격 없음"이 꺼진다
++		if (command === '.uno:ULSpacing')
++			args['ULSpacing.ContextMargin'] = {
++				type: 'boolean',
++				value: value.context,
++			};
++		return args;
++	};
++	JSDialog.HanjariSpin = function (parentContainer, data, builder) {
++		const { command, part } = SPINS[data.id];
++		const map = builder.map;
++		const row = document.createElement('div');
++		row.className = 'hanjari-spin';
++		const label = document.createElement('label');
++		label.textContent = data.text;
++		label.htmlFor = data.id + '-input';
++		row.appendChild(label);
++		parentContainer.appendChild(row);
++
++		let shown = null;
++		JSDialog.spinfieldControl(
++			row,
++			{
++				id: data.id,
++				type: 'spinfield',
++				unit: 'cm',
++				step: 0.1,
++				min: part === 'left' || part === 'right' ? -10 : 0,
++				max: 40,
++				text: '0',
++			},
++			builder,
++			(objectType, eventType, object, text) => {
++				const wanted = parseFloat(text);
++				const value = spacing(map, command);
++				// 칸 하나를 고치면 change가 두 번 온다
++				if (isNaN(wanted) || wanted === shown || !value) return;
++				shown = wanted;
++				value[part] = wanted * 1000;
++				map.sendUnoCommand(command, spacingArgs(command, value));
++			},
++		);
++		const input = row.querySelector('input');
++		const box = row.querySelector('.spinfieldcontainer');
++		const follow = () => {
++			const value = spacing(map, command);
++			const known = !!value && !isNaN(value[part]);
++			// 모르는 값을 되돌려 보내지 않게, 값을 알 때만 고칠 수 있다
++			if (known) box.removeAttribute('disabled');
++			else {
++				box.setAttribute('disabled', 'true');
++				shown = null;
++				input.value = '';
++				return;
++			}
++			shown = parseFloat((value[part] / 1000).toFixed(2));
++			JSDialog._setSpinFieldValue(
++				input,
++				JSDialog._formatSpinFieldValue(shown, 'cm'),
++				shown,
++			);
++		};
++		map.on('commandstatechanged', (e) => {
++			if (e.commandName === command && row.isConnected) follow();
++		});
++		follow();
++		return false;
++	};
++
++	/** 배율 단추의 글자와 켜고 끄는 칸의 처음 값 */
++	let listening = false;
++	const listen = (map) => {
++		if (listening || !map) return;
++		listening = true;
++		map.on('zoomend', () => {
++			for (const label of document.querySelectorAll('.hanjari-zoom .unolabel'))
++				label.textContent = app.activeDocument.getZoomPercent() + '%';
++		});
++		map.on('commandstatechanged', (e) => {
++			if (e.commandName === '.uno:Protection')
++				map.uiManager.reportToggleState(
++					'hanjarihideformula',
++					String(e.state)[1] === '1',
++				);
++		});
++		const now = {
++			hanjarikeeptoolbar: !map.uiManager.isNotebookbarCollapsed(),
++			hanjariformulabar: true,
++			hanjariheaders: true,
++			togglenavigator: !!(
++				map.navigator && map.navigator.isNavigationPanelVisible()
++			),
++		};
++		for (const name in now) map.uiManager.reportToggleState(name, now[name]);
++	};
++
+ 	const leaf = (n) =>
+ 		!(n.children && n.children.length) ||
+ 		![
+@@ -1164,6 +1603,13 @@
+ 				used.add(base.command);
+ 				base = Object.assign({}, base);
+ 			} else {
++				if (entry.type)
++					return {
++						id: 'hj-' + entry.id,
++						type: entry.type === 'spin' ? 'toolitem' : entry.type,
++						text: entry.text,
++						command: entry.type === 'spin' ? 'hanjarispin' : undefined,
++					};
+ 				base = {
+ 					id: 'hj-' + entry.id + (entry.menu ? ':' + entry.menu : ''),
+ 					type: entry.menu ? 'menubutton' : 'toolitem',
+@@ -1179,14 +1625,25 @@
+ 				if (how === 'check') base.type = 'checkbox';
+ 				else if (!entry.menu && !entry.command.startsWith('.uno:'))
+ 					base.type = 'customtoolitem';
+-				if (entry.menu) for (const [, uno] of MENUS[entry.menu]) used.add(uno);
++				if (entry.dropdown) base.dropdown = true;
++				if (entry.apply) base.applyCallback = entry.apply;
++				if (entry.command === 'hanjarizoom') {
++					base.class = 'hanjari-zoom';
++					base.image = false;
++					text =
++						(app.activeDocument ? app.activeDocument.getZoomPercent() : 100) +
++						'%';
++				}
++				if (entry.menu)
++					for (const [, uno] of MENUS[entry.menu] || []) used.add(uno);
+ 			}
+ 			// '_'는 줄을 바꾸지 않는 빈칸, '|'는 줄을 바꿔도 되는 자리
+ 			if (text)
+ 				base.text = text.replace(/_/g, '\u00a0').replace(/\|/g, '\u200b');
+-			if (/fontwork?-?(gallery|work-gallery)|font-gallery/.test(base.id))
+-				delete base.visible;
++			if (/font-?(work-)?gallery-floater$/.test(base.id)) delete base.visible;
+ 			if (icon) base.icon = iconFile(icon);
++			// Word의 엔진 단추에는 모양을 고르는 화살표가 없다
++			if (/^home-default-(bullet|numbering)$/.test(entry)) base.dropdown = true;
+ 			// 같은 단추가 여러 탭에 있으면 id가 겹치지 않게 한다. 엔진이 값을 채우는 것은 한 곳에만 둔다.
+ 			if (
+ 				tab !== 'Home' &&
+@@ -1247,22 +1704,25 @@
+ 				out.push(...kept, line);
+ 				return;
+ 			}
+-			if (g.big) children = g.big.map((x) => make(x, 'big')).filter(Boolean);
+-			if (g.rows) children.push(column(g.rows, 'icon'));
+-			if (g.stack)
+-				children.push(
+-					column(
+-						g.stack.map((x) => [x]),
+-						'side',
+-					),
+-				);
+-			if (g.checks)
+-				children.push(
+-					column(
+-						g.checks.map((x) => [x]),
+-						'check',
+-					),
+-				);
++			const stacks = (list, how) => {
++				for (const one of Array.isArray(list[0]) ? list : [list])
++					children.push(
++						column(
++							one.map((x) => [x]),
++							how,
++						),
++					);
++			};
++			const add = {
++				big: (list) =>
++					children.push(...list.map((x) => make(x, 'big')).filter(Boolean)),
++				rows: (list) => children.push(column(list, 'icon')),
++				stack: (list) => stacks(list, 'side'),
++				spins: (list) => stacks(list, 'side'),
++				checks: (list) => stacks(list, 'check'),
++			};
++			// 순서표에 적은 차례대로 놓는다
++			for (const kind in g) if (add[kind]) add[kind](g[kind]);
+ 			children = children.filter(
+ 				(c) => c.type !== 'container' || c.children.length,
+ 			);
+@@ -1270,7 +1730,7 @@
+ 			out.push({
+ 				type: 'overflowgroup',
+ 				id: 'hj-' + tab + '-group' + i,
+-				name: (walk(children, empty()).first || {}).text || '더 보기',
++				name: g.name || (walk(children, empty()).first || {}).text || '더 보기',
+ 				children: children,
+ 			});
+ 			out.push(line);
+@@ -1310,6 +1770,16 @@
+ 
+ 	/** 탭 이름과 탭 쪽. 두 목록은 엔진이 같은 순서로 짝지으므로 함께 거르고 함께 더한다. */
+ 	JSDialog.HanjariRibbon = {
++		functionUsed: function (entry) {
++			window.prefs.set(
++				RECENT,
++				[entry.text]
++					.concat(recentNames().filter((name) => name !== entry.text))
++					.slice(0, 10)
++					.join(','),
++			);
++			showRecent();
++		},
+ 		attach: function (notebookbar) {
+ 			const { getTabs, getTabsJSON } = notebookbar;
+ 			if (!getTabs || !getTabsJSON) return;
+@@ -1352,6 +1822,8 @@
+ 		},
+ 		pages: function (type, pages, wrapPage) {
+ 			if (!TABS[type]) return pages;
++			listen(app.map);
++			if (type === 'spreadsheet') showRecent();
+ 			const found = walk(pages, empty());
+ 			for (const page of pages)
+ 				if (page) found.pages[page.name] = page.children[0].children;
+@@ -1360,13 +1832,7 @@
+ 			const lost = [];
+ 			const made = {};
+ 			for (const tab in TABS[type])
+-				made[tab] = build(
+-					tab,
+-					arrange(tab, TABS[type][tab]),
+-					found,
+-					used,
+-					missing,
+-				);
++				made[tab] = build(tab, arrange(TABS[type][tab]), found, used, missing);
+ 			const more = {};
+ 			for (const page of pages) {
+ 				if (!page || !(TABS[type][page.name] || REST[type][page.name]))
+diff --git a/browser/src/control/Permission.js b/browser/src/control/Permission.js
+index 8b453a8..faa455b 100644
+--- a/browser/src/control/Permission.js
++++ b/browser/src/control/Permission.js
+@@ -414,7 +414,7 @@ window.L.Map.include({
+ 
+ 		this.uiManager.showInputModal(
+ 			'modify-password-popup',
+-			'',
++			_('Protected File'),
+ 			msg,
+ 			'',
+ 			_('OK'),
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+index 9b2915f..03f4f65 100644
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -33,7 +33,12 @@ class Dispatcher {
+ 
+ 	private addGeneralCommands() {
+ 		// 한자리: 그리기 탭
+-		for (const tool of ['pen', 'highlighter', 'eraser'] as HanjariPenTool[])
++		for (const tool of [
++			'pen',
++			'pen2',
++			'highlighter',
++			'eraser',
++		] as HanjariPenTool[])
+ 			this.actionsMap['hanjaridraw' + tool] = () => HanjariPenMode.enter(tool);
+ 
+ 		// 한자리: 협업 탭의 삭제와 해결. 지금 고른 코멘트에 쓴다
+@@ -45,11 +50,120 @@ class Dispatcher {
+ 			if (comment) run(list, comment);
+ 		};
+ 		this.actionsMap['hanjaricommentdelete'] = () =>
++			onSelectedComment((list, comment) => {
++				// 대화째로 다루는 명령은 Word에만 있다
++				const id = comment.sectionProperties.data.id;
++				if (app.map.getDocType() === 'text') list.removeThread(id);
++				else list.remove(id);
++			});
++		this.actionsMap['hanjaricommentresolve'] = () =>
+ 			onSelectedComment((list, comment) =>
+-				list.removeThread(comment.sectionProperties.data.id),
++				app.map.getDocType() === 'text' ?
++					list.resolveThread(comment)
++				:	list.resolve(comment),
+ 			);
+-		this.actionsMap['hanjaricommentresolve'] = () =>
+-			onSelectedComment((list, comment) => list.resolveThread(comment));
++
++		// 글머리: 그리기 탭의 선택. 켜진 펜은 dispatch가 이미 껐다
++		this.actionsMap['hanjaridrawselect'] = () => app.map.focus();
++		this.actionsMap['hanjaridrawcolor'] = (entry: any) => {
++			HanjariPenMode.setColor(entry.tool, entry.color);
++			HanjariPenMode.enter(entry.tool);
++		};
++
++		// 글머리: 보기 탭
++		this.actionsMap['hanjarizoom'] = (entry: any) =>
++			app.zoomControl.zoomTo(
++				app.activeDocument.getZoomIndex(entry.percent),
++				undefined,
++				true,
++			);
++		this.actionsMap['hanjarifitwidth'] = () => {
++			const layout = app.activeDocument?.activeLayout;
++			if (!layout || !app.activeDocument.fileSize.pX) return;
++			const ratio = layout.frameSize.pX / app.activeDocument.fileSize.pX;
++			app.zoomControl.zoomTo(
++				Math.max(1, Math.floor(app.activeDocument.getScaleZoom(ratio))),
++				undefined,
++				true,
++			);
++		};
++		this.actionsMap['hanjarifitpage'] = () => {
++			const page = app.file.writer.pageRectangleList[0];
++			const layout = app.activeDocument?.activeLayout;
++			if (!page || !layout) return;
++			const ratio = Math.min(
++				layout.frameSize.pX / (page[2] * app.twipsToPixels),
++				layout.frameSize.pY / (page[3] * app.twipsToPixels),
++			);
++			app.zoomControl.zoomTo(
++				Math.max(1, Math.floor(app.activeDocument.getScaleZoom(ratio))),
++				undefined,
++				true,
++			);
++		};
++		this.actionsMap['hanjarikeeptoolbar'] = () => {
++			if (app.map.uiManager.isNotebookbarCollapsed())
++				app.map.uiManager.extendNotebookbar();
++			else app.map.uiManager.collapseNotebookbar();
++		};
++		this.actionsMap['hanjariformulabar'] = () => {
++			const row = document.getElementById('formulabar-row');
++			if (!row) return;
++			const show = row.style.display === 'none';
++			row.style.display = show ? '' : 'none';
++			app.map.uiManager.reportToggleState('hanjariformulabar', show);
++		};
++		// 행·열 머리는 화면이 그린다. 엔진의 ViewRowColumnHeaders로는 숨겨지지 않는다
++		this.actionsMap['hanjariheaders'] = () => {
++			const names = app.CSections;
++			const parts = [names.CornerHeader, names.RowHeader, names.ColumnHeader]
++				.map((part: any) => app.sectionContainer.getSectionWithName(part.name))
++				.filter(Boolean) as any[];
++			if (parts.length !== 3) return;
++			const show = !parts[0].isSectionShown();
++			parts.forEach((part, i) => {
++				if (!show) part.hanjariSize = part.size.slice();
++				if (i !== 2) part.size[0] = show ? part.hanjariSize[0] : 0;
++				if (i !== 1) part.size[1] = show ? part.hanjariSize[1] : 0;
++				part.origSizeHint = part.size.slice();
++				part.setShowSection(show);
++			});
++			app.sectionContainer.reNewAllSections(true);
++			app.map._docLayer._syncTileContainerSize();
++			app.map.uiManager.reportToggleState('hanjariheaders', show);
++		};
++
++		// 글머리: 셀 보호 네 값을 함께 보내지 않으면 나머지가 처음 값으로 바뀐다.
++		// 고른 셀마다 값이 다르면 하나로 뭉개지므로 보내지 않는다
++		this.actionsMap['hanjarihideformula'] = () => {
++			const now = String(
++				app.map['stateChangeHandler'].getItemValue('.uno:Protection') ?? '',
++			);
++			if (now.length !== 4) {
++				app.map.uiManager.showSnackbar(
++					'셀마다 보호 설정이 다릅니다. 셀 서식의 셀 보호에서 바꾸세요.',
++				);
++				return;
++			}
++			const value = (on: boolean) => ({ type: 'boolean', value: on });
++			app.map.sendUnoCommand('.uno:Protection', {
++				'Protection.Locked': value(now[0] === '1'),
++				'Protection.FormulasHidden': value(now[1] !== '1'),
++				'Protection.Hidden': value(now[2] === '1'),
++				'Protection.HiddenInPrintout': value(now[3] === '1'),
++			});
++		};
++
++		// 글머리: 앞뒤로 쪽을 나누어 그 사이에 빈 쪽을 둔다
++		this.actionsMap['hanjariblankpage'] = () => {
++			app.map.sendUnoCommand('.uno:InsertPagebreak');
++			app.map.sendUnoCommand('.uno:InsertPagebreak');
++			app.map.sendUnoCommand('.uno:GoUp');
++		};
++		this.actionsMap['hanjarifunction'] = (entry: any) => {
++			JSDialog.HanjariRibbon.functionUsed(entry);
++			app.map.sendUnoCommand(entry.insert);
++		};
+ 
+ 		// Page the view by one screenful. Used by PageUp/PageDown in read-only
+ 		// mode, where the keys must scroll the view rather than move the

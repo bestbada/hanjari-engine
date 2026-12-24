@@ -1,0 +1,58 @@
+diff --git a/engine/bin/lo-all-static-libs b/engine/bin/lo-all-static-libs
+index a364128..66c71c4 100755
+--- a/engine/bin/lo-all-static-libs
++++ b/engine/bin/lo-all-static-libs
+@@ -52,7 +52,8 @@ ANDROID)
+     # coinmp not used for iOS
+     oslibs="$oslibs $WORKDIR/UnpackedTarball/coinmp/Cbc/src/.libs/*.a"
+     oslibs="$oslibs $WORKDIR/UnpackedTarball/coinmp/Cgl/src/.libs/*.a"
+-    oslibs="$oslibs $WORKDIR/UnpackedTarball/coinmp/Clp/src/.libs/*.a"
++    # libClpSolver.a는 clp 명령줄용이고 libCbcSolver.a와 이름이 겹쳐 뺀다
++    oslibs="$oslibs $WORKDIR/UnpackedTarball/coinmp/Clp/src/.libs/libClp.a"
+     oslibs="$oslibs $WORKDIR/UnpackedTarball/coinmp/Clp/src/OsiClp/.libs/*.a"
+     oslibs="$oslibs $WORKDIR/UnpackedTarball/coinmp/CoinUtils/src/.libs/*.a"
+     oslibs="$oslibs $WORKDIR/UnpackedTarball/coinmp/Osi/src/Osi/.libs/*.a"
+diff --git a/engine/external/coinmp/odr.patch b/engine/external/coinmp/odr.patch
+index 23cf4ad..edd57b3 100644
+--- a/engine/external/coinmp/odr.patch
++++ b/engine/external/coinmp/odr.patch
+@@ -4,7 +4,7 @@
+    this set of calls thread-safe.
+  */
+  
+-+#if defined _MSC_VER
+++#if defined _MSC_VER || defined __ANDROID__
+  int CbcOrClpRead_mode = 1;
+  FILE *CbcOrClpReadCommand = stdin;
+ +#else
+@@ -20,13 +20,13 @@
+  static char line[1000];
+  static char *where = NULL;
+  extern int CbcOrClpRead_mode;
+-+#if defined _MSC_VER || !defined COIN_HAS_CBC
+++#if defined _MSC_VER || defined __ANDROID__ || !defined COIN_HAS_CBC
+  int CbcOrClpEnvironmentIndex = -1;
+ +#else
+ +extern int CbcOrClpEnvironmentIndex;
+ +#endif
+  // Alternative to environment
+-+#if defined _MSC_VER || !defined COIN_HAS_CBC
+++#if defined _MSC_VER || defined __ANDROID__ || !defined COIN_HAS_CBC
+  char *alternativeEnvironment = NULL;
+ +#else
+ +extern char *alternativeEnvironment;
+diff --git a/engine/solenv/bin/native-code.py b/engine/solenv/bin/native-code.py
+index 1cfad5f..5247069 100755
+--- a/engine/solenv/bin/native-code.py
++++ b/engine/solenv/bin/native-code.py
+@@ -714,7 +714,9 @@ calc_constructor_list = [
+ # sc/util/scui.component
+     ("com_sun_star_sheet_CreateDialogFactoryService_get_implementation", "#if !ENABLE_FUZZERS"),
+ # sc/source/solver/solver.component
+-# 빠지면 해 찾기 창이 빈 엔진 목록의 첫 칸을 읽다가 앱이 죽는다. CoinMP와 SLP는 정적 링크에서 Cbc와 Clp의 이름이 겹쳐 넣지 못한다
++# 빠지면 해 찾기 창이 빈 엔진 목록의 첫 칸을 읽다가 앱이 죽는다. iOS는 coinmp를 빌드하지 않는다
++    ("com_sun_star_comp_Calc_CoinMPSolver_get_implementation", "#ifdef ANDROID"),
++    ("com_sun_star_comp_Calc_SLPSolver_get_implementation", "#ifdef ANDROID"),
+     ("com_sun_star_comp_Calc_SwarmSolver_get_implementation", "#ifdef ANDROID"),
+     ]
+ 

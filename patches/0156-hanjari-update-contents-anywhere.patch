@@ -1,0 +1,40 @@
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index 970a14b..aaa146b 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -618,7 +618,7 @@
+ 						item(
+ 							'updateindex',
+ 							'표 업데이트',
+-							'.uno:UpdateCurIndex',
++							'.uno:UpdateAllIndexes',
+ 							'update',
+ 							'HanjariUpdate',
+ 						),
+diff --git a/engine/sw/source/uibase/uiview/view2.cxx b/engine/sw/source/uibase/uiview/view2.cxx
+--- a/engine/sw/source/uibase/uiview/view2.cxx
++++ b/engine/sw/source/uibase/uiview/view2.cxx
+@@ -1469,8 +1469,12 @@
+         break;
+         case FN_UPDATE_TOX:
+         {
++            // 글머리: 다 바꾼 뒤 커서와 화면을 보던 자리에 둔다(기존 한자리와 같게)
++            const bool bWasLocked = m_pWrtShell->IsViewLocked();
++            m_pWrtShell->LockView(true);
+             m_pWrtShell->StartAction();
+             m_pWrtShell->EnterStdMode();
++            m_pWrtShell->Push();
+             bool bOldCursorInReadOnly = m_pWrtShell->IsReadOnlyAvailable();
+             m_pWrtShell->SetReadOnlyAvailable( true );
+ 
+@@ -1508,7 +1512,10 @@
+                 }
+             }
+             m_pWrtShell->SetReadOnlyAvailable( bOldCursorInReadOnly );
++            m_pWrtShell->Pop(SwCursorShell::PopMode::DeleteCurrent);
+             m_pWrtShell->EndAction();
++            if (!bWasLocked)
++                m_pWrtShell->LockView(false);
+         }
+         break;
+         case SID_ATTR_BRUSH:

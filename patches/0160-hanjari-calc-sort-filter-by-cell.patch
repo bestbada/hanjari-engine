@@ -1,0 +1,304 @@
+diff --git a/engine/sc/inc/sc.hrc b/engine/sc/inc/sc.hrc
+--- a/engine/sc/inc/sc.hrc
++++ b/engine/sc/inc/sc.hrc
+@@ -368,6 +368,8 @@
+ #define SID_UNFILTER            (DATA_MENU_START + 6)
+ #define SID_QUERY               (DATA_MENU_START + 7)
+ #define SID_MANAGE_XML_SOURCE   (DATA_MENU_START + 8)
++// 글머리: 커서가 있는 셀의 색·값으로 정렬하고 필터하기
++#define SID_DATA_BY_ACTIVE_CELL (DATA_MENU_START + 9)
+ #define SID_SUBTOTALS           (DATA_MENU_START + 13)
+ #define SID_AUTO_OUTLINE        (DATA_MENU_START + 14)
+ #define SID_REIMPORT_DATA       (DATA_MENU_START + 16)
+diff --git a/engine/sc/sdi/scalc.sdi b/engine/sc/sdi/scalc.sdi
+--- a/engine/sc/sdi/scalc.sdi
++++ b/engine/sc/sdi/scalc.sdi
+@@ -4922,6 +4922,21 @@
+ ]
+ 
+ 
++SfxVoidItem DataByActiveCell SID_DATA_BY_ACTIVE_CELL
++(SfxStringItem Type FN_PARAM_1)
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::Data;
++]
++
+ SfxVoidItem SortAscending SID_SORT_ASCENDING
+ ()
+ [
+diff --git a/engine/sc/sdi/cellsh.sdi b/engine/sc/sdi/cellsh.sdi
+--- a/engine/sc/sdi/cellsh.sdi
++++ b/engine/sc/sdi/cellsh.sdi
+@@ -42,6 +42,7 @@
+     // database operations {
+     SID_SORT_ASCENDING      [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+     SID_SORT_DESCENDING     [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
++    SID_DATA_BY_ACTIVE_CELL [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+     SID_REIMPORT_DATA       [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+     SID_REFRESH_DBAREA      [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+     SID_SBA_BRW_INSERT      [ ExecMethod = ExecuteDB; StateMethod = GetDBState; ]
+diff --git a/engine/sc/source/core/data/table3.cxx b/engine/sc/source/core/data/table3.cxx
+--- a/engine/sc/source/core/data/table3.cxx
++++ b/engine/sc/source/core/data/table3.cxx
+@@ -1462,7 +1462,8 @@
+ 
+     CellType eType1 = rCell1.getType(), eType2 = rCell2.getType();
+ 
+-    // tdf#95520 Sort by color - selected color goes on top, everything else according to compare function
++    // tdf#95520 Sort by color - selected color goes on top
++    // 글머리: 나머지는 기존 한자리처럼 원래 순서를 지킨다. 둘 다 고른 색일 때 서로 앞이라고 답하면 순서가 뒤섞인다
+     if (aSortParam.maKeyState[nSort].aColorSortMode == ScColorSortMode::TextColor
+         || aSortParam.maKeyState[nSort].aColorSortMode == ScColorSortMode::BackgroundColor)
+     {
+@@ -1481,16 +1482,11 @@
+             aColor1 = GetCellBackgroundColor(aPos1);
+             aColor2 = GetCellBackgroundColor(aPos2);
+         }
+-        if (aTheChosenColor == aColor1)
+-            return -1;
+-        if (aTheChosenColor == aColor2)
+-            return 1;
+-        if (aColor1 == aColor2)
++        const bool bChosen1 = aTheChosenColor == aColor1;
++        const bool bChosen2 = aTheChosenColor == aColor2;
++        if (bChosen1 == bChosen2)
+             return 0;
+-        if (aColor1 > aColor2)
+-            return 1;
+-        if (aColor1 < aColor2)
+-            return -1;
++        return bChosen1 ? -1 : 1;
+     }
+ 
+     if (!rCell1.isEmpty())
+diff --git a/engine/sc/source/ui/inc/dbfunc.hxx b/engine/sc/source/ui/inc/dbfunc.hxx
+--- a/engine/sc/source/ui/inc/dbfunc.hxx
++++ b/engine/sc/source/ui/inc/dbfunc.hxx
+@@ -62,6 +62,8 @@
+ 
+     SC_DLLPUBLIC void ToggleAutoFilter();
+     void            HideAutoFilter();
++    /// 글머리: 커서가 있는 셀의 값(FilterValue)이나 색(FilterCellColor, FilterFontColor)으로 그 열을 거른다
++    void            FilterByActiveCell(std::u16string_view rType);
+     void            ClearAutoFilter();
+ 
+     void            RepeatDB( bool bRecord = true );
+diff --git a/engine/sc/source/ui/view/dbfunc.cxx b/engine/sc/source/ui/view/dbfunc.cxx
+--- a/engine/sc/source/ui/view/dbfunc.cxx
++++ b/engine/sc/source/ui/view/dbfunc.cxx
+@@ -39,6 +39,10 @@
+ #include <markdata.hxx>
+ #include <tabvwsh.hxx>
+ #include <sortparam.hxx>
++#include <cellvalue.hxx>
++#include <dpobject.hxx>
++#include <table.hxx>
++#include <tabprotection.hxx>
+ 
+ ScDBFunc::ScDBFunc( vcl::Window* pParent, ScDocShell& rDocSh, ScTabViewShell* pViewShell ) :
+     ScViewFunc( pParent, rDocSh, pViewShell )
+@@ -421,6 +425,88 @@
+     }
+ }
+ 
++void ScDBFunc::FilterByActiveCell(std::u16string_view rType)
++{
++    ScViewData& rViewData = GetViewData();
++    ScDocShell& rDocSh = *rViewData.GetDocShell();
++    ScDocument& rDoc = rViewData.GetDocument();
++    const ScAddress aPos(rViewData.GetCurX(), rViewData.GetCurY(), rViewData.CurrentTabForData());
++
++    const ScTableProtection* pProtection = rDoc.GetTabProtection(aPos.Tab());
++    if (pProtection && pProtection->isProtected()
++        && !pProtection->isOptionEnabled(ScTableProtection::AUTOFILTER))
++    {
++        rDocSh.ErrorMessageAsync(STR_PROTECTIONERR);
++        return;
++    }
++    if (rDoc.GetDPAtCursor(aPos))
++        return;
++
++    ScQueryEntry aEntry;
++    aEntry.bDoQuery = true;
++    aEntry.nField = aPos.Col();
++    aEntry.eConnect = SC_AND;
++    if (rType == u"FilterCellColor")
++        aEntry.SetQueryByBackgroundColor(rDoc.FetchTable(aPos.Tab())->GetCellBackgroundColor(aPos));
++    else if (rType == u"FilterFontColor")
++        aEntry.SetQueryByTextColor(rDoc.FetchTable(aPos.Tab())->GetCellTextColor(aPos));
++    else if (rType != u"FilterValue")
++        return;
++    else if (ScRefCellValue(rDoc, aPos).isEmpty())
++        aEntry.SetQueryByEmpty();
++    else
++    {
++        aEntry.eOp = SC_EQUAL;
++        ScQueryEntry::Item& rItem = aEntry.GetQueryItem();
++        rItem.meType = rDoc.HasValueData(aPos) ? ScQueryEntry::ByValue : ScQueryEntry::ByString;
++        rItem.mfVal = rDoc.GetValue(aPos);
++        rItem.maString = rDoc.GetSharedStringPool().intern(rDoc.GetString(aPos));
++    }
++
++    // 자동 필터가 없으면 기존 한자리처럼 묻지 않고 첫 줄을 머리글로 삼아 켠다
++    ScDBData* pDBData = rDoc.GetDBAtCursor(aPos.Col(), aPos.Row(), aPos.Tab(), ScDBDataPortion::AREA);
++    const bool bNew = !pDBData || !pDBData->HasAutoFilter();
++    if (bNew)
++        pDBData = GetDBData(false, SC_DB_AUTOFILTER, ScGetDBSelection::RowDown);
++    if (!pDBData)
++        return;
++
++    ScQueryParam aParam;
++    pDBData->GetQueryParam(aParam);
++    if (aPos.Col() < aParam.nCol1 || aPos.Col() > aParam.nCol2
++        || rDoc.IsBlockEmpty(aParam.nCol1, aParam.nRow1, aParam.nCol2, aParam.nRow2, aPos.Tab()))
++    {
++        rDocSh.ErrorMessageAsync(STR_ERR_AUTOFILTER);
++        return;
++    }
++    if (ScTabViewShell::isAnyEditViewInRange(rViewData.GetViewShell(), /*bColumns*/ false,
++                                             aParam.nRow1, aParam.nRow2))
++        return;
++
++    const OUString aUndo = ScResId(STR_UNDO_QUERY);
++    rDocSh.GetUndoManager()->EnterListAction(aUndo, aUndo, 0,
++                                             rViewData.GetViewShell()->GetViewShellId());
++    if (bNew)
++    {
++        pDBData->SetByRow(true);
++        pDBData->SetHeader(true);
++        ApplyAutoFilter(rDocSh, rViewData, pDBData, aParam.nRow1, aPos.Tab(), aParam);
++        pDBData->GetQueryParam(aParam);
++    }
++    aParam.RemoveAllEntriesByField(aPos.Col());
++    aParam.eSearchType = utl::SearchParam::SearchType::Normal;
++    aParam.bCaseSens = false;
++    aParam.bDuplicate = true;
++    aParam.bInplace = true;
++    if (ScQueryEntry* pEntry = aParam.FindEntryByField(aPos.Col(), true))
++    {
++        *pEntry = aEntry;
++        Query(aParam, nullptr, true);
++        pDBData->SetQueryParam(aParam);
++    }
++    rDocSh.GetUndoManager()->LeaveListAction();
++}
++
+ //      just hide, no data change
+ 
+ void ScDBFunc::HideAutoFilter()
+diff --git a/engine/sc/source/ui/view/cellsh2.cxx b/engine/sc/source/ui/view/cellsh2.cxx
+--- a/engine/sc/source/ui/view/cellsh2.cxx
++++ b/engine/sc/source/ui/view/cellsh2.cxx
+@@ -65,6 +65,8 @@
+ #include <datastreamdlg.hxx>
+ #include <dataproviderdlg.hxx>
+ #include <queryentry.hxx>
++#include <sortparam.hxx>
++#include <table.hxx>
+ #include <markdata.hxx>
+ #include <documentlinkmgr.hxx>
+ #include <warnbox.hxx>
+@@ -419,7 +421,36 @@
+ 
+         case SID_SORT_DESCENDING:
+         case SID_SORT_ASCENDING:
++        case SID_DATA_BY_ACTIVE_CELL:
+             {
++                // 글머리: 커서가 있는 셀의 색을 맨 위로(SortCellColor, SortFontColor). Filter…는 거르기
++                ScColorSortMode eColorMode = ScColorSortMode::None;
++                Color aColor;
++                if (nSlotId == SID_DATA_BY_ACTIVE_CELL)
++                {
++                    const SfxStringItem* pType = rReq.GetArg<SfxStringItem>(FN_PARAM_1);
++                    if (!pType)
++                        break;
++                    const ScAddress aPos(GetViewData().GetCurX(), GetViewData().GetCurY(),
++                                         GetViewData().CurrentTabForData());
++                    const ScTable* pTable = GetViewData().GetDocument().FetchTable(aPos.Tab());
++                    if (pType->GetValue() == "SortCellColor")
++                    {
++                        eColorMode = ScColorSortMode::BackgroundColor;
++                        aColor = pTable->GetCellBackgroundColor(aPos);
++                    }
++                    else if (pType->GetValue() == "SortFontColor")
++                    {
++                        eColorMode = ScColorSortMode::TextColor;
++                        aColor = pTable->GetCellTextColor(aPos);
++                    }
++                    else
++                    {
++                        pTabViewShell->FilterByActiveCell(pType->GetValue());
++                        rReq.Done();
++                        break;
++                    }
++                }
+                 if (ScDBData* pDBData = pTabViewShell->GetDBData())
+                 {
+                     //#i60401 ux-ctest: Calc does not support all users' strategies regarding sorting data
+@@ -453,7 +484,10 @@
+                         aSortParam.bInplace         = true;
+                         aSortParam.maKeyState[0].bDoSort = true;
+                         aSortParam.maKeyState[0].nField = nCol;
+-                        aSortParam.maKeyState[0].bAscending = ( nSlotId == SID_SORT_ASCENDING );
++                        aSortParam.maKeyState[0].bAscending = ( nSlotId != SID_SORT_DESCENDING );
++                        // 앞서 색으로 정렬했으면 그 설정이 남아 있으므로 늘 새로 적는다
++                        aSortParam.maKeyState[0].aColorSortMode = eColorMode;
++                        aSortParam.maKeyState[0].aColorSortColor = aColor;
+ 
+                         for ( sal_uInt16 i=1; i<aSortParam.GetSortKeyCount(); i++ )
+                             aSortParam.maKeyState[i].bDoSort = false;
+@@ -1348,6 +1382,7 @@
+                 //in case of Redlining and multiselection disable
+             case SID_SORT_ASCENDING:
+             case SID_SORT_DESCENDING:
++            case SID_DATA_BY_ACTIVE_CELL:
+             case SCITEM_SORTDATA:
+             case SCITEM_SUBTDATA:
+             case SID_OPENDLG_PIVOTTABLE:
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index 5aa6a32..1d1b638 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -274,6 +274,8 @@
+ 				[
+ 					'오름차순=SortAscending',
+ 					'내림차순=SortDescending',
++					'선택한 셀 색을 맨 위에 표시=DataByActiveCell?Type:string=SortCellColor',
++					'선택한 글꼴 색을 맨 위에 표시=DataByActiveCell?Type:string=SortFontColor',
+ 					'|',
+ 					'정렬=DataSort',
+ 				],
+@@ -281,6 +283,10 @@
+ 			[
+ 				'필터',
+ 				[
++					'선택한 셀의 값으로 필터링=DataByActiveCell?Type:string=FilterValue',
++					'셀의 색상별로 필터링=DataByActiveCell?Type:string=FilterCellColor',
++					'글꼴 색으로 필터링=DataByActiveCell?Type:string=FilterFontColor',
++					'|',
+ 					'자동 필터=DataFilterAutoFilter',
+ 					'필터 지우기=DataFilterRemoveFilter',
+ 				],
+@@ -629,6 +635,13 @@
+ 				enabled('RemoveHyperlink')
+ 			)
+ 				all['.uno:RemoveHyperlink'].enabled = 'false';
++			// 엑셀의 엔진 메뉴에는 도형 병합이 없어 상태를 보고 넣는다
++			if (type === 'spreadsheet')
++				for (const name of ['Merge', 'Combine', 'Intersect', 'Substract']) {
++					const command = '.uno:' + name;
++					if (app.map.stateChangeHandler.getItemValue(command) === 'enabled')
++						all[command] = { command: command, enabled: 'true' };
++				}
+ 			// 엔진 메뉴에 없는 조각은 병합과 같을 때 쓸 수 있다
+ 			const fragment = '.uno:Merge?Fragment:bool=true';
+ 			if (all['.uno:Merge'])

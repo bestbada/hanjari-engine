@@ -1,0 +1,675 @@
+diff --git a/engine/include/oox/drawingml/shape.hxx b/engine/include/oox/drawingml/shape.hxx
+index 71075be..4319f19 100644
+--- a/engine/include/oox/drawingml/shape.hxx
++++ b/engine/include/oox/drawingml/shape.hxx
+@@ -136,6 +136,7 @@ public:
+     void setDiagramDataModelID( const OUString& rDiagramDataModelID ) { msDiagramDataModelID = rDiagramDataModelID; }
+ 
+     PropertyMap&                    getShapeProperties(){ return maShapeProperties; }
++    std::vector<css::beans::PropertyValue>& getMacroLinks() { return maMacroLinks; }
+ 
+     LineProperties&          getLineProperties() { return *mpLinePropertiesPtr; }
+     const LineProperties&    getLineProperties() const { return *mpLinePropertiesPtr; }
+@@ -395,6 +396,8 @@ protected:
+     /// the shape lies within an opaque rectangle of the group.
+     EffectPropertiesPtr         mpGroupShadowPtr;
+     PropertyMap                 maShapeProperties;
++    // 글머리: maShapeProperties는 개체 틀을 따라갈 때 통째로 바뀌므로 매크로·소리 연결은 따로 둔다
++    std::vector<css::beans::PropertyValue> maMacroLinks;
+     PropertyMap                 maDefaultShapeProperties;
+     TextListStylePtr            mpMasterTextListStyle;
+     cpo::uno::Reference< css::drawing::XShape > mxShape;
+diff --git a/engine/include/oox/export/drawingml.hxx b/engine/include/oox/export/drawingml.hxx
+index 4af3fce..6d1be98 100644
+--- a/engine/include/oox/export/drawingml.hxx
++++ b/engine/include/oox/export/drawingml.hxx
+@@ -403,6 +403,13 @@ protected:
+     /// Output the media (including copying a video from vnd.sun.star.Package: to the output if necessary).
+     void WriteMediaNonVisualProperties(const cpo::uno::Reference<css::drawing::XShape>& xShape);
+ 
++    // 글머리: 가져올 때 보관한 매크로·소리 연결 하나를 읽은 그대로 되돌려 쓴다
++    void WriteMacroLink(sal_Int32 nElement, const cpo::uno::Any& rLink,
++                        bool bKeepsTextColor = false);
++    // 글머리: cNvPr 안에서 다른 hlinkClick 뒤, extLst 앞에 부른다
++    void WriteMacroLinks(const cpo::uno::Reference<css::drawing::XShape>& xShape,
++                         bool bClickWritten = false);
++
+     void WriteStyleReference( sal_Int32 nTokenId, model::ThemeStyleRef const& rStyleRef );
+     void WriteFontReference( model::ThemeFontRef const& rFontRef );
+ 
+diff --git a/engine/include/oox/export/shapes.hxx b/engine/include/oox/export/shapes.hxx
+index 91c933a..23e9f6d 100644
+--- a/engine/include/oox/export/shapes.hxx
++++ b/engine/include/oox/export/shapes.hxx
+@@ -81,7 +81,7 @@ protected:
+     sal_Int32           mnShapeIdMax;
+     bool                mbUserShapes; // for chart's embedded usershapes
+ 
+-    void WriteGraphicObjectShapePart( const cpo::uno::Reference< css::drawing::XShape >& xShape, const Graphic *pGraphic=nullptr );
++    void WriteGraphicObjectShapePart( const cpo::uno::Reference< css::drawing::XShape >& xShape, const Graphic *pGraphic=nullptr, bool bInsideOleFrame=false );
+ 
+     OUString            GetShapeName(const cpo::uno::Reference< css::drawing::XShape >& xShape);
+ 
+diff --git a/engine/oox/inc/drawingml/textcharacterproperties.hxx b/engine/oox/inc/drawingml/textcharacterproperties.hxx
+index deb6ecf..7b3e7c2 100644
+--- a/engine/oox/inc/drawingml/textcharacterproperties.hxx
++++ b/engine/oox/inc/drawingml/textcharacterproperties.hxx
+@@ -43,6 +43,8 @@ struct TextCharacterProperties
+     /// True where the document gave this run a link of its own. A link may say what a click
+     /// does without naming a place to go, so it can hold nothing that a text field keeps.
+     bool                mbHasHyperlink = false;
++    // 글머리: 이 글자에 직접 건 매크로·소리 연결이라 assignUsed로 물려주지 않는다
++    std::vector<css::beans::PropertyValue> maMacroLinks;
+     TextFont            maLatinFont;
+     TextFont            maLatinThemeFont;
+     TextFont            maAsianFont;
+diff --git a/engine/oox/source/drawingml/connectorshapecontext.cxx b/engine/oox/source/drawingml/connectorshapecontext.cxx
+index 6b4f856..3e86215 100644
+--- a/engine/oox/source/drawingml/connectorshapecontext.cxx
++++ b/engine/oox/source/drawingml/connectorshapecontext.cxx
+@@ -26,6 +26,7 @@
+ #include <oox/helper/attributelist.hxx>
+ #include <oox/token/namespaces.hxx>
+ #include <oox/token/tokens.hxx>
++#include "hyperlinkcontext.hxx"
+ 
+ using namespace oox::core;
+ using namespace ::com::sun::star;
+@@ -59,6 +60,12 @@ ConnectorShapePropertiesContext::onCreateContext(sal_Int32 aElementToken,
+         case XML_cNvPr:
+             mpConnectorShapePtr->setNonVisualProperties(rAttribs);
+             break;
++        case XML_hlinkClick:
++        case XML_hlinkHover:
++            return new HyperLinkContext(*this, rAttribs, mpConnectorShapePtr->getShapeProperties(),
++                                        nullptr, false, &mpConnectorShapePtr->getMacroLinks(),
++                                        getBaseToken(aElementToken) == XML_hlinkHover,
++                                        /*bOnlyMacro=*/true);
+         case XML_stCxn:
+         {
+             ConnectorShapeProperties aConnectorShapeProps;
+diff --git a/engine/oox/source/drawingml/hyperlinkcontext.cxx b/engine/oox/source/drawingml/hyperlinkcontext.cxx
+index f395e4e..a9d4ede 100644
+--- a/engine/oox/source/drawingml/hyperlinkcontext.cxx
++++ b/engine/oox/source/drawingml/hyperlinkcontext.cxx
+@@ -21,6 +21,9 @@
+ 
+ #include <com/sun/star/xml/sax/XFastContextHandler.hpp>
+ 
++#include <comphelper/propertyvalue.hxx>
++#include <comphelper/sequence.hxx>
++#include <drawingml/embeddedwavaudiofile.hxx>
+ #include <oox/helper/attributelist.hxx>
+ #include <oox/helper/propertymap.hxx>
+ #include <oox/core/relations.hxx>
+@@ -38,13 +41,38 @@ namespace oox::drawingml {
+ 
+ HyperLinkContext::HyperLinkContext( ContextHandler2Helper const & rParent,
+         const AttributeList& rAttribs, PropertyMap& aProperties, bool* pKeepsTextColor,
+-        bool bTextRun )
++        bool bTextRun, std::vector<css::beans::PropertyValue>* pMacroLinks, bool bHover,
++        bool bOnlyMacro )
+     : ContextHandler2( rParent )
+     , maProperties(aProperties)
+     , mpKeepsTextColor(pKeepsTextColor)
++    , mbHover(bHover)
+ {
+     OUString sURL, sHref;
+     OUString aRelId = rAttribs.getStringDefaulted( R_TOKEN( id ) );
++
++    const OUString sMacro = rAttribs.getStringDefaulted( XML_action );
++    const bool bMacro = sMacro.startsWithIgnoreAsciiCase( "ppaction://macro?" );
++    // 글머리: 갈 곳이 없는 연결은 소리만 낼 수 있어, 소리가 들어 있을 때만 보관한다
++    if ( bMacro || ( aRelId.isEmpty()
++                     && ( sMacro.isEmpty()
++                          || sMacro.equalsIgnoreAsciiCase( "ppaction://noaction" ) ) ) )
++    {
++        mpMacroLinks = pMacroLinks;
++        mbKeepMacroLink = bMacro;
++        maMacroLink = {
++            comphelper::makePropertyValue( u"action"_ustr, sMacro ),
++            comphelper::makePropertyValue( u"tooltip"_ustr,
++                                           rAttribs.getStringDefaulted( XML_tooltip ) ),
++            comphelper::makePropertyValue( u"highlightClick"_ustr,
++                                           rAttribs.getBool( XML_highlightClick, false ) ),
++            comphelper::makePropertyValue( u"endSnd"_ustr, rAttribs.getBool( XML_endSnd, false ) )
++        };
++    }
++    // 글머리: 올릴 때의 연결이 누를 때의 연결로 바뀌거나, 묶음·연결선에 없던 속성이 생기지 않게 한다
++    if ( bOnlyMacro || ( bHover && bMacro ) )
++        return;
++
+     if ( !aRelId.isEmpty() )
+     {
+         sHref = getRelations().getExternalTargetFromRelId( aRelId );
+@@ -171,7 +199,7 @@ HyperLinkContext::~HyperLinkContext()
+ }
+ 
+ ContextHandlerRef HyperLinkContext::onCreateContext(
+-        ::sal_Int32 aElement, const AttributeList&  )
++        ::sal_Int32 aElement, const AttributeList& rAttribs )
+ {
+     switch( aElement )
+     {
+@@ -180,13 +208,32 @@ ContextHandlerRef HyperLinkContext::onCreateContext(
+             *mpKeepsTextColor = true;
+         break;
+     case A_TOKEN( snd ):
+-        // TODO use getEmbeddedWAVAudioFile() here
++        if (mpMacroLinks)
++        {
++            const OUString sPath = getEmbeddedWAVAudioFile(getRelations(), rAttribs);
++            StreamDataSequence aSound;
++            if (!sPath.isEmpty() && getFilter().importBinaryData(aSound, sPath))
++            {
++                mbKeepMacroLink = true;
++                maMacroLink.push_back(comphelper::makePropertyValue(u"sound"_ustr, aSound));
++                maMacroLink.push_back(comphelper::makePropertyValue(
++                    u"soundName"_ustr, rAttribs.getStringDefaulted(XML_name)));
++            }
++        }
+         break;
+     }
+ 
+     return this;
+ }
+ 
++void HyperLinkContext::onEndElement()
++{
++    if (mpMacroLinks && mbKeepMacroLink && isRootElement())
++        mpMacroLinks->push_back(comphelper::makePropertyValue(
++            mbHover ? u"mso-hlinkHover"_ustr : u"mso-hlinkClick"_ustr,
++            comphelper::containerToSequence(maMacroLink)));
++}
++
+ } // namespace oox::drawingml
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/oox/source/drawingml/hyperlinkcontext.hxx b/engine/oox/source/drawingml/hyperlinkcontext.hxx
+index c8a395e..6c01770 100644
+--- a/engine/oox/source/drawingml/hyperlinkcontext.hxx
++++ b/engine/oox/source/drawingml/hyperlinkcontext.hxx
+@@ -20,6 +20,9 @@
+ #ifndef INCLUDED_OOX_SOURCE_DRAWINGML_HYPERLINKCONTEXT_HXX
+ #define INCLUDED_OOX_SOURCE_DRAWINGML_HYPERLINKCONTEXT_HXX
+ 
++#include <vector>
++
++#include <com/sun/star/beans/PropertyValue.hpp>
+ #include <oox/core/contexthandler2.hxx>
+ 
+ namespace oox { class PropertyMap; }
+@@ -34,16 +37,25 @@ public:
+                             const ::oox::AttributeList& rAttribs,
+                             PropertyMap& aProperties,
+                             bool* pKeepsTextColor = nullptr,
+-                            bool bTextRun = false );
++                            bool bTextRun = false,
++                            std::vector<css::beans::PropertyValue>* pMacroLinks = nullptr,
++                            bool bHover = false,
++                            bool bOnlyMacro = false );
+     virtual             ~HyperLinkContext() override;
+ 
+     virtual ::oox::core::ContextHandlerRef onCreateContext( ::sal_Int32 Element, const ::oox::AttributeList& rAttribs ) override;
++    virtual void        onEndElement() override;
+ 
+ private:
+     PropertyMap&        maProperties;
+     /// Where the answer goes whether the document states that the link is drawn in the colour
+     /// of its text. Null for a link on a shape, which holds no run of its own.
+     bool*               mpKeepsTextColor;
++    // 글머리: 엔진이 모르는 매크로·소리 연결을 저장할 때 되돌려 쓰려고 모아 두는 곳
++    std::vector<css::beans::PropertyValue>* mpMacroLinks = nullptr;
++    std::vector<css::beans::PropertyValue> maMacroLink;
++    bool                mbHover;
++    bool                mbKeepMacroLink = false;
+ };
+ 
+ } // namespace oox::drawingml
+diff --git a/engine/oox/source/drawingml/shape.cxx b/engine/oox/source/drawingml/shape.cxx
+index 6677391..1e434b1 100644
+--- a/engine/oox/source/drawingml/shape.cxx
++++ b/engine/oox/source/drawingml/shape.cxx
+@@ -1854,16 +1854,6 @@ Reference< XShape > const & Shape::createAndInsert(
+         if (!sTooltip.isEmpty())
+             putPropertyToGrabBag(u"mso-hlinkClick-tooltip"_ustr, Any(sTooltip));
+ 
+-        // 매크로 연결은 실행하지 않고 저장할 때 되돌려 쓰려고 원문만 보관한다
+-        OUString sAction;
+-        getShapeProperties().getProperty(PROP_Action) >>= sAction;
+-        if (sAction.startsWithIgnoreAsciiCase("ppaction://macro?"))
+-        {
+-            putPropertyToGrabBag(u"mso-hlinkClick-macro"_ustr, Any(sAction));
+-            putPropertyToGrabBag(u"mso-hlinkClick-highlightClick"_ustr,
+-                                 getShapeProperties().getProperty(PROP_HighlightClick));
+-        }
+-
+         // Placeholder uses the height set on the slide instead of the height from the master slide,
+         // if it has the "TextAutoGrowHeight" property
+         if (getTextBody() && mxShape->getShapeType().startsWith("com.sun.star.presentation."))
+@@ -1975,6 +1965,20 @@ Reference< XShape > const & Shape::createAndInsert(
+         // available as property there, so store it in InteropGrabBag.
+         putPropertyToGrabBag(u"mso-rotation-angle"_ustr, Any(mnRotation));
+ 
++        // 글머리: 표에는 InteropGrabBag 속성이 없어 매크로 연결은 그리기 개체에 바로 보관한다
++        if (!maMacroLinks.empty())
++        {
++            if (SdrObject* pObject = SdrObject::getSdrObjectFromXShape(mxShape))
++            {
++                Any aGrabBag;
++                pObject->GetGrabBagItem(aGrabBag);
++                Sequence<PropertyValue> aProperties;
++                aGrabBag >>= aProperties;
++                pObject->SetGrabBagItem(
++                    Any(comphelper::concatSequences(aProperties, maMacroLinks)));
++            }
++        }
++
+         // What the shape takes from the styles of the theme behind it. A shape that is drawn
+         // with one of them points at it rather than stating what it looks like, so that the
+         // theme is what decides and a change of theme reaches the shape.
+diff --git a/engine/oox/source/drawingml/shapecontext.cxx b/engine/oox/source/drawingml/shapecontext.cxx
+index 644a7df..a53b7da 100644
+--- a/engine/oox/source/drawingml/shapecontext.cxx
++++ b/engine/oox/source/drawingml/shapecontext.cxx
+@@ -75,7 +75,12 @@ ContextHandlerRef ShapeContext::onCreateContext( sal_Int32 aElementToken, const
+         break;
+     case XML_hlinkMouseOver:
+     case XML_hlinkClick:
+-        return new HyperLinkContext( *this, rAttribs,  getShape()->getShapeProperties() );
++        return new HyperLinkContext( *this, rAttribs,  getShape()->getShapeProperties(), nullptr,
++                                     false, &getShape()->getMacroLinks() );
++    case XML_hlinkHover:
++        return new HyperLinkContext( *this, rAttribs, getShape()->getShapeProperties(), nullptr,
++                                     false, &getShape()->getMacroLinks(), /*bHover=*/true,
++                                     /*bOnlyMacro=*/true );
+     case XML_ph:
+         mpShapePtr->setSubType( rAttribs.getToken( XML_type, XML_obj ) );
+         // The index 4294967295 links the placeholder to none, so the placeholder has no index.
+diff --git a/engine/oox/source/drawingml/shapegroupcontext.cxx b/engine/oox/source/drawingml/shapegroupcontext.cxx
+index 78c71fd..565490f 100644
+--- a/engine/oox/source/drawingml/shapegroupcontext.cxx
++++ b/engine/oox/source/drawingml/shapegroupcontext.cxx
+@@ -30,6 +30,7 @@
+ #include <oox/token/namespaces.hxx>
+ #include <oox/token/tokens.hxx>
+ #include <sal/log.hxx>
++#include "hyperlinkcontext.hxx"
+ #include <utility>
+ #include <algorithm>
+ 
+@@ -89,6 +90,12 @@ ContextHandlerRef ShapeGroupContext::onCreateContext( sal_Int32 aElementToken, c
+         if( rAttribs.hasAttribute( XML_idx ) )
+             mpGroupShapePtr->setSubTypeIndex( rAttribs.getInteger( XML_idx, 0 ) );
+         break;
++    case XML_hlinkClick:
++    case XML_hlinkHover:
++        return new HyperLinkContext( *this, rAttribs, mpGroupShapePtr->getShapeProperties(),
++                                     nullptr, false, &mpGroupShapePtr->getMacroLinks(),
++                                     getBaseToken( aElementToken ) == XML_hlinkHover,
++                                     /*bOnlyMacro=*/true );
+     // nvSpPr CT_ShapeNonVisual end
+ 
+     case XML_grpSpPr:
+diff --git a/engine/oox/source/drawingml/textcharacterpropertiescontext.cxx b/engine/oox/source/drawingml/textcharacterpropertiescontext.cxx
+index 84a8fd9..0060de5 100644
+--- a/engine/oox/source/drawingml/textcharacterpropertiescontext.cxx
++++ b/engine/oox/source/drawingml/textcharacterpropertiescontext.cxx
+@@ -188,7 +188,9 @@ ContextHandlerRef TextCharacterPropertiesContext::onCreateContext( sal_Int32 aEl
+             return new HyperLinkContext( *this, rAttribs,
+                                          mrTextCharacterProperties.maHyperlinkPropertyMap,
+                                          &mrTextCharacterProperties.mbHyperlinkKeepsTextColor,
+-                                         /*bTextRun=*/true );
++                                         /*bTextRun=*/true,
++                                         &mrTextCharacterProperties.maMacroLinks,
++                                         aElementToken == A_TOKEN( hlinkMouseOver ) );
+         case W_TOKEN( rFonts ):
+             if( rAttribs.hasAttribute(W_TOKEN(ascii)) )
+             {
+diff --git a/engine/oox/source/drawingml/textrun.cxx b/engine/oox/source/drawingml/textrun.cxx
+index 5418f76..126a8f0 100644
+--- a/engine/oox/source/drawingml/textrun.cxx
++++ b/engine/oox/source/drawingml/textrun.cxx
+@@ -35,6 +35,7 @@
+ #include <oox/token/properties.hxx>
+ #include <oox/token/tokens.hxx>
+ #include <comphelper/diagnose_ex.hxx>
++#include <comphelper/sequenceashashmap.hxx>
+ 
+ using namespace ::cpo::uno;
+ using namespace cpo::uno;
+@@ -172,6 +173,20 @@ sal_Int32 TextRun::insertAt(
+ 
+                 PropertySet aFieldTextPropSet( xTextFieldCursor );
+                 aTextCharacterProps.pushToPropSet( aFieldTextPropSet, rFilterBase );
++
++                if (aFieldTextPropSet.hasProperty(PROP_CharInteropGrabBag))
++                {
++                    comphelper::SequenceAsHashMap aGrabBag(
++                        aFieldTextPropSet.getAnyProperty(PROP_CharInteropGrabBag));
++                    // 글머리: 글자 속성은 앞 글자에서 이어지므로 앞 연결의 매크로를 먼저 지운다
++                    const size_t nInherited = aGrabBag.erase(u"mso-hlinkClick"_ustr)
++                                              + aGrabBag.erase(u"mso-hlinkHover"_ustr);
++                    for (const PropertyValue& rLink : maTextCharacterProperties.maMacroLinks)
++                        aGrabBag[rLink.Name] = rLink.Value;
++                    if (nInherited || !maTextCharacterProperties.maMacroLinks.empty())
++                        aFieldTextPropSet.setProperty(PROP_CharInteropGrabBag,
++                                                      aGrabBag.getAsConstPropertyValueList());
++                }
+             }
+             else
+             {
+diff --git a/engine/oox/source/export/chartexport.cxx b/engine/oox/source/export/chartexport.cxx
+index 2cb5625..1717add 100644
+--- a/engine/oox/source/export/chartexport.cxx
++++ b/engine/oox/source/export/chartexport.cxx
+@@ -1156,6 +1156,7 @@ void ChartExport::WriteChartObj( const Reference< XShape >& xShape, sal_Int32 nI
+ 
+         mpFS->singleElementNS(XML_a, XML_hlinkClick, FSNS(XML_r, XML_id), sRelId);
+     }
++    WriteMacroLinks(xShape);
+ 
+     if (bIsChartex) {
+         pFS->startElement(FSNS(XML_a, XML_extLst));
+diff --git a/engine/oox/source/export/drawingml.cxx b/engine/oox/source/export/drawingml.cxx
+index 7e03a22..6c59b1c 100644
+--- a/engine/oox/source/export/drawingml.cxx
++++ b/engine/oox/source/export/drawingml.cxx
+@@ -111,6 +111,7 @@
+ #include <com/sun/star/text/XTextField.hpp>
+ #include <com/sun/star/text/XTextRange.hpp>
+ #include <com/sun/star/text/XTextFrame.hpp>
++#include <com/sun/star/presentation/ClickAction.hpp>
+ #include <com/sun/star/style/CaseMap.hpp>
+ #include <com/sun/star/xml/dom/XNodeList.hpp>
+ #include <com/sun/star/xml/sax/Writer.hpp>
+@@ -121,6 +122,7 @@
+ #include <com/sun/star/drawing/RectanglePoint.hpp>
+ 
+ #include <comphelper/propertyvalue.hxx>
++#include <comphelper/hash.hxx>
+ #include <comphelper/sequenceashashmap.hxx>
+ #include <basegfx/units/Length.hxx>
+ #include <comphelper/random.hxx>
+@@ -1891,6 +1893,83 @@ void DrawingML::WriteMediaNonVisualProperties(const cpo::uno::Reference<css::dra
+     GetFS()->endElementNS(XML_p, XML_nvPr);
+ }
+ 
++void DrawingML::WriteMacroLink(sal_Int32 nElement, const Any& rLink, bool bKeepsTextColor)
++{
++    if (!rLink.hasValue())
++        return;
++
++    const comphelper::SequenceAsHashMap aLink(rLink);
++    const OUString sAction = aLink.getUnpackedValueOrDefault(u"action"_ustr, OUString());
++    const OUString sTooltip = aLink.getUnpackedValueOrDefault(u"tooltip"_ustr, OUString());
++
++    // 글머리: SmartArt 그림 파일은 머리에 r 이름공간을 적지 않아 여기서 적어야 한다
++    mpFS->startElementNS(
++        XML_a, nElement, FSNS(XML_xmlns, XML_r),
++        sax_fastparser::UseIf(mpFB->getNamespaceURL(OOX_NS(officeRel)), isDiagaramExport()),
++        FSNS(XML_r, XML_id), "", XML_action, sax_fastparser::UseIf(sAction, !sAction.isEmpty()),
++        XML_tooltip, sax_fastparser::UseIf(sTooltip, !sTooltip.isEmpty()), XML_highlightClick,
++        sax_fastparser::UseIf("1", aLink.getUnpackedValueOrDefault(u"highlightClick"_ustr, false)),
++        XML_endSnd,
++        sax_fastparser::UseIf("1", aLink.getUnpackedValueOrDefault(u"endSnd"_ustr, false)));
++
++    const Sequence<sal_Int8> aSound
++        = aLink.getUnpackedValueOrDefault(u"sound"_ustr, Sequence<sal_Int8>());
++    if (aSound.hasElements())
++    {
++        // 글머리: 같은 소리를 단추마다 따로 담지 않으려고 내용으로 파일 이름을 짓는다
++        const OUString sFile
++            = "media/sound_"
++              + OUString::fromUtf8(comphelper::hashToString(comphelper::Hash::calculateHash(
++                    aSound.getConstArray(), aSound.getLength(), comphelper::HashType::MD5)))
++              + ".wav";
++        const OUString sPath = GetComponentDir() + "/" + sFile;
++        if (mpFB->reservePartPath(sPath))
++        {
++            Reference<XOutputStream> xOutStream
++                = mpFB->openFragmentStream(sPath, u"audio/x-wav"_ustr);
++            xOutStream->writeBytes(aSound);
++            xOutStream->closeOutput();
++        }
++        const OUString sTarget = GetRelationCompPrefix() + sFile;
++        const OUString sRelId = mpFB->addRelation(
++            mpFS->getOutputStream(), oox::getRelationship(Relationship::AUDIO), sTarget);
++        const OUString sName = aLink.getUnpackedValueOrDefault(u"soundName"_ustr, OUString());
++        mpFS->singleElementNS(XML_a, XML_snd, FSNS(XML_r, XML_embed), sRelId, XML_name,
++                              sax_fastparser::UseIf(sName, !sName.isEmpty()));
++    }
++    if (bKeepsTextColor)
++        writeLinkColourExtension(mpFS);
++    mpFS->endElementNS(XML_a, nElement);
++}
++
++void DrawingML::WriteMacroLinks(const Reference<XShape>& xShape, bool bClickWritten)
++{
++    SdrObject* pObject = SdrObject::getSdrObjectFromXShape(xShape);
++    if (!pObject)
++        return;
++
++    Any aAny;
++    pObject->GetGrabBagItem(aAny);
++    const comphelper::SequenceAsHashMap aGrabBag(aAny);
++
++    // 글머리: 사용자가 누를 때의 동작을 새로 걸었으면 그것이 이미 쓰였으므로 매크로는 쓰지 않는다
++    presentation::ClickAction eClickAction = presentation::ClickAction_NONE;
++    if (GetProperty(xShape, u"OnClick"_ustr))
++        mAny >>= eClickAction;
++    bClickWritten = bClickWritten || eClickAction != presentation::ClickAction_NONE;
++    for (const OUString& rName : { u"URL"_ustr, u"Bookmark"_ustr })
++    {
++        OUString sLink;
++        if (GetProperty(xShape, rName))
++            mAny >>= sLink;
++        bClickWritten = bClickWritten || !sLink.isEmpty();
++    }
++
++    if (!bClickWritten)
++        WriteMacroLink(XML_hlinkClick, aGrabBag.getValue(u"mso-hlinkClick"_ustr));
++    WriteMacroLink(XML_hlinkHover, aGrabBag.getValue(u"mso-hlinkHover"_ustr));
++}
++
+ void DrawingML::WriteImageBrightnessContrastTransparence(uno::Reference<beans::XPropertySet> const & rXPropSet)
+ {
+     sal_Int16 nBright = 0;
+@@ -3211,6 +3290,7 @@ void DrawingML::WriteRunProperties(const Reference<XPropertySet>& rRun, sal_Int3
+     }
+ 
+     // field properties starts here
++    bool bClickWritten = false;
+     if (GetProperty(rXPropSet, u"URL"_ustr))
+     {
+         OUString sURL;
+@@ -3218,6 +3298,7 @@ void DrawingML::WriteRunProperties(const Reference<XPropertySet>& rRun, sal_Int3
+         mAny >>= sURL;
+         if (!sURL.isEmpty())
+         {
++            bClickWritten = true;
+             // The tooltip is the Title; the Name serves older documents
+             OUString sTooltip;
+             if (GetProperty(rXPropSet, u"Title"_ustr))
+@@ -3268,6 +3349,17 @@ void DrawingML::WriteRunProperties(const Reference<XPropertySet>& rRun, sal_Int3
+             mpFS->endElementNS(XML_a, XML_hlinkClick);
+         }
+     }
++    // 글머리: 매크로만 건 글자는 주소가 빈 URL 필드로 들어와 있다
++    if (rRunInput.bIsField && GetProperty(rRun, u"CharInteropGrabBag"_ustr))
++    {
++        const comphelper::SequenceAsHashMap aGrabBag(mAny);
++        const bool bKeepsTextColor = linkKeepsTheColourOfItsText(rRun);
++        if (!bClickWritten)
++            WriteMacroLink(XML_hlinkClick, aGrabBag.getValue(u"mso-hlinkClick"_ustr),
++                           bKeepsTextColor);
++        WriteMacroLink(XML_hlinkMouseOver, aGrabBag.getValue(u"mso-hlinkHover"_ustr),
++                       bKeepsTextColor);
++    }
+     mpFS->endElementNS( XML_a, nElement );
+ }
+ 
+diff --git a/engine/oox/source/export/shapes.cxx b/engine/oox/source/export/shapes.cxx
+index 25512f4..8c9bcc0 100644
+--- a/engine/oox/source/export/shapes.cxx
++++ b/engine/oox/source/export/shapes.cxx
+@@ -419,48 +419,6 @@ static bool IsHiddenShape(Reference<XPropertySet> const& xShape)
+     return !bVisible;
+ }
+ 
+-// 가져올 때 보관한 매크로 연결을 되돌려 쓴다. 사용자가 다른 연결을 새로 걸었으면 그것이 우선이다
+-static void WriteMacroLink(FSHelperPtr const& pFS, Reference<XPropertySet> const& xShape)
+-{
+-    Reference<XPropertySetInfo> const xInfo(xShape->getPropertySetInfo());
+-    if (!xInfo->hasPropertyByName(u"InteropGrabBag"_ustr))
+-        return;
+-
+-    OUString sAction, sTooltip;
+-    bool bHighlightClick = false;
+-    cpo::uno::Sequence<beans::PropertyValue> aGrabBagProps;
+-    xShape->getPropertyValue(u"InteropGrabBag"_ustr) >>= aGrabBagProps;
+-    for (auto const& it : aGrabBagProps)
+-    {
+-        if (it.Name == u"mso-hlinkClick-macro"_ustr)
+-            it.Value >>= sAction;
+-        else if (it.Name == u"mso-hlinkClick-tooltip"_ustr)
+-            it.Value >>= sTooltip;
+-        else if (it.Name == u"mso-hlinkClick-highlightClick"_ustr)
+-            it.Value >>= bHighlightClick;
+-    }
+-    if (sAction.isEmpty())
+-        return;
+-
+-    presentation::ClickAction eClickAction = presentation::ClickAction_NONE;
+-    if (xInfo->hasPropertyByName(u"OnClick"_ustr))
+-        xShape->getPropertyValue(u"OnClick"_ustr) >>= eClickAction;
+-    if (eClickAction != presentation::ClickAction_NONE)
+-        return;
+-    for (auto const& rName : { u"URL"_ustr, u"Bookmark"_ustr })
+-    {
+-        OUString sLink;
+-        if (xInfo->hasPropertyByName(rName))
+-            xShape->getPropertyValue(rName) >>= sLink;
+-        if (!sLink.isEmpty())
+-            return;
+-    }
+-
+-    pFS->singleElementNS(XML_a, XML_hlinkClick, FSNS(XML_r, XML_id), "", XML_action, sAction,
+-                         XML_tooltip, sax_fastparser::UseIf(sTooltip, !sTooltip.isEmpty()),
+-                         XML_highlightClick, sax_fastparser::UseIf("1", bHighlightClick));
+-}
+-
+ static void AddExtLst(FSHelperPtr const& pFS, Reference<XPropertySet> const& xShape)
+ {
+     if (xShape->getPropertySetInfo()->hasPropertyByName(u"Decorative"_ustr)
+@@ -585,6 +543,7 @@ ShapeExport& ShapeExport::WriteGroupShape(const uno::Reference<drawing::XShape>&
+                             XML_hidden, sax_fastparser::UseIf("1", IsHiddenShape(xShapeProps)),
+                             XML_descr, sax_fastparser::UseIf(sDescr, !sDescr.isEmpty()),
+                             XML_title, sax_fastparser::UseIf(sTitle, !sTitle.isEmpty()));
++        WriteMacroLinks(xShape);
+         AddExtLst(pFS, xShapeProps);
+         pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+         pFS->singleElementNS(mnXmlNamespace, XML_cNvGrpSpPr);
+@@ -1125,7 +1084,7 @@ ShapeExport& ShapeExport::WriteCustomShape( const Reference< XShape >& xShape )
+                     XML_a, XML_hlinkClick, FSNS(XML_r, XML_id), sRelId, XML_action,
+                     sBookmark.isEmpty() ? "ppaction://noaction" : "ppaction://hlinksldjump");
+         }
+-        WriteMacroLink(pFS, xShape);
++        WriteMacroLinks(xShape);
+         AddExtLst(pFS, xShape);
+         pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+ 
+@@ -1498,7 +1457,7 @@ ShapeExport& ShapeExport::WriteGraphicObjectShape( const Reference< XShape >& xS
+     return *this;
+ }
+ 
+-void ShapeExport::WriteGraphicObjectShapePart( const Reference< XShape >& xShape, const Graphic* pGraphic )
++void ShapeExport::WriteGraphicObjectShapePart( const Reference< XShape >& xShape, const Graphic* pGraphic, bool bInsideOleFrame )
+ {
+     SAL_INFO("oox.shape", "write graphic object shape");
+ 
+@@ -1628,8 +1587,9 @@ void ShapeExport::WriteGraphicObjectShapePart( const Reference< XShape >& xShape
+                                   sBookmark.isEmpty() ? "ppaction://noaction"
+                                                       : "ppaction://hlinksldjump");
+     }
+-    if (!bHasMediaURL)
+-        WriteMacroLink(pFS, xShape);
++    // 글머리: OLE의 매크로 연결은 바깥 틀에 쓰므로 안쪽 그림에는 쓰지 않는다
++    if (!bInsideOleFrame)
++        WriteMacroLinks(xShape, bHasMediaURL);
+     AddExtLst(pFS, xShape);
+     pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+ 
+@@ -2130,6 +2090,7 @@ ShapeExport& ShapeExport::WriteConnectorShape( const Reference< XShape >& xShape
+             XML_descr, sax_fastparser::UseIf(sDescr, !sDescr.isEmpty()),
+             XML_hidden, sax_fastparser::UseIf("1", IsHiddenShape(xShape)),
+             XML_title, sax_fastparser::UseIf(sTitle, !sTitle.isEmpty()));
++        WriteMacroLinks(xShape);
+         AddExtLst(pFS, xShape);
+         pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+         // non visual connector shape drawing properties
+@@ -2228,6 +2189,7 @@ ShapeExport& ShapeExport::WriteLineShape( const Reference< XShape >& xShape )
+                               XML_descr, GetOptionalString(xShape, u"Description"_ustr),
+                               XML_hidden, sax_fastparser::UseIf("1", IsHiddenShape(xShape)),
+                               XML_title, GetOptionalString(xShape, u"Title"_ustr));
++        WriteMacroLinks(xShape);
+         AddExtLst(pFS, xShape);
+         pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+     }
+@@ -2269,7 +2231,7 @@ ShapeExport& ShapeExport::WriteNonVisualDrawingProperties( const Reference< XSha
+     pFS->startElementNS(mnXmlNamespace, XML_cNvPr,
+                               XML_id, OString::number(GetNewShapeID(xShape)),
+                               XML_name, pName );
+-    WriteMacroLink(pFS, xShape);
++    WriteMacroLinks(xShape);
+     AddExtLst(pFS, xShape);
+     pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+ 
+@@ -2952,6 +2914,7 @@ ShapeExport& ShapeExport::WriteTableShape( const Reference< XShape >& xShape )
+                           XML_descr, GetOptionalString(xShape, u"Description"_ustr),
+                           XML_hidden, sax_fastparser::UseIf("1", IsHiddenShape(xShape)),
+                           XML_title, GetOptionalString(xShape, u"Title"_ustr));
++    WriteMacroLinks(xShape);
+     AddExtLst(pFS, xShape);
+     pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+ 
+@@ -2998,7 +2961,7 @@ ShapeExport& ShapeExport::WriteTextShape( const Reference< XShape >& xShape )
+ 
+             mpFS->singleElementNS(XML_a, XML_hlinkClick, FSNS(XML_r, XML_id), sRelId);
+         }
+-        WriteMacroLink(pFS, xShape);
++        WriteMacroLinks(xShape);
+         AddExtLst(pFS, xShape);
+         pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+     }
+@@ -3315,6 +3278,7 @@ ShapeExport& ShapeExport::WriteOLE2Shape( const Reference< XShape >& xShape )
+                            XML_id,     OString::number(GetNewShapeID(xShape)),
+                            XML_name,   GetShapeName(xShape),
+                            XML_hidden, sax_fastparser::UseIf("1", IsHiddenShape(xShape)));
++    WriteMacroLinks(xShape);
+     AddExtLst(mpFS, xShape);
+     mpFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+ 
+@@ -3358,7 +3322,7 @@ ShapeExport& ShapeExport::WriteOLE2Shape( const Reference< XShape >& xShape )
+     {
+         const Graphic* pGraphic = pOle2Obj->GetGraphic();
+         if (pGraphic)
+-            WriteGraphicObjectShapePart(xShape, pGraphic);
++            WriteGraphicObjectShapePart(xShape, pGraphic, /*bInsideOleFrame=*/true);
+         else // Required for MSO
+             WriteEmptyGraphic(mpFS, GetNewShapeID(xShape));
+     }
+diff --git a/engine/oox/source/ppt/pptshapegroupcontext.cxx b/engine/oox/source/ppt/pptshapegroupcontext.cxx
+index c7dc2cc..555216d 100644
+--- a/engine/oox/source/ppt/pptshapegroupcontext.cxx
++++ b/engine/oox/source/ppt/pptshapegroupcontext.cxx
+@@ -89,6 +89,9 @@ ContextHandlerRef PPTShapeGroupContext::onCreateContext( sal_Int32 aElementToken
+         if( rAttribs.hasAttribute( XML_idx ) )
+             mpGroupShapePtr->setSubTypeIndex( rAttribs.getInteger( XML_idx, 0 ) );
+         break;
++    case A_TOKEN( hlinkClick ):
++    case A_TOKEN( hlinkHover ):
++        return ShapeGroupContext::onCreateContext( aElementToken, rAttribs );
+     // nvSpPr CT_ShapeNonVisual end
+ 
+     case PPT_TOKEN( grpSpPr ):

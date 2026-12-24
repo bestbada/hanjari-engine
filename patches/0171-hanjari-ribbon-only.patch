@@ -1,0 +1,48 @@
+diff --git a/browser/src/control/Control.UIManager.ts b/browser/src/control/Control.UIManager.ts
+index 32459ac..29ea52b 100644
+--- a/browser/src/control/Control.UIManager.ts
++++ b/browser/src/control/Control.UIManager.ts
+@@ -328,10 +328,8 @@ class UIManager extends window.L.Control {
+ 	 * Determines whether to use notebookbar mode based on user preferences.
+ 	 */
+ 	shouldUseNotebookbarMode(): boolean {
+-		const forceCompact = window.prefs.get('compactMode', null); // getBoolean() does not accept null as the default value
+-		// all other cases should default to notebookbar
+-		const shouldUseClassic = (window.userInterfaceMode === 'classic' && forceCompact == null) || forceCompact === 'true';
+-		return !shouldUseClassic;
++		// 글머리: 화면은 단추 줄 하나뿐이다. 앞서 옛 메뉴 화면으로 바꿔 저장해 둔 사람도 단추 줄로 연다
++		return true;
+ 	}
+ 
+ 	// Dark mode toggle
+@@ -1984,6 +1982,10 @@ class UIManager extends window.L.Control {
+ 		if (window.mode.phoneView())
+ 			return;
+ 
++		// 글머리: 옛 메뉴 화면으로는 바꾸지 않는다
++		if (!['notebookbar'].includes(uiMode.mode))
++			return;
++
+ 		var currentMode = this.getCurrentMode();
+ 
+ 		if (uiMode.mode === currentMode && !uiMode.force)
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index 09888b2..3129736 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -1385,8 +1385,13 @@
+ 		},
+ 	};
+ 	const NAMES = { Review: '협업', Picture: '그림' };
+-	// 관리자용이라 화면에 내지 않던 것. "더 보기"로도 되살리지 않는다
+-	const ADMIN = ['server-audit', 'validatesidebara11y', 'validatedialogsa11y'];
++	// 관리자용이거나 기존에 없는 화면(엔진의 옛 메뉴)으로 바꾸는 것. "더 보기"로도 되살리지 않는다
++	const ADMIN = [
++		'server-audit',
++		'validatesidebara11y',
++		'validatedialogsa11y',
++		'toggleuimode',
++	];
+ 
+ 	for (const name in MENUS)
+ 		JSDialog.MenuDefinitions.set(

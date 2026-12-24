@@ -1,0 +1,23 @@
+diff --git a/engine/sw/source/core/doc/notxtfrm.cxx b/engine/sw/source/core/doc/notxtfrm.cxx
+index 59829e1..cc04aa0 100644
+--- a/engine/sw/source/core/doc/notxtfrm.cxx
++++ b/engine/sw/source/core/doc/notxtfrm.cxx
+@@ -66,6 +66,7 @@
+ #include <drawinglayer/processor2d/baseprocessor2d.hxx>
+ #include <drawinglayer/primitive2d/graphicprimitive2d.hxx>
+ #include <VectorCollector.hxx>
++#include <comphelper/kit.hxx>
+ #include <comphelper/scopeguard.hxx>
+ #include <vcl/gdimtf.hxx>
+ #include <vcl/virdev.hxx>
+@@ -815,6 +816,10 @@ void SwNoTextFrame::SwClientNotify(const SwModify& rModify, const SfxHint& rHint
+                         // potentially painted
+                         if(GetUpper())
+                         {
++                            // 글머리: 돌려도 자리와 크기가 그대로면(정사각형 90도, 모든 그림 180도) 화면을 다시 그리라는
++                            // 알림이 나가지 않았다. 그림 자리를 바로 알린다
++                            if (pVSh && comphelper::COKit::isActive())
++                                pVSh->InvalidateWindows(GetUpper()->getFrameArea());
+                             GetUpper()->InvalidateAll_();
+                         }
+ 

@@ -1,0 +1,350 @@
+diff --git a/engine/include/oox/ole/axbinarywriter.hxx b/engine/include/oox/ole/axbinarywriter.hxx
+index 9c7af28..60dd35b 100644
+--- a/engine/include/oox/ole/axbinarywriter.hxx
++++ b/engine/include/oox/ole/axbinarywriter.hxx
+@@ -95,6 +95,8 @@ public:
+     /** Write a string property to the stream, the respective flag
+         in the property mask is set. */
+     void                writeStringProperty( OUString& orValue );
++    // 글머리: 그림은 finalizeExport()에서 쓰므로 그때까지 rPicData가 살아 있어야 한다
++    void                writePictureProperty( const StreamDataSequence& rPicData );
+ 
+     /** Skips the next property clears the respective
+         flag in the property mask. */
+@@ -142,6 +144,12 @@ private:
+     /** Stream property for a picture or mouse icon. */
+     struct PictureProperty final : public ComplexProperty
+     {
++    private:
++        const StreamDataSequence& mrPicData;
++
++    public:
++        explicit            PictureProperty( const StreamDataSequence& rPicData ) :
++                                mrPicData( rPicData ) {}
+         virtual bool        writeProperty( AxAlignedOutputStream& rOutStrm ) override;
+     };
+ 
+diff --git a/engine/include/oox/ole/axcontrol.hxx b/engine/include/oox/ole/axcontrol.hxx
+index 1bc7f58..a1b949d 100644
+--- a/engine/include/oox/ole/axcontrol.hxx
++++ b/engine/include/oox/ole/axcontrol.hxx
+@@ -309,6 +309,14 @@ public:
+                             const StreamDataSequence& rPicData,
+                             sal_Int32 nPicSizeMode ) const;
+ 
++    static void         convertToAxPicture(
++                            PropertySet const & rPropSet,
++                            StreamDataSequence& orPicData );
++    static void         convertToAxPicture(
++                            PropertySet const & rPropSet,
++                            StreamDataSequence& orPicData,
++                            sal_uInt32& ornPicturePos );
++
+     /** Converts the Forms 2.0 value for checked/unchecked/dontknow to UNO
+         properties. */
+     static void         convertAxState(
+@@ -571,6 +579,7 @@ public:
+ 
+     virtual ApiControlType getControlType() const override;
+     virtual void        convertProperties( PropertyMap& rPropMap, const ControlConverter& rConv ) const override;
++    virtual void        convertFromProperties( PropertySet& rPropSet, const ControlConverter& rConv ) override;
+ 
+ private:
+     StreamDataSequence  maPictureData;      ///< Binary picture stream.
+diff --git a/engine/include/oox/ole/olehelper.hxx b/engine/include/oox/ole/olehelper.hxx
+index 0d4e137..a1ed297 100644
+--- a/engine/include/oox/ole/olehelper.hxx
++++ b/engine/include/oox/ole/olehelper.hxx
+@@ -128,6 +128,9 @@ namespace OleHelper
+     OOX_DLLPUBLIC bool         importStdPic(
+                             StreamDataSequence& orGraphicData,
+                             BinaryInputStream& rInStrm );
++    void                       exportStdPic(
++                            BinaryOutputStream& rOutStrm,
++                            const StreamDataSequence& rGraphicData );
+ }
+ 
+ class OOX_DLLPUBLIC OleFormCtrlExportHelper final
+diff --git a/engine/oox/source/ole/axbinarywriter.cxx b/engine/oox/source/ole/axbinarywriter.cxx
+index 2c42995..bf159cf 100644
+--- a/engine/oox/source/ole/axbinarywriter.cxx
++++ b/engine/oox/source/ole/axbinarywriter.cxx
+@@ -7,6 +7,7 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  */
+ #include <oox/ole/axbinarywriter.hxx>
++#include <oox/ole/olehelper.hxx>
+ 
+ namespace oox::ole {
+ 
+@@ -107,6 +108,12 @@ bool AxBinaryPropertyWriter::StringProperty::writeProperty( AxAlignedOutputStrea
+     return true;
+ }
+ 
++bool AxBinaryPropertyWriter::PictureProperty::writeProperty( AxAlignedOutputStream& rOutStrm )
++{
++    OleHelper::exportStdPic( rOutStrm, mrPicData );
++    return true;
++}
++
+ AxBinaryPropertyWriter::AxBinaryPropertyWriter( BinaryOutputStream& rOutStrm, bool b64BitPropFlags ) :
+     maOutStrm( rOutStrm ),
+     mnPropFlags( 0x0 ),
+@@ -148,6 +155,18 @@ void AxBinaryPropertyWriter::writeStringProperty( OUString& orValue )
+     startNextProperty();
+ }
+ 
++void AxBinaryPropertyWriter::writePictureProperty( const StreamDataSequence& rPicData )
++{
++    if( !rPicData.hasElements() )
++    {
++        skipProperty();
++        return;
++    }
++    startNextProperty();
++    maOutStrm.writeAligned< sal_Int16 >( -1 );
++    maStreamProps.push_back( ComplexPropVector::value_type( std::make_shared<PictureProperty>( rPicData ) ) );
++}
++
+ void AxBinaryPropertyWriter::finalizeExport()
+ {
+     // write large properties
+diff --git a/engine/oox/source/ole/axcontrol.cxx b/engine/oox/source/ole/axcontrol.cxx
+index 125dcb2..19e3fe2 100644
+--- a/engine/oox/source/ole/axcontrol.cxx
++++ b/engine/oox/source/ole/axcontrol.cxx
+@@ -51,8 +51,12 @@
+ #include <com/sun/star/table/CellRangeAddress.hpp>
+ #include <rtl/tencinfo.h>
+ #include <osl/diagnose.h>
++#include <tools/stream.hxx>
+ #include <utility>
++#include <vcl/cvtgrf.hxx>
+ #include <vcl/font.hxx>
++#include <vcl/gfxlink.hxx>
++#include <vcl/graph.hxx>
+ #include <vcl/outdev.hxx>
+ #include <vcl/settings.hxx>
+ #include <vcl/svapp.hxx>
+@@ -501,6 +505,52 @@ void ControlConverter::convertAxPicture( PropertyMap& rPropMap, const StreamData
+     rPropMap.setProperty( PROP_ScaleMode, nScaleMode );
+ }
+ 
++void ControlConverter::convertToAxPicture( PropertySet const & rPropSet, StreamDataSequence& orPicData )
++{
++    orPicData = StreamDataSequence();
++    uno::Reference<graphic::XGraphic> xGraphic;
++    if( !rPropSet.getProperty( xGraphic, PROP_Graphic ) || !xGraphic.is() )
++        return;
++
++    const Graphic aGraphic( xGraphic );
++    const GfxLink aLink = aGraphic.GetGfxLink();
++    switch( aLink.GetType() )
++    {
++        case GfxLinkType::NativeGif:
++        case GfxLinkType::NativeJpg:
++        case GfxLinkType::NativeWmf:
++        case GfxLinkType::NativeBmp:
++            orPicData = StreamDataSequence(
++                reinterpret_cast< const sal_Int8* >( aLink.GetData() ), aLink.GetDataSize() );
++        break;
++        default:
++        {
++            // 글머리: MS Forms의 그림 칸(StdPicture)은 PNG 등을 읽지 못해 BMP로 바꿔 쓴다
++            SvMemoryStream aStream;
++            if( GraphicConverter::Export( aStream, aGraphic, ConvertDataFormat::BMP ) == ERRCODE_NONE )
++                orPicData = StreamDataSequence(
++                    static_cast< const sal_Int8* >( aStream.GetData() ), aStream.TellEnd() );
++        }
++    }
++}
++
++void ControlConverter::convertToAxPicture( PropertySet const & rPropSet, StreamDataSequence& orPicData, sal_uInt32& ornPicturePos )
++{
++    // 글머리: awt::ImagePosition의 값을 번호로 쓰므로 순서를 바꾸면 안 된다
++    static const sal_uInt32 spnPicturePos[] =
++    {
++        AX_PICPOS_LEFTTOP,    AX_PICPOS_LEFTCENTER,  AX_PICPOS_LEFTBOTTOM,
++        AX_PICPOS_RIGHTTOP,   AX_PICPOS_RIGHTCENTER, AX_PICPOS_RIGHTBOTTOM,
++        AX_PICPOS_ABOVELEFT,  AX_PICPOS_ABOVECENTER, AX_PICPOS_ABOVERIGHT,
++        AX_PICPOS_BELOWLEFT,  AX_PICPOS_BELOWCENTER, AX_PICPOS_BELOWRIGHT,
++        AX_PICPOS_CENTER
++    };
++    sal_Int16 nImagePos = ImagePosition::AboveCenter;
++    rPropSet.getProperty( nImagePos, PROP_ImagePosition );
++    ornPicturePos = STATIC_ARRAY_SELECT( spnPicturePos, nImagePos, AX_PICPOS_ABOVECENTER );
++    convertToAxPicture( rPropSet, orPicData );
++}
++
+ void ControlConverter::convertAxState( PropertyMap& rPropMap,
+         std::u16string_view rValue, sal_Int32 nMultiSelect, ApiDefaultStateMode eDefStateMode, bool bAwtModel )
+ {
+@@ -1023,10 +1073,14 @@ void AxCommandButtonModel::exportBinaryModel( BinaryOutputStream& rOutStrm )
+         aWriter.skipProperty(); // default backcolour
+     aWriter.writeIntProperty< sal_uInt32 >( mnFlags );
+     aWriter.writeStringProperty( maCaption );
+-    aWriter.skipProperty(); // pict pos
++    // 글머리: 그림과 자리를 건너뛰면 저장할 때 단추의 그림이 사라진다
++    if ( maPictureData.hasElements() )
++        aWriter.writeIntProperty< sal_uInt32 >( mnPicturePos );
++    else
++        aWriter.skipProperty(); // pict pos
+     aWriter.writePairProperty( maSize );
+     aWriter.skipProperty(); // mouse pointer
+-    aWriter.skipProperty(); // picture data
++    aWriter.writePictureProperty( maPictureData );
+     aWriter.skipProperty(); // accelerator
+     aWriter.writeBoolProperty( mbFocusOnClick ); // binary flag means "do not take focus"
+     aWriter.skipProperty(); // mouse icon
+@@ -1090,6 +1144,8 @@ void AxCommandButtonModel::convertFromProperties( PropertySet& rPropSet, const C
+     ControlConverter::convertToMSColor( rPropSet, PROP_TextColor, mnTextColor );
+     ControlConverter::convertToMSColor( rPropSet, PROP_BackgroundColor, mnBackColor );
+ 
++    ControlConverter::convertToAxPicture( rPropSet, maPictureData, mnPicturePos );
++
+     AxFontDataModel::convertFromProperties( rPropSet, rConv );
+ }
+ 
+@@ -1297,7 +1353,7 @@ void AxImageModel::exportBinaryModel( BinaryOutputStream& rOutStrm )
+     aWriter.writeIntProperty< sal_uInt8 >( mnPicSizeMode );
+     aWriter.writeIntProperty< sal_uInt8 >( mnSpecialEffect );
+     aWriter.writePairProperty( maSize );
+-    aWriter.skipProperty(); //maPictureData );
++    aWriter.writePictureProperty( maPictureData );
+     aWriter.writeIntProperty< sal_uInt8 >( mnPicAlign );
+     aWriter.writeBoolProperty( mbPicTiling );
+     aWriter.writeIntProperty< sal_uInt32 >( mnFlags );
+@@ -1342,6 +1398,29 @@ void AxImageModel::convertProperties( PropertyMap& rPropMap, const ControlConver
+     AxControlModelBase::convertProperties( rPropMap, rConv );
+ }
+ 
++// 글머리: 이 함수가 없으면 그림 컨트롤을 저장할 때 그림, 크기 맞춤, 테두리가 기본값으로 바뀐다
++void AxImageModel::convertFromProperties( PropertySet& rPropSet, const ControlConverter& /*rConv*/ )
++{
++    bool bRes = false;
++    if ( rPropSet.getProperty( bRes, PROP_Enabled ) )
++        setFlag( mnFlags, AX_FLAGS_ENABLED, bRes );
++
++    ControlConverter::convertToMSColor( rPropSet, PROP_BackgroundColor, mnBackColor );
++    // 글머리: 가져오기가 투명한 컨트롤의 배경색을 비워 두므로, 비었으면 투명으로 되돌린다
++    setFlag( mnFlags, AX_FLAGS_OPAQUE, mnBackColor != 0 );
++    ControlConverter::convertToAxBorder( rPropSet, mnBorderColor, mnBorderStyle, mnSpecialEffect );
++
++    sal_Int16 nScaleMode = ImageScaleMode::NONE;
++    rPropSet.getProperty( nScaleMode, PROP_ScaleMode );
++    switch( nScaleMode )
++    {
++        case ImageScaleMode::ANISOTROPIC:   mnPicSizeMode = AX_PICSIZE_STRETCH; break;
++        case ImageScaleMode::ISOTROPIC:     mnPicSizeMode = AX_PICSIZE_ZOOM;    break;
++        default:                            mnPicSizeMode = AX_PICSIZE_CLIP;
++    }
++    ControlConverter::convertToAxPicture( rPropSet, maPictureData );
++}
++
+ AxTabStripModel::AxTabStripModel() :
+     mnListIndex( 0 ),
+     mnTabStyle( 0 ),
+@@ -1540,7 +1619,10 @@ void AxMorphDataModelBase::exportBinaryModel( BinaryOutputStream& rOutStrm )
+         aWriter.writeStringProperty( maCaption );
+     else
+         aWriter.skipProperty(); // mnCaption
+-    aWriter.skipProperty(); // mnPicturePos );
++    if ( maPictureData.hasElements() )
++        aWriter.writeIntProperty< sal_uInt32 >( mnPicturePos );
++    else
++        aWriter.skipProperty(); // mnPicturePos );
+     if ( ( mnDisplayStyle == AX_DISPLAYSTYLE_COMBOBOX || mnDisplayStyle == AX_DISPLAYSTYLE_LISTBOX ||  mnDisplayStyle == AX_DISPLAYSTYLE_TEXT ) && mnBorderColor != AX_SYSCOLOR_WINDOWFRAME )
+        aWriter.writeIntProperty< sal_uInt32 >( mnBorderColor );
+     else
+@@ -1550,7 +1632,7 @@ void AxMorphDataModelBase::exportBinaryModel( BinaryOutputStream& rOutStrm )
+     else
+         aWriter.skipProperty(); //mnSpecialEffect
+     aWriter.skipProperty(); // mouse icon
+-    aWriter.skipProperty(); // maPictureData
++    aWriter.writePictureProperty( maPictureData );
+     aWriter.skipProperty(); // accelerator
+     aWriter.skipProperty(); // undefined
+     aWriter.writeBoolProperty(true); // must be 1 for morph
+@@ -1580,6 +1662,9 @@ void AxMorphDataModelBase::convertFromProperties( PropertySet& rPropSet, const C
+ {
+     if ( mnDisplayStyle == AX_DISPLAYSTYLE_OPTBUTTON )
+         rPropSet.getProperty( maGroupName, PROP_GroupName );
++    // 글머리: 그림을 가질 수 있는 것은 이 셋뿐이다
++    if ( mnDisplayStyle == AX_DISPLAYSTYLE_CHECKBOX || mnDisplayStyle == AX_DISPLAYSTYLE_OPTBUTTON || mnDisplayStyle == AX_DISPLAYSTYLE_TOGGLE )
++        ControlConverter::convertToAxPicture( rPropSet, maPictureData, mnPicturePos );
+     AxFontDataModel::convertFromProperties( rPropSet, rConv );
+ }
+ 
+diff --git a/engine/oox/source/ole/olehelper.cxx b/engine/oox/source/ole/olehelper.cxx
+index 26bd909..45dfad4 100644
+--- a/engine/oox/source/ole/olehelper.cxx
++++ b/engine/oox/source/ole/olehelper.cxx
+@@ -319,6 +319,17 @@ bool OleHelper::importStdPic( StreamDataSequence& orGraphicData, BinaryInputStre
+     return !rInStrm.isEof() && (nStdPicId == OLE_STDPIC_ID) && (nBytes > 0) && (rInStrm.readData( orGraphicData, nReadSize ) == nBytes);
+ }
+ 
++void OleHelper::exportStdPic( BinaryOutputStream& rOutStrm, const StreamDataSequence& rGraphicData )
++{
++    SvGlobalName aStdPicId;
++    // 글머리: MakeId는 중괄호가 없는 GUID만 받는다
++    (void)aStdPicId.MakeId( std::u16string_view( u"" OLE_GUID_STDPIC ).substr( 1, 36 ) );
++    exportGuid( rOutStrm, aStdPicId );
++    rOutStrm.WriteUInt32( OLE_STDPIC_ID );
++    rOutStrm.WriteInt32( rGraphicData.getLength() );
++    rOutStrm.writeData( rGraphicData );
++}
++
+ static Reference< css::frame::XFrame > lcl_getFrame( const  Reference< css::frame::XModel >& rxModel )
+ {
+     Reference< css::frame::XFrame > xFrame;
+diff --git a/engine/sd/qa/unit/export-tests-ooxml6.cxx b/engine/sd/qa/unit/export-tests-ooxml6.cxx
+index d334d93..2e21af3 100644
+--- a/engine/sd/qa/unit/export-tests-ooxml6.cxx
++++ b/engine/sd/qa/unit/export-tests-ooxml6.cxx
+@@ -48,10 +48,13 @@
+ #include <com/sun/star/awt/FontPitch.hpp>
+ #include <com/sun/star/awt/FontSlant.hpp>
+ #include <com/sun/star/awt/FontUnderline.hpp>
++#include <com/sun/star/awt/ImagePosition.hpp>
++#include <com/sun/star/awt/ImageScaleMode.hpp>
+ #include <com/sun/star/drawing/EnhancedCustomShapeParameterPair.hpp>
+ #include <com/sun/star/drawing/FillStyle.hpp>
+ #include <com/sun/star/drawing/GraphicExportFilter.hpp>
+ #include <com/sun/star/drawing/TextHorizontalAdjust.hpp>
++#include <com/sun/star/graphic/XGraphic.hpp>
+ #include <com/sun/star/lang/IndexOutOfBoundsException.hpp>
+ #include <com/sun/star/lang/Locale.hpp>
+ #include <com/sun/star/lang/XComponent.hpp>
+@@ -763,6 +766,32 @@ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest6, testFormControlExport)
+     CPPUNIT_ASSERT_EQUAL(u"CheckBox1"_ustr, aNames[0]);
+ }
+ 
++// 글머리: 저장하면 컨트롤의 그림이 사라지던 것을 막는다
++CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest6, testPictureControlExport)
++{
++    // 글머리: 0~12는 그림 단추, 13~16은 그림 컨트롤이고 13만 원래 그림이 없다
++    createSdImpressDoc("pptx/activex_picture.pptx");
++    saveAndReload(TestFilter::PPTX);
++
++    uno::Reference<drawing::XDrawPage> xPage(getPage(0));
++    CPPUNIT_ASSERT_EQUAL(sal_Int32(17), xPage->getCount());
++    for (sal_Int32 nShape = 0; nShape < 17; ++nShape)
++    {
++        uno::Reference<drawing::XControlShape> xControlShape(xPage->getShapeByIndex(nShape),
++                                                             uno::UNO_QUERY_THROW);
++        uno::Reference<beans::XPropertySet> xModel(xControlShape->getControl(), uno::UNO_QUERY);
++        uno::Reference<graphic::XGraphic> xGraphic;
++        xModel->getPropertyValue(u"Graphic"_ustr) >>= xGraphic;
++        CPPUNIT_ASSERT_EQUAL(nShape != 13, xGraphic.is());
++        if (nShape == 12)
++            CPPUNIT_ASSERT_EQUAL(awt::ImagePosition::Centered,
++                                 xModel->getPropertyValue(u"ImagePosition"_ustr).get<sal_Int16>());
++        if (nShape == 15)
++            CPPUNIT_ASSERT_EQUAL(awt::ImageScaleMode::ANISOTROPIC,
++                                 xModel->getPropertyValue(u"ScaleMode"_ustr).get<sal_Int16>());
++    }
++}
++
+ // A fill whose theme color went out of date keeps the color it shows.
+ CPPUNIT_TEST_FIXTURE(SdOOXMLExportTest6, testFillWithStaleThemeColor)
+ {

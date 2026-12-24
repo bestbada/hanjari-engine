@@ -1,0 +1,40 @@
+diff --git a/engine/sw/source/uibase/wrtsh/move.cxx b/engine/sw/source/uibase/wrtsh/move.cxx
+--- a/engine/sw/source/uibase/wrtsh/move.cxx
++++ b/engine/sw/source/uibase/wrtsh/move.cxx
+@@ -17,6 +17,7 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <comphelper/kit.hxx>
+ #include <sfx2/bindings.hxx>
+ #include <sfx2/viewfrm.hxx>
+ #include <wrtsh.hxx>
+@@ -474,7 +475,9 @@
+     //position is longer on the stack.
+     //The new visible region is to be determined beforehand.
+     aTmpArea.SetPosY(aTmpArea.Pos().Y() + lOffset);
+-    if( aTmpArea.Contains(m_aDest) )
++    // 글머리: 폰·웹에서는 VisArea가 문서 전체라, 짧은 글에서는 옮긴 영역 밖에 끝 줄이 남는다.
++    // 화면은 커서를 따라오므로 묻지 않고 옮긴다
++    if( comphelper::COKit::isActive() || aTmpArea.Contains(m_aDest) )
+     {
+         if( bSelect )
+             SttSelect();
+@@ -600,11 +603,16 @@
+         // SwViewShell::StartAction();
+     PageMove eDir = lOffset > 0? MV_PAGE_DOWN: MV_PAGE_UP;
+         // Change of direction and stack present
+-    if( eDir != m_ePageMove && m_ePageMove != MV_NO && PopCursor( true, bSelect ))
++    // 글머리: 기존 한자리는 방향을 바꿔도 전 자리로 되돌아가지 않고 한 화면만큼 옮긴다
++    const bool bKit = comphelper::COKit::isActive();
++    if( !bKit && eDir != m_ePageMove && m_ePageMove != MV_NO && PopCursor( true, bSelect ))
+         return true;
+ 
+     const bool bRet = PushCursor(lOffset, bSelect);
+     m_ePageMove = eDir;
++    // 글머리: 더 내려갈 줄이 없으면 기존 한자리처럼 글의 끝까지 고른다
++    if( bKit && !bRet && bSelect && eDir == MV_PAGE_DOWN )
++        return EndOfSection( true );
+     return bRet;
+ }
+ 

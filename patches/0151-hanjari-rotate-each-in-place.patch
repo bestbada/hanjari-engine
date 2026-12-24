@@ -1,0 +1,37 @@
+diff --git a/engine/svx/source/svdraw/svdedtv1.cxx b/engine/svx/source/svdraw/svdedtv1.cxx
+--- a/engine/svx/source/svdraw/svdedtv1.cxx
++++ b/engine/svx/source/svdraw/svdedtv1.cxx
+@@ -1854,14 +1854,19 @@
+         bRotate = (nRotateAngle != 0_deg100);
+     }
+ 
++    // 글머리: 돌릴 각도만 오고 축이 없으면 고른 개체마다 제 가운데로 돌린다(기존 한자리의 90도 회전)
++    const bool bOwnCenters = rAttr.GetItemIfSet(SID_ATTR_TRANSFORM_DELTA_ANGLE)
++                             && !rAttr.GetItemIfSet(SID_ATTR_TRANSFORM_ROT_X)
++                             && !rAttr.GetItemIfSet(SID_ATTR_TRANSFORM_ROT_Y);
++
+     // position rotation point x
+     // With addPageMargin the caller counts the rotation point from the edge of the document,
+     // while this method counts from the edge of the page, so the margin comes off the point here.
+-    if(bRotate || rAttr.GetItemIfSet(SID_ATTR_TRANSFORM_ROT_X))
++    if((bRotate && !bOwnCenters) || rAttr.GetItemIfSet(SID_ATTR_TRANSFORM_ROT_X))
+         nRotateX = rAttr.Get(SID_ATTR_TRANSFORM_ROT_X).GetValue() - aPageMargin.X();
+ 
+     // position rotation point y
+-    if(bRotate || rAttr.GetItemIfSet(SID_ATTR_TRANSFORM_ROT_Y))
++    if((bRotate && !bOwnCenters) || rAttr.GetItemIfSet(SID_ATTR_TRANSFORM_ROT_Y))
+         nRotateY = rAttr.Get(SID_ATTR_TRANSFORM_ROT_Y).GetValue() - aPageMargin.Y();
+ 
+     // shearing
+@@ -1951,7 +1956,10 @@
+             GetSdrPageView()->PagePosToLogic(aRef);
+         }
+ 
+-        RotateMarkedObj(aRef,nRotateAngle);
++        if (bOwnCenters)
++            RotateMarkedObjIndividualCenters(nRotateAngle);
++        else
++            RotateMarkedObj(aRef,nRotateAngle);
+     }
+ 
+     // set rotation point position

@@ -1,0 +1,160 @@
+diff --git a/engine/sw/source/ui/frmdlg/cption.cxx b/engine/sw/source/ui/frmdlg/cption.cxx
+--- a/engine/sw/source/ui/frmdlg/cption.cxx
++++ b/engine/sw/source/ui/frmdlg/cption.cxx
+@@ -148,7 +148,15 @@
+ 
+     OUString sString;
+     SwPoolFormatId nPoolId = SwPoolFormatId::ZERO;
+-    if (eType & SelectionType::Graphic)
++    // 글머리: 본문에서 열면 커서가 있는 문단의 위나 아래에 넣는다(SwView::InsertCaption)
++    const bool bBody = !(eType & ~(SelectionType::Text | SelectionType::NumberList))
++                       && !rSh.GetFlyFrameFormat();
++    if (bBody)
++    {
++        nPoolId = SwPoolFormatId::COLL_LABEL_FIGURE;
++        sString = m_rView.GetOldGrfCat();
++    }
++    else if (eType & SelectionType::Graphic)
+     {
+         nPoolId = SwPoolFormatId::COLL_LABEL_FIGURE;
+ 
+@@ -234,7 +242,8 @@
+     }
+ 
+     // aPosBox
+-    if (eType == SelectionType::Graphic
++    if (bBody
++        || eType == SelectionType::Graphic
+         || eType == SelectionType::Table
+         || eType == (SelectionType::Table | SelectionType::NumberList)
+         || eType == (SelectionType::Table | SelectionType::Text)
+diff --git a/engine/sw/source/uibase/uiview/viewdlg2.cxx b/engine/sw/source/uibase/uiview/viewdlg2.cxx
+--- a/engine/sw/source/uibase/uiview/viewdlg2.cxx
++++ b/engine/sw/source/uibase/uiview/viewdlg2.cxx
+@@ -22,11 +22,13 @@
+ #include <svx/svdograf.hxx>
+ #include <svx/svdview.hxx>
+ #include <osl/diagnose.h>
++#include <fchrfmt.hxx>
+ #include <fldmgr.hxx>
+ #include <expfld.hxx>
+ #include <modcfg.hxx>
+ 
+ #include <swmodule.hxx>
++#include <swundo.hxx>
+ #include <view.hxx>
+ #include <wview.hxx>
+ #include <wrtsh.hxx>
+@@ -206,6 +208,66 @@
+     }
+ }
+ 
++/// 글머리: 커서가 있는 본문 문단의 위나 아래에 캡션 문단을 넣는다. 글의 차례는 SwDoc::InsertLabel과 같다
++static void lcl_InsertCaptionParagraph(SwWrtShell& rSh, const InsCaptionOpt& rOpt,
++                                       SwSetExpFieldType* pType)
++{
++    rSh.StartUndo(SwUndoId::INSERTLABEL);
++    rSh.EnterStdMode();
++    if (!rSh.IsSttOfPara() || !rSh.IsEndOfPara()) // 빈 문단은 그대로 쓴다
++    {
++        if (rOpt.GetPos())
++        {
++            rSh.EndPara();
++            rSh.SplitNode();
++        }
++        else
++        {
++            rSh.SttPara();
++            rSh.SplitNode();
++            rSh.SwCursorShell::Left(1, SwCursorSkipMode::Chars);
++        }
++    }
++
++    const UIName aStyle(rOpt.GetCategory());
++    SwTextFormatColl* pColl = aStyle.isEmpty() ? nullptr : rSh.GetParaStyle(aStyle);
++    rSh.SetTextFormatColl(pColl ? pColl : rSh.GetTextCollFromPool(SwPoolFormatId::COLL_LABEL), true,
++                          true);
++
++    if (pType)
++    {
++        const SwSetExpField aField(pType, OUString(), rOpt.GetNumType());
++        const OUString aName(pType->GetName().toString());
++        if (SwModule::get()->GetModuleConfig()->IsCaptionOrderNumberingFirst())
++        {
++            rSh.InsertField2(aField);
++            rSh.Insert(OUString(rOpt.GetNumSeparator() + aName));
++        }
++        else
++        {
++            rSh.Insert(OUString(aName + " "));
++            rSh.InsertField2(aField);
++        }
++        if (!rOpt.GetCharacterStyle().isEmpty())
++        {
++            if (SwCharFormat* pCharStyle = rSh.GetCharStyle(rOpt.GetCharacterStyle()))
++            {
++                rSh.SttPara(true);
++                rSh.SetAttrItem(SwFormatCharFormat(pCharStyle), SetAttrMode::DONTEXPAND);
++                rSh.EnterStdMode();
++                rSh.EndPara();
++            }
++        }
++    }
++    if (!rOpt.GetCaption().isEmpty())
++    {
++        if (rOpt.IgnoreSeqOpts())
++            rSh.Insert(rOpt.GetSeparator());
++        rSh.Insert(rOpt.GetCaption());
++    }
++    rSh.EndUndo(SwUndoId::INSERTLABEL);
++}
++
+ void SwView::InsertCaption(const InsCaptionOpt *pOpt)
+ {
+     if (!pOpt)
+@@ -232,6 +294,8 @@
+     SelectionType eType = rSh.GetSelectionType();
+     if (eType & SelectionType::Ole)
+         eType = SelectionType::Graphic;
++    const bool bBody = !(eType & ~(SelectionType::Text | SelectionType::NumberList))
++                       && !rSh.GetFlyFrameFormat();
+ 
+     const SwLabelType eT = (eType & SelectionType::Table) ? SwLabelType::Table :
+                       (eType & SelectionType::Frame) ? SwLabelType::Fly :
+@@ -278,7 +342,10 @@
+     }
+     rSh.StartAllAction();
+ 
+-    GetWrtShell().InsertLabel( eT,
++    if (bBody)
++        lcl_InsertCaptionParagraph(rSh, *pOpt, pFieldType);
++    else
++        GetWrtShell().InsertLabel( eT,
+                                 pOpt->GetCaption(),
+                                 !pOpt->IgnoreSeqOpts() ? OUString() : pOpt->GetSeparator(),
+                                 pOpt->GetNumSeparator(),
+@@ -301,7 +368,7 @@
+     }
+ 
+     // remember category
+-    if (eType & SelectionType::Graphic)
++    if (bBody || (eType & SelectionType::Graphic))
+         SetOldGrfCat(rName);
+     else if( eType & SelectionType::Table)
+         SetOldTabCat(rName);
+diff --git a/engine/sw/source/uibase/uiview/viewstat.cxx b/engine/sw/source/uibase/uiview/viewstat.cxx
+--- a/engine/sw/source/uibase/uiview/viewstat.cxx
++++ b/engine/sw/source/uibase/uiview/viewstat.cxx
+@@ -184,7 +184,11 @@
+                     }
+                     if (! ( ((eFrameType & FrameTypeFlags::FLY_ANY) && m_nSelectionType != SelectionType::DrawObjectEditMode)||
+                         m_nSelectionType & SelectionType::Table ||
+-                        m_nSelectionType & SelectionType::DrawObject) )
++                        m_nSelectionType & SelectionType::DrawObject ||
++                        // 글머리: 기존 한자리처럼 본문에서도 넣을 수 있다
++                        (!(m_nSelectionType & ~(SelectionType::Text | SelectionType::NumberList)) &&
++                         !(eFrameType & (FrameTypeFlags::HEADER | FrameTypeFlags::FOOTER | FrameTypeFlags::FOOTNOTE)) &&
++                         !m_pWrtShell->HasReadonlySel())) )
+                     {
+                         rSet.DisableItem(nWhich);
+                     }

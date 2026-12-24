@@ -1,0 +1,25 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 594bbf1..b787254 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -1144,10 +1144,18 @@ public class LOActivity extends AppCompatActivity {
+                 String name = getFileName(true);
+                 name = name == null ? "document" : new File(name).getName();
+                 final int dot = name.lastIndexOf('.');
+-                String stem = dot > 0 ? name.substring(0, dot) : name;
++                String stem = name, extension = "";
++                if (dot > 0 && name.substring(dot).matches("\\.[A-Za-z0-9]{1,5}")) {
++                    stem = name.substring(0, dot);
++                    extension = name.substring(dot);
++                } else { // 글머리: 점 뒤가 긴 이름은 확장자가 아니다. 그대로 붙이면 이름이 너무 길어 사본을 못 만든다
++                    final String type = MimeTypeMap.getSingleton().getExtensionFromMimeType(getMimeType());
++                    if (type != null)
++                        extension = "." + type;
++                }
+                 if (stem.codePointCount(0, stem.length()) > 50)
+                     stem = stem.substring(0, stem.offsetByCodePoints(0, 50));
+-                copy = new File(dir, UUID.randomUUID() + "_" + stem + (dot > 0 ? name.substring(dot) : ""));
++                copy = new File(dir, UUID.randomUUID() + "_" + stem + extension);
+             }
+             final File part = new File(copy.getPath() + ".tmp");
+             Files.copy(mTempFile.toPath(), part.toPath(), StandardCopyOption.REPLACE_EXISTING);

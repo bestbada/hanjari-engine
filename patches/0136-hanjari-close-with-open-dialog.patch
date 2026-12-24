@@ -1,0 +1,353 @@
+diff --git a/engine/desktop/inc/lib/init.hxx b/engine/desktop/inc/lib/init.hxx
+index 97ed8d9..194c838 100644
+--- a/engine/desktop/inc/lib/init.hxx
++++ b/engine/desktop/inc/lib/init.hxx
+@@ -306,6 +306,7 @@ namespace desktop {
+                               int nLastColumn, int nLastRow) override;
+         void setConnectorEnd(unsigned long long nConnectorId, bool bStart, int nX, int nY,
+                              unsigned long long nTiedTo, int nGluePoint) override;
++        bool cancelDialogs(int nId) override;
+ 
+     private:
+         std::optional<HostFilter::Scope> createRemoteDocumentScope() const;
+diff --git a/engine/desktop/qa/desktop_lib/test_desktop_lib.cxx b/engine/desktop/qa/desktop_lib/test_desktop_lib.cxx
+index 4f4c856..70c5fc8 100644
+--- a/engine/desktop/qa/desktop_lib/test_desktop_lib.cxx
++++ b/engine/desktop/qa/desktop_lib/test_desktop_lib.cxx
+@@ -75,6 +75,7 @@
+ #include <vcl/window.hxx>
+ #include <vcl/ctrl.hxx>
+ #include <vcl/uitest/uiobject.hxx>
++#include <vcl/weld.hxx>
+ #include <comphelper/processfactory.hxx>
+ #include <comphelper/propertyvalue.hxx>
+ #include <com/sun/star/document/XTypeDetection.hpp>
+@@ -299,6 +300,7 @@ public:
+     void testSearchTermReset();
+     void testWriterShapePosSizeDialog();
+     void testDialogsOfOneDocumentOnly();
++    void testCancelDialogs();
+     void testFormulaBarAcceptButton();
+     void testSearchAllNotificationsCalc();
+     void testPaintTile();
+@@ -502,6 +504,7 @@ public:
+     CPPUNIT_TEST(testSearchTermReset);
+     CPPUNIT_TEST(testWriterShapePosSizeDialog);
+     CPPUNIT_TEST(testDialogsOfOneDocumentOnly);
++    CPPUNIT_TEST(testCancelDialogs);
+     CPPUNIT_TEST(testFormulaBarAcceptButton);
+     CPPUNIT_TEST(testSearchAllNotificationsCalc);
+     CPPUNIT_TEST(testPaintTile);
+@@ -7317,6 +7320,53 @@ void DesktopKitTest::testDialogsOfOneDocumentOnly()
+                            aView.m_posSizeDialogId != 0);
+ }
+ 
++namespace
++{
++struct CancelWhileOpen
++{
++    COKitDocumentImpl* pDocument;
++    int nView;
++    int nOtherView;
++    bool bCalled = false;
++    bool bOtherOpen = false;
++    bool bOpen = false;
++};
++
++void cancelWhileOpen(void* pInstance, void*)
++{
++    auto* pData = static_cast<CancelWhileOpen*>(pInstance);
++    pData->bCalled = true;
++    pData->bOtherOpen = pData->pDocument->cancelDialogs(pData->nOtherView);
++    pData->bOpen = pData->pDocument->cancelDialogs(pData->nView);
++}
++}
++
++void DesktopKitTest::testCancelDialogs()
++{
++    // 한자리: 끝날 때까지 기다리는 창을 연 채 문서를 닫으면, 창은 취소로 끝나고 창을 연 코드가
++    // 되돌아갈 때까지는 보기를 없애면 안 된다고 알린다.
++    COKitDocumentImpl* pDocument = loadDoc("blank_text.odt");
++    const int nView = pDocument->getView();
++    const int nOtherView = pDocument->createView();
++    pDocument->setView(nView);
++    ViewCallback aView(pDocument);
++    CPPUNIT_ASSERT(!pDocument->cancelDialogs(nView));
++
++    std::unique_ptr<weld::MessageDialog> xBox(Application::CreateMessageDialog(
++        SfxViewShell::Current()->GetViewFrame().GetFrameWeld(), VclMessageType::Question,
++        VclButtonsType::OkCancel, u"test"_ustr));
++    CancelWhileOpen aData{ pDocument, nView, nOtherView };
++    Application::PostUserEvent(LINK_NONMEMBER(&aData, cancelWhileOpen));
++    const int nResult = xBox->run();
++
++    CPPUNIT_ASSERT(aData.bCalled);
++    // 다른 보기의 창은 건드리지 않는다.
++    CPPUNIT_ASSERT(!aData.bOtherOpen);
++    CPPUNIT_ASSERT(aData.bOpen);
++    CPPUNIT_ASSERT_EQUAL(static_cast<int>(RET_CANCEL), nResult);
++    CPPUNIT_ASSERT(!pDocument->cancelDialogs(nView));
++}
++
+ void DesktopKitTest::testFormulaBarAcceptButton()
+ {
+     COKitImpl aOffice;
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+index 2548d3f..075bd72 100644
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -11083,6 +11083,17 @@ void COKitDocumentImpl::destroyView(int nId)
+     vcl::kit::numberOfViewsChanged(KitHelper::getViewsCount(mnDocumentId));
+ }
+ 
++bool COKitDocumentImpl::cancelDialogs(int nId)
++{
++    comphelper::ProfileZone aZone("COKitDocumentImpl::cancelDialogs");
++
++    SolarMutexGuard aGuard;
++    SetLastExceptionMsg();
++
++    const SfxViewShell* pViewShell = KitHelper::getViewOfId(nId);
++    return pViewShell && vcl::EndSyncDialogs(pViewShell);
++}
++
+ static void doc_setView(SAL_UNUSED_PARAMETER COKitDocument* /*pThis*/, int nId)
+ {
+     comphelper::ProfileZone aZone("doc_setView");
+diff --git a/engine/include/COKit/COKit.hxx b/engine/include/COKit/COKit.hxx
+index 58bbb09..8f51612 100644
+--- a/engine/include/COKit/COKit.hxx
++++ b/engine/include/COKit/COKit.hxx
+@@ -1748,6 +1748,15 @@ struct COKitDocument
+                                  unsigned long long nTiedTo, int nGluePoint)
+         = 0;
+ 
++    /**
++     * 한자리: 보기에서 연, 끝날 때까지 기다리는 창을 모두 취소로 끝낸다.
++     *
++     * @param nId a view ID, returned by createView().
++     * @returns 창을 연 코드가 아직 되돌아가지 않았으면 true. 그동안은 보기와 문서를 없애면 안 되고,
++     * 엔진의 고리로 되돌아간 뒤 다시 불러 본다.
++     */
++    virtual bool cancelDialogs(int nId) = 0;
++
+ };
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/include/vcl/dialoghelper.hxx b/engine/include/vcl/dialoghelper.hxx
+index 700b3b5..1c7b261 100644
+--- a/engine/include/vcl/dialoghelper.hxx
++++ b/engine/include/vcl/dialoghelper.hxx
+@@ -11,6 +11,7 @@
+ 
+ namespace vcl
+ {
++class ICOKitNotifier;
+ class Window;
+ 
+ /* cancel dialogs that are a child of pParent
+@@ -31,6 +32,9 @@ VCL_DLLPUBLIC void CloseTopLevel(vcl::Window* pDialog);
+ /// Whether pWindow belongs to a dialog that is the parent, or an ancestor of the parent, of a
+ /// dialog in any view whose synchronous Execute has not returned yet.
+ VCL_DLLPUBLIC bool IsBlockedBySyncDialog(const vcl::Window* pWindow);
++/// 한자리: 이 보기에서 Execute()로 연 창을 모두 취소로 끝낸다. 그런 Execute()가 아직 하나라도
++/// 되돌아가지 않았으면 true. 그동안 보기를 없애면 창을 연 코드가 없어진 것을 쓴다.
++VCL_DLLPUBLIC bool EndSyncDialogs(const vcl::ICOKitNotifier* pNotifier);
+ /// Pre-loads all modules containing UI information
+ VCL_DLLPUBLIC void VclBuilderPreload();
+ }
+diff --git a/engine/vcl/inc/svdata.hxx b/engine/vcl/inc/svdata.hxx
+index ac45865..aef08b8 100644
+--- a/engine/vcl/inc/svdata.hxx
++++ b/engine/vcl/inc/svdata.hxx
+@@ -55,6 +55,7 @@
+ #include <vector>
+ #include <unordered_map>
+ #include <unordered_set>
++#include <utility>
+ #include "schedulerimpl.hxx"
+ #include <basegfx/DrawCommands.hxx>
+ 
+@@ -390,6 +391,9 @@ struct ImplSVData
+     /// Parents of the dialogs of all views whose synchronous Execute() has not returned yet,
+     /// innermost last.
+     std::vector<VclPtr<vcl::Window>> maSyncExecuteParents;
++    /// 한자리: 위와 같은 때의 창과 그 창을 연 보기. 창은 끝날 때 보기를 놓으므로 따로 적어 둔다.
++    /// 보기는 견주기만 한다.
++    std::vector<std::pair<Dialog*, const vcl::ICOKitNotifier*>> maSyncExecuteDialogs;
+     ImplSVCtrlData          maCtrlData;                     // Data for Control classes
+     ImplSVHelpData*         mpHelpData;                     // Data for Help classes
+     ImplSVNWFData           maNWFData;
+diff --git a/engine/vcl/source/window/dialog.cxx b/engine/vcl/source/window/dialog.cxx
+index 6e677e4..0437046 100644
+--- a/engine/vcl/source/window/dialog.cxx
++++ b/engine/vcl/source/window/dialog.cxx
+@@ -1112,6 +1112,10 @@ short Dialog::Execute()
+     rSyncExecuteParents.emplace_back(GetParent());
+     comphelper::ScopeGuard aParentGuard(
+         [&rSyncExecuteParents]() { rSyncExecuteParents.pop_back(); });
++    auto& rSyncExecuteDialogs = ImplGetSVData()->maSyncExecuteDialogs;
++    rSyncExecuteDialogs.emplace_back(this, GetKitNotifier());
++    comphelper::ScopeGuard aDialogGuard(
++        [&rSyncExecuteDialogs]() { rSyncExecuteDialogs.pop_back(); });
+ 
+     // Yield util EndDialog is called or dialog gets destroyed
+     // (the latter should not happen, but better safe than sorry
+@@ -1306,6 +1310,21 @@ namespace vcl
+         return false;
+     }
+ 
++    bool EndSyncDialogs(const vcl::ICOKitNotifier* pNotifier)
++    {
++        bool bFound = false;
++        // 창이 끝나는 동안 목록이 바뀔 수 있어 베껴 쓴다. 안쪽 창부터 끝낸다.
++        const auto aDialogs = ImplGetSVData()->maSyncExecuteDialogs;
++        for (auto it = aDialogs.rbegin(); it != aDialogs.rend(); ++it)
++        {
++            if (it->second != pNotifier)
++                continue;
++            bFound = true;
++            it->first->EndDialog(); // 이미 끝난 창이면 아무 일도 하지 않는다
++        }
++        return bFound;
++    }
++
+     void CloseTopLevel(vcl::Window* pWindow)
+     {
+         if (Dialog* pDialog = dynamic_cast<Dialog*>(pWindow))
+diff --git a/kit/Kit.cpp b/kit/Kit.cpp
+index 91cb1a2..cdefe16 100644
+--- a/kit/Kit.cpp
++++ b/kit/Kit.cpp
+@@ -982,6 +982,56 @@ Document::Document(const std::shared_ptr<COKit>& loKit, const std::string& jailI
+     }
+ }
+ 
++namespace
++{
++/// 한자리: 창을 연 코드가 되돌아가기를 기다리는 닫기. 다 했으면 true를 준다. 엔진 스레드만 쓴다.
++std::vector<std::function<bool()>> DeferredCloses;
++
++/// 미룬 닫기를 다시 해 본다. 남은 것이 없으면 true.
++bool finishDeferredCloses()
++{
++    // 닫는 동안 이 함수가 다시 불릴 수 있어 목록을 먼저 비운다.
++    std::vector<std::function<bool()>> closes = std::exchange(DeferredCloses, {});
++    for (auto& close : closes)
++    {
++        bool done = true;
++        try
++        {
++            done = close();
++        }
++        catch (const std::exception& exc)
++        {
++            LOG_ERR("Exception while closing a view: " << exc.what());
++        }
++        if (!done)
++            DeferredCloses.push_back(std::move(close));
++    }
++    return DeferredCloses.empty();
++}
++
++/// 보기를 없앤다. 보기에서 연 창이 끝나기를 기다리는 코드가 있으면(이 함수도 그 안에서 불린다)
++/// 창을 취소로 끝내고, 그 코드가 되돌아간 뒤에 없앤다.
++void closeView(const std::shared_ptr<COKitDocument>& document, int viewId)
++{
++    if (!document->cancelDialogs(viewId))
++    {
++        document->destroyView(viewId);
++        return;
++    }
++
++    LOG_INF("View [" << viewId << "] has an open dialog, destroying it once the dialog returns");
++    DeferredCloses.emplace_back(
++        [document, viewId]
++        {
++            if (document->cancelDialogs(viewId))
++                return false;
++            document->setView(viewId);
++            document->destroyView(viewId);
++            return true;
++        });
++}
++} // namespace
++
+ Document::~Document()
+ {
+     unregisterGlobalCallback();
+@@ -1000,6 +1050,20 @@ Document::~Document()
+     }
+ 
+ #if DOCS_SHARE_PROCESS
++    // 한자리: 엔진 문서는 이 객체와 함께 없어지므로, 창을 연 코드가 되돌아갈 때까지 붙잡아 둔다.
++    if (_loKitDocument)
++    {
++        for (const int viewId : _loKitDocument->getViewIds())
++        {
++            if (!_loKitDocument->cancelDialogs(viewId))
++                continue;
++            _loKitDocument->setView(viewId);
++            _loKitDocument->registerCallback(nullptr, nullptr);
++            DeferredCloses.emplace_back([document = _loKitDocument, viewId]
++                                        { return !document->cancelDialogs(viewId); });
++        }
++    }
++
+     // The app owns the entry and keeps it while its document lives, which can be longer than this
+     // engine document. The app can load the document again under the same appDocId.
+     DocumentData::clearLoaded(_mobileAppDocId, _loKitDocument.get());
+@@ -1628,7 +1692,7 @@ bool Document::destroyKeptView()
+                                      << ']');
+     _loKitDocument->setView(keptViewId);
+     _loKitDocument->registerCallback(nullptr, nullptr);
+-    _loKitDocument->destroyView(keptViewId);
++    closeView(_loKitDocument, keptViewId);
+     return true;
+ }
+ 
+@@ -1710,7 +1774,7 @@ void Document::onUnload(ChildSession& session)
+     }
+     else
+     {
+-        _loKitDocument->destroyView(viewId);
++        closeView(_loKitDocument, viewId);
+     }
+ 
+     // Since callback messages are processed on idle-timer,
+@@ -3258,6 +3322,11 @@ bool Document::forwardToChild(const std::string_view prefix, const std::vector<c
+                 if (count == 0 && isLoadOngoing())
+                     closeLoadDialogs();
+ 
++                // 한자리: 이 세션의 메시지를 처리하다 연 창이면 그 바깥 코드가 세션을 쥐고 있어
++                // onUnload()가 창이 끝난 뒤에야 불린다. 답할 사람이 없으니 여기서 끝낸다.
++                if (_loKitDocument)
++                    _loKitDocument->cancelDialogs(session->getViewId());
++
+                 // No longer needed, and allow session dtor to take it.
+                 session.reset();
+                 return true;
+@@ -4323,6 +4392,13 @@ int pollCallback([[maybe_unused]] void* data, int timeoutUs)
+ 
+     if (timeoutUs < 0)
+         timeoutUs = SocketPoll::DefaultPollTimeoutMicroS.count();
++
++    // 한자리: 아래에서 새 문서를 기다리며 잠들 수 있으므로 미룬 닫기를 먼저 한다. 남은 것이 있으면
++    // 창을 연 코드가 곧 되돌아가도록 오래 자지 않는다.
++    const bool closesDone = finishDeferredCloses();
++    if (!closesDone)
++        timeoutUs = std::min(timeoutUs, 100 * 1000);
++
+ #if !DOCS_SHARE_PROCESS
+     if (!data)
+         return 0;
+@@ -4342,6 +4418,9 @@ int pollCallback([[maybe_unused]] void* data, int timeoutUs)
+ 
+     if (v.empty())
+     {
++        if (!closesDone)
++            return 0;
++
+         // Remove any stale elements from KitSocketPoll::KSPolls and
+         // block until an element is added to KitSocketPoll::KSPolls
+         KitSocketPoll::KSPolls.clear();

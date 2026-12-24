@@ -1,0 +1,42 @@
+diff --git a/engine/include/svl/currencytable.hxx b/engine/include/svl/currencytable.hxx
+index 5ae77ce..6556aab 100644
+--- a/engine/include/svl/currencytable.hxx
++++ b/engine/include/svl/currencytable.hxx
+@@ -36,6 +36,8 @@ public:
+     size_t size() const;
+ 
+     void insert(const iterator& it, NfCurrencyEntry p);
++
++    void clear();
+ };
+ 
+ #endif
+diff --git a/engine/svl/source/numbers/currencytable.cxx b/engine/svl/source/numbers/currencytable.cxx
+index 61a900e..445f739 100644
+--- a/engine/svl/source/numbers/currencytable.cxx
++++ b/engine/svl/source/numbers/currencytable.cxx
+@@ -34,4 +34,9 @@ void NfCurrencyTable::insert(const iterator& it, NfCurrencyEntry p)
+     maData.insert(it, std::move(p));
+ }
+ 
++void NfCurrencyTable::clear()
++{
++    maData.clear();
++}
++
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/svl/source/numbers/zforlist.cxx b/engine/svl/source/numbers/zforlist.cxx
+index 8b6f36b..275ba98 100644
+--- a/engine/svl/source/numbers/zforlist.cxx
++++ b/engine/svl/source/numbers/zforlist.cxx
+@@ -4649,6 +4649,10 @@ void SvNumberFormatter::ImpInitCurrencyTable()
+ 
+     // First entry is SYSTEM:
+     auto& rCurrencyTable = theCurrencyTable();
++    // 글머리: 문서를 열 때마다 resetTheCurrencyTable()로 다시 채운다. 비우지 않으면 통화가 한 벌씩
++    // 불어나 셀 서식 창이 점점 늦게 뜬다
++    rCurrencyTable.clear();
++    theLegacyOnlyCurrencyTable().clear();
+     rCurrencyTable.insert(
+         rCurrencyTable.begin(),
+         NfCurrencyEntry(*pLocaleData, LANGUAGE_SYSTEM));

@@ -1,0 +1,20 @@
+diff --git a/browser/src/map/handler/Map.Keyboard.js b/browser/src/map/handler/Map.Keyboard.js
+index 5331f9f..586eee4 100644
+--- a/browser/src/map/handler/Map.Keyboard.js
++++ b/browser/src/map/handler/Map.Keyboard.js
+@@ -915,6 +915,15 @@ window.L.Map.Keyboard = window.L.Handler.extend({
+ 		var location = ev.location;
+ 		this.modifier = shift | ctrl | alt;
+ 
++		// 글머리: 엔진은 Shift+Esc로 '명령 찾기' 상자를 연다. 기존 한자리처럼 Esc로 쓰고, PPT에서는 글을 쓰던 중이라도 고른 도형까지 한 번에 푼다.
++		if (ev.keyCode === this.keyCodes.ESCAPE && this.modifier === app.UNOModifier.SHIFT) {
++			shift = this.modifier = 0;
++			if (ev.type === 'keydown' && keyEventFn && this._map.getDocType() === 'presentation' && app.file.textCursor.visible) {
++				keyEventFn('input', 0, UNOKey.ESCAPE);
++				keyEventFn('up', 0, UNOKey.ESCAPE);
++			}
++		}
++
+ 		// On Windows, pressing AltGr = Alt + Ctrl
+ 		// Presence of AltGr is detected if previous Ctrl + Alt 'location' === 2 (i.e right)
+ 		// because Ctrl + Alt + <some char> won't give any 'location' information.

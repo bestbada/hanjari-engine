@@ -1,0 +1,60 @@
+diff --git a/android/lib/build.gradle b/android/lib/build.gradle
+index 4ac219a..82cdc61 100644
+--- a/android/lib/build.gradle
++++ b/android/lib/build.gradle
+@@ -166,6 +166,8 @@ tasks.register('copyUnpackAssets', Copy) {
+         from "${coInstdir}/share"
+         // liblangtag data is needed for locales like en-CH
+         include 'liblangtag/**'
++        // 한자리: 1st, One, First 번호를 만드는 규칙. libnumbertext가 실제 파일로만 읽는다
++        include 'numbertext/en.sor', 'numbertext/ko.sor'
+     }
+ 
+     into('share') {
+diff --git a/engine/i18npool/source/nativenumber/nativenumbersupplier.cxx b/engine/i18npool/source/nativenumber/nativenumbersupplier.cxx
+index ac52c7b..7794ae5 100644
+--- a/engine/i18npool/source/nativenumber/nativenumbersupplier.cxx
++++ b/engine/i18npool/source/nativenumber/nativenumbersupplier.cxx
+@@ -624,7 +624,8 @@ OUString getNumberText(const Locale& rLocale, const OUString& rNumberString,
+     {
+         rItem = xNumberText->getNumberText(numbertext_prefix + aNumberStr, rLocale);
+         // use number at missing number to text conversion
+-        if (rItem.isEmpty())
++        // 언어 파일이 없으면 "ordinal 1"처럼 넣은 글이 그대로 돌아온다
++        if (rItem.isEmpty() || rItem == OUString(numbertext_prefix + aNumberStr))
+             rItem = aNumberStr;
+     }
+     OUString sResult = rItem;
+diff --git a/engine/lingucomponent/source/numbertext/numbertext.cxx b/engine/lingucomponent/source/numbertext/numbertext.cxx
+index 3080144..3c28ba9 100644
+--- a/engine/lingucomponent/source/numbertext/numbertext.cxx
++++ b/engine/lingucomponent/source/numbertext/numbertext.cxx
+@@ -33,6 +33,9 @@
+ #include <com/sun/star/linguistic2/XNumberText.hpp>
+ #include <unotools/pathoptions.hxx>
+ #include <osl/thread.h>
++#ifdef ANDROID
++#include <osl/detail/android-bootstrap.h>
++#endif
+ 
+ #include <Numbertext.hxx>
+ 
+@@ -91,6 +94,10 @@ void NumberText_Impl::EnsureInitialized()
+     // implicitly called functions below
+     m_bInitialized = true;
+ 
++#ifdef ANDROID
++    // 설정의 경로는 APK 안(/assets)이라 libnumbertext가 열지 못한다. 풀어 둔 곳을 준다
++    m_aNumberText.set_prefix(std::string(lo_get_app_data_dir()) + "/share/numbertext/");
++#else
+     // set default numbertext path to where those get installed
+     OUString aPhysPath;
+     OUString aURL(SvtPathOptions().GetNumbertextPath());
+@@ -104,6 +111,7 @@ void NumberText_Impl::EnsureInitialized()
+ #endif
+     OString path = OUStringToOString(aPhysPath, eEnc);
+     m_aNumberText.set_prefix(std::string(path));
++#endif
+ }
+ 
+ OUString NumberText_Impl::getNumberText(const OUString& rText, const Locale& rLocale)

@@ -1,0 +1,103 @@
+diff --git a/engine/sd/source/ui/func/fupoor.cxx b/engine/sd/source/ui/func/fupoor.cxx
+--- a/engine/sd/source/ui/func/fupoor.cxx
++++ b/engine/sd/source/ui/func/fupoor.cxx
+@@ -780,62 +780,9 @@
+     {
+         if (!mpView->IsTextEdit())
+         {
+-            const SdrMarkList& rMarkList = mpView->GetMarkedObjectList();
+-
+-            if(1 == rMarkList.GetMarkCount())
+-            {
+-                // use common IsSimpleCharInput from the EditEngine.
+-                if (EditEngine::IsSimpleCharInput(rKEvt))
+-                    bReturn = StartTextEditByTyping(OUString(rKEvt.GetCharCode()));
+-            }
+-            else
+-            {
+-                // test if there is a title object there. If yes, try to
+-                // set it to edit mode and start typing...
+-                DrawViewShell* pDrawViewShell = dynamic_cast<DrawViewShell*>(&mrViewShell);
+-                if (pDrawViewShell && EditEngine::IsSimpleCharInput(rKEvt))
+-                {
+-                    SdPage* pActualPage = pDrawViewShell->GetActualPage();
+-                    SdrTextObj* pCandidate = nullptr;
+-
+-                    if(pActualPage)
+-                    {
+-                        SdrObjListIter aIter(pActualPage, SdrIterMode::DeepNoGroups);
+-
+-                        while(aIter.IsMore() && !pCandidate)
+-                        {
+-                            SdrObject* pObj = aIter.Next();
+-
+-                            if(auto pTextObj = DynCastSdrTextObj( pObj ))
+-                            {
+-                                SdrInventor nInv(pObj->GetObjInventor());
+-                                SdrObjKind nKnd(pObj->GetObjIdentifier());
+-
+-                                if(SdrInventor::Default == nInv && SdrObjKind::TitleText == nKnd)
+-                                {
+-                                    pCandidate = pTextObj;
+-                                }
+-                            }
+-                        }
+-                    }
+-
+-                    // when candidate found and candidate is untouched, start editing text...
+-                    if(pCandidate && pCandidate->IsEmptyPresObj())
+-                    {
+-                        mpView->UnMarkAll();
+-                        mpView->MarkObj(pCandidate, mpView->GetSdrPageView());
+-                        SfxStringItem aInputString(SID_ATTR_CHAR, OUString(rKEvt.GetCharCode()));
+-
+-                        mrViewShell.GetViewFrame()->GetDispatcher()->ExecuteList(
+-                            SID_ATTR_CHAR,
+-                            SfxCallMode::ASYNCHRON,
+-                            { &aInputString });
+-
+-                        // consumed
+-                        bReturn = true;
+-                    }
+-                }
+-            }
++            // use common IsSimpleCharInput from the EditEngine.
++            if (EditEngine::IsSimpleCharInput(rKEvt))
++                bReturn = StartTextEditByTyping(OUString(rKEvt.GetCharCode()));
+         }
+     }
+ 
+@@ -931,7 +878,32 @@
+ 
+     const SdrMarkList& rMarkList = mpView->GetMarkedObjectList();
+     if (1 != rMarkList.GetMarkCount())
+-        return false;
++    {
++        // test if there is an untouched title object there. If yes, start typing in it.
++        // 한자리: KeyInput에만 있던 것을 옮겼다. 앱의 글자는 Command로 와서 첫 낱말이 사라졌다.
++        DrawViewShell* pDrawViewShell = dynamic_cast<DrawViewShell*>(&mrViewShell);
++        SdPage* pActualPage = pDrawViewShell ? pDrawViewShell->GetActualPage() : nullptr;
++        if (!pActualPage)
++            return false;
++
++        SdrObject* pTitle = nullptr;
++        SdrObjListIter aIter(pActualPage, SdrIterMode::DeepNoGroups);
++        while (aIter.IsMore() && !pTitle)
++        {
++            SdrObject* pCandidate = aIter.Next();
++            if (DynCastSdrTextObj(pCandidate)
++                && SdrInventor::Default == pCandidate->GetObjInventor()
++                && SdrObjKind::TitleText == pCandidate->GetObjIdentifier())
++                pTitle = pCandidate;
++        }
++        if (!pTitle || !pTitle->IsEmptyPresObj())
++            return false;
++
++        mpView->UnMarkAll();
++        mpView->MarkObj(pTitle, mpView->GetSdrPageView());
++        if (1 != rMarkList.GetMarkCount())
++            return false;
++    }
+ 
+     SdrObject* pObj = rMarkList.GetMark(0)->GetMarkedSdrObj();
+ 

@@ -1,0 +1,15 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+index 43dab91..f79a0ab 100644
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -405,6 +405,10 @@ div#autoFillPreviewTooltip .lokdialog.ui-dialog-content.ui-widget-content {
+ [data-docType='text'] .jsdialog-container .ui-dialog-content {
+ 	max-height: calc(0.9 * var(--dialog-available-height) - 98px);
+ }
++/* 한자리: 위 제한은 제목 줄이 있는 창용이다. 우클릭 메뉴에는 창 높이를 다 쓰게 해 아래 항목이 잘리지 않게 한다 */
++:is([id^='jsd-context-menu'], [id^='col-header-menu'], [id^='row-header-menu'], [id^='spreadsheet-tab-menu'])[id*='-dropdown'] .jsdialog-container .ui-dialog-content {
++	max-height: calc(var(--dialog-available-height) - 32px);
++}
+ #SortKeyWindow {
+ 	/* As used in .jsdialog-container .ui-dialog-content 90 % of the viewport
+ 	   minus 352px:

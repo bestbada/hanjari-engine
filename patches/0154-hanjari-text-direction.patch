@@ -1,0 +1,704 @@
+diff --git a/engine/include/svx/sdr/table/tablecontroller.hxx b/engine/include/svx/sdr/table/tablecontroller.hxx
+index ac84dbe..5bc3ddc 100644
+--- a/engine/include/svx/sdr/table/tablecontroller.hxx
++++ b/engine/include/svx/sdr/table/tablecontroller.hxx
+@@ -78,6 +78,7 @@ public:
+     SVX_DLLPRIVATE void DistributeColumns( const bool bOptimize, const bool bMinimize );
+     SVX_DLLPRIVATE void DistributeRows( const bool bOptimize, const bool bMinimize );
+     SVX_DLLPRIVATE void SetVertical( sal_uInt16 nSId );
++    SVX_DLLPRIVATE void SetTextDirection( sal_uInt16 nSId );
+     SVX_DLLPRIVATE void changeTableEdge(const SfxRequest& rReq);
+ 
+     SVX_DLLPRIVATE static rtl::Reference< sdr::SelectionController > create(
+diff --git a/engine/include/svx/svxids.hrc b/engine/include/svx/svxids.hrc
+index 0f900f9..1aeecba 100644
+--- a/engine/include/svx/svxids.hrc
++++ b/engine/include/svx/svxids.hrc
+@@ -1135,8 +1135,11 @@ class XFillGradientItem;
+ 
+ #define SID_SECURITY_LABEL_ANSWER                       ( SID_SVX_START + 1276 )
+ 
++// 글머리: 글을 아래에서 위로(OOXML vert270, btLr). 짝인 두 명령은 907, 908
++#define SID_TEXTDIRECTION_BOTTOM_TO_TOP                 ( SID_SVX_START + 1277 )
++
+ // IMPORTANT NOTE: adjust SID_SVX_FIRSTFREE, when adding new slot id
+-#define SID_SVX_FIRSTFREE                               ( SID_SVX_START + 1276 + 1 )
++#define SID_SVX_FIRSTFREE                               ( SID_SVX_START + 1277 + 1 )
+ 
+ // Overflow check for slot IDs
+ #if SID_SVX_FIRSTFREE > SID_SVX_END
+diff --git a/engine/officecfg/registry/data/org/openoffice/Office/UI/GenericCommands.xcu b/engine/officecfg/registry/data/org/openoffice/Office/UI/GenericCommands.xcu
+index bd2d13f..bda3d9b 100644
+--- a/engine/officecfg/registry/data/org/openoffice/Office/UI/GenericCommands.xcu
++++ b/engine/officecfg/registry/data/org/openoffice/Office/UI/GenericCommands.xcu
+@@ -3038,6 +3038,14 @@ bit 3 (0x8): #define UICOMMANDDESCRIPTION_PROPERTIES_TOGGLEBUTTON 8
+           <value>1</value>
+         </prop>
+       </node>
++      <node oor:name=".uno:TextdirectionBottomToTop" oor:op="replace">
++        <prop oor:name="Label" oor:type="xs:string">
++          <value xml:lang="en-US">Text direction from bottom to top</value>
++        </prop>
++        <prop oor:name="Properties" oor:type="xs:int">
++          <value>1</value>
++        </prop>
++      </node>
+       <node oor:name=".uno:InsertObjectChart" oor:op="replace">
+         <prop oor:name="Label" oor:type="xs:string">
+           <value xml:lang="en-US">~Chart...</value>
+diff --git a/engine/sd/sdi/_drvwsh.sdi b/engine/sd/sdi/_drvwsh.sdi
+index b93bdf0..2289c74 100644
+--- a/engine/sd/sdi/_drvwsh.sdi
++++ b/engine/sd/sdi/_drvwsh.sdi
+@@ -3029,6 +3029,21 @@ interface DrawView
+         ExecMethod = ExecutePropPanelAttr ;
+         StateMethod = GetStatePropPanelAttr ;
+     ]
++    SID_TEXTDIRECTION_LEFT_TO_RIGHT
++    [
++        ExecMethod = ExecutePropPanelAttr ;
++        StateMethod = GetStatePropPanelAttr ;
++    ]
++    SID_TEXTDIRECTION_TOP_TO_BOTTOM
++    [
++        ExecMethod = ExecutePropPanelAttr ;
++        StateMethod = GetStatePropPanelAttr ;
++    ]
++    SID_TEXTDIRECTION_BOTTOM_TO_TOP
++    [
++        ExecMethod = ExecutePropPanelAttr ;
++        StateMethod = GetStatePropPanelAttr ;
++    ]
+     SID_GO_TO_NEXT_PAGE
+     [
+         ExecMethod = ExecGoToNextPage ;
+diff --git a/engine/sd/sdi/drtxtob.sdi b/engine/sd/sdi/drtxtob.sdi
+index dd3185d..664835f 100644
+--- a/engine/sd/sdi/drtxtob.sdi
++++ b/engine/sd/sdi/drtxtob.sdi
+@@ -300,6 +300,11 @@ shell TextObjectBar
+         ExecMethod = Execute;
+         StateMethod = GetAttrState;
+     ]
++    SID_TEXTDIRECTION_BOTTOM_TO_TOP  // ole : ?, status : ?
++    [
++        ExecMethod = Execute;
++        StateMethod = GetAttrState;
++    ]
+     SID_GROW_FONT_SIZE
+     [
+         ExecMethod = Execute;
+diff --git a/engine/sd/source/ui/func/futext.cxx b/engine/sd/source/ui/func/futext.cxx
+index 75ebe37..e78edec 100644
+--- a/engine/sd/source/ui/func/futext.cxx
++++ b/engine/sd/source/ui/func/futext.cxx
+@@ -122,6 +122,7 @@ const sal_uInt16 SidArray[] = {
+     SID_CHARMAP,                      //   10503
+     SID_TEXTDIRECTION_LEFT_TO_RIGHT,  //   10907
+     SID_TEXTDIRECTION_TOP_TO_BOTTOM,  //   10908
++    SID_TEXTDIRECTION_BOTTOM_TO_TOP,  //   11277
+     SID_ATTR_PARA_LEFT_TO_RIGHT,      //   10950
+     SID_ATTR_PARA_RIGHT_TO_LEFT,      //   10951
+     SID_PARASPACE_INCREASE,           //   11145
+diff --git a/engine/sd/source/ui/inc/TextObjectBar.hxx b/engine/sd/source/ui/inc/TextObjectBar.hxx
+index b858738..8b8c683 100644
+--- a/engine/sd/source/ui/inc/TextObjectBar.hxx
++++ b/engine/sd/source/ui/inc/TextObjectBar.hxx
+@@ -50,6 +50,11 @@ public:
+     static void GetCharStateImpl(const ViewShell& rViewShell, const ::sd::View* pView, SfxItemSet& rSet);
+     void Execute( SfxRequest &rReq );
+ 
++    // 글머리: 텍스트 방향 세 명령. 도형만 골랐을 때는 이 셸이 없어 DrawViewShell도 같이 쓴다
++    static void ExecuteTextDirection(ViewShell& rViewShell, ::sd::View& rView, sal_uInt16 nSlot);
++    /// @return 위에서 아래로면 true
++    static bool GetTextDirectionState(const ::sd::View& rView, SfxItemSet& rSet);
++
+ private:
+     ViewShell& mrViewShell;
+     ::sd::View* mpView;
+diff --git a/engine/sd/source/ui/view/drtxtob.cxx b/engine/sd/source/ui/view/drtxtob.cxx
+index 8c35816..1cb9bc3 100644
+--- a/engine/sd/source/ui/view/drtxtob.cxx
++++ b/engine/sd/source/ui/view/drtxtob.cxx
+@@ -359,31 +359,16 @@ void TextObjectBar::GetAttrStateImpl(const ViewShell& rViewShell, ::sd::View* pV
+ 
+             case SID_TEXTDIRECTION_LEFT_TO_RIGHT:
+             case SID_TEXTDIRECTION_TOP_TO_BOTTOM:
++            case SID_TEXTDIRECTION_BOTTOM_TO_TOP:
+             {
+                 if ( bDisableVerticalText )
+                 {
+                     rSet.DisableItem( SID_TEXTDIRECTION_LEFT_TO_RIGHT );
+                     rSet.DisableItem( SID_TEXTDIRECTION_TOP_TO_BOTTOM );
++                    rSet.DisableItem( SID_TEXTDIRECTION_BOTTOM_TO_TOP );
+                 }
+-                else
+-                {
+-                    bool bLeftToRight = true;
+-
+-                    SdrOutliner* pOutl = pView->GetTextEditOutliner();
+-                    if( pOutl )
+-                    {
+-                        if( pOutl->IsVertical() )
+-                            bLeftToRight = false;
+-                    }
+-                    else
+-                        bLeftToRight = aAttrSet.Get( SDRATTR_TEXTDIRECTION ).GetValue() == css::text::WritingMode_LR_TB;
+-
+-                    rSet.Put( SfxBoolItem( SID_TEXTDIRECTION_LEFT_TO_RIGHT, bLeftToRight ) );
+-                    rSet.Put( SfxBoolItem( SID_TEXTDIRECTION_TOP_TO_BOTTOM, !bLeftToRight ) );
+-
+-                    if( !bLeftToRight )
+-                        bDisableParagraphTextDirection = true;
+-                }
++                else if( GetTextDirectionState( *pView, rSet ) )
++                    bDisableParagraphTextDirection = true;
+             }
+             break;
+ 
+@@ -529,6 +514,7 @@ void TextObjectBar::GetAttrStateImpl(const ViewShell& rViewShell, ::sd::View* pV
+         rSet.DisableItem( SID_PARASPACE_DECREASE );
+         rSet.DisableItem( SID_TEXTDIRECTION_TOP_TO_BOTTOM );
+         rSet.DisableItem( SID_TEXTDIRECTION_LEFT_TO_RIGHT );
++        rSet.DisableItem( SID_TEXTDIRECTION_BOTTOM_TO_TOP );
+         rSet.DisableItem( SID_ATTR_PARA_LEFT_TO_RIGHT );
+         rSet.DisableItem( SID_ATTR_PARA_RIGHT_TO_LEFT );
+     }
+diff --git a/engine/sd/source/ui/view/drtxtob1.cxx b/engine/sd/source/ui/view/drtxtob1.cxx
+index f6c18be..5744690 100644
+--- a/engine/sd/source/ui/view/drtxtob1.cxx
++++ b/engine/sd/source/ui/view/drtxtob1.cxx
+@@ -20,10 +20,18 @@
+ #include <TextObjectBar.hxx>
+ 
+ #include <svx/svxids.hrc>
++#include <svx/dialmgr.hxx>
++#include <svx/sdooitm.hxx>
++#include <svx/sdtagitm.hxx>
++#include <svx/selectioncontroller.hxx>
++#include <svx/strings.hrc>
++#include <svx/svdoashp.hxx>
++#include <svx/svdundo.hxx>
+ 
+ #include <editeng/eeitem.hxx>
+ #include <editeng/editview.hxx>
+ #include <editeng/outliner.hxx>
++#include <editeng/outlobj.hxx>
+ #include <editeng/ulspitem.hxx>
+ #include <editeng/lspcitem.hxx>
+ #include <editeng/adjustitem.hxx>
+@@ -32,6 +40,7 @@
+ #include <svl/stritem.hxx>
+ #include <svl/style.hxx>
+ #include <sfx2/namedcolor.hxx>
++#include <sfx2/bindings.hxx>
+ #include <sfx2/request.hxx>
+ #include <sfx2/viewfrm.hxx>
+ #include <sfx2/dispatch.hxx>
+@@ -50,10 +59,14 @@
+ #include <editeng/cmapitem.hxx>
+ #include <editeng/tstpitem.hxx>
+ 
++#include <comphelper/propertysequence.hxx>
++
+ #include <app.hrc>
+ #include <strings.hrc>
+ #include <sdresid.hxx>
+ #include <prlayout.hxx>
++#include <CustomAnimationEffect.hxx>
++#include <View.hxx>
+ #include <ViewShell.hxx>
+ #include <drawdoc.hxx>
+ #include <sdpage.hxx>
+@@ -68,9 +81,192 @@
+ #include <editeng/colritem.hxx>
+ 
+ #include <memory>
++#include <vector>
+ 
+ namespace sd {
+ 
++namespace {
++
++// 글머리: 글을 통째로 돌리는 방향(vert, vert270)은 사용자 도형만 안다. 앱에서 새로 넣은 글상자는 사용자 도형으로 바꾸면 되지만,
++// 제목·개요 틀은 바꾸면 자리 표시자가 아니게 되고 애니메이션이 걸린 글상자는 효과를 잃으므로 뺀다
++bool lcl_CanTurnText(SdrObject& rObj)
++{
++    if (rObj.GetObjIdentifier() == SdrObjKind::CustomShape)
++        return true;
++    SdPage* pPage = dynamic_cast<SdPage*>(rObj.getSdrPageFromSdrObject());
++    return pPage && rObj.GetObjIdentifier() == SdrObjKind::Text && !pPage->IsPresObj(&rObj)
++           && !(pPage->hasAnimationNode() && pPage->getMainSequence()->hasEffect(rObj.getUnoShape()));
++}
++
++bool lcl_CanTurnMarked(const ::sd::View& rView)
++{
++    const SdrMarkList& rMarkList = rView.GetMarkedObjectList();
++    for (size_t i = 0; i < rMarkList.GetMarkCount(); ++i)
++        if (!lcl_CanTurnText(*rMarkList.GetMark(i)->GetMarkedSdrObj()))
++            return false;
++    return rMarkList.GetMarkCount() != 0;
++}
++
++// 글머리: 새로 넣은 글상자를 pptx에서 읽은 글상자와 같은 사용자 도형으로 만든다
++rtl::Reference<SdrObject> lcl_TextBoxToCustomShape(SdrTextObj& rOld, const ::tools::Rectangle& rRect)
++{
++    rtl::Reference<SdrObjCustomShape> xShape(new SdrObjCustomShape(rOld.getSdrModelFromSdrObject()));
++    const OUString aType(u"rectangle"_ustr);
++    xShape->MergeDefaultAttributes(&aType);
++
++    rtl::Reference<SdrObject> xNew(xShape);
++    xNew->NbcSetLayer(rOld.GetLayer());
++    xNew->NbcSetStyleSheet(rOld.GetStyleSheet(), true);
++    xNew->SetMergedItemSet(rOld.GetMergedItemSet());
++    xNew->SetMergedItem(SdrOnOffItem(SDRATTR_TEXT_WORDWRAP, !rOld.IsAutoGrowWidth()));
++    xNew->SetMergedItem(makeSdrTextAutoGrowWidthItem(false));
++    xNew->SetMergedItem(makeSdrTextAutoGrowHeightItem(false));
++    if (const OutlinerParaObject* pText = rOld.GetOutlinerParaObject())
++        xNew->NbcSetOutlinerParaObject(*pText);
++    xNew->NbcSetLogicRect(rRect);
++    if (rOld.GetRotateAngle())
++        xNew->NbcRotate(rRect.TopLeft(), rOld.GetRotateAngle());
++
++    xNew->SetName(rOld.GetName());
++    xNew->SetTitle(rOld.GetTitle());
++    xNew->SetDescription(rOld.GetDescription());
++    xNew->setHyperlink(rOld.getHyperlink());
++    if (const SdrObjUserData* pClick = rOld.getUserData(UserDataID::ID_SdAnimationInfo))
++        xNew->appendUserData(pClick->Clone(xNew.get()));
++    // 글머리: pptx에 도형이 아니라 글상자(txBox)로 남긴다
++    xNew->SetGrabBagItem(cpo::uno::Any(comphelper::InitPropertySequence(
++        { { u"mso-sp-txBox"_ustr, cpo::uno::Any(true) } })));
++    return xNew;
++}
++
++void lcl_PrepareTurn(::sd::View& rView)
++{
++    const SdrMarkList& rMarkList = rView.GetMarkedObjectList();
++    std::vector<rtl::Reference<SdrObject>> aObjects;
++    for (size_t i = 0; i < rMarkList.GetMarkCount(); ++i)
++        aObjects.emplace_back(rMarkList.GetMark(i)->GetMarkedSdrObj());
++
++    for (const auto& xObj : aObjects)
++    {
++        SdrTextObj* pOld = DynCastSdrTextObj(xObj.get());
++        if (!pOld || !lcl_CanTurnText(*pOld))
++            continue;
++
++        const bool bCustomShape = pOld->GetObjIdentifier() == SdrObjKind::CustomShape;
++        const bool bGrow = pOld->IsAutoGrowHeight() || pOld->IsAutoGrowWidth();
++        const SvxFrameDirection eDir = pOld->GetMergedItem(SDRATTR_WRITINGMODE2).GetValue();
++        if (bCustomShape
++            && (!bGrow || eDir == SvxFrameDirection::Vertical_LR_BT || eDir == SvxFrameDirection::Vertical_RL_TB90))
++            continue;
++
++        // 글머리: 글에 맞춰 크는 상자는 가로 글 높이로 줄어 돌린 글이 넘친다. 맞춤을 끄고 가로세로를 바꾼다
++        ::tools::Rectangle aRect(pOld->GetLogicRect());
++        if (bGrow && aRect.GetWidth() > aRect.GetHeight())
++            aRect.SetSize(Size(aRect.GetHeight(), aRect.GetWidth()));
++
++        if (!bCustomShape)
++        {
++            rView.ReplaceObjectAtView(pOld, *rView.GetSdrPageView(), lcl_TextBoxToCustomShape(*pOld, aRect).get());
++            continue;
++        }
++        if (rView.IsUndoEnabled())
++        {
++            SdrUndoFactory& rFactory = rView.GetDoc().GetSdrUndoFactory();
++            rView.AddUndo(rFactory.CreateUndoGeoObject(*pOld));
++            rView.AddUndo(rFactory.CreateUndoAttrObject(*pOld));
++        }
++        pOld->SetMergedItem(makeSdrTextAutoGrowHeightItem(false));
++        pOld->SetLogicRect(aRect);
++    }
++}
++
++}
++
++void TextObjectBar::ExecuteTextDirection(ViewShell& rViewShell, ::sd::View& rView, sal_uInt16 nSlot)
++{
++    SfxBindings& rBindings = rViewShell.GetViewFrame()->GetBindings();
++
++    // 글머리: 표는 표 전체가 아니라 고른 칸에 건다
++    rtl::Reference<sdr::SelectionController> xController(rView.getSelectionController());
++    if (xController.is())
++    {
++        SfxRequest aReq(nSlot, SfxCallMode::SLOT, rView.GetDoc().GetPool());
++        xController->Execute(aReq);
++    }
++    else
++    {
++        rView.SdrEndTextEdit();
++
++        const bool bDown = nSlot == SID_TEXTDIRECTION_TOP_TO_BOTTOM;
++        const bool bUp = nSlot == SID_TEXTDIRECTION_BOTTOM_TO_TOP;
++        // 글머리: 기존 한자리의 "아래로 회전"은 세로쓰기(eaVert)가 아니라 글을 90도 돌린다(vert). 돌릴 수 없는 틀만 세로쓰기로 둔다
++        const bool bTurn = bUp || ( bDown && lcl_CanTurnMarked( rView ) );
++        SfxItemSet aAttr(SfxItemSet::makeFixedSfxItemSet<SDRATTR_TEXTDIRECTION, SDRATTR_TEXTDIRECTION,
++                                                         SDRATTR_WRITINGMODE2, SDRATTR_WRITINGMODE2>(rView.GetDoc().GetPool()));
++        aAttr.Put( SvxWritingModeItem( bDown && !bTurn ? css::text::WritingMode_TB_RL : css::text::WritingMode_LR_TB,
++                                       SDRATTR_TEXTDIRECTION ) );
++
++        rView.BegUndo(SvxResId(STR_EditSetAttributes), rView.GetMarkedObjectList().GetMarkDescription());
++        if (bTurn)
++        {
++            // 글머리: 세로쓰기를 먼저 풀어야 맞춤 값이 가로 기준으로 돌아온 뒤 옮겨진다
++            rView.SetAttributes( aAttr );
++            lcl_PrepareTurn( rView );
++        }
++        // 글머리: pptx를 읽을 때와 같은 속성도 함께 놓는다. 그래야 파일의 vert, vert270이 다른 방향으로 바뀐다
++        aAttr.Put( SvxFrameDirectionItem( bUp ? SvxFrameDirection::Vertical_LR_BT :
++                                          bTurn ? SvxFrameDirection::Vertical_RL_TB90 :
++                                          bDown ? SvxFrameDirection::Vertical_RL_TB : SvxFrameDirection::Horizontal_LR_TB,
++                                          SDRATTR_WRITINGMODE2 ) );
++        rView.SetAttributes( aAttr );
++        rView.EndUndo();
++    }
++
++    for (const sal_uInt16 nId : { SID_TEXTDIRECTION_LEFT_TO_RIGHT, SID_TEXTDIRECTION_TOP_TO_BOTTOM,
++                                  SID_TEXTDIRECTION_BOTTOM_TO_TOP, SID_UNDO, SID_REDO })
++        rBindings.Invalidate( nId );
++    rBindings.Invalidate( SID_PREVIEW_STATE, true );
++}
++
++bool TextObjectBar::GetTextDirectionState(const ::sd::View& rView, SfxItemSet& rSet)
++{
++    rtl::Reference<sdr::SelectionController> xController(rView.getSelectionController());
++    if (xController.is())
++    {
++        xController->GetState(rSet);
++        return false;
++    }
++
++    const SdrMarkList& rMarkList = rView.GetMarkedObjectList();
++    if (rMarkList.GetMarkCount() == 0 && !rView.IsTextEdit())
++    {
++        rSet.DisableItem( SID_TEXTDIRECTION_LEFT_TO_RIGHT );
++        rSet.DisableItem( SID_TEXTDIRECTION_TOP_TO_BOTTOM );
++        rSet.DisableItem( SID_TEXTDIRECTION_BOTTOM_TO_TOP );
++        return false;
++    }
++
++    SfxItemSet aAttrSet( rView.GetDoc().GetPool() );
++    rView.GetAttributes( aAttrSet );
++    // 글머리: 고른 도형들의 방향이 서로 다르면 셋 다 꺼진 것으로 둔다
++    const bool bSame = aAttrSet.GetItemState( SDRATTR_TEXTDIRECTION ) != SfxItemState::INVALID
++                       && aAttrSet.GetItemState( SDRATTR_WRITINGMODE2 ) != SfxItemState::INVALID;
++    const SvxFrameDirection eDir = aAttrSet.Get( SDRATTR_WRITINGMODE2 ).GetValue();
++    const SdrOutliner* pOutl = rView.GetTextEditOutliner();
++    const bool bUp = eDir == SvxFrameDirection::Vertical_LR_BT;
++    const bool bDown = !bUp && ( eDir == SvxFrameDirection::Vertical_RL_TB90
++                                 || ( pOutl ? pOutl->IsVertical()
++                                            : aAttrSet.Get( SDRATTR_TEXTDIRECTION ).GetValue() == css::text::WritingMode_TB_RL ) );
++    rSet.Put( SfxBoolItem( SID_TEXTDIRECTION_LEFT_TO_RIGHT, bSame && !bUp && !bDown ) );
++    rSet.Put( SfxBoolItem( SID_TEXTDIRECTION_TOP_TO_BOTTOM, bSame && bDown ) );
++
++    if (lcl_CanTurnMarked( rView ))
++        rSet.Put( SfxBoolItem( SID_TEXTDIRECTION_BOTTOM_TO_TOP, bSame && bUp ) );
++    else
++        rSet.DisableItem( SID_TEXTDIRECTION_BOTTOM_TO_TOP );
++    return bDown;
++}
++
+ /**
+  * Process SfxRequests
+  */
+@@ -367,22 +563,11 @@ void TextObjectBar::Execute(SfxRequest& rReq)
+ 
+         case SID_TEXTDIRECTION_LEFT_TO_RIGHT:
+         case SID_TEXTDIRECTION_TOP_TO_BOTTOM:
+-        {
+-            mpView->SdrEndTextEdit();
+-            // tdf#131571: SdrEndTextEdit invalidates pTextEditOutlinerView, the pointer retrieved for pOLV
+-            // so reinitialize pOLV
+-            pOLV=mpView->GetTextEditOutlinerView();
+-            SfxItemSet aAttr(SfxItemSet::makeFixedSfxItemSet<SDRATTR_TEXTDIRECTION, SDRATTR_TEXTDIRECTION>(mpView->GetDoc().GetPool()));
+-            aAttr.Put( SvxWritingModeItem(
+-                nSlot == SID_TEXTDIRECTION_LEFT_TO_RIGHT ?
+-                    css::text::WritingMode_LR_TB : css::text::WritingMode_TB_RL,
+-                    SDRATTR_TEXTDIRECTION ) );
+-            rReq.Done( aAttr );
+-            mpView->SetAttributes( aAttr );
+-            Invalidate();
+-            mrViewShell.GetViewFrame()->GetBindings().Invalidate( SID_PREVIEW_STATE, true );
+-        }
+-        break;
++        case SID_TEXTDIRECTION_BOTTOM_TO_TOP:
++            rReq.Done();
++            ExecuteTextDirection( mrViewShell, *mpView, nSlot );
++            // 글머리: 편집이 끝나거나 도형이 바뀌면 이 셸이 지워졌을 수 있어 멤버를 더 쓰지 않는다
++            return;
+ 
+         case FN_NUM_BULLET_ON:
+         {
+diff --git a/engine/sd/source/ui/view/drviews2.cxx b/engine/sd/source/ui/view/drviews2.cxx
+index 17af145..b0ca91b 100644
+--- a/engine/sd/source/ui/view/drviews2.cxx
++++ b/engine/sd/source/ui/view/drviews2.cxx
+@@ -171,6 +171,7 @@
+ #include <Window.hxx>
+ #include <drawdoc.hxx>
+ #include <SlideSectionManager.hxx>
++#include <TextObjectBar.hxx>
+ #include <UndoSlideSection.hxx>
+ #include <drawview.hxx>
+ #include <fuarea.hxx>
+@@ -6641,6 +6642,11 @@ void DrawViewShell::ExecutePropPanelAttr (SfxRequest const & rReq)
+ 
+     switch ( nSId )
+     {
++    case SID_TEXTDIRECTION_LEFT_TO_RIGHT:
++    case SID_TEXTDIRECTION_TOP_TO_BOTTOM:
++    case SID_TEXTDIRECTION_BOTTOM_TO_TOP:
++        TextObjectBar::ExecuteTextDirection(*this, *mpDrawView, nSId);
++        break;
+     case SID_TABLE_VERT_NONE:
+     case SID_TABLE_VERT_CENTER:
+     case SID_TABLE_VERT_BOTTOM:
+@@ -6676,6 +6682,11 @@ void DrawViewShell::GetStatePropPanelAttr(SfxItemSet& rSet)
+             : nWhich;
+         switch ( nSlotId )
+         {
++            case SID_TEXTDIRECTION_LEFT_TO_RIGHT:
++            case SID_TEXTDIRECTION_TOP_TO_BOTTOM:
++            case SID_TEXTDIRECTION_BOTTOM_TO_TOP:
++                TextObjectBar::GetTextDirectionState(*mpDrawView, rSet);
++                break;
+             case SID_TABLE_VERT_NONE:
+             case SID_TABLE_VERT_CENTER:
+             case SID_TABLE_VERT_BOTTOM:
+diff --git a/engine/sfx2/source/control/unoctitm.cxx b/engine/sfx2/source/control/unoctitm.cxx
+index 6bfba84..dd8d919 100644
+--- a/engine/sfx2/source/control/unoctitm.cxx
++++ b/engine/sfx2/source/control/unoctitm.cxx
+@@ -1322,6 +1322,10 @@ const std::map<std::u16string_view, KitUnoCommand>& GetKitUnoCommandList()
+         { u"SpacePara1", { PayloadType::IsActivePayload, true } },
+         { u"SpacePara15", { PayloadType::IsActivePayload, true } },
+         { u"SpacePara2", { PayloadType::IsActivePayload, true } },
++        // 글머리: 텍스트 방향 메뉴의 켜짐·못 씀 표시
++        { u"TextdirectionLeftToRight", { PayloadType::IsActiveOrDisabledPayload, true } },
++        { u"TextdirectionTopToBottom", { PayloadType::IsActiveOrDisabledPayload, true } },
++        { u"TextdirectionBottomToTop", { PayloadType::IsActiveOrDisabledPayload, true } },
+         { u"DataFilterAutoFilter", { PayloadType::IsActivePayload, true } },
+         { u"CellProtection", { PayloadType::IsActivePayload, true } },
+         { u"Protection", { PayloadType::CellProtectionPayload, true } },
+diff --git a/engine/svx/sdi/svx.sdi b/engine/svx/sdi/svx.sdi
+index 5e35a15..76f17b4 100644
+--- a/engine/svx/sdi/svx.sdi
++++ b/engine/svx/sdi/svx.sdi
+@@ -7818,6 +7818,23 @@ SfxBoolItem TextdirectionTopToBottom SID_TEXTDIRECTION_TOP_TO_BOTTOM
+ ]
+ 
+ 
++SfxBoolItem TextdirectionBottomToTop SID_TEXTDIRECTION_BOTTOM_TO_TOP
++
++[
++    AutoUpdate = TRUE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++
++    AccelConfig = TRUE,
++    MenuConfig = TRUE,
++    ToolBoxConfig = TRUE,
++    GroupId = SfxGroupId::Format;
++]
++
++
+ SdrTextFitToSizeTypeItem TextFitToSize SID_ATTR_TEXT_FITTOSIZE
+ 
+ [
+diff --git a/engine/svx/source/table/tablecontroller.cxx b/engine/svx/source/table/tablecontroller.cxx
+index bb32445..0268e71 100644
+--- a/engine/svx/source/table/tablecontroller.cxx
++++ b/engine/svx/source/table/tablecontroller.cxx
+@@ -61,6 +61,8 @@
+ #include <svx/sdrpaintwindow.hxx>
+ #include <svx/svxdlg.hxx>
+ #include <editeng/boxitem.hxx>
++#include <editeng/charrotateitem.hxx>
++#include <editeng/writingmodeitem.hxx>
+ #include <cell.hxx>
+ #include <editeng/borderline.hxx>
+ #include <editeng/colritem.hxx>
+@@ -476,6 +478,28 @@ void SvxTableController::GetState( SfxItemSet& rSet )
+                     }
+                     break;
+                 }
++            case SID_TEXTDIRECTION_LEFT_TO_RIGHT:
++            case SID_TEXTDIRECTION_TOP_TO_BOTTOM:
++            case SID_TEXTDIRECTION_BOTTOM_TO_TOP:
++                {
++                    if (!oSet)
++                    {
++                        oSet.emplace(rModel.GetItemPool());
++                        MergeAttrFromSelectedCells(*oSet, false);
++                    }
++
++                    // 글머리: 고른 칸들의 방향이 서로 다르면 셋 다 꺼진 것으로 둔다
++                    const bool bSame = oSet->GetItemState(SDRATTR_TABLE_TEXT_ROTATION) != SfxItemState::INVALID
++                                       && oSet->GetItemState(SDRATTR_TEXTDIRECTION) != SfxItemState::INVALID;
++                    const SvxTextRotateItem& rRotate = oSet->Get(SDRATTR_TABLE_TEXT_ROTATION);
++                    const bool bUp = rRotate.IsBottomToTop();
++                    const bool bDown = rRotate.IsTopToBottom()
++                                       || oSet->Get(SDRATTR_TEXTDIRECTION).GetValue() == WritingMode_TB_RL;
++                    rSet.Put(SfxBoolItem(nWhich, bSame && (nWhich == SID_TEXTDIRECTION_BOTTOM_TO_TOP ? bUp :
++                                                           nWhich == SID_TEXTDIRECTION_TOP_TO_BOTTOM ? bDown :
++                                                           !bUp && !bDown)));
++                    break;
++                }
+             case SID_TABLE_DELETE_ROW:
+                 if( !mxTable.is() || !hasSelectedCells() || (!comphelper::COKit::isActive() && mxTable->getRowCount() <= 1) )
+                     rSet.DisableItem(SID_TABLE_DELETE_ROW);
+@@ -1236,6 +1260,12 @@ void SvxTableController::Execute( SfxRequest& rReq )
+         SetVertical( nSId );
+         break;
+ 
++    case SID_TEXTDIRECTION_LEFT_TO_RIGHT:
++    case SID_TEXTDIRECTION_TOP_TO_BOTTOM:
++    case SID_TEXTDIRECTION_BOTTOM_TO_TOP:
++        SetTextDirection( nSId );
++        break;
++
+     case SID_AUTOFORMAT:
+     case SID_TABLE_SORT_DIALOG:
+     case SID_TABLE_AUTOSUM:
+@@ -1448,6 +1478,57 @@ void SvxTableController::SetVertical( sal_uInt16 nSId )
+         rModel.EndUndo();
+ }
+ 
++// 글머리: 칸의 글 방향. pptx의 칸에 vert, vert270으로 남는 것은 회전값뿐이라 세로쓰기(eaVert)는 풀고 회전으로 돌린다
++void SvxTableController::SetTextDirection( sal_uInt16 nSId )
++{
++    if(!checkTableObject() || !mxTable.is())
++        return;
++
++    CellPos aStart, aEnd;
++    getSelectedCells( aStart, aEnd );
++    // 글머리: 편집 중인 칸은 글이 돌지 않으므로 편집을 끝내고 그 칸을 고른 상태로 둔다
++    if( mrView.IsTextEdit() )
++        setSelectedCells( aStart, aEnd );
++
++    SdrTableObj& rTableObj(*mxTableObj.get());
++    SdrModel& rModel(rTableObj.getSdrModelFromSdrObject());
++
++    TableModelNotifyGuard aGuard( mxTable.get() );
++    const bool bUndo(rModel.IsUndoEnabled());
++
++    if (bUndo)
++    {
++        rModel.BegUndo(SvxResId(STR_TABLE_NUMFORMAT));
++        rModel.AddUndo(rModel.GetSdrUndoFactory().CreateUndoAttrObject(rTableObj));
++    }
++
++    SfxItemSet aSet(SfxItemSet::makeFixedSfxItemSet<SDRATTR_TEXTDIRECTION, SDRATTR_TEXTDIRECTION,
++                                                    SDRATTR_TABLE_TEXT_ROTATION, SDRATTR_TABLE_TEXT_ROTATION>(rModel.GetItemPool()));
++    aSet.Put(SvxWritingModeItem(WritingMode_LR_TB, SDRATTR_TEXTDIRECTION));
++    aSet.Put(SvxTextRotateItem(nSId == SID_TEXTDIRECTION_TOP_TO_BOTTOM ? 2700_deg10 :
++                               nSId == SID_TEXTDIRECTION_BOTTOM_TO_TOP ? 900_deg10 : 0_deg10,
++                               SDRATTR_TABLE_TEXT_ROTATION));
++
++    for( sal_Int32 nRow = aStart.mnRow; nRow <= aEnd.mnRow; nRow++ )
++    {
++        for( sal_Int32 nCol = aStart.mnCol; nCol <= aEnd.mnCol; nCol++ )
++        {
++            CellRef xCell( mxTable->getCell( nCol, nRow ) );
++            if( xCell.is() )
++            {
++                if (bUndo)
++                    xCell->AddUndo();
++                xCell->SetMergedItemSetAndBroadcast(aSet, /*bClearAllItems=*/false);
++            }
++        }
++    }
++
++    UpdateTableShape();
++
++    if (bUndo)
++        rModel.EndUndo();
++}
++
+ void SvxTableController::MergeMarkedCells()
+ {
+     CellPos aStart, aEnd;
+diff --git a/engine/sw/sdi/_tabsh.sdi b/engine/sw/sdi/_tabsh.sdi
+index 373495f..9d0e9b3 100644
+--- a/engine/sw/sdi/_tabsh.sdi
++++ b/engine/sw/sdi/_tabsh.sdi
+@@ -80,6 +80,27 @@ interface BaseTextTable
+         DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
+     ]
+ 
++    SID_TEXTDIRECTION_LEFT_TO_RIGHT
++    [
++        ExecMethod = Execute ;
++        StateMethod = GetState ;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
++
++    SID_TEXTDIRECTION_TOP_TO_BOTTOM
++    [
++        ExecMethod = Execute ;
++        StateMethod = GetState ;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
++
++    SID_TEXTDIRECTION_BOTTOM_TO_TOP
++    [
++        ExecMethod = Execute ;
++        StateMethod = GetState ;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
++
+     FN_TABLE_SET_COL_WIDTH // status( final|play )
+     [
+         ExecMethod = Execute ;
+diff --git a/engine/sw/source/uibase/shells/tabsh.cxx b/engine/sw/source/uibase/shells/tabsh.cxx
+index 5a19d2f..068e5b1 100644
+--- a/engine/sw/source/uibase/shells/tabsh.cxx
++++ b/engine/sw/source/uibase/shells/tabsh.cxx
+@@ -1450,6 +1450,19 @@ void SwTableShell::Execute(SfxRequest &rReq)
+             bCallDone = true;
+             break;
+         }
++        // 글머리: 고른 칸의 글 방향. docx에는 위→아래가 tbRl, 아래→위가 btLr로 남는다
++        case SID_TEXTDIRECTION_LEFT_TO_RIGHT:
++        case SID_TEXTDIRECTION_TOP_TO_BOTTOM:
++        case SID_TEXTDIRECTION_BOTTOM_TO_TOP:
++        {
++            const SvxFrameDirection eDir = nSlot == SID_TEXTDIRECTION_TOP_TO_BOTTOM ?
++                                SvxFrameDirection::Vertical_RL_TB :
++                                    nSlot == SID_TEXTDIRECTION_BOTTOM_TO_TOP ?
++                                        SvxFrameDirection::Vertical_LR_BT : SvxFrameDirection::Environment;
++            rSh.SetBoxDirection(SvxFrameDirectionItem(eDir, RES_FRAMEDIR));
++            bCallDone = true;
++            break;
++        }
+ 
+         case SID_ATTR_PARA_SPLIT:
+             if ( pItem )
+@@ -1609,6 +1622,22 @@ void SwTableShell::GetState(SfxItemSet &rSet)
+                 break;
+             }
+ 
++            case SID_TEXTDIRECTION_LEFT_TO_RIGHT:
++            case SID_TEXTDIRECTION_TOP_TO_BOTTOM:
++            case SID_TEXTDIRECTION_BOTTOM_TO_TOP:
++            {
++                std::unique_ptr<SvxFrameDirectionItem> pDir(
++                    std::make_unique<SvxFrameDirectionItem>(SvxFrameDirection::Environment, RES_FRAMEDIR));
++                // 글머리: 고른 칸들의 방향이 서로 다르면 셋 다 꺼진 것으로 둔다
++                const bool bSame = rSh.GetBoxDirection(pDir);
++                const bool bDown = pDir->GetValue() == SvxFrameDirection::Vertical_RL_TB;
++                const bool bUp = pDir->GetValue() == SvxFrameDirection::Vertical_LR_BT;
++                rSet.Put(SfxBoolItem(nSlot, bSame && (nSlot == SID_TEXTDIRECTION_TOP_TO_BOTTOM ? bDown :
++                                                      nSlot == SID_TEXTDIRECTION_BOTTOM_TO_TOP ? bUp :
++                                                      !bDown && !bUp)));
++                break;
++            }
++
+             case FN_TABLE_MODE_FIX       :
+             case FN_TABLE_MODE_FIX_PROP  :
+             case FN_TABLE_MODE_VARIABLE  :

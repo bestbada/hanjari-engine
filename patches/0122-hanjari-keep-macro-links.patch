@@ -1,0 +1,107 @@
+diff --git a/engine/oox/source/drawingml/shape.cxx b/engine/oox/source/drawingml/shape.cxx
+index 10fc0df..6677391 100644
+--- a/engine/oox/source/drawingml/shape.cxx
++++ b/engine/oox/source/drawingml/shape.cxx
+@@ -1854,6 +1854,16 @@ Reference< XShape > const & Shape::createAndInsert(
+         if (!sTooltip.isEmpty())
+             putPropertyToGrabBag(u"mso-hlinkClick-tooltip"_ustr, Any(sTooltip));
+ 
++        // 매크로 연결은 실행하지 않고 저장할 때 되돌려 쓰려고 원문만 보관한다
++        OUString sAction;
++        getShapeProperties().getProperty(PROP_Action) >>= sAction;
++        if (sAction.startsWithIgnoreAsciiCase("ppaction://macro?"))
++        {
++            putPropertyToGrabBag(u"mso-hlinkClick-macro"_ustr, Any(sAction));
++            putPropertyToGrabBag(u"mso-hlinkClick-highlightClick"_ustr,
++                                 getShapeProperties().getProperty(PROP_HighlightClick));
++        }
++
+         // Placeholder uses the height set on the slide instead of the height from the master slide,
+         // if it has the "TextAutoGrowHeight" property
+         if (getTextBody() && mxShape->getShapeType().startsWith("com.sun.star.presentation."))
+diff --git a/engine/oox/source/export/shapes.cxx b/engine/oox/source/export/shapes.cxx
+index af41aed..25512f4 100644
+--- a/engine/oox/source/export/shapes.cxx
++++ b/engine/oox/source/export/shapes.cxx
+@@ -419,6 +419,48 @@ static bool IsHiddenShape(Reference<XPropertySet> const& xShape)
+     return !bVisible;
+ }
+ 
++// 가져올 때 보관한 매크로 연결을 되돌려 쓴다. 사용자가 다른 연결을 새로 걸었으면 그것이 우선이다
++static void WriteMacroLink(FSHelperPtr const& pFS, Reference<XPropertySet> const& xShape)
++{
++    Reference<XPropertySetInfo> const xInfo(xShape->getPropertySetInfo());
++    if (!xInfo->hasPropertyByName(u"InteropGrabBag"_ustr))
++        return;
++
++    OUString sAction, sTooltip;
++    bool bHighlightClick = false;
++    cpo::uno::Sequence<beans::PropertyValue> aGrabBagProps;
++    xShape->getPropertyValue(u"InteropGrabBag"_ustr) >>= aGrabBagProps;
++    for (auto const& it : aGrabBagProps)
++    {
++        if (it.Name == u"mso-hlinkClick-macro"_ustr)
++            it.Value >>= sAction;
++        else if (it.Name == u"mso-hlinkClick-tooltip"_ustr)
++            it.Value >>= sTooltip;
++        else if (it.Name == u"mso-hlinkClick-highlightClick"_ustr)
++            it.Value >>= bHighlightClick;
++    }
++    if (sAction.isEmpty())
++        return;
++
++    presentation::ClickAction eClickAction = presentation::ClickAction_NONE;
++    if (xInfo->hasPropertyByName(u"OnClick"_ustr))
++        xShape->getPropertyValue(u"OnClick"_ustr) >>= eClickAction;
++    if (eClickAction != presentation::ClickAction_NONE)
++        return;
++    for (auto const& rName : { u"URL"_ustr, u"Bookmark"_ustr })
++    {
++        OUString sLink;
++        if (xInfo->hasPropertyByName(rName))
++            xShape->getPropertyValue(rName) >>= sLink;
++        if (!sLink.isEmpty())
++            return;
++    }
++
++    pFS->singleElementNS(XML_a, XML_hlinkClick, FSNS(XML_r, XML_id), "", XML_action, sAction,
++                         XML_tooltip, sax_fastparser::UseIf(sTooltip, !sTooltip.isEmpty()),
++                         XML_highlightClick, sax_fastparser::UseIf("1", bHighlightClick));
++}
++
+ static void AddExtLst(FSHelperPtr const& pFS, Reference<XPropertySet> const& xShape)
+ {
+     if (xShape->getPropertySetInfo()->hasPropertyByName(u"Decorative"_ustr)
+@@ -1083,6 +1125,7 @@ ShapeExport& ShapeExport::WriteCustomShape( const Reference< XShape >& xShape )
+                     XML_a, XML_hlinkClick, FSNS(XML_r, XML_id), sRelId, XML_action,
+                     sBookmark.isEmpty() ? "ppaction://noaction" : "ppaction://hlinksldjump");
+         }
++        WriteMacroLink(pFS, xShape);
+         AddExtLst(pFS, xShape);
+         pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+ 
+@@ -1585,6 +1628,8 @@ void ShapeExport::WriteGraphicObjectShapePart( const Reference< XShape >& xShape
+                                   sBookmark.isEmpty() ? "ppaction://noaction"
+                                                       : "ppaction://hlinksldjump");
+     }
++    if (!bHasMediaURL)
++        WriteMacroLink(pFS, xShape);
+     AddExtLst(pFS, xShape);
+     pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+ 
+@@ -2224,6 +2269,7 @@ ShapeExport& ShapeExport::WriteNonVisualDrawingProperties( const Reference< XSha
+     pFS->startElementNS(mnXmlNamespace, XML_cNvPr,
+                               XML_id, OString::number(GetNewShapeID(xShape)),
+                               XML_name, pName );
++    WriteMacroLink(pFS, xShape);
+     AddExtLst(pFS, xShape);
+     pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+ 
+@@ -2952,6 +2998,7 @@ ShapeExport& ShapeExport::WriteTextShape( const Reference< XShape >& xShape )
+ 
+             mpFS->singleElementNS(XML_a, XML_hlinkClick, FSNS(XML_r, XML_id), sRelId);
+         }
++        WriteMacroLink(pFS, xShape);
+         AddExtLst(pFS, xShape);
+         pFS->endElementNS(mnXmlNamespace, XML_cNvPr);
+     }
