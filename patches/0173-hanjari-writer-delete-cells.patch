@@ -1,0 +1,404 @@
+diff --git a/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu b/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu
+--- a/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu
++++ b/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu
+@@ -1999,6 +1999,17 @@
+           <value>1</value>
+         </prop>
+       </node>
++      <node oor:name=".uno:DeleteTableCells" oor:op="replace">
++        <prop oor:name="Label" oor:type="xs:string">
++          <value xml:lang="en-US">Delete Cells</value>
++        </prop>
++        <prop oor:name="ContextLabel" oor:type="xs:string">
++          <value xml:lang="en-US">~Cells</value>
++        </prop>
++        <prop oor:name="Properties" oor:type="xs:int">
++          <value>1</value>
++        </prop>
++      </node>
+       <node oor:name=".uno:DeleteRows" oor:op="replace">
+         <prop oor:name="Label" oor:type="xs:string">
+           <value xml:lang="en-US">Delete Rows</value>
+diff --git a/engine/sw/inc/cmdid.h b/engine/sw/inc/cmdid.h
+--- a/engine/sw/inc/cmdid.h
++++ b/engine/sw/inc/cmdid.h
+@@ -496,6 +496,8 @@
+ #define FN_DRAW_COMBINE              (FN_FORMAT2 + 16)
+ // 글머리: 엑셀·PPT의 "실제 크기"와 같은 이름의 Word 명령
+ #define FN_GRAPHIC_ORIGINAL_SIZE     (FN_FORMAT2 + 17)
++/* 표의 고른 칸만 지우기 */
++#define FN_TABLE_DELETE_CELL         (FN_FORMAT2 + 18)
+ 
+ #define FN_NUMBER_FORMAT                    TypedWhichId<SfxStringItem>(FN_FORMAT2 + 120) /* set Boxes/NumberFormatter */
+ #define FN_NUMBER_STANDARD                  (FN_FORMAT2 + 121)
+diff --git a/engine/sw/inc/fesh.hxx b/engine/sw/inc/fesh.hxx
+--- a/engine/sw/inc/fesh.hxx
++++ b/engine/sw/inc/fesh.hxx
+@@ -689,6 +689,9 @@
+     SW_DLLPUBLIC bool DeleteCol();
+     void DeleteTable();
+     SW_DLLPUBLIC bool DeleteRow(bool bCompleteTable = false);
++    /// 고른 칸만 지우고 오른쪽 칸을 왼쪽으로 당긴다. 줄 끝의 빈자리는 테두리 없는 빈 칸으로 둔다.
++    SW_DLLPUBLIC bool DeleteCells();
++    SW_DLLPUBLIC bool CanDeleteCells() const;
+ 
+     SwTable::SearchType GetTableInsertMode() const         { return m_eTableInsertMode; }
+     void SetTableInsertMode( SwTable::SearchType eFlag )  { m_eTableInsertMode = eFlag; }
+diff --git a/engine/sw/sdi/swriter.sdi b/engine/sw/sdi/swriter.sdi
+--- a/engine/sw/sdi/swriter.sdi
++++ b/engine/sw/sdi/swriter.sdi
+@@ -743,6 +743,21 @@
+     GroupId = SfxGroupId::Table;
+ ]
+ 
++SfxVoidItem DeleteTableCells FN_TABLE_DELETE_CELL
++()
++[
++    AutoUpdate = FALSE,
++    FastCall = TRUE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = TRUE,
++    MenuConfig = TRUE,
++    ToolBoxConfig = TRUE,
++    GroupId = SfxGroupId::Table;
++]
++
+ SfxVoidItem DeleteRows FN_TABLE_DELETE_ROW
+ ()
+ [
+diff --git a/engine/sw/sdi/_tabsh.sdi b/engine/sw/sdi/_tabsh.sdi
+--- a/engine/sw/sdi/_tabsh.sdi
++++ b/engine/sw/sdi/_tabsh.sdi
+@@ -129,6 +129,13 @@
+         DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
+     ]
+ 
++    FN_TABLE_DELETE_CELL  // status(final|play)
++    [
++        ExecMethod = Execute ;
++        StateMethod = GetState ;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
++
+     FN_TABLE_DELETE_ROW  // status(final|play)
+     [
+         ExecMethod = Execute ;
+diff --git a/engine/sw/source/core/frmedt/fetab.cxx b/engine/sw/source/core/frmedt/fetab.cxx
+--- a/engine/sw/source/core/frmedt/fetab.cxx
++++ b/engine/sw/source/core/frmedt/fetab.cxx
+@@ -18,10 +18,12 @@
+  */
+ 
+ #include <memory>
++#include <unordered_set>
+ #include <hintids.hxx>
+ 
+ #include <vcl/errinf.hxx>
+ #include <basegfx/vector/b2dvector.hxx>
++#include <editeng/boxitem.hxx>
+ #include <editeng/protitem.hxx>
+ #include <editeng/brushitem.hxx>
+ #include <editeng/frmdiritem.hxx>
+@@ -651,6 +653,228 @@
+     EndAllActionAndCall();
+     return bRet;
+ }
++
++namespace
++{
++SwTwips lcl_BoxWidth(const SwTableBox& rBox)
++{
++    return rBox.GetFrameFormat()->GetFrameSize().GetWidth();
++}
++
++/// 앞서 칸을 지울 때 줄 끝에 남긴 빈자리인가: 비었고 옆 테두리가 없는데 앞 칸에는 오른쪽 테두리가 있다.
++bool lcl_IsCellGap(const SwTableLine& rLine)
++{
++    const SwTableBoxes& rBoxes = rLine.GetTabBoxes();
++    if (rBoxes.size() < 2)
++        return false;
++    const SwTableBox& rLast = *rBoxes.back();
++    const SvxBoxItem& rBorder = rLast.GetFrameFormat()->GetBox();
++    return rLast.IsEmpty() && rLast.getRowSpan() == 1 && !rBorder.GetLeft() && !rBorder.GetRight()
++           && rBoxes[rBoxes.size() - 2]->GetFrameFormat()->GetBox().GetRight();
++}
++
++/// 고른 칸. 세로로 합친 칸은 걸친 줄의 칸까지 모두 넣는다.
++SwSelBoxes lcl_GetCellsToDelete(const SwCursorShell& rShell, const SwTable& rTable)
++{
++    SwSelBoxes aSelected, aRet;
++    GetTableSel(rShell, aSelected);
++    for (SwTableBox* pBox : aSelected)
++    {
++        SwTableBox& rStart = pBox->FindStartOfRowSpan(rTable);
++        aRet.insert(&rStart);
++        for (sal_Int32 n = 1; n < rStart.getRowSpan(); ++n)
++            aRet.insert(&rStart.FindEndOfRowSpan(rTable, o3tl::narrowing<sal_uInt16>(n)));
++    }
++    return aRet;
++}
++}
++
++bool SwFEShell::CanDeleteCells() const
++{
++    const SwTableNode* pTableNd = IsCursorInTable();
++    if (!pTableNd)
++        return false;
++    const SwTable& rTable = pTableNd->GetTable();
++    // 칸 안에 줄이 또 나뉜 옛 모양의 표는 줄 하나만 당길 수 없다
++    if (!rTable.IsNewModel() || rTable.IsTableComplex()
++        || dynamic_cast<const SwDDETable*>(&rTable) != nullptr)
++        return false;
++    const SwSelBoxes aBoxes = lcl_GetCellsToDelete(*this, rTable);
++    return !aBoxes.empty() && !::HasProtectedCells(aBoxes);
++}
++
++bool SwFEShell::DeleteCells()
++{
++    if (!CanDeleteCells())
++        return false;
++
++    SwDoc& rDoc = *GetDoc();
++    SwTableNode* pTableNd = const_cast<SwTableNode*>(IsCursorInTable());
++    SwTable& rTable = pTableNd->GetTable();
++    const SwSelBoxes aCells = lcl_GetCellsToDelete(*this, rTable);
++    // SwSelBoxes는 찾을 때 칸을 읽는다. 앞 줄에서 지운 칸을 읽지 않게 주소로만 견준다.
++    const std::unordered_set<const SwTableBox*> aDoomed(aCells.begin(), aCells.end());
++
++    std::vector<SwTableLine*> aLines; // 칸이 남는 줄
++    SwSelBoxes aWholeLines; // 남는 칸이 없는 줄의 칸 모두
++    SwTableBox* pCursorBox = nullptr;
++    const SwTableLine* pPrevLine = nullptr;
++    for (SwTableBox* pBox : aCells)
++    {
++        SwTableLine* pLine = pBox->GetUpper();
++        if (pLine == pPrevLine)
++            continue;
++        pPrevLine = pLine;
++        const SwTableBoxes& rBoxes = pLine->GetTabBoxes();
++        const size_t nReal = rBoxes.size() - (lcl_IsCellGap(*pLine) ? 1 : 0);
++        SwTableBox* pStay = nullptr;
++        bool bPassed = false;
++        for (size_t n = 0; n < nReal; ++n)
++        {
++            if (aDoomed.contains(rBoxes[n]))
++            {
++                bPassed = true;
++                continue;
++            }
++            pStay = rBoxes[n];
++            if (bPassed)
++                break; // 지운 자리로 당겨질 칸
++        }
++        if (pStay)
++        {
++            aLines.push_back(pLine);
++            if (!pCursorBox)
++                pCursorBox = pStay;
++        }
++        else
++            for (SwTableBox* pLineBox : rBoxes)
++                aWholeLines.insert(pLineBox);
++    }
++
++    // 남는 칸이 없으면 행 지우기와 같다
++    if (aLines.empty())
++        return DeleteRow();
++
++    CurrShell aCurr(this);
++    StartAllAction();
++    StartUndo(SwUndoId::TABLE_DELBOX);
++
++    // 지울 칸 안의 커서를 남는 칸으로 옮긴다
++    KillPams();
++    {
++        SwNodeIndex aIdx(*pCursorBox->GetSttNd(), 1);
++        SwContentNode* pCNd = aIdx.GetNode().GetContentNode();
++        if (!pCNd)
++            pCNd = SwNodes::GoNext(&aIdx);
++        SwPaM* pPam = GetCursor();
++        pPam->GetPoint()->Assign(*pCNd, 0);
++        pPam->SetMark();
++        pPam->DeleteMark();
++    }
++
++    // 당겨지는 칸은 위아래 줄과 자리가 어긋나므로 세로로 합친 것을 먼저 푼다. 글은 맨 위 칸에 남는다.
++    // shortcut: 걸친 줄을 모두 똑같이 당겨도 푼다, 합친 채 남겨야 한다는 말이 나오면 줄마다 견주어 남길 것
++    SwSelBoxes aMerged;
++    for (SwTableLine* pLine : aLines)
++    {
++        bool bShifted = false;
++        for (SwTableBox* pBox : pLine->GetTabBoxes())
++        {
++            bShifted |= aDoomed.contains(pBox);
++            if (bShifted && pBox->getRowSpan() != 1)
++                aMerged.insert(&pBox->FindStartOfRowSpan(rTable));
++        }
++    }
++    for (SwTableBox* pBox : aMerged)
++    {
++        if (pBox->getRowSpan() < 2)
++            continue;
++        SwSelBoxes aOne;
++        aOne.insert(pBox);
++        rDoc.SplitTable(aOne, /*bVert=*/false,
++                        o3tl::narrowing<sal_uInt16>(pBox->getRowSpan() - 1), false);
++    }
++
++    // 행째 지울 줄을 먼저 지워야 아래에서 보는 아래 줄이 끝까지 남을 줄이다
++    bool bRet = !aWholeLines.empty() && rDoc.DeleteRowCol(aWholeLines);
++    // 아래 줄부터: 빈자리의 아래 테두리를 남길지 아래 줄을 보고 정한다
++    for (auto it = aLines.rbegin(); it != aLines.rend(); ++it)
++    {
++        SwTableLine* pLine = *it;
++        SwTableBoxes& rBoxes = pLine->GetTabBoxes();
++        const bool bHadGap = lcl_IsCellGap(*pLine);
++        const size_t nReal = rBoxes.size() - (bHadGap ? 1 : 0);
++        const SvxBoxItem aLastBorder(rBoxes[nReal - 1]->GetFrameFormat()->GetBox());
++
++        SwSelBoxes aDelete;
++        std::vector<std::pair<SwTableBox*, SwTwips>> aStay;
++        SwTwips nGap = bHadGap ? lcl_BoxWidth(*rBoxes.back()) : 0;
++        for (size_t n = 0; n < nReal; ++n)
++        {
++            if (aDoomed.contains(rBoxes[n]))
++            {
++                aDelete.insert(rBoxes[n]);
++                nGap += lcl_BoxWidth(*rBoxes[n]);
++            }
++            else
++                aStay.emplace_back(rBoxes[n], lcl_BoxWidth(*rBoxes[n]));
++        }
++        if (aDelete.empty())
++            continue;
++
++        if (!bHadGap)
++        {
++            const size_t nOld = rBoxes.size();
++            SwSelBoxes aLast;
++            aLast.insert(rBoxes.back());
++            rDoc.SplitTable(aLast, /*bVert=*/true, 1, false);
++            if (rBoxes.size() == nOld)
++                continue; // 더 나눌 수 없을 만큼 좁은 칸
++        }
++        SwTableBox* pGapBox = rBoxes.back();
++        if (!rDoc.DeleteRowCol(aDelete))
++            continue;
++        bRet = true;
++
++        // 지우면서 옆 칸이 넓어졌으므로 원래 너비로 되돌리고 남는 너비는 빈자리에 준다
++        if (rDoc.GetIDocumentUndoRedo().DoesUndo())
++            rDoc.GetIDocumentUndoRedo().AppendUndo(
++                std::make_unique<SwUndoAttrTable>(*pTableNd, true));
++        for (const auto& [pBox, nWidth] : aStay)
++            pBox->ClaimFrameFormat()->SetFormatAttr(
++                SwFormatFrameSize(SwFrameSize::Variable, nWidth, 0));
++
++        SwFrameFormat* pLastFormat = aStay.back().first->ClaimFrameFormat();
++        SvxBoxItem aBorder(pLastFormat->GetBox());
++        aBorder.SetLine(aLastBorder.GetRight(), SvxBoxItemLine::RIGHT);
++        pLastFormat->SetFormatAttr(aBorder);
++
++        const size_t nLine = rTable.GetTabLines().GetPos(pLine);
++        const bool bKeepBottom = nLine + 1 < rTable.GetTabLines().size()
++                                 && !lcl_IsCellGap(*rTable.GetTabLines()[nLine + 1]);
++        SwFrameFormat* pGapFormat = pGapBox->ClaimFrameFormat();
++        SvxBoxItem aGapBorder(pGapFormat->GetBox());
++        aGapBorder.SetLine(nullptr, SvxBoxItemLine::LEFT);
++        aGapBorder.SetLine(nullptr, SvxBoxItemLine::RIGHT);
++        aGapBorder.SetLine(nullptr, SvxBoxItemLine::TOP);
++        aGapBorder.SetLine(bKeepBottom ? aLastBorder.GetBottom() : nullptr,
++                           SvxBoxItemLine::BOTTOM);
++        pGapFormat->SetFormatAttr(aGapBorder);
++        pGapFormat->SetFormatAttr(SwFormatFrameSize(SwFrameSize::Variable, nGap, 0));
++        pGapFormat->ResetFormatAttr(RES_BACKGROUND);
++        pGapFormat->ResetFormatAttr(RES_BOXATR_FORMAT, RES_BOXATR_VALUE);
++
++        // 마지막 칸이 목록이었으면 빈자리에 번호가 보인다
++        const SwNodeIndex aGapIdx(*pGapBox->GetSttNd(), 1);
++        if (SwTextNode* pGapText = aGapIdx.GetNode().GetTextNode(); pGapText && pGapText->GetNumRule())
++            rDoc.DelNumRules(SwPaM(*pGapText));
++    }
++
++    ::ClearFEShellTabCols(rDoc, nullptr);
++    EndUndo(SwUndoId::TABLE_DELBOX);
++    EndAllActionAndCall();
++    return bRet;
++}
+ 
+ TableMergeErr SwFEShell::MergeTab()
+ {
+diff --git a/engine/sw/source/uibase/shells/tabsh.cxx b/engine/sw/source/uibase/shells/tabsh.cxx
+--- a/engine/sw/source/uibase/shells/tabsh.cxx
++++ b/engine/sw/source/uibase/shells/tabsh.cxx
+@@ -859,6 +859,11 @@
+             rReq.SetReturnValue( SfxBoolItem( nSlot, rSh.GoPrevCell() ) );
+             bCallDone = true;
+             break;
++        case FN_TABLE_DELETE_CELL:
++            if ( rSh.DeleteCells() && rSh.HasSelection() )
++                rSh.EnterStdMode();
++            bCallDone = true;
++            break;
+         case FN_TABLE_DELETE_ROW:
+             if ( rSh.DeleteRow() && rSh.HasSelection() )
+                 rSh.EnterStdMode();
+@@ -1687,6 +1692,10 @@
+                 break;
+             }
+ 
++            case FN_TABLE_DELETE_CELL:
++                if( !rSh.CanDeleteCells() || lcl_CursorInDeletedTable( rSh ) )
++                    rSet.DisableItem( nSlot );
++                break;
+             case FN_TABLE_DELETE_ROW:
+                 {
+                     SwSelBoxes aBoxes;
+diff --git a/engine/sw/uiconfig/swriter/popupmenu/table.xml b/engine/sw/uiconfig/swriter/popupmenu/table.xml
+--- a/engine/sw/uiconfig/swriter/popupmenu/table.xml
++++ b/engine/sw/uiconfig/swriter/popupmenu/table.xml
+@@ -43,6 +43,7 @@
+   </menu:menu>
+   <menu:menu menu:id=".uno:TableDeleteMenu">
+     <menu:menupopup>
++      <menu:menuitem menu:id=".uno:DeleteTableCells"/>
+       <menu:menuitem menu:id=".uno:DeleteRows"/>
+       <menu:menuitem menu:id=".uno:DeleteColumns"/>
+       <menu:menuitem menu:id=".uno:DeleteTable"/>
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index cdb537f..fbca688 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -232,7 +232,15 @@
+ 					'여러 열=!InsertColumnDialog',
+ 				],
+ 			],
+-			['삭제', ['행=!DeleteRows', '열=!DeleteColumns', '표=!DeleteTable']],
++			[
++				'삭제',
++				[
++					'행=!DeleteRows',
++					'열=!DeleteColumns',
++					'표=!DeleteTable',
++					'셀=!DeleteTableCells',
++				],
++			],
+ 			'|',
+ 			'셀 병합=~MergeCells',
+ 			'셀 분할...=!SplitCell',
+diff --git a/browser/src/control/jsdialog/Definitions.MenuCommands.ts b/browser/src/control/jsdialog/Definitions.MenuCommands.ts
+index 2fb3bb9..5db8176 100644
+--- a/browser/src/control/jsdialog/Definitions.MenuCommands.ts
++++ b/browser/src/control/jsdialog/Definitions.MenuCommands.ts
+@@ -69,7 +69,7 @@ const MenuCommands: MenuCommandsInterface = {
+ 		text: ['TableInsertMenu',
+ 			   'InsertRowsBefore', 'InsertRowsAfter', 'InsertColumnsBefore', 'InsertColumnsAfter',
+ 			   'TableDeleteMenu', 'SetObjectToBackground', 'SetObjectToForeground',
+-			   'DeleteRows', 'DeleteColumns', 'DeleteTable', 'EditCurrentRegion',
++			   'DeleteRows', 'DeleteColumns', 'DeleteTable', 'DeleteTableCells', 'EditCurrentRegion',
+ 			   'MergeCells', 'SetOptimalColumnWidth', 'SetOptimalRowHeight',
+ 			   'SetMinimalColumnWidth', 'SetMinimalRowHeight', 'DistributeRows', 'DistributeColumns',
+ 			   'UpdateCurIndex','RemoveTableOf','EditCurIndex',

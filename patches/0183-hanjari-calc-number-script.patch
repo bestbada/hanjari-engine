@@ -1,0 +1,410 @@
+diff --git a/engine/sc/inc/scitems.hxx b/engine/sc/inc/scitems.hxx
+index df57b3a..6db0129 100644
+--- a/engine/sc/inc/scitems.hxx
++++ b/engine/sc/inc/scitems.hxx
+@@ -28,6 +28,7 @@ class SvxColorItem;
+ class SvxContourItem;
+ class SvxCrossedOutItem;
+ class SvxEmphasisMarkItem;
++class SvxEscapementItem;
+ class SvxFontHeightItem;
+ class SvxFontItem;
+ class SvxForbiddenRuleItem;
+@@ -160,48 +161,50 @@ inline constexpr TypedWhichId<SfxStringItem> ATTR_HYPERLINK (155);
+ // the font that a cell style defines but does not apply (XLSX applyFont="0"), only to decide
+ // whether a table style may paint over a cell, see ScPatternAttr::CanApplyTableItemToCell
+ inline constexpr TypedWhichId<SvxSetItem> ATTR_EXCLUDED_FONT (156);
++// 글머리: 셀 전체에 걸린 위·아래 첨자. 숫자·수식 셀은 글자 서식을 담을 수 없어 셀 서식으로 둔다
++inline constexpr TypedWhichId<SvxEscapementItem> ATTR_FONT_ESCAPEMENT (157);
+ 
+-inline constexpr sal_uInt16 ATTR_PATTERN_END(156);     // end cell-attribute-pattern
++inline constexpr sal_uInt16 ATTR_PATTERN_END(157);     // end cell-attribute-pattern
+                                         // page attributes
+-inline constexpr TypedWhichId<SvxLRSpaceItem> ATTR_LRSPACE (157);    // editor: PageDesc-TabPage
+-inline constexpr TypedWhichId<SvxULSpaceItem> ATTR_ULSPACE (158);
+-inline constexpr TypedWhichId<SvxPageItem> ATTR_PAGE (159);
+-inline constexpr TypedWhichId<SvxPaperBinItem> ATTR_PAGE_PAPERBIN (160);
+-inline constexpr TypedWhichId<SvxSizeItem> ATTR_PAGE_SIZE (161);
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_HORCENTER (162);
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_VERCENTER (163);
+-
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_ON (164);     // editor: header/footer-page
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_DYNAMIC (165);
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_SHARED (166);
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_SHARED_FIRST (167);
+-
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_NOTES (168);     // editor: table
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_GRID (169);
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_HEADERS (170);
+-inline constexpr TypedWhichId<ScViewObjectModeItem> ATTR_PAGE_CHARTS (171);
+-inline constexpr TypedWhichId<ScViewObjectModeItem> ATTR_PAGE_OBJECTS (172);
+-inline constexpr TypedWhichId<ScViewObjectModeItem> ATTR_PAGE_DRAWINGS (173);
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_TOPDOWN (174);
+-inline constexpr TypedWhichId<SfxUInt16Item> ATTR_PAGE_SCALE (175);
+-inline constexpr TypedWhichId<SfxUInt16Item> ATTR_PAGE_SCALETOPAGES (176);
+-inline constexpr TypedWhichId<SfxUInt16Item> ATTR_PAGE_FIRSTPAGENO (177);
+-
+-inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_HEADERLEFT (178);     // contents of header/
+-inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_FOOTERLEFT (179);     // footer (left)
+-inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_HEADERRIGHT (180);    // contents of header/
+-inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_FOOTERRIGHT (181);    // footer (right)
+-inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_HEADERFIRST (182);    // contents of header/
+-inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_FOOTERFIRST (183);    // footer (first page)
+-inline constexpr TypedWhichId<SvxSetItem> ATTR_PAGE_HEADERSET (184);     // the corresponding sets
+-inline constexpr TypedWhichId<SvxSetItem> ATTR_PAGE_FOOTERSET (185);
+-
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_FORMULAS (186);
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_NULLVALS (187);
+-
+-inline constexpr TypedWhichId<ScPageScaleToItem> ATTR_PAGE_SCALETO (188);     // #i8868# scale printout to width/height
+-
+-inline constexpr TypedWhichId<SfxBoolItem> ATTR_HIDDEN (189);
++inline constexpr TypedWhichId<SvxLRSpaceItem> ATTR_LRSPACE (158);    // editor: PageDesc-TabPage
++inline constexpr TypedWhichId<SvxULSpaceItem> ATTR_ULSPACE (159);
++inline constexpr TypedWhichId<SvxPageItem> ATTR_PAGE (160);
++inline constexpr TypedWhichId<SvxPaperBinItem> ATTR_PAGE_PAPERBIN (161);
++inline constexpr TypedWhichId<SvxSizeItem> ATTR_PAGE_SIZE (162);
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_HORCENTER (163);
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_VERCENTER (164);
++
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_ON (165);     // editor: header/footer-page
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_DYNAMIC (166);
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_SHARED (167);
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_SHARED_FIRST (168);
++
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_NOTES (169);     // editor: table
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_GRID (170);
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_HEADERS (171);
++inline constexpr TypedWhichId<ScViewObjectModeItem> ATTR_PAGE_CHARTS (172);
++inline constexpr TypedWhichId<ScViewObjectModeItem> ATTR_PAGE_OBJECTS (173);
++inline constexpr TypedWhichId<ScViewObjectModeItem> ATTR_PAGE_DRAWINGS (174);
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_TOPDOWN (175);
++inline constexpr TypedWhichId<SfxUInt16Item> ATTR_PAGE_SCALE (176);
++inline constexpr TypedWhichId<SfxUInt16Item> ATTR_PAGE_SCALETOPAGES (177);
++inline constexpr TypedWhichId<SfxUInt16Item> ATTR_PAGE_FIRSTPAGENO (178);
++
++inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_HEADERLEFT (179);     // contents of header/
++inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_FOOTERLEFT (180);     // footer (left)
++inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_HEADERRIGHT (181);    // contents of header/
++inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_FOOTERRIGHT (182);    // footer (right)
++inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_HEADERFIRST (183);    // contents of header/
++inline constexpr TypedWhichId<ScPageHFItem> ATTR_PAGE_FOOTERFIRST (184);    // footer (first page)
++inline constexpr TypedWhichId<SvxSetItem> ATTR_PAGE_HEADERSET (185);     // the corresponding sets
++inline constexpr TypedWhichId<SvxSetItem> ATTR_PAGE_FOOTERSET (186);
++
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_FORMULAS (187);
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_PAGE_NULLVALS (188);
++
++inline constexpr TypedWhichId<ScPageScaleToItem> ATTR_PAGE_SCALETO (189);     // #i8868# scale printout to width/height
++
++inline constexpr TypedWhichId<SfxBoolItem> ATTR_HIDDEN (190);
+ 
+ inline constexpr sal_uInt16 ATTR_ENDINDEX(ATTR_HIDDEN);        // end of pool-range
+ 
+diff --git a/engine/sc/qa/unit/uicalc/uicalc2.cxx b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+index b1abdd2..ba4e828 100644
+--- a/engine/sc/qa/unit/uicalc/uicalc2.cxx
++++ b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+@@ -1170,6 +1170,45 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariPrintHeadings)
+     CPPUNIT_ASSERT(isOn(0));
+ }
+ 
++// 글머리: 숫자·수식·빈 셀의 첨자는 셀 서식에 담겨 값이 그대로이고, xlsx에 남고, 한 번에 되돌아온다
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariSuperSubScriptOnNumbers)
++{
++    createScDoc();
++    const ScAddress aNumber(0, 0, 0);
++    const ScAddress aFormula(0, 1, 0);
++    const ScAddress aEmpty(0, 2, 0);
++    auto get = [this](const ScAddress& rPos) {
++        return getScDoc()->GetAttr(rPos, ATTR_FONT_ESCAPEMENT).GetEscapement();
++    };
++    getScDoc()->SetValue(aNumber, 12.0);
++    getScDoc()->SetString(aFormula, u"=A1*2"_ustr);
++
++    goToCell(u"A1:A3"_ustr);
++    dispatchCommand(mxComponent, u".uno:SuperScript"_ustr, {});
++    CPPUNIT_ASSERT(SvxEscapement::Superscript == get(aNumber));
++    CPPUNIT_ASSERT(SvxEscapement::Superscript == get(aFormula));
++    CPPUNIT_ASSERT(SvxEscapement::Superscript == get(aEmpty));
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT(SvxEscapement::Off == get(aNumber));
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++
++    goToCell(u"A2"_ustr);
++    dispatchCommand(mxComponent, u".uno:SubScript"_ustr, {});
++    CPPUNIT_ASSERT(SvxEscapement::Subscript == get(aFormula));
++
++    saveAndReload(TestFilter::XLSX);
++    CPPUNIT_ASSERT(SvxEscapement::Superscript == get(aNumber));
++    CPPUNIT_ASSERT(SvxEscapement::Subscript == get(aFormula));
++    CPPUNIT_ASSERT_EQUAL(CELLTYPE_VALUE, getScDoc()->GetCellType(aNumber));
++    CPPUNIT_ASSERT_EQUAL(CELLTYPE_FORMULA, getScDoc()->GetCellType(aFormula));
++    CPPUNIT_ASSERT_EQUAL(24.0, getScDoc()->GetValue(aFormula));
++
++    // 다시 누르면 풀린다
++    goToCell(u"A1"_ustr);
++    dispatchCommand(mxComponent, u".uno:SuperScript"_ustr, {});
++    CPPUNIT_ASSERT(SvxEscapement::Off == get(aNumber));
++}
++
+ // 글머리: 단추로 넣은 체크박스는 엑셀의 셀 체크박스로 저장되고, 셀을 지우면 함께 없어진다
+ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariInsertCellCheckbox)
+ {
+diff --git a/engine/sc/source/core/data/column2.cxx b/engine/sc/source/core/data/column2.cxx
+index c8185d3..f4b54a4 100644
+--- a/engine/sc/source/core/data/column2.cxx
++++ b/engine/sc/source/core/data/column2.cxx
+@@ -55,6 +55,7 @@
+ #include <editeng/editobj.hxx>
+ #include <editeng/editstat.hxx>
+ #include <editeng/emphasismarkitem.hxx>
++#include <editeng/escapementitem.hxx>
+ #include <editeng/fhgtitem.hxx>
+ #include <svx/rotmodit.hxx>
+ #include <editeng/unolingu.hxx>
+@@ -306,6 +307,7 @@ tools::Long ScColumn::GetNeededSize(
+     bool bEditEngine = (eCellType == CELLTYPE_EDIT ||
+                         eOrient == SvxCellOrientation::Stacked ||
+                         IsAmbiguousScript(nScript) ||
++                        pPattern->GetItem(ATTR_FONT_ESCAPEMENT).GetEsc() ||
+                         ((eCellType == CELLTYPE_FORMULA) && aCell.getFormula()->IsMultilineResult()));
+ 
+     if (!bEditEngine)                                   // direct output
+diff --git a/engine/sc/source/core/data/docpool.cxx b/engine/sc/source/core/data/docpool.cxx
+index 44f7d60..c4ddaaf 100644
+--- a/engine/sc/source/core/data/docpool.cxx
++++ b/engine/sc/source/core/data/docpool.cxx
+@@ -45,6 +45,7 @@
+ #include <editeng/itemtype.hxx>
+ #include <editeng/editrids.hrc>
+ #include <editeng/eerdll.hxx>
++#include <editeng/escapementitem.hxx>
+ #include <editeng/langitem.hxx>
+ #include <editeng/lrspitem.hxx>
+ #include <svx/pageitem.hxx>
+@@ -154,6 +155,7 @@ static ItemInfoPackage& getItemInfoPackageScDocument()
+             { ATTR_CONDITIONAL, new ScCondFormatItem, 0, SFX_ITEMINFOFLAG_NONE },
+             { ATTR_HYPERLINK, new SfxStringItem( ATTR_HYPERLINK, OUString() ) , 0, SFX_ITEMINFOFLAG_NONE },
+             { ATTR_EXCLUDED_FONT, nullptr, 0, SFX_ITEMINFOFLAG_NONE },
++            { ATTR_FONT_ESCAPEMENT, new SvxEscapementItem( ATTR_FONT_ESCAPEMENT ), 0, SFX_ITEMINFOFLAG_NONE },
+             { ATTR_LRSPACE, new SvxLRSpaceItem( ATTR_LRSPACE ), SID_ATTR_LRSPACE, SFX_ITEMINFOFLAG_NONE },
+             { ATTR_ULSPACE, new SvxULSpaceItem( ATTR_ULSPACE ), SID_ATTR_ULSPACE, SFX_ITEMINFOFLAG_NONE },
+             { ATTR_PAGE, new SvxPageItem( ATTR_PAGE ), SID_ATTR_PAGE, SFX_ITEMINFOFLAG_NONE },
+diff --git a/engine/sc/source/core/data/global.cxx b/engine/sc/source/core/data/global.cxx
+index ae581cd..0237e46 100644
+--- a/engine/sc/source/core/data/global.cxx
++++ b/engine/sc/source/core/data/global.cxx
+@@ -218,6 +218,7 @@ bool ScGlobal::CheckWidthInvalidate( bool& bNumFormatChanged,
+         || HasAttrChanged( rNewAttrs, rOldAttrs, ATTR_FONT_CROSSEDOUT )
+         || HasAttrChanged( rNewAttrs, rOldAttrs, ATTR_FONT_CONTOUR )
+         || HasAttrChanged( rNewAttrs, rOldAttrs, ATTR_FONT_SHADOWED )
++        || HasAttrChanged( rNewAttrs, rOldAttrs, ATTR_FONT_ESCAPEMENT )
+         || HasAttrChanged( rNewAttrs, rOldAttrs, ATTR_STACKED )
+         || HasAttrChanged( rNewAttrs, rOldAttrs, ATTR_ROTATE_VALUE )
+         || HasAttrChanged( rNewAttrs, rOldAttrs, ATTR_ROTATE_MODE )
+diff --git a/engine/sc/source/core/data/patattr.cxx b/engine/sc/source/core/data/patattr.cxx
+index 7601ecf..bc3918d 100644
+--- a/engine/sc/source/core/data/patattr.cxx
++++ b/engine/sc/source/core/data/patattr.cxx
+@@ -33,6 +33,7 @@
+ #include <editeng/crossedoutitem.hxx>
+ #include <editeng/eeitem.hxx>
+ #include <editeng/emphasismarkitem.hxx>
++#include <editeng/escapementitem.hxx>
+ #include <editeng/fhgtitem.hxx>
+ #include <editeng/fontitem.hxx>
+ #include <editeng/forbiddenruleitem.hxx>
+@@ -1264,6 +1265,12 @@ void ScPatternAttr::FillToEditItemSet( SfxItemSet& rEditSet, const SfxItemSet& r
+     rEditSet.Put( SvxForbiddenRuleItem(bForbidden, EE_PARA_FORBIDDENRULES) );
+     rEditSet.Put( SvxEmphasisMarkItem( eEmphasis,   EE_CHAR_EMPHASISMARK ) );
+     rEditSet.Put( SvxCharReliefItem( eRelief,       EE_CHAR_RELIEF ) );
++    // 글머리: 셀 첨자. 없으면 비워 두어 글자마다 붙는 첨자의 기본값을 그대로 둔다
++    const SvxEscapementItem& rEscapement = rSrcSet.Get( ATTR_FONT_ESCAPEMENT );
++    if ( rEscapement.GetEsc() )
++        rEditSet.PutAsTargetWhich( rEscapement, EE_CHAR_ESCAPEMENT );
++    else
++        rEditSet.ClearItem( EE_CHAR_ESCAPEMENT );
+     rEditSet.Put( SvxLanguageItem   ( eLang,        EE_CHAR_LANGUAGE ) );
+     rEditSet.Put( SvxLanguageItem   ( eCjkLang,     EE_CHAR_LANGUAGE_CJK ) );
+     rEditSet.Put( SvxLanguageItem   ( eCtlLang,     EE_CHAR_LANGUAGE_CTL ) );
+diff --git a/engine/sc/source/filter/excel/xestyle.cxx b/engine/sc/source/filter/excel/xestyle.cxx
+index aa12caa..b5f35cc 100644
+--- a/engine/sc/source/filter/excel/xestyle.cxx
++++ b/engine/sc/source/filter/excel/xestyle.cxx
+@@ -33,6 +33,7 @@
+ #include <editeng/boxitem.hxx>
+ #include <editeng/lineitem.hxx>
+ #include <editeng/brushitem.hxx>
++#include <editeng/escapementitem.hxx>
+ #include <editeng/frmdiritem.hxx>
+ #include <editeng/fontitem.hxx>
+ #include <editeng/justifyitem.hxx>
+@@ -922,7 +923,7 @@ bool XclExpFontHelper::CheckItems( const XclExpRoot& rRoot, const SfxItemSet& rI
+ {
+     static const sal_uInt16 pnCommonIds[] = {
+         ATTR_FONT_UNDERLINE, ATTR_FONT_CROSSEDOUT, ATTR_FONT_CONTOUR,
+-        ATTR_FONT_SHADOWED, ATTR_FONT_COLOR, ATTR_FONT_LANGUAGE, 0 };
++        ATTR_FONT_SHADOWED, ATTR_FONT_COLOR, ATTR_FONT_LANGUAGE, ATTR_FONT_ESCAPEMENT, 0 };
+     static const sal_uInt16 pnLatinIds[] = {
+         ATTR_FONT, ATTR_FONT_HEIGHT, ATTR_FONT_WEIGHT, ATTR_FONT_POSTURE, 0 };
+     static const sal_uInt16 pnAsianIds[] = {
+@@ -1247,7 +1248,9 @@ sal_uInt16 XclExpFontBuffer::Insert(const SfxItemSet& rItemSet, sal_Int16 nScrip
+     vcl::Font aFont = XclExpFontHelper::GetFontFromItemSet(GetRoot(), rItemSet, nScript);
+     model::ComplexColor aComplexColor;
+     ScPatternAttr::fillColor(aComplexColor, rItemSet, ScAutoFontColorMode::Raw);
+-    return Insert(XclFontData(aFont, aComplexColor), eColorType, bAppFont );
++    XclFontData aFontData(aFont, aComplexColor);
++    aFontData.SetScEscapement( rItemSet.Get( ATTR_FONT_ESCAPEMENT ).GetEsc() );
++    return Insert(aFontData, eColorType, bAppFont );
+ }
+ 
+ void XclExpFontBuffer::Save( XclExpStream& rStrm )
+diff --git a/engine/sc/source/filter/excel/xistyle.cxx b/engine/sc/source/filter/excel/xistyle.cxx
+index 9c2263a..824d148 100644
+--- a/engine/sc/source/filter/excel/xistyle.cxx
++++ b/engine/sc/source/filter/excel/xistyle.cxx
+@@ -408,9 +408,11 @@ void XclImpFont::FillToItemSet( SfxItemSet& rItemSet, XclFontItemType eType, boo
+     if( mbShadowUsed )
+         PUTITEM( SvxShadowedItem( maData.mbShadow, ATTR_FONT_SHADOWED ), ATTR_FONT_SHADOWED, EE_CHAR_SHADOW );
+ 
+-// Super-/subscript: only on edit engine objects
++// Super-/subscript
+     if( mbEscapemUsed && bEE )
+         rItemSet.Put( SvxEscapementItem( maData.GetScEscapement(), EE_CHAR_ESCAPEMENT ) );
++    else if( mbEscapemUsed )
++        ScfTools::PutItem( rItemSet, SvxEscapementItem( maData.GetScEscapement(), ATTR_FONT_ESCAPEMENT ), bSkipPoolDefs );
+ 
+ #undef PUTITEM
+ }
+diff --git a/engine/sc/source/filter/oox/stylesbuffer.cxx b/engine/sc/source/filter/oox/stylesbuffer.cxx
+index 78c07e4..9a6e033 100644
+--- a/engine/sc/source/filter/oox/stylesbuffer.cxx
++++ b/engine/sc/source/filter/oox/stylesbuffer.cxx
+@@ -1052,6 +1052,11 @@ void Font::fillToItemSet( SfxItemSet& rItemSet, bool bEditEngineText, bool bSkip
+        // #TODO handle EscapementHeight
+         rItemSet.Put( SvxEscapementItem( eScEscapem, EE_CHAR_ESCAPEMENT ) );
+     }
++    else
++    {
++        // 글머리: 셀 글꼴의 첨자. 숫자·수식 셀도 첨자로 보인다
++        ScfTools::PutItem( rItemSet, SvxEscapementItem( eScEscapem, ATTR_FONT_ESCAPEMENT ), ATTR_FONT_ESCAPEMENT, bSkipPoolDefs );
++    }
+ }
+ 
+ void Font::writeToPropertyMap( PropertyMap& rPropMap ) const
+diff --git a/engine/sc/source/ui/primitive/CellPrimitiveBuilder.cxx b/engine/sc/source/ui/primitive/CellPrimitiveBuilder.cxx
+index dd9635b..1bf006c 100644
+--- a/engine/sc/source/ui/primitive/CellPrimitiveBuilder.cxx
++++ b/engine/sc/source/ui/primitive/CellPrimitiveBuilder.cxx
+@@ -64,6 +64,7 @@
+ #include <editeng/eeitem.hxx>
+ #include <editeng/editobj.hxx>
+ #include <editeng/editstat.hxx>
++#include <editeng/escapementitem.hxx>
+ #include <editeng/justifyitem.hxx>
+ #include <editeng/shaditem.hxx>
+ #include <editeng/udlnitem.hxx>
+@@ -1147,7 +1148,8 @@ bool CellPrimitiveBuilder::Impl::addSimpleText(const CellSource& rSource)
+         = !bRepeatAttr && rPattern.GetItem(ATTR_ROTATE_VALUE, pCondSet).GetValue() != 0_deg100;
+ 
+     // The EditEngine lays out rotated, stacked, wrapped, distributed and mixed-script text.
+-    if ((!bRepeatAttr && eOrient != SvxCellOrientation::Standard) || bRotated
++    // 글머리: 첨자가 걸린 셀도 그렇다
++    if (rPattern.GetItem(ATTR_FONT_ESCAPEMENT).GetEsc() || (!bRepeatAttr && eOrient != SvxCellOrientation::Standard) || bRotated
+         || isAmbiguousScript(nScript) || bLineBreak || eHorJustAttr == SvxCellHorJustify::Block)
+         return false;
+ 
+diff --git a/engine/sc/source/ui/view/formatsh.cxx b/engine/sc/source/ui/view/formatsh.cxx
+index 0470710..e18d333 100644
+--- a/engine/sc/source/ui/view/formatsh.cxx
++++ b/engine/sc/source/ui/view/formatsh.cxx
+@@ -123,11 +123,13 @@ SvxCellVerJustify lclConvertSlotToVAlign( sal_uInt16 nSlot )
+ }
+ 
+ // 글머리: 셀의 글 전체가 같은 첨자일 때만 그 첨자를 준다. 섞여 있으면 Off.
++// 글자에 첨자가 따로 없으면 셀 서식의 첨자를 따른다.
+ SvxEscapement lclGetCellEscapement( ScDocument& rDoc, const ScAddress& rPos )
+ {
++    const SvxEscapement eCell = rDoc.GetAttr( rPos, ATTR_FONT_ESCAPEMENT ).GetEscapement();
+     ScRefCellValue aCell( rDoc, rPos );
+     if ( aCell.getType() != CELLTYPE_EDIT )
+-        return SvxEscapement::Off;
++        return eCell;
+ 
+     std::vector<editeng::Section> aSections;
+     aCell.getEditText()->GetAllSections( aSections );
+@@ -137,7 +139,7 @@ SvxEscapement lclGetCellEscapement( ScDocument& rDoc, const ScAddress& rPos )
+         if ( rSection.mnStart == rSection.mnEnd )
+             continue;       // 빈 문단
+ 
+-        SvxEscapement eSection = SvxEscapement::Off;
++        SvxEscapement eSection = eCell;
+         for ( const SfxPoolItem* pItem : rSection.maAttributes )
+         {
+             if ( pItem->Which() == EE_CHAR_ESCAPEMENT )
+@@ -147,11 +149,11 @@ SvxEscapement lclGetCellEscapement( ScDocument& rDoc, const ScAddress& rPos )
+             return SvxEscapement::Off;
+         oCommon = eSection;
+     }
+-    return oCommon.value_or( SvxEscapement::Off );
++    return oCommon.value_or( eCell );
+ }
+ 
+-// 글머리: 고른 글 셀 전체에 첨자를 붙이거나, 이미 그 첨자면 푼다.
+-// 첨자는 셀 서식에 담을 곳이 없고 글자 서식에만 있어서, 숫자·수식 셀은 건드리지 않는다.
++// 글머리: 고른 셀에 첨자를 붙이거나, 이미 그 첨자면 푼다.
++// 셀 서식에 넣어 숫자·수식·빈 셀도 값을 건드리지 않고 첨자로 보이게 하고, 글 셀은 글자 서식에도 넣는다.
+ void lclToggleCellEscapement( ScViewData& rViewData, SvxEscapement eEscapement )
+ {
+     ScDocument& rDoc = rViewData.GetDocument();
+@@ -193,14 +195,8 @@ void lclToggleCellEscapement( ScViewData& rViewData, SvxEscapement eEscapement )
+             bFound = rDoc.GetNextMarkedCell( nCol, nRow, nTab, aMark );
+         }
+     }
+-    if ( aTextCells.empty() )
+-        return;
+-
+-    // 켤지 끌지는 커서 셀이 정한다(단추의 눌린 모양과 같게). 커서 셀이 글이 아니면 첫 글 셀.
+-    const CellType eCursorType = rDoc.GetCellType( aCursor );
+-    const bool bCursorIsText = eCursorType == CELLTYPE_STRING || eCursorType == CELLTYPE_EDIT;
+-    const bool bRemove
+-        = lclGetCellEscapement( rDoc, bCursorIsText ? aCursor : aTextCells.front() ) == eEscapement;
++    // 켤지 끌지는 커서 셀이 정한다(단추의 눌린 모양과 같게)
++    const bool bRemove = lclGetCellEscapement( rDoc, aCursor ) == eEscapement;
+ 
+     ScFieldEditEngine aEngine( &rDoc, rDoc.GetEditEnginePool() );
+     SfxItemSet aSet( aEngine.GetEmptyItemSet() );
+@@ -209,6 +205,9 @@ void lclToggleCellEscapement( ScViewData& rViewData, SvxEscapement eEscapement )
+     // shortcut: 셀마다 실행 취소를 하나씩 만들어 묶는다. 글 셀 수만 개에서 느리면 TransliterateTextOperation처럼 한 덩어리로 바꾼다.
+     const OUString aUndo = ScResId( STR_UNDO_CURSORATTR );
+     pDocSh->GetUndoManager()->EnterListAction( aUndo, aUndo, 0, pViewShell->GetViewShellId() );
++    ScPatternAttr aPattern( rDoc.getCellAttributeHelper() );
++    aPattern.ItemSetPut( SvxEscapementItem( bRemove ? SvxEscapement::Off : eEscapement, ATTR_FONT_ESCAPEMENT ) );
++    pViewShell->ApplySelectionPattern( aPattern );
+     for ( const ScAddress& rPos : aTextCells )
+     {
+         ScRefCellValue aCell( rDoc, rPos );
+diff --git a/engine/sc/source/ui/view/output2.cxx b/engine/sc/source/ui/view/output2.cxx
+index cda7471..5676637 100644
+--- a/engine/sc/source/ui/view/output2.cxx
++++ b/engine/sc/source/ui/view/output2.cxx
+@@ -31,6 +31,7 @@
+ #include <editeng/editobj.hxx>
+ #include <editeng/editstat.hxx>
+ #include <editeng/emphasismarkitem.hxx>
++#include <editeng/escapementitem.hxx>
+ #include <editeng/fhgtitem.hxx>
+ #include <editeng/forbiddenruleitem.hxx>
+ #include <editeng/justifyitem.hxx>
+@@ -1679,8 +1680,9 @@ void ScOutputData::LayoutStringsImpl(bool const bPixelToLogic, RowInfo* const pT
+             nOldScript = nScript;
+         }
+ 
+-        //  use edit engine for rotated, stacked or mixed-script text
++        //  use edit engine for rotated, stacked or mixed-script text, 글머리: 첨자도
+         if ( aVars.GetOrient() == SvxCellOrientation::Stacked ||
++             pPattern->GetItem( ATTR_FONT_ESCAPEMENT ).GetEsc() ||
+              aVars.IsRotated() || sc::isAmbiguousScript(nScript) )
+             bUseEditEngine = true;
+     }

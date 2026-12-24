@@ -1,0 +1,293 @@
+diff --git a/browser/src/control/CellCheckbox.ts b/browser/src/control/CellCheckbox.ts
+index 3b88569..7f86faa 100644
+--- a/browser/src/control/CellCheckbox.ts
++++ b/browser/src/control/CellCheckbox.ts
+@@ -10,6 +10,7 @@
+ /*
+  * 한자리: 셀 체크박스. 값은 1/0이고 ☑/☐는 표시 형식이 그린다.
+  * 체크박스인지는 값이 아니라 표시 형식으로 가리므로 보통 숫자 1/0은 건드리지 않는다.
++ * 엔진은 이 표시 형식을 받으면 엑셀의 셀 체크박스 표시까지 넣는다(ScfTools::PutCheckbox). 코드가 둘이 같아야 한다.
+  */
+ class CellCheckbox {
+ 	private static readonly format = '[=1]"☑";[=0]"☐";General';
+diff --git a/engine/sc/qa/unit/subsequent_export_test2.cxx b/engine/sc/qa/unit/subsequent_export_test2.cxx
+index 5198282..293d2bc 100644
+--- a/engine/sc/qa/unit/subsequent_export_test2.cxx
++++ b/engine/sc/qa/unit/subsequent_export_test2.cxx
+@@ -83,8 +83,8 @@ CPPUNIT_TEST_FIXTURE(ScExportTest2, testCellCheckboxXLSX)
+     CPPUNIT_ASSERT(!isCheckbox(2, 2));
+     CPPUNIT_ASSERT(!isCheckbox(0, 1));
+     CPPUNIT_ASSERT_EQUAL(CELLTYPE_VALUE, pDoc->GetCellType(ScAddress(1, 1, 0)));
+-    CPPUNIT_ASSERT_EQUAL(u"TRUE"_ustr, pDoc->GetString(ScAddress(1, 1, 0)));
+-    CPPUNIT_ASSERT_EQUAL(u"FALSE"_ustr, pDoc->GetString(ScAddress(1, 2, 0)));
++    CPPUNIT_ASSERT_EQUAL(u"\u2611"_ustr, pDoc->GetString(ScAddress(1, 1, 0)));
++    CPPUNIT_ASSERT_EQUAL(u"\u2610"_ustr, pDoc->GetString(ScAddress(1, 2, 0)));
+ 
+     xmlDocUniquePtr pSheet = parseExport(u"xl/worksheets/sheet1.xml"_ustr);
+     CPPUNIT_ASSERT(pSheet);
+diff --git a/engine/sc/qa/unit/uicalc/uicalc2.cxx b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+index 2fdafd5..b1abdd2 100644
+--- a/engine/sc/qa/unit/uicalc/uicalc2.cxx
++++ b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+@@ -21,6 +21,7 @@
+ #include <editeng/flditem.hxx>
+ #include <editeng/outliner.hxx>
+ #include <editeng/section.hxx>
++#include <editeng/xmlcnitm.hxx>
+ #include <COKit/COKit.hxx>
+ #include <sfx2/bindings.hxx>
+ #include <sfx2/dispatch.hxx>
+@@ -1169,6 +1170,45 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariPrintHeadings)
+     CPPUNIT_ASSERT(isOn(0));
+ }
+ 
++// 글머리: 단추로 넣은 체크박스는 엑셀의 셀 체크박스로 저장되고, 셀을 지우면 함께 없어진다
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariInsertCellCheckbox)
++{
++    createScDoc();
++    const ScAddress aPos(0, 0, 0);
++    auto isCheckbox
++        = [this, &aPos]() { return getScDoc()->GetAttr(aPos, ATTR_USERDEF).GetAttrCount() == 1; };
++
++    // 화면의 CellCheckbox.ts가 보내는 차례와 같다
++    getScDoc()->SetValue(aPos, 0.0);
++    goToCell(u"A1"_ustr);
++    dispatchCommand(mxComponent, u".uno:NumberFormat"_ustr,
++                    comphelper::InitPropertySequence(
++                        { { "NumberFormat",
++                            cpo::uno::Any(u"[=1]\"\u2611\";[=0]\"\u2610\";General"_ustr) } }));
++    CPPUNIT_ASSERT(isCheckbox());
++    CPPUNIT_ASSERT_EQUAL(u"\u2610"_ustr, getScDoc()->GetString(aPos));
++
++    // 켜도 체크박스로 남는다
++    dispatchCommand(mxComponent, u".uno:EnterString"_ustr,
++                    comphelper::InitPropertySequence(
++                        { { "StringName", cpo::uno::Any(u"1"_ustr) } }));
++    CPPUNIT_ASSERT(isCheckbox());
++    CPPUNIT_ASSERT_EQUAL(u"\u2611"_ustr, getScDoc()->GetString(aPos));
++
++    saveAndReload(TestFilter::XLSX);
++    CPPUNIT_ASSERT(isCheckbox());
++    CPPUNIT_ASSERT_EQUAL(1.0, getScDoc()->GetValue(aPos));
++    CPPUNIT_ASSERT_EQUAL(u"\u2611"_ustr, getScDoc()->GetString(aPos));
++
++    goToCell(u"A1"_ustr);
++    dispatchCommand(mxComponent, u".uno:ClearContents"_ustr, {});
++    CPPUNIT_ASSERT(!isCheckbox());
++    CPPUNIT_ASSERT_EQUAL(CELLTYPE_NONE, getScDoc()->GetCellType(aPos));
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT(isCheckbox());
++    CPPUNIT_ASSERT_EQUAL(1.0, getScDoc()->GetValue(aPos));
++}
++
+ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testTdf118983)
+ {
+     createScDoc("tdf118983.ods");
+diff --git a/engine/sc/source/filter/excel/xestyle.cxx b/engine/sc/source/filter/excel/xestyle.cxx
+index a8f5c75..aa12caa 100644
+--- a/engine/sc/source/filter/excel/xestyle.cxx
++++ b/engine/sc/source/filter/excel/xestyle.cxx
+@@ -66,6 +66,7 @@
+ #include <oox/token/namespaces.hxx>
+ #include <oox/token/relationship.hxx>
+ #include <svl/numformat.hxx>
++#include <svl/zformat.hxx>
+ 
+ using namespace ::com::sun::star;
+ using namespace oox;
+@@ -2208,8 +2209,10 @@ void XclExpXF::Init( const SfxItemSet& rItemSet, sal_Int16 nScript,
+             mnScNumFmt = GetFormatter().GetFormatForLanguageIfBuiltIn( mnScNumFmt, nLang);
+     }
+     mbCheckbox = IsCellXF() && (GetOutput() == EXC_OUTPUT_XML_2007) && ScfTools::IsCheckbox( rItemSet );
+-    // 글머리: 가져올 때 넣은 참/거짓 표시 형식은 엑셀에 없으므로 일반으로 되돌려 쓴다
+-    const bool bGeneral = mbCheckbox && (GetFormatter().GetType( mnScNumFmt ) == SvNumFormatType::LOGICAL);
++    // 글머리: 네모를 그리려고 넣은 표시 형식은 엑셀에서 쓸모없으므로 일반으로 되돌려 쓴다
++    const SvNumberformat* pNumFmt = mbCheckbox ? GetFormatter().GetEntry( mnScNumFmt ) : nullptr;
++    const bool bGeneral = pNumFmt && (pNumFmt->GetMaskedType() == SvNumFormatType::LOGICAL
++                                      || ScfTools::IsCheckboxCode( pNumFmt->GetFormatstring() ));
+     mnXclNumFmt = GetNumFmtBuffer().Insert( bGeneral ? GetNumFmtBuffer().GetStandardFormat() : mnScNumFmt );
+     mbFmtUsed = ScfTools::CheckItem( rItemSet, ATTR_VALUE_FORMAT, IsStyleXF() );
+ 
+diff --git a/engine/sc/source/filter/ftools/ftools.cxx b/engine/sc/source/filter/ftools/ftools.cxx
+index d2c7b8c..e1fa603 100644
+--- a/engine/sc/source/filter/ftools/ftools.cxx
++++ b/engine/sc/source/filter/ftools/ftools.cxx
+@@ -25,6 +25,10 @@
+ #include <unotools/charclass.hxx>
+ #include <svl/itempool.hxx>
+ #include <svl/itemset.hxx>
++#include <svl/intitem.hxx>
++#include <svl/numformat.hxx>
++#include <svl/zforlist.hxx>
++#include <i18nlangtag/lang.h>
+ #include <svl/poolitem.hxx>
+ #include <sot/storage.hxx>
+ #include <o3tl/string_view.hxx>
+@@ -240,11 +244,29 @@ constexpr OUString gaCheckboxNamespace
+     = u"http://schemas.microsoft.com/office/spreadsheetml/2022/featurepropertybag"_ustr;
+ constexpr OUString gaCheckboxName = u"xfComplement"_ustr;
+ 
+-void ScfTools::PutCheckbox( SfxItemSet& rItemSet )
++sal_uInt32 ScfTools::PutCheckbox( SfxItemSet& rItemSet, SvNumberFormatter& rFormatter )
+ {
+     SvXMLAttrContainerItem aItem( ATTR_USERDEF );
+     aItem.AddAttr( u"xfpb"_ustr, gaCheckboxNamespace, gaCheckboxName, u"Checkbox"_ustr );
+     rItemSet.Put( aItem );
++
++    // 글머리: 네모는 표시 형식이 그린다. 화면의 CellCheckbox.ts가 이 코드를 보고 체크박스인지 가린다
++    OUString aCode = u"[=1]\"\u2611\";[=0]\"\u2610\";General"_ustr;
++    sal_Int32 nCheckPos = 0;
++    SvNumFormatType nType = SvNumFormatType::ALL;
++    sal_uInt32 nKey = NUMBERFORMAT_ENTRY_NOT_FOUND;
++    rFormatter.PutandConvertEntry( aCode, nCheckPos, nType, nKey, LANGUAGE_ENGLISH_US, ScGlobal::eLnge, false );
++    if( nCheckPos != 0 || nKey == NUMBERFORMAT_ENTRY_NOT_FOUND )
++        nKey = rFormatter.GetStandardFormat( SvNumFormatType::LOGICAL, ScGlobal::eLnge );
++    rItemSet.Put( SfxUInt32Item( ATTR_VALUE_FORMAT, nKey ) );
++    ScGlobal::AddLanguage( rItemSet, rFormatter );
++    return nKey;
++}
++
++bool ScfTools::IsCheckboxCode( std::u16string_view rCode )
++{
++    return rCode.find( u'\u2611' ) != std::u16string_view::npos
++        && rCode.find( u'\u2610' ) != std::u16string_view::npos;
+ }
+ 
+ bool ScfTools::IsCheckbox( const SfxItemSet& rItemSet )
+diff --git a/engine/sc/source/filter/inc/ftools.hxx b/engine/sc/source/filter/inc/ftools.hxx
+index 62cf29a..89d0908 100644
+--- a/engine/sc/source/filter/inc/ftools.hxx
++++ b/engine/sc/source/filter/inc/ftools.hxx
+@@ -111,6 +111,7 @@ class SfxPoolItem;
+ class SfxItemSet;
+ class ScStyleSheet;
+ class ScStyleSheetPool;
++class SvNumberFormatter;
+ class SvStream;
+ class SotStorage;
+ class SotStorageStream;
+@@ -194,8 +195,10 @@ public:
+         @param bSkipPoolDef  true = Do not put item if it is equal to pool default; false = Always put the item. */
+     static void         PutItem( SfxItemSet& rItemSet, const SfxPoolItem& rItem, bool bSkipPoolDef );
+ 
+-    /** Marks the cell format as an Excel cell checkbox. */
+-    static void         PutCheckbox( SfxItemSet& rItemSet );
++    /** Marks the cell format as an Excel cell checkbox and returns the number format that draws it. */
++    static sal_uInt32   PutCheckbox( SfxItemSet& rItemSet, SvNumberFormatter& rFormatter );
++    /** Returns true, if the number format code draws a checkbox. */
++    static bool         IsCheckboxCode( std::u16string_view rCode );
+     /** Returns true, if the cell format is marked as an Excel cell checkbox. */
+     static bool         IsCheckbox( const SfxItemSet& rItemSet );
+ 
+diff --git a/engine/sc/source/filter/oox/stylesbuffer.cxx b/engine/sc/source/filter/oox/stylesbuffer.cxx
+index 6448556..78c07e4 100644
+--- a/engine/sc/source/filter/oox/stylesbuffer.cxx
++++ b/engine/sc/source/filter/oox/stylesbuffer.cxx
+@@ -2395,12 +2395,7 @@ Xf::createPattern( bool bSkipPoolDefs )
+     // value format
+     if( maModel.mbCheckbox )
+     {
+-        ScfTools::PutCheckbox( rItemSet );
+-        // 글머리: 값을 수식이 아닌 1/0으로 넣으므로 TRUE/FALSE로 보이고 참/거짓으로 저장되게 한다
+-        SvNumberFormatter& rFormatter = *getScDocument().GetFormatTable();
+-        mnScNumFmt = rFormatter.GetStandardFormat( SvNumFormatType::LOGICAL, ScGlobal::eLnge );
+-        rItemSet.Put( SfxUInt32Item( ATTR_VALUE_FORMAT, mnScNumFmt ) );
+-        ScGlobal::AddLanguage( rItemSet, rFormatter );
++        mnScNumFmt = ScfTools::PutCheckbox( rItemSet, *getScDocument().GetFormatTable() );
+     }
+     else if( maModel.mbNumFmtUsed )
+     {
+diff --git a/engine/sc/source/ui/view/formatsh.cxx b/engine/sc/source/ui/view/formatsh.cxx
+index fb38e7a..0470710 100644
+--- a/engine/sc/source/ui/view/formatsh.cxx
++++ b/engine/sc/source/ui/view/formatsh.cxx
+@@ -60,6 +60,7 @@
+ #include <COKit/COKit.hxx>
+ 
+ #include <formatsh.hxx>
++#include <ftools.hxx>
+ #include <cellvalue.hxx>
+ #include <docfunc.hxx>
+ #include <editable.hxx>
+@@ -556,6 +557,20 @@ void ScFormatShell::ExecuteNumFormat( SfxRequest& rReq )
+                 if (SfxItemState::SET == pReqArgs->GetItemState(nSlot, true, &pItem))
+                 {
+                     OUString aNewCode = static_cast<const SfxStringItem*>(pItem)->GetValue();
++                    // 글머리: 체크박스 단추가 보내는 코드면 엑셀의 진짜 셀 체크박스로 표시까지 넣는다
++                    if (ScfTools::IsCheckboxCode(aNewCode))
++                    {
++                        if (!pTabViewShell->SelectionEditable())
++                        {
++                            pTabViewShell->ErrorMessage(STR_PROTECTIONERR);
++                            break;
++                        }
++                        ScPatternAttr aNewAttrs(rDoc.getCellAttributeHelper());
++                        ScfTools::PutCheckbox(aNewAttrs.GetItemSetWritable(), *pFormatter);
++                        pTabViewShell->ApplySelectionPattern(aNewAttrs);
++                        rReq.Done();
++                        break;
++                    }
+                     if (aNewCode.indexOf(';') >= 0)
+                     {
+                         sal_Int32 nCheckPos = 0;
+diff --git a/engine/sc/source/ui/view/viewfunc.cxx b/engine/sc/source/ui/view/viewfunc.cxx
+index e8d86d3..429d9a1 100644
+--- a/engine/sc/source/ui/view/viewfunc.cxx
++++ b/engine/sc/source/ui/view/viewfunc.cxx
+@@ -28,6 +28,7 @@
+ #include <editeng/editobj.hxx>
+ #include <editeng/langitem.hxx>
+ #include <editeng/justifyitem.hxx>
++#include <editeng/xmlcnitm.hxx>
+ #include <o3tl/unit_conversion.hxx>
+ #include <sfx2/bindings.hxx>
+ #include <svl/numformat.hxx>
+@@ -43,6 +44,7 @@
+ #include <osl/diagnose.h>
+ 
+ #include <viewfunc.hxx>
++#include <ftools.hxx>
+ #include <tabvwsh.hxx>
+ #include <docsh.hxx>
+ #include <attrib.hxx>
+@@ -2335,6 +2337,22 @@ void ScViewFunc::DeleteContents( InsertDeleteFlags nFlags )
+ 
+     HideAllCursors();   // for if summary is cancelled
+ 
++    // 글머리: 체크박스 셀을 지우면 표시도 함께 뗀다. 남겨 두면 여기서는 안 보이는 네모가 엑셀에서 보인다
++    bool bCheckbox = false;
++    bool bOnlyCheckbox = false;     // 다른 셀이 섞였으면 그 셀의 표시 형식은 두어야 한다
++    if ( (nFlags & InsertDeleteFlags::VALUE) && !(nFlags & InsertDeleteFlags::HARDATTR) )
++    {
++        const SfxItemSet& rSet = GetSelectionPattern()->GetItemSet();
++        const SfxItemState eState = rSet.GetItemState( ATTR_USERDEF );
++        bOnlyCheckbox = eState == SfxItemState::SET && ScfTools::IsCheckbox( rSet );
++        bCheckbox = bOnlyCheckbox || eState == SfxItemState::INVALID;
++    }
++    if (bCheckbox && bRecord)
++    {
++        const OUString aUndo = ScResId( STR_UNDO_DELETECONTENTS );
++        pDocSh->GetUndoManager()->EnterListAction( aUndo, aUndo, 0, rViewData.GetViewShell()->GetViewShellId() );
++    }
++
+     ScDocFunc& rDocFunc = pDocSh->GetDocFunc();
+ 
+     // Can we really be sure that we can pass the bApi parameter as false to DeleteCell() and
+@@ -2345,6 +2363,17 @@ void ScViewFunc::DeleteContents( InsertDeleteFlags nFlags )
+     else
+         rDocFunc.DeleteContents(aFuncMark, nFlags, bRecord, /*bApi=*/ false);
+ 
++    if (bCheckbox)
++    {
++        ScPatternAttr aNoCheckbox( rDoc.getCellAttributeHelper() );
++        aNoCheckbox.ItemSetPut( SvXMLAttrContainerItem( ATTR_USERDEF ) );
++        if (bOnlyCheckbox)
++            aNoCheckbox.ItemSetPut( SfxUInt32Item( ATTR_VALUE_FORMAT, 0 ) );
++        ApplySelectionPattern( aNoCheckbox );
++        if (bRecord)
++            pDocSh->GetUndoManager()->LeaveListAction();
++    }
++
+     pDocSh->UpdateOle(GetViewData());
+ 
+     if (ScModelObj* pModelObj = pDocSh->GetModel())

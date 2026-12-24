@@ -1,0 +1,966 @@
+diff --git a/engine/include/oox/export/shapes.hxx b/engine/include/oox/export/shapes.hxx
+index 23e9f6d..c7af57d 100644
+--- a/engine/include/oox/export/shapes.hxx
++++ b/engine/include/oox/export/shapes.hxx
+@@ -189,7 +189,7 @@ public:
+     ShapeExport&
+                         WriteTableShape( const cpo::uno::Reference< css::drawing::XShape >& xShape );
+     void                WriteMathShape(cpo::uno::Reference<css::drawing::XShape> const& xShape);
+-    ShapeExport&
++    virtual ShapeExport&
+                         WriteOLE2Shape( const cpo::uno::Reference< css::drawing::XShape >& xShape );
+     virtual ShapeExport&
+                         WriteUnknownShape( const cpo::uno::Reference< css::drawing::XShape >& xShape );
+diff --git a/engine/include/oox/ole/oleobjecthelper.hxx b/engine/include/oox/ole/oleobjecthelper.hxx
+index 9a71ca7..98a4644 100644
+--- a/engine/include/oox/ole/oleobjecthelper.hxx
++++ b/engine/include/oox/ole/oleobjecthelper.hxx
+@@ -43,6 +43,8 @@ struct OleObjectInfo
+ {
+     StreamDataSequence  maEmbeddedData;     ///< Data of an embedded OLE object.
+     OUString     maTargetLink;       ///< Path to external data for linked OLE object.
++    OUString     maLinkTarget;       ///< 글머리: 파일에 적힌 그대로의 연결 대상
++    OUString     maLinkItem;         ///< 글머리: 연결한 항목 이름(oleItem)
+     OUString     maProgId;
+     bool                mbLinked;           ///< True = linked OLE object, false = embedded OLE object.
+     bool                mbShowAsIcon;       ///< True = show as icon, false = show contents.
+diff --git a/engine/oox/source/export/shapes.cxx b/engine/oox/source/export/shapes.cxx
+index 32dc636..8f1c3e7 100644
+--- a/engine/oox/source/export/shapes.cxx
++++ b/engine/oox/source/export/shapes.cxx
+@@ -3163,9 +3163,10 @@ ShapeExport& ShapeExport::WriteOLE2Shape( const Reference< XShape >& xShape )
+     uno::Reference<embed::XEmbeddedObject> const xObj(
+         xShape->getPropertyValue(u"EmbeddedObject"_ustr), uno::UNO_QUERY);
+ 
+-    if (!xObj.is())
++    // 글머리: xlsx 그리기에는 oleObj가 없다. 개체는 시트의 oleObjects가 맡고 여기는 그림만 쓴다
++    if (!xObj.is() || GetDocumentType() == DOCUMENT_XLSX)
+     {
+-        SAL_WARN("oox.shape", "ShapeExport::WriteOLE2Shape: no object");
++        SAL_WARN_IF(!xObj.is(), "oox.shape", "ShapeExport::WriteOLE2Shape: no object");
+ 
+         // tdf#152436 Export the preview graphic of the object if the object is missing.
+         SdrObject* pSdrOLE2(SdrObject::getSdrObjectFromXShape(xShape));
+diff --git a/engine/oox/source/vml/vmlshape.cxx b/engine/oox/source/vml/vmlshape.cxx
+index 0b227df..a70953b 100644
+--- a/engine/oox/source/vml/vmlshape.cxx
++++ b/engine/oox/source/vml/vmlshape.cxx
+@@ -1451,6 +1451,21 @@ Reference< XShape > ComplexShape::implConvertAndInsert( const Reference< XShapes
+                 PropertySet aPropSet( xShape );
+                 aPropSet.setProperties( aOleProps );
+ 
++                // 글머리: xlsx에 연결을 되돌려 쓰려고 파일에 있던 정보를 도형에 남긴다
++                if( pOleObjectInfo->mbLinked && !pOleObjectInfo->maLinkItem.isEmpty() ) try
++                {
++                    Reference< XPropertySet > xProps( xShape, UNO_QUERY_THROW );
++                    xProps->setPropertyValue( u"InteropGrabBag"_ustr, Any( cpo::uno::Sequence< beans::PropertyValue >{
++                        comphelper::makePropertyValue( u"OleLinkURL"_ustr, pOleObjectInfo->maTargetLink ),
++                        comphelper::makePropertyValue( u"OleLinkTarget"_ustr, pOleObjectInfo->maLinkTarget ),
++                        comphelper::makePropertyValue( u"OleLinkItem"_ustr, pOleObjectInfo->maLinkItem ),
++                        comphelper::makePropertyValue( u"OleLinkProgID"_ustr, pOleObjectInfo->maProgId ) } ) );
++                }
++                catch( const cpo::uno::Exception& )
++                {
++                    TOOLS_WARN_EXCEPTION( "oox", "ComplexShape::implConvertAndInsert" );
++                }
++
+                 return xShape;
+             }
+         }
+diff --git a/engine/sc/source/filter/excel/xeescher.cxx b/engine/sc/source/filter/excel/xeescher.cxx
+index 7eaabb1..7eda655 100644
+--- a/engine/sc/source/filter/excel/xeescher.cxx
++++ b/engine/sc/source/filter/excel/xeescher.cxx
+@@ -31,11 +31,25 @@
+ #include <com/sun/star/form/binding/XListEntrySink.hpp>
+ #include <com/sun/star/awt/Size.hpp>
+ #include <com/sun/star/chart/XChartDocument.hpp>
++#include <com/sun/star/container/XChild.hpp>
++#include <com/sun/star/embed/Aspects.hpp>
++#include <com/sun/star/embed/ElementModes.hpp>
++#include <com/sun/star/embed/XEmbeddedObject.hpp>
++#include <com/sun/star/embed/XEmbedPersist.hpp>
++#include <com/sun/star/embed/XRelationshipAccess.hpp>
++#include <com/sun/star/io/XOutputStream.hpp>
++#include <com/sun/star/io/XSeekable.hpp>
++#include <com/sun/star/io/XStream.hpp>
+ #include <com/sun/star/style/VerticalAlignment.hpp>
+ #include <com/sun/star/chart2/XChartDocument.hpp>
+ 
++#include <algorithm>
++#include <cstring>
+ #include <set>
++#include <span>
++#include <rtl/character.hxx>
+ #include <rtl/ustrbuf.hxx>
++#include <sot/storage.hxx>
+ #include <vcl/BitmapReadAccess.hxx>
+ #include <svx/svdoole2.hxx>
+ #include <svx/svdocapt.hxx>
+@@ -66,16 +80,21 @@
+ #include <userdat.hxx>
+ #include <drwlayer.hxx>
+ #include <svl/itemset.hxx>
++#include <tools/urlobj.hxx>
+ #include <svx/sdtaitm.hxx>
+ #include <document.hxx>
+ #include <svx/xfillit0.hxx>
+ #include <svx/xflclit.hxx>
+ 
++#include <comphelper/diagnose_ex.hxx>
+ #include <comphelper/sequence.hxx>
++#include <comphelper/sequenceashashmap.hxx>
++#include <comphelper/storagehelper.hxx>
+ #include <oox/token/tokens.hxx>
+ #include <oox/token/relationship.hxx>
+ #include <oox/export/drawingml.hxx>
+ #include <oox/export/chartexport.hxx>
++#include <oox/export/shapes.hxx>
+ #include <oox/export/utils.hxx>
+ #include <oox/token/namespaces.hxx>
+ #include <oox/export/vmlexport.hxx>
+@@ -970,6 +989,339 @@ void XclExpOcxControlObj::SaveSheetXml( XclExpXmlStream& rStrm, const OUString&
+         XML_name, maCtrlName );
+ }
+ 
++// 글머리: 엑셀 문서 안의 개체를 들어온 자료 그대로 xlsx에 쓴다 ---------------
++
++namespace
++{
++/// 글머리: 자료의 앞 8바이트와 부품 형식을 맞춘다. 맞출 수 없으면 false
++bool lcl_FitOleType( const Sequence< sal_Int8 >& rHead, std::u16string_view rProgId,
++                     OUString& rMediaType, OUString& rRelType, OUString& rSuffix )
++{
++    static constexpr sal_uInt8 aOleHead[] = { 0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1 };
++    static constexpr sal_uInt8 aZipHead[] = { 'P', 'K', 3, 4 };
++    if( rProgId.empty() || rHead.getLength() < 8 )
++        return false;
++
++    const bool bPackage = rRelType == oox::getRelationship( Relationship::PACKAGE );
++    if( memcmp( rHead.getConstArray(), aOleHead, sizeof( aOleHead ) ) == 0 )
++    {
++        // 암호가 걸린 docx나 Acrobat 개체처럼 progId와 달리 OLE 저장소에 담긴 자료
++        if( bPackage || rSuffix == "pdf" )
++        {
++            rMediaType = u"application/vnd.openxmlformats-officedocument.oleObject"_ustr;
++            rRelType = oox::getRelationship( Relationship::OLEOBJECT );
++            rSuffix = u"bin"_ustr;
++        }
++        return true;
++    }
++    if( memcmp( rHead.getConstArray(), aZipHead, sizeof( aZipHead ) ) != 0 )
++        return false;
++    if( bPackage )
++        return rSuffix != "odg";
++
++    // GetOLEObjectStream이 모르는 꾸러미 형식
++    static constexpr struct { std::u16string_view maProgId, maMediaType, maSuffix; } aPackages[] = {
++        { u"Visio.Drawing.15", u"application/vnd.ms-visio.drawing", u"vsdx" },
++        { u"Word.OpenDocumentText.12", u"application/vnd.oasis.opendocument.text", u"odt" },
++        { u"Excel.OpenDocumentSpreadsheet.12", u"application/vnd.oasis.opendocument.spreadsheet", u"ods" },
++        { u"PowerPoint.OpenDocumentPresentation.12", u"application/vnd.oasis.opendocument.presentation", u"odp" },
++    };
++    for( const auto& rPackage : aPackages )
++    {
++        if( rProgId == rPackage.maProgId )
++        {
++            rMediaType = rPackage.maMediaType;
++            rRelType = oox::getRelationship( Relationship::PACKAGE );
++            rSuffix = rPackage.maSuffix;
++            return true;
++        }
++    }
++    return false;
++}
++}
++
++namespace
++{
++/// 글머리: [MS-OLEDS] CompObjStream에서 progId를 꺼낸다. 믿을 수 없는 자료라 길이를 모두 확인한다
++OUString lcl_GetCompObjProgId( std::span< const sal_uInt8 > aData )
++{
++    size_t nPos = 28; // CompObjHeader
++    auto readUInt32 = [&aData, &nPos]() -> sal_uInt32
++    {
++        if( aData.size() < nPos + 4 )
++        {
++            nPos = aData.size();
++            return 0;
++        }
++        const sal_uInt8* p = aData.data() + nPos;
++        nPos += 4;
++        return p[0] | (p[1] << 8) | (p[2] << 16) | (sal_uInt32( p[3] ) << 24);
++    };
++
++    const sal_uInt32 nUserType = readUInt32();
++    if( nUserType > aData.size() - nPos )
++        return OUString();
++    nPos += nUserType;
++    const sal_uInt32 nFormat = readUInt32();
++    const sal_uInt32 nFormatSize = nFormat >= 0xFFFFFFFE ? 4 : nFormat;
++    if( nFormatSize > aData.size() - nPos )
++        return OUString();
++    nPos += nFormatSize;
++
++    // 끝의 NUL까지 세어 40자가 넘거나 progId에 못 쓰는 글자가 있으면 버린다
++    const sal_uInt32 nLen = readUInt32();
++    if( nLen < 2 || nLen > 40 || nLen > aData.size() - nPos || aData[ nPos + nLen - 1 ] != 0 )
++        return OUString();
++    const std::string_view aProgId( reinterpret_cast< const char* >( aData.data() + nPos ), nLen - 1 );
++    if( !rtl::isAsciiAlpha( static_cast< unsigned char >( aProgId[ 0 ] ) )
++        || !std::all_of( aProgId.begin(), aProgId.end(), []( unsigned char c )
++                         { return rtl::isAsciiAlphanumeric( c ) || c == '.' || c == '_'; } ) )
++        return OUString();
++    return OStringToOUString( aProgId, RTL_TEXTENCODING_ASCII_US );
++}
++
++/// 글머리: 복사했거나 xls에서 온 개체는 문서에 progId가 없어 자료에서 확실한 것만 알아낸다
++OUString lcl_DetectProgId( const Reference< css::io::XInputStream >& xData )
++{
++    Reference< css::io::XSeekable > xSeek( xData, cpo::uno::UNO_QUERY_THROW );
++    Sequence< sal_Int8 > aHead;
++    const bool bZip = xData->readBytes( aHead, 4 ) == 4 && aHead[ 0 ] == 'P' && aHead[ 1 ] == 'K';
++    xSeek->seek( 0 );
++    if( !bZip )
++    {
++        std::unique_ptr< SvStream > pStrm = utl::UcbStreamHelper::CreateStream( xData );
++        if( !pStrm || !SotStorage::IsStorageFile( pStrm.get() ) )
++            return OUString();
++        rtl::Reference< SotStorage > xStorage = new SotStorage( *pStrm );
++        if( xStorage->GetError() || !xStorage->IsStream( u"\1CompObj"_ustr ) )
++            return OUString();
++        rtl::Reference< SotStorageStream > xCompObj = xStorage->OpenSotStream( u"\1CompObj"_ustr, StreamMode::READ );
++        if( !xCompObj.is() )
++            return OUString();
++        sal_uInt8 aData[ 2048 ];
++        return lcl_GetCompObjProgId( { aData, xCompObj->ReadBytes( aData, sizeof( aData ) ) } );
++    }
++
++    static constexpr struct { std::u16string_view maMediaType, maProgId; } aMainParts[] = {
++        { u"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml", u"Word.Document.12" },
++        { u"application/vnd.ms-word.document.macroEnabled.main+xml", u"Word.DocumentMacroEnabled.12" },
++        { u"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml", u"Excel.Sheet.12" },
++        { u"application/vnd.ms-excel.sheet.macroEnabled.main+xml", u"Excel.SheetMacroEnabled.12" },
++        { u"application/vnd.ms-excel.sheet.binary.macroEnabled.main", u"Excel.SheetBinaryMacroEnabled.12" },
++        { u"application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml", u"PowerPoint.Show.12" },
++        { u"application/vnd.ms-powerpoint.presentation.macroEnabled.main+xml", u"PowerPoint.ShowMacroEnabled.12" },
++    };
++    Reference< embed::XStorage > xPackage
++        = comphelper::OStorageHelper::GetStorageOfFormatFromInputStream( OFOPXML_STORAGE_FORMAT_STRING, xData );
++    Reference< embed::XRelationshipAccess > xRelations( xPackage, cpo::uno::UNO_QUERY_THROW );
++    const Sequence< Sequence< beans::StringPair > > aRelations = xRelations->getAllRelationships();
++    for( const auto& rRelation : aRelations )
++    {
++        OUString aType, aTarget;
++        for( const beans::StringPair& rAttr : rRelation )
++        {
++            if( rAttr.First == "Type" )
++                aType = rAttr.Second;
++            else if( rAttr.First == "Target" )
++                aTarget = rAttr.Second;
++        }
++        if( !aType.endsWith( "/officeDocument" ) )
++            continue;
++
++        comphelper::LifecycleProxy aProxy;
++        Reference< XPropertySet > xMainPart(
++            comphelper::OStorageHelper::GetStreamAtPath(
++                xPackage, aTarget.startsWith( "/" ) ? aTarget.subView( 1 ) : aTarget.subView( 0 ),
++                embed::ElementModes::READ, aProxy ),
++            cpo::uno::UNO_QUERY_THROW );
++        OUString aMediaType;
++        xMainPart->getPropertyValue( u"MediaType"_ustr ) >>= aMediaType;
++        for( const auto& rMainPart : aMainParts )
++            if( aMediaType == rMainPart.maMediaType )
++                return OUString( rMainPart.maProgId );
++        break;
++    }
++    return OUString();
++}
++}
++
++bool XclObjOle::PrepareXml()
++{
++    // PrepareLinkXml이 되돌리지 못한 연결은 progId가 확실하지 않으므로 그림으로 남긴다
++    if( !rOleObj.GetLinkURL().isEmpty() )
++        return false;
++
++    try
++    {
++        Reference< embed::XEmbeddedObject > xObj( rOleObj.GetObjRef() );
++        Reference< container::XChild > xChild( xObj, cpo::uno::UNO_QUERY_THROW );
++        Reference< XPropertySet > xModel( xChild->getParent(), cpo::uno::UNO_QUERY_THROW );
++        Reference< embed::XEmbedPersist > xPersist( xObj, cpo::uno::UNO_QUERY_THROW );
++        comphelper::SequenceAsHashMap aGrabBag( xModel->getPropertyValue( u"InteropGrabBag"_ustr ) );
++        comphelper::SequenceAsHashMap aObjects( aGrabBag.getValue( u"EmbeddedObjects"_ustr ) );
++        comphelper::SequenceAsHashMap aObject( aObjects.getValue( xPersist->getEntryName() ) );
++        maProgId = aObject.getUnpackedValueOrDefault( u"ProgID"_ustr, OUString() );
++
++        const char* pOwnProgId = nullptr;
++        mxXmlData = oox::GetOLEObjectStream( xObj, maProgId, maMediaType, maRelType, maSuffix, pOwnProgId );
++        if( !mxXmlData.is() )
++            return false;
++        if( pOwnProgId )
++            maProgId = OUString::createFromAscii( pOwnProgId );
++        else if( maProgId.isEmpty() )
++        {
++            maProgId = lcl_DetectProgId( mxXmlData );
++            if( maProgId.isEmpty() )
++                return false;
++            // 알아낸 progId로 형식을 다시 정하고 자료도 처음부터 읽는다
++            mxXmlData = oox::GetOLEObjectStream( xObj, maProgId, maMediaType, maRelType, maSuffix, pOwnProgId );
++            if( !mxXmlData.is() )
++                return false;
++        }
++        const sal_Int32 nRead = mxXmlData->readBytes( maXmlHead, 8 );
++        maXmlHead.realloc( nRead );
++    }
++    catch( const cpo::uno::Exception& )
++    {
++        TOOLS_WARN_EXCEPTION( "sc.filter", "XclObjOle::PrepareXml" );
++        return false;
++    }
++    return lcl_FitOleType( maXmlHead, maProgId, maMediaType, maRelType, maSuffix );
++}
++
++bool XclObjOle::PrepareLinkXml( const XclExpRoot& rRoot )
++{
++    const OUString aLinkUrl = rOleObj.GetLinkURL();
++    // 앱에서 복사하면 LinkURL 없이 도형의 정보만 남는다. 자료를 가진 개체는 연결이 아니다
++    if( aLinkUrl.isEmpty() && rOleObj.GetObjRef().is() )
++        return false;
++
++    cpo::uno::Any aAny;
++    rOleObj.GetGrabBagItem( aAny );
++    comphelper::SequenceAsHashMap aGrabBag( aAny );
++    XclExpOleLink aLink;
++    aLink.maUrl = aGrabBag.getUnpackedValueOrDefault( u"OleLinkURL"_ustr, OUString() );
++    aLink.maTarget = aGrabBag.getUnpackedValueOrDefault( u"OleLinkTarget"_ustr, OUString() );
++    aLink.maItem = aGrabBag.getUnpackedValueOrDefault( u"OleLinkItem"_ustr, OUString() );
++    aLink.maProgId = aGrabBag.getUnpackedValueOrDefault( u"OleLinkProgID"_ustr, OUString() );
++    aLink.mbIcon = rOleObj.GetAspect() == embed::Aspects::MSOLE_ICON;
++    // 앱에서 연결을 다른 파일로 바꿨으면 progId를 믿을 수 없다
++    if( aLink.maUrl.isEmpty() || aLink.maItem.isEmpty() || aLink.maProgId.isEmpty()
++        || ( !aLinkUrl.isEmpty() && aLinkUrl != aLink.maUrl ) )
++        return false;
++    const INetProtocol eProtocol = INetURLObject( aLink.maUrl ).GetProtocol();
++    if( eProtocol != INetProtocol::File && eProtocol != INetProtocol::Http && eProtocol != INetProtocol::Https )
++        return false;
++
++    maProgId = aLink.maProgId;
++    maLinkItem = aLink.maItem;
++    moOleLink = rRoot.GetGlobalLinkManager().InsertOleLink( aLink );
++    return true;
++}
++
++void XclObjOle::SaveEmbeddingXml( XclExpXmlStream& rStrm, sal_Int32 nShapeId )
++{
++    mnShapeId = nShapeId;
++    rStrm.NoteOleObject( rOleObj );
++    if( moOleLink )
++        return;
++
++    OUString aName;
++    do
++        aName = "embeddings/oleObject" + OUString::number( rStrm.getNewOLEUniqueId() ) + "." + maSuffix;
++    while( !rStrm.reservePartPath( "xl/" + aName ) );
++
++    // 여기서 난 예외는 삼키지 않는다. 자료가 잘린 파일보다 저장 실패가 낫다
++    Reference< css::io::XOutputStream > xOut( rStrm.openFragmentStream( "xl/" + aName, maMediaType ),
++                                              cpo::uno::UNO_SET_THROW );
++    xOut->writeBytes( maXmlHead );
++    comphelper::OStorageHelper::CopyInputToOutput( mxXmlData, xOut );
++    xOut->closeOutput();
++    mxXmlData.clear();
++
++    const OUString aTarget = "../" + aName;
++    maXmlRelId = rStrm.addRelation( rStrm.GetCurrentStream()->getOutputStream(), maRelType, aTarget );
++}
++
++void XclObjOle::SaveVml( XclExpXmlStream& rStrm ) const
++{
++    sax_fastparser::FSHelperPtr pVml = rStrm.GetCurrentStream();
++    const tools::Rectangle aRect = rOleObj.GetLogicRect();
++    tools::Rectangle aFrom;
++    tools::Rectangle aTo;
++    lcl_GetFromTo( rStrm.GetRoot(), aRect, GetTab(), aFrom, aTo );
++
++    auto toPt = []( tools::Long nHmm ) -> OString
++    { return OString::number( o3tl::convert( double( nHmm ), o3tl::Length::mm100, o3tl::Length::pt ) ) + "pt"; };
++    const OString aStyle = "position:absolute;margin-left:" + toPt( aRect.Left() )
++                           + ";margin-top:" + toPt( aRect.Top() )
++                           + ";width:" + toPt( aRect.GetWidth() )
++                           + ";height:" + toPt( aRect.GetHeight() )
++                           + ( rOleObj.IsVisible() ? "" : ";visibility:hidden" );
++    const OUString aSpid = "_x0000_s" + OUString::number( mnShapeId );
++    const OUString aName = rOleObj.GetName().replaceAll( u" ", u"_x0020_" );
++    const OUString aDescr = rOleObj.GetDescription();
++
++    pVml->write( oox::vml::VMLExport::GetVMLShapeTypeDefinition( ESCHER_ShpInst_PictureFrame, true ) );
++    pVml->setAllowXEscape( false );
++    pVml->startElement( FSNS( XML_v, XML_shape ),
++        XML_id, aName.isEmpty() ? aSpid : aName,
++        FSNS( XML_o, XML_spid ), sax_fastparser::UseIf( aSpid, !aName.isEmpty() ),
++        XML_type, "#_x0000_t75",
++        XML_style, aStyle,
++        XML_alt, sax_fastparser::UseIf( aDescr, !aDescr.isEmpty() ) );
++    pVml->setAllowXEscape( true );
++
++    if( const Graphic* pGraphic = rOleObj.GetGraphic() )
++    {
++        DrawingML aDML( pVml, &rStrm, drawingml::DOCUMENT_XLSX );
++        const OUString aImageId = aDML.writeGraphicToStorage( *pGraphic );
++        if( !aImageId.isEmpty() )
++            pVml->singleElement( FSNS( XML_v, XML_imagedata ), FSNS( XML_o, XML_relid ), aImageId,
++                                 FSNS( XML_o, XML_title ), "" );
++    }
++
++    // 묶음의 자식이면 고정 방식은 맨 바깥 묶음에 있다
++    const SdrObject* pAnchorObj = &rOleObj;
++    while( const SdrObject* pParent = pAnchorObj->getParentSdrObjectFromSdrObject() )
++        pAnchorObj = pParent;
++    const ScAnchorType eAnchor = ScDrawLayer::GetAnchorType( *pAnchorObj );
++    pVml->startElement( FSNS( XML_x, XML_ClientData ), XML_ObjectType, "Pict" );
++    // 빈 요소는 거짓이라는 뜻이다(양식 컨트롤과 같음)
++    if( eAnchor == SCA_PAGE )
++        pVml->singleElement( FSNS( XML_x, XML_MoveWithCells ) );
++    if( eAnchor != SCA_CELL_RESIZE )
++        pVml->singleElement( FSNS( XML_x, XML_SizeWithCells ) );
++    const OString aAnchor
++        = OString::number( aFrom.Left() ) + ", " + OString::number( aFrom.Top() ) + ", "
++          + OString::number( aFrom.Right() ) + ", " + OString::number( aFrom.Bottom() ) + ", "
++          + OString::number( aTo.Left() ) + ", " + OString::number( aTo.Top() ) + ", "
++          + OString::number( aTo.Right() ) + ", " + OString::number( aTo.Bottom() );
++    XclXmlUtils::WriteElement( pVml, FSNS( XML_x, XML_Anchor ), aAnchor );
++    XclXmlUtils::WriteElement( pVml, FSNS( XML_x, XML_CF ), "Pict" );
++    pVml->singleElement( FSNS( XML_x, XML_AutoPict ) );
++    pVml->endElement( FSNS( XML_x, XML_ClientData ) );
++    pVml->endElement( FSNS( XML_v, XML_shape ) );
++}
++
++void XclObjOle::SaveSheetXml( XclExpXmlStream& rStrm ) const
++{
++    OUString aLink;
++    if( moOleLink )
++        aLink = "[" + OUString::number( rStrm.GetRoot().GetGlobalLinkManager().GetOleLinkRefId( *moOleLink ) )
++                + "]!'" + maLinkItem.replaceAll( u"'", u"''" ) + "'";
++
++    // objectPr은 2010부터의 선택 요소다. 자리와 그림은 VML에만 두어 둘이 어긋날 일을 없앤다
++    rStrm.GetCurrentStream()->singleElement( XML_oleObject,
++        XML_progId, maProgId,
++        XML_dvAspect, sax_fastparser::UseIf( "DVASPECT_ICON", rOleObj.GetAspect() == embed::Aspects::MSOLE_ICON ),
++        // 열 때 바깥 파일을 저절로 불러오지 않게 늘 수동 갱신으로 쓴다
++        XML_link, sax_fastparser::UseIf( aLink, moOleLink.has_value() ),
++        XML_oleUpdate, sax_fastparser::UseIf( "OLEUPDATE_ONCALL", moOleLink.has_value() ),
++        XML_shapeId, OString::number( mnShapeId ),
++        FSNS( XML_r, XML_id ), sax_fastparser::UseIf( maXmlRelId, !moOleLink ) );
++}
++
+ //#else
+ 
+ XclExpTbxControlObj::XclExpTbxControlObj( XclExpObjectManager& rRoot, Reference< XShape > const & xShape , const tools::Rectangle* pChildAnchor ) :
+diff --git a/engine/sc/source/filter/excel/xelink.cxx b/engine/sc/source/filter/excel/xelink.cxx
+index ecbd8c4..cb8624c 100644
+--- a/engine/sc/source/filter/excel/xelink.cxx
++++ b/engine/sc/source/filter/excel/xelink.cxx
+@@ -41,6 +41,7 @@
+ #include <xltools.hxx>
+ #include <officecfg/Office/Calc.hxx>
+ 
++#include <set>
+ #include <vector>
+ #include <memory>
+ #include <string_view>
+@@ -448,6 +449,8 @@ public:
+ 
+     /** Whether we need to write externalReferences or not. */
+     bool                HasExternalReferences() const;
++    /** 글머리: SaveXml이 쓰는 externalReference의 수 */
++    size_t              GetExternalReferenceCount() const;
+ 
+ private:
+     typedef XclExpRecordList< XclExpSupbook >   XclExpSupbookList;
+@@ -525,6 +528,9 @@ public:
+ 
+     const std::unordered_map<OUString, OUString>& GetTruncatedSheetMap(sal_uInt16 nFileId);
+ 
++    std::vector<XclExpOleLink> maOleLinks;
++    size_t              mnOleLinkBase = 0;  /// 글머리: oleLink 앞에 쓴 externalReference의 수
++
+ protected:
+     explicit            XclExpLinkManagerImpl( const XclExpRoot& rRoot );
+ 
+@@ -2224,6 +2230,17 @@ bool XclExpSupbookBuffer::HasExternalReferences() const
+     return false;
+ }
+ 
++size_t XclExpSupbookBuffer::GetExternalReferenceCount() const
++{
++    std::set< sal_uInt16 > aFileIds; // SaveXml은 같은 파일을 한 번만 쓴다
++    for (size_t nPos = 0, nSize = maSupbookList.GetSize(); nPos < nSize; ++nPos)
++    {
++        if (maSupbookList.GetRecord( nPos)->GetType() == XclSupbookType::Extern)
++            aFileIds.insert(maSupbookList.GetRecord( nPos)->GetFileId());
++    }
++    return aFileIds.size();
++}
++
+ std::optional<sal_uInt16> XclExpSupbookBuffer::GetSupbookUrl(
+         XclExpSupbookRef& rxSupbook, std::u16string_view rUrl ) const
+ {
+@@ -2311,6 +2328,45 @@ XclExpLinkManagerImpl::XclExpLinkManagerImpl( const XclExpRoot& rRoot ) :
+ {
+ }
+ 
++namespace {
++
++/// 글머리: 연결 정보만 되돌려 쓴다. 바깥 파일은 열지 않는다
++void lcl_SaveOleLinkXml( XclExpXmlStream& rStrm, const XclExpOleLink& rLink, size_t nPart )
++{
++    OUString sId;
++    sax_fastparser::FSHelperPtr pExternalLink = rStrm.CreateOutputStream(
++            XclXmlUtils::GetStreamName( "xl/", "externalLinks/externalLinkOle", nPart ),
++            XclXmlUtils::GetStreamName( nullptr, "externalLinks/externalLinkOle", nPart ),
++            rStrm.GetCurrentStream()->getOutputStream(),
++            "application/vnd.openxmlformats-officedocument.spreadsheetml.externalLink+xml",
++            CREATE_OFFICEDOC_RELATION_TYPE("externalLink"),
++            &sId );
++    rStrm.GetCurrentStream()->singleElement( XML_externalReference, FSNS(XML_r, XML_id), sId );
++
++    // 적혀 있던 대상이 새 자리에서도 같은 파일을 가리키면 그대로 쓴다(상대 경로 보존)
++    const OUString aTarget = rStrm.getAbsoluteUrl( rLink.maTarget ) == rLink.maUrl
++        ? rLink.maTarget
++        : INetURLObject( rLink.maUrl ).GetMainURL( INetURLObject::DecodeMechanism::NONE );
++    const OUString sTargetId = rStrm.addRelation( pExternalLink->getOutputStream(),
++            oox::getRelationship(Relationship::OLEOBJECT), aTarget, true );
++
++    pExternalLink->startElement( XML_externalLink, XML_xmlns, rStrm.getNamespaceURL(OOX_NS(xls)) );
++    pExternalLink->startElement( XML_oleLink,
++            FSNS(XML_xmlns, XML_r), rStrm.getNamespaceURL(OOX_NS(officeRel)),
++            FSNS(XML_r, XML_id), sTargetId,
++            XML_progId, rLink.maProgId );
++    pExternalLink->startElement( XML_oleItems );
++    pExternalLink->singleElement( XML_oleItem,
++            XML_name, rLink.maItem,
++            XML_icon, sax_fastparser::UseIf( "1", rLink.mbIcon ),
++            XML_preferPic, "1" );
++    pExternalLink->endElement( XML_oleItems );
++    pExternalLink->endElement( XML_oleLink );
++    pExternalLink->endElement( XML_externalLink );
++}
++
++}
++
+ XclExpLinkManagerImpl5::XclExpLinkManagerImpl5( const XclExpRoot& rRoot ) :
+     XclExpLinkManagerImpl( rRoot )
+ {
+@@ -2647,7 +2703,7 @@ void XclExpLinkManagerImpl8::SaveXml( XclExpXmlStream& rStrm )
+         }
+     }
+ 
+-    if (maSBBuffer.HasExternalReferences())
++    if (maSBBuffer.HasExternalReferences() || !maOleLinks.empty())
+     {
+         sax_fastparser::FSHelperPtr pWorkbook = rStrm.GetCurrentStream();
+         pWorkbook->startElement(XML_externalReferences);
+@@ -2655,6 +2711,10 @@ void XclExpLinkManagerImpl8::SaveXml( XclExpXmlStream& rStrm )
+         // externalLink, externalBook, sheetNames, sheetDataSet, externalName
+         maSBBuffer.SaveXml( rStrm );
+ 
++        mnOleLinkBase = maSBBuffer.GetExternalReferenceCount();
++        for (size_t nLink = 0; nLink < maOleLinks.size(); ++nLink)
++            lcl_SaveOleLinkXml(rStrm, maOleLinks[nLink], nLink + 1);
++
+         pWorkbook->endElement( XML_externalReferences);
+     }
+ 
+@@ -2765,6 +2825,17 @@ std::optional<XclExpSBIndex> XclExpLinkManager::InsertExtName( const OUString& r
+     return mxImpl->InsertExtName( rUrl, rName, rArray);
+ }
+ 
++size_t XclExpLinkManager::InsertOleLink( const XclExpOleLink& rLink )
++{
++    mxImpl->maOleLinks.push_back( rLink );
++    return mxImpl->maOleLinks.size() - 1;
++}
++
++size_t XclExpLinkManager::GetOleLinkRefId( size_t nIndex ) const
++{
++    return mxImpl->mnOleLinkBase + nIndex + 1;
++}
++
+ void XclExpLinkManager::Save( XclExpStream& rStrm )
+ {
+     mxImpl->Save( rStrm );
+diff --git a/engine/sc/source/filter/inc/formulaparser.hxx b/engine/sc/source/filter/inc/formulaparser.hxx
+index 6f34abf..deaf53f 100644
+--- a/engine/sc/source/filter/inc/formulaparser.hxx
++++ b/engine/sc/source/filter/inc/formulaparser.hxx
+@@ -120,8 +120,9 @@ public:
+     /** Clears pivot field context. */
+     void                clearPivotFieldContext();
+ 
+-    /** Converts the passed XML formula to an OLE link target. */
+-    OUString     importOleTargetLink( std::u16string_view aFormulaString );
++    /** Converts the passed XML formula to an OLE link target.
++        글머리: rTarget은 파일에 적힌 대상, rItem은 항목 이름을 받는다 */
++    OUString     importOleTargetLink( std::u16string_view aFormulaString, OUString& rTarget, OUString& rItem );
+ 
+     /** Imports and converts an OLE link target from the passed stream. */
+     OUString     importOleTargetLink( SequenceInputStream& rStrm );
+diff --git a/engine/sc/source/filter/inc/xcl97rec.hxx b/engine/sc/source/filter/inc/xcl97rec.hxx
+index d93010e..3ef9f2b 100644
+--- a/engine/sc/source/filter/inc/xcl97rec.hxx
++++ b/engine/sc/source/filter/inc/xcl97rec.hxx
+@@ -20,12 +20,14 @@
+ #pragma once
+ 
+ #include <memory>
++#include <optional>
+ #include "excrecds.hxx"
+ #include "xlescher.hxx"
+ #include "xestring.hxx"
+ #include <tabprotection.hxx>
+ #include <svx/svdobj.hxx>
+ #include <oox/export/drawingml.hxx>
++#include <com/sun/star/io/XInputStream.hpp>
+ 
+ class XclExpImgData;
+ class XclObj;
+@@ -245,6 +247,18 @@ private:
+         const SdrOle2Obj&    rOleObj;
+         SotStorage*         pRootStorage;
+ 
++        // 글머리: xlsx에 쓸 원본 자료와 그 형식(PrepareXml이 채운다)
++        cpo::uno::Reference< css::io::XInputStream > mxXmlData;
++        cpo::uno::Sequence< sal_Int8 > maXmlHead;
++        OUString            maProgId;
++        OUString            maMediaType;
++        OUString            maRelType;
++        OUString            maSuffix;
++        OUString            maXmlRelId;
++        std::optional< size_t > moOleLink;  // 글머리: 연결된 개체면 링크 관리자에서의 순번
++        OUString            maLinkItem;
++        sal_Int32           mnShapeId = 0;
++
+     virtual void                WriteSubRecs( XclExpStream& rStrm ) override;
+ 
+ public:
+@@ -252,6 +266,15 @@ public:
+     virtual                     ~XclObjOle() override;
+ 
+     virtual void                Save( XclExpStream& rStrm ) override;
++
++    /// 글머리: 자료와 progId와 형식이 서로 맞아 xlsx에 개체로 쓸 수 있으면 true
++    bool                        PrepareXml();
++    /// 글머리: 파일에서 읽은 연결 정보가 남아 있어 연결로 되돌려 쓸 수 있으면 true
++    bool                        PrepareLinkXml( const XclExpRoot& rRoot );
++    /// 글머리: embeddings 부품과 시트에서 가는 관계를 쓴다
++    void                        SaveEmbeddingXml( XclExpXmlStream& rStrm, sal_Int32 nShapeId );
++    void                        SaveVml( XclExpXmlStream& rStrm ) const;
++    void                        SaveSheetXml( XclExpXmlStream& rStrm ) const;
+ };
+ 
+ // --- class XclObjAny -----------------------------------------------
+diff --git a/engine/sc/source/filter/inc/xelink.hxx b/engine/sc/source/filter/inc/xelink.hxx
+index 245ff1c..48d00fc 100644
+--- a/engine/sc/source/filter/inc/xelink.hxx
++++ b/engine/sc/source/filter/inc/xelink.hxx
+@@ -151,6 +151,16 @@ private:
+ 
+ class XclExpLinkManagerImpl;
+ 
++/** 글머리: xlsx의 externalLink 부품에 oleLink로 되돌려 쓸 개체 연결 */
++struct XclExpOleLink
++{
++    OUString            maUrl;
++    OUString            maTarget;       /// 파일에 적혀 있던 그대로의 대상
++    OUString            maItem;
++    OUString            maProgId;
++    bool                mbIcon = false;
++};
++
+ /** Stores all data for internal/external references (the link table). */
+ class XclExpLinkManager : public XclExpRecordBase, protected XclExpRoot
+ {
+@@ -213,6 +223,11 @@ public:
+         InsertExtName(const OUString& rUrl, const OUString& rName,
+                       const ScExternalRefCache::TokenArrayRef& rArray);
+ 
++    /** 글머리: 개체 연결을 더하고 그 순번(0부터)을 돌려준다 */
++    size_t              InsertOleLink( const XclExpOleLink& rLink );
++    /** 글머리: 순번을 externalReferences에서의 번호(1부터)로 바꾼다. SaveXml 뒤에만 맞다 */
++    size_t              GetOleLinkRefId( size_t nIndex ) const;
++
+     /** Writes the entire Link table. */
+     virtual void        Save( XclExpStream& rStrm ) override;
+ 
+diff --git a/engine/sc/source/filter/inc/xestream.hxx b/engine/sc/source/filter/inc/xestream.hxx
+index 4de6fed..7decfaf 100644
+--- a/engine/sc/source/filter/inc/xestream.hxx
++++ b/engine/sc/source/filter/inc/xestream.hxx
+@@ -243,6 +243,7 @@ class ScFormulaCell;
+ class ScRange;
+ class ScRangeList;
+ class ScTokenArray;
++class SdrObject;
+ struct XclAddress;
+ struct XclFontData;
+ class XclRangeList;
+@@ -384,6 +385,9 @@ public:
+     /** Returns true when the passed cell was written as a picture. */
+     bool HasInCellImageAt( const ScAddress& rAddress ) const
+         { return maInCellImageAddresses.find( rAddress ) != maInCellImageAddresses.end(); }
++    /// 글머리: 시트의 oleObjects에 자료째 쓴 개체
++    void NoteOleObject( const SdrObject& rObj ) { maOleObjects.insert( &rObj ); }
++    bool HasOleObject( const SdrObject& rObj ) const { return maOleObjects.contains( &rObj ); }
+ 
+ private:
+     virtual ::oox::ole::VbaProject* implCreateVbaProject() const override;
+@@ -420,6 +424,7 @@ private:
+     bool mbHasDynamicArrayFormula = false;
+     std::vector< Graphic > maInCellImages;
+     std::set< ScAddress > maInCellImageAddresses;
++    std::set< const SdrObject* > maOleObjects;
+     std::vector< XclExpRichValue > maRichValues;
+     /// The value metadata index of each rich value error type written so far.
+     std::map< sal_Int32, sal_Int32 > maErrorValueMetadata;
+diff --git a/engine/sc/source/filter/oox/formulaparser.cxx b/engine/sc/source/filter/oox/formulaparser.cxx
+index 1ca012e..5640a7f 100644
+--- a/engine/sc/source/filter/oox/formulaparser.cxx
++++ b/engine/sc/source/filter/oox/formulaparser.cxx
+@@ -436,7 +436,7 @@ public:
+                             SequenceInputStream& rStrm );
+ 
+     /** Tries to resolve the passed ref-id to an OLE target URL. */
+-    OUString            resolveOleTarget( sal_Int32 nRefId, bool bUseRefSheets ) const;
++    OUString            resolveOleTarget( sal_Int32 nRefId, bool bUseRefSheets, OUString* pTarget = nullptr ) const;
+ 
+     /** Sets pivot field context for PtgSxName resolution. */
+     void                setPivotFieldContext(
+@@ -592,10 +592,12 @@ ApiTokenSequence FormulaParserImpl::importBiff12Formula( const ScAddress&, Formu
+     return ApiTokenSequence();
+ }
+ 
+-OUString FormulaParserImpl::resolveOleTarget( sal_Int32 nRefId, bool bUseRefSheets ) const
++OUString FormulaParserImpl::resolveOleTarget( sal_Int32 nRefId, bool bUseRefSheets, OUString* pTarget ) const
+ {
+     const ExternalLink* pExtLink = getExternalLinks().getExternalLink( nRefId, bUseRefSheets ).get();
+     OSL_ENSURE( pExtLink && (pExtLink->getLinkType() == ExternalLinkType::OLE), "FormulaParserImpl::resolveOleTarget - missing or wrong link" );
++    if( pTarget && pExtLink )
++        *pTarget = pExtLink->getTargetUrl();
+     if( pExtLink && (pExtLink->getLinkType() == ExternalLinkType::OLE) )
+          return getBaseFilter().getAbsoluteUrl( pExtLink->getTargetUrl() );
+     return OUString();
+@@ -1840,13 +1842,16 @@ void FormulaParser::clearPivotFieldContext()
+     mxImpl->clearPivotFieldContext();
+ }
+ 
+-OUString FormulaParser::importOleTargetLink( std::u16string_view aFormulaString )
++OUString FormulaParser::importOleTargetLink( std::u16string_view aFormulaString, OUString& rTarget, OUString& rItem )
+ {
+     sal_Int32 nRefId = -1;
+     OUString aRemainder;
+     if( lclExtractRefId( nRefId, aRemainder, aFormulaString ) && (aRemainder.getLength() >= 3) &&
+             (aRemainder[ 0 ] == '!') && (aRemainder[ 1 ] == '\'') && (aRemainder[ aRemainder.getLength() - 1 ] == '\'') )
+-        return mxImpl->resolveOleTarget( nRefId, false );
++    {
++        rItem = aRemainder.copy( 2, aRemainder.getLength() - 3 ).replaceAll( u"''", u"'" );
++        return mxImpl->resolveOleTarget( nRefId, false, &rTarget );
++    }
+     return OUString();
+ }
+ 
+diff --git a/engine/sc/source/filter/oox/worksheetfragment.cxx b/engine/sc/source/filter/oox/worksheetfragment.cxx
+index 50620e3..8f7fadc 100644
+--- a/engine/sc/source/filter/oox/worksheetfragment.cxx
++++ b/engine/sc/source/filter/oox/worksheetfragment.cxx
+@@ -794,7 +794,8 @@ void WorksheetFragment::importOleObject( const AttributeList& rAttribs )
+         "WorksheetFragment::importOleObject - OLE object must be either linked or embedded" );
+     aInfo.mbLinked = rAttribs.hasAttribute( XML_link );
+     if( aInfo.mbLinked )
+-        aInfo.maTargetLink = getFormulaParser().importOleTargetLink( rAttribs.getString( XML_link, OUString() ) );
++        aInfo.maTargetLink = getFormulaParser().importOleTargetLink( rAttribs.getString( XML_link, OUString() ),
++                                                                       aInfo.maLinkTarget, aInfo.maLinkItem );
+     else if( rAttribs.hasAttribute( R_TOKEN( id ) ) )
+         importEmbeddedOleData( aInfo.maEmbeddedData, rAttribs.getString( R_TOKEN( id ), OUString() ) );
+     aInfo.maProgId = rAttribs.getString( XML_progId, OUString() );
+diff --git a/engine/sc/source/filter/xcl97/xcl97esc.cxx b/engine/sc/source/filter/xcl97/xcl97esc.cxx
+index 2a0a7d7..6784592 100644
+--- a/engine/sc/source/filter/xcl97/xcl97esc.cxx
++++ b/engine/sc/source/filter/xcl97/xcl97esc.cxx
+@@ -210,7 +210,13 @@ EscherExHostAppData* XclEscherEx::StartShape( const Reference< XShape >& rxShape
+             {
+                 //! not-const because GetObjRef may load the OLE object
+                 Reference < XClassifiedObject > xObj( static_cast<SdrOle2Obj*>(pObj)->GetObjRef() );
+-                if ( xObj.is() )
++                std::unique_ptr<XclObjOle> pLinkObj;
++                if ( GetOutput() == EXC_OUTPUT_XML_2007 )
++                    pLinkObj = std::make_unique<XclObjOle>( mrObjMgr, *static_cast<SdrOle2Obj*>(pObj) );
++                // 글머리: 연결된 개체는 아직 불러오지 않아 xObj가 없을 수 있다. 여기서도 불러오지 않는다
++                if ( pLinkObj && pLinkObj->PrepareLinkXml( GetRoot() ) )
++                    pCurrXclObj = pLinkObj.release();
++                else if ( xObj.is() )
+                 {
+                     SvGlobalName aObjClsId( xObj->getClassID() );
+                     if ( SotExchange::IsChart( aObjClsId ) )
+@@ -222,9 +228,17 @@ EscherExHostAppData* XclEscherEx::StartShape( const Reference< XShape >& rxShape
+                         // 글머리: XclObjOle은 xlsx에 아무것도 쓰지 않아 수식이 사라진다
+                         pCurrXclObj = new XclObjAny( mrObjMgr, rxShape, &GetDoc() );
+                     else    // metafile and OLE object
+-                        pCurrXclObj = new XclObjOle( mrObjMgr, *static_cast<SdrOle2Obj*>(pObj) );
++                    {
++                        auto pOleObj = std::make_unique<XclObjOle>( mrObjMgr, *static_cast<SdrOle2Obj*>(pObj) );
++                        // 글머리: 개체로 못 쓰면 미리보기 그림으로 남긴다
++                        if ( GetOutput() != EXC_OUTPUT_XML_2007 || pOleObj->PrepareXml() )
++                            pCurrXclObj = pOleObj.release();
++                        // 글머리: 그림마저 없으면 빈 앵커가 되어 엑셀이 복구를 묻는다. 묶음은 자식 수를 세므로 뺄 수 없다
++                        else if ( bInGroup || static_cast<SdrOle2Obj*>(pObj)->GetGraphic() )
++                            pCurrXclObj = new XclObjAny( mrObjMgr, rxShape, &GetDoc() );
++                    }
+                 }
+-                else    // just a metafile
++                else if ( GetOutput() != EXC_OUTPUT_XML_2007 || bInGroup || static_cast<SdrOle2Obj*>(pObj)->GetGraphic() )    // just a metafile
+                     pCurrXclObj = new XclObjAny( mrObjMgr, rxShape, &GetDoc() );
+             }
+             else
+diff --git a/engine/sc/source/filter/xcl97/xcl97rec.cxx b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+index 63a394b..a9bc83f 100644
+--- a/engine/sc/source/filter/xcl97/xcl97rec.cxx
++++ b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+@@ -27,6 +27,7 @@
+ #include <svl/itemset.hxx>
+ #include <svx/svdocapt.hxx>
+ #include <svx/svdograf.hxx>
++#include <svx/svdpage.hxx>
+ #include <svx/unoapi.hxx>
+ #include <svx/diagram/DiagramHelper_svx.hxx>
+ #include <editeng/writingmodeitem.hxx>
+@@ -202,10 +203,15 @@ bool IsActiveXControlObject( const XclObj *pObj )
+     return dynamic_cast<const XclExpOcxControlObj*>( pObj ) != nullptr;
+ }
+ 
++bool IsOleObject( const XclObj *pObj )
++{
++    return dynamic_cast<const XclObjOle*>( pObj ) != nullptr;
++}
++
+ sal_Int32 GetVmlObjectCount( XclExpObjList& rList )
+ {
+     return static_cast<sal_Int32>(std::count_if(rList.begin(), rList.end(),
+-        [](const std::unique_ptr<XclObj>& rxObj) { return IsVmlObject( rxObj.get() ) || IsFormControlObject( rxObj.get() ) || IsActiveXControlObject( rxObj.get() ); }));
++        [](const std::unique_ptr<XclObj>& rxObj) { return IsVmlObject( rxObj.get() ) || IsFormControlObject( rxObj.get() ) || IsActiveXControlObject( rxObj.get() ) || IsOleObject( rxObj.get() ); }));
+ }
+ 
+ /** Returns true when the object is a picture that was written as the content of a cell. Such a
+@@ -272,6 +278,14 @@ void SaveDrawingMLObjects( XclExpObjList& rList, XclExpXmlStream& rStrm )
+     size_t nSkipObj = 0;
+     for (const auto& rxObj : rList)
+     {
++        // 글머리: 시트의 oleObjects와 VML에 쓴다. 묶음의 자식이면 묶음이 세어 둔 수에서도 뺀다
++        if (IsOleObject(rxObj.get()))
++        {
++            if (nSkipObj > 0)
++                --nSkipObj;
++            continue;
++        }
++
+         // FIXME: Can DrawingML objects be grouped with VML or not valid objects?
+         if (IsVmlObject(rxObj.get()) || IsActiveXControlObject(rxObj.get())
+             || !IsValidObject(*rxObj) || IsInCellImageObject(*rxObj, rStrm))
+@@ -329,6 +343,22 @@ void SaveDrawingMLObjects( XclExpObjList& rList, XclExpXmlStream& rStrm )
+     rStrm.PopStream();
+ }
+ 
++// 글머리: 스키마의 차례대로 picture와 controls 사이에 쓴다
++void SaveOleObjects(XclExpObjList& rList, XclExpXmlStream& rStrm)
++{
++    if (std::none_of(rList.begin(), rList.end(),
++                     [](const std::unique_ptr<XclObj>& rxObj) { return IsOleObject(rxObj.get()); }))
++        return;
++
++    rStrm.GetCurrentStream()->startElement(XML_oleObjects);
++    for (const auto& rxObj : rList)
++    {
++        if (auto pOleObject = dynamic_cast<XclObjOle*>(rxObj.get()))
++            pOleObject->SaveSheetXml(rStrm);
++    }
++    rStrm.GetCurrentStream()->endElement(XML_oleObjects);
++}
++
+ void SaveControlObjects(XclExpObjList& rList, XclExpXmlStream& rStrm)
+ {
+     std::vector<XclExpTbxControlObj*> aFormControls;
+@@ -430,6 +460,9 @@ void SaveVmlObjects( XclExpObjList& rList, XclExpXmlStream& rStrm )
+         if (auto pActiveXObject = dynamic_cast<XclExpOcxControlObj*>(rxObj.get()))
+             pActiveXObject->SaveVml(rStrm);
+ 
++        if (auto pOleObject = dynamic_cast<XclObjOle*>(rxObj.get()))
++            pOleObject->SaveVml(rStrm);
++
+         if( !IsVmlObject( rxObj.get() ) )
+             continue;
+         rxObj->SaveXml( rStrm );
+@@ -463,12 +496,15 @@ void XclExpObjList::SaveXml( XclExpXmlStream& rStrm )
+             pFormControl->setShapeId( ++nShapeId );
+         else if( auto pActiveXControl = dynamic_cast<XclExpOcxControlObj*>( rxObj.get() ) )
+             pActiveXControl->setShapeId( ++nShapeId );
++        else if( auto pOleObject = dynamic_cast<XclObjOle*>( rxObj.get() ) )
++            pOleObject->SaveEmbeddingXml( rStrm, ++nShapeId );
+     }
+ 
+     SaveDrawingMLObjects( *this, rStrm );
+     SaveVmlObjects( *this, rStrm );
+     if (m_pImgData)
+         m_pImgData->SaveXml(rStrm);
++    SaveOleObjects( *this, rStrm );
+     SaveControlObjects( *this, rStrm );
+ }
+ 
+@@ -1390,6 +1426,37 @@ sal_Int32 ScURLTransformer::getExternalLinkIndex(const OUString& rUrl) const
+     return 0;
+ }
+ 
++namespace {
++
++/// 글머리: 엑셀 묶음에는 개체 자료를 담을 자리가 없어 시트에 따로 쓴 개체를 묶음에서 뺀다
++class ScShapeExport : public ShapeExport
++{
++    XclExpXmlStream& mrStrm;
++
++public:
++    ScShapeExport( const sax_fastparser::FSHelperPtr& pDrawing, XclExpXmlStream& rStrm )
++        : ShapeExport( XML_xdr, pDrawing, &rStrm.getShapeIdMap(), &rStrm, drawingml::DOCUMENT_XLSX )
++        , mrStrm( rStrm )
++    {
++    }
++
++    ShapeExport& WriteOLE2Shape( const Reference< XShape >& xShape ) override
++    {
++        const SdrObject* pObj = SdrObject::getSdrObjectFromXShape( xShape );
++        const SdrObject* pGroup = pObj && mrStrm.HasOleObject( *pObj ) ? pObj->getParentSdrObjectFromSdrObject() : nullptr;
++        if( const SdrObjList* pChildren = pGroup ? pGroup->GetSubList() : nullptr )
++        {
++            // 다른 도형이 없는 묶음은 비지 않도록 미리보기 그림을 남긴다
++            for( const auto& rxChild : *pChildren )
++                if( !mrStrm.HasOleObject( *rxChild ) && rxChild->GetObjIdentifier() != SdrObjKind::UNO )
++                    return *this;
++        }
++        return ShapeExport::WriteOLE2Shape( xShape );
++    }
++};
++
++}
++
+ void XclObjAny::SaveXml( XclExpXmlStream& rStrm )
+ {
+     // Return early if unknown/invalid shape; otherwise bogus drawing XML gets written
+@@ -1435,7 +1502,7 @@ void XclObjAny::SaveXml( XclExpXmlStream& rStrm )
+ 
+     // All shapes share one id map, so that a connector names the same id as the shape it
+     // connects to.
+-    ShapeExport aDML(XML_xdr, pDrawing, &rStrm.getShapeIdMap(), &rStrm, drawingml::DOCUMENT_XLSX);
++    ScShapeExport aDML(pDrawing, rStrm);
+     auto pURLTransformer = std::make_shared<ScURLTransformer>(*mpDoc);
+     aDML.SetURLTranslator(pURLTransformer);
+ 

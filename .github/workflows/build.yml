@@ -73,8 +73,11 @@ jobs:
           IN
           ./autogen.sh 2>&1 | tail -40
           set +e
-          timeout 270m make 2>&1 | tail -150
-          rc=${PIPESTATUS[0]}
+          # -k: 첫 오류에서 멈추지 않고 끝까지 컴파일해 오류를 한 번에 모은다
+          timeout 270m make -k > /mnt/w/make.log 2>&1
+          rc=$?
+          tail -150 /mnt/w/make.log
+          echo "== 오류 모음"; grep -E 'error:|error TS|undefined symbol|undefined reference|No rule to make|\] Error ' /mnt/w/make.log | sort -u | head -200
           echo "make 종료 코드: $rc"
           ccache -s || true
           df -h /mnt

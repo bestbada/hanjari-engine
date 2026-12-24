@@ -1,0 +1,368 @@
+diff --git a/engine/sw/inc/doc.hxx b/engine/sw/inc/doc.hxx
+--- a/engine/sw/inc/doc.hxx
++++ b/engine/sw/inc/doc.hxx
+@@ -1628,7 +1628,7 @@
+     bool GenerateHTMLDoc( const OUString& rPath, int nOutlineLevel );
+ 
+     //  Compare two documents.
+-    tools::Long CompareDoc( const SwDoc& rDoc );
++    tools::Long CompareDoc( const SwDoc& rDoc, bool bMerge = false );
+ 
+     // Merge two documents.
+     tools::Long MergeDoc( const SwDoc& rDoc );
+diff --git a/engine/sw/source/core/doc/doccomp.cxx b/engine/sw/source/core/doc/doccomp.cxx
+--- a/engine/sw/source/core/doc/doccomp.cxx
++++ b/engine/sw/source/core/doc/doccomp.cxx
+@@ -534,6 +534,8 @@
+     bool bCompareHeadersFooters;
+     bool bCompareFootnotesEndnotes;
+     bool bDetectMovedText;
++    /// 문서 결합: 비교와 반대로 상대 문서를 새 판으로 본다(상대에만 있는 글은 삽입, 이 문서에만 있는 글은 삭제)
++    bool bMerge = false;
+     OUString aAuthor;
+ };
+ 
+@@ -3009,6 +3011,61 @@
+         pCellComparison->CollectRedlineRanges(rDeletes, rInserts, rRows);
+ }
+ 
++namespace
++{
++    /// 상대 문서에서 베껴 온 글에 추적 표시를 붙인다. 실행 취소하면 베껴 온 글까지 없어진다.
++    void AppendCopiedText(SwDoc& rDoc, const SwRedlineData& rData, const SwPaM& rRange)
++    {
++        SwRangeRedline* pRedline = new SwRangeRedline(rData, rRange);
++        if (rDoc.GetIDocumentUndoRedo().DoesUndo())
++        {
++            rDoc.GetIDocumentUndoRedo().AppendUndo(
++                rData.GetType() == RedlineType::Insert
++                    ? std::make_unique<SwUndoCompDoc>(*pRedline)
++                    : std::make_unique<SwUndoCompDoc>(rRange, false));
++        }
++        rDoc.getIDocumentRedlineAccess().AppendRedline(pRedline, true);
++    }
++
++    /// 범위에서 이미 삽입이나 삭제로 추적되는 곳을 뺀 나머지. 결합할 때 이 문서의 추적은 그대로 남긴다.
++    std::vector<std::unique_ptr<SwPaM>> lcl_WithoutTracked(const SwDoc& rDoc, const SwPaM& rRange)
++    {
++        std::vector<std::unique_ptr<SwPaM>> aRet;
++        SwPosition aFrom(*rRange.Start());
++        const SwPosition aEnd(*rRange.End());
++        for (const SwRangeRedline* pRedline : rDoc.getIDocumentRedlineAccess().GetRedlineTable())
++        {
++            if ((pRedline->GetType() != RedlineType::Insert
++                 && pRedline->GetType() != RedlineType::Delete)
++                || *pRedline->End() <= aFrom)
++                continue;
++            if (*pRedline->Start() >= aEnd)
++                break;
++            if (aFrom < *pRedline->Start())
++                aRet.push_back(std::make_unique<SwPaM>(aFrom, *pRedline->Start()));
++            aFrom = *pRedline->End();
++        }
++        if (aFrom < aEnd)
++            aRet.push_back(std::make_unique<SwPaM>(aFrom, aEnd));
++        return aRet;
++    }
++
++    /// 행에 삽입으로 추적되는 글이 있는가
++    bool lcl_HasInsertion(const SwDoc& rDoc, const SwTableLine& rLine)
++    {
++        const SwTableBoxes& rBoxes = rLine.GetTabBoxes();
++        const SwPosition aStart(*rBoxes.front()->GetSttNd());
++        const SwPosition aEnd(*rBoxes.back()->GetSttNd()->EndOfSectionNode());
++        for (const SwRangeRedline* pRedline : rDoc.getIDocumentRedlineAccess().GetRedlineTable())
++        {
++            if (pRedline->GetType() == RedlineType::Insert && *pRedline->Start() < aEnd
++                && aStart < *pRedline->End())
++                return true;
++        }
++        return false;
++    }
++}
++
+ const SwTableLine* CompareData::TrackDeletedRow( const SwTableLine& rAnchor, bool bBehind,
+                                                  const SwTableLine& rSrcLine,
+                                                  const SwRedlineData& rDeleteData )
+@@ -3061,7 +3118,7 @@
+         rRedlineAccess.SetRedlineFlags_intern(eOldFlags);
+     }
+ 
+-    SetRowTracked(m_rDoc, *pLine, /*bInserted=*/false);
++    SetRowTracked(m_rDoc, *pLine, /*bInserted=*/CmpOptions.bMerge);
+ 
+     for (const SwTableBox* pBox : rBoxes)
+     {
+@@ -3069,9 +3126,7 @@
+             continue;
+         std::unique_ptr<SwPaM> pRange = GetCellTextRange(*pBox);
+         rRedlineAccess.DeleteRedline(*pRange, false, RedlineType::Any);
+-        if (rUndoRedo.DoesUndo())
+-            rUndoRedo.AppendUndo(std::make_unique<SwUndoCompDoc>(*pRange, false));
+-        rRedlineAccess.AppendRedline(new SwRangeRedline(rDeleteData, *pRange), true);
++        AppendCopiedText(m_rDoc, rDeleteData, *pRange);
+     }
+     return pLine;
+ }
+@@ -3082,7 +3137,10 @@
+     // A row without any text is tracked by an invisible character, as when a row is inserted
+     // while recording changes. Undoing the compare removes the character again.
+     const SwTableBoxes& rBoxes = rLine.GetTabBoxes();
+-    if (rLine.IsEmpty())
++    // 결합할 때 삽입으로 추적되는 글이 든 행은 행째 지우지 않는다. 삭제로 표시해도 엔진은 삽입된 행으로 읽어서
++    // 모두 거부하면 행이 사라진다.
++    const bool bTrackRow = !CmpOptions.bMerge || !lcl_HasInsertion(m_rDoc, rLine);
++    if (bTrackRow && rLine.IsEmpty())
+     {
+         IDocumentRedlineAccess& rRedlineAccess = m_rDoc.getIDocumentRedlineAccess();
+         const RedlineFlags eOldFlags = rRedlineAccess.GetRedlineFlags();
+@@ -3093,7 +3151,8 @@
+         rRedlineAccess.SetRedlineFlags_intern(eOldFlags);
+     }
+ 
+-    SetRowTracked(m_rDoc, rLine, /*bInserted=*/true);
++    if (bTrackRow)
++        SetRowTracked(m_rDoc, rLine, /*bInserted=*/!CmpOptions.bMerge);
+ 
+     for (const SwTableBox* pBox : rBoxes)
+     {
+@@ -3206,8 +3265,9 @@
+     std::stable_sort(aSteps.begin(), aSteps.end(),
+                      [](const Step& rA, const Step& rB) { return rA.aPos < rB.aPos; });
+ 
+-    SwRedlineData aDeleteData( RedlineType::Delete, nAuthor, aTimeStamp, 0,
+-                               OUString(), nullptr );
++    // 상대 문서에서 베껴 온 글에 붙는 표시
++    SwRedlineData aDeleteData( CmpOptions.bMerge ? RedlineType::Insert : RedlineType::Delete,
++                               nAuthor, aTimeStamp, 0, OUString(), nullptr );
+     vector<std::unique_ptr<SwPaM>> aRowInserts;
+     // Several deleted rows behind the same row go one after the other.
+     const SwTableLine* pBehindAnchor = nullptr;
+@@ -3248,13 +3308,7 @@
+         }
+         m_rDoc.getIDocumentRedlineAccess().DeleteRedline( *pTmp, false, RedlineType::Any );
+ 
+-        if (m_rDoc.GetIDocumentUndoRedo().DoesUndo())
+-        {
+-            m_rDoc.GetIDocumentUndoRedo().AppendUndo(
+-                std::make_unique<SwUndoCompDoc>( *pTmp, false ));
+-        }
+-        m_rDoc.getIDocumentRedlineAccess().AppendRedline(
+-            new SwRangeRedline( aDeleteData, *pTmp ), true );
++        AppendCopiedText(m_rDoc, aDeleteData, *pTmp);
+     }
+ 
+     // The copy of an old section is in this document already, so its text only gets the tracked
+@@ -3282,6 +3336,28 @@
+     {
+         if (pInsertedNotes)
+             lcl_AddNotesInRange(*pTmp, *pInsertedNotes);
++        if (CmpOptions.bMerge)
++        {
++            const SwRedlineData aOwnData(RedlineType::Delete, nAuthor, aTimeStamp, 0, OUString(),
++                                         nullptr);
++            for (const auto& pOwn : lcl_WithoutTracked(m_rDoc, *pTmp))
++            {
++                // 범위 안에 있던 서식 추적은 실행 취소할 때 되살아나야 한다. 그래서 붙이기 전에 담아 둔다.
++                auto pRedline = std::make_unique<SwRangeRedline>(aOwnData, *pOwn);
++                std::unique_ptr<SwUndoCompDoc> pUndo;
++                if (m_rDoc.GetIDocumentUndoRedo().DoesUndo())
++                    pUndo = std::make_unique<SwUndoCompDoc>(*pRedline);
++                // bCallDelete가 true면 같은 사람이 넣은 글이 추적 없이 정말로 지워질 수 있다
++                if (IDocumentRedlineAccess::AppendResult::APPENDED
++                        == m_rDoc.getIDocumentRedlineAccess().AppendRedline(
++                            pRedline.release(), false)
++                    && pUndo)
++                {
++                    m_rDoc.GetIDocumentUndoRedo().AppendUndo(std::move(pUndo));
++                }
++            }
++            continue;
++        }
+         if (IDocumentRedlineAccess::AppendResult::APPENDED ==
+                 m_rDoc.getIDocumentRedlineAccess().AppendRedline(
+                     new SwRangeRedline(aInsertData, *pTmp), true) &&
+@@ -4018,7 +4094,7 @@
+ }
+ 
+ // Returns (the difference count?) if something is different
+-tools::Long SwDoc::CompareDoc( const SwDoc& rDoc )
++tools::Long SwDoc::CompareDoc( const SwDoc& rDoc, bool bMerge )
+ {
+     if( &rDoc == this )
+         return 0;
+@@ -4057,6 +4133,26 @@
+         = officecfg::Office::Writer::Comparison::CompareFootnotesEndnotes::get();
+     CmpOptions.bDetectMovedText = officecfg::Office::Writer::Comparison::DetectMovedText::get();
+     CmpOptions.aAuthor = officecfg::Office::Writer::Comparison::Author::get();
++    CmpOptions.bMerge = bMerge;
++    if (bMerge)
++    {
++        // shortcut: 서식만 다른 곳, 머리말·꼬리말, 옮긴 글은 결합하지 않는다. 방향이 비교 쪽으로 굳어 있어
++        // 뒤집으려면 각각의 추적과 실행 취소를 따로 고쳐야 한다
++        CmpOptions.bCompareTables = true;
++        CmpOptions.bCompareFormatting = false;
++        CmpOptions.bCompareHeadersFooters = false;
++        CmpOptions.bDetectMovedText = false;
++        CmpOptions.aAuthor.clear();
++        if (SwDocShell* pSrcShell = const_cast<SwDoc&>(rDoc).GetDocShell())
++        {
++            uno::Reference<document::XDocumentPropertiesSupplier> xDPS(pSrcShell->GetModel(),
++                                                                       uno::UNO_QUERY_THROW);
++            uno::Reference<document::XDocumentProperties> xDocProps(xDPS->getDocumentProperties());
++            CmpOptions.aAuthor = xDocProps->getModifiedBy();
++            if (CmpOptions.aAuthor.isEmpty())
++                CmpOptions.aAuthor = xDocProps->getAuthor();
++        }
++    }
+ 
+     GetIDocumentUndoRedo().StartUndo(SwUndoId::EMPTY, nullptr);
+     bool bDocWasModified = getIDocumentState().IsModified();
+@@ -4112,7 +4208,7 @@
+             for (auto& a : rComparisons)
+             {
+                 CompareData& rD1 = *a.second;
+-                rD1.SetRedlinesToDoc( !bDocWasModified, pShownNotes, pInsertedNotes );
++                rD1.SetRedlinesToDoc( !bDocWasModified && !bMerge, pShownNotes, pInsertedNotes );
+             }
+         }
+         return nDiffs;
+@@ -4167,6 +4263,8 @@
+     {
+         const SwRangeRedline* pSrcRedl;
+         SwRangeRedline* pDestRedl;
++        /// 글을 넣을 자리. 추적 표시의 위치는 그 자리에 글을 넣어도 밀리지 않아 따로 둔다.
++        std::unique_ptr<SwPaM> pInsPos;
+         SaveMergeRedline( const SwNode& rDstNd, const SwRangeRedline& rSrcRedl);
+         sal_uInt16 InsertRedline(SwPaM* pLastDestRedline);
+     };
+@@ -4184,7 +4282,10 @@
+     pDestRedl = new SwRangeRedline( rSrcRedl.GetRedlineData(), aPos );
+ 
+     if( RedlineType::Delete != pDestRedl->GetType() )
++    {
++        pInsPos = std::make_unique<SwPaM>( aPos );
+         return;
++    }
+ 
+     // mark the area as deleted
+     const SwPosition* pEnd = rSrcRedl.End();
+@@ -4206,18 +4307,19 @@
+         // the part was inserted so copy it from the SourceDoc
+         ::sw::UndoGuard const undoGuard(rDoc.GetIDocumentUndoRedo());
+ 
+-        SwNodeIndex aSaveNd( pDestRedl->GetPoint()->GetNode(), -1 );
+-        const sal_Int32 nSaveCnt = pDestRedl->GetPoint()->GetContentIndex();
++        SwNodeIndex aSaveNd( pInsPos->GetPoint()->GetNode(), -1 );
++        const sal_Int32 nSaveCnt = pInsPos->GetPoint()->GetContentIndex();
+ 
+         RedlineFlags eOld = rDoc.getIDocumentRedlineAccess().GetRedlineFlags();
+         rDoc.getIDocumentRedlineAccess().SetRedlineFlags_intern(eOld | RedlineFlags::Ignore);
+ 
+         pSrcRedl->GetDoc().getIDocumentContentOperations().CopyRange(
+                 *const_cast<SwPaM*>(static_cast<const SwPaM*>(pSrcRedl)),
+-                *pDestRedl->GetPoint(), SwCopyFlags::CheckPosInFly);
++                *pInsPos->GetPoint(), SwCopyFlags::CheckPosInFly);
+ 
+         rDoc.getIDocumentRedlineAccess().SetRedlineFlags_intern( eOld );
+ 
++        *pDestRedl->GetPoint() = *pInsPos->GetPoint();
+         pDestRedl->SetMark();
+         ++aSaveNd;
+         pDestRedl->GetMark()->Assign( aSaveNd, nSaveCnt );
+@@ -4349,10 +4451,14 @@
+     rSrcDoc.getIDocumentRedlineAccess().SetRedlineFlags( RedlineFlags::ShowDelete );
+     getIDocumentRedlineAccess().SetRedlineFlags( RedlineFlags::ShowDelete );
+ 
+-    CompareMainText aD0(rSrcDoc, false);
+-    CompareMainText aD1(*this, false);
+-    aD1.CompareLines( aD0 );
+-    if( !aD1.HasDiffs( aD0 ) )
++    bool bSameText = false;
++    {
++        CompareMainText aD0(rSrcDoc, false);
++        CompareMainText aD1(*this, false);
++        aD1.CompareLines( aD0 );
++        bSameText = !aD1.HasDiffs( aD0 );
++    }
++    if( bSameText )
+     {
+         // we want to get all redlines from the SourceDoc
+ 
+@@ -4402,6 +4508,10 @@
+ 
+     getIDocumentRedlineAccess().SetRedlineFlags(RedlineFlags::ShowInsert | RedlineFlags::ShowDelete);
+ 
++    // 본문이 다르면 상대 문서와 다른 곳을 변경 내용으로 넣는다
++    if( !bSameText )
++        nRet = CompareDoc( rDoc, /*bMerge=*/true );
++
+     GetIDocumentUndoRedo().EndUndo(SwUndoId::EMPTY, nullptr);
+ 
+     return nRet;
+diff --git a/browser/images/LICENSE-hanjari-icons.md b/browser/images/LICENSE-hanjari-icons.md
+index b4e9e12..df36afa 100644
+--- a/browser/images/LICENSE-hanjari-icons.md
++++ b/browser/images/LICENSE-hanjari-icons.md
+@@ -1,6 +1,6 @@
+ # 글머리가 바꿔 넣은 아이콘의 출처와 라이선스
+ 
+-아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 196종 392개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
++아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 197종 394개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
+ 
+ - 저작권: (c) Copyright Ascensio System SIA
+ - 라이선스: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), http://creativecommons.org/licenses/by-sa/4.0/legalcode
+@@ -124,6 +124,7 @@
+ | hanjari-columns.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-columns |
+ | hanjari-columns-two.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-columns-two |
+ | hanjari-comma.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-comma |
++| hanjari-combine.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-combine |
+ | hanjari-compare.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-compare |
+ | hanjari-cond-format.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-cond-format |
+ | hanjari-controls.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-controls |
+diff --git a/browser/images/dark/hanjari-combine.svg b/browser/images/dark/hanjari-combine.svg
+new file mode 100644
+index 0000000..72f5b32
+--- /dev/null
++++ b/browser/images/dark/hanjari-combine.svg
+@@ -0,0 +1,2 @@
++<!-- (c) Ascensio System SIA, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/legalcode). Changed for Hanjari: see images/LICENSE-hanjari-icons.md. Source symbol: btn-combine -->
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#eaeaea" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><path d="M11.5 6.5h-6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6m6-5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m0-11a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1" stroke="#eaeaea"/><path d="m14.5 6.5-2 2m0 0 2 2m-2-2h5m-3 9-2 2m0 0 2 2m-2-2h5" stroke="#92b7f0"/></svg>
+diff --git a/browser/images/hanjari-combine.svg b/browser/images/hanjari-combine.svg
+new file mode 100644
+index 0000000..5f7976a
+--- /dev/null
++++ b/browser/images/hanjari-combine.svg
+@@ -0,0 +1,2 @@
++<!-- (c) Ascensio System SIA, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/legalcode). Changed for Hanjari: see images/LICENSE-hanjari-icons.md. Source symbol: btn-combine -->
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#383838" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><path d="M11.5 6.5h-6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6m6-5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m0-11a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1" stroke="#383838"/><path d="m14.5 6.5-2 2m0 0 2 2m-2-2h5m-3 9-2 2m0 0 2 2m-2-2h5" stroke="#446eca"/></svg>
+diff --git a/browser/src/control/Control.NotebookbarBuilder.js b/browser/src/control/Control.NotebookbarBuilder.js
+index eee826f..a1169db 100644
+--- a/browser/src/control/Control.NotebookbarBuilder.js
++++ b/browser/src/control/Control.NotebookbarBuilder.js
+@@ -86,7 +86,6 @@ window.L.Control.NotebookbarBuilder = window.L.Control.JSDialogBuilder.extend({
+ 		this._toolitemHandlers['.uno:ReplyComment'] = function() {};
+ 		this._toolitemHandlers['.uno:DeleteComment'] = function() {};
+ 		this._toolitemHandlers['.uno:CompareDocuments'] = this._compareDocumentsControl;
+-		this._toolitemHandlers['.uno:MergeDocuments'] = function() {};
+ 		this._toolitemHandlers['.uno:FunctionBox'] = function() {};
+ 		this._toolitemHandlers['.uno:EditAnnotation'] = function() {};
+ 		this._toolitemHandlers['.uno:ShowAllNotes'] = function() {};
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index 3129736..6e259a7 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -672,7 +672,12 @@
+ 						'review-reject-tracked-change:RejectTrackedChangesMenu=거부@review-deny',
+ 					],
+ 				},
+-				{ big: ['review-compare:CompareDocumentsMenu=비교@compare'] },
++				{
++					big: [
++						'review-compare:CompareDocumentsMenu=비교@compare',
++						item('combine', '결합', '.uno:MergeDocuments', 'combine'),
++					],
++				},
+ 			],
+ 			View: [
+ 				{ big: ['view-navigator=제목@big-menu-navigation'] },

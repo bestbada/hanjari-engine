@@ -46,7 +46,15 @@ diff --git a/engine/svx/source/svdraw/svdedtv2.cxx b/engine/svx/source/svdraw/sv
 index 20a85ea..9f27915 100644
 --- a/engine/svx/source/svdraw/svdedtv2.cxx
 +++ b/engine/svx/source/svdraw/svdedtv2.cxx
-@@ -1049,6 +1049,143 @@ rtl::Reference<SdrObject> lcl_attributesOf(const SdrObject& rObject)
+@@ -38,6 +38,7 @@
+ #include <svx/svdetc.hxx>
+ #include <editeng/outlobj.hxx>
+ #include <editeng/eeitem.hxx>
++#include <basegfx/polygon/b2dpolygontools.hxx>
+ #include <basegfx/polygon/b2dpolypolygon.hxx>
+ #include <basegfx/polygon/b2dpolypolygontools.hxx>
+ #include <svx/strings.hrc>
+@@ -1049,6 +1050,143 @@ rtl::Reference<SdrObject> lcl_attributesOf(const SdrObject& rObject)
  }
  }
  

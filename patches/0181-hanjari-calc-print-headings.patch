@@ -1,0 +1,272 @@
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index 34cc8e3..e03f695 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -935,7 +935,10 @@
+ 					big: [
+ 						'layout-sheet-right-to-left=시트_오른쪽에서 왼쪽으로@sheet-rtl',
+ 					],
+-					checks: ['view-toggleprintgrid=눈금 선 인쇄'],
++					checks: [
++						'view-toggleprintgrid=눈금 선 인쇄',
++						item('printheadings', '글머리 인쇄', '.uno:TogglePrintHeaders'),
++					],
+ 				},
+ 				{ big: ARRANGE },
+ 				{
+diff --git a/engine/sc/inc/sc.hrc b/engine/sc/inc/sc.hrc
+index 21b6e11..14ed49a 100644
+--- a/engine/sc/inc/sc.hrc
++++ b/engine/sc/inc/sc.hrc
+@@ -697,6 +697,8 @@ static_assert(SID_PREVIEW_END < SID_KEYFUNC_START, "calc slots ids trampling inf
+ #define SID_SC_ATTR_PAGE_MARGIN   (SC_RESOURCE_START+22)
+ // 글머리: 시트마다 0 값을 보이거나 숨기기(엑셀의 showZeros)
+ #define FID_TAB_TOGGLE_ZEROS    (SC_RESOURCE_START+23)
++// 글머리: 행·열 머리글 인쇄 켜고 끄기(엑셀의 printOptions headings)
++#define FID_TOGGLE_PRINT_HEADERS (SC_RESOURCE_START+24)
+ 
+ #endif
+ 
+diff --git a/engine/sc/qa/unit/uicalc/uicalc2.cxx b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+index 48630c9..2fdafd5 100644
+--- a/engine/sc/qa/unit/uicalc/uicalc2.cxx
++++ b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+@@ -1129,6 +1129,46 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariSheetZeros)
+     CPPUNIT_ASSERT(!pDoc->IsShowZeros(2));
+ }
+ 
++// 글머리: 행·열 머리글 인쇄는 고른 시트에만 걸리고, 실행 취소 한 번에 돌아오고, xlsx에 남는다
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariPrintHeadings)
++{
++    createScDoc();
++    auto isOn = [this](SCTAB nTab) {
++        ScDocument* pDoc = getScDoc();
++        return pDoc->GetStyleSheetPool()
++            ->Find(pDoc->GetPageStyle(nTab), SfxStyleFamily::Page)
++            ->GetItemSet()
++            .Get(ATTR_PAGE_HEADERS)
++            .GetValue();
++    };
++    insertNewSheet(*getScDoc());
++    getViewShell()->SetTabNo(0);
++    // 새 문서의 시트들은 페이지 스타일 하나를 함께 쓴다
++    const OUString aShared = getScDoc()->GetPageStyle(0);
++    CPPUNIT_ASSERT_EQUAL(aShared, getScDoc()->GetPageStyle(1));
++
++    dispatchCommand(mxComponent, u".uno:TogglePrintHeaders"_ustr, {});
++    CPPUNIT_ASSERT(isOn(0));
++    CPPUNIT_ASSERT(!isOn(1));
++    CPPUNIT_ASSERT(getScDocShell()->IsModified());
++
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT(!isOn(0));
++    CPPUNIT_ASSERT_EQUAL(aShared, getScDoc()->GetPageStyle(0));
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    CPPUNIT_ASSERT(isOn(0));
++    CPPUNIT_ASSERT(!isOn(1));
++
++    saveAndReload(TestFilter::XLSX);
++    CPPUNIT_ASSERT(isOn(0));
++    CPPUNIT_ASSERT(!isOn(1));
++    // 이제 스타일이 시트마다 따로여서 복사 없이 바뀌고, 그것도 한 번에 돌아온다
++    dispatchCommand(mxComponent, u".uno:TogglePrintHeaders"_ustr, {});
++    CPPUNIT_ASSERT(!isOn(0));
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT(isOn(0));
++}
++
+ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testTdf118983)
+ {
+     createScDoc("tdf118983.ods");
+diff --git a/engine/sc/sdi/docsh.sdi b/engine/sc/sdi/docsh.sdi
+index d9a75ab..a9317a2 100644
+--- a/engine/sc/sdi/docsh.sdi
++++ b/engine/sc/sdi/docsh.sdi
+@@ -42,6 +42,7 @@ interface TableSelection
+     FID_TAB_SET_TAB_BG_COLOR    [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TAB_TOGGLE_GRID [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TAB_TOGGLE_ZEROS [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
++    FID_TOGGLE_PRINT_HEADERS [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TOGGLE_PRINT_GRID [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TOGGLEHIDDENCOLROW [ ExecMethod = ExecuteTable; StateMethod = GetState; ]
+     SID_TABLE_ACTIVATE  [ ExecMethod = Execute; ]
+diff --git a/engine/sc/sdi/scalc.sdi b/engine/sc/sdi/scalc.sdi
+index 043f819..e9ae357 100644
+--- a/engine/sc/sdi/scalc.sdi
++++ b/engine/sc/sdi/scalc.sdi
+@@ -6308,6 +6308,22 @@ SfxBoolItem ToggleSheetZeros FID_TAB_TOGGLE_ZEROS
+ ]
+ 
+ 
++SfxBoolItem TogglePrintHeaders FID_TOGGLE_PRINT_HEADERS
++
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = TRUE,
++    MenuConfig = TRUE,
++    ToolBoxConfig = TRUE,
++    GroupId = SfxGroupId::Format;
++]
++
++
+ SfxBoolItem TogglePrintGrid FID_TOGGLE_PRINT_GRID
+ 
+ [
+diff --git a/engine/sc/source/ui/view/tabview3.cxx b/engine/sc/source/ui/view/tabview3.cxx
+index e960986..33a405b 100644
+--- a/engine/sc/source/ui/view/tabview3.cxx
++++ b/engine/sc/source/ui/view/tabview3.cxx
+@@ -2145,6 +2145,7 @@ void ScTabView::SetTabNo( SCTAB nTab, bool bNew, bool bExtendSelection, bool bSa
+     rBindings.Invalidate( SID_STYLE_FAMILY4 );      // Designer
+     rBindings.Invalidate( SID_TABLES_COUNT );
+     rBindings.Invalidate( FID_TAB_TOGGLE_ZEROS );   // 글머리: 시트마다 다르다
++    rBindings.Invalidate( FID_TOGGLE_PRINT_HEADERS );
+ 
+     rBindings.Invalidate(FID_SELECT_SHEET_VIEW);
+ 
+diff --git a/engine/sc/source/ui/view/tabvwshf.cxx b/engine/sc/source/ui/view/tabvwshf.cxx
+index df539e7..fe93d5f 100644
+--- a/engine/sc/source/ui/view/tabvwshf.cxx
++++ b/engine/sc/source/ui/view/tabvwshf.cxx
+@@ -45,6 +45,7 @@
+ #include <dbdata.hxx>
+ #include <dbdocfun.hxx>
+ #include <rangenam.hxx>
++#include <scitems.hxx>
+ #include <scresid.hxx>
+ #include <globstr.hrc>
+ #include <strings.hrc>
+@@ -56,6 +57,7 @@
+ #include <scabstdlg.hxx>
+ 
+ #include <tabbgcolor.hxx>
++#include <undostyl.hxx>
+ #include <markdata.hxx>
+ 
+ #include <vector>
+@@ -63,6 +65,75 @@
+ using namespace com::sun::star;
+ using namespace ::cpo;
+ 
++// 글머리: 행·열 머리글 인쇄는 눈금선 인쇄처럼 시트의 페이지 스타일에 있다
++static SfxStyleSheetBase* lcl_GetPageStyleSheet( const ScDocument& rDoc, SCTAB nTab )
++{
++    return rDoc.GetStyleSheetPool()->Find( rDoc.GetPageStyle( nTab ), SfxStyleFamily::Page );
++}
++
++// 글머리: 엑셀은 시트마다 따로이므로, 다른 시트와 함께 쓰는 페이지 스타일이면 이 시트용으로 복사해 붙이고 바꾼다
++static void lcl_TogglePrintHeaders( ScDocShell& rDocSh, SCTAB nTab, ViewShellId nViewShellId )
++{
++    ScDocument& rDoc = rDocSh.GetDocument();
++    ScStyleSheetPool* pPool = rDoc.GetStyleSheetPool();
++    SfxStyleSheetBase* pStyleSheet = lcl_GetPageStyleSheet( rDoc, nTab );
++    if (!pStyleSheet)
++        return;
++
++    const OUString aOldName = rDoc.GetPageStyle( nTab );
++    bool bShared = false;
++    for (SCTAB i = 0; i < rDoc.GetTableCount() && !bShared; ++i)
++        bShared = i != nTab && !rDoc.IsSheetViewHolder( i ) && rDoc.GetPageStyle( i ) == aOldName;
++
++    const bool bUndo = rDoc.IsUndoEnabled();
++    SfxUndoManager* pUndoManager = rDocSh.GetUndoManager();
++    const OUString aUndo = ScResId( STR_UNDO_EDITPAGESTYLE );
++    if (bUndo)
++        pUndoManager->EnterListAction( aUndo, aUndo, 0, nViewShellId );
++
++    ScStyleSaveData aOldData;       // 비어 있으면 새로 만든 스타일이라는 뜻
++    if (bShared)
++    {
++        OUString aTabName;
++        rDoc.GetName( nTab, aTabName );
++        const OUString aBase = "PageStyle_" + aTabName;     // xlsx를 열 때와 같은 이름
++        OUString aNewName = aBase;
++        for (sal_Int32 n = 2; pPool->Find( aNewName, SfxStyleFamily::Page ); ++n)
++            aNewName = aBase + "_" + OUString::number( n );
++
++        SfxStyleSheetBase& rNew
++            = pPool->Make( aNewName, SfxStyleFamily::Page, SfxStyleSearchBits::UserDefined );
++        rNew.GetItemSet().Set( pStyleSheet->GetItemSet(), false );
++        pStyleSheet = &rNew;
++    }
++    else
++        aOldData.InitFromStyle( pStyleSheet );
++
++    SfxItemSet& rSet = pStyleSheet->GetItemSet();
++    rSet.Put( SfxBoolItem( ATTR_PAGE_HEADERS, !rSet.Get( ATTR_PAGE_HEADERS ).GetValue() ) );
++    const OUString aStyleName = pStyleSheet->GetName();
++    if (bShared)
++        rDoc.SetPageStyle( nTab, aStyleName );
++
++    if (bUndo)
++    {
++        ScStyleSaveData aNewData;
++        aNewData.InitFromStyle( pStyleSheet );
++        pUndoManager->AddUndoAction( std::make_unique<ScUndoModifyStyle>(
++            rDocSh, SfxStyleFamily::Page, aOldData, aNewData ) );
++        if (bShared)
++        {
++            auto pApply = std::make_unique<ScUndoApplyPageStyle>( rDocSh, aStyleName );
++            pApply->AddSheetAction( nTab, aOldName );
++            pUndoManager->AddUndoAction( std::move( pApply ) );
++        }
++        pUndoManager->LeaveListAction();
++    }
++
++    // 머리글이 자리를 차지해 쪽 나눔이 달라진다. 문서도 고친 것으로 적는다
++    rDocSh.PageStyleModified( aStyleName, true );
++}
++
+ void ScTabViewShell::ExecuteTable( SfxRequest& rReq )
+ {
+     ScViewData& rViewData   = GetViewData();
+@@ -461,6 +532,18 @@ void ScTabViewShell::ExecuteTable( SfxRequest& rReq )
+             }
+             break;
+ 
++        case FID_TOGGLE_PRINT_HEADERS:
++            {
++                ScDocShell* pDocSh = rViewData.GetDocShell();
++                if (pDocSh->IsReadOnly() || IsCurrentKitViewReadOnly())
++                    break;
++
++                lcl_TogglePrintHeaders(*pDocSh, nCurrentTab, GetViewShellId());
++                GetViewFrame().GetBindings().Invalidate( FID_TOGGLE_PRINT_HEADERS );
++                rReq.Done();
++            }
++            break;
++
+         case FID_TAB_SET_TAB_BG_COLOR:
+         case FID_TAB_MENU_SET_TAB_BG_COLOR:
+             ExecuteSetTableBackgroundCol(rReq);
+@@ -632,6 +715,13 @@ void ScTabViewShell::GetStateTable( SfxItemSet& rSet )
+                 rSet.Put( SfxBoolItem(nWhich, rDoc.IsShowZeros(rViewData.CurrentTabForData())) );
+                 break;
+ 
++            case FID_TOGGLE_PRINT_HEADERS:
++                if (SfxStyleSheetBase* pStyleSheet = lcl_GetPageStyleSheet(rDoc, nTab))
++                    rSet.Put( SfxBoolItem(nWhich, pStyleSheet->GetItemSet().Get(ATTR_PAGE_HEADERS).GetValue()) );
++                else
++                    rSet.DisableItem( nWhich );
++                break;
++
+             case FID_TOGGLE_PRINT_GRID:
+                 {
+                     rSet.Put( SfxBoolItem(nWhich, rViewData.GetPrintGrid()));
+diff --git a/engine/sfx2/source/control/unoctitm.cxx b/engine/sfx2/source/control/unoctitm.cxx
+index 3376b61..ec8ae54 100644
+--- a/engine/sfx2/source/control/unoctitm.cxx
++++ b/engine/sfx2/source/control/unoctitm.cxx
+@@ -1600,6 +1600,7 @@ const std::map<std::u16string_view, KitUnoCommand>& GetKitUnoCommandList()
+         { u"ToggleSheetZeros", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"ToggleFormula", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"TogglePrintGrid", { PayloadType::BooleanOrDisabledPayload, true } },
++        { u"TogglePrintHeaders", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"EditDoc", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"ToggleLegend", { PayloadType::BooleanOrDisabledPayload, false } },
+         { u"ToggleGridHorizontal", { PayloadType::BooleanOrDisabledPayload, false } },

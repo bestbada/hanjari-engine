@@ -1,0 +1,514 @@
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index e0113b4..34cc8e3 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -1095,7 +1095,10 @@
+ 							item('formulabar', '수식 입력줄', 'hanjariformulabar'),
+ 							item('headers', '제목', 'hanjariheaders'),
+ 						],
+-						['view-togglegrid=눈금선'],
++						[
++							'view-togglegrid=눈금선',
++							item('zeros', '0 표시', '.uno:ToggleSheetZeros'),
++						],
+ 					].concat(panels),
+ 				},
+ 			],
+diff --git a/engine/sc/inc/document.hxx b/engine/sc/inc/document.hxx
+index 936dadf..48ab179 100644
+--- a/engine/sc/inc/document.hxx
++++ b/engine/sc/inc/document.hxx
+@@ -1136,6 +1136,9 @@ public:
+     sal_uInt16 GetSheetOptimalMinRowHeight(SCTAB nTab) const;
+     SC_DLLPUBLIC void           SetLayoutRTL( SCTAB nTab, bool bRTL, ScObjectHandling eObjectHandling = ScObjectHandling::RecalcPosMode);
+     SC_DLLPUBLIC bool           IsLayoutRTL( SCTAB nTab ) const;
++    /// 글머리: 엑셀처럼 시트마다 0 값을 보일지
++    SC_DLLPUBLIC void           SetShowZeros( SCTAB nTab, bool bShow );
++    SC_DLLPUBLIC bool           IsShowZeros( SCTAB nTab ) const;
+     SC_DLLPUBLIC bool           IsNegativePage( SCTAB nTab ) const;
+     SC_DLLPUBLIC void           SetScenario( SCTAB nTab, bool bFlag );
+     SC_DLLPUBLIC bool           IsScenario( SCTAB nTab ) const;
+diff --git a/engine/sc/inc/sc.hrc b/engine/sc/inc/sc.hrc
+index 402e3e4..21b6e11 100644
+--- a/engine/sc/inc/sc.hrc
++++ b/engine/sc/inc/sc.hrc
+@@ -695,6 +695,8 @@ static_assert(SID_PREVIEW_END < SID_KEYFUNC_START, "calc slots ids trampling inf
+ #define WID_SIMPLE_REF          (SC_RESOURCE_START+20)
+ #define SID_SC_ATTR_PAGE_SIZE   (SC_RESOURCE_START+21)
+ #define SID_SC_ATTR_PAGE_MARGIN   (SC_RESOURCE_START+22)
++// 글머리: 시트마다 0 값을 보이거나 숨기기(엑셀의 showZeros)
++#define FID_TAB_TOGGLE_ZEROS    (SC_RESOURCE_START+23)
+ 
+ #endif
+ 
+diff --git a/engine/sc/inc/table.hxx b/engine/sc/inc/table.hxx
+index 77d68bb..1cdd09c 100644
+--- a/engine/sc/inc/table.hxx
++++ b/engine/sc/inc/table.hxx
+@@ -243,6 +243,7 @@ private:
+     bool            bScenario:1;
+     bool            bLayoutRTL:1;
+     bool            bLoadingRTL:1;
++    bool            bShowZeros:1;       // 글머리: 엑셀처럼 시트마다 0 값을 보일지
+     bool            bPageSizeValid:1;
+     mutable bool    bTableAreaValid:1;
+     mutable bool    bTableAreaVisibleValid:1;
+@@ -380,6 +381,9 @@ public:
+     void        SetLayoutRTL( bool bSet );
+     void        SetLoadingRTL( bool bSet );
+ 
++    bool        IsShowZeros() const                          { return bShowZeros; }
++    void        SetShowZeros( bool bSet )                    { bShowZeros = bSet; }
++
+     bool        IsScenario() const                           { return bScenario; }
+     void        SetScenario( bool bFlag );
+     void        GetScenarioComment( OUString& rComment) const  { rComment = aComment; }
+diff --git a/engine/sc/qa/unit/uicalc/uicalc2.cxx b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+index 099f5b4..48630c9 100644
+--- a/engine/sc/qa/unit/uicalc/uicalc2.cxx
++++ b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+@@ -1100,6 +1100,35 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testTdf126540_GridToggleModifiesTheDocument)
+     CPPUNIT_ASSERT(pDocSh->IsModified());
+ }
+ 
++// 글머리: 0 표시는 고른 시트에만 걸리고, 시트를 복사하거나 xlsx로 저장했다 열어도 남는다
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariSheetZeros)
++{
++    createScDoc();
++    ScDocument* pDoc = getScDoc();
++    insertNewSheet(*pDoc);
++    getViewShell()->SetTabNo(0);
++    CPPUNIT_ASSERT(pDoc->IsShowZeros(0));
++
++    dispatchCommand(mxComponent, u".uno:ToggleSheetZeros"_ustr, {});
++    CPPUNIT_ASSERT(!pDoc->IsShowZeros(0));
++    CPPUNIT_ASSERT(pDoc->IsShowZeros(1));
++    CPPUNIT_ASSERT(getScDocShell()->IsModified());
++
++    // 실행 취소 한 번에 돌아온다
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT(pDoc->IsShowZeros(0));
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    CPPUNIT_ASSERT(!pDoc->IsShowZeros(0));
++
++    saveAndReload(TestFilter::XLSX);
++    pDoc = getScDoc();
++    CPPUNIT_ASSERT(!pDoc->IsShowZeros(0));
++    CPPUNIT_ASSERT(pDoc->IsShowZeros(1));
++
++    CPPUNIT_ASSERT(pDoc->CopyTab(0, 2));
++    CPPUNIT_ASSERT(!pDoc->IsShowZeros(2));
++}
++
+ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testTdf118983)
+ {
+     createScDoc("tdf118983.ods");
+diff --git a/engine/sc/sdi/docsh.sdi b/engine/sc/sdi/docsh.sdi
+index 14e2762..d9a75ab 100644
+--- a/engine/sc/sdi/docsh.sdi
++++ b/engine/sc/sdi/docsh.sdi
+@@ -41,6 +41,7 @@ interface TableSelection
+     FID_TAB_RTL         [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TAB_SET_TAB_BG_COLOR    [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TAB_TOGGLE_GRID [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
++    FID_TAB_TOGGLE_ZEROS [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TOGGLE_PRINT_GRID [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TOGGLEHIDDENCOLROW [ ExecMethod = ExecuteTable; StateMethod = GetState; ]
+     SID_TABLE_ACTIVATE  [ ExecMethod = Execute; ]
+diff --git a/engine/sc/sdi/scalc.sdi b/engine/sc/sdi/scalc.sdi
+index c47cab3..043f819 100644
+--- a/engine/sc/sdi/scalc.sdi
++++ b/engine/sc/sdi/scalc.sdi
+@@ -6292,6 +6292,22 @@ SfxBoolItem ToggleSheetGrid FID_TAB_TOGGLE_GRID
+ ]
+ 
+ 
++SfxBoolItem ToggleSheetZeros FID_TAB_TOGGLE_ZEROS
++
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = TRUE,
++    MenuConfig = TRUE,
++    ToolBoxConfig = TRUE,
++    GroupId = SfxGroupId::Format;
++]
++
++
+ SfxBoolItem TogglePrintGrid FID_TOGGLE_PRINT_GRID
+ 
+ [
+diff --git a/engine/sc/source/core/data/TableContentCopier.cxx b/engine/sc/source/core/data/TableContentCopier.cxx
+index cd5d18a..53d89b3 100644
+--- a/engine/sc/source/core/data/TableContentCopier.cxx
++++ b/engine/sc/source/core/data/TableContentCopier.cxx
+@@ -49,6 +49,7 @@ void sc::TableContentCopier::performCopy(const ScMarkData* pOnlyMarked, ScCloneF
+                              pOnlyMarked, false /*bAsLink*/, true /*bColRowFlags*/, nCloneFlags,
+                              false /*bCopyCaptions*/);
+     mpTargetTab->SetTabBgColor(mpSourceTab->GetTabBgColor());
++    mpTargetTab->SetShowZeros(mpSourceTab->IsShowZeros());
+ 
+     SCTAB nDz = mnTargetTabNo - mnSourceTabNo;
+     sc::RefUpdateContext aRefContext(mrDoc);
+diff --git a/engine/sc/source/core/data/documen2.cxx b/engine/sc/source/core/data/documen2.cxx
+index eb44517..7a7a57a 100644
+--- a/engine/sc/source/core/data/documen2.cxx
++++ b/engine/sc/source/core/data/documen2.cxx
+@@ -1106,6 +1106,7 @@ bool ScDocument::TransferTab( ScDocument& rSrcDoc, SCTAB nSrcPos,
+         }
+         maTabs[nDestPos]->SetTabNo(nDestPos);
+         maTabs[nDestPos]->SetTabBgColor(rSrcDoc.maTabs[nSrcPos]->GetTabBgColor());
++        maTabs[nDestPos]->SetShowZeros(rSrcDoc.maTabs[nSrcPos]->IsShowZeros());
+ 
+         // tdf#66613 - copy existing print ranges and col/row repetitions
+         if (auto aRepeatColRange = rSrcDoc.maTabs[nSrcPos]->GetRepeatColRange())
+diff --git a/engine/sc/source/core/data/document.cxx b/engine/sc/source/core/data/document.cxx
+index 320a4f8..785fe10 100644
+--- a/engine/sc/source/core/data/document.cxx
++++ b/engine/sc/source/core/data/document.cxx
+@@ -1111,6 +1111,18 @@ void ScDocument::SetLayoutRTL( SCTAB nTab, bool bRTL, ScObjectHandling eObjectHa
+     }
+ }
+ 
++void ScDocument::SetShowZeros( SCTAB nTab, bool bShow )
++{
++    if (ScTable* pTable = FetchTable(nTab))
++        pTable->SetShowZeros( bShow );
++}
++
++bool ScDocument::IsShowZeros( SCTAB nTab ) const
++{
++    const ScTable* pTable = FetchTable(nTab);
++    return !pTable || pTable->IsShowZeros();
++}
++
+ bool ScDocument::IsLayoutRTL( SCTAB nTab ) const
+ {
+     if (const ScTable* pTable = FetchTable(nTab))
+diff --git a/engine/sc/source/core/data/table1.cxx b/engine/sc/source/core/data/table1.cxx
+index 6afc3e9..f7c3e22 100644
+--- a/engine/sc/source/core/data/table1.cxx
++++ b/engine/sc/source/core/data/table1.cxx
+@@ -275,6 +275,7 @@ ScTable::ScTable( ScDocument& rDoc, SCTAB nNewTab, const OUString& rNewName,
+     bScenario(false),
+     bLayoutRTL(false),
+     bLoadingRTL(false),
++    bShowZeros(true),
+     bPageSizeValid(false),
+     bTableAreaValid(false),
+     bTableAreaVisibleValid(false),
+diff --git a/engine/sc/source/filter/excel/xeview.cxx b/engine/sc/source/filter/excel/xeview.cxx
+index 00bb1ca..2f9ad36 100644
+--- a/engine/sc/source/filter/excel/xeview.cxx
++++ b/engine/sc/source/filter/excel/xeview.cxx
+@@ -298,7 +298,7 @@ XclExpTabViewSettings::XclExpTabViewSettings( const XclExpRoot& rRoot, SCTAB nSc
+     const ScViewOptions& rViewOpt = GetDoc().GetViewOptions();
+     maData.mbShowFormulas   = rViewOpt.GetOption(sc::ViewOption::FORMULAS);
+     maData.mbShowHeadings   = rViewOpt.GetOption(sc::ViewOption::HEADER);
+-    maData.mbShowZeros      = rViewOpt.GetOption(sc::ViewOption::NULLVALS);
++    maData.mbShowZeros      = rViewOpt.GetOption(sc::ViewOption::NULLVALS) && GetDoc().IsShowZeros(nScTab);
+     maData.mbShowOutline    = rViewOpt.GetOption(sc::ViewOption::OUTLINER);
+ 
+     // *** sheet options: cursor, selection, splits, grid color, zoom ***
+diff --git a/engine/sc/source/filter/excel/xiview.cxx b/engine/sc/source/filter/excel/xiview.cxx
+index ecdfbaf..a4d1442 100644
+--- a/engine/sc/source/filter/excel/xiview.cxx
++++ b/engine/sc/source/filter/excel/xiview.cxx
+@@ -269,6 +269,9 @@ void XclImpTabViewSettings::Finalize()
+     else
+         rTabSett.maGridColor = maData.maGridColor;
+ 
++    // 글머리: 0 표시는 시트마다 다르므로 문서 전체 설정이 아니라 시트에 둔다
++    rDoc.SetShowZeros( nScTab, maData.mbShowZeros );
++
+     // show grid option
+     rTabSett.mbShowGrid      = maData.mbShowGrid;
+ 
+@@ -287,7 +290,6 @@ void XclImpTabViewSettings::Finalize()
+         ScViewOptions aViewOpt( rDoc.GetViewOptions() );
+         aViewOpt.SetOption(sc::ViewOption::FORMULAS, maData.mbShowFormulas );
+         aViewOpt.SetOption(sc::ViewOption::HEADER,   maData.mbShowHeadings );
+-        aViewOpt.SetOption(sc::ViewOption::NULLVALS, maData.mbShowZeros );
+         aViewOpt.SetOption(sc::ViewOption::OUTLINER, maData.mbShowOutline );
+         rDoc.SetViewOptions( aViewOpt );
+     }
+diff --git a/engine/sc/source/filter/oox/viewsettings.cxx b/engine/sc/source/filter/oox/viewsettings.cxx
+index f86a89b..ee97946 100644
+--- a/engine/sc/source/filter/oox/viewsettings.cxx
++++ b/engine/sc/source/filter/oox/viewsettings.cxx
+@@ -438,7 +438,8 @@ void SheetViewSettings::finalizeImport()
+     aPropMap.setProperty( PROP_ShowFormulas, xModel->mbShowFormulas);
+     aPropMap.setProperty( PROP_ShowGrid, xModel->mbShowGrid);
+     aPropMap.setProperty( PROP_HasColumnRowHeaders, xModel->mbShowHeadings);
+-    aPropMap.setProperty( PROP_ShowZeroValues, xModel->mbShowZeros);
++    // 글머리: 0 표시는 시트마다 다르므로 문서 전체 설정이 아니라 시트에 둔다
++    getScDocument().SetShowZeros( getSheetIndex(), xModel->mbShowZeros );
+     aPropMap.setProperty( PROP_IsOutlineSymbolsSet, xModel->mbShowOutline);
+ 
+     // store sheet view settings in global view settings object
+@@ -599,7 +600,7 @@ void ViewSettings::finalizeImport()
+             aPropMap.setProperty(PROP_ShowGrid, rxActiveSheetView->mbShowGrid);
+         }
+         aPropMap.setProperty( PROP_HasColumnRowHeaders, rxActiveSheetView->mbShowHeadings);
+-        aPropMap.setProperty( PROP_ShowZeroValues, rxActiveSheetView->mbShowZeros);
++        aPropMap.setProperty( PROP_ShowZeroValues, true);
+         aPropMap.setProperty( PROP_IsOutlineSymbolsSet, rxActiveSheetView->mbShowOutline);
+ 
+         xContainer->insertByIndex( 0, Any( aPropMap.makePropertyValueSequence() ) );
+diff --git a/engine/sc/source/ui/docshell/docfunc.cxx b/engine/sc/source/ui/docshell/docfunc.cxx
+index ffeb4f9..40889f5 100644
+--- a/engine/sc/source/ui/docshell/docfunc.cxx
++++ b/engine/sc/source/ui/docshell/docfunc.cxx
+@@ -1047,6 +1047,7 @@ bool ScDocFunc::DeleteTable( SCTAB nTab, bool bRecord )
+         }
+         pUndoDoc->SetVisible( nTab, rDoc.IsVisible( nTab ) );
+         pUndoDoc->SetTabBgColor( nTab, rDoc.GetTabBgColor(nTab) );
++        pUndoDoc->SetShowZeros( nTab, rDoc.IsShowZeros(nTab) );
+         auto pSheetEvents = rDoc.GetSheetEvents( nTab );
+         pUndoDoc->SetSheetEvents( nTab, std::unique_ptr<ScSheetEvents>(pSheetEvents ? new ScSheetEvents(*pSheetEvents) : nullptr) );
+ 
+@@ -1205,6 +1206,22 @@ bool ScDocFunc::SetLayoutRTL( SCTAB nTab, bool bRTL )
+     return true;
+ }
+ 
++void ScDocFunc::SetShowZeros( SCTAB nTab, bool bShow )
++{
++    ScDocument& rDoc = rDocShell.GetDocument();
++    if (rDoc.IsShowZeros( nTab ) == bShow)
++        return;
++
++    ScDocShellModificator aModificator( rDocShell );
++    rDoc.SetShowZeros( nTab, bShow );
++    if (rDoc.IsUndoEnabled())
++        rDocShell.GetUndoManager()->AddUndoAction( std::make_unique<ScUndoShowZeros>( rDocShell, nTab, bShow ) );
++    rDocShell.PostPaint( 0, 0, nTab, rDoc.MaxCol(), rDoc.MaxRow(), nTab, PaintPartFlags::Grid );
++    aModificator.SetDocumentModified();
++    if (SfxBindings* pBindings = rDocShell.GetViewBindings())
++        pBindings->Invalidate( FID_TAB_TOGGLE_ZEROS );
++}
++
+ bool ScDocFunc::RenameTable( SCTAB nTab, const OUString& rName, bool bRecord, bool bApi )
+ {
+     ScDocument& rDoc = rDocShell.GetDocument();
+diff --git a/engine/sc/source/ui/inc/docfunc.hxx b/engine/sc/source/ui/inc/docfunc.hxx
+index c82b0b2..622407b 100644
+--- a/engine/sc/source/ui/inc/docfunc.hxx
++++ b/engine/sc/source/ui/inc/docfunc.hxx
+@@ -163,6 +163,8 @@ public:
+     void            SetTableVisible( SCTAB nTab, bool bVisible, bool bApi );
+ 
+     bool            SetLayoutRTL( SCTAB nTab, bool bRTL );
++    /// 글머리: 시트의 0 값을 보이거나 숨긴다
++    void            SetShowZeros( SCTAB nTab, bool bShow );
+ 
+     SC_DLLPUBLIC bool SetWidthOrHeight(
+         bool bWidth, const std::vector<sc::ColRowSpan>& rRanges, SCTAB nTab,
+diff --git a/engine/sc/source/ui/inc/undotab.hxx b/engine/sc/source/ui/inc/undotab.hxx
+index 06ca0a4..bddfad6 100644
+--- a/engine/sc/source/ui/inc/undotab.hxx
++++ b/engine/sc/source/ui/inc/undotab.hxx
+@@ -468,4 +468,21 @@ private:
+     void DoChange( bool bNew );
+ };
+ 
++/// 글머리: 시트의 0 표시를 되돌린다
++class ScUndoShowZeros : public ScSimpleUndo
++{
++public:
++                    ScUndoShowZeros( ScDocShell& rShell, SCTAB nNewTab, bool bNewShow );
++
++    virtual void    Undo() override;
++    virtual void    Redo() override;
++    virtual OUString GetComment() const override;
++
++private:
++    SCTAB   nTab;
++    bool    bShow;
++
++    void DoChange( bool bNew );
++};
++
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/ui/undo/undotab.cxx b/engine/sc/source/ui/undo/undotab.cxx
+index 73737e5..a80ff4f 100644
+--- a/engine/sc/source/ui/undo/undotab.cxx
++++ b/engine/sc/source/ui/undo/undotab.cxx
+@@ -408,6 +408,7 @@ void ScUndoDeleteTab::Undo()
+             }
+             rDoc.SetVisible( nTab, pRefUndoDoc->IsVisible( nTab ) );
+             rDoc.SetTabBgColor( nTab, pRefUndoDoc->GetTabBgColor(nTab) );
++            rDoc.SetShowZeros( nTab, pRefUndoDoc->IsShowZeros(nTab) );
+             auto pSheetEvents = pRefUndoDoc->GetSheetEvents( nTab );
+             rDoc.SetSheetEvents( nTab, std::unique_ptr<ScSheetEvents>(pSheetEvents ? new ScSheetEvents(*pSheetEvents) : nullptr) );
+             rDoc.SetLayoutRTL( nTab, pRefUndoDoc->IsLayoutRTL( nTab ) );
+@@ -1668,4 +1669,39 @@ OUString ScUndoLayoutRTL::GetComment() const
+     return ScResId( STR_UNDO_TAB_RTL );
+ }
+ 
++ScUndoShowZeros::ScUndoShowZeros( ScDocShell& rShell, SCTAB nNewTab, bool bNewShow ) :
++    ScSimpleUndo( rShell ),
++    nTab( nNewTab ),
++    bShow( bNewShow )
++{
++}
++
++void ScUndoShowZeros::DoChange( bool bNew )
++{
++    ScDocument& rDoc = rDocShell.GetDocument();
++    rDoc.SetShowZeros( nTab, bNew );
++    rDocShell.PostPaint( 0, 0, nTab, rDoc.MaxCol(), rDoc.MaxRow(), nTab, PaintPartFlags::Grid );
++    if (SfxBindings* pBindings = rDocShell.GetViewBindings())
++        pBindings->Invalidate( FID_TAB_TOGGLE_ZEROS );
++}
++
++void ScUndoShowZeros::Undo()
++{
++    BeginUndo();
++    DoChange( !bShow );
++    EndUndo();
++}
++
++void ScUndoShowZeros::Redo()
++{
++    BeginRedo();
++    DoChange( bShow );
++    EndRedo();
++}
++
++OUString ScUndoShowZeros::GetComment() const
++{
++    return u"0 표시"_ustr;
++}
++
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/ui/unoobj/VectorContent.cxx b/engine/sc/source/ui/unoobj/VectorContent.cxx
+index 8e82681..229f00d 100644
+--- a/engine/sc/source/ui/unoobj/VectorContent.cxx
++++ b/engine/sc/source/ui/unoobj/VectorContent.cxx
+@@ -1604,7 +1604,8 @@ VectorContent::writeBlockContent(const SheetState& rState, const BlockKey& rKey,
+     const svtools::ColorConfig& rColors = ScModule::get()->GetColorConfig();
+     CellPrimitiveSettings aSettings;
+     aSettings.mbShowFormulas = rOptions.GetOption(sc::ViewOption::FORMULAS);
+-    aSettings.mbShowNullValues = rOptions.GetOption(sc::ViewOption::NULLVALS);
++    aSettings.mbShowNullValues
++        = rOptions.GetOption(sc::ViewOption::NULLVALS) && rDocument.IsShowZeros(nTab);
+     aSettings.mbFormulaMarks = rOptions.GetOption(sc::ViewOption::FORMULAS_MARKS);
+     aSettings.mbFormulaErrorMarks = true;
+     aSettings.mbClipMarks = rColors.GetColorValue(svtools::CALCTEXTOVERFLOW).bIsVisible;
+@@ -2179,7 +2180,8 @@ primitive2d::Primitive2DContainer inPlaceContentOf(ScDocShell& rDocShell, Size&
+     const svtools::ColorConfig& rColors = ScModule::get()->GetColorConfig();
+     CellPrimitiveSettings aSettings;
+     aSettings.mbShowFormulas = rOptions.GetOption(sc::ViewOption::FORMULAS);
+-    aSettings.mbShowNullValues = rOptions.GetOption(sc::ViewOption::NULLVALS);
++    aSettings.mbShowNullValues
++        = rOptions.GetOption(sc::ViewOption::NULLVALS) && rDocument.IsShowZeros(nTab);
+     aSettings.mbFormulaMarks = rOptions.GetOption(sc::ViewOption::FORMULAS_MARKS);
+     aSettings.mbFormulaErrorMarks = true;
+     aSettings.mbClipMarks = rColors.GetColorValue(svtools::CALCTEXTOVERFLOW).bIsVisible;
+diff --git a/engine/sc/source/ui/view/gridwin4.cxx b/engine/sc/source/ui/view/gridwin4.cxx
+index ce5910d..95b62b0 100644
+--- a/engine/sc/source/ui/view/gridwin4.cxx
++++ b/engine/sc/source/ui/view/gridwin4.cxx
+@@ -777,7 +777,7 @@ void ScGridWindow::DrawContent(OutputDevice &rDevice, ScTableInfo& rTableInfo, S
+ 
+     aOutputData.SetSyntaxMode       ( mrViewData.IsSyntaxMode() );
+     aOutputData.SetGridColor        ( aGridColor );
+-    aOutputData.SetShowNullValues   ( rOpts.GetOption(sc::ViewOption::NULLVALS) );
++    aOutputData.SetShowNullValues   ( rOpts.GetOption(sc::ViewOption::NULLVALS) && rDoc.IsShowZeros(nTab) );
+     aOutputData.SetShowFormulas     ( rOpts.GetOption(sc::ViewOption::FORMULAS) );
+     aOutputData.SetShowSpellErrors  ( pCurTabViewShell && pCurTabViewShell->IsAutoSpell() );
+     aOutputData.SetMarkClipped      ( pScMod->GetColorConfig().GetColorValue(svtools::CALCTEXTOVERFLOW).bIsVisible );
+diff --git a/engine/sc/source/ui/view/printfun.cxx b/engine/sc/source/ui/view/printfun.cxx
+index c7bef4c..a7113b9 100644
+--- a/engine/sc/source/ui/view/printfun.cxx
++++ b/engine/sc/source/ui/view/printfun.cxx
+@@ -1640,7 +1640,8 @@ void ScPrintFunc::PrintArea( SCCOL nX1, SCROW nY1, SCCOL nX2, SCROW nY2,
+     pDev->SetMapMode(aOffsetMode);
+ 
+     aOutputData.SetShowFormulas( aTableParam.bFormulas );
+-    aOutputData.SetShowNullValues( aTableParam.bNullVals );
++    // 글머리: 엑셀처럼 화면에서 숨긴 0은 인쇄에서도 숨긴다
++    aOutputData.SetShowNullValues( aTableParam.bNullVals && rDoc.IsShowZeros(nPrintTab) );
+     aOutputData.SetUseStyleColor( bUseStyleColor );
+ 
+     Color aGridColor( COL_BLACK );
+diff --git a/engine/sc/source/ui/view/tabview3.cxx b/engine/sc/source/ui/view/tabview3.cxx
+index 940497f..e960986 100644
+--- a/engine/sc/source/ui/view/tabview3.cxx
++++ b/engine/sc/source/ui/view/tabview3.cxx
+@@ -2144,6 +2144,7 @@ void ScTabView::SetTabNo( SCTAB nTab, bool bNew, bool bExtendSelection, bool bSa
+     rBindings.Invalidate( SID_STYLE_FAMILY2 );      // Designer
+     rBindings.Invalidate( SID_STYLE_FAMILY4 );      // Designer
+     rBindings.Invalidate( SID_TABLES_COUNT );
++    rBindings.Invalidate( FID_TAB_TOGGLE_ZEROS );   // 글머리: 시트마다 다르다
+ 
+     rBindings.Invalidate(FID_SELECT_SHEET_VIEW);
+ 
+diff --git a/engine/sc/source/ui/view/tabvwshf.cxx b/engine/sc/source/ui/view/tabvwshf.cxx
+index 4e76d32..df539e7 100644
+--- a/engine/sc/source/ui/view/tabvwshf.cxx
++++ b/engine/sc/source/ui/view/tabvwshf.cxx
+@@ -434,6 +434,24 @@ void ScTabViewShell::ExecuteTable( SfxRequest& rReq )
+             }
+             break;
+ 
++            // 글머리: 0 표시. 시트 보기에서는 보이는 시트가 따로 있어 원래 시트와 함께 바꾼다
++        case FID_TAB_TOGGLE_ZEROS:
++            {
++                ScDocShell* pDocSh = rViewData.GetDocShell();
++                if (pDocSh->IsReadOnly() || IsCurrentKitViewReadOnly())
++                    break;
++
++                const SCTAB nShownTab = rViewData.CurrentTabForData();
++                const bool bShow = !rDoc.IsShowZeros(nShownTab);
++                const OUString aUndo(u"0 표시"_ustr);
++                pDocSh->GetUndoManager()->EnterListAction(aUndo, aUndo, 0, GetViewShellId());
++                pDocSh->GetDocFunc().SetShowZeros(nCurrentTab, bShow);
++                pDocSh->GetDocFunc().SetShowZeros(nShownTab, bShow);
++                pDocSh->GetUndoManager()->LeaveListAction();
++                rReq.Done();
++            }
++            break;
++
+         case FID_TOGGLE_PRINT_GRID:
+             {
+                 bool bPrintGrid = rViewData.GetPrintGrid();
+@@ -610,6 +628,10 @@ void ScTabViewShell::GetStateTable( SfxItemSet& rSet )
+                 rSet.Put( SfxBoolItem(nWhich, rViewData.GetShowGrid()) );
+                 break;
+ 
++            case FID_TAB_TOGGLE_ZEROS:
++                rSet.Put( SfxBoolItem(nWhich, rDoc.IsShowZeros(rViewData.CurrentTabForData())) );
++                break;
++
+             case FID_TOGGLE_PRINT_GRID:
+                 {
+                     rSet.Put( SfxBoolItem(nWhich, rViewData.GetPrintGrid()));
+diff --git a/engine/sc/source/ui/view/viewfun2.cxx b/engine/sc/source/ui/view/viewfun2.cxx
+index 1aab62a..5193d4c 100644
+--- a/engine/sc/source/ui/view/viewfun2.cxx
++++ b/engine/sc/source/ui/view/viewfun2.cxx
+@@ -2675,6 +2675,7 @@ bool ScViewFunc::DeleteTables(const std::vector<SCTAB>& rTabs, bool bRecord)
+             }
+             pUndoDoc->SetVisible( nTab, rDoc.IsVisible( nTab ) );
+             pUndoDoc->SetTabBgColor( nTab, rDoc.GetTabBgColor(nTab) );
++            pUndoDoc->SetShowZeros( nTab, rDoc.IsShowZeros(nTab) );
+             auto pSheetEvents = rDoc.GetSheetEvents( nTab );
+             pUndoDoc->SetSheetEvents( nTab, std::unique_ptr<ScSheetEvents>(pSheetEvents ? new ScSheetEvents(*pSheetEvents) : nullptr) );
+             pUndoDoc->SetLayoutRTL( nTab, rDoc.IsLayoutRTL( nTab ) );
+diff --git a/engine/sfx2/source/control/unoctitm.cxx b/engine/sfx2/source/control/unoctitm.cxx
+index dd8d919..3376b61 100644
+--- a/engine/sfx2/source/control/unoctitm.cxx
++++ b/engine/sfx2/source/control/unoctitm.cxx
+@@ -1597,6 +1597,7 @@ const std::map<std::u16string_view, KitUnoCommand>& GetKitUnoCommandList()
+         { u"ToggleMergeCells", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"SheetRightToLeft", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"ToggleSheetGrid", { PayloadType::BooleanOrDisabledPayload, true } },
++        { u"ToggleSheetZeros", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"ToggleFormula", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"TogglePrintGrid", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"EditDoc", { PayloadType::BooleanOrDisabledPayload, true } },

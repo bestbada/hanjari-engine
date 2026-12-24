@@ -1,0 +1,20 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index b787254..78be5d9 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -1205,12 +1205,11 @@ public class LOActivity extends AppCompatActivity {
+         if (mDiscarding)
+             return;
+         final long asked = mUserSaveAsked;
+-        if (asked == 0) {
+-            keepRecoveryCopy();
++        // 글머리: 원본에 쓰는 도중 앱이 꺼지면 원본이 잘린다. 새 내용의 사본을 먼저 남긴다. 다 쓰면 keepUserSaved가 지운다
++        keepRecoveryCopy();
++        if (asked == 0)
+             return;
+-        }
+         if (!copyBackToIntent(mTempFile)) {
+-            keepRecoveryCopy();
+             originalNotWritten();
+             return;
+         }

@@ -1,0 +1,875 @@
+diff --git a/browser/Makefile.am b/browser/Makefile.am
+index b837411..c3d23f8 100644
+--- a/browser/Makefile.am
++++ b/browser/Makefile.am
+@@ -1098,6 +1098,7 @@ COOL_JS_LST =\
+ 	src/control/Control.Sidebar.ts \
+ 	src/control/Notebookbar.CalcTableTab.ts \
+ 	src/control/CellCheckbox.ts \
++	src/control/CellWatchWindow.ts \
+ 	src/control/Notebookbar.ImpressAnimationTab.ts \
+ 	src/control/Notebookbar.ImpressFormTab.ts \
+ 	src/control/Notebookbar.ImpressTableDesignTab.ts \
+@@ -2140,6 +2141,7 @@ pot:
+ 		src/control/Notebookbar.AIAssistantTab.ts \
+ 		src/control/Notebookbar.CalcTableTab.ts \
+ 		src/control/CellCheckbox.ts \
++		src/control/CellWatchWindow.ts \
+ 		src/control/Notebookbar.ImpressAnimationTab.ts \
+ 		src/control/Notebookbar.ImpressFormTab.ts \
+ 		src/control/Notebookbar.ImpressTableDesignTab.ts \
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+index 617601a..3e59b28 100644
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -98,3 +98,9 @@ html:root { --color-primary: #1f6f78; --color-primary-rgb: 31, 111, 120; --color
+ .cool-ruler.vruler { width: max(100vw, 100vh); }
+ /* 엑셀: 그리기 안내 띠가 위에 있으면 열 머리와 1·2행을 가리고, 더 밀어 내릴 수 없어 거기에는 그리지 못한다 */
+ [data-doctype='spreadsheet'] #interaction-mode-bar { top: auto; bottom: 16px; }
++
++/* 모니터링 창의 목록 */
++#HanjariCellWatches #watchlist {
++	width: min(560px, 86vw);
++	height: 200px;
++}
+diff --git a/browser/images/LICENSE-hanjari-icons.md b/browser/images/LICENSE-hanjari-icons.md
+index b4e9e12..b885d4a 100644
+--- a/browser/images/LICENSE-hanjari-icons.md
++++ b/browser/images/LICENSE-hanjari-icons.md
+@@ -1,6 +1,6 @@
+ # 글머리가 바꿔 넣은 아이콘의 출처와 라이선스
+ 
+-아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 197종 394개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
++아래 표의 아이콘(`images/`와 `images/dark/`에 같은 이름으로 하나씩, 198종 396개 파일)은 상류(Collabora Online)의 아이콘이 아니다.
+ 
+ - 저작권: (c) Copyright Ascensio System SIA
+ - 라이선스: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), http://creativecommons.org/licenses/by-sa/4.0/legalcode
+@@ -218,6 +218,7 @@
+ | hanjari-trace-precedents.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-trace-precedents |
+ | hanjari-update.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-update |
+ | hanjari-video.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-video |
++| hanjari-watch-window.svg | web-apps/apps/spreadsheeteditor/main/resources/img/toolbar/icons.svg | btn-watch-window |
+ | hanjari-watermark.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-watermark |
+ | hanjari-zoom-100.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-zoom-100 |
+ | hanjari-zoomup.svg | web-apps/apps/documenteditor/main/resources/img/toolbar/icons.svg | btn-zoomup |
+diff --git a/browser/images/dark/hanjari-watch-window.svg b/browser/images/dark/hanjari-watch-window.svg
+new file mode 100644
+index 0000000..edc3d7f
+--- /dev/null
++++ b/browser/images/dark/hanjari-watch-window.svg
+@@ -0,0 +1,2 @@
++<!-- (c) Ascensio System SIA, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/legalcode). Changed for Hanjari: see images/LICENSE-hanjari-icons.md. Source symbol: btn-watch-window -->
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#eaeaea" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><path d="M6.5 21.5h-1a1 1 0 0 1-1-1v-11m0 0v-2a1 1 0 0 1 1-1h17a1 1 0 0 1 1 1v2m-19 0h19m0 0v4" stroke="#eaeaea"/><path d="M8.5 18.5h5a1 1 0 0 1 1 1m-6-1v2a3 3 0 1 0 6 0v-1m-6-1v-.586a1 1 0 0 1 .293-.707L12.5 13.5m2 6h3m0 0v1a3 3 0 1 0 6 0v-2m-6 1a1 1 0 0 1 1-1h5m0 0v-.586a1 1 0 0 0-.293-.707L19.5 13.5" stroke="#92b7f0"/></svg>
+diff --git a/browser/images/hanjari-watch-window.svg b/browser/images/hanjari-watch-window.svg
+new file mode 100644
+index 0000000..9779c41
+--- /dev/null
++++ b/browser/images/hanjari-watch-window.svg
+@@ -0,0 +1,2 @@
++<!-- (c) Ascensio System SIA, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/legalcode). Changed for Hanjari: see images/LICENSE-hanjari-icons.md. Source symbol: btn-watch-window -->
++<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#383838" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 28 28"><path d="M6.5 21.5h-1a1 1 0 0 1-1-1v-11m0 0v-2a1 1 0 0 1 1-1h17a1 1 0 0 1 1 1v2m-19 0h19m0 0v4" stroke="#383838"/><path d="M8.5 18.5h5a1 1 0 0 1 1 1m-6-1v2a3 3 0 1 0 6 0v-1m-6-1v-.586a1 1 0 0 1 .293-.707L12.5 13.5m2 6h3m0 0v1a3 3 0 1 0 6 0v-2m-6 1a1 1 0 0 1 1-1h5m0 0v-.586a1 1 0 0 0-.293-.707L19.5 13.5" stroke="#446eca"/></svg>
+diff --git a/browser/mocha_tests/sources.ts b/browser/mocha_tests/sources.ts
+index e926fc9..80550b9 100644
+--- a/browser/mocha_tests/sources.ts
++++ b/browser/mocha_tests/sources.ts
+@@ -40,6 +40,7 @@
+ /// <reference path="../src/app/AccountPresetSync.ts" />
+ /// <reference path="../src/control/VideoBackgroundDialog.ts" />
+ /// <reference path="../src/control/CellCheckbox.ts" />
++/// <reference path="../src/control/CellWatchWindow.ts" />
+ /// <reference path="../src/control/RecommendedChart.ts" />
+ /// <reference path="../src/docdispatcher.ts" />
+ /// <reference path="../src/core/geometry.ts" />
+diff --git a/browser/src/control/CellWatchWindow.ts b/browser/src/control/CellWatchWindow.ts
+new file mode 100644
+index 0000000..4939373
+--- /dev/null
++++ b/browser/src/control/CellWatchWindow.ts
+@@ -0,0 +1,139 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * SPDX-License-Identifier: MPL-2.0
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++/*
++ * 글머리: 모니터링 창. 셀 목록은 문서에 있고, 엔진이 셀이 바뀔 때마다
++ * .uno:CellWatches 상태로 시트·셀·값·수식을 보내면 그대로 다시 그린다.
++ */
++class CellWatchWindow {
++	private static readonly id = 'HanjariCellWatches';
++	private static isOpen = false;
++	private static selected = '';
++
++	public static toggle(): void {
++		if (CellWatchWindow.isOpen) CellWatchWindow.close();
++		else CellWatchWindow.open();
++	}
++
++	private static open(): void {
++		const button = (id: string, text: string) => ({
++			id: id,
++			type: 'pushbutton',
++			text: text,
++		});
++		CellWatchWindow.isOpen = true;
++		CellWatchWindow.selected = '';
++		app.map.fire('jsdialog', {
++			data: {
++				id: CellWatchWindow.id,
++				dialogid: CellWatchWindow.id,
++				type: 'dialog',
++				title: '모니터링 창',
++				jsontype: 'dialog',
++				responses: [{ id: 'watchclose', response: 0 }],
++				children: [
++					{
++						id: 'watchbox',
++						type: 'container',
++						vertical: true,
++						children: [
++							CellWatchWindow.list(),
++							{
++								id: 'watchbuttons',
++								type: 'buttonbox',
++								children: [
++									button('watchadd', '모니터링 설정 추가'),
++									button('watchdelete', '모니터링 삭제'),
++									button('watchclear', '모두 삭제'),
++									button('watchclose', '닫기'),
++								],
++								layoutstyle: 'end',
++							},
++						],
++					},
++				],
++			},
++			callback: CellWatchWindow.onAction,
++		});
++		app.map.on('commandstatechanged', CellWatchWindow.onState);
++		app.map.uiManager.reportToggleState('hanjariwatchwindow', true);
++	}
++
++	private static close(): void {
++		app.map.fire('jsdialog', {
++			data: { action: 'close', id: CellWatchWindow.id },
++		});
++		CellWatchWindow.onClosed();
++	}
++
++	private static onClosed(): void {
++		CellWatchWindow.isOpen = false;
++		app.map.off('commandstatechanged', CellWatchWindow.onState);
++		app.map.uiManager.reportToggleState('hanjariwatchwindow', false);
++	}
++
++	private static list(): any {
++		const state =
++			app.map['stateChangeHandler'].getItemValue('.uno:CellWatches');
++		const watches: any[] = (state && state.watches) || [];
++		if (!watches.some((watch) => watch.id === CellWatchWindow.selected))
++			CellWatchWindow.selected = '';
++		return {
++			id: 'watchlist',
++			type: 'treelistbox',
++			headers: ['시트', '셀', '값', '수식'].map((text) => ({ text: text })),
++			entries: watches.map((watch) => ({
++				row: watch.id,
++				selected: watch.id === CellWatchWindow.selected,
++				columns: [watch.sheet, watch.cell, watch.value, watch.formula].map(
++					(text) => ({ text: text }),
++				),
++			})),
++			enabled: true,
++		};
++	}
++
++	private static onState(this: void, e: any): void {
++		if (e.commandName !== '.uno:CellWatches') return;
++		app.map.fire('jsdialogupdate', {
++			data: {
++				jsontype: 'dialog',
++				action: 'update',
++				id: CellWatchWindow.id,
++				control: CellWatchWindow.list(),
++			},
++			callback: CellWatchWindow.onAction,
++		});
++	}
++
++	private static onAction(
++		this: void,
++		element: string,
++		action: string,
++		data: any,
++		row: any,
++	): void {
++		if (element === 'dialog' && action === 'close') CellWatchWindow.onClosed();
++		else if (element === 'treeview' && action === 'select')
++			CellWatchWindow.selected = String(row);
++		else if (element === 'pushbutton' || element === 'responsebutton') {
++			if (data.id === 'watchadd') CellWatchWindow.send('add');
++			else if (data.id === 'watchclear') CellWatchWindow.send('clear');
++			else if (data.id === 'watchclose') CellWatchWindow.close();
++			else if (data.id === 'watchdelete' && CellWatchWindow.selected)
++				CellWatchWindow.send(CellWatchWindow.selected);
++		}
++	}
++
++	private static send(action: string): void {
++		app.map.sendUnoCommand('.uno:CellWatches', {
++			CellWatches: { type: 'string', value: action },
++		});
++	}
++}
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index e03f695..ef5946e 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -989,6 +989,11 @@
+ 						'view-toggleformula=수식 표시@show-formulas',
+ 					],
+ 				},
++				{
++					big: [
++						item('watch', '모니터링 창', 'hanjariwatchwindow', 'watch-window'),
++					],
++				},
+ 				{ big: ['formula-calculate:CalculateMenu=계산@calculation'] },
+ 			],
+ 			Data: [
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+index 50e8b78..f06b693 100644
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -1082,6 +1082,7 @@ class Dispatcher {
+ 		this.actionsMap['hanjari-cell-checkbox'] = function () {
+ 			CellCheckbox.press();
+ 		};
++		this.actionsMap['hanjariwatchwindow'] = () => CellWatchWindow.toggle();
+ 
+ 		this.actionsMap['sheettabmenu'] = function () {
+ 			if (app.map.tabsControl)
+diff --git a/engine/sc/inc/document.hxx b/engine/sc/inc/document.hxx
+index 48ab179..329acd3 100644
+--- a/engine/sc/inc/document.hxx
++++ b/engine/sc/inc/document.hxx
+@@ -2058,6 +2058,11 @@ public:
+     /// Returns null when the sheet does not exist.
+     SC_DLLPUBLIC const std::vector<ScIgnoredErrors>* GetIgnoredErrors( SCTAB nTab ) const;
+ 
++    /// 글머리: 모니터링 창에 넣은 셀(엑셀의 cellWatches)
++    SC_DLLPUBLIC std::vector<ScAddress> GetCellWatches( SCTAB nTab ) const;
++    SC_DLLPUBLIC void SetCellWatches( SCTAB nTab, const std::vector<ScAddress>& rWatches );
++    SC_DLLPUBLIC void AddCellWatch( const ScAddress& rPos );
++
+     const ScValidationDataList*             GetValidationList() const { return pValidationList.get();}
+     ScValidationDataList*                   GetValidationList() { return pValidationList.get();}
+ 
+diff --git a/engine/sc/inc/sc.hrc b/engine/sc/inc/sc.hrc
+index 14ed49a..0a1f93b 100644
+--- a/engine/sc/inc/sc.hrc
++++ b/engine/sc/inc/sc.hrc
+@@ -699,6 +699,8 @@ static_assert(SID_PREVIEW_END < SID_KEYFUNC_START, "calc slots ids trampling inf
+ #define FID_TAB_TOGGLE_ZEROS    (SC_RESOURCE_START+23)
+ // 글머리: 행·열 머리글 인쇄 켜고 끄기(엑셀의 printOptions headings)
+ #define FID_TOGGLE_PRINT_HEADERS (SC_RESOURCE_START+24)
++// 글머리: 모니터링 창
++#define FID_CELL_WATCHES        TypedWhichId<SfxStringItem>(SC_RESOURCE_START+25)
+ 
+ #endif
+ 
+diff --git a/engine/sc/inc/table.hxx b/engine/sc/inc/table.hxx
+index 1cdd09c..a34e2fb 100644
+--- a/engine/sc/inc/table.hxx
++++ b/engine/sc/inc/table.hxx
+@@ -237,6 +237,7 @@ private:
+     std::unique_ptr<ScConditionalFormatList> mpCondFormatList;
+     sc::SparklineList maSparklineList;
+     std::vector<ScIgnoredErrors> maIgnoredErrors;
++    std::vector<ScAddress> maCellWatches;   // 글머리: 모니터링 창에 넣은 셀. 시트 번호는 쓰지 않는다
+ 
+     ScAddress       maKitFreezeCell;
+ 
+@@ -1116,6 +1117,9 @@ public:
+                             const ScTable& rSource );
+     void AddIgnoredErrors( const ScIgnoredErrors& rIgnoredErrors );
+ 
++    std::vector<ScAddress>& GetCellWatches() { return maCellWatches; }
++    const std::vector<ScAddress>& GetCellWatches() const { return maCellWatches; }
++
+     void DeleteConditionalFormat(sal_uLong nOldIndex);
+ 
+     sal_uInt32          AddCondFormat( std::unique_ptr<ScConditionalFormat> pNew );
+diff --git a/engine/sc/qa/unit/uicalc/uicalc2.cxx b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+index ba4e828..f611cae 100644
+--- a/engine/sc/qa/unit/uicalc/uicalc2.cxx
++++ b/engine/sc/qa/unit/uicalc/uicalc2.cxx
+@@ -27,6 +27,7 @@
+ #include <sfx2/dispatch.hxx>
+ #include <sfx2/printer.hxx>
+ #include <sfx2/viewfrm.hxx>
++#include <svl/stritem.hxx>
+ #include <sfx2/viewsh.hxx>
+ #include <sot/exchange.hxx>
+ #include <svl/eitem.hxx>
+@@ -69,6 +70,7 @@
+ #include <drawview.hxx>
+ #include <document.hxx>
+ #include <chgtrack.hxx>
++#include <docfunc.hxx>
+ #include <docsh.hxx>
+ #include <formulacell.hxx>
+ #include <drwlayer.hxx>
+@@ -79,6 +81,7 @@
+ #include <scitems.hxx>
+ #include <scmod.hxx>
+ #include <tabprotection.hxx>
++#include <sc.hrc>
+ #include <tabvwsh.hxx>
+ #include <undomanager.hxx>
+ #include <viewdata.hxx>
+@@ -1170,6 +1173,53 @@ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariPrintHeadings)
+     CPPUNIT_ASSERT(isOn(0));
+ }
+ 
++// 글머리: 모니터링하는 셀은 행을 넣고 지우면 따라가고, 한 번에 되돌아오고, xlsx에 남는다
++CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariCellWatches)
++{
++    createScDoc();
++    auto change = [this](const OUString& rAction) {
++        dispatchCommand(mxComponent, u".uno:CellWatches"_ustr,
++                        comphelper::InitPropertySequence(
++                            { { "CellWatches", cpo::uno::Any(rAction) } }));
++    };
++    auto state = [this]() {
++        std::unique_ptr<SfxPoolItem> pState;
++        getViewShell()->GetViewFrame().GetBindings().QueryState(FID_CELL_WATCHES, pState);
++        auto pString = dynamic_cast<const SfxStringItem*>(pState.get());
++        return pString ? pString->GetValue() : OUString();
++    };
++    const std::vector<ScAddress> aBoth{ ScAddress(0, 1, 0), ScAddress(0, 2, 0) };
++    getScDoc()->SetValue(ScAddress(0, 1, 0), 5.0);
++    getScDoc()->SetString(ScAddress(0, 2, 0), u"=A2*2"_ustr);
++
++    goToCell(u"A2:A3"_ustr);
++    change(u"add"_ustr);
++    change(u"add"_ustr); // 같은 셀은 두 번 들어가지 않는다
++    CPPUNIT_ASSERT(aBoth == getScDoc()->GetCellWatches(0));
++    CPPUNIT_ASSERT(state().indexOf("\"10\"") >= 0);
++    CPPUNIT_ASSERT(state().indexOf("=A2*2") >= 0);
++    // 값이 바뀌면 따라 바뀐다
++    getScDoc()->SetValue(ScAddress(0, 1, 0), 7.0);
++    CPPUNIT_ASSERT(state().indexOf("\"14\"") >= 0);
++
++    // 2행을 지우면 A2는 빠지고 A3은 A2가 된다
++    ScDocFunc& rDocFunc = getScDocShell()->GetDocFunc();
++    CPPUNIT_ASSERT(rDocFunc.DeleteCells(ScRange(0, 1, 0, getScDoc()->MaxCol(), 1, 0), nullptr,
++                                        DelCellCmd::Rows, true));
++    CPPUNIT_ASSERT(std::vector<ScAddress>{ ScAddress(0, 1, 0) } == getScDoc()->GetCellWatches(0));
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT(aBoth == getScDoc()->GetCellWatches(0));
++
++    saveAndReload(TestFilter::XLSX);
++    CPPUNIT_ASSERT(aBoth == getScDoc()->GetCellWatches(0));
++    change(u"0,0,1"_ustr);
++    CPPUNIT_ASSERT(std::vector<ScAddress>{ ScAddress(0, 2, 0) } == getScDoc()->GetCellWatches(0));
++    change(u"clear"_ustr);
++    CPPUNIT_ASSERT(getScDoc()->GetCellWatches(0).empty());
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT_EQUAL(size_t(1), getScDoc()->GetCellWatches(0).size());
++}
++
+ // 글머리: 숫자·수식·빈 셀의 첨자는 셀 서식에 담겨 값이 그대로이고, xlsx에 남고, 한 번에 되돌아온다
+ CPPUNIT_TEST_FIXTURE(ScUiCalcTest2, testHanjariSuperSubScriptOnNumbers)
+ {
+diff --git a/engine/sc/sdi/docsh.sdi b/engine/sc/sdi/docsh.sdi
+index a9317a2..078e4d0 100644
+--- a/engine/sc/sdi/docsh.sdi
++++ b/engine/sc/sdi/docsh.sdi
+@@ -42,6 +42,7 @@ interface TableSelection
+     FID_TAB_SET_TAB_BG_COLOR    [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TAB_TOGGLE_GRID [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TAB_TOGGLE_ZEROS [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
++    FID_CELL_WATCHES    [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TOGGLE_PRINT_HEADERS [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TOGGLE_PRINT_GRID [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+     FID_TOGGLEHIDDENCOLROW [ ExecMethod = ExecuteTable; StateMethod = GetState; ]
+diff --git a/engine/sc/sdi/scalc.sdi b/engine/sc/sdi/scalc.sdi
+index e9ae357..ebe2d05 100644
+--- a/engine/sc/sdi/scalc.sdi
++++ b/engine/sc/sdi/scalc.sdi
+@@ -6308,6 +6308,22 @@ SfxBoolItem ToggleSheetZeros FID_TAB_TOGGLE_ZEROS
+ ]
+ 
+ 
++SfxStringItem CellWatches FID_CELL_WATCHES
++(SfxStringItem CellWatches FID_CELL_WATCHES)
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::Options;
++]
++
++
+ SfxBoolItem TogglePrintHeaders FID_TOGGLE_PRINT_HEADERS
+ 
+ [
+diff --git a/engine/sc/source/core/data/documen4.cxx b/engine/sc/source/core/data/documen4.cxx
+index 73a8bf5..5a53891 100644
+--- a/engine/sc/source/core/data/documen4.cxx
++++ b/engine/sc/source/core/data/documen4.cxx
+@@ -872,6 +872,28 @@ const std::vector<ScIgnoredErrors>* ScDocument::GetIgnoredErrors(SCTAB nTab) con
+     return nullptr;
+ }
+ 
++std::vector<ScAddress> ScDocument::GetCellWatches( SCTAB nTab ) const
++{
++    std::vector<ScAddress> aWatches;
++    if (const ScTable* pTable = FetchTable(nTab))
++        aWatches = pTable->GetCellWatches();
++    for (ScAddress& rPos : aWatches)
++        rPos.SetTab( nTab );    // 시트가 옮겨졌을 수 있다
++    return aWatches;
++}
++
++void ScDocument::SetCellWatches( SCTAB nTab, const std::vector<ScAddress>& rWatches )
++{
++    if (ScTable* pTable = FetchTable(nTab))
++        pTable->GetCellWatches() = rWatches;
++}
++
++void ScDocument::AddCellWatch( const ScAddress& rPos )
++{
++    if (ScTable* pTable = FetchTable(rPos.Tab()))
++        pTable->GetCellWatches().push_back( rPos );
++}
++
+ const ScValidationData* ScDocument::GetValidationEntry( sal_uInt32 nIndex ) const
+ {
+     if ( nIndex && pValidationList )
+diff --git a/engine/sc/source/core/data/table1.cxx b/engine/sc/source/core/data/table1.cxx
+index f7c3e22..c7b870a 100644
+--- a/engine/sc/source/core/data/table1.cxx
++++ b/engine/sc/source/core/data/table1.cxx
+@@ -2081,6 +2081,21 @@ void ScTable::UpdateReference(
+             }
+         }
+ 
++        // 글머리: 모니터링하는 셀도 따라 옮기고, 지워진 셀은 뺀다
++        std::vector<ScAddress> aWatches;
++        for ( const ScAddress& rPos : maCellWatches )
++        {
++            SCCOL nWatchCol1 = rPos.Col(), nWatchCol2 = nWatchCol1;
++            SCROW nWatchRow1 = rPos.Row(), nWatchRow2 = nWatchRow1;
++            SCTAB nWatchTab1 = nTab, nWatchTab2 = nTab;
++            if ( ScRefUpdate::Update( rDocument, eUpdateRefMode,
++                                      nCol1,nRow1,nTab, nCol2,nRow2,nTab, nDx,nDy,0,
++                                      nWatchCol1,nWatchRow1,nWatchTab1,
++                                      nWatchCol2,nWatchRow2,nWatchTab2 ) != UR_INVALID )
++                aWatches.emplace_back( nWatchCol1, nWatchRow1, nTab );
++        }
++        maCellWatches = std::move( aWatches );
++
+         if ( moRepeatColRange )
+         {
+             nSCol = moRepeatColRange->aStart.Col();
+diff --git a/engine/sc/source/core/data/table2.cxx b/engine/sc/source/core/data/table2.cxx
+index c75cc5d..c8cf1de 100644
+--- a/engine/sc/source/core/data/table2.cxx
++++ b/engine/sc/source/core/data/table2.cxx
+@@ -1464,6 +1464,7 @@ void ScTable::CopyToTable(
+     {
+         pDestTab->mpCondFormatList.reset(mpCondFormatList->Clone(pDestTab->rDocument));
+         pDestTab->maIgnoredErrors = maIgnoredErrors;
++        pDestTab->maCellWatches = maCellWatches;
+     }
+ 
+     if (pDBDataNoName)
+@@ -1642,6 +1643,9 @@ void ScTable::UndoToTable(
+     {
+         pDestTab->mpCondFormatList.reset(mpCondFormatList->Clone(pDestTab->rDocument));
+         pDestTab->maIgnoredErrors = maIgnoredErrors;
++        // 글머리: 비어 있으면 담아 두지 않은 것일 수 있으니 지우지 않는다
++        if (!maCellWatches.empty())
++            pDestTab->maCellWatches = maCellWatches;
+     }
+ 
+     if (!(bWidth||bHeight))
+diff --git a/engine/sc/source/filter/excel/excdoc.cxx b/engine/sc/source/filter/excel/excdoc.cxx
+index 178fab1..28f076f 100644
+--- a/engine/sc/source/filter/excel/excdoc.cxx
++++ b/engine/sc/source/filter/excel/excdoc.cxx
+@@ -301,6 +301,28 @@ void XclExpIgnoredErrors::SaveXml( XclExpXmlStream& rStrm )
+     rWorksheet->endElement( XML_ignoredErrors );
+ }
+ 
++/// 글머리: 시트의 cellWatches 요소(모니터링 창에 넣은 셀)
++class XclExpCellWatches : public XclExpRecordBase
++{
++public:
++    explicit XclExpCellWatches( std::vector<ScAddress> aWatches )
++        : maWatches( std::move( aWatches ) )
++    {
++    }
++
++    virtual void SaveXml( XclExpXmlStream& rStrm ) override
++    {
++        sax_fastparser::FSHelperPtr& rWorksheet = rStrm.GetCurrentStream();
++        rWorksheet->startElement( XML_cellWatches );
++        for( const ScAddress& rPos : maWatches )
++            rWorksheet->singleElement( XML_cellWatch, XML_r, rPos.GetColRowString().toUtf8() );
++        rWorksheet->endElement( XML_cellWatches );
++    }
++
++private:
++    std::vector<ScAddress> maWatches;
++};
++
+ }
+ 
+ static OUString lcl_GetVbaTabName( SCTAB n )
+@@ -877,6 +899,9 @@ void ExcTable::FillAsTableXml()
+ 
+     aRecList.AppendRecord( xPageSett );
+ 
++    if( std::vector<ScAddress> aWatches = rDoc.GetCellWatches( mnScTab ); !aWatches.empty() )
++        aRecList.AppendNewRecord( new XclExpCellWatches( std::move( aWatches ) ) );
++
+     if( const std::vector<ScIgnoredErrors>* pIgnoredErrors = rDoc.GetIgnoredErrors( mnScTab ) )
+         if( !pIgnoredErrors->empty() )
+             aRecList.AppendNewRecord( new XclExpIgnoredErrors( rDoc, *pIgnoredErrors ) );
+diff --git a/engine/sc/source/filter/oox/worksheetfragment.cxx b/engine/sc/source/filter/oox/worksheetfragment.cxx
+index 50620e3..60e1623 100644
+--- a/engine/sc/source/filter/oox/worksheetfragment.cxx
++++ b/engine/sc/source/filter/oox/worksheetfragment.cxx
+@@ -394,6 +394,7 @@ ContextHandlerRef WorksheetFragment::onCreateContext( sal_Int32 nElement, const
+                 case XLS_TOKEN( cols ):
+                 case XLS_TOKEN( mergeCells ):
+                 case XLS_TOKEN( hyperlinks ):
++                case XLS_TOKEN( cellWatches ):
+                 case XLS_TOKEN( ignoredErrors ):
+                 case XLS_TOKEN( rowBreaks ):
+                 case XLS_TOKEN( colBreaks ):
+@@ -450,6 +451,14 @@ ContextHandlerRef WorksheetFragment::onCreateContext( sal_Int32 nElement, const
+         case XLS_TOKEN( hyperlinks ):
+             if( nElement == XLS_TOKEN( hyperlink ) ) importHyperlink( rAttribs );
+         break;
++        case XLS_TOKEN( cellWatches ):
++            if( nElement == XLS_TOKEN( cellWatch ) )
++            {
++                ScAddress aPos;
++                if( getAddressConverter().convertToCellAddress( aPos, rAttribs.getString( XML_r, OUString() ), getSheetIndex(), true ) )
++                    getScDocument().AddCellWatch( aPos );
++            }
++        break;
+         case XLS_TOKEN( ignoredErrors ):
+             if( nElement == XLS_TOKEN( ignoredError ) ) importIgnoredError( rAttribs );
+         break;
+diff --git a/engine/sc/source/ui/docshell/docfunc.cxx b/engine/sc/source/ui/docshell/docfunc.cxx
+index 40889f5..50c8375 100644
+--- a/engine/sc/source/ui/docshell/docfunc.cxx
++++ b/engine/sc/source/ui/docshell/docfunc.cxx
+@@ -1048,6 +1048,7 @@ bool ScDocFunc::DeleteTable( SCTAB nTab, bool bRecord )
+         pUndoDoc->SetVisible( nTab, rDoc.IsVisible( nTab ) );
+         pUndoDoc->SetTabBgColor( nTab, rDoc.GetTabBgColor(nTab) );
+         pUndoDoc->SetShowZeros( nTab, rDoc.IsShowZeros(nTab) );
++        pUndoDoc->SetCellWatches( nTab, rDoc.GetCellWatches(nTab) );
+         auto pSheetEvents = rDoc.GetSheetEvents( nTab );
+         pUndoDoc->SetSheetEvents( nTab, std::unique_ptr<ScSheetEvents>(pSheetEvents ? new ScSheetEvents(*pSheetEvents) : nullptr) );
+ 
+@@ -1222,6 +1223,21 @@ void ScDocFunc::SetShowZeros( SCTAB nTab, bool bShow )
+         pBindings->Invalidate( FID_TAB_TOGGLE_ZEROS );
+ }
+ 
++void ScDocFunc::SetCellWatches( SCTAB nTab, const std::vector<ScAddress>& rWatches )
++{
++    ScDocument& rDoc = rDocShell.GetDocument();
++    std::vector<ScAddress> aOld = rDoc.GetCellWatches( nTab );
++    if (aOld == rWatches)
++        return;
++
++    ScDocShellModificator aModificator( rDocShell );
++    rDoc.SetCellWatches( nTab, rWatches );
++    if (rDoc.IsUndoEnabled())
++        rDocShell.GetUndoManager()->AddUndoAction(
++            std::make_unique<ScUndoCellWatches>( rDocShell, nTab, std::move( aOld ), rWatches ) );
++    aModificator.SetDocumentModified();
++}
++
+ bool ScDocFunc::RenameTable( SCTAB nTab, const OUString& rName, bool bRecord, bool bApi )
+ {
+     ScDocument& rDoc = rDocShell.GetDocument();
+diff --git a/engine/sc/source/ui/inc/docfunc.hxx b/engine/sc/source/ui/inc/docfunc.hxx
+index 622407b..f1cc0d9 100644
+--- a/engine/sc/source/ui/inc/docfunc.hxx
++++ b/engine/sc/source/ui/inc/docfunc.hxx
+@@ -165,6 +165,8 @@ public:
+     bool            SetLayoutRTL( SCTAB nTab, bool bRTL );
+     /// 글머리: 시트의 0 값을 보이거나 숨긴다
+     void            SetShowZeros( SCTAB nTab, bool bShow );
++    /// 글머리: 시트에서 모니터링할 셀을 바꾼다
++    void            SetCellWatches( SCTAB nTab, const std::vector<ScAddress>& rWatches );
+ 
+     SC_DLLPUBLIC bool SetWidthOrHeight(
+         bool bWidth, const std::vector<sc::ColRowSpan>& rRanges, SCTAB nTab,
+diff --git a/engine/sc/source/ui/inc/undotab.hxx b/engine/sc/source/ui/inc/undotab.hxx
+index bddfad6..99fe4e3 100644
+--- a/engine/sc/source/ui/inc/undotab.hxx
++++ b/engine/sc/source/ui/inc/undotab.hxx
+@@ -485,4 +485,21 @@ private:
+     void DoChange( bool bNew );
+ };
+ 
++/// 글머리: 모니터링하는 셀을 되돌린다
++class ScUndoCellWatches : public ScSimpleUndo
++{
++public:
++                    ScUndoCellWatches( ScDocShell& rShell, SCTAB nNewTab,
++                                       std::vector<ScAddress> aOldWatches, std::vector<ScAddress> aNewWatches );
++
++    virtual void    Undo() override;
++    virtual void    Redo() override;
++    virtual OUString GetComment() const override;
++
++private:
++    SCTAB   nTab;
++    std::vector<ScAddress> aOld;
++    std::vector<ScAddress> aNew;
++};
++
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/ui/undo/undotab.cxx b/engine/sc/source/ui/undo/undotab.cxx
+index a80ff4f..403ba5d 100644
+--- a/engine/sc/source/ui/undo/undotab.cxx
++++ b/engine/sc/source/ui/undo/undotab.cxx
+@@ -409,6 +409,7 @@ void ScUndoDeleteTab::Undo()
+             rDoc.SetVisible( nTab, pRefUndoDoc->IsVisible( nTab ) );
+             rDoc.SetTabBgColor( nTab, pRefUndoDoc->GetTabBgColor(nTab) );
+             rDoc.SetShowZeros( nTab, pRefUndoDoc->IsShowZeros(nTab) );
++            rDoc.SetCellWatches( nTab, pRefUndoDoc->GetCellWatches(nTab) );
+             auto pSheetEvents = pRefUndoDoc->GetSheetEvents( nTab );
+             rDoc.SetSheetEvents( nTab, std::unique_ptr<ScSheetEvents>(pSheetEvents ? new ScSheetEvents(*pSheetEvents) : nullptr) );
+             rDoc.SetLayoutRTL( nTab, pRefUndoDoc->IsLayoutRTL( nTab ) );
+@@ -1704,4 +1705,32 @@ OUString ScUndoShowZeros::GetComment() const
+     return u"0 표시"_ustr;
+ }
+ 
++ScUndoCellWatches::ScUndoCellWatches( ScDocShell& rShell, SCTAB nNewTab,
++                                      std::vector<ScAddress> aOldWatches, std::vector<ScAddress> aNewWatches ) :
++    ScSimpleUndo( rShell ),
++    nTab( nNewTab ),
++    aOld( std::move( aOldWatches ) ),
++    aNew( std::move( aNewWatches ) )
++{
++}
++
++void ScUndoCellWatches::Undo()
++{
++    BeginUndo();
++    rDocShell.GetDocument().SetCellWatches( nTab, aOld );
++    EndUndo();
++}
++
++void ScUndoCellWatches::Redo()
++{
++    BeginRedo();
++    rDocShell.GetDocument().SetCellWatches( nTab, aNew );
++    EndRedo();
++}
++
++OUString ScUndoCellWatches::GetComment() const
++{
++    return u"모니터링 창"_ustr;
++}
++
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/ui/view/tabvwsh5.cxx b/engine/sc/source/ui/view/tabvwsh5.cxx
+index a7dbe87..4de739a 100644
+--- a/engine/sc/source/ui/view/tabvwsh5.cxx
++++ b/engine/sc/source/ui/view/tabvwsh5.cxx
+@@ -251,6 +251,7 @@ void ScTabViewShell::Notify( SfxBroadcaster& rBC, const SfxHint& rHint )
+         {
+             case SfxHintId::ScDataChanged:
+                 UpdateFormulas();
++                GetViewFrame().GetBindings().Invalidate( FID_CELL_WATCHES );    // 글머리: 모니터링 창
+                 break;
+ 
+             case SfxHintId::ScRefModeChanged:
+diff --git a/engine/sc/source/ui/view/tabvwshf.cxx b/engine/sc/source/ui/view/tabvwshf.cxx
+index fe93d5f..7c70b5d 100644
+--- a/engine/sc/source/ui/view/tabvwshf.cxx
++++ b/engine/sc/source/ui/view/tabvwshf.cxx
+@@ -31,6 +31,8 @@
+ #include <svl/ctloptions.hxx>
+ #include <svl/stritem.hxx>
+ #include <svl/whiter.hxx>
++#include <tools/json_writer.hxx>
++#include <o3tl/string_view.hxx>
+ #include <vcl/svapp.hxx>
+ #include <vcl/weld.hxx>
+ #include <sfx2/objface.hxx>
+@@ -59,6 +61,8 @@
+ #include <tabbgcolor.hxx>
+ #include <undostyl.hxx>
+ #include <markdata.hxx>
++#include <rangelst.hxx>
++#include <markdata.hxx>
+ 
+ #include <vector>
+ 
+@@ -71,6 +75,88 @@ static SfxStyleSheetBase* lcl_GetPageStyleSheet( const ScDocument& rDoc, SCTAB n
+     return rDoc.GetStyleSheetPool()->Find( rDoc.GetPageStyle( nTab ), SfxStyleFamily::Page );
+ }
+ 
++// 글머리: 모니터링 창이 보낸 일. "add"는 고른 셀 더하기, "clear"는 모두 지우기, "시트,열,행"은 하나 지우기
++static void lcl_ChangeCellWatches( ScDocShell& rDocSh, const ScMarkData& rMark, const ScAddress& rCursor,
++                                   const OUString& rAction, ViewShellId nViewShellId )
++{
++    ScDocument& rDoc = rDocSh.GetDocument();
++    const SCTAB nTabCount = rDoc.GetTableCount();
++    std::vector<std::vector<ScAddress>> aWatches;
++    size_t nTotal = 0;
++    for (SCTAB i = 0; i < nTabCount; ++i)
++        nTotal += aWatches.emplace_back( rDoc.GetCellWatches( i ) ).size();
++
++    if (rAction == "clear")
++        aWatches.assign( nTabCount, {} );
++    else if (rAction == "add")
++    {
++        // shortcut: 천 칸까지만 더한다. 셀이 바뀔 때마다 목록 전체를 화면에 보내므로, 더 필요하면 바뀐 줄만 보낸다
++        constexpr size_t nMax = 1000;
++        ScMarkData aMark( rMark );
++        if (!aMark.IsMarked() && !aMark.IsMultiMarked())
++            aMark.SetMarkArea( ScRange( rCursor ) );
++        for (const SCTAB nTab : aMark)
++        {
++            if (nTab >= nTabCount)
++                break;
++            std::vector<ScAddress>& rTabWatches = aWatches[nTab];
++            const ScRangeList aRanges = aMark.GetMarkedRangesForTab( nTab );
++            for (size_t i = 0; i < aRanges.size(); ++i)
++            {
++                const ScRange& rRange = aRanges[i];
++                for (SCROW nRow = rRange.aStart.Row(); nRow <= rRange.aEnd.Row() && nTotal < nMax; ++nRow)
++                    for (SCCOL nCol = rRange.aStart.Col(); nCol <= rRange.aEnd.Col() && nTotal < nMax; ++nCol)
++                    {
++                        const ScAddress aPos( nCol, nRow, nTab );
++                        if (std::find( rTabWatches.begin(), rTabWatches.end(), aPos ) != rTabWatches.end())
++                            continue;
++                        rTabWatches.push_back( aPos );
++                        ++nTotal;
++                    }
++            }
++        }
++    }
++    else
++    {
++        const sal_Int32 nTab = o3tl::toInt32( o3tl::getToken( rAction, 0, ',' ) );
++        if (nTab < 0 || nTab >= nTabCount)
++            return;
++        const ScAddress aPos( o3tl::toInt32( o3tl::getToken( rAction, 1, ',' ) ),
++                              o3tl::toInt32( o3tl::getToken( rAction, 2, ',' ) ), nTab );
++        std::erase( aWatches[nTab], aPos );
++    }
++
++    const OUString aUndo( u"모니터링 창"_ustr );
++    rDocSh.GetUndoManager()->EnterListAction( aUndo, aUndo, 0, nViewShellId );
++    for (SCTAB i = 0; i < nTabCount; ++i)
++        rDocSh.GetDocFunc().SetCellWatches( i, aWatches[i] );
++    rDocSh.GetUndoManager()->LeaveListAction();
++}
++
++static OUString lcl_GetCellWatches( const ScDocument& rDoc )
++{
++    tools::JsonWriter aJson;
++    {
++        auto aArray = aJson.startArray( "watches" );
++        for (SCTAB nTab = 0; nTab < rDoc.GetTableCount(); ++nTab)
++        {
++            OUString aTabName;
++            rDoc.GetName( nTab, aTabName );
++            for (const ScAddress& rPos : rDoc.GetCellWatches( nTab ))
++            {
++                auto aNode = aJson.startStruct();
++                aJson.put( "id", OUString( OUString::number( nTab ) + "," + OUString::number( rPos.Col() )
++                                           + "," + OUString::number( rPos.Row() ) ) );
++                aJson.put( "sheet", aTabName );
++                aJson.put( "cell", rPos.GetColRowString() );
++                aJson.put( "value", rDoc.GetString( rPos ) );
++                aJson.put( "formula", rDoc.GetFormula( rPos.Col(), rPos.Row(), nTab ) );
++            }
++        }
++    }
++    return OUString::fromUtf8( aJson.finishAndGetAsOString() );
++}
++
+ // 글머리: 엑셀은 시트마다 따로이므로, 다른 시트와 함께 쓰는 페이지 스타일이면 이 시트용으로 복사해 붙이고 바꾼다
+ static void lcl_TogglePrintHeaders( ScDocShell& rDocSh, SCTAB nTab, ViewShellId nViewShellId )
+ {
+@@ -505,6 +591,20 @@ void ScTabViewShell::ExecuteTable( SfxRequest& rReq )
+             }
+             break;
+ 
++        case FID_CELL_WATCHES:
++            {
++                ScDocShell* pDocSh = rViewData.GetDocShell();
++                const SfxStringItem* pAction = rReq.GetArg( FID_CELL_WATCHES );
++                if (!pAction || pDocSh->IsReadOnly() || IsCurrentKitViewReadOnly())
++                    break;
++
++                lcl_ChangeCellWatches( *pDocSh, rViewData.GetMarkData(), rViewData.GetCurPos(),
++                                       pAction->GetValue(), GetViewShellId() );
++                GetViewFrame().GetBindings().Invalidate( FID_CELL_WATCHES );
++                rReq.Done();
++            }
++            break;
++
+             // 글머리: 0 표시. 시트 보기에서는 보이는 시트가 따로 있어 원래 시트와 함께 바꾼다
+         case FID_TAB_TOGGLE_ZEROS:
+             {
+@@ -711,6 +811,10 @@ void ScTabViewShell::GetStateTable( SfxItemSet& rSet )
+                 rSet.Put( SfxBoolItem(nWhich, rViewData.GetShowGrid()) );
+                 break;
+ 
++            case FID_CELL_WATCHES:
++                rSet.Put( SfxStringItem( nWhich, lcl_GetCellWatches( rDoc ) ) );
++                break;
++
+             case FID_TAB_TOGGLE_ZEROS:
+                 rSet.Put( SfxBoolItem(nWhich, rDoc.IsShowZeros(rViewData.CurrentTabForData())) );
+                 break;
+diff --git a/engine/sc/source/ui/view/viewfun2.cxx b/engine/sc/source/ui/view/viewfun2.cxx
+index 5193d4c..a6ab429 100644
+--- a/engine/sc/source/ui/view/viewfun2.cxx
++++ b/engine/sc/source/ui/view/viewfun2.cxx
+@@ -2676,6 +2676,7 @@ bool ScViewFunc::DeleteTables(const std::vector<SCTAB>& rTabs, bool bRecord)
+             pUndoDoc->SetVisible( nTab, rDoc.IsVisible( nTab ) );
+             pUndoDoc->SetTabBgColor( nTab, rDoc.GetTabBgColor(nTab) );
+             pUndoDoc->SetShowZeros( nTab, rDoc.IsShowZeros(nTab) );
++            pUndoDoc->SetCellWatches( nTab, rDoc.GetCellWatches(nTab) );
+             auto pSheetEvents = rDoc.GetSheetEvents( nTab );
+             pUndoDoc->SetSheetEvents( nTab, std::unique_ptr<ScSheetEvents>(pSheetEvents ? new ScSheetEvents(*pSheetEvents) : nullptr) );
+             pUndoDoc->SetLayoutRTL( nTab, rDoc.IsLayoutRTL( nTab ) );
+diff --git a/engine/sfx2/source/control/unoctitm.cxx b/engine/sfx2/source/control/unoctitm.cxx
+index ec8ae54..05e9cd1 100644
+--- a/engine/sfx2/source/control/unoctitm.cxx
++++ b/engine/sfx2/source/control/unoctitm.cxx
+@@ -1598,6 +1598,7 @@ const std::map<std::u16string_view, KitUnoCommand>& GetKitUnoCommandList()
+         { u"SheetRightToLeft", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"ToggleSheetGrid", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"ToggleSheetZeros", { PayloadType::BooleanOrDisabledPayload, true } },
++        { u"CellWatches", { PayloadType::StringPayload, true } },
+         { u"ToggleFormula", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"TogglePrintGrid", { PayloadType::BooleanOrDisabledPayload, true } },
+         { u"TogglePrintHeaders", { PayloadType::BooleanOrDisabledPayload, true } },
