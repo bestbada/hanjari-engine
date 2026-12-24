@@ -264,7 +264,7 @@ msgstr "왼쪽으로 커서를 이동하며 선택"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:69-103
 msgid "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Left</kbd>"
-msgstr "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Left</kbd>"
+msgstr "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>왼쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:70-38
 msgid "Go to beginning of a word"
@@ -272,7 +272,7 @@ msgstr "단어 시작으로 이동"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:70-90
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Left</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Left</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>왼쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:71-38
 msgid "Select to the left word by word"
@@ -280,7 +280,7 @@ msgstr "왼쪽으로 단어 단위 선택"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:71-96
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Left</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Left</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>왼쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:72-38
 msgid "Move cursor to the right"
@@ -296,7 +296,7 @@ msgstr "오른쪽으로 커서를 이동하며 선택"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:73-104
 msgid "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Right</kbd>"
-msgstr "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Right</kbd>"
+msgstr "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>오른쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:74-38
 msgid "Go to start of the next word"
@@ -304,7 +304,7 @@ msgstr "다음 단어의 첫 부분으로 이동"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:74-93
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Right</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Right</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>오른쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:75-38
 msgid "Select to the right word by word"
@@ -312,7 +312,7 @@ msgstr "오른쪽으로 단어 단위 선택"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:75-97
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Right</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Right</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>오른쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:76-38
 msgid "Move cursor up one line"
@@ -328,7 +328,7 @@ msgstr "위쪽으로 줄 선택"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:77-98
 msgid "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Up</kbd>"
-msgstr "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Up</kbd>"
+msgstr "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>위쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:78-38
 msgid "Move cursor to beginning of the previous paragraph"
@@ -336,7 +336,7 @@ msgstr "커서를 이전 단락의 시작 부분으로 이동"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:78-115
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Up</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Up</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>위쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:79-38
 msgid "Select to beginning of paragraph"
@@ -344,7 +344,7 @@ msgstr "단락의 시작까지 선택"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:79-97
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Up</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Up</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>위쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:80-38
 msgid "Move cursor down one line"
@@ -360,7 +360,7 @@ msgstr "아래쪽으로 줄 선택"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:81-100
 msgid "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Down</kbd>"
-msgstr "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Down</kbd>"
+msgstr "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>아래쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:82-38
 msgid "Move cursor to beginning of the next paragraph"
@@ -368,7 +368,7 @@ msgstr "커서를 다음 단락의 시작 부분으로 이동"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:82-111
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Down</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Down</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>아래쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:83-38
 msgid "Select to end of paragraph"
@@ -376,7 +376,7 @@ msgstr "단락 끝까지 선택"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:83-91
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Down</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Down</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>아래쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:84-38
 msgid "Go to beginning of line"
@@ -552,7 +552,7 @@ msgstr "탭 정지 위치를 삽입합니다(표 안에서만). 사용 중인 �
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:111-38
 msgid "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Keys</kbd>"
-msgstr "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Keys</kbd>"
+msgstr "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>화살표 키</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:111-152
 msgid "Increases/decreases the size of the column/row on the right/bottom cell edge"
@@ -560,7 +560,7 @@ msgstr "오른쪽/아래쪽 셀 모서리에서 열/행의 크기 증가/감소"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:112-38
 msgid "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Keys</kbd>"
-msgstr "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Keys</kbd>"
+msgstr "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>화살표 키</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:112-219
 msgid "Increase/decrease the size of the column/row on the left/top cell edge"
@@ -568,7 +568,7 @@ msgstr "왼쪽/위쪽 셀 모서리에서 열/행 크기 증가/감소"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:113-38
 msgid "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Keys</kbd>"
-msgstr "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Keys</kbd>"
+msgstr "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>화살표 키</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:113-218
 msgid "Like Alt, but only the active cell is modified"
@@ -576,7 +576,7 @@ msgstr "Alt와 같지만 현재 셀만 변경됩니다"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:114-38
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Keys</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Keys</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>화살표 키</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:115-38
 msgid "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Insert</kbd>"
@@ -584,7 +584,7 @@ msgstr "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kb
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:115-148
 msgid "3 seconds in Insert mode, Arrow Key inserts row/column, <kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Key</kbd> inserts cell"
-msgstr "삽입 모드가 3초 동안 유지되며, 이때 화살표 키를 누르면 행/열이 삽입되고 <kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow Key</kbd>를 누르면 셀이 삽입됩니다"
+msgstr "삽입 모드가 3초 동안 유지되며, 이때 화살표 키를 누르면 행/열이 삽입되고 <kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>화살표 키</kbd>를 누르면 셀이 삽입됩니다"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:116-38
 msgid "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Del</kbd>"
@@ -592,7 +592,7 @@ msgstr "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kb
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:116-145
 msgid "3 seconds in Delete mode, Arrow key deletes row/column, <kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow key</kbd> merges cell with neighboring cell"
-msgstr "삭제 모드가 3초 동안 유지되며, 이때 화살표 키를 누르면 행/열이 삭제되고 <kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow key</kbd>를 누르면 셀이 인접한 셀과 병합됩니다"
+msgstr "삭제 모드가 3초 동안 유지되며, 이때 화살표 키를 누르면 행/열이 삭제되고 <kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>화살표 키</kbd>를 누르면 셀이 인접한 셀과 병합됩니다"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:117-38
 msgid "<kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Del</kbd>"
@@ -716,7 +716,7 @@ msgstr "커서를 현재 데이터 범위의 왼쪽 가장자리로 이동합니
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:154-265
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Left Arrow</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Left Arrow</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>왼쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:155-38
 msgid "Moves the cursor to the right edge of the current data range. If the column to the right of the cell that contains the cursor is empty, the cursor moves to the next column to the right that contains data."
@@ -724,7 +724,7 @@ msgstr "커서를 현재 데이터 범위의 오른쪽 가장자리로 이동합
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:155-269
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Right Arrow</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Right Arrow</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>오른쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:156-38
 msgid "Moves the cursor to the top edge of the current data range. If the row above the cell that contains the cursor is empty, the cursor moves up to the next row that contains data."
@@ -732,7 +732,7 @@ msgstr "커서를 현재 데이터 범위의 위쪽 가장자리로 이동합니
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:156-241
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Up Arrow</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Up Arrow</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>위쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:157-38
 msgid "Moves the cursor to the bottom edge of the current data range. If the row below the cell that contains the cursor is empty, the cursor moves down to the next row that contains data."
@@ -740,7 +740,7 @@ msgstr "커서를 현재 데이터 범위의 아래쪽 가장자리로 이동합
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:157-246
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Down Arrow</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Down Arrow</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>아래쪽 화살표</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:158-38
 msgid "Go to next sheet."
@@ -764,7 +764,7 @@ msgstr "누른 화살표 방향으로, 현재 셀부터 연속된 데이터 셀 
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:160-292
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Arrow</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>화살표 키</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:161-38
 msgid "Moves one sheet to the left."
@@ -852,7 +852,7 @@ msgstr "셀 삽입(메뉴의 삽입 - 셀과 동일)"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:172-105
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Plus key</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Plus key</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>더하기</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:173-38
 msgid "Delete cells (as in menu Edit - Delete Cells)"
@@ -860,7 +860,7 @@ msgstr "셀 삭제(메뉴의 편집 - 셀 삭제와 동일)"
 
 #: html/cool-help.html%2Bdiv.div.div.table.tr.td:173-110
 msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Minus key</kbd>"
-msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Minus key</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>빼기</kbd>"
 
 #: html/cool-help.html%2Bdiv.div.div.h2:177-9
 msgid "Cell formatting"
@@ -2052,3 +2052,19 @@ msgstr "<span class=\"ui\">슬라이드 쇼</span> → <span class=\"ui\">처음
 
 msgid "One use for the <span class=\"ui\">AutoFilter</span> function is to quickly restrict the display to records with identical entries in a data field. <div class=\"screenshot\" id=\"help-autofilter\"><img alt=\"AutoFilter dropdown menu on a spreadsheet column with sort, filter by color, filter by condition, and checkboxes for individual values\" src=\"images/help/en/autofilter.png\"></div>"
 msgstr "<span class=\"ui\">자동 필터</span> 기능의 한 가지 용도는 데이터 필드에 동일한 항목이 있는 레코드만 빠르게 표시하는 것입니다. <div class=\"screenshot\" id=\"help-autofilter\"><img alt=\"AutoFilter dropdown menu on a spreadsheet column with sort, filter by color, filter by condition, and checkboxes for individual values\" src=\"images/help/en/autofilter.png\"></div>"
+
+#: html/cool-help.html
+msgid "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>F1</kbd>"
+msgstr "<kbd>Alt</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>F1</kbd>"
+
+#: html/cool-help.html
+msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Plus key</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>더하기</kbd>"
+
+#: html/cool-help.html
+msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Minus key</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>Shift</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>빼기</kbd>"
+
+#: html/cool-help.html
+msgid "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>;</kbd>"
+msgstr "<kbd>Ctrl</kbd><span class=\"kbd--plus\" aria-hidden=\"true\">+</span><kbd>;</kbd>"
