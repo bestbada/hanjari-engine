@@ -1,0 +1,333 @@
+diff --git a/engine/oox/source/mathml/imexport.cxx b/engine/oox/source/mathml/imexport.cxx
+index 039562b..5a7b0b9 100644
+--- a/engine/oox/source/mathml/imexport.cxx
++++ b/engine/oox/source/mathml/imexport.cxx
+@@ -876,7 +876,9 @@ bool isSameMath(const OUString& rOriginal, const OUString& rNew)
+ {
+     const std::vector<XmlStreamBuilder> aOriginal = readMathXml(rOriginal);
+     const std::vector<XmlStreamBuilder> aNew = readMathXml(rNew);
+-    if (aOriginal.empty() || aNew.empty() || lcl_hasUnsupportedMath(aOriginal))
++    // Word의 줄바꿈은 스트림에 읽히지 않으므로 글에서 찾는다
++    if (aOriginal.empty() || aNew.empty() || lcl_hasUnsupportedMath(aOriginal)
++        || rOriginal.indexOf("<w:br") >= 0)
+         return false;
+     // 원본의 함수는 인수까지 같아야 한다. 글로 적은 "sin"이 함수로 늘어나는 것은 잃는 것이 없다
+     const std::vector<OUString> aNewArguments = lcl_getFunctionArguments(aNew);
+@@ -1004,7 +1006,9 @@ OUString writeWordMath(XmlStream aFormula, bool& rReusable)
+         const bool bWrite
+             = getNamespace(nElement) == OOX_NS(officeMath)
+               || (nElement == W_TOKEN(rPr) && (nParent == M_TOKEN(r) || nParent == M_TOKEN(ctrlPr)))
+-              || (nParent == W_TOKEN(rPr) && lcl_isWordRunProperty(nElement));
++              || (nParent == W_TOKEN(rPr) && lcl_isWordRunProperty(nElement))
++              // 수식 한가운데의 줄바꿈. StarMath에는 담지 못해 원본에만 남는다
++              || (nElement == W_TOKEN(br) && nParent == M_TOKEN(r));
+         if (bWrite)
+         {
+             aXml.append("<" + aName);
+diff --git a/engine/sw/qa/uibase/wrtsh/data/math-inner-break.docx b/engine/sw/qa/uibase/wrtsh/data/math-inner-break.docx
+new file mode 100644
+index 0000000000000000000000000000000000000000..898303feafd94592582371f0f88ad140ce6faf71
+GIT binary patch
+literal 1092
+zcmWIWW@Zs#U|`??V#Sz~{!$xW16k`B85o3tbhLARUP)?RNqk6UL27ZVUPW$BZNOf?
+z!v+HPD!EQ;cgac!IC)xqFlKVDY?xf@sq<#@(_-)6-z;)pHgG+@`+fEL=(kPc(P!Q$
+zef{LNHArD*hOF=2KN0&)z6TXBZhD}csQ>*$k!ein>slwVP@g-ecTV}Tz;w1G^M)?Y
+zl}gEH7`<#iFA<*MKO^A&wzqT5CUOO3o_eI%{*KfA#t)@=<zH)cCSBYt((nFg(p7Jd
+zlh({jA60pO3->Da3J9%y@ZpV6e0b9pabdA1?;9q+TdOyDuIop>oqL>C==>GkeAR50
+z?+UN4`_Hz{E0mdgaC2Rux206dy2<S8&v`Jo+yDKV`0k-}07}^GY;-By01Oi?VAya2
+z>G-15oML@F5ZQa)n(vSS58H#e!7leQqu5#kChKvm)Yf9}5Hj!0kn=jUc)L0?vjUsj
+z?fv$rbH8se-kIog%$m(Nl-W^zuaTdz1^@A{d>*F`X&P3y^N9Ie_!wG!DDugs$!fwv
+znjPLe%jO)OcS%Kki&CiF0`18c-L;D}7cX->(S5<gymar<k9QgVB~FSn?AV*tz~g<O
+zKF7Y#?a{&0t6itp&-vjc66w-A^Wa@~*Q={zMa4AoUmoxN!-?v#r^0Qjfk01%u`@6T
+z0zFoqUzDPslAm0f3ygVCl)nwV=yzB_r1rZu$NRoqspMJPx-Y&tyM+H2qsR-dAU)m<
+zSO4z4aB-II?2iY}&Uo|mUJ>{6Irp5aE+1{ry5J_EZJJVHHZw`3AyY4L>cj8bpT1Rg
+zyB7Fh%S8pFJ)&azpJs3I-jSBAdO)$C!R)0`jP-T3mWVKJ*S9X)nf~ndl6IXNKTGuG
+zmWOLE`b50u3~_#T`6Y8;2veWID|Lfit5k&b0}n7f%9>LhyY$)Z3AY7&IP{ila%#F5
+zPxE$e>+<@t+CDzO`M7Jv3a5sxT$$w?ZY*8OmL51g;PjF+AB;nnP84Y^zA^o^`iAzW
+z9${Zf^yV*h`8ug8#pqH2V|v1D`AuI<RO%A<Yrfl>*B!EHp>Nx5IoDpJI@hxozB_un
+zF}=At!DQVX<35*g|LAJdPx~b+OW&-Q-R*Pvz22=azw>9+y;>*tdpE}ecl~vuXG9C@
+z-mvlgoYnDDJ;0lhNrV}9wgW~27&HK51#2cmHvm0tLbNk5G%(5ljX+AN=o-=E9-;9o
+YP$Nc42=HcQ11Vt!!ks|6lo`YW0D_UL_5c6?
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/sw/qa/uibase/wrtsh/wrtsh.cxx b/engine/sw/qa/uibase/wrtsh/wrtsh.cxx
+index c3d1f4e..3480f38 100644
+--- a/engine/sw/qa/uibase/wrtsh/wrtsh.cxx
++++ b/engine/sw/qa/uibase/wrtsh/wrtsh.cxx
+@@ -1717,6 +1717,42 @@ CPPUNIT_TEST_FIXTURE(Test, testMathDisplay)
+     CPPUNIT_ASSERT(!isDisplay());
+ }
+ 
++CPPUNIT_TEST_FIXTURE(Test, testMathInnerBreak)
++{
++    // Word가 줄바꿈을 수식 안의 w:br로 적은 문서. 문단은 차례로
++    // 1. 앞 글, 줄바꿈, m:oMathPara(끝에 w:br), 뒤 글
++    // 2. 앞 글, m:oMathPara(끝에 w:br), 뒤 글
++    // 3. m:oMathPara 하나에 m:oMath 둘(첫째의 끝에 w:br)
++    // 4. 글
++    createSwDoc("math-inner-break.docx");
++    auto check = [this] {
++        const auto getMath = [this](int nShape) {
++            selectShape(nShape);
++            SwWrtShell* pWrtShell = getSwDocShell()->GetWrtShell();
++            const std::optional<bool> oDisplay = pWrtShell->IsMathDisplay();
++            CPPUNIT_ASSERT(oDisplay);
++            const SwFormatAnchor& rAnchor = pWrtShell->GetFlyFrameFormat()->GetAnchor();
++            const OUString aText = rAnchor.GetAnchorNode()->GetTextNode()->GetText();
++            return OUString(aText.replace(CH_TXTATR_BREAKWORD, '#')
++                            + (*oDisplay ? u" display"_ustr : u" inline"_ustr));
++        };
++        CPPUNIT_ASSERT_EQUAL(4, getShapes());
++        CPPUNIT_ASSERT_EQUAL(u"a\n#\nb display"_ustr, getMath(1));
++        CPPUNIT_ASSERT_EQUAL(u"a#\nb inline"_ustr, getMath(2));
++        CPPUNIT_ASSERT_EQUAL(u"#\n# display"_ustr, getMath(3));
++        CPPUNIT_ASSERT_EQUAL(u"#\n# display"_ustr, getMath(4));
++        CPPUNIT_ASSERT_EQUAL(sal_Int16(style::ParagraphAdjust_LEFT),
++                             getProperty<sal_Int16>(getParagraph(1), u"ParaAdjust"_ustr));
++        CPPUNIT_ASSERT_EQUAL(sal_Int16(style::ParagraphAdjust_CENTER),
++                             getProperty<sal_Int16>(getParagraph(3), u"ParaAdjust"_ustr));
++    };
++    check();
++
++    // 저장하고 다시 열어도 줄바꿈이 늘거나 줄지 않는다
++    saveAndReload(TestFilter::DOCX);
++    check();
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx b/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx
+index 64febb8..75fe31c 100644
+--- a/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx
++++ b/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx
+@@ -4364,6 +4364,13 @@ void DomainMapper::lcl_text(const sal_uInt8 * data_, size_t len)
+                 case 0x0e: //column break
+                     m_pImpl->deferBreak(COLUMN_BREAK);
+                     return;
++                case 0x0b: // 글머리: 수식 안에 적힌 줄바꿈
++                {
++                    m_pImpl->setParaMathBreak();
++                    const sal_uInt8 cLineBreak = 0x0a;
++                    lcl_text(&cLineBreak, 1);
++                    return;
++                }
+                 case 0x0a: //line break
+                     if (m_pImpl->GetIsLastParagraphInSection())
+                     {
+diff --git a/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx b/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx
+index f4e1498..137b210 100644
+--- a/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx
++++ b/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx
+@@ -143,6 +143,7 @@
+ #include <txtfld.hxx>
+ #include <fmtanchr.hxx>
+ #include <frmfmt.hxx>
++#include <hintids.hxx>
+ #include <ndole.hxx>
+ #include <ndtxt.hxx>
+ #include <unicode/errorcode.h>
+@@ -4005,8 +4006,27 @@ void DomainMapper_Impl::appendStarMath( const Value& val, const std::optional<st
+     }
+ }
+ 
++/// 글머리: 문단에 수식 nFormulas개와 줄바꿈뿐인지
++static bool lcl_hasOnlyFormulas(const SwFrameFormat* pFormat, size_t nFormulas)
++{
++    const SwNode* pNode = pFormat ? pFormat->GetAnchor().GetAnchorNode() : nullptr;
++    const SwTextNode* pTextNode = pNode ? pNode->GetTextNode() : nullptr;
++    if (!pTextNode)
++        return false;
++    const OUString& rText = pTextNode->GetText();
++    for (sal_Int32 i = 0; i < rText.getLength(); ++i)
++    {
++        if (rText[i] == CH_TXTATR_BREAKWORD && nFormulas)
++            --nFormulas;
++        else if (rText[i] != '\n')
++            return false;
++    }
++    return !nFormulas;
++}
++
+ void DomainMapper_Impl::finalizeParagraphFormulas(const ParagraphPropertyMapPtr& pParaContext)
+ {
++    const bool bMathBreak = std::exchange(m_StreamStateStack.top().bParaMathBreak, false);
+     auto aFormulas(std::move(m_StreamStateStack.top().aParagraphFormulas));
+     if (aFormulas.empty())
+         return;
+@@ -4018,10 +4038,11 @@ void DomainMapper_Impl::finalizeParagraphFormulas(const ParagraphPropertyMapPtr&
+     const bool bParaChanged = m_StreamStateStack.top().bParaChanged;
+     for (const auto& [xObject, xComponent, oAlign] : aFormulas)
+     {
+-        // 글머리: 수식의 정렬은 문단에 다른 글이 없을 때만 문단의 정렬이 된다
+-        if (oAlign && !bParaChanged && pParaContext)
+-            pParaContext->Insert(PROP_PARA_ADJUST, cpo::uno::Any(sal_Int8(*oAlign)));
+         const SwFrameFormat* pFormat = xObject->GetFrameFormat();
++        // 글머리: 수식의 정렬은 문단에 다른 글이 없을 때만 문단의 정렬이 된다. 수식 안에 적혀 있던 줄바꿈은 글로 보지 않는다
++        if (oAlign && pParaContext
++            && (!bParaChanged || (bMathBreak && lcl_hasOnlyFormulas(pFormat, aFormulas.size()))))
++            pParaContext->Insert(PROP_PARA_ADJUST, cpo::uno::Any(sal_Int8(*oAlign)));
+         const bool bOwnLine = oAlign && bParaChanged && pFormat
+                               && SwOLENode::IsOnOwnLine(pFormat->GetAnchor());
+         const bool bInline = !bOwnLine && (bParaChanged || aFormulas.size() > 1);
+diff --git a/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.hxx b/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.hxx
+index 6ded810..ef5d05f 100644
+--- a/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.hxx
++++ b/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.hxx
+@@ -262,6 +262,8 @@ struct SubstreamContext
+         std::optional<css::style::ParagraphAdjust> oAlign; ///< m:oMathPara에만 있다
+     };
+     std::vector<ParagraphFormula> aParagraphFormulas;
++    /// 글머리: 문단에 수식 안에 적혀 있던 줄바꿈이 있는지
++    bool bParaMathBreak = false;
+     /// This is a continuation of already finished paragraph - e.g., first in an index section
+     bool bRemoveThisParagraph = false;
+     bool bIsFirstParaInShape = false;
+@@ -874,6 +876,7 @@ public:
+     std::unordered_map<OUString, cpo::uno::Reference<css::xml::dom::XDocument>>& GetPropertiesXMLs();
+ 
+     bool GetParaChanged() const { return m_StreamStateStack.top().bParaChanged; }
++    void setParaMathBreak() { m_StreamStateStack.top().bParaMathBreak = true; }
+     bool GetParaHadField() const { return m_StreamStateStack.top().bParaHadField; }
+     bool GetRemoveThisPara() const { return m_StreamStateStack.top().bRemoveThisParagraph; }
+ 
+diff --git a/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx b/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx
+index e3d6624..e6cc1e5 100644
+--- a/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx
++++ b/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx
+@@ -17,6 +17,9 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <utility>
++#include <vector>
++
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ #include <com/sun/star/text/RelOrientation.hpp>
+ #include <com/sun/star/lang/WrappedTargetRuntimeException.hpp>
+@@ -55,6 +58,7 @@ const sal_Unicode uNoBreakHyphen = 0x2011;
+ const sal_Unicode uSoftHyphen = 0xAD;
+ 
+ const sal_uInt8 cFtnEdnCont = 0x4;
++const sal_uInt8 cMathBreak = 0xb;
+ 
+ namespace writerfilter::ooxml
+ {
+@@ -71,6 +75,81 @@ Token_t correctDiagramReferenceToken(Token_t nElement)
+ {
+     return nElement == A_TOKEN(relIds) ? DGM_TOKEN(relIds) : nElement;
+ }
++
++/** 글머리: Word는 수식 앞뒤의 줄바꿈을 m:oMath 안에 w:br만 있는 m:r로도 적는다. 처음과 끝에서 그것을 떼어 내고
++    앞과 뒤의 줄바꿈 수를 돌려준다. 수식 한가운데의 것은 그대로 둔다 */
++std::pair<int, int> takeOuterMathBreaks(oox::formulaimport::XmlStreamBuilder& rFormula)
++{
++    using oox::formulaimport::XmlStream;
++    using oox::formulaimport::TAG_OPENING;
++
++    std::vector<XmlStream::Tag> aTags;
++    for (XmlStream aStream(rFormula); !aStream.atEnd(); aStream.moveToNextTag())
++        aTags.push_back(aStream.currentTag());
++
++    // m:oMath 바로 아래의 요소마다 첫 태그와 끝 태그의 자리, 줄바꿈만 있으면 그 수
++    struct Child
++    {
++        size_t nStart;
++        size_t nEnd;
++        int nBreaks;
++    };
++    std::vector<Child> aChildren;
++    int nDepth = 0;
++    bool bOnlyBreaks = false;
++    for (size_t i = 1; i + 1 < aTags.size(); ++i)
++    {
++        const XmlStream::Tag& rTag = aTags[i];
++        if (!(rTag.token & TAG_OPENING))
++        {
++            if (--nDepth == 0)
++            {
++                aChildren.back().nEnd = i;
++                if (!bOnlyBreaks)
++                    aChildren.back().nBreaks = 0;
++            }
++            continue;
++        }
++        const int nToken = rTag.token & ~TAG_OPENING;
++        if (nDepth == 0)
++        {
++            aChildren.push_back({ i, i, 0 });
++            bOnlyBreaks = nToken == M_TOKEN(r);
++        }
++        else if (nDepth == 1 && nToken == W_TOKEN(br)
++                 && rTag.attribute(W_TOKEN(type), u"textWrapping"_ustr) == "textWrapping")
++            ++aChildren.back().nBreaks;
++        else if (nDepth == 1 && nToken != M_TOKEN(rPr) && nToken != W_TOKEN(rPr))
++            bOnlyBreaks = false;
++        ++nDepth;
++    }
++
++    std::pair<int, int> aBreaks(0, 0);
++    size_t nFirst = 0;
++    size_t nLast = aChildren.size();
++    for (; nLast > 0 && aChildren[nLast - 1].nBreaks; --nLast)
++        aBreaks.second += aChildren[nLast - 1].nBreaks;
++    for (; nFirst < nLast && aChildren[nFirst].nBreaks; ++nFirst)
++        aBreaks.first += aChildren[nFirst].nBreaks;
++    if (!aBreaks.first && !aBreaks.second)
++        return aBreaks;
++
++    oox::formulaimport::XmlStreamBuilder aRest;
++    for (size_t i = 0; i < aTags.size(); ++i)
++    {
++        const bool bRoot = i == 0 || i + 1 == aTags.size();
++        if (!bRoot
++            && (nFirst == nLast || i < aChildren[nFirst].nStart || i > aChildren[nLast - 1].nEnd))
++            continue;
++        if (aTags[i].token & TAG_OPENING)
++            aRest.appendOpeningTag(aTags[i].token, aTags[i].attributes);
++        else
++            aRest.appendClosingTag(aTags[i].token);
++        aRest.appendCharacters(aTags[i].text);
++    }
++    rFormula = aRest;
++    return aBreaks;
++}
+ }
+ 
+ /*
+@@ -2554,6 +2633,7 @@ OOXMLFastContextHandlerMath::OOXMLFastContextHandlerMath(OOXMLFastContextHandler
+ 
+ void OOXMLFastContextHandlerMath::process()
+ {
++    const std::pair<int, int> aBreaks = takeOuterMathBreaks(m_buffer);
+     SvGlobalName name( SO3_SM_CLASSID );
+     comphelper::EmbeddedObjectContainer container;
+     OUString aName;
+@@ -2574,6 +2654,17 @@ void OOXMLFastContextHandlerMath::process()
+     if (!isForwardEvents())
+         return;
+ 
++    const auto sendBreaks = [this](int nCount)
++    {
++        if (!nCount)
++            return;
++        startCharacterGroup();
++        for (; nCount; --nCount)
++            mpStream->text(&cMathBreak, 1);
++        endCharacterGroup();
++    };
++    sendBreaks(aBreaks.first);
++
+     OOXMLPropertySet::Pointer_t pProps(new OOXMLPropertySet);
+     OOXMLValue pVal( OOXMLValue::createStarMath( ref ));
+     if (mbIsMathPara)
+@@ -2599,6 +2690,7 @@ void OOXMLFastContextHandlerMath::process()
+     else
+         pProps->add(NS_ooxml::LN_starmath, pVal, OOXMLProperty::ATTRIBUTE);
+     mpStream->props( pProps.get() );
++    sendBreaks(aBreaks.second);
+ }
+ 
+ OOXMLFastContextHandlerCommentEx::OOXMLFastContextHandlerCommentEx(
