@@ -1,0 +1,694 @@
+diff --git a/browser/src/control/HanjariMathBar.ts b/browser/src/control/HanjariMathBar.ts
+index 0777eef..0076bb9 100644
+--- a/browser/src/control/HanjariMathBar.ts
++++ b/browser/src/control/HanjariMathBar.ts
+@@ -719,6 +719,11 @@ class HanjariMathBar {
+ 		HanjariMathBar.place(true);
+ 	}
+ 
++	/// 커서가 수식 안에 있는지
++	public static isShown(): boolean {
++		return !!HanjariMathBar.bar && HanjariMathBar.bar.style.display !== 'none';
++	}
++
+ 	public static hide(): void {
+ 		if (!HanjariMathBar.bar) return;
+ 		HanjariMathBar.closePanel();
+diff --git a/browser/src/layer/marker/TextInput.js b/browser/src/layer/marker/TextInput.js
+index c099250..71e0e5c 100644
+--- a/browser/src/layer/marker/TextInput.js
++++ b/browser/src/layer/marker/TextInput.js
+@@ -17,7 +17,7 @@
+  * text area itself.
+  */
+ 
+-/* global app _ CursorHandler cool RenderManager ClassicShapeCreateContext ClassicPageContext */
++/* global app _ CursorHandler cool RenderManager ClassicShapeCreateContext ClassicPageContext HanjariMathBar */
+ 
+ window.L.TextInput = window.L.Layer.extend({
+ 	initialize: function() {
+@@ -1357,6 +1357,11 @@ window.L.TextInput = window.L.Layer.extend({
+ 		// was a 'delete' and we need to reset world.
+ 		if (removeAfter > 0)
+ 			this._emptyArea();
++		// 글머리: 수식에서는 낱말을 끝내는 글자가 \alpha를 α로 바꾼다. 자판이 앞 낱말을 고쳐 다시 보내면
++		// 없는 글자 수만큼 지우게 되므로, 끝난 낱말은 여기에 남기지 않는다
++		else if (HanjariMathBar.isShown() && !ev.isComposing &&
++			/[^\p{L}\p{N}\\]$/u.test(this.codePointsToString(content)))
++			this._emptyArea();
+ 
+ 		// special handling for formula bar
+ 		this._finishFormulabarEditing(content, matchTo);
+diff --git a/engine/starmath/Library_sm.mk b/engine/starmath/Library_sm.mk
+index eac593f..0cb6fdc 100644
+--- a/engine/starmath/Library_sm.mk
++++ b/engine/starmath/Library_sm.mk
+@@ -82,6 +82,7 @@ $(eval $(call gb_Library_add_exception_objects,sm,\
+         starmath/source/edit \
+         starmath/source/smediteng \
+         starmath/source/format \
++        starmath/source/mathautocorrect \
+         starmath/source/mathtype \
+         starmath/source/node \
+         starmath/source/ooxmlexport \
+diff --git a/engine/starmath/inc/cursor.hxx b/engine/starmath/inc/cursor.hxx
+index f6865eb..62bd62a 100644
+--- a/engine/starmath/inc/cursor.hxx
++++ b/engine/starmath/inc/cursor.hxx
+@@ -161,8 +161,26 @@ public:
+      */
+     bool InsertRow();
+ 
+-    /** Insert a fraction, use selection as numerator */
+-    void InsertFraction();
++    /** Insert a fraction, use selection as numerator
++     *
++     * 글머리: bTakePrevious면 고른 것이 없을 때 바로 앞의 항이 분자가 된다.
++     */
++    void InsertFraction(bool bTakePrevious = false);
++
++    /** 글머리: cNext를 치기 직전에, 커서 앞의 \alpha나 sin 같은 낱말을 기호로 바꾼다
++     *
++     * @returns cNext를 넣지 않아야 하면 참
++     */
++    bool AutoCorrectWord(sal_uInt32 cNext);
++
++    /** 글머리: 커서 앞의 글자와 cTyped가 ->, >= 같은 기호가 되면 앞의 글자를 그 기호로 바꾼다
++     *
++     * @returns 바꾸었으면 참. cTyped는 넣지 않는다
++     */
++    bool AutoCorrectSymbol(sal_uInt32 cTyped);
++
++    /** 글머리: 내용이 있는 첨자나 분모의 맨 끝인지. 빈칸을 치면 그 밖으로 나간다 */
++    bool IsAtTailOfScript() const;
+ 
+     /** Create brackets around current selection, or new SmPlaceNode */
+     void InsertBrackets(SmBracketType eBracketType);
+@@ -221,6 +239,13 @@ private:
+      */
+     static bool IsLineCompositionNode(SmNode const* pNode);
+ 
++    /** 글머리: 커서 앞의 자리 nPositions개를 명령 글로 바꾼다. 실행 취소는 한 단계 */
++    void ReplaceBefore(sal_Int32 nPositions, const OUString& rCommandText);
++
++    /** 글머리: aIter 바로 앞의 항 하나를 줄에서 떼어 rTaken에 담는다 */
++    static void TakeOperandBefore(SmNodeList& rLineList, SmNodeList::iterator aIter,
++                                  SmNodeList& rTaken);
++
+     /** 글머리: pNode 안에 고른 것이 있는지. pSkip 아래는 보지 않는다 */
+     static bool HasSelectedNode(const SmNode* pNode, const SmNode* pSkip = nullptr);
+ 
+diff --git a/engine/starmath/inc/mathautocorrect.hxx b/engine/starmath/inc/mathautocorrect.hxx
+new file mode 100644
+index 0000000..5237cea
+--- /dev/null
++++ b/engine/starmath/inc/mathautocorrect.hxx
+@@ -0,0 +1,30 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This file is part of the LibreOffice project.
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#pragma once
++
++#include <rtl/ustring.hxx>
++#include <sal/types.h>
++
++#include <string_view>
++
++/** 글머리: 친 낱말(\alpha, sin)을 바꿀 명령 글. 바꿀 것이 없으면 빈 글
++ *
++ * @param cNext      낱말 뒤에 친 글자
++ * @param rTakesNext cNext까지 명령에 들어갔으면 참 (빈칸, 그리고 \sum_ 의 _)
++ */
++OUString SmAutoCorrectWord(std::u16string_view aWord, sal_uInt32 cNext, bool& rTakesNext);
++
++/** 글머리: 이어서 친 기호(->, >=, ...)를 바꿀 명령 글. 바꿀 것이 없으면 빈 글
++ *
++ * @param aBefore 바꿀 때 지울 앞의 글자들
++ */
++std::u16string_view SmAutoCorrectSymbol(std::u16string_view aBefore, sal_uInt32 cTyped);
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/starmath/qa/cppunit/test_mathfield.cxx b/engine/starmath/qa/cppunit/test_mathfield.cxx
+index dfc091e..4e1d9c5 100644
+--- a/engine/starmath/qa/cppunit/test_mathfield.cxx
++++ b/engine/starmath/qa/cppunit/test_mathfield.cxx
+@@ -426,6 +426,34 @@ public:
+         CPPUNIT_ASSERT(!start(inlineMath(run(aRed, u"a"_ustr) + run(aTheme, u"b"_ustr))));
+     }
+ 
++    /// 치는 대로 바뀌는 낱말과 기호. 바꾸기는 실행 취소 한 단계다
++    void testAutoCorrect()
++    {
++        const auto type = [this](const OUString& rText) -> OUString {
++            CPPUNIT_ASSERT(start(inlineMath(aRunA)));
++            press(KEY_RIGHT);
++            getEditor().insertText(rText);
++            return getEditor().getEditState().maText;
++        };
++        CPPUNIT_ASSERT_EQUAL(u"aαx"_ustr, type(u"\\alpha x"_ustr));
++        CPPUNIT_ASSERT_EQUAL(u"a≥b"_ustr, type(u">=b"_ustr));
++        CPPUNIT_ASSERT_EQUAL(u"a→b"_ustr, type(u"->b"_ustr));
++        CPPUNIT_ASSERT_EQUAL(u"a/b+c"_ustr, type(u"/b +c"_ustr));
++        CPPUNIT_ASSERT(type(u"+n!=6"_ustr).indexOf(u'≠') < 0);
++
++        const std::pair<OUString, OUString> aCases[]
++            = { { u"^2 +1"_ustr, u"^ 2"_ustr }, { u"+sin x"_ustr, u"sin x"_ustr } };
++        for (const auto& [rTyped, rExpected] : aCases)
++        {
++            type(rTyped);
++            const OUString aText = m_xDocShell->GetText();
++            CPPUNIT_ASSERT_MESSAGE(aText.toUtf8().getStr(), aText.indexOf(rExpected) >= 0);
++        }
++        // 틀린 낱말은 그대로 두고, 다시 읽어도 남는다
++        type(u"\\alphab"_ustr);
++        CPPUNIT_ASSERT_EQUAL(u"\"a\\alphab\""_ustr, m_xDocShell->GetText().trim());
++    }
++
+     /// extract-math.py가 뽑은 수식으로 고칠 수 없는 비율과 키 하나의 시간을 잰다
+     void testSamples()
+     {
+@@ -478,6 +506,7 @@ public:
+     CPPUNIT_TEST(testStructuresSurvive);
+     CPPUNIT_TEST(testLimitsSurvive);
+     CPPUNIT_TEST(testTextColorIsNotKept);
++    CPPUNIT_TEST(testAutoCorrect);
+     CPPUNIT_TEST(testSamples);
+     CPPUNIT_TEST_SUITE_END();
+ };
+diff --git a/engine/starmath/source/cursor.cxx b/engine/starmath/source/cursor.cxx
+index 64cf12e..412c132 100644
+--- a/engine/starmath/source/cursor.cxx
++++ b/engine/starmath/source/cursor.cxx
+@@ -10,6 +10,7 @@
+ #include <action.hxx>
+ #include <visitors.hxx>
+ #include <document.hxx>
++#include <mathautocorrect.hxx>
+ #include <view.hxx>
+ #include <comphelper/string.hxx>
+ #include <comphelper/kit.hxx>
+@@ -17,10 +18,14 @@
+ #include <editeng/editund2.hxx>
+ #include <COKit/COKit.hxx>
+ #include <osl/diagnose.h>
++#include <rtl/character.hxx>
+ #include <sfx2/kit/helper.hxx>
+ #include <vcl/transfer.hxx>
+ #include <vcl/unohelp2.hxx>
+ 
++#include <algorithm>
++#include <iterator>
++#include <string_view>
+ #include <vector>
+ 
+ void SmCursor::Move(OutputDevice* pDev, SmMovementDirection direction, bool bMoveAnchor){
+@@ -480,6 +485,25 @@ SmNodeList::iterator SmCursor::FindPositionInLineList(SmNodeList& rLineList,
+     return rLineList.begin();
+ }
+ 
++namespace
++{
++// 글머리: 이어 붙이면 한 낱말이 되는 두 글인지. 함수 이름과 따옴표로 적은 기호에 글이 붙으면 sinx, ≅y가 된다
++bool lcl_canJoinText(const SmTextNode& rPrev, const SmTextNode& rNext)
++{
++    const SmToken& rPrevToken = rPrev.GetToken();
++    const SmToken& rNextToken = rNext.GetToken();
++    if (rPrevToken.eType == TNUMBER && rNextToken.eType != TNUMBER)
++        return false;
++    if (rPrevToken.nGroup & TG::Function || rNextToken.nGroup & TG::Function)
++        return false;
++    if (rPrevToken.eType != TTEXT)
++        return rNextToken.eType != TTEXT;
++    // 따옴표 안의 글에는 이어서 쓸 수 있다
++    const OUString& rText = rPrev.GetText();
++    return rText.getLength() != 1 || rText[0] < 0x2000 || rText[0] >= 0x2e80;
++}
++}
++
+ SmCaretPos SmCursor::PatchLineList(SmNodeList& rLineList, SmNodeList::iterator aIter,
+                                    std::vector<const SmNode*>* pTrackedPlaces) {
+     //The nodes we should consider merging
+@@ -498,8 +522,7 @@ SmCaretPos SmCursor::PatchLineList(SmNodeList& rLineList, SmNodeList::iterator a
+         next &&
+         prev->GetType() == SmNodeType::Text &&
+         next->GetType() == SmNodeType::Text &&
+-        ( prev->GetToken().eType != TNUMBER ||
+-          next->GetToken().eType == TNUMBER) ){
++        lcl_canJoinText(*static_cast<SmTextNode*>(prev), *static_cast<SmTextNode*>(next))){
+         SmTextNode *pText = static_cast<SmTextNode*>(prev),
+                    *pOldN = static_cast<SmTextNode*>(next);
+         SmCaretPos retval(pText, pText->GetText().getLength());
+@@ -518,11 +541,9 @@ SmCaretPos SmCursor::PatchLineList(SmNodeList& rLineList, SmNodeList::iterator a
+             std::erase(*pTrackedPlaces, prev);
+         delete prev;
+         //Return caret pos in front of aIter
+-        if(aIter != rLineList.begin())
+-            --aIter; //Thus find node before aIter
+         if(aIter == rLineList.begin())
+             return SmCaretPos();
+-        return SmCaretPos::GetPosAfter(*aIter);
++        return SmCaretPos::GetPosAfter(*std::prev(aIter)); //Thus find node before aIter
+     }
+     if(prev && next && next->GetType() == SmNodeType::Place && !SmNodeListParser::IsOperator(prev->GetToken())){
+         aIter = rLineList.erase(aIter);
+@@ -915,7 +936,153 @@ bool SmCursor::InsertRow() {
+     return true;
+ }
+ 
+-void SmCursor::InsertFraction() {
++void SmCursor::TakeOperandBefore(SmNodeList& rLineList, SmNodeList::iterator aIter,
++                                 SmNodeList& rTaken)
++{
++    // n! 은 !와 그 앞의 항을 함께 가져간다
++    bool bPostfix = true;
++    while (bPostfix && aIter != rLineList.begin())
++    {
++        SmNode* pNode = *--aIter;
++        bPostfix = SmNodeListParser::IsPostfixOperator(pNode->GetToken());
++        const SmNodeType eType = pNode->GetType();
++        if ((!bPostfix && SmNodeListParser::IsOperator(pNode->GetToken()))
++            || eType == SmNodeType::Place || eType == SmNodeType::Blank
++            || eType == SmNodeType::Error)
++            return;
++
++        if (eType == SmNodeType::Text && pNode->GetToken().eType != TTEXT)
++        {
++            // f(a,b/ 처럼 구분 기호가 섞인 글은 그 뒤만
++            SmTextNode* pText = static_cast<SmTextNode*>(pNode);
++            const OUString aText = pText->GetText();
++            sal_Int32 nStart = aText.getLength();
++            while (nStart > 0 && std::u16string_view(u",;:|()[]{}").find(aText[nStart - 1])
++                                     == std::u16string_view::npos)
++                --nStart;
++            if (nStart == aText.getLength())
++                return;
++            if (nStart > 0)
++            {
++                SmTextNode* pTail = new SmTextNode(pText->GetToken(), pText->GetFontDesc());
++                pTail->ChangeText(aText.copy(nStart));
++                pText->ChangeText(aText.copy(0, nStart));
++                rTaken.push_front(pTail);
++                return;
++            }
++        }
++        rTaken.push_front(pNode);
++        aIter = rLineList.erase(aIter);
++    }
++}
++
++void SmCursor::ReplaceBefore(sal_Int32 nPositions, const OUString& rCommandText)
++{
++    for (sal_Int32 i = 0; i < nPositions; ++i)
++        mpPosition = mpPosition->Left;
++    InsertCommandText(rCommandText, /*bCaretInFirstPlace=*/true);
++}
++
++bool SmCursor::AutoCorrectWord(sal_uInt32 cNext)
++{
++    // 숫자와 글자는 낱말을 끝내지 않는다. sin2x, \alphab
++    if (HasSelection() || cNext > 0x7f || rtl::isAsciiAlphanumeric(cNext) || cNext == '\\'
++        || cNext == '.' || cNext == '\'')
++        return false;
++    const SmCaretPos aPos = GetPosition();
++    if (!aPos.IsValid() || aPos.pSelectedNode->GetType() != SmNodeType::Text)
++        return false;
++    const SmTextNode* pText = static_cast<const SmTextNode*>(aPos.pSelectedNode);
++    if (pText->GetToken().nGroup & TG::Function)
++        return false;
++
++    const std::u16string_view aText = pText->GetText().subView(0, aPos.nIndex);
++    std::size_t nStart = aText.size();
++    while (nStart > 0 && rtl::isAsciiAlpha(aText[nStart - 1]))
++        --nStart;
++    if (nStart > 0 && aText[nStart - 1] == '\\')
++        --nStart;
++    else if (pText->GetToken().eType == TTEXT)
++        return false; // 따옴표 안의 보통 글
++
++    bool bTakesNext = false;
++    const OUString aCommand = SmAutoCorrectWord(aText.substr(nStart), cNext, bTakesNext);
++    if (aCommand.isEmpty())
++        return false;
++    ReplaceBefore(aText.size() - nStart, aCommand);
++    return bTakesNext;
++}
++
++bool SmCursor::AutoCorrectSymbol(sal_uInt32 cTyped)
++{
++    const SmCaretPos aPos = GetPosition();
++    if (HasSelection() || !aPos.IsValid() || aPos.nIndex < 1)
++        return false;
++
++    // 연산자는 글자가 아니라 기호 노드로 들어가 있다
++    OUString aBefore;
++    switch (aPos.pSelectedNode->GetToken().eType)
++    {
++        case TPLUS:
++            aBefore = u"+"_ustr;
++            break;
++        case TMINUS:
++            aBefore = u"-"_ustr;
++            break;
++        case TLT:
++            aBefore = u"<"_ustr;
++            break;
++        case TGT:
++            aBefore = u">"_ustr;
++            break;
++        default:
++            if (aPos.pSelectedNode->GetType() != SmNodeType::Text)
++                return false;
++            aBefore = static_cast<const SmTextNode*>(aPos.pSelectedNode)
++                          ->GetText()
++                          .copy(0, aPos.nIndex);
++            aBefore = aBefore.copy(std::max<sal_Int32>(0, aBefore.getLength()
++                                                              - (cTyped == '.' ? 2 : 1)));
++    }
++    const std::u16string_view aCommand = SmAutoCorrectSymbol(aBefore, cTyped);
++    if (aCommand.empty())
++        return false;
++    ReplaceBefore(aBefore.getLength(), OUString(aCommand));
++    return true;
++}
++
++bool SmCursor::IsAtTailOfScript() const
++{
++    const SmCaretPos aPos = GetPosition();
++    if (HasSelection() || !aPos.IsValid())
++        return false;
++
++    SmNode* pNode = aPos.pSelectedNode;
++    if (pNode->GetType() == SmNodeType::Place)
++        return false; // 아직 비어 있다
++    if (aPos.nIndex < (pNode->GetType() == SmNodeType::Text
++                           ? static_cast<const SmTextNode*>(pNode)->GetText().getLength()
++                           : 1))
++        return false;
++
++    while (SmStructureNode* pParent = pNode->GetParent())
++    {
++        const int nIndex = pParent->IndexOfSubNode(pNode);
++        if (pParent->GetType() == SmNodeType::SubSup)
++            return nIndex > 0;
++        if (pParent->GetType() == SmNodeType::BinVer)
++            return nIndex == 2;
++        if (pParent->GetType() != SmNodeType::Font && !IsLineCompositionNode(pParent))
++            return false;
++        for (size_t i = nIndex + 1; i < pParent->GetNumSubNodes(); ++i)
++            if (pParent->GetSubNode(i))
++                return false;
++        pNode = pParent;
++    }
++    return false;
++}
++
++void SmCursor::InsertFraction(bool bTakePrevious) {
+     AnnotateSelection();
+ 
+     //Find line
+@@ -947,6 +1114,9 @@ void SmCursor::InsertFraction() {
+     else
+         it = FindPositionInLineList(aLineList, mpPosition->CaretPos);
+ 
++    if (bTakePrevious && aSelectedNodesList.empty())
++        TakeOperandBefore(aLineList, it, aSelectedNodesList);
++
+     //Create pNum, and pDenom
+     bool bEmptyFraction = aSelectedNodesList.empty();
+     std::unique_ptr<SmNode> pNum;
+diff --git a/engine/starmath/source/mathautocorrect.cxx b/engine/starmath/source/mathautocorrect.cxx
+new file mode 100644
+index 0000000..9cd8e93
+--- /dev/null
++++ b/engine/starmath/source/mathautocorrect.cxx
+@@ -0,0 +1,191 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This file is part of the LibreOffice project.
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#include <mathautocorrect.hxx>
++
++#include <cstddef>
++
++namespace
++{
++struct SmAutoCorrectEntry
++{
++    std::u16string_view aName;
++    std::u16string_view aCommand;
++};
++
++// 이름은 LaTeX의 것이다. \를 앞에 붙여 친다.
++// StarMath 명령이 있는 기호는 명령으로 넣는다. 맨 글자로 넣으면 다시 읽을 때 연산자가 아니라 변수가 된다.
++// 앞뒤 항이 있어야 하는 기호의 <?>는 옆에 글이 있으면 사라진다(SmCursor::PatchLineList).
++constexpr SmAutoCorrectEntry aSymbols[] = {
++    // 그리스 글자와 글자
++    { u"alpha", u"α" }, { u"beta", u"β" }, { u"gamma", u"γ" }, { u"delta", u"δ" },
++    { u"epsilon", u"ϵ" }, { u"varepsilon", u"ε" }, { u"zeta", u"ζ" }, { u"eta", u"η" },
++    { u"theta", u"θ" }, { u"vartheta", u"ϑ" }, { u"iota", u"ι" }, { u"kappa", u"κ" },
++    { u"varkappa", u"ϰ" }, { u"lambda", u"λ" }, { u"mu", u"μ" }, { u"nu", u"ν" }, { u"xi", u"ξ" },
++    { u"omicron", u"ο" }, { u"pi", u"π" }, { u"varpi", u"ϖ" }, { u"rho", u"ρ" },
++    { u"varrho", u"ϱ" }, { u"sigma", u"σ" }, { u"varsigma", u"ς" }, { u"tau", u"τ" },
++    { u"upsilon", u"υ" }, { u"phi", u"ϕ" }, { u"varphi", u"φ" }, { u"chi", u"χ" }, { u"psi", u"ψ" },
++    { u"omega", u"ω" }, { u"Alpha", u"Α" }, { u"Beta", u"Β" }, { u"Gamma", u"Γ" },
++    { u"Delta", u"Δ" }, { u"Epsilon", u"Ε" }, { u"Zeta", u"Ζ" }, { u"Eta", u"Η" },
++    { u"Theta", u"Θ" }, { u"Iota", u"Ι" }, { u"Kappa", u"Κ" }, { u"Lambda", u"Λ" }, { u"Mu", u"Μ" },
++    { u"Nu", u"Ν" }, { u"Xi", u"Ξ" }, { u"Omicron", u"Ο" }, { u"Pi", u"Π" }, { u"Rho", u"Ρ" },
++    { u"Sigma", u"Σ" }, { u"Tau", u"Τ" }, { u"Upsilon", u"Υ" }, { u"Phi", u"Φ" }, { u"Chi", u"Χ" },
++    { u"Psi", u"Ψ" }, { u"Omega", u"Ω" }, { u"ell", u"ℓ" }, { u"imath", u"ı" }, { u"jmath", u"ȷ" },
++    // 관계, 연산
++    { u"le", u"<?> le <?>" }, { u"leq", u"<?> le <?>" }, { u"ge", u"<?> ge <?>" },
++    { u"geq", u"<?> ge <?>" }, { u"ne", u"<?> neq <?>" }, { u"neq", u"<?> neq <?>" },
++    { u"ll", u"<?> ll <?>" }, { u"gg", u"<?> gg <?>" }, { u"leqslant", u"<?> leslant <?>" },
++    { u"geqslant", u"<?> geslant <?>" }, { u"approx", u"<?> approx <?>" },
++    { u"equiv", u"<?> equiv <?>" }, { u"sim", u"<?> sim <?>" }, { u"simeq", u"<?> simeq <?>" },
++    { u"propto", u"<?> prop <?>" }, { u"prec", u"<?> prec <?>" }, { u"succ", u"<?> succ <?>" },
++    { u"preceq", u"<?> preccurlyeq <?>" }, { u"succeq", u"<?> succcurlyeq <?>" },
++    { u"precsim", u"<?> precsim <?>" }, { u"succsim", u"<?> succsim <?>" },
++    { u"in", u"<?> in <?>" }, { u"notin", u"<?> notin <?>" }, { u"ni", u"<?> owns <?>" },
++    { u"subset", u"<?> subset <?>" }, { u"supset", u"<?> supset <?>" },
++    { u"subseteq", u"<?> subseteq <?>" }, { u"supseteq", u"<?> supseteq <?>" },
++    { u"nsubseteq", u"<?> nsubseteq <?>" }, { u"nsupseteq", u"<?> nsupseteq <?>" },
++    { u"perp", u"<?> ortho <?>" }, { u"parallel", u"<?> parallel <?>" }, { u"mid", u"\"∣\"" },
++    { u"nmid", u"<?> ndivides <?>" }, { u"doteq", u"\"≐\"" }, { u"times", u"<?> times <?>" },
++    { u"div", u"<?> div <?>" }, { u"cdot", u"<?> cdot <?>" }, { u"ast", u"<?> * <?>" },
++    { u"circ", u"<?> circ <?>" }, { u"setminus", u"<?> setminus <?>" },
++    { u"cup", u"<?> union <?>" }, { u"cap", u"<?> intersection <?>" }, { u"wedge", u"<?> and <?>" },
++    { u"land", u"<?> and <?>" }, { u"vee", u"<?> or <?>" }, { u"lor", u"<?> or <?>" },
++    { u"oplus", u"<?> oplus <?>" }, { u"ominus", u"<?> ominus <?>" },
++    { u"otimes", u"<?> otimes <?>" }, { u"odot", u"<?> odot <?>" },
++    { u"oslash", u"<?> odivide <?>" }, { u"pm", u"+- <?>" }, { u"mp", u"-+ <?>" },
++    { u"neg", u"neg <?>" }, { u"lnot", u"neg <?>" },
++    // 화살표, 그 밖의 명령
++    { u"to", u"rightarrow" }, { u"rightarrow", u"rightarrow" }, { u"leftarrow", u"leftarrow" },
++    { u"gets", u"leftarrow" }, { u"uparrow", u"uparrow" }, { u"downarrow", u"downarrow" },
++    { u"Rightarrow", u"drarrow" }, { u"Leftarrow", u"dlarrow" }, { u"Leftrightarrow", u"dlrarrow" },
++    { u"iff", u"dlrarrow" }, { u"implies", u"drarrow" }, { u"infty", u"infinity" },
++    { u"partial", u"partial" }, { u"nabla", u"nabla" }, { u"forall", u"forall" },
++    { u"exists", u"exists" }, { u"nexists", u"notexists" }, { u"emptyset", u"emptyset" },
++    { u"varnothing", u"emptyset" }, { u"aleph", u"aleph" }, { u"hbar", u"hbar" }, { u"Re", u"Re" },
++    { u"Im", u"Im" }, { u"wp", u"wp" }, { u"ldots", u"dotslow" }, { u"dots", u"dotslow" },
++    { u"cdots", u"dotsaxis" }, { u"vdots", u"dotsvert" }, { u"ddots", u"dotsdown" },
++    { u"doubleC", u"setC" }, { u"doubleN", u"setN" }, { u"doubleQ", u"setQ" },
++    { u"doubleR", u"setR" }, { u"doubleZ", u"setZ" },
++    // 구조, 악센트
++    { u"sqrt", u"sqrt{<?>}" }, { u"cbrt", u"nroot{3}{<?>}" }, { u"qdrt", u"nroot{4}{<?>}" },
++    { u"frac", u"{<?>} over {<?>}" }, { u"binom", u"left ( binom{<?>}{<?>} right )" },
++    { u"hat", u"widehat{<?>}" }, { u"widehat", u"widehat{<?>}" }, { u"tilde", u"widetilde{<?>}" },
++    { u"widetilde", u"widetilde{<?>}" }, { u"bar", u"bar{<?>}" }, { u"overline", u"overline{<?>}" },
++    { u"underline", u"underline{<?>}" }, { u"vec", u"widevec{<?>}" }, { u"dot", u"dot{<?>}" },
++    { u"ddot", u"ddot{<?>}" }, { u"dddot", u"dddot{<?>}" }, { u"acute", u"acute{<?>}" },
++    { u"grave", u"grave{<?>}" }, { u"breve", u"breve{<?>}" }, { u"check", u"check{<?>}" },
++    { u"overbrace", u"{<?>} overbrace {<?>}" }, { u"underbrace", u"{<?>} underbrace {<?>}" },
++    // StarMath에 명령이 없는 기호
++    { u"leftrightarrow", u"\"↔\"" }, { u"updownarrow", u"\"↕\"" }, { u"nearrow", u"\"↗\"" },
++    { u"searrow", u"\"↘\"" }, { u"swarrow", u"\"↙\"" }, { u"nwarrow", u"\"↖\"" },
++    { u"mapsto", u"\"↦\"" }, { u"hookrightarrow", u"\"↪\"" }, { u"hookleftarrow", u"\"↩\"" },
++    { u"rightharpoonup", u"\"⇀\"" }, { u"rightharpoondown", u"\"⇁\"" },
++    { u"leftharpoonup", u"\"↼\"" }, { u"leftharpoondown", u"\"↽\"" },
++    { u"rightleftharpoons", u"\"⇌\"" }, { u"Uparrow", u"\"⇑\"" }, { u"Downarrow", u"\"⇓\"" },
++    { u"longrightarrow", u"\"⟶\"" }, { u"longleftarrow", u"\"⟵\"" },
++    { u"longleftrightarrow", u"\"⟷\"" }, { u"Longrightarrow", u"\"⟹\"" },
++    { u"Longleftarrow", u"\"⟸\"" }, { u"Longleftrightarrow", u"\"⟺\"" }, { u"cong", u"\"≅\"" },
++    { u"asymp", u"\"≍\"" }, { u"models", u"\"⊨\"" }, { u"vdash", u"\"⊢\"" }, { u"dashv", u"\"⊣\"" },
++    { u"top", u"\"⊤\"" }, { u"bot", u"\"⊥\"" }, { u"sqsubseteq", u"\"⊑\"" },
++    { u"sqsupseteq", u"\"⊒\"" }, { u"bowtie", u"\"⋈\"" }, { u"bullet", u"\"•\"" },
++    { u"star", u"\"⋆\"" }, { u"diamond", u"\"⋄\"" }, { u"dagger", u"\"†\"" },
++    { u"ddagger", u"\"‡\"" }, { u"uplus", u"\"⊎\"" }, { u"sqcap", u"\"⊓\"" },
++    { u"sqcup", u"\"⊔\"" }, { u"amalg", u"\"⨿\"" }, { u"wr", u"\"≀\"" }, { u"therefore", u"\"∴\"" },
++    { u"because", u"\"∵\"" }, { u"angle", u"\"∠\"" }, { u"measuredangle", u"\"∡\"" },
++    { u"triangle", u"\"△\"" }, { u"square", u"\"□\"" }, { u"blacksquare", u"\"■\"" },
++    { u"complement", u"\"∁\"" }, { u"prime", u"\"′\"" }, { u"degree", u"\"°\"" },
++    { u"beth", u"\"ℶ\"" }, { u"gimel", u"\"ℷ\"" }, { u"daleth", u"\"ℸ\"" },
++    { u"clubsuit", u"\"♣\"" }, { u"diamondsuit", u"\"♢\"" }, { u"heartsuit", u"\"♡\"" },
++    { u"spadesuit", u"\"♠\"" }, { u"flat", u"\"♭\"" }, { u"natural", u"\"♮\"" },
++    { u"sharp", u"\"♯\"" }, { u"checkmark", u"\"✓\"" }, { u"surd", u"\"√\"" },
++};
++
++// 한계를 가질 수 있는 연산자
++constexpr SmAutoCorrectEntry aBigOperators[] = {
++    { u"sum", u"sum" }, { u"prod", u"prod" }, { u"coprod", u"coprod" }, { u"int", u"int" },
++    { u"iint", u"iint" }, { u"iiint", u"iiint" }, { u"oint", u"lint" }, { u"oiint", u"llint" },
++    { u"oiiint", u"lllint" },
++};
++
++// 함수는 \ 없이도 바꾼다
++constexpr SmAutoCorrectEntry aFunctions[] = {
++    { u"sin", u"sin" }, { u"cos", u"cos" }, { u"tan", u"tan" }, { u"cot", u"cot" },
++    { u"sinh", u"sinh" }, { u"cosh", u"cosh" }, { u"tanh", u"tanh" }, { u"coth", u"coth" },
++    { u"arcsin", u"arcsin" }, { u"arccos", u"arccos" }, { u"arctan", u"arctan" }, { u"ln", u"ln" },
++    { u"log", u"log" }, { u"exp", u"exp" }, { u"sec", u"func sec" }, { u"csc", u"func csc" },
++    { u"sech", u"func sech" }, { u"csch", u"func csch" }, { u"arg", u"func arg" },
++    { u"deg", u"func deg" }, { u"det", u"func det" }, { u"dim", u"func dim" },
++    { u"gcd", u"func gcd" }, { u"hom", u"func hom" }, { u"inf", u"func inf" },
++    { u"ker", u"func ker" }, { u"lcm", u"func lcm" }, { u"lg", u"func lg" },
++    { u"sgn", u"func sgn" }, { u"tr", u"func tr" }, { u"Pr", u"func Pr" },
++};
++
++template <std::size_t N>
++std::u16string_view lcl_find(const SmAutoCorrectEntry (&rTable)[N], std::u16string_view aName)
++{
++    for (const SmAutoCorrectEntry& rEntry : rTable)
++        if (rEntry.aName == aName)
++            return rEntry.aCommand;
++    return {};
++}
++}
++
++OUString SmAutoCorrectWord(std::u16string_view aWord, sal_uInt32 cNext, bool& rTakesNext)
++{
++    rTakesNext = cNext == ' ';
++    const bool bBackslash = !aWord.empty() && aWord[0] == '\\';
++    const std::u16string_view aName = bBackslash ? aWord.substr(1) : aWord;
++
++    if (aName == u"lim" || aName == u"max" || aName == u"min")
++    {
++        const bool bLimit = cNext == '_';
++        rTakesNext |= bLimit;
++        if (aName == u"lim")
++            return bLimit ? u"lim from{<?>} <?>"_ustr : u"lim <?>"_ustr;
++        return OUString::Concat(u"func ") + aName + (bLimit ? u" csub{<?>}"_ustr : OUString());
++    }
++
++    if (bBackslash)
++    {
++        if (const std::u16string_view aOperator = lcl_find(aBigOperators, aName);
++            !aOperator.empty())
++        {
++            rTakesNext |= cNext == '_' || cNext == '^';
++            const std::u16string_view aLimits = cNext == '_'   ? u" from{<?>} to{<?>} <?>"
++                                                : cNext == '^' ? u" to{<?>} <?>"
++                                                               : u" <?>";
++            return OUString::Concat(aOperator) + aLimits;
++        }
++        if (const std::u16string_view aSymbol = lcl_find(aSymbols, aName); !aSymbol.empty())
++            return OUString(aSymbol);
++    }
++    return OUString(lcl_find(aFunctions, aName));
++}
++
++std::u16string_view SmAutoCorrectSymbol(std::u16string_view aBefore, sal_uInt32 cTyped)
++{
++    // !=는 넣지 않는다. n!=6이 n≠6이 된다
++    static constexpr struct
++    {
++        std::u16string_view aBefore;
++        char16_t cTyped;
++        std::u16string_view aCommand;
++    } aPairs[] = {
++        { u"-", '>', u"rightarrow" }, { u"<", '=', u"<?> le <?>" }, { u">", '=', u"<?> ge <?>" },
++        { u"<", '<', u"<?> ll <?>" }, { u">", '>', u"<?> gg <?>" }, { u"+", '-', u"+- <?>" },
++        { u"-", '+', u"-+ <?>" },     { u":", '=', u"\"≔\"" },      { u"~", '=', u"\"≅\"" },
++        { u"..", '.', u"dotslow" },
++    };
++    for (const auto& rPair : aPairs)
++        if (rPair.cTyped == cTyped && rPair.aBefore == aBefore)
++            return rPair.aCommand;
++    return {};
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/starmath/source/view.cxx b/engine/starmath/source/view.cxx
+index 75d87a6..da64ded 100644
+--- a/engine/starmath/source/view.cxx
++++ b/engine/starmath/source/view.cxx
+@@ -670,11 +670,19 @@ SmBracketType BracketTypeOf(sal_uInt32 c)
+ 
+ bool SmInputChar(sal_uInt32 c, SmCursor& rCursor, OutputDevice& rDevice)
+ {
++    if (c != 0 && (rCursor.AutoCorrectWord(c) || rCursor.AutoCorrectSymbol(c)))
++        return true;
++
+     switch (c)
+     {
+         case 0:
+             return false;
+         case ' ':
++            if (rCursor.IsAtTailOfScript())
++            {
++                rCursor.Move(&rDevice, MoveRight);
++                break;
++            }
+             rCursor.InsertElement(BlankElement);
+             break;
+         case '!':
+@@ -708,7 +716,7 @@ bool SmInputChar(sal_uInt32 c, SmCursor& rCursor, OutputDevice& rDevice)
+             rCursor.InsertSubSup(RSUB);
+             break;
+         case '/':
+-            rCursor.InsertFraction();
++            rCursor.InsertFraction(/*bTakePrevious=*/true);
+             break;
+         case '(':
+         case '[':
+diff --git a/engine/starmath/source/visitors.cxx b/engine/starmath/source/visitors.cxx
+index 9b1b247..bbc1240 100644
+--- a/engine/starmath/source/visitors.cxx
++++ b/engine/starmath/source/visitors.cxx
+@@ -2396,18 +2396,31 @@ void SmNodeToTextVisitor::Visit( SmPlaceNode* )
+     Append(u"<?>");
+ }
+ 
++namespace
++{
++// 글머리: 닫는 따옴표 앞의 \는 그 따옴표를 글로 만드므로 빈칸을 둔다
++OUString lcl_quoteText(const OUString& rText)
++{
++    const OUString aEnd = rText.endsWith(u"\\") ? u" \""_ustr : u"\""_ustr;
++    return "\"" + rText.replaceAll(u"\"", u"\\\"") + aEnd;
++}
++}
++
+ void SmNodeToTextVisitor::Visit( SmTextNode* pNode )
+ {
+     SmTokenType type = pNode->GetToken( ).eType;
+     switch(type){
+         case TTEXT:
+-            Append(u"\"");
+-            Append( pNode->GetToken().aText );
+-            Append(u"\"");
++            Append(lcl_quoteText(pNode->GetToken().aText));
+             break;
+         case TNUMBER:
+         case TIDENT:
+-            Append( pNode->GetToken().aText );
++            // 글머리: 맨 글로 적은 \와 "는 다시 읽을 때 뒤의 글까지 사라진다
++            if (const OUString& rText = pNode->GetToken().aText;
++                rText.indexOf('\\') >= 0 || rText.indexOf('"') >= 0)
++                Append(lcl_quoteText(rText));
++            else
++                Append(rText);
+             break;
+         case TFUNC:
+             Append(u"func ");

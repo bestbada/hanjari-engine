@@ -1,0 +1,888 @@
+diff --git a/engine/include/oox/mathml/imexport.hxx b/engine/include/oox/mathml/imexport.hxx
+index cb09cef..2ca2429 100644
+--- a/engine/include/oox/mathml/imexport.hxx
++++ b/engine/include/oox/mathml/imexport.hxx
+@@ -66,6 +66,15 @@ std::vector<OUString> rewriteMathXml(const OUString& rXml, sal_Int32 nHeight,
+ 
+     @param bAll 색을 모두 뗀다. 사용자가 수식의 글자색을 바꾼 뒤일 때 */
+ OOX_DLLPUBLIC bool dropMathTextColor(std::vector<XmlStreamBuilder>& rFormulas, bool bAll);
++
++/** 글머리: Word에서 읽은 m:oMath 하나를 XML 글로 되돌린다. 읽을 수 없으면 비어 있다
++
++    @param rReusable docx에 그대로 다시 쓸 수 있는지. 관계 번호, 변경 추적, 스타일처럼 저장할 파일에서 다른 것을
++    가리킬 수 있거나 모르는 것이 있으면 그것을 빼고 false이다 */
++OOX_DLLPUBLIC OUString writeWordMath(XmlStream aFormula, bool& rReusable);
++
++/// 글머리: rXml이 writeWordMath()가 쓴 것인지. 문서 안에 저장했다가 읽은 글을 docx에 쓰기 전에 본다
++OOX_DLLPUBLIC bool isWordMath(const OUString& rXml);
+ }
+ 
+ /**
+@@ -77,6 +86,10 @@ class OOX_DLLPUBLIC SAL_LOPLUGIN_ANNOTATE("crosscast") FormulaImExportBase
+ {
+ public:
+     virtual void readFormulaOoxml( oox::formulaimport::XmlStream& stream ) = 0;
++    /** 글머리: 방금 readFormulaOoxml()로 읽은 docx의 수식을 기억해, 고치지 않았으면 그대로 다시 쓴다 */
++    virtual void keepFormulaOoxml( const oox::formulaimport::XmlStream& rStream ) = 0;
++    /// 글머리: 고쳐도 docx에서 읽은 구조를 잃지 않는지
++    virtual bool isFormulaEditable() = 0;
+     virtual Size getFormulaSize() const = 0; // Unit is mm100
+     /** The font size in half points that the OOXML markup gave for the formula. It is 0 when
+         the markup carried no size, and the formula then has whatever size the text around it
+diff --git a/engine/oox/source/mathml/imexport.cxx b/engine/oox/source/mathml/imexport.cxx
+index 835845b..039562b 100644
+--- a/engine/oox/source/mathml/imexport.cxx
++++ b/engine/oox/source/mathml/imexport.cxx
+@@ -558,14 +558,89 @@ public:
+     }
+ };
+ 
+-rtl::Reference<MathXmlHandler> lcl_parseMathXml(const OUString& rXml, sal_Int32 nHeight = 0,
+-                                                MathTextColor eTextColor = MathTextColor::Keep,
+-                                                bool bEdited = false)
++/// 글머리: writeWordMath()가 쓴 글을 다시 스트림으로 읽는다
++class WordMathHandler final : public MathXmlHandler
++{
++public:
++    XmlStreamBuilder m_aStream;
++
++    WordMathHandler()
++        : MathXmlHandler(0, MathTextColor::Keep, false)
++    {
++    }
++
++    void startFastElement(sal_Int32 nElement,
++                          const uno::Reference<xml::sax::XFastAttributeList>& xAttribs) override
++    {
++        m_aStream.appendOpeningTag(nElement, xAttribs);
++    }
++    void endFastElement(sal_Int32 nElement) override { m_aStream.appendClosingTag(nElement); }
++    void characters(const OUString& rChars) override
++    {
++        if (!m_aStream.atEnd())
++            m_aStream.appendCharacters(rChars);
++    }
++};
++
++/// 글머리: 수식 글자의 꾸밈 가운데 문서의 다른 곳을 가리키지 않는 것
++bool lcl_isWordRunProperty(sal_Int32 nElement)
++{
++    switch (nElement)
++    {
++        case W_TOKEN(rFonts):
++        case W_TOKEN(b):
++        case W_TOKEN(bCs):
++        case W_TOKEN(i):
++        case W_TOKEN(iCs):
++        case W_TOKEN(strike):
++        case W_TOKEN(dstrike):
++        case W_TOKEN(noProof):
++        case W_TOKEN(color):
++        case W_TOKEN(spacing):
++        case W_TOKEN(kern):
++        case W_TOKEN(position):
++        case W_TOKEN(sz):
++        case W_TOKEN(szCs):
++        case W_TOKEN(highlight):
++        case W_TOKEN(u):
++        case W_TOKEN(shd):
++        case W_TOKEN(lang):
++            return true;
++        default:
++            return false;
++    }
++}
++
++struct MathAttributes : public XmlStream::AttributeList
++{
++    explicit MathAttributes(const XmlStream::AttributeList& rAttributes)
++        : XmlStream::AttributeList(rAttributes)
++    {
++    }
++    const std::map<int, OUString>& get() const { return attrs; }
++};
++
++/// 글머리: Word의 수식에 나오는 이름 공간의 접두어. 다른 것이면 비어 있다
++OUString lcl_getWordMathPrefix(sal_Int32 nToken)
++{
++    switch (getNamespace(nToken))
++    {
++        case OOX_NS(officeMath):
++            return u"m:"_ustr;
++        case OOX_NS(doc):
++            return u"w:"_ustr;
++        case OOX_NS(xml):
++            return u"xml:"_ustr;
++        default:
++            return OUString();
++    }
++}
++
++bool lcl_parseMathXml(const OUString& rXml, MathXmlHandler& rHandler, bool bWord)
+ {
+     // 붙여 넣기나 ODF에서도 오는 글이라, 수식으로 시작하지 않으면(DOCTYPE 따위) 읽지 않는다
+     if (!rXml.startsWith("<m:oMath"))
+-        return nullptr;
+-    rtl::Reference<MathXmlHandler> xHandler(new MathXmlHandler(nHeight, eTextColor, bEdited));
++        return false;
+     try
+     {
+         const OString aUtf8 = OUStringToOString(rXml, RTL_TEXTENCODING_UTF8);
+@@ -574,7 +649,9 @@ rtl::Reference<MathXmlHandler> lcl_parseMathXml(const OUString& rXml, sal_Int32
+         aParser.registerNamespace(OOX_NS(dml));
+         aParser.registerNamespace(OOX_NS(officeRel));
+         aParser.registerNamespace(OOX_NS(xml));
+-        aParser.setDocumentHandler(xHandler.get());
++        if (bWord)
++            aParser.registerNamespace(OOX_NS(doc));
++        aParser.setDocumentHandler(&rHandler);
+         const uno::Reference<io::XInputStream> xStream(
+             new comphelper::SequenceInputStream(uno::Sequence<sal_Int8>(
+                 reinterpret_cast<const sal_Int8*>(aUtf8.getStr()), aUtf8.getLength())));
+@@ -583,8 +660,18 @@ rtl::Reference<MathXmlHandler> lcl_parseMathXml(const OUString& rXml, sal_Int32
+     catch (const uno::Exception&)
+     {
+         TOOLS_WARN_EXCEPTION("oox", "bad math XML");
+-        return nullptr;
++        return false;
+     }
++    return true;
++}
++
++rtl::Reference<MathXmlHandler> lcl_parseMathXml(const OUString& rXml, sal_Int32 nHeight = 0,
++                                                MathTextColor eTextColor = MathTextColor::Keep,
++                                                bool bEdited = false)
++{
++    rtl::Reference<MathXmlHandler> xHandler(new MathXmlHandler(nHeight, eTextColor, bEdited));
++    if (!lcl_parseMathXml(rXml, *xHandler, false))
++        return nullptr;
+     return xHandler;
+ }
+ 
+@@ -681,9 +768,16 @@ OUString lcl_getComparableMathText(const OUString& rText)
+         if (c <= ' ' || c == 0xA0 || (c >= 0x2000 && c <= 0x200B) || c == 0x202F || c == 0x205F
+             || c == 0x3000)
+             continue;
+-        // 0x305는 lcl_countMathStructures()처럼 m:bar와 같게 본다
++        // 0x305는 lcl_countMathStructures()처럼 m:bar와 같게 본다. 겹줄 글자는 m:scr로도 적는다
+         if (c != 0x305)
+-            aText.append(c == 0x2212 ? u'-' : c == 0x2217 ? u'*' : c);
++            aText.append(c == 0x2212   ? u'-'
++                         : c == 0x2217 ? u'*'
++                         : c == 0x2102 ? u'C'
++                         : c == 0x2115 ? u'N'
++                         : c == 0x211A ? u'Q'
++                         : c == 0x211D ? u'R'
++                         : c == 0x2124 ? u'Z'
++                                       : c);
+     }
+     return aText.makeStringAndClear();
+ }
+@@ -694,6 +788,7 @@ bool lcl_hasUnsupportedMath(const std::vector<XmlStreamBuilder>& rFormulas)
+     for (XmlStreamBuilder aStream : rFormulas)
+     {
+         sal_Int32 nArrayDepth = 0;
++        bool bDoubleStruck = false;
+         for (; !aStream.atEnd(); aStream.moveToNextTag())
+         {
+             const XmlStream::Tag aTag = aStream.currentTag();
+@@ -708,6 +803,29 @@ bool lcl_hasUnsupportedMath(const std::vector<XmlStreamBuilder>& rFormulas)
+             else if (aTag.token == (TAG_OPENING | M_TOKEN(type))
+                      && aTag.attribute(M_TOKEN(val)) == "skw")
+                 return true;
++            // 사용자가 넣은 줄바꿈과, 여러 줄의 연산자를 맞추는 자리
++            else if (aTag.token == (TAG_OPENING | M_TOKEN(brk))
++                     || (aTag.token == (TAG_OPENING | M_TOKEN(aln))
++                         && aTag.attribute(M_TOKEN(val), true)))
++                return true;
++            // 겹줄 글자 다섯 개 말고는 글자의 모양을 담지 못한다
++            else if (aTag.token == (TAG_OPENING | M_TOKEN(scr)))
++            {
++                const OUString aScript = aTag.attribute(M_TOKEN(val));
++                bDoubleStruck = aScript == "double-struck";
++                if (!bDoubleStruck && aScript != "roman")
++                    return true;
++            }
++            else if (aTag.token == (TAG_CLOSING | M_TOKEN(r)))
++                bDoubleStruck = false;
++            else if (aTag.token == (TAG_OPENING | M_TOKEN(t)) && bDoubleStruck)
++            {
++                for (sal_Int32 i = 0; i < aTag.text.getLength(); ++i)
++                    if (aTag.text[i] > ' '
++                        && std::u16string_view(u"CNQRZ").find(aTag.text[i])
++                               == std::u16string_view::npos)
++                        return true;
++            }
+         }
+     }
+     return false;
+@@ -856,6 +974,78 @@ bool dropMathTextColor(std::vector<XmlStreamBuilder>& rFormulas, bool bAll)
+     return true;
+ }
+ 
++OUString writeWordMath(XmlStream aFormula, bool& rReusable)
++{
++    rReusable = true;
++    OUStringBuffer aXml;
++    // 열린 요소마다 그 이름과, 썼는지
++    std::vector<std::pair<sal_Int32, bool>> aOpen;
++    for (; !aFormula.atEnd(); aFormula.moveToNextTag())
++    {
++        const XmlStream::Tag aTag = aFormula.currentTag();
++        const sal_Int32 nElement = aTag.token & ~(TAG_OPENING | TAG_CLOSING);
++        const OUString aName = lcl_getWordMathPrefix(nElement)
++                               + TokenMap::getUnicodeTokenName(getBaseToken(nElement));
++        if (aTag.token & TAG_CLOSING)
++        {
++            if (aOpen.empty() || aOpen.back().first != nElement)
++                return OUString();
++            if (aOpen.back().second)
++                aXml.append("</" + aName + ">");
++            aOpen.pop_back();
++            if (aOpen.empty())
++                return aXml.makeStringAndClear();
++            continue;
++        }
++
++        const sal_Int32 nParent = aOpen.empty() ? XML_TOKEN_INVALID : aOpen.back().first;
++        if (aOpen.empty() && nElement != M_TOKEN(oMath))
++            return OUString();
++        const bool bWrite
++            = getNamespace(nElement) == OOX_NS(officeMath)
++              || (nElement == W_TOKEN(rPr) && (nParent == M_TOKEN(r) || nParent == M_TOKEN(ctrlPr)))
++              || (nParent == W_TOKEN(rPr) && lcl_isWordRunProperty(nElement));
++        if (bWrite)
++        {
++            aXml.append("<" + aName);
++            if (aOpen.empty())
++                aXml.append(
++                    " xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\""
++                    " xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\""
++                    " xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"");
++            const MathAttributes aAttributes(aTag.attributes);
++            for (const auto& [nAttribute, rValue] : aAttributes.get())
++            {
++                const OUString aPrefix = lcl_getWordMathPrefix(nAttribute);
++                if (getNamespace(nAttribute) && aPrefix.isEmpty())
++                {
++                    rReusable = false;
++                    continue;
++                }
++                aXml.append(" " + aPrefix
++                            + TokenMap::getUnicodeTokenName(getBaseToken(nAttribute)) + "=\"");
++                appendMathCharacters(aXml, rValue);
++                aXml.append('"');
++            }
++            aXml.append('>');
++            if (nElement == M_TOKEN(t))
++                appendMathCharacters(aXml, aTag.text);
++        }
++        else
++            rReusable = false;
++        aOpen.emplace_back(nElement, bWrite);
++    }
++    return OUString();
++}
++
++bool isWordMath(const OUString& rXml)
++{
++    const rtl::Reference<WordMathHandler> xHandler(new WordMathHandler);
++    bool bReusable = false;
++    return lcl_parseMathXml(rXml, *xHandler, true)
++           && writeWordMath(xHandler->m_aStream, bReusable) == rXml && bReusable;
++}
++
+ std::vector<OUString> rewriteMathXml(const OUString& rXml, sal_Int32 nHeight,
+                                      MathTextColor eTextColor, bool bEdited)
+ {
+diff --git a/engine/starmath/inc/document.hxx b/engine/starmath/inc/document.hxx
+index 003c158..2ea2168 100644
+--- a/engine/starmath/inc/document.hxx
++++ b/engine/starmath/inc/document.hxx
+@@ -95,6 +95,8 @@ class SM_DLLPUBLIC SmDocShell final : public SfxObjectShell, public SfxListener
+     sal_Int16           mnSmSyntaxVersion;
+     /// Font size in half points that the OOXML markup gave for the formula, 0 when it gave none.
+     sal_Int32           mnOoxmlFontSizeInHalfPoints = 0;
++    /// 글머리: docx에서 읽은 m:oMath, 그대로 쓸 수 있는지(0, 1), lcl_getOoxmlKey()를 이은 것
++    OUString            maOriginalOoxml;
+     std::unique_ptr<AbstractSmParser> maParser;
+     std::unique_ptr<SmCursor> mpCursor;
+     std::set< OUString >    maUsedSymbols;   // to export used symbols only when saving
+@@ -217,6 +219,12 @@ public:
+             const sal_Int8 nAlign);
+     void writeFormulaRtf(OStringBuffer& rBuffer, rtl_TextEncoding nEncoding);
+     void readFormulaOoxml( oox::formulaimport::XmlStream& stream );
++    void KeepOriginalOoxml(const oox::formulaimport::XmlStream& rStream);
++    /// 글머리: docx에서 읽은 뒤로 고치지 않았으면 그때의 m:oMath, 아니면 비어 있다
++    OUString GetOriginalOoxml() const;
++    /// 글머리: 문서를 다시 열어도 원본이 남도록 수식의 설정에 저장하는 글. 낡은 것은 비어 있다
++    OUString GetStoredOoxml() const;
++    void SetStoredOoxml(const OUString& rStored);
+     /** The font size in half points that the OOXML markup gave for the formula, or 0 when the
+         markup carried no size of its own. */
+     sal_Int32 GetOoxmlFontSizeInHalfPoints() const { return mnOoxmlFontSizeInHalfPoints; }
+diff --git a/engine/starmath/inc/unomodel.hxx b/engine/starmath/inc/unomodel.hxx
+index 7476814..89f1337 100644
+--- a/engine/starmath/inc/unomodel.hxx
++++ b/engine/starmath/inc/unomodel.hxx
+@@ -95,6 +95,8 @@ public:
+             oox::drawingml::DocumentType documentType, sal_Int8 nAlign) override;
+     virtual void writeFormulaRtf(OStringBuffer& rBuffer, rtl_TextEncoding nEncoding) override;
+     virtual void readFormulaOoxml( oox::formulaimport::XmlStream& stream ) override;
++    virtual void keepFormulaOoxml( const oox::formulaimport::XmlStream& rStream ) override;
++    virtual bool isFormulaEditable() override;
+     virtual Size getFormulaSize() const override;
+     virtual sal_Int32 getFormulaFontSizeInHalfPoints() const override;
+     virtual void setFormulaFontSizeInHalfPoints(sal_Int32 nFontSize) override;
+diff --git a/engine/starmath/qa/cppunit/test_mathfield.cxx b/engine/starmath/qa/cppunit/test_mathfield.cxx
+index 0c5b1d6..dfc091e 100644
+--- a/engine/starmath/qa/cppunit/test_mathfield.cxx
++++ b/engine/starmath/qa/cppunit/test_mathfield.cxx
+@@ -220,6 +220,13 @@ public:
+         // StarMath에는 네모 테두리가 없다
+         CPPUNIT_ASSERT(!start(inlineMath("<m:borderBox><m:e>" + aRunA + "</m:e></m:borderBox>")));
+         CPPUNIT_ASSERT(!start(u"<m:oMath><m:r>"_ustr));
++        // 사용자가 넣은 줄바꿈, 줄을 맞추는 자리, 글자의 모양
++        for (const OUString& rProperty :
++             { u"<m:brk m:alnAt=\"1\"/>"_ustr, u"<m:aln/>"_ustr, u"<m:scr m:val=\"script\"/>"_ustr })
++            CPPUNIT_ASSERT_MESSAGE(
++                rProperty.toUtf8().getStr(),
++                !start(inlineMath(aRunA + "<m:r><m:rPr>" + rProperty
++                                  + "</m:rPr><m:t>=</m:t></m:r>" + aRunA)));
+         CPPUNIT_ASSERT(getEditor().getEditState().maXml.isEmpty());
+         // 이름 공간이 없으면 고친 조각의 색을 다시 읽을 수 없다
+         CPPUNIT_ASSERT(!start("<m:oMath xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/"
+@@ -227,6 +234,52 @@ public:
+                               + aRunA + "</m:oMath>"));
+     }
+ 
++    /// Word에서 읽은 수식: 고치지 않았으면 읽은 대로 쓰고, 잃을 것이 있으면 고치지 못한다
++    void testWordOriginal()
++    {
++        using namespace oox::formulaimport;
++        const OUString aXml = inlineMath(
++            aRunA + "<m:r><m:rPr><m:brk/></m:rPr><m:t>=</m:t></m:r>" + aRunA);
++        const auto read = [this](const OUString& rXml) {
++            XmlStreamBuilder aStream = readMathXml(rXml).front();
++            const XmlStream aOriginal(aStream);
++            m_xDocShell->readFormulaOoxml(aStream);
++            m_xDocShell->KeepOriginalOoxml(aOriginal);
++        };
++        auto* pFormula = dynamic_cast<oox::FormulaImExportBase*>(m_xDocShell->GetModel().get());
++        CPPUNIT_ASSERT(pFormula);
++
++        read(aXml);
++        const OUString aOriginal = m_xDocShell->GetOriginalOoxml();
++        CPPUNIT_ASSERT(aOriginal.indexOf("<m:brk>") > 0);
++        CPPUNIT_ASSERT(isWordMath(aOriginal));
++        CPPUNIT_ASSERT(!pFormula->isFormulaEditable());
++        // 둘레 글의 크기를 받은 것은 고친 것이 아니다
++        pFormula->setFormulaFontSizeInHalfPoints(40);
++        CPPUNIT_ASSERT_EQUAL(aOriginal, m_xDocShell->GetOriginalOoxml());
++        // 문서에 저장했다가 다시 읽는다
++        const OUString aStored = m_xDocShell->GetStoredOoxml();
++        m_xDocShell->SetStoredOoxml(aStored.replaceFirst("<m:brk>", "<m:brk >"));
++        CPPUNIT_ASSERT(m_xDocShell->GetStoredOoxml().isEmpty());
++        m_xDocShell->SetStoredOoxml(aStored);
++        CPPUNIT_ASSERT_EQUAL(aStored, m_xDocShell->GetStoredOoxml());
++
++        // 글이나 크기를 바꾸면 낡은 것이고, 되돌리면 다시 쓴다
++        const OUString aText = m_xDocShell->GetText();
++        m_xDocShell->SetText(u"b"_ustr);
++        CPPUNIT_ASSERT(m_xDocShell->GetOriginalOoxml().isEmpty());
++        CPPUNIT_ASSERT(pFormula->isFormulaEditable());
++        m_xDocShell->SetText(aText);
++        CPPUNIT_ASSERT_EQUAL(aOriginal, m_xDocShell->GetOriginalOoxml());
++        SmFormat aFormat(m_xDocShell->GetFormat());
++        aFormat.SetBaseSizeAndFonts(Size(0, aFormat.GetBaseSize().Height() * 2));
++        m_xDocShell->SetFormat(aFormat);
++        CPPUNIT_ASSERT(m_xDocShell->GetOriginalOoxml().isEmpty());
++
++        read(inlineMath(aFraction));
++        CPPUNIT_ASSERT(pFormula->isFormulaEditable());
++    }
++
+     // 글머리: 저장할 때 구조가 사라지지 않는 것과, StarMath에 담을 곳이 없어 고치지 못하게 두는 것
+     void testStructuresSurvive()
+     {
+@@ -421,6 +474,7 @@ public:
+     CPPUNIT_TEST(testReturnAddsRowsOnly);
+     CPPUNIT_TEST(testKeepsParagraphFrame);
+     CPPUNIT_TEST(testLossyMathIsRejected);
++    CPPUNIT_TEST(testWordOriginal);
+     CPPUNIT_TEST(testStructuresSurvive);
+     CPPUNIT_TEST(testLimitsSurvive);
+     CPPUNIT_TEST(testTextColorIsNotKept);
+diff --git a/engine/starmath/source/document.cxx b/engine/starmath/source/document.cxx
+index 1854d8e..8227d01 100644
+--- a/engine/starmath/source/document.cxx
++++ b/engine/starmath/source/document.cxx
+@@ -84,6 +84,7 @@
+ #include <cfgitem.hxx>
+ #include <utility>
+ #include <oox/mathml/imexport.hxx>
++#include <oox/mathml/importutils.hxx>
+ #include <ElementsDockingWindow.hxx>
+ #include <smediteng.hxx>
+ #include <editeng/editund2.hxx>
+@@ -839,6 +840,71 @@ bool SmDocShell::ConvertTo( SfxMedium &rMedium )
+     return bRet;
+ }
+ 
++namespace
++{
++/** 글머리: docx로 쓴 결과를 바꾸는 것. 이것이 읽을 때와 같으면 고치지 않은 수식이다. 분수를 작게 그리는
++    것(Textmode)은 파일에 쓰지 않으므로 넣지 않는다.
++    shortcut: 크기는 BaseFontHeight 속성처럼 1pt로 센다(개체를 다시 열면 그렇게 돌아온다), 0.5pt만 바꾸는 길이
++    생기면 그 속성부터 고친다. */
++OUString lcl_getOoxmlKey(const SmFormat& rFormat, const OUString& rText)
++{
++    OUStringBuffer aKey(OUString::number(o3tl::convert(rFormat.GetBaseSize().Height(),
++                                                       SmO3tlLengthUnit(), o3tl::Length::pt))
++                        + " ");
++    for (sal_uInt16 i = FNT_BEGIN; i <= FNT_END; ++i)
++    {
++        const SmFace& rFont = rFormat.GetFont(i);
++        aKey.append(sal_Int32((rFont.GetWeight() > WEIGHT_NORMAL ? 1 : 0)
++                              + (rFont.GetItalic() != ITALIC_NONE ? 2 : 0)));
++    }
++    aKey.append(" " + rText);
++    return aKey.makeStringAndClear();
++}
++
++/// 글머리: maOriginalOoxml에서 m:oMath의 길이. 수식의 글자는 <를 &lt;로 적어 안에 같은 것이 없다
++sal_Int32 lcl_getOriginalLength(std::u16string_view aStored)
++{
++    static constexpr std::u16string_view aClose = u"</m:oMath>";
++    const size_t nClose = aStored.find(aClose);
++    return nClose == std::u16string_view::npos ? 0
++                                               : static_cast<sal_Int32>(nClose + aClose.size());
++}
++}
++
++void SmDocShell::KeepOriginalOoxml(const oox::formulaimport::XmlStream& rStream)
++{
++    bool bReusable = false;
++    maOriginalOoxml = oox::formulaimport::writeWordMath(rStream, bReusable);
++    if (!maOriginalOoxml.isEmpty())
++        maOriginalOoxml
++            += (bReusable ? u"1"_ustr : u"0"_ustr) + lcl_getOoxmlKey(maFormat, maText);
++}
++
++OUString SmDocShell::GetStoredOoxml() const
++{
++    const sal_Int32 nLength = lcl_getOriginalLength(maOriginalOoxml);
++    if (!nLength || maOriginalOoxml.getLength() == nLength
++        || maOriginalOoxml.copy(nLength + 1) != lcl_getOoxmlKey(maFormat, maText))
++        return OUString();
++    return maOriginalOoxml;
++}
++
++void SmDocShell::SetStoredOoxml(const OUString& rStored)
++{
++    // 남이 만든 문서에서도 오는 글이라, 그대로 쓸 것은 우리가 쓴 모양인지 본다
++    const sal_Int32 nLength = lcl_getOriginalLength(rStored);
++    if (nLength && nLength < rStored.getLength()
++        && (rStored[nLength] == '0' || oox::formulaimport::isWordMath(rStored.copy(0, nLength))))
++        maOriginalOoxml = rStored;
++    else
++        maOriginalOoxml.clear();
++}
++
++OUString SmDocShell::GetOriginalOoxml() const
++{
++    return maOriginalOoxml.copy(0, lcl_getOriginalLength(GetStoredOoxml()));
++}
++
+ void SmDocShell::writeFormulaOoxml(
+         ::sax_fastparser::FSHelperPtr const& pSerializer,
+         oox::core::OoxmlVersion const version,
+@@ -853,7 +919,12 @@ void SmDocShell::writeFormulaOoxml(
+                             o3tl::convert(maFormat.GetBaseSize().Height() * 2, SmO3tlLengthUnit(),
+                                           o3tl::Length::pt));
+     if(documentType == oox::drawingml::DOCUMENT_DOCX)
+-        aEquation.ConvertFromStarMath( pSerializer, nAlign);
++    {
++        // 고치지 않은 수식은 읽은 대로 써서, 수식 편집기가 담지 못하는 줄바꿈과 맞춤도 남긴다
++        const OUString aOriginal = GetOriginalOoxml();
++        const bool bReusable = !aOriginal.isEmpty() && maOriginalOoxml[aOriginal.getLength()] == '1';
++        aEquation.ConvertFromStarMath(pSerializer, nAlign, bReusable ? aOriginal : OUString());
++    }
+     else
+         aEquation.ConvertFromStarMath(pSerializer, oox::FormulaImExportBase::eFormulaAlign::INLINE);
+ }
+@@ -880,11 +951,16 @@ void SmDocShell::SetFontSizeInHalfPoints(sal_Int32 nFontSize)
+ {
+     if (nFontSize <= 0)
+         return;
++    // 글머리: 읽는 동안에만 불린다. 둘레 글의 크기를 받은 것은 고친 것이 아니다
++    const OUString aStored = GetStoredOoxml();
+     SmFormat aFormat(GetFormat());
+     Size aSize(aFormat.GetBaseSize());
+     aSize.setHeight(o3tl::convert(nFontSize, o3tl::Length::pt, SmO3tlLengthUnit()) / 2);
+     aFormat.SetBaseSizeAndFonts(aSize);
+     SetFormat(aFormat);
++    if (!aStored.isEmpty())
++        maOriginalOoxml = aStored.copy(0, lcl_getOriginalLength(aStored) + 1)
++                          + lcl_getOoxmlKey(maFormat, maText);
+ }
+ 
+ void SmDocShell::Execute(SfxRequest& rReq)
+diff --git a/engine/starmath/source/mathml/mathmlexport.cxx b/engine/starmath/source/mathml/mathmlexport.cxx
+index 7d27340..2cb3e2b 100644
+--- a/engine/starmath/source/mathml/mathmlexport.cxx
++++ b/engine/starmath/source/mathml/mathmlexport.cxx
+@@ -541,6 +541,9 @@ void SmXMLExport::GetConfigurationSettings(Sequence<PropertyValue>& rProps)
+                            if (bUsedSymbolsOnly && prop.Name == "Symbols")
+                                aActualName = u"UserDefinedSymbolsInUse"_ustr;
+                            aRet.Value = xProps->getPropertyValue(aActualName);
++                           // 글머리: docx에서 오지 않은 수식의 파일은 그대로 둔다
++                           if (prop.Name == "OriginalOoxml" && aRet.Value.get<OUString>().isEmpty())
++                               aRet = PropertyValue();
+                        }
+                        return aRet;
+                    });
+diff --git a/engine/starmath/source/ooxmlexport.cxx b/engine/starmath/source/ooxmlexport.cxx
+index c1dea25..4c9ea82 100644
+--- a/engine/starmath/source/ooxmlexport.cxx
++++ b/engine/starmath/source/ooxmlexport.cxx
+@@ -30,12 +30,24 @@ SmOoxmlExport::SmOoxmlExport(const SmNode *const pIn, OoxmlVersion const v,
+ {
+ }
+ 
+-void SmOoxmlExport::ConvertFromStarMath( const ::sax_fastparser::FSHelperPtr& serializer, const sal_Int8 nAlign )
++void SmOoxmlExport::ConvertFromStarMath( const ::sax_fastparser::FSHelperPtr& serializer, const sal_Int8 nAlign,
++        const OUString& rOriginal )
+ {
+     if( GetTree() == nullptr )
+         return;
+     m_pSerializer = serializer;
+ 
++    const auto writeContent = [this, &rOriginal]
++    {
++        if( rOriginal.isEmpty())
++        {
++            HandleNode( GetTree(), 0 );
++            return;
++        }
++        const sal_Int32 nStart = rOriginal.indexOf( '>' ) + 1;
++        m_pSerializer->write( rOriginal.subView( nStart, rOriginal.lastIndexOf( '<' ) - nStart ));
++    };
++
+     //Formula alignment situations:
+     //
+     //  1)Inline(as before):
+@@ -68,7 +80,7 @@ void SmOoxmlExport::ConvertFromStarMath( const ::sax_fastparser::FSHelperPtr& se
+             m_pSerializer->singleElementNS(XML_m, XML_jc, FSNS(XML_m, XML_val), "right");
+         m_pSerializer->endElementNS(XML_m, XML_oMathParaPr);
+         m_pSerializer->startElementNS(XML_m, XML_oMath);
+-        HandleNode(GetTree(), 0);
++        writeContent();
+         m_pSerializer->endElementNS(XML_m, XML_oMath);
+         m_pSerializer->endElementNS(XML_m, XML_oMathPara);
+     }
+@@ -76,7 +88,7 @@ void SmOoxmlExport::ConvertFromStarMath( const ::sax_fastparser::FSHelperPtr& se
+     {
+         m_pSerializer->startElementNS(XML_m, XML_oMath,
+             FSNS(XML_xmlns, XML_m), "http://schemas.openxmlformats.org/officeDocument/2006/math");
+-        HandleNode( GetTree(), 0 );
++        writeContent();
+         m_pSerializer->endElementNS( XML_m, XML_oMath );
+     }
+ }
+diff --git a/engine/starmath/source/ooxmlexport.hxx b/engine/starmath/source/ooxmlexport.hxx
+index 88fc182..750130d 100644
+--- a/engine/starmath/source/ooxmlexport.hxx
++++ b/engine/starmath/source/ooxmlexport.hxx
+@@ -26,7 +26,9 @@ class SmOoxmlExport : public SmWordExportBase
+ public:
+     SmOoxmlExport(const SmNode* pIn, oox::core::OoxmlVersion version,
+                   oox::drawingml::DocumentType documentType, sal_Int32 nFontSizeInHalfPoints);
+-    void ConvertFromStarMath(const ::sax_fastparser::FSHelperPtr& m_pSerializer, const sal_Int8);
++    /// @param rOriginal 글머리: 비어 있지 않으면 트리 대신 그대로 쓸 m:oMath
++    void ConvertFromStarMath(const ::sax_fastparser::FSHelperPtr& m_pSerializer, const sal_Int8,
++                             const OUString& rOriginal = OUString());
+ 
+ private:
+     /// 글머리: 한 줄을 늘어놓은 것과, 그것이 함수의 인수가 될 수 없는 기호인지
+diff --git a/engine/starmath/source/unomodel.cxx b/engine/starmath/source/unomodel.cxx
+index 00a68f0..dc5d78f 100644
+--- a/engine/starmath/source/unomodel.cxx
++++ b/engine/starmath/source/unomodel.cxx
+@@ -244,7 +244,8 @@ enum SmModelPropertyHandles
+     HANDLE_BASELINE,
+     HANDLE_INTEROP_GRAB_BAG,
+     HANDLE_STARMATH_VERSION,
+-    HANDLE_WINDOWSTATE
++    HANDLE_WINDOWSTATE,
++    HANDLE_ORIGINAL_OOXML
+ };
+ 
+ }
+@@ -328,6 +329,8 @@ static const rtl::Reference<PropertySetInfo> & lcl_createModelPropertyInfo ()
+         { u"InteropGrabBag"_ustr                   , HANDLE_INTEROP_GRAB_BAG                   ,  cppu::UnoType<cpo::uno::Sequence< beans::PropertyValue >>::get(),           PROPERTY_NONE,  0                     },
+         { u"SyntaxVersion"_ustr                    , HANDLE_STARMATH_VERSION                   ,  ::cppu::UnoType<sal_Int16>::get(),                             PROPERTY_NONE,  0                     },
+         { u"WindowState"_ustr                      , HANDLE_WINDOWSTATE                        ,  ::cppu::UnoType<OUString>::get(),                                      PROPERTY_NONE,  0                     },
++        // 글머리
++        { u"OriginalOoxml"_ustr                    , HANDLE_ORIGINAL_OOXML                     ,  ::cppu::UnoType<OUString>::get(),                                      PROPERTY_NONE,  0                     },
+     };
+     static const rtl::Reference<PropertySetInfo> PROPS_INFO = new PropertySetInfo ( aModelPropertyInfoMap );
+     return PROPS_INFO;
+@@ -696,6 +699,13 @@ void SmModel::_setPropertyValues(const PropertyMapEntry** ppEntries, const Any*
+                 *pValues >>= msOldWindowState;
+             }
+             break;
++            case HANDLE_ORIGINAL_OOXML:
++            {
++                OUString aStored;
++                *pValues >>= aStored;
++                pDocSh->SetStoredOoxml(aStored);
++            }
++            break;
+         }
+     }
+ 
+@@ -967,6 +977,10 @@ void SmModel::_getPropertyValues( const PropertyMapEntry **ppEntries, Any *pValu
+             {
+                 *pValue <<= msOldWindowState;
+             }
++            break;
++            case HANDLE_ORIGINAL_OOXML:
++                *pValue <<= pDocSh->GetStoredOoxml();
++            break;
+         }
+     }
+ }
+@@ -1137,6 +1151,11 @@ void SmModel::readFormulaOoxml( oox::formulaimport::XmlStream& stream )
+     GetSmDocShell()->readFormulaOoxml(stream);
+ }
+ 
++void SmModel::keepFormulaOoxml( const oox::formulaimport::XmlStream& rStream )
++{
++    GetSmDocShell()->KeepOriginalOoxml(rStream);
++}
++
+ sal_Int32 SmModel::getFormulaFontSizeInHalfPoints() const
+ {
+     return GetSmDocShell()->GetOoxmlFontSizeInHalfPoints();
+@@ -1377,6 +1396,15 @@ static bool lcl_isInRows(const SmNode* pNode)
+     return false;
+ }
+ 
++bool SmModel::isFormulaEditable()
++{
++    SolarMutexGuard aGuard;
++    SmDocShell& rDocShell = *GetSmDocShell();
++    const OUString aOriginal = rDocShell.GetOriginalOoxml();
++    return aOriginal.isEmpty()
++           || oox::formulaimport::isSameMath(aOriginal, lcl_writeMath(rDocShell, aOriginal));
++}
++
+ bool SmModel::startEdit(const editeng::MathField& rField, Color aTextColor)
+ {
+     SolarMutexGuard aGuard;
+diff --git a/engine/sw/qa/extras/ooxmlexport/ooxmlexport2.cxx b/engine/sw/qa/extras/ooxmlexport/ooxmlexport2.cxx
+index 9f2f39b..f3f2b9d 100644
+--- a/engine/sw/qa/extras/ooxmlexport/ooxmlexport2.cxx
++++ b/engine/sw/qa/extras/ooxmlexport/ooxmlexport2.cxx
+@@ -28,6 +28,7 @@
+ #include <com/sun/star/text/XTextDocument.hpp>
+ #include <com/sun/star/text/XTextTablesSupplier.hpp>
+ #include <com/sun/star/document/XDocumentPropertiesSupplier.hpp>
++#include <com/sun/star/document/XEmbeddedObjectSupplier2.hpp>
+ #include <com/sun/star/text/XTextEmbeddedObjectsSupplier.hpp>
+ #include <com/sun/star/text/XTextFieldsSupplier.hpp>
+ 
+@@ -355,6 +356,7 @@ CPPUNIT_TEST_FIXTURE(Test, testMathColor)
+     // formula reads the way it did before any color was carried over
+     CHECK_FORMULA(u"a+ b"_ustr, getFormula(getRun(getParagraph(7), 1)));
+ 
++    dropOriginalMath();
+     saveAndReload(TestFilter::DOCX);
+     xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
+ 
+@@ -370,6 +372,22 @@ CPPUNIT_TEST_FIXTURE(Test, testMathColor)
+     assertXPath(pXmlDoc, "//w:p[7]//m:oMath/m:r[1]/w:rPr/w:color", 0);
+ }
+ 
++CPPUNIT_TEST_FIXTURE(Test, testMathOriginalIsKept)
++{
++    // 글머리: 고치지 않은 수식은 읽은 대로 쓰고, 고친 것은 새로 쓴다
++    createSwDoc("math-color.docx");
++    uno::Reference<document::XEmbeddedObjectSupplier2> xFormula(getShape(1), uno::UNO_QUERY);
++    CPPUNIT_ASSERT(xFormula.is());
++    uno::Reference<beans::XPropertySet> xModel(xFormula->getEmbeddedObject(), uno::UNO_QUERY);
++    xModel->setPropertyValue(u"Formula"_ustr, uno::Any(u"color red {q}"_ustr));
++
++    save(TestFilter::DOCX);
++    xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
++    assertXPathContent(pXmlDoc, "//w:p[1]//m:oMath/m:r[1]/m:t", u"q");
++    // 새로 쓴 색은 대문자이고, 원본은 소문자이다
++    assertXPath(pXmlDoc, "//w:p[5]//m:oMath/m:r[1]/w:rPr/w:color", "val", u"00b050");
++}
++
+ CPPUNIT_TEST_FIXTURE(Test, testMathFractionBarColor)
+ {
+     createSwDoc("math-color-ctrlpr.docx");
+@@ -385,6 +403,7 @@ CPPUNIT_TEST_FIXTURE(Test, testMathFractionBarColor)
+     // stays on the content that is left
+     CHECK_FORMULA(u"color red {c}"_ustr, getFormula(getRun(getParagraph(4), 1)));
+ 
++    dropOriginalMath();
+     saveAndReload(TestFilter::DOCX);
+     xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
+ 
+@@ -490,6 +509,7 @@ CPPUNIT_TEST_FIXTURE(Test, testMathBoldItalic)
+     CHECK_FORMULA(u"ital {sin} {x} = bold {\"if\"} \" \"x>0"_ustr,
+                   getFormula(getRun(getParagraph(8), 1)));
+ 
++    dropOriginalMath();
+     saveAndReload(TestFilter::DOCX);
+     xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
+ 
+diff --git a/engine/sw/qa/extras/ooxmlexport/ooxmlexport27.cxx b/engine/sw/qa/extras/ooxmlexport/ooxmlexport27.cxx
+index efbb30a..b34327c 100644
+--- a/engine/sw/qa/extras/ooxmlexport/ooxmlexport27.cxx
++++ b/engine/sw/qa/extras/ooxmlexport/ooxmlexport27.cxx
+@@ -632,6 +632,7 @@ CPPUNIT_TEST_FIXTURE(Test, testEquationFontSize)
+             getProperty<sal_Int16>(xFormula->getEmbeddedObject(), u"BaseFontHeight"_ustr));
+     }
+ 
++    dropOriginalMath();
+     save(TestFilter::DOCX);
+ 
+     xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
+@@ -666,6 +667,7 @@ CPPUNIT_TEST_FIXTURE(Test, testEquationFontSizeFromRunsOnly)
+ CPPUNIT_TEST_FIXTURE(Test, testEquationFontSizeOnEveryConstruct)
+ {
+     createSwDoc("math-construct-sizes.docx");
++    dropOriginalMath();
+     save(TestFilter::DOCX);
+     xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
+ 
+@@ -692,6 +694,7 @@ CPPUNIT_TEST_FIXTURE(Test, testEquationBlankAndFirstEdition)
+     CPPUNIT_ASSERT(xFormula.is());
+     uno::Reference<beans::XPropertySet> xModel(xFormula->getEmbeddedObject(), uno::UNO_QUERY);
+     xModel->setPropertyValue(u"Formula"_ustr, uno::Any(u"a ~ b"_ustr));
++    dropOriginalMath();
+     save(TestFilter::DOCX_2007);
+     xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
+ 
+diff --git a/engine/sw/qa/extras/ooxmlexport/ooxmlexport4.cxx b/engine/sw/qa/extras/ooxmlexport/ooxmlexport4.cxx
+index db182e4..875fe9e 100644
+--- a/engine/sw/qa/extras/ooxmlexport/ooxmlexport4.cxx
++++ b/engine/sw/qa/extras/ooxmlexport/ooxmlexport4.cxx
+@@ -720,6 +720,7 @@ CPPUNIT_TEST_FIXTURE(Test, testDateControl)
+ CPPUNIT_TEST_FIXTURE(Test, test_Tdf115030)
+ {
+     createSwDoc("tdf115030.docx");
++    dropOriginalMath();
+     save(TestFilter::DOCX);
+     xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
+     assertXPath(pXmlDoc, "/w:document/w:body/w:p[1]/m:oMath[1]/m:acc/m:accPr/m:chr", "val", u"\u0307");
+@@ -740,6 +741,7 @@ CPPUNIT_TEST_FIXTURE(Test, test_OpeningBrace)
+ CPPUNIT_TEST_FIXTURE(Test, test_Tdf132305)
+ {
+     createSwDoc("tdf132305.docx");
++    dropOriginalMath();
+     save(TestFilter::DOCX);
+     xmlDocUniquePtr pXmlDoc = parseExport(u"word/document.xml"_ustr);
+     assertXPath(pXmlDoc, "/w:document/w:body/w:p[1]/m:oMath[1]/m:bar/m:barPr/m:pos","val",u"top");
+diff --git a/engine/sw/qa/inc/swmodeltestbase.hxx b/engine/sw/qa/inc/swmodeltestbase.hxx
+index 6872ca7..d2cd3ee 100644
+--- a/engine/sw/qa/inc/swmodeltestbase.hxx
++++ b/engine/sw/qa/inc/swmodeltestbase.hxx
+@@ -196,6 +196,9 @@ protected:
+     /// Get shape count.
+     int getShapes() const;
+ 
++    /// 글머리: 고치지 않은 수식은 docx에 읽은 대로 쓴다. 수식을 새로 쓰는 코드를 보려면 원본을 버린다
++    void dropOriginalMath();
++
+     /**
+      * Creates a new document to be used with the internal sw/ API.
+      *
+diff --git a/engine/sw/qa/unit/swmodeltestbase.cxx b/engine/sw/qa/unit/swmodeltestbase.cxx
+index e603f36..0b1d0ef 100644
+--- a/engine/sw/qa/unit/swmodeltestbase.cxx
++++ b/engine/sw/qa/unit/swmodeltestbase.cxx
+@@ -10,6 +10,8 @@
+ #include <swmodeltestbase.hxx>
+ 
+ #include <com/sun/star/container/XContentEnumerationAccess.hpp>
++#include <com/sun/star/beans/XPropertySet.hpp>
++#include <com/sun/star/document/XEmbeddedObjectSupplier2.hpp>
+ #include <com/sun/star/document/XFilter.hpp>
+ #include <com/sun/star/document/XImporter.hpp>
+ #include <com/sun/star/text/XPageCursor.hpp>
+@@ -441,6 +443,19 @@ int SwModelTestBase::getPages() const
+     return xCursor->getPage();
+ }
+ 
++void SwModelTestBase::dropOriginalMath()
++{
++    for (int i = 1; i <= getShapes(); ++i)
++    {
++        uno::Reference<document::XEmbeddedObjectSupplier2> xObject(getShape(i), uno::UNO_QUERY);
++        if (!xObject.is())
++            continue;
++        uno::Reference<beans::XPropertySet> xModel(xObject->getEmbeddedObject(), uno::UNO_QUERY);
++        if (xModel.is())
++            xModel->setPropertyValue(u"OriginalOoxml"_ustr, cpo::uno::Any(OUString()));
++    }
++}
++
+ int SwModelTestBase::getShapes() const
+ {
+     uno::Reference<drawing::XDrawPageSupplier> xDrawPageSupplier(mxComponent, uno::UNO_QUERY);
+diff --git a/engine/sw/source/uibase/wrtsh/wrtsh1.cxx b/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
+index 69a88e6..76652e8 100644
+--- a/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
++++ b/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
+@@ -24,10 +24,12 @@
+ #include <com/sun/star/embed/EmbedVerbs.hpp>
+ #include <com/sun/star/embed/NoVisualAreaSizeException.hpp>
+ #include <com/sun/star/chart2/XChartDocument.hpp>
++#include <com/sun/star/util/XCloseable.hpp>
+ #include <com/sun/star/util/XModifiable.hpp>
+ #include <com/sun/star/lang/XInitialization.hpp>
+ 
+ #include <hintids.hxx>
++#include <oox/mathml/imexport.hxx>
+ #include <sot/exchange.hxx>
+ #include <tools/globname.hxx>
+ #include <svx/xfillit0.hxx>
+@@ -735,6 +737,16 @@ void SwWrtShell::LaunchOLEObj(sal_Int32 nVerb)
+             return;
+     }
+ 
++    // 글머리: 수식 편집기가 담지 못하는 수식은 고치면 잃으므로 열지 않는다. PPT와 엑셀의 글 속 수식과 같다
++    if (SotExchange::IsMath(SvGlobalName(xRef->getClassID()))
++        && svt::EmbeddedObjectRef::TryRunningState(xRef.GetObject()))
++    {
++        const uno::Reference<util::XCloseable> xFormula(xRef->getComponent());
++        auto* pFormula = dynamic_cast<oox::FormulaImExportBase*>(xFormula.get());
++        if (pFormula && !pFormula->isFormulaEditable())
++            return;
++    }
++
+     SfxInPlaceClient* pCli = GetView().FindIPClient( xRef.GetObject(), &GetView().GetEditWin() );
+     if ( !pCli )
+         pCli = new SwOleClient( &GetView(), &GetView().GetEditWin(), xRef );
+diff --git a/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx b/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx
+index 9c7596d..e3d6624 100644
+--- a/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx
++++ b/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx
+@@ -2565,7 +2565,12 @@ void OOXMLFastContextHandlerMath::process()
+     uno::Reference< cpo::uno::XInterface > component(ref->getComponent(), uno::UNO_QUERY_THROW);
+     if( oox::FormulaImExportBase* import
+         = dynamic_cast< oox::FormulaImExportBase* >( component.get()))
++    {
++        // 읽으면 m_buffer의 자리가 움직인다
++        const oox::formulaimport::XmlStream aOriginal( m_buffer );
+         import->readFormulaOoxml( m_buffer );
++        import->keepFormulaOoxml( aOriginal );
++    }
+     if (!isForwardEvents())
+         return;
+ 

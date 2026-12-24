@@ -1,0 +1,30 @@
+diff --git a/browser/src/canvas/sections/CompareChangesLabelSection.ts b/browser/src/canvas/sections/CompareChangesLabelSection.ts
+--- a/browser/src/canvas/sections/CompareChangesLabelSection.ts
++++ b/browser/src/canvas/sections/CompareChangesLabelSection.ts
+@@ -209,15 +209,19 @@
+ 			month: 'long',
+ 			day: 'numeric',
+ 		};
+-		const date = new Date(info.modificationDate).toLocaleDateString(
+-			locale,
+-			dateOptions,
+-		);
++		const modified = new Date(info.modificationDate);
++		const date =
++			isNaN(modified.getTime()) ? '' : (
++				modified.toLocaleDateString(locale, dateOptions)
++			);
+ 		CompareChangesLabelSection.setTextContent(
+ 			element,
+-			_('Last edited by %1 on %2')
+-				.replace('%1', info.modifiedBy)
+-				.replace('%2', date),
++			// 한자리: 편집한 사람이나 날짜가 없는 문서는 있는 것만 보인다
++			info.modifiedBy && date ?
++				_('Last edited by %1 on %2')
++					.replace('%1', info.modifiedBy)
++					.replace('%2', date)
++			:	info.modifiedBy || date,
+ 		);
+ 	}
+ 

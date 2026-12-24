@@ -1,0 +1,38 @@
+diff --git a/browser/src/control/HanjariMathBar.ts b/browser/src/control/HanjariMathBar.ts
+index 0076bb9..6b195d6 100644
+--- a/browser/src/control/HanjariMathBar.ts
++++ b/browser/src/control/HanjariMathBar.ts
+@@ -745,6 +745,7 @@ class HanjariMathBar {
+ 			seen ? seen.offsetTop + seen.height : window.innerHeight,
+ 		);
+ 		const caret = app.file.textCursor.rectangle;
++		if (!caret) return; // 커서 자리가 오면 show()가 다시 부른다
+ 		const start = new cool.SimplePoint(caret.x1, caret.y1);
+ 		const end = new cool.SimplePoint(caret.x2, caret.y2);
+ 		const caretTop = start.vY / app.dpiScale + canvas.top;
+diff --git a/browser/src/layer/marker/TextInput.js b/browser/src/layer/marker/TextInput.js
+index 71e0e5c..889e6b2 100644
+--- a/browser/src/layer/marker/TextInput.js
++++ b/browser/src/layer/marker/TextInput.js
+@@ -1360,7 +1360,7 @@ window.L.TextInput = window.L.Layer.extend({
+ 		// 글머리: 수식에서는 낱말을 끝내는 글자가 \alpha를 α로 바꾼다. 자판이 앞 낱말을 고쳐 다시 보내면
+ 		// 없는 글자 수만큼 지우게 되므로, 끝난 낱말은 여기에 남기지 않는다
+ 		else if (HanjariMathBar.isShown() && !ev.isComposing &&
+-			/[^\p{L}\p{N}\\]$/u.test(this.codePointsToString(content)))
++			new RegExp('[^\\p{L}\\p{N}\\\\]$', 'u').test(this.codePointsToString(content)))
+ 			this._emptyArea();
+ 
+ 		// special handling for formula bar
+diff --git a/browser/src/layer/tile/CanvasTileLayer.js b/browser/src/layer/tile/CanvasTileLayer.js
+index 3484480..42f5956 100644
+--- a/browser/src/layer/tile/CanvasTileLayer.js
++++ b/browser/src/layer/tile/CanvasTileLayer.js
+@@ -12,7 +12,7 @@
+ /* global LocalCaret LocalCellCursor */
+ /* global CPolyUtil CPolygon CStyleData CalcValidityDropDown FormFieldButton */
+ /* global ShapeLockLabelSection ShapeLockCalloutSection DropCaretSection PageGridSettings */
+-/* global ClassicTableContext InPlaceCellCursorSection HanjariPenMode */
++/* global ClassicTableContext InPlaceCellCursorSection HanjariPenMode HanjariMathBar */
+ 
+ function clamp(num, min, max)
+ {

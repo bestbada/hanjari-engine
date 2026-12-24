@@ -1,0 +1,28 @@
+diff --git a/browser/src/control/Control.StatusBar.js b/browser/src/control/Control.StatusBar.js
+--- a/browser/src/control/Control.StatusBar.js
++++ b/browser/src/control/Control.StatusBar.js
+@@ -778,7 +778,7 @@
+ 			this.updateLanguageItem(language);
+ 		}
+ 		else if (commandName === '.uno:RowColSelCount') {
+-			this.updateHtmlItem('RowColSelCount', state ? state : _('Select multiple cells'), !state);
++			this.updateHtmlItem('RowColSelCount', state ? state : ' ', !state);
+ 		}
+ 		else if (commandName === '.uno:InsertMode') {
+ 			this.updateHtmlItem('InsertMode', state ? window.L.Styles.insertMode[state] : ' ', !state);
+diff --git a/engine/sc/source/ui/view/cellsh.cxx b/engine/sc/source/ui/view/cellsh.cxx
+--- a/engine/sc/source/ui/view/cellsh.cxx
++++ b/engine/sc/source/ui/view/cellsh.cxx
+@@ -937,6 +937,12 @@
+                         OUString aFuncStr;
+                         if ( pTabViewShell->GetFunction( aFuncStr, nErrCode ) )
+                         {
++                            // 한자리: 기존 한자리처럼 값이 든 셀을 둘 이상 골랐을 때만 합계를 보인다(셀 오류는 그대로 보인다)
++                            double nCount = 0.0;
++                            if ( nErrCode == FormulaError::NONE
++                                 && !( rDoc.GetSelectionFunction( SUBTOTAL_FUNC_CNT2, ScAddress(nPosX, nPosY, nTab), rMark, nCount )
++                                       && nCount > 1.0 ) )
++                                aFuncStr.clear();
+                             rSet.Put( SvxStatusItem( SID_TABLE_CELL, aFuncStr, StatusCategory::Formula ) );
+                         }
+                     }
