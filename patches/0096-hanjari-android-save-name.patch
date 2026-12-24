@@ -1,0 +1,14 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index 3cdc346..e0d368d 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -2560,7 +2560,8 @@ public class LOActivity extends AppCompatActivity {
+         String filename = optionsMap.get("name");
+         if (filename == null)
+             filename = "document." + format;
+-        filename = getExportDisplayName(filename);
++        // 한자리: 화면(Toolbar.js downloadAs)이 이름을 encodeURIComponent로 감싸 보낸다. 풀지 않으면 한글 이름이 %EC…로 나온다.
++        filename = getExportDisplayName(Uri.decode(filename));
+         int requestID = getRequestIDForFormat(format);
+ 
+         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
