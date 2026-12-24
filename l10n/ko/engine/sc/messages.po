@@ -22677,3 +22677,33 @@ msgstr "모델이 무제한입니다."
 msgctxt "RID_ERROR_TIMEOUT"
 msgid "The time limit was reached."
 msgstr "시간 제한에 도달했습니다."
+
+#. UXfkG
+#: sc/uiconfig/scalc/ui/deletecells.ui:92
+msgctxt "deletecells|up"
+msgid "Shift cells _up"
+msgstr "셀을 위로 이동(_U)"
+
+#. 4ChEi
+#: sc/uiconfig/scalc/ui/deletecells.ui:113
+msgctxt "deletecells|left"
+msgid "Shift cells _left"
+msgstr "셀을 왼쪽으로 이동(_L)"
+
+#. VWjSF
+#: sc/uiconfig/scalc/ui/deletecontents.ui:8
+msgctxt "deletecontents|DeleteContentsDialog"
+msgid "Delete Contents"
+msgstr "내용 지우기"
+
+#. bCyju
+#: sc/uiconfig/scalc/ui/deletecontents.ui:215
+msgctxt "deletecontents|formats"
+msgid "For_mats"
+msgstr "서식(_M)"
+
+#. xoTzd
+#: sc/uiconfig/scalc/ui/formatcellsdialog.ui:8
+msgctxt "formatcellsdialog|FormatCellsDialog"
+msgid "Format Cells"
+msgstr "셀 서식"

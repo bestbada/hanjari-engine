@@ -15377,3 +15377,13 @@ msgctxt ""
 "value.text"
 msgid "Replace Image"
 msgstr "이미지 바꾸기"
+
+#. BHNBd
+#: CalcCommands.xcu
+msgctxt ""
+"CalcCommands.xcu\n"
+"..CalcCommands.UserInterface.Popups..uno:AssignMacro\n"
+"Label\n"
+"value.text"
+msgid "Assign Macro..."
+msgstr "매크로 지정..."
