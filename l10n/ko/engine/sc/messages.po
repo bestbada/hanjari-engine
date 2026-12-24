@@ -22737,3 +22737,33 @@ msgstr "선택 영역 옆의 데이터는 정렬되지 않습니다. 인접한 �
 msgctxt "STR_PIVOT_GROUP"
 msgid "Group"
 msgstr "그룹"
+
+#. tKoGc
+#: sc/uiconfig/scalc/ui/filldlg.ui:8
+msgctxt "filldlg|FillSeriesDialog"
+msgid "Fill Series"
+msgstr "계열"
+
+#. GhoPg
+#: sc/uiconfig/scalc/ui/filldlg.ui:308
+msgctxt "filldlg|label2"
+msgid "Series Type"
+msgstr "유형"
+
+#. J5aQN
+#: sc/uiconfig/scalc/ui/filldlg.ui:427
+msgctxt "filldlg|tuL"
+msgid "Time Unit"
+msgstr "날짜 단위"
+
+#. mQQjH
+#: sc/uiconfig/scalc/ui/filldlg.ui:464
+msgctxt "filldlg|endL"
+msgid "End _value:"
+msgstr "종료 값(_V):"
+
+#. UUkTb
+#: sc/uiconfig/scalc/ui/filldlg.ui:478
+msgctxt "filldlg|incrementL"
+msgid "In_crement:"
+msgstr "단계 값(_C):"
