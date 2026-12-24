@@ -514,3 +514,8 @@ msgstr "기타 작업..."
 msgctxt "RID_SVXSTR_DIC_ERR_NOT_OWNER"
 msgid "Only the user whose settings this document runs with can change the dictionaries here."
 msgstr "이 문서가 쓰는 설정의 사용자만 여기에서 사전을 바꿀 수 있습니다."
+
+#: include/editeng/editrids.hrc
+msgctxt "RID_HANJARI_MATH_NOT_EDITABLE"
+msgid "This formula was not opened because it contains something that cannot be edited here."
+msgstr "이 수식에는 여기에서 편집할 수 없는 내용이 있어 열지 않았습니다."
