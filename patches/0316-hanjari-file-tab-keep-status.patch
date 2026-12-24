@@ -1,0 +1,25 @@
+diff --git a/browser/src/control/Control.BackstageView.ts b/browser/src/control/Control.BackstageView.ts
+--- a/browser/src/control/Control.BackstageView.ts
++++ b/browser/src/control/Control.BackstageView.ts
+@@ -131,14 +131,18 @@
+ 		);
+ 	}
+ 
+-	// 한자리: 폰에서는 기존 한자리처럼 저장 줄과 탭 줄을 남기고 그 아래에 연다
++	// 한자리: 폰에서는 기존 한자리처럼 저장 줄과 탭 줄, 아래 상태 줄을 남기고 그 사이에 연다
+ 	private keepBelowPhoneTabs(): void {
+ 		const nav = document.querySelector('.main-nav');
+ 		if (!nav || !document.documentElement.classList.contains('hanjari-phone'))
+ 			return;
+-		new ResizeObserver(() => {
++		const status = document.getElementById('toolbar-down');
++		const fit = new ResizeObserver(() => {
+ 			this.container.style.top = nav.getBoundingClientRect().bottom + 'px';
+-		}).observe(nav);
++			this.container.style.bottom = (status?.offsetHeight || 0) + 'px';
++		});
++		fit.observe(nav);
++		if (status) fit.observe(status);
+ 	}
+ 
+ 	private createContainer(): HTMLElement {

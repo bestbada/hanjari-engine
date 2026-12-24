@@ -1,0 +1,1151 @@
+diff --git a/engine/editeng/source/items/MathField.cxx b/engine/editeng/source/items/MathField.cxx
+index a405b6a..e1ef077 100644
+--- a/engine/editeng/source/items/MathField.cxx
++++ b/engine/editeng/source/items/MathField.cxx
+@@ -52,6 +52,16 @@ MathField::MathField(OUString aXml, OUString aText, float fHeight, Color aColor)
+ {
+ }
+ 
++MathField::MathField(OUString aXml, OUString aText, Color aColor,
++                     std::shared_ptr<const MathLayout> pLive)
++    : maXml(std::move(aXml))
++    , maText(std::move(aText))
++    , mnHeight(EDITED_HEIGHT)
++    , maColor(aColor)
++    , m_pLive(std::move(pLive))
++{
++}
++
+ std::unique_ptr<SvxFieldData> MathField::Clone() const
+ {
+     return std::make_unique<MathField>(*this);
+@@ -63,7 +73,7 @@ bool MathField::operator==(const SvxFieldData& rOther) const
+         return false;
+     const MathField& rField = static_cast<const MathField&>(rOther);
+     return maXml == rField.maXml && maText == rField.maText && mnHeight == rField.mnHeight
+-           && maColor == rField.maColor;
++           && maColor == rField.maColor && m_pLive == rField.m_pLive;
+ }
+ 
+ size_t MathField::hashCode() const
+@@ -141,6 +151,8 @@ static std::shared_ptr<const MathLayout> lcl_createLayout(const OUString& rXml)
+ 
+ std::shared_ptr<const MathLayout> MathField::GetLayout() const
+ {
++    if (m_pLive)
++        return m_pLive;
+     SolarMutexGuard aGuard;
+     static std::unordered_map<OUString, std::shared_ptr<const MathLayout>> aLayouts;
+     if (const auto it = aLayouts.find(maXml); it != aLayouts.end())
+diff --git a/engine/include/editeng/MathField.hxx b/engine/include/editeng/MathField.hxx
+index 3d7c0e7..756f74e 100644
+--- a/engine/include/editeng/MathField.hxx
++++ b/engine/include/editeng/MathField.hxx
+@@ -10,7 +10,9 @@
+ #ifndef INCLUDED_EDITENG_MATHFIELD_HXX
+ #define INCLUDED_EDITENG_MATHFIELD_HXX
+ 
++#include <basegfx/point/b2dpoint.hxx>
+ #include <basegfx/polygon/b2dpolypolygon.hxx>
++#include <basegfx/range/b2drange.hxx>
+ #include <editeng/editengdllapi.h>
+ #include <editeng/flditem.hxx>
+ #include <editeng/svxenum.hxx>
+@@ -21,8 +23,12 @@
+ #include <optional>
+ #include <vector>
+ 
++class KeyEvent;
++
+ namespace editeng
+ {
++class MathField;
++
+ /** 글머리: 글자 높이를 1로 본 수식의 모양. 기준선의 왼쪽 끝이 (0, 0)이고 아래가 양수다.
+     글꼴 없이 그릴 수 있게 글자까지 윤곽선으로 담는다. */
+ struct MathLayout
+@@ -38,6 +44,18 @@ struct MathLayout
+     double mfDescent = 0;
+ };
+ 
++/** 글머리: 고치고 있는 수식의 지금 모습. 좌표는 MathLayout과 같다 */
++struct MathEditState
++{
++    OUString maXml; ///< 새 OMML. 수식이 비어 있는 동안은 마지막으로 비지 않았던 것
++    OUString maText; ///< maXml을 한 줄로 푼 글
++    std::shared_ptr<const MathLayout> mpLayout; ///< 그릴 수 없으면 비어 있다
++    basegfx::B2DRange maCaret;
++    basegfx::B2DRange maSelection; ///< 고른 것이 없으면 비어 있다
++    bool mbEdited = false; ///< 들어온 뒤에 고쳤다. 아니면 필드를 바꾸지 않는다
++    bool mbEmpty = false; ///< 남은 글자와 구조가 없다
++};
++
+ /** 글머리: 수식 모듈이 구현한다. editeng은 수식 모듈에 기댈 수 없어 문서 서비스에서 이 형으로 찾는다. */
+ class EDITENG_DLLPUBLIC SAL_LOPLUGIN_ANNOTATE("crosscast") MathLayouter
+ {
+@@ -45,6 +63,18 @@ public:
+     /// OMML을 그릴 수 없으면 false
+     virtual bool layoutMath(const OUString& rXml, MathLayout& rLayout) = 0;
+ 
++    /** 이 문서를 화면 없는 편집기로 써서 rField를 고치기 시작한다. 문서는 initNew()로 연 것이어야 한다.
++        StarMath로 옮기면 잃는 것이 있는 수식이면 false이고, 그때는 필드를 고치지 말아야 한다 */
++    virtual bool startEdit(const MathField& rField) = 0;
++    /// 누른 자리에서 가장 가까운 곳으로 커서를 옮긴다. bExtend면 고른 범위를 넓힌다
++    virtual void moveTo(const basegfx::B2DPoint& rPos, bool bExtend) = 0;
++    /// 수식이 쓰지 않는 키이거나, 화살표로 더 갈 곳이 없으면 false
++    virtual bool keyInput(const KeyEvent& rKEvt) = 0;
++    virtual void insertText(const OUString& rText) = 0;
++    /// StarMath 명령을 넣고 첫 빈칸을 고른다
++    virtual void insertCommand(const OUString& rCommand) = 0;
++    virtual MathEditState getEditState() = 0;
++
+ protected:
+     MathLayouter();
+     ~MathLayouter() {}
+@@ -57,6 +87,11 @@ class EDITENG_DLLPUBLIC MathField final : public SvxFieldData
+     OUString maText;
+     sal_Int32 mnHeight = 0; ///< 읽을 때의 글자 크기(1/100pt). 0이면 모름
+     Color maColor = COL_AUTO; ///< 읽을 때의 글자색
++    /// 고치는 동안의 모양. 화면에만 쓰고 GetState()에는 넣지 않는다
++    std::shared_ptr<const MathLayout> m_pLive;
++
++    /// 고친 수식의 mnHeight. 글자 크기로 나올 수 없는 값이라 저장할 때 크기를 늘 적게 된다
++    static constexpr sal_Int32 EDITED_HEIGHT = 1;
+ 
+ public:
+     /// css::text::textfield::Type에 없는 번호
+@@ -66,6 +101,8 @@ public:
+     /// rState는 GetState()가 돌려준 글
+     MathField(const OUString& rState, OUString aText);
+     MathField(OUString aXml, OUString aText, float fHeight, Color aColor);
++    /// 편집기가 고친 수식. aColor는 지금의 글자색이고, pLive가 없으면 모양을 aXml에서 만든다
++    MathField(OUString aXml, OUString aText, Color aColor, std::shared_ptr<const MathLayout> pLive);
+ 
+     virtual std::unique_ptr<SvxFieldData> Clone() const override;
+     virtual bool operator==(const SvxFieldData&) const override;
+@@ -80,6 +117,8 @@ public:
+     bool IsHeightChanged(float fHeight) const;
+     bool IsColorChanged(Color aColor) const;
+     bool HasAutoColor() const { return maColor == COL_AUTO; }
++    /// 원본이 아니라 편집기가 새로 쓴 OMML인지
++    bool IsEdited() const { return mnHeight == EDITED_HEIGHT; }
+ 
+     /// 줄 하나를 차지하는 수식(m:oMathPara)이면 그 정렬
+     std::optional<SvxAdjust> GetParaAdjust() const;
+diff --git a/engine/include/oox/mathml/imexport.hxx b/engine/include/oox/mathml/imexport.hxx
+index 11f7c26..6089719 100644
+--- a/engine/include/oox/mathml/imexport.hxx
++++ b/engine/include/oox/mathml/imexport.hxx
+@@ -18,6 +18,7 @@
+ #include <sax/fshelper.hxx>
+ #include <tools/gen.hxx>
+ 
++#include <optional>
+ #include <vector>
+ 
+ namespace oox
+@@ -32,6 +33,17 @@ class XmlStreamBuilder;
+     비어 있다. */
+ OOX_DLLPUBLIC std::vector<XmlStreamBuilder> readMathXml(const OUString& rXml);
+ 
++/** 글머리: 수식을 한 줄로 푼 글. m:oMath가 여럿이면 "; "로 잇는다. 읽을 수 없는 XML이면 값이 없다 */
++OOX_DLLPUBLIC std::optional<OUString> getMathText(const OUString& rXml);
++
++/** 글머리: StarMath를 거쳐 다시 쓴 rNew가 rOriginal의 글과 구조를 잃지 않았는지. 글자의 빈칸과 빼기 기호의
++    모양, 색과 글꼴은 보지 않는다 */
++OOX_DLLPUBLIC bool isSameMath(const OUString& rOriginal, const OUString& rNew);
++
++/** 글머리: rOriginal에서 첫 m:oMath부터 마지막 m:oMath까지를 rFormula(m:oMath 하나)의 내용으로 바꾼다.
++    문단의 정렬처럼 StarMath가 모르는 겉은 그대로 남는다. 바꿀 수 없으면 비어 있다 */
++OOX_DLLPUBLIC OUString replaceMathContent(const OUString& rOriginal, const OUString& rFormula);
++
+ /** 글머리: 글줄 안 수식의 원본 XML을 다시 읽어, 아는 요소만으로 저장할 XML을 만든다. 잘못되었으면 비어 있다.
+ 
+     @param nHeight 새 글자 크기(1/100pt). 0이면 원본 그대로
+diff --git a/engine/oox/source/mathml/imexport.cxx b/engine/oox/source/mathml/imexport.cxx
+index c37e507..3a3eec0 100644
+--- a/engine/oox/source/mathml/imexport.cxx
++++ b/engine/oox/source/mathml/imexport.cxx
+@@ -29,6 +29,7 @@
+ 
+ #include <map>
+ #include <memory>
++#include <optional>
+ #include <string_view>
+ #include <utility>
+ #include <vector>
+@@ -584,6 +585,120 @@ std::vector<XmlStreamBuilder> readMathXml(const OUString& rXml)
+     return std::move(xHandler->m_aFormulas);
+ }
+ 
++namespace {
++
++/// 글머리: 요소마다의 개수. 글 조각, 구조의 칸, 성질은 빼고 센다
++std::map<sal_Int32, sal_Int32> lcl_countMathStructures(const std::vector<XmlStreamBuilder>& rFormulas)
++{
++    std::map<sal_Int32, sal_Int32> aCounts;
++    // m:oMath가 여럿이면 StarMath는 줄을 쌓은 것 하나로 쓴다
++    if (rFormulas.size() > 1)
++        aCounts[M_TOKEN(eqArr)] = 1;
++    for (XmlStreamBuilder aStream : rFormulas)
++    {
++        sal_Int32 nPropertyDepth = 0;
++        for (; !aStream.atEnd(); aStream.moveToNextTag())
++        {
++            const sal_Int32 nToken = aStream.currentToken();
++            const bool bOpening = nToken & TAG_OPENING;
++            const sal_Int32 nElement = nToken & ~(TAG_OPENING | TAG_CLOSING);
++            if (nPropertyDepth > 0 || getNamespace(nElement) != OOX_NS(officeMath)
++                || TokenMap::getUnicodeTokenName(getBaseToken(nElement)).endsWith("Pr"))
++            {
++                nPropertyDepth += bOpening ? 1 : -1;
++                continue;
++            }
++            if (!bOpening)
++                continue;
++            switch (nElement)
++            {
++                case M_TOKEN(oMath):
++                case M_TOKEN(r):
++                case M_TOKEN(t):
++                case M_TOKEN(e):
++                case M_TOKEN(num):
++                case M_TOKEN(den):
++                case M_TOKEN(sub):
++                case M_TOKEN(sup):
++                case M_TOKEN(deg):
++                case M_TOKEN(lim):
++                case M_TOKEN(fName):
++                case M_TOKEN(mr):
++                    break;
++                default:
++                    ++aCounts[nElement];
++            }
++        }
++    }
++    return aCounts;
++}
++
++OUString lcl_joinMathText(const std::vector<XmlStreamBuilder>& rFormulas)
++{
++    OUStringBuffer aText;
++    for (size_t i = 0; i < rFormulas.size(); ++i)
++    {
++        // 읽으면서 자리가 움직이므로 사본을 쓴다
++        XmlStreamBuilder aStream(rFormulas[i]);
++        aText.append((i ? u"; "_ustr : OUString()) + getLinearMathText(aStream));
++    }
++    return aText.makeStringAndClear();
++}
++
++OUString lcl_getComparableMathText(const OUString& rText)
++{
++    OUStringBuffer aText(rText.getLength());
++    for (sal_Int32 i = 0; i < rText.getLength(); ++i)
++    {
++        const sal_Unicode c = rText[i];
++        if (c <= ' ' || c == 0xA0 || (c >= 0x2000 && c <= 0x200B) || c == 0x202F || c == 0x205F
++            || c == 0x3000)
++            continue;
++        aText.append(c == 0x2212 ? u'-' : c);
++    }
++    return aText.makeStringAndClear();
++}
++
++}
++
++std::optional<OUString> getMathText(const OUString& rXml)
++{
++    const std::vector<XmlStreamBuilder> aFormulas = readMathXml(rXml);
++    if (aFormulas.empty())
++        return std::nullopt;
++    return lcl_joinMathText(aFormulas);
++}
++
++bool isSameMath(const OUString& rOriginal, const OUString& rNew)
++{
++    const std::vector<XmlStreamBuilder> aOriginal = readMathXml(rOriginal);
++    const std::vector<XmlStreamBuilder> aNew = readMathXml(rNew);
++    return !aOriginal.empty() && !aNew.empty()
++           && lcl_countMathStructures(aOriginal) == lcl_countMathStructures(aNew)
++           && lcl_getComparableMathText(lcl_joinMathText(aOriginal))
++                  == lcl_getComparableMathText(lcl_joinMathText(aNew));
++}
++
++OUString replaceMathContent(const OUString& rOriginal, const OUString& rFormula)
++{
++    static constexpr OUString aOpen = u"<m:oMath"_ustr;
++    static constexpr OUString aClose = u"</m:oMath>"_ustr;
++    // m:oMathPara와 m:oMathParaPr은 건너뛴다
++    sal_Int32 nStart = rOriginal.indexOf(aOpen);
++    while (nStart >= 0 && rOriginal.match("Para", nStart + aOpen.getLength()))
++        nStart = rOriginal.indexOf(aOpen, nStart + aOpen.getLength());
++    const sal_Int32 nContent = nStart < 0 ? 0 : rOriginal.indexOf('>', nStart) + 1;
++    const sal_Int32 nEnd = rOriginal.lastIndexOf(aClose);
++    const sal_Int32 nNewContent = rFormula.indexOf('>') + 1;
++    // 새 조각의 a:rPr를 다시 읽으려면 뿌리에 이름 공간이 있어야 한다
++    const sal_Int32 nNamespace = rOriginal.indexOf(" xmlns:a=\"");
++    if (nContent == 0 || nEnd < nContent || nNewContent == 0 || !rFormula.endsWith(aClose)
++        || nNamespace < 0 || nNamespace > rOriginal.indexOf('>'))
++        return OUString();
++    return OUString::Concat(rOriginal.subView(0, nContent)) + rFormula.subView(nNewContent)
++           + rOriginal.subView(nEnd + aClose.getLength());
++}
++
+ std::vector<OUString> rewriteMathXml(const OUString& rXml, sal_Int32 nHeight, bool bNewColor)
+ {
+     const rtl::Reference<MathXmlHandler> xHandler = lcl_parseMathXml(rXml, nHeight, bNewColor);
+diff --git a/engine/starmath/CppunitTest_starmath_qa_cppunit.mk b/engine/starmath/CppunitTest_starmath_qa_cppunit.mk
+index f56f669..786143a 100644
+--- a/engine/starmath/CppunitTest_starmath_qa_cppunit.mk
++++ b/engine/starmath/CppunitTest_starmath_qa_cppunit.mk
+@@ -60,6 +60,7 @@ $(eval $(call gb_CppunitTest_set_include,starmath_qa_cppunit,\
+ 
+ $(eval $(call gb_CppunitTest_add_exception_objects,starmath_qa_cppunit,\
+     starmath/qa/cppunit/test_cursor \
++    starmath/qa/cppunit/test_mathfield \
+     starmath/qa/cppunit/test_node \
+     starmath/qa/cppunit/test_nodetotextvisitors \
+     starmath/qa/cppunit/test_parse \
+@@ -75,6 +76,7 @@ $(eval $(call gb_CppunitTest_use_components,starmath_qa_cppunit,\
+     i18npool/util/i18npool \
+     package/source/xstor/xstor \
+     package/util/package2 \
++    oox/util/oox \
+     toolkit/util/tk \
+     sfx2/util/sfx \
+     ucb/source/core/ucb1 \
+diff --git a/engine/starmath/inc/unomodel.hxx b/engine/starmath/inc/unomodel.hxx
+index 931eed6..16a08ef 100644
+--- a/engine/starmath/inc/unomodel.hxx
++++ b/engine/starmath/inc/unomodel.hxx
+@@ -30,6 +30,9 @@
+ 
+ #include "format.hxx"
+ 
++#include <memory>
++#include <optional>
++
+ inline constexpr OUString PRTUIOPT_TITLE_ROW = u"TitleRow"_ustr;
+ inline constexpr OUString PRTUIOPT_FORMULA_TEXT = u"FormulaText"_ustr;
+ inline constexpr OUString PRTUIOPT_BORDER = u"Border"_ustr;
+@@ -98,8 +101,23 @@ public:
+ 
+     // editeng::MathLayouter
+     virtual bool layoutMath(const OUString& rXml, editeng::MathLayout& rLayout) override;
++    virtual bool startEdit(const editeng::MathField& rField) override;
++    virtual void moveTo(const basegfx::B2DPoint& rPos, bool bExtend) override;
++    virtual bool keyInput(const KeyEvent& rKEvt) override;
++    virtual void insertText(const OUString& rText) override;
++    virtual void insertCommand(const OUString& rCommand) override;
++    virtual editeng::MathEditState getEditState() override;
+ 
+ private:
++    /// 글머리: 고치고 있는 글줄 안 수식
++    struct MathEdit
++    {
++        OUString maOriginal; ///< 들어올 때의 OMML
++        OUString maCommands; ///< maState를 만든 때의 StarMath 글
++        editeng::MathEditState maState;
++    };
++    std::optional<MathEdit> m_oMathEdit;
++
+     OUString msOldWindowState; // imported window state
+     SmDocShell* GetSmDocShell() const;
+ };
+diff --git a/engine/starmath/inc/view.hxx b/engine/starmath/inc/view.hxx
+index 3b1d2a3..795437e 100644
+--- a/engine/starmath/inc/view.hxx
++++ b/engine/starmath/inc/view.hxx
+@@ -86,6 +86,14 @@ public:
+     }
+ };
+ 
++/** 글머리: 수식 개체의 화면과 글줄 안 수식이 같이 쓰는 글자 넣기. 넣을 글자가 없으면 false */
++bool SmInputChar(sal_uInt32 c, SmCursor& rCursor, OutputDevice& rDevice);
++
++/** 글머리: 같이 쓰는 키 처리. 식을 고치거나 커서를 옮기는 키가 아니면 false.
++    @param pWindow 복사와 붙이기에 쓸 클립보드의 창. 없으면 시스템 클립보드 */
++bool SmInputKey(const KeyEvent& rKEvt, SmCursor& rCursor, OutputDevice& rDevice,
++                vcl::Window* pWindow);
++
+ class SmGraphicWidget final : public weld::CustomWidgetController
+ {
+ public:
+diff --git a/engine/starmath/qa/cppunit/test_mathfield.cxx b/engine/starmath/qa/cppunit/test_mathfield.cxx
+new file mode 100644
+index 0000000..54e1655
+--- /dev/null
++++ b/engine/starmath/qa/cppunit/test_mathfield.cxx
+@@ -0,0 +1,239 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
++/*
++ * This file is part of the Collabora Office project.
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++// 글머리: 글줄 안 수식을 화면 없이 고치는 SmModel의 editeng::MathLayouter 부분
++
++#include <sal/config.h>
++#include <test/bootstrapfixture.hxx>
++
++#include <document.hxx>
++#include <editeng/MathField.hxx>
++#include <smdll.hxx>
++#include <sfx2/sfxmodelfactory.hxx>
++#include <tools/color.hxx>
++#include <vcl/event.hxx>
++#include <vcl/keycodes.hxx>
++
++#include <algorithm>
++#include <chrono>
++#include <cstdlib>
++#include <fstream>
++#include <iostream>
++#include <string>
++
++namespace
++{
++constexpr OUString aNamespaces
++    = u" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\""
++      " xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\""_ustr;
++constexpr OUString aRunA = u"<m:r><m:t>a</m:t></m:r>"_ustr;
++constexpr OUString aFraction = u"<m:f><m:num><m:r><m:t>a</m:t></m:r></m:num>"
++                               "<m:den><m:r><m:t>b</m:t></m:r></m:den></m:f>"_ustr;
++
++OUString inlineMath(const OUString& rContent)
++{
++    return "<m:oMath" + aNamespaces + ">" + rContent + "</m:oMath>";
++}
++
++class Test : public test::BootstrapFixture
++{
++    rtl::Reference<SmDocShell> m_xDocShell;
++
++public:
++    virtual void setUp() override
++    {
++        BootstrapFixture::setUp();
++        SmGlobals::ensure();
++        m_xDocShell = new SmDocShell(SfxModelFlags::EMBEDDED_OBJECT);
++        m_xDocShell->DoInitNew(SfxNewDocumentMacros::Disallow);
++    }
++
++    virtual void tearDown() override
++    {
++        m_xDocShell->DoClose();
++        m_xDocShell.clear();
++        BootstrapFixture::tearDown();
++    }
++
++    editeng::MathLayouter& getEditor()
++    {
++        auto* pEditor = dynamic_cast<editeng::MathLayouter*>(m_xDocShell->GetModel().get());
++        CPPUNIT_ASSERT(pEditor);
++        return *pEditor;
++    }
++
++    bool start(const OUString& rXml)
++    {
++        return getEditor().startEdit(editeng::MathField(rXml, u"a"_ustr, 18, COL_AUTO));
++    }
++
++    bool press(sal_uInt16 nCode, sal_Unicode c = 0)
++    {
++        return getEditor().keyInput(KeyEvent(c, vcl::KeyCode(nCode)));
++    }
++
++    void testEditInFraction()
++    {
++        const OUString aXml = inlineMath(aFraction);
++        CPPUNIT_ASSERT(start(aXml));
++        editeng::MathEditState aState = getEditor().getEditState();
++        CPPUNIT_ASSERT(!aState.mbEdited);
++        CPPUNIT_ASSERT_EQUAL(aXml, aState.maXml);
++        CPPUNIT_ASSERT(aState.mpLayout);
++        const double fWidth = aState.mpLayout->mfWidth;
++        // 분자를 누르고 친다
++        getEditor().moveTo(basegfx::B2DPoint(fWidth / 2 + 0.01, -aState.mpLayout->mfAscent), false);
++        getEditor().insertText(u"x"_ustr);
++        aState = getEditor().getEditState();
++        CPPUNIT_ASSERT(aState.mbEdited);
++        CPPUNIT_ASSERT(!aState.mbEmpty);
++        CPPUNIT_ASSERT(aState.maText == "ax/b" || aState.maText == "xa/b");
++        CPPUNIT_ASSERT(aState.mpLayout);
++        CPPUNIT_ASSERT_GREATER(fWidth, aState.mpLayout->mfWidth);
++        // 커서는 분자에 있으므로 기준선보다 위에서 끝나고 수식의 너비 안이다
++        CPPUNIT_ASSERT(!aState.maCaret.isEmpty());
++        CPPUNIT_ASSERT_LESS(0.0, aState.maCaret.getMaxY());
++        CPPUNIT_ASSERT_GREATER(0.0, aState.maCaret.getMinX());
++        CPPUNIT_ASSERT_LESS(aState.mpLayout->mfWidth, aState.maCaret.getMinX());
++        CPPUNIT_ASSERT(aState.maSelection.isEmpty());
++
++        // 고친 필드는 편집 중의 모양을 그대로 보이고, 저장할 글에는 그 모양이 없다
++        const editeng::MathField aField(aState.maXml, aState.maText, COL_AUTO, aState.mpLayout);
++        CPPUNIT_ASSERT(aField.IsEdited());
++        CPPUNIT_ASSERT(aField.IsHeightChanged(18));
++        CPPUNIT_ASSERT(aField.GetLayout() == aState.mpLayout);
++        CPPUNIT_ASSERT(editeng::MathField(aField.GetState(), aField.GetText()).IsEdited());
++        // 다시 들어갈 수 있다
++        CPPUNIT_ASSERT(getEditor().startEdit(aField));
++    }
++
++    void testDeleteStructure()
++    {
++        CPPUNIT_ASSERT(start(inlineMath(aFraction)));
++        const double fWidth = getEditor().getEditState().mpLayout->mfWidth;
++        getEditor().moveTo(basegfx::B2DPoint(fWidth, 0), false);
++        // 구조는 한 번 골라진 뒤에야 지워진다
++        CPPUNIT_ASSERT(press(KEY_BACKSPACE));
++        editeng::MathEditState aState = getEditor().getEditState();
++        CPPUNIT_ASSERT(!aState.mbEdited);
++        CPPUNIT_ASSERT(!aState.maSelection.isEmpty());
++        CPPUNIT_ASSERT(press(KEY_BACKSPACE));
++        CPPUNIT_ASSERT(getEditor().getEditState().mbEmpty);
++    }
++
++    void testEmptyKeepsLastMath()
++    {
++        const OUString aXml = inlineMath(aRunA);
++        CPPUNIT_ASSERT(start(aXml));
++        CPPUNIT_ASSERT(press(KEY_DELETE));
++        editeng::MathEditState aState = getEditor().getEditState();
++        CPPUNIT_ASSERT(aState.mbEdited);
++        CPPUNIT_ASSERT(aState.mbEmpty);
++        CPPUNIT_ASSERT_EQUAL(aXml, aState.maXml);
++        getEditor().insertText(u"b"_ustr);
++        aState = getEditor().getEditState();
++        CPPUNIT_ASSERT(!aState.mbEmpty);
++        CPPUNIT_ASSERT_EQUAL(u"b"_ustr, aState.maText);
++    }
++
++    void testKeysAtEdges()
++    {
++        CPPUNIT_ASSERT(!press(KEY_RIGHT)); // 아직 고치는 수식이 없다
++        CPPUNIT_ASSERT(start(inlineMath(aRunA)));
++        CPPUNIT_ASSERT(!press(KEY_LEFT));
++        CPPUNIT_ASSERT(press(KEY_RIGHT));
++        CPPUNIT_ASSERT(!press(KEY_RIGHT));
++        CPPUNIT_ASSERT(!press(KEY_ESCAPE, 27));
++        CPPUNIT_ASSERT(!press(KEY_TAB, '\t'));
++        CPPUNIT_ASSERT(!press(KEY_B | KEY_MOD1, 'b'));
++        CPPUNIT_ASSERT(!getEditor().getEditState().mbEdited);
++        CPPUNIT_ASSERT(press(KEY_B, 'b'));
++        CPPUNIT_ASSERT_EQUAL(u"ab"_ustr, getEditor().getEditState().maText);
++    }
++
++    void testKeepsParagraphFrame()
++    {
++        const OUString aHead = "<m:oMathPara" + aNamespaces
++                               + "><m:oMathParaPr><m:jc m:val=\"centerGroup\"></m:jc>"
++                                 "</m:oMathParaPr><m:oMath>";
++        const OUString aTail = u"</m:oMath></m:oMathPara>"_ustr;
++        CPPUNIT_ASSERT(start(aHead + aRunA + aTail));
++        getEditor().insertCommand(u"sqrt{<?>}"_ustr);
++        getEditor().insertText(u"2"_ustr);
++        const editeng::MathEditState aState = getEditor().getEditState();
++        CPPUNIT_ASSERT_EQUAL(u"√2a"_ustr, aState.maText);
++        CPPUNIT_ASSERT(aState.maXml.startsWith(aHead));
++        CPPUNIT_ASSERT(aState.maXml.endsWith(aTail));
++    }
++
++    void testLossyMathIsRejected()
++    {
++        // StarMath에는 네모 테두리가 없다
++        CPPUNIT_ASSERT(!start(inlineMath("<m:borderBox><m:e>" + aRunA + "</m:e></m:borderBox>")));
++        CPPUNIT_ASSERT(!start(u"<m:oMath><m:r>"_ustr));
++        CPPUNIT_ASSERT(getEditor().getEditState().maXml.isEmpty());
++        // 이름 공간이 없으면 고친 조각의 색을 다시 읽을 수 없다
++        CPPUNIT_ASSERT(!start("<m:oMath xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/"
++                              "2006/math\">"
++                              + aRunA + "</m:oMath>"));
++    }
++
++    /// extract-math.py가 뽑은 수식으로 고칠 수 없는 비율과 키 하나의 시간을 잰다
++    void testSamples()
++    {
++        const char* pPath = std::getenv("HANJARI_MATH_SAMPLES");
++        if (!pPath)
++            return;
++        std::ifstream aFile(pPath);
++        CPPUNIT_ASSERT(aFile.is_open());
++        using Clock = std::chrono::steady_clock;
++        using Milliseconds = std::chrono::duration<double, std::milli>;
++        int nAll = 0;
++        int nRejected = 0;
++        double fSum = 0;
++        double fMax = 0;
++        for (std::string aLine; std::getline(aFile, aLine);)
++        {
++            if (aLine.empty())
++                continue;
++            ++nAll;
++            if (!start(OUString::fromUtf8(aLine)))
++            {
++                ++nRejected;
++                std::cerr << "math rejected: " << m_xDocShell->GetText().toUtf8() << "\n  " << aLine
++                          << std::endl;
++                continue;
++            }
++            const auto nStart = Clock::now();
++            press(KEY_X, 'x');
++            CPPUNIT_ASSERT(getEditor().getEditState().mbEdited);
++            const double fTime = Milliseconds(Clock::now() - nStart).count();
++            fSum += fTime;
++            fMax = std::max(fMax, fTime);
++        }
++        std::cerr << "math samples " << nAll << ", rejected " << nRejected << ", key avg "
++                  << fSum / std::max(1, nAll - nRejected) << " ms, max " << fMax << " ms"
++                  << std::endl;
++    }
++
++    CPPUNIT_TEST_SUITE(Test);
++    CPPUNIT_TEST(testEditInFraction);
++    CPPUNIT_TEST(testDeleteStructure);
++    CPPUNIT_TEST(testEmptyKeepsLastMath);
++    CPPUNIT_TEST(testKeysAtEdges);
++    CPPUNIT_TEST(testKeepsParagraphFrame);
++    CPPUNIT_TEST(testLossyMathIsRejected);
++    CPPUNIT_TEST(testSamples);
++    CPPUNIT_TEST_SUITE_END();
++};
++
++CPPUNIT_TEST_SUITE_REGISTRATION(Test);
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/starmath/qa/extract-math.py b/engine/starmath/qa/extract-math.py
+new file mode 100644
+index 0000000..45d58ba
+--- /dev/null
++++ b/engine/starmath/qa/extract-math.py
+@@ -0,0 +1,33 @@
++#!/usr/bin/env python3
++# 글머리: pptx, xlsx, docx에서 수식(OMML)을 뽑아 한 줄에 하나씩 적는다.
++# test_mathfield.cxx의 testSamples가 읽어 고칠 수 없는 비율과 키 하나의 시간을 잰다.
++#   python3 -I extract-math.py 폴더나파일... > 수식.txt
++#   HANJARI_MATH_SAMPLES=수식.txt make CppunitTest_starmath_qa_cppunit
++import pathlib
++import re
++import sys
++import zipfile
++
++NAMESPACES = (' xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"'
++              ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
++              ' xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"')
++FORMULA = re.compile(r'<m:oMathPara[ >].*?</m:oMathPara>|<m:oMath[ >].*?</m:oMath>', re.S)
++seen = set()
++for argument in map(pathlib.Path, sys.argv[1:]):
++    for path in sorted(argument.rglob('*')) if argument.is_dir() else [argument]:
++        if path.suffix.lower() not in ('.pptx', '.xlsx', '.docx'):
++            continue
++        try:
++            with zipfile.ZipFile(path) as package:
++                parts = [package.read(name).decode('utf-8', 'replace')
++                         for name in package.namelist() if name.endswith('.xml')]
++        except (OSError, zipfile.BadZipFile) as error:
++            print(path, error, file=sys.stderr)
++            continue
++        for part in parts:
++            for formula in FORMULA.findall(part):
++                # 뿌리에 이미 적힌 이름 공간은 지우고 셋을 새로 적는다
++                root, rest = formula.split('>', 1)
++                root = re.sub(r'\s+xmlns(:\w+)?="[^"]*"', '', root)
++                seen.add((root + NAMESPACES + '>' + rest).replace('\r', '').replace('\n', ' '))
++print('\n'.join(sorted(seen)))
+diff --git a/engine/starmath/source/unomodel.cxx b/engine/starmath/source/unomodel.cxx
+index 66c71c1..debaad6 100644
+--- a/engine/starmath/source/unomodel.cxx
++++ b/engine/starmath/source/unomodel.cxx
+@@ -20,13 +20,18 @@
+ #include <sal/config.h>
+ #include <sal/log.hxx>
+ 
++#include <cmath>
++#include <memory>
+ #include <utility>
+ 
+ #include <o3tl/any.hxx>
+ #include <sfx2/printer.hxx>
+ #include <svl/itemprop.hxx>
+ #include <svl/itemset.hxx>
++#include <vcl/event.hxx>
++#include <vcl/keycodes.hxx>
+ #include <vcl/svapp.hxx>
++#include <vcl/virdev.hxx>
+ #include <unotools/localedatawrapper.hxx>
+ #include <vcl/settings.hxx>
+ #include <vcl/print.hxx>
+@@ -34,6 +39,7 @@
+ #include <com/sun/star/beans/PropertyAttribute.hpp>
+ #include <com/sun/star/formula/SymbolDescriptor.hpp>
+ #include <com/sun/star/awt/Size.hpp>
++#include <comphelper/memorystream.hxx>
+ #include <comphelper/propertysetinfo.hxx>
+ #include <comphelper/propertyvalue.hxx>
+ #include <comphelper/sequence.hxx>
+@@ -46,11 +52,13 @@
+ #include <basegfx/polygon/b2dpolygontools.hxx>
+ #include <editeng/paperinf.hxx>
+ #include <oox/mathml/importutils.hxx>
++#include <sax/fshelper.hxx>
+ #include <unotools/moduleoptions.hxx>
+ #include <tools/mapunit.hxx>
+ #include <tools/stream.hxx>
+ 
+ #include <unomodel.hxx>
++#include <cursor.hxx>
+ #include <document.hxx>
+ #include <view.hxx>
+ #include <symbol.hxx>
+@@ -1248,53 +1256,262 @@ public:
+             add(*pNode, basegfx::B2DPolyPolygon(rPart));
+     }
+ };
+-}
+ 
+-bool SmModel::layoutMath(const OUString& rXml, editeng::MathLayout& rLayout)
++/// 글머리: 모양은 글자 크기에 비례하므로 크게 배치해 반올림을 줄이고 1로 나눈다
++constexpr tools::Long nMathFontHeight = 2000;
++
++/// 글머리: 글자 너비가 SmDocShell::ArrangeFormula()와 같게 나오도록 기본 장치를 맞춘다
++struct MathDevice
++{
++    OutputDevice& m_rDev;
++
++    MathDevice()
++        : m_rDev(SmModule::get()->GetDefaultVirtualDev())
++    {
++        m_rDev.SetMapMode(MapMode(SmMapUnit()));
++        m_rDev.Push(vcl::PushFlags::FONT | vcl::PushFlags::TEXTLAYOUTMODE
++                    | vcl::PushFlags::TEXTLANGUAGE);
++        m_rDev.SetLayoutMode(vcl::text::ComplexTextLayoutFlags::Default);
++        m_rDev.SetDigitLanguage(LANGUAGE_ENGLISH);
++    }
++    ~MathDevice() { m_rDev.Pop(); }
++    MathDevice(const MathDevice&) = delete;
++    MathDevice& operator=(const MathDevice&) = delete;
++};
++
++OUString lcl_readMathCommands(std::vector<oox::formulaimport::XmlStreamBuilder> aFormulas)
+ {
+-    SolarMutexGuard aGuard;
+     OUString aText;
+-    for (oox::formulaimport::XmlStreamBuilder& rFormula : oox::formulaimport::readMathXml(rXml))
++    for (oox::formulaimport::XmlStreamBuilder& rFormula : aFormulas)
+         aText += (aText.isEmpty() ? u""_ustr : u" newline "_ustr)
+                  + SmOoxmlImport(rFormula).ConvertToStarMath();
+-    if (aText.isEmpty())
+-        return false;
+-
+-    SmParser5 aParser;
+-    const std::unique_ptr<SmTableNode> pTree = aParser.Parse(aText);
+-    if (!pTree || aParser.GetError())
+-        return false;
++    return aText;
++}
+ 
+-    // 모양은 글자 크기에 비례하므로 크게 배치해 반올림을 줄이고 1로 나눈다
+-    constexpr tools::Long nFontHeight = 2000;
++SmFormat lcl_createMathFormat(const OUString& rXml)
++{
+     SmFormat aFormat(SmModule::get()->GetConfig()->GetStandardFormat());
+-    aFormat.SetBaseSizeAndFonts(Size(0, nFontHeight));
++    aFormat.SetBaseSizeAndFonts(Size(0, nMathFontHeight));
+     // 글 사이의 수식은 오피스처럼 분수와 한계를 작게 그린다
+     aFormat.SetTextmode(!rXml.startsWith("<m:oMathPara"));
+     aFormat.SetHorAlign(rXml.indexOf("<m:jc m:val=\"center\"") >= 0  ? SmHorAlign::Center
+                         : rXml.indexOf("<m:jc m:val=\"right\"") >= 0 ? SmHorAlign::Right
+                                                                       : SmHorAlign::Left);
++    return aFormat;
++}
++
++/// 글머리: 배치가 끝난 수식의 모양. 그리지 못한 글자가 있으면 false
++bool lcl_createMathLayout(SmTableNode& rTree, const MathDevice& rDevice,
++                          editeng::MathLayout& rLayout)
++{
++    const double fBaseline = rTree.GetFormulaBaseline();
++    rLayout.mfWidth = double(rTree.GetItalicWidth()) / nMathFontHeight;
++    rLayout.mfAscent = (fBaseline - rTree.GetTop()) / nMathFontHeight;
++    rLayout.mfDescent = (rTree.GetBottom() - fBaseline) / nMathFontHeight;
++    SmOutlineVisitor aVisitor(rDevice.m_rDev, rLayout,
++                              basegfx::utils::createScaleTranslateB2DHomMatrix(
++                                  1.0 / nMathFontHeight, 1.0 / nMathFontHeight,
++                                  -double(rTree.GetItalicLeft()) / nMathFontHeight,
++                                  -fBaseline / nMathFontHeight));
++    rTree.Accept(&aVisitor);
++    return aVisitor.isComplete();
++}
++
++/// 글머리: 문서가 가진 수식을 배치해서 준다. 방문자들이 const를 받지 않는다
++SmTableNode& lcl_getArrangedTree(SmDocShell& rDocShell)
++{
++    rDocShell.ArrangeFormula();
++    return const_cast<SmTableNode&>(*rDocShell.GetFormulaTree());
++}
++
++/// 글머리: 지금 수식을 rOriginal의 겉에 넣은 OMML
++OUString lcl_writeMath(SmDocShell& rDocShell, const OUString& rOriginal)
++{
++    const rtl::Reference<comphelper::UNOMemoryStream> xStream(new comphelper::UNOMemoryStream);
++    const auto pSerializer = std::make_shared<sax_fastparser::FastSerializerHelper>(
++        xStream->getOutputStream(), false);
++    rDocShell.writeFormulaOoxml(pSerializer, oox::core::ISOIEC_29500_2008,
++                                oox::drawingml::DOCUMENT_PPTX,
++                                oox::FormulaImExportBase::eFormulaAlign::INLINE);
++    pSerializer->endDocument();
++    uno::Sequence<sal_Int8> aBytes;
++    const sal_Int32 nLength = static_cast<sal_Int32>(xStream->getLength());
++    xStream->seek(0);
++    xStream->readBytes(aBytes, nLength);
++    return oox::formulaimport::replaceMathContent(
++        rOriginal, OUString(reinterpret_cast<const char*>(aBytes.getConstArray()),
++                            aBytes.getLength(), RTL_TEXTENCODING_UTF8));
++}
++}
++
++bool SmModel::layoutMath(const OUString& rXml, editeng::MathLayout& rLayout)
++{
++    SolarMutexGuard aGuard;
++    const OUString aText = lcl_readMathCommands(oox::formulaimport::readMathXml(rXml));
++    if (aText.isEmpty())
++        return false;
+ 
+-    OutputDevice& rDev = SmModule::get()->GetDefaultVirtualDev();
+-    rDev.SetMapMode(MapMode(SmMapUnit()));
+-    const auto aDevGuard = rDev.ScopedPush(vcl::PushFlags::FONT | vcl::PushFlags::TEXTLAYOUTMODE
+-                                           | vcl::PushFlags::TEXTLANGUAGE);
+-    rDev.SetLayoutMode(vcl::text::ComplexTextLayoutFlags::Default);
+-    rDev.SetDigitLanguage(LANGUAGE_ENGLISH);
++    SmParser5 aParser;
++    const std::unique_ptr<SmTableNode> pTree = aParser.Parse(aText);
++    if (!pTree || aParser.GetError())
++        return false;
++
++    const SmFormat aFormat(lcl_createMathFormat(rXml));
++    const MathDevice aDevice;
+     pTree->Prepare(aFormat, *GetSmDocShell(), 0);
+-    pTree->Arrange(rDev, aFormat);
++    pTree->Arrange(aDevice.m_rDev, aFormat);
++    return lcl_createMathLayout(*pTree, aDevice, rLayout) && !rLayout.maShapes.empty()
++           && rLayout.mfWidth > 0;
++}
+ 
+-    const double fBaseline = pTree->GetFormulaBaseline();
+-    rLayout.mfWidth = double(pTree->GetItalicWidth()) / nFontHeight;
+-    rLayout.mfAscent = (fBaseline - pTree->GetTop()) / nFontHeight;
+-    rLayout.mfDescent = (pTree->GetBottom() - fBaseline) / nFontHeight;
+-    SmOutlineVisitor aVisitor(rDev, rLayout,
+-                              basegfx::utils::createScaleTranslateB2DHomMatrix(
+-                                  1.0 / nFontHeight, 1.0 / nFontHeight,
+-                                  -double(pTree->GetItalicLeft()) / nFontHeight,
+-                                  -fBaseline / nFontHeight));
+-    pTree->Accept(&aVisitor);
+-    return aVisitor.isComplete() && !rLayout.maShapes.empty() && rLayout.mfWidth > 0;
++bool SmModel::startEdit(const editeng::MathField& rField)
++{
++    SolarMutexGuard aGuard;
++    m_oMathEdit.reset();
++    const OUString& rXml = rField.GetXml();
++    const OUString aCommands = lcl_readMathCommands(oox::formulaimport::readMathXml(rXml));
++    if (aCommands.isEmpty())
++        return false;
++
++    SmDocShell& rDocShell = *GetSmDocShell();
++    // layoutMath()와 들여오기가 쓰는 파서
++    rDocShell.SetSmSyntaxVersion(5);
++    rDocShell.SetFormat(lcl_createMathFormat(rXml));
++    // 글이 앞의 수식과 같으면 SetText()가 다시 읽지 않아 고치던 트리가 남는다
++    rDocShell.SetText(OUString());
++    rDocShell.SetText(aCommands);
++    if (rDocShell.GetParser()->GetError()
++        || !oox::formulaimport::isSameMath(rXml, lcl_writeMath(rDocShell, rXml)))
++    {
++        SAL_INFO("starmath.ooxml", "math field cannot be edited: " << rXml);
++        return false;
++    }
++
++    auto pLayout = std::make_shared<editeng::MathLayout>();
++    if (!lcl_createMathLayout(lcl_getArrangedTree(rDocShell), MathDevice(), *pLayout))
++        return false;
++    m_oMathEdit.emplace();
++    m_oMathEdit->maOriginal = rXml;
++    m_oMathEdit->maCommands = rDocShell.GetText();
++    m_oMathEdit->maState.maXml = rXml;
++    m_oMathEdit->maState.maText = rField.GetText();
++    m_oMathEdit->maState.mpLayout = std::move(pLayout);
++    return true;
++}
++
++void SmModel::moveTo(const basegfx::B2DPoint& rPos, bool bExtend)
++{
++    SolarMutexGuard aGuard;
++    if (!m_oMathEdit)
++        return;
++    SmDocShell& rDocShell = *GetSmDocShell();
++    const SmTableNode& rTree = lcl_getArrangedTree(rDocShell);
++    const Point aPos(std::lround(rPos.getX() * nMathFontHeight) + rTree.GetItalicLeft(),
++                     std::lround(rPos.getY() * nMathFontHeight) + rTree.GetFormulaBaseline());
++    const MathDevice aDevice;
++    SmCursor& rCursor = rDocShell.GetCursor();
++    rCursor.MoveTo(&aDevice.m_rDev, aPos, !bExtend);
++    if (bExtend)
++        return;
++    // SmGraphicWidget::MouseButtonDown()처럼 빈칸을 누르면 고른다
++    const SmNode* pNode = rTree.FindRectClosestTo(aPos);
++    if (pNode && pNode->GetType() == SmNodeType::Place && pNode->IsInsideRect(aPos))
++        rCursor.SelectPlace(pNode);
++}
++
++bool SmModel::keyInput(const KeyEvent& rKEvt)
++{
++    SolarMutexGuard aGuard;
++    if (!m_oMathEdit)
++        return false;
++    const vcl::KeyCode& rKey = rKEvt.GetKeyCode();
++    const sal_uInt16 nCode = rKey.GetCode();
++    const KeyFuncType eFunction = rKey.GetFunction();
++    const bool bArrow
++        = nCode == KEY_LEFT || nCode == KEY_RIGHT || nCode == KEY_UP || nCode == KEY_DOWN;
++    // Esc, Tab, Ctrl과 함께 누른 글쇠는 넣을 글자가 아니다
++    if (!bArrow && nCode != KEY_RETURN && nCode != KEY_DELETE && nCode != KEY_BACKSPACE
++        && eFunction != KeyFuncType::COPY && eFunction != KeyFuncType::CUT
++        && eFunction != KeyFuncType::PASTE
++        && (rKEvt.GetCharCode() < ' ' || (rKey.IsMod1() && !rKey.IsMod2())))
++        return false;
++
++    SmDocShell& rDocShell = *GetSmDocShell();
++    rDocShell.ArrangeFormula();
++    SmCursor& rCursor = rDocShell.GetCursor();
++    const SmCaretPos aBefore(rCursor.GetPosition());
++    const bool bHadSelection = rCursor.HasSelection();
++    const MathDevice aDevice;
++    // shortcut: 복사와 붙이기가 창의 클립보드를 모른다. 필드 편집에 복사를 붙일 때 창을 받는다
++    if (!SmInputKey(rKEvt, rCursor, aDevice.m_rDev, nullptr))
++        return false;
++    return !bArrow || bHadSelection || !(rCursor.GetPosition() == aBefore);
++}
++
++void SmModel::insertText(const OUString& rText)
++{
++    SolarMutexGuard aGuard;
++    if (!m_oMathEdit)
++        return;
++    SmDocShell& rDocShell = *GetSmDocShell();
++    rDocShell.ArrangeFormula();
++    const MathDevice aDevice;
++    for (sal_Int32 i = 0; i < rText.getLength();)
++        if (const sal_uInt32 c = rText.iterateCodePoints(&i); c >= ' ')
++            SmInputChar(c, rDocShell.GetCursor(), aDevice.m_rDev);
++}
++
++void SmModel::insertCommand(const OUString& rCommand)
++{
++    SolarMutexGuard aGuard;
++    if (m_oMathEdit)
++        GetSmDocShell()->GetCursor().InsertCommandText(rCommand, true);
++}
++
++editeng::MathEditState SmModel::getEditState()
++{
++    SolarMutexGuard aGuard;
++    if (!m_oMathEdit)
++        return {};
++    SmDocShell& rDocShell = *GetSmDocShell();
++    SmTableNode& rTree = lcl_getArrangedTree(rDocShell);
++    const MathDevice aDevice;
++    editeng::MathEditState& rState = m_oMathEdit->maState;
++    if (m_oMathEdit->maCommands != rDocShell.GetText())
++    {
++        m_oMathEdit->maCommands = rDocShell.GetText();
++        rState.mbEdited = true;
++        const OUString aXml = lcl_writeMath(rDocShell, m_oMathEdit->maOriginal);
++        const std::optional<OUString> oText = oox::formulaimport::getMathText(aXml);
++        SAL_WARN_IF(!oText, "starmath.ooxml", "edited math is not readable: " << aXml);
++        rState.mbEmpty = oText && oText->isEmpty();
++        if (oText && !oText->isEmpty())
++        {
++            rState.maXml = aXml;
++            rState.maText = *oText;
++        }
++        auto pLayout = std::make_shared<editeng::MathLayout>();
++        if (!lcl_createMathLayout(rTree, aDevice, *pLayout))
++            pLayout.reset();
++        rState.mpLayout = std::move(pLayout);
++    }
++
++    const auto toUnit = [&rTree](const tools::Rectangle& rRect) {
++        if (rRect.IsEmpty())
++            return basegfx::B2DRange();
++        const double fLeft = rTree.GetItalicLeft();
++        const double fBaseline = rTree.GetFormulaBaseline();
++        return basegfx::B2DRange((rRect.Left() - fLeft) / nMathFontHeight,
++                                 (rRect.Top() - fBaseline) / nMathFontHeight,
++                                 (rRect.Right() - fLeft) / nMathFontHeight,
++                                 (rRect.Bottom() - fBaseline) / nMathFontHeight);
++    };
++    const SmCursor& rCursor = rDocShell.GetCursor();
++    rState.maCaret = toUnit(rCursor.GetCaretRectangle(aDevice.m_rDev));
++    rState.maSelection = rCursor.HasSelection()
++                             ? toUnit(rCursor.GetSelectionRectangle(aDevice.m_rDev))
++                             : basegfx::B2DRange();
++    return rState;
+ }
+ 
+ Size SmModel::getFormulaSize() const
+diff --git a/engine/starmath/source/view.cxx b/engine/starmath/source/view.cxx
+index e53e534..79e9d3b 100644
+--- a/engine/starmath/source/view.cxx
++++ b/engine/starmath/source/view.cxx
+@@ -666,7 +666,9 @@ SmBracketType BracketTypeOf(sal_uInt32 c)
+     return SmBracketType::Round;
+ }
+ 
+-bool CharInput(sal_uInt32 c, SmCursor& rCursor, OutputDevice& rDevice)
++}
++
++bool SmInputChar(sal_uInt32 c, SmCursor& rCursor, OutputDevice& rDevice)
+ {
+     switch (c)
+     {
+@@ -728,59 +730,38 @@ bool CharInput(sal_uInt32 c, SmCursor& rCursor, OutputDevice& rDevice)
+     }
+     return true;
+ }
+-}
+ 
+-bool SmGraphicWidget::KeyInput(const KeyEvent& rKEvt)
++bool SmInputKey(const KeyEvent& rKEvt, SmCursor& rCursor, OutputDevice& rDevice,
++                vcl::Window* pWindow)
+ {
+-    if (rKEvt.GetKeyCode().GetCode() == KEY_F1)
+-    {
+-        GetView().StartMainHelp();
+-        return true;
+-    }
+-
+-    if (rKEvt.GetKeyCode().GetCode() == KEY_ESCAPE)
+-    {
+-        // Terminate possible InPlace mode
+-        return GetView().Escape();
+-    }
+-
+-    if (!SmViewShell::IsInlineEditEnabled())
+-        return GetView().KeyInput(rKEvt);
+-
+-    bool bConsumed = true;
+-
+-    SmCursor& rCursor = GetCursor();
+     switch (rKEvt.GetKeyCode().GetFunction())
+     {
+     case KeyFuncType::COPY:
+-        rCursor.Copy(&mrGraphicWindow);
++        rCursor.Copy(pWindow);
+         break;
+     case KeyFuncType::CUT:
+-        rCursor.Cut(&mrGraphicWindow);
++        rCursor.Cut(pWindow);
+         break;
+     case KeyFuncType::PASTE:
+-        rCursor.Paste(&mrGraphicWindow);
++        rCursor.Paste(pWindow);
+         break;
+     case KeyFuncType::UNDO:
+-        GetDoc()->Execute(o3tl::temporary(SfxRequest(*GetView().GetFrame(), SID_UNDO)));
+-        break;
+     case KeyFuncType::REDO:
+-        GetDoc()->Execute(o3tl::temporary(SfxRequest(*GetView().GetFrame(), SID_REDO)));
+-        break;
++        return false;
+     default:
+         switch (rKEvt.GetKeyCode().GetCode())
+         {
+             case KEY_LEFT:
+-                rCursor.Move(&GetOutputDevice(), MoveLeft, !rKEvt.GetKeyCode().IsShift());
++                rCursor.Move(&rDevice, MoveLeft, !rKEvt.GetKeyCode().IsShift());
+                 break;
+             case KEY_RIGHT:
+-                rCursor.Move(&GetOutputDevice(), MoveRight, !rKEvt.GetKeyCode().IsShift());
++                rCursor.Move(&rDevice, MoveRight, !rKEvt.GetKeyCode().IsShift());
+                 break;
+             case KEY_UP:
+-                rCursor.Move(&GetOutputDevice(), MoveUp, !rKEvt.GetKeyCode().IsShift());
++                rCursor.Move(&rDevice, MoveUp, !rKEvt.GetKeyCode().IsShift());
+                 break;
+             case KEY_DOWN:
+-                rCursor.Move(&GetOutputDevice(), MoveDown, !rKEvt.GetKeyCode().IsShift());
++                rCursor.Move(&rDevice, MoveDown, !rKEvt.GetKeyCode().IsShift());
+                 break;
+             case KEY_RETURN:
+                 if (!rKEvt.GetKeyCode().IsShift())
+@@ -789,20 +770,54 @@ bool SmGraphicWidget::KeyInput(const KeyEvent& rKEvt)
+             case KEY_DELETE:
+                 if (!rCursor.HasSelection())
+                 {
+-                    rCursor.Move(&GetOutputDevice(), MoveRight, false);
++                    rCursor.Move(&rDevice, MoveRight, false);
+                     if (rCursor.HasComplexSelection())
+                         break;
+                 }
+                 rCursor.Delete();
+                 break;
+             case KEY_BACKSPACE:
+-                rCursor.DeletePrev(&GetOutputDevice());
++                rCursor.DeletePrev(&rDevice);
+                 break;
+             default:
+-                if (!CharInput(rKEvt.GetCharCode(), rCursor, GetOutputDevice()))
+-                    bConsumed = GetView().KeyInput(rKEvt);
++                return SmInputChar(rKEvt.GetCharCode(), rCursor, rDevice);
+         }
+     }
++    return true;
++}
++
++bool SmGraphicWidget::KeyInput(const KeyEvent& rKEvt)
++{
++    if (rKEvt.GetKeyCode().GetCode() == KEY_F1)
++    {
++        GetView().StartMainHelp();
++        return true;
++    }
++
++    if (rKEvt.GetKeyCode().GetCode() == KEY_ESCAPE)
++    {
++        // Terminate possible InPlace mode
++        return GetView().Escape();
++    }
++
++    if (!SmViewShell::IsInlineEditEnabled())
++        return GetView().KeyInput(rKEvt);
++
++    bool bConsumed = true;
++
++    SmCursor& rCursor = GetCursor();
++    switch (rKEvt.GetKeyCode().GetFunction())
++    {
++    case KeyFuncType::UNDO:
++        GetDoc()->Execute(o3tl::temporary(SfxRequest(*GetView().GetFrame(), SID_UNDO)));
++        break;
++    case KeyFuncType::REDO:
++        GetDoc()->Execute(o3tl::temporary(SfxRequest(*GetView().GetFrame(), SID_REDO)));
++        break;
++    default:
++        if (!SmInputKey(rKEvt, rCursor, GetOutputDevice(), &mrGraphicWindow))
++            bConsumed = GetView().KeyInput(rKEvt);
++    }
+ 
+     GetView().InvalidateSlots();
+     CaretBlinkStop();
+@@ -885,7 +900,7 @@ bool SmGraphicWidget::Command(const CommandEvent& rCEvt)
+                 SmCursor& rCursor = GetCursor();
+                 OutputDevice& rDevice = GetOutputDevice();
+                 for (sal_Int32 i = 0; i < rText.getLength();)
+-                    CharInput(rText.iterateCodePoints(&i), rCursor, rDevice);
++                    SmInputChar(rText.iterateCodePoints(&i), rCursor, rDevice);
+                 bCallBase = false;
+             }
+             break;

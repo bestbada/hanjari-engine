@@ -1,0 +1,12 @@
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -107,3 +107,8 @@
+ 	width: min(560px, 86vw);
+ 	height: 200px;
+ }
++
++/* 폰의 창: 숫자 칸이 좁아 "12.93 cm"의 끝이 잘린다 */
++html.hanjari-phone .lokdialog_container .spinfieldcontainer { min-width: 96px; }
++/* 폰에는 Ctrl 글쇠가 없고 바로 아래에 저장 단추가 있다 */
++html.hanjari-phone .cool-annotation-edit > p:has(> small) { display: none; }

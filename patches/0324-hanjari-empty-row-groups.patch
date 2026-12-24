@@ -1,0 +1,81 @@
+diff --git a/engine/sc/source/filter/excel/xetable.cxx b/engine/sc/source/filter/excel/xetable.cxx
+--- a/engine/sc/source/filter/excel/xetable.cxx
++++ b/engine/sc/source/filter/excel/xetable.cxx
+@@ -17,6 +17,9 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <algorithm>
++#include <limits>
++
+ #include <xetable.hxx>
+ 
+ #include <map>
+@@ -1621,6 +1624,15 @@
+                 maLevelInfos[ nLevel ].mnScEndPos = pEntry->GetEnd();
+ }
+ 
++SCCOLROW XclExpOutlineBuffer::GetNextGroupedPos( SCCOLROW nScPos ) const
++{
++    // 바깥 묶음은 모두 0단계에 있다
++    for( size_t nIndex = 0, nCount = mpScOLArray ? mpScOLArray->GetCount( 0 ) : 0; nIndex < nCount; ++nIndex )
++        if( const ScOutlineEntry* pEntry = mpScOLArray->GetEntry( 0, nIndex ); pEntry && pEntry->GetEnd() >= nScPos )
++            return ::std::max( pEntry->GetStart(), nScPos );
++    return ::std::numeric_limits<SCCOLROW>::max();
++}
++
+ void XclExpOutlineBuffer::UpdateColRow( SCCOLROW nScPos )
+ {
+     if( !mpScOLArray )
+@@ -2775,6 +2787,8 @@
+     SCROW lastSameHiddenRow = -1;
+     sal_uInt16 nHeight = 0;
+     SCROW lastSameHeightRow = -1;
++    // 글머리: 빈 행이 이어지는 가운데 묶음이 시작되면 그 행부터 만들어야 묶음이 남는다
++    SCCOLROW nNextGroupedRow = maOutlineBfr.GetNextGroupedPos( nFrom );
+     // create the missing rows first
+     while( nFrom <= nXclRow )
+     {
+@@ -2790,17 +2804,20 @@
+         if ( !pPrevEntry || ( nFrom == nXclRow ) ||
+              ( maOutlineBfr.IsCollapsed() ) ||
+              ( maOutlineBfr.GetLevel() != 0 ) ||
++             ( static_cast<SCCOLROW>(nFrom) == nNextGroupedRow ) ||
+              ( bRowAlwaysEmpty && !pPrevEntry->IsEmpty() ) ||
+              ( bHidden != pPrevEntry->IsHidden() ) ||
+              ( nHeight != pPrevEntry->GetHeight() ) )
+         {
++            RowRef p = std::make_shared<XclExpRow>(GetRoot(), nFrom, maOutlineBfr, bRowAlwaysEmpty, bHidden, nHeight);
+             if( maOutlineBfr.GetLevel() > mnHighestOutlineLevel )
+             {
+                 mnHighestOutlineLevel = maOutlineBfr.GetLevel();
+             }
+-            RowRef p = std::make_shared<XclExpRow>(GetRoot(), nFrom, maOutlineBfr, bRowAlwaysEmpty, bHidden, nHeight);
+             maRowMap.emplace(nFrom, p);
+             pPrevEntry = std::move(p);
++            if( static_cast<SCCOLROW>(nFrom) == nNextGroupedRow )
++                nNextGroupedRow = maOutlineBfr.GetNextGroupedPos( nFrom + 1 );
+         }
+         ++nFrom;
+ 
+@@ -2811,7 +2828,7 @@
+              !( bRowAlwaysEmpty && !pPrevEntry->IsEmpty() ) &&
+              bHidden == pPrevEntry->IsHidden() && nHeight == pPrevEntry->GetHeight() )
+         {
+-            const SCROW nRunEnd = std::min(lastSameHiddenRow, lastSameHeightRow);
++            const SCROW nRunEnd = std::min({ lastSameHiddenRow, lastSameHeightRow, nNextGroupedRow - 1 });
+             if ( nRunEnd >= static_cast<SCROW>(nFrom) )
+                 nFrom = std::min<size_t>(nRunEnd + 1, nXclRow);
+         }
+diff --git a/engine/sc/source/filter/inc/xetable.hxx b/engine/sc/source/filter/inc/xetable.hxx
+--- a/engine/sc/source/filter/inc/xetable.hxx
++++ b/engine/sc/source/filter/inc/xetable.hxx
+@@ -611,6 +611,8 @@
+     /** Returns the first position from which on the state is the same at every position: no
+         open group and no collapsed group ending. */
+     SCCOLROW     GetFirstPosAfterGroups() const;
++    /** 글머리: nScPos부터 보아 묶음에 든 첫 자리. 없으면 가장 큰 값 */
++    SCCOLROW     GetNextGroupedPos( SCCOLROW nScPos ) const;
+ 
+ protected:
+     /** Constructs the outline buffer.

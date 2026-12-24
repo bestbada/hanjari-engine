@@ -1,0 +1,169 @@
+diff --git a/browser/src/control/Control.BackstageView.ts b/browser/src/control/Control.BackstageView.ts
+--- a/browser/src/control/Control.BackstageView.ts
++++ b/browser/src/control/Control.BackstageView.ts
+@@ -1369,12 +1369,56 @@
+ 			),
+ 		);
+ 
+-		this.contentArea.appendChild(
++		const column = (details: BackstageTemplates.DocumentProperty[]) =>
+ 			BackstageTemplates.infoPropertiesColumn(
+-				this.getDocumentProperties(),
++				this.getDocumentProperties().concat(details),
+ 				() => this.executeDocumentProperties(),
+-			),
+-		);
++			);
++		const first = column([]);
++		this.contentArea.appendChild(first);
++		if (!document.documentElement.lang.startsWith('ko')) return;
++
++		// 한자리: 기존 한자리처럼 편집한 때, 통계, 작성자도 보인다. 엔진이 답하면 다시 그린다
++		const answered = (e: any) => {
++			if (e.commandName !== '.uno:HanjariDocumentInfo') return;
++			this.map.off('commandvalues', answered);
++			if (first.isConnected)
++				first.replaceWith(column(this.getDocumentDetails(e.commandValues)));
++		};
++		this.map.on('commandvalues', answered);
++		app.socket.sendMessage('commandvalues command=.uno:HanjariDocumentInfo');
++	}
++
++	private getDocumentDetails(info: any): BackstageTemplates.DocumentProperty[] {
++		const date = (iso: string) => {
++			const when = new Date(iso || '');
++			return isNaN(when.getTime()) ? '' : (
++					when.toLocaleString('ko', { dateStyle: 'medium', timeStyle: 'short' })
++				);
++		};
++		const count = (n: number) =>
++			typeof n === 'number' ? n.toLocaleString('ko') : '';
++		const names: Record<string, string> = {
++			spreadsheet: '스프레드시트 제목',
++			presentation: '프레젠테이션 제목',
++		};
++		return [
++			{ label: '최종 편집', value: date(info.modified) },
++			{ label: '최종 편집자', value: info.modifiedBy },
++			{ label: '생성된 날짜', value: date(info.created) },
++			{ label: '단락', value: count(info.ParagraphCount) },
++			{ label: '단어', value: count(info.WordCount) },
++			{ label: '문자', value: count(info.NonWhitespaceCharacterCount) },
++			{ label: '공백이 있는 문자', value: count(info.CharacterCount) },
++			{ label: '작성자', value: info.author },
++			{
++				label: names[this.getDocTypeString()] || '문서 제목',
++				value: info.title,
++			},
++			{ label: '태그', value: info.keywords },
++			{ label: '제목', value: info.subject },
++			{ label: '코멘트', value: info.description },
++		];
+ 	}
+ 
+ 	private renderExportView(): void {
+@@ -1534,15 +1578,6 @@
+ 			});
+ 		}
+ 
+-		// 한자리: 기존 한자리의 통계 가운데 화면이 아는 단어·글자 수를 폰 첫 화면에 보인다
+-		if (document.documentElement.classList.contains('hanjari-phone'))
+-			properties.push({
+-				label: _('Word Counter'),
+-				value: this.map?.stateChangeHandler?.getItemValue(
+-					'.uno:StateWordCount',
+-				),
+-			});
+-
+ 		return properties;
+ 	}
+ 
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -173,6 +173,7 @@
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ #include <com/sun/star/beans/XPropertySetInfo.hpp>
+ #include <com/sun/star/container/XNameAccess.hpp>
++#include <com/sun/star/document/XDocumentProperties.hpp>
+ #include <com/sun/star/document/XTypeDetection.hpp>
+ #include <com/sun/star/frame/Desktop.hpp>
+ #include <com/sun/star/frame/DispatchResultEvent.hpp>
+@@ -9959,6 +9960,66 @@
+     return aStream.str();
+ }
+ 
++/// 한자리: 파일 탭의 첫 화면에 보일 편집한 때, 작성자, 통계
++static std::string getHanjariDocumentInfo(COKitDocument* pThis)
++{
++    SfxObjectShell* pObjectShell = getSfxObjectShell(pThis);
++    if (!pObjectShell)
++        return {};
++    cpo::uno::Reference<css::document::XDocumentProperties> xProps(
++        pObjectShell->getDocProperties());
++    if (!xProps.is())
++        return {};
++
++    const bool bText = doc_getDocumentType(pThis) == COKitDocumentType::TEXT;
++    if (bText)
++    {
++        // Word는 이 값을 물을 때 밀린 통계를 다시 센다
++        try
++        {
++            cpo::uno::Reference<css::beans::XPropertySet> xModel(pObjectShell->GetModel(),
++                                                                 cpo::uno::UNO_QUERY_THROW);
++            xModel->getPropertyValue(u"WordCount"_ustr);
++        }
++        catch (const cpo::uno::Exception&)
++        {
++            TOOLS_WARN_EXCEPTION("kit", "통계를 다시 세지 못함");
++        }
++    }
++
++    const auto toText = [](css::util::DateTime aWhen) {
++        if (!aWhen.Year)
++            return OUString();
++        aWhen.NanoSeconds = 0;
++        return OUString(utl::toISO8601(aWhen, true) + (aWhen.IsUTC ? u"Z"_ustr : OUString()));
++    };
++    tools::JsonWriter aJson;
++    aJson.put("commandName", ".uno:HanjariDocumentInfo");
++    {
++        auto aValues = aJson.startNode("commandValues");
++        aJson.put("modified", toText(xProps->getModificationDate()));
++        aJson.put("modifiedBy", xProps->getModifiedBy());
++        aJson.put("created", toText(xProps->getCreationDate()));
++        aJson.put("author", xProps->getAuthor());
++        aJson.put("title", xProps->getTitle());
++        aJson.put("subject", xProps->getSubject());
++        aJson.put("description", xProps->getDescription());
++        aJson.put("keywords", comphelper::string::convertCommaSeparated(xProps->getKeywords()));
++        if (bText)
++        {
++            const cpo::uno::Sequence<css::beans::NamedValue> aStats
++                = xProps->getDocumentStatistics();
++            for (const css::beans::NamedValue& rStat : aStats)
++            {
++                sal_Int32 nCount = 0;
++                if (rStat.Value >>= nCount)
++                    aJson.put(rStat.Name.toUtf8(), nCount);
++            }
++        }
++    }
++    return aJson.finishAndGetAsStdString();
++}
++
+ /// The default extension of the filter the document was loaded with, such as
+ /// "docx", lower case and without the "*." of the glob; empty without a filter.
+ static std::string getDocumentFormat(COKitDocument* pThis)
+@@ -10859,6 +10920,10 @@
+     {
+         return getDocHasPasswordToModify(this);
+     }
++    else if (aCommand == ".uno:HanjariDocumentInfo")
++    {
++        return getHanjariDocumentInfo(this);
++    }
+     else if (aCommand == ".uno:DocumentFormat")
+     {
+         return getDocumentFormat(this);
