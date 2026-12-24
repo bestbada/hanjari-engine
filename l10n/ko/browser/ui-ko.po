@@ -3816,7 +3816,7 @@ msgstr "충돌 보고서를 저장했습니다. 복사본을 저장해 지원 �
 
 #: src/control/CrashReportPrompt.ts:65
 msgid "%1 closed unexpectedly"
-msgstr "%1이(가) 예기치 않게 종료되었습니다"
+msgstr "%1가 예기치 않게 종료되었습니다"
 
 #: src/control/CrashReportPrompt.ts:77
 msgid "Do not ask again"
@@ -5339,7 +5339,7 @@ msgstr "전환"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:73
 msgid "Variant"
-msgstr "변형"
+msgstr "매개 변수"
 
 #: src/control/Notebookbar.ImpressTransitionTab.ts:89
 msgid "Duration"

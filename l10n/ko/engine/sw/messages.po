@@ -14203,7 +14203,7 @@ msgstr "개체 주위에 텍스트를 배치할 방식을 지정합니다."
 #: sw/uiconfig/swriter/ui/wrappage.ui:61
 msgctxt "wrappage|before"
 msgid "Be_fore"
-msgstr "앞(_F)"
+msgstr "왼쪽에만(_F)"
 
 #. tE9SC
 #: sw/uiconfig/swriter/ui/wrappage.ui:74
@@ -14215,7 +14215,7 @@ msgstr "공간이 충분하면 개체 왼쪽에 텍스트를 배치합니다."
 #: sw/uiconfig/swriter/ui/wrappage.ui:121
 msgctxt "wrappage|after"
 msgid "Aft_er"
-msgstr "뒤(_E)"
+msgstr "오른쪽에만(_E)"
 
 #. vpZfS
 #: sw/uiconfig/swriter/ui/wrappage.ui:134

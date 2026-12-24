@@ -2597,3 +2597,41 @@ msgstr "자동 고침 설정을 바꾸려면 로그인하십시오."
 msgctxt "STR_AUTOCORRECT_DIALOG_ALREADY_OPEN"
 msgid "AutoCorrect Options is open already, possibly for someone else editing this document. Try again once it is closed."
 msgstr "자동 고침 옵션이 이미 열려 있습니다. 이 문서를 편집하는 다른 사용자가 열었을 수 있습니다. 창이 닫힌 뒤 다시 시도하십시오."
+
+#: embeddedobj/source/inc/strings.hrc
+msgctxt "BTN_OVERWRITE_TEXT"
+msgid "Overwrite"
+msgstr "덮어쓰기"
+
+#: embeddedobj/source/inc/strings.hrc
+msgctxt "STR_OVERWRITE_LINK"
+msgid ""
+"You have made changes to the %{filename}, saving will overwrite the data from the inserted object.\n"
+"\n"
+"Do you still want to overwrite this data?"
+msgstr ""
+"%{filename} 파일이 바뀌었습니다. 저장하면 삽입한 개체의 데이터를 덮어씁니다.\n"
+"\n"
+"이 데이터를 덮어쓰시겠습니까?"
+
+#: embeddedobj/source/inc/strings.hrc
+msgctxt "STR_OVERWRITE_TEMP"
+msgid ""
+"You have changed the data in the inserted object which will be overwritten by updating the %{filename}.\n"
+"\n"
+"Do you still want to overwrite this data?"
+msgstr ""
+"삽입한 개체의 데이터가 바뀌었습니다. %{filename} 파일을 업데이트하면 이 데이터를 덮어씁니다.\n"
+"\n"
+"이 데이터를 덮어쓰시겠습니까?"
+
+#: embeddedobj/source/inc/strings.hrc
+msgctxt "STR_LINK_SOURCE_LOCKED"
+msgid ""
+"The source of this OLE link, %{filename}, is currently locked by %{owner}.\n"
+"\n"
+"Saving changes through this link will fail. Please close the file before editing."
+msgstr ""
+"이 OLE 링크의 원본인 %{filename} 파일을 지금 %{owner} 사용자가 잠그고 있습니다.\n"
+"\n"
+"이 링크로 변경 내용을 저장할 수 없습니다. 편집하기 전에 파일을 닫으십시오."

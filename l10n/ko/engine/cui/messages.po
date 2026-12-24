@@ -12278,3 +12278,9 @@ msgstr "줄의 시작과 끝에 금칙 문자 목록 적용"
 msgctxt "specialcharacters|decimallabel"
 msgid "Decimal:"
 msgstr "10진수:"
+
+#. 7sMg2
+#: cui/uiconfig/ui/asiantypography.ui:53
+msgctxt "asiantypography|checkApplySpacing"
+msgid "Apply spacing between Asian and non-Asian text"
+msgstr "한글·한자와 그 밖의 문자 사이에 간격 적용"

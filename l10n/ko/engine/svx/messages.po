@@ -2488,13 +2488,13 @@ msgstr "라틴-1 보충"
 #: include/svx/strings.hrc:1486
 msgctxt "RID_SUBSETMAP"
 msgid "Latin Extended-A"
-msgstr "라틴어 확장-A"
+msgstr "라틴 문자 확장-A"
 
 #. o4EF9
 #: include/svx/strings.hrc:1487
 msgctxt "RID_SUBSETMAP"
 msgid "Latin Extended-B"
-msgstr "라틴어 확장-B"
+msgstr "라틴 문자 확장-B"
 
 #. AwDCU
 #: include/svx/strings.hrc:1491
@@ -2518,7 +2518,7 @@ msgstr "조지아어 (확장)"
 #: include/svx/strings.hrc:1512
 msgctxt "RID_SUBSETMAP"
 msgid "Latin Extended Additional"
-msgstr "라틴 확장 추가"
+msgstr "라틴 문자 확장 추가"
 
 #. jzA5i
 #: include/svx/strings.hrc:1517
@@ -2566,7 +2566,7 @@ msgstr "조지아어 추가"
 #: include/svx/strings.hrc:1633
 msgctxt "RID_SUBSETMAP"
 msgid "Latin Extended-C"
-msgstr "라틴어 확장-C"
+msgstr "라틴 문자 확장-C"
 
 #. XSygw
 #: include/svx/strings.hrc:1658
@@ -2788,13 +2788,13 @@ msgstr "가나 확장-B"
 #: include/svx/strings.hrc:1795
 msgctxt "RID_SUBSETMAP"
 msgid "Latin Extended-F"
-msgstr "라틴 확장-F"
+msgstr "라틴 문자 확장-F"
 
 #. tjuhJ
 #: include/svx/strings.hrc:1796
 msgctxt "RID_SUBSETMAP"
 msgid "Latin Extended-G"
-msgstr "라틴 확장-G"
+msgstr "라틴 문자 확장-G"
 
 #. naYAA
 #: include/svx/strings.hrc:1797
@@ -8575,3 +8575,21 @@ msgstr "보안 레이블을 확인하지 못해 문서를 바꾸지 않았습니
 msgctxt "RID_SVXSTR_SECLABEL_READONLY"
 msgid "You can no longer edit this document, so its security label was not changed."
 msgstr "이 문서를 더 이상 편집할 수 없어 보안 레이블을 바꾸지 않았습니다."
+
+#. KycVH
+#: include/svx/strings.hrc:1484
+msgctxt "RID_SUBSETMAP"
+msgid "Basic Latin"
+msgstr "기본 라틴 문자"
+
+#. SqFfT
+#: include/svx/strings.hrc:1634
+msgctxt "RID_SUBSETMAP"
+msgid "Latin Extended-D"
+msgstr "라틴 문자 확장-D"
+
+#. GoPep
+#: include/svx/strings.hrc:1714
+msgctxt "RID_SUBSETMAP"
+msgid "Latin Extended-E"
+msgstr "라틴 문자 확장-E"
