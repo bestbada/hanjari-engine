@@ -10238,3 +10238,23 @@ msgstr "자동 저장을 켰습니다. 30초마다 원본에 저장합니다"
 
 msgid "AutoSave is off."
 msgstr "자동 저장을 껐습니다"
+
+#: src/control/Notebookbar.ImpressAnimationTab.ts
+msgid "Direction"
+msgstr "방향"
+
+#: src/control/Notebookbar.ImpressAnimationTab.ts
+msgid "Preview"
+msgstr "미리 보기"
+
+#: src/control/Notebookbar.ImpressAnimationTab.ts
+msgid "Rewind"
+msgstr "되감기"
+
+#: src/control/Notebookbar.ImpressAnimationTab.ts
+msgid "Repeat"
+msgstr "반복"
+
+#: src/control/Notebookbar.ImpressAnimationTab.ts
+msgid "Delay"
+msgstr "지연"
