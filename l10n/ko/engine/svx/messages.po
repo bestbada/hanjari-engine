@@ -8599,3 +8599,9 @@ msgstr "라틴 문자 확장-E"
 msgctxt "RID_SVXSTR_FRAMEDIR_SUPER"
 msgid "Use superordinate object settings"
 msgstr "상위 개체 설정 사용"
+
+#. B7YEa
+#: include/svx/strings.hrc:1463
+msgctxt "RID_SVXITEMS_PAGE_NUM_ARABIC"
+msgid "Arabic"
+msgstr "아라비아 숫자"
