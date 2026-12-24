@@ -1172,7 +1172,7 @@ msgstr "문서를 열려면 파일을 클릭합니다. 그러면 문서 형식�
 
 #: html/cool-help.html%2Bdiv.div.div.p:436-30
 msgid "Documents in <span class=\"productname\">{productname}</span> save automatically, but if you are concerned that a document is synchronized as quickly as possible you can also force saving using the <span class=\"ui\">File</span> menu’s <span class=\"ui\">Save</span> entry."
-msgstr "<span class=\"productname\">{productname}</span>의 문서는 자동으로 저장되지만, 문서가 최대한 빨리 동기화되도록 하려면 <span class=\"ui\">파일</span> 메뉴의 <span class=\"ui\">저장</span> 항목으로 강제 저장할 수도 있습니다."
+msgstr "<span class=\"productname\">{productname}</span>에서 문서를 저장하려면 <span class=\"ui\">파일</span> 메뉴의 <span class=\"ui\">저장</span> 항목을 사용합니다. <span class=\"ui\">자동 저장</span>을 켜면 30초마다 원본에 저장합니다."
 
 #: html/cool-help.html%2Bdiv.div.div.p:437-30
 msgid "Depending on the capabilities of your browser, the print window may appear or a “Download PDF export?” popup appears. You can print this PDF in your favorite PDF reader."
@@ -1180,7 +1180,7 @@ msgstr "브라우저의 기능에 따라 인쇄 창이 나타나거나 “PDF �
 
 #: html/cool-help.html%2Bdiv.div.div.p:438-30
 msgid "When closing a document, it is automatically saved if it has been changed."
-msgstr "문서를 닫을 때 변경된 내용이 있으면 자동으로 저장됩니다."
+msgstr "문서를 닫을 때 저장하지 않은 내용이 있으면 저장할지 묻습니다."
 
 #: html/cool-help.html%2Bdiv.div.div.p:444-7
 msgid "To open a document, either open it in <span class=\"productname\">{productname}</span> from your platform's file manager or use <span class=\"ui\">Open</span> on the <span class=\"ui\">File</span> tab."
@@ -1200,7 +1200,7 @@ msgstr "문서의 사본을 다른 이름으로 저장하려면 <span class=\"ui
 
 #: html/cool-help.html%2Bdiv.div.div.p:465-7
 msgid "Documents are automatically saved periodically, but if you want a document to be saved right away you can use <span class=\"ui\">Save</span> on the <span class=\"ui\">File</span> tab."
-msgstr "문서는 주기적으로 자동 저장되지만, 문서를 바로 저장하려면 <span class=\"ui\">파일</span> 탭의 <span class=\"ui\">저장</span>을 사용할 수 있습니다."
+msgstr "문서를 저장하려면 <span class=\"ui\">파일</span> 탭의 <span class=\"ui\">저장</span>을 사용합니다. <span class=\"ui\">자동 저장</span>을 켜면 바뀐 내용을 30초마다 원본에 저장합니다."
 
 #: html/cool-help.html%2Bdiv.div.div.p:471-7
 msgid "To print the document, use <span class=\"ui\">Print</span> on the <span class=\"ui\">File</span> tab."

@@ -3920,7 +3920,7 @@ msgstr "문서 이름"
 
 #: src/control/onboarding/OnboardingSteps.ts:37
 msgid "Select the name to rename the document. Every change is saved as you work."
-msgstr "이름을 선택하면 문서 이름을 바꿀 수 있습니다. 모든 변경 내용은 작업하는 동안 저장됩니다."
+msgstr "이름을 선택하면 문서 이름을 바꿀 수 있습니다. 자동 저장을 켜면 변경 내용을 30초마다 저장합니다."
 
 #: src/control/onboarding/OnboardingSteps.ts:44
 msgid "The tabs"
@@ -10229,3 +10229,12 @@ msgstr "Ctrl+S를 누르면 바로 저장합니다. 파일 탭에서는 다른 �
 
 msgid "Elements"
 msgstr "수식 요소"
+
+msgid "AutoSave"
+msgstr "자동 저장"
+
+msgid "AutoSave is on. Changes are saved to the original file every 30 seconds."
+msgstr "자동 저장을 켰습니다. 30초마다 원본에 저장합니다"
+
+msgid "AutoSave is off."
+msgstr "자동 저장을 껐습니다"
