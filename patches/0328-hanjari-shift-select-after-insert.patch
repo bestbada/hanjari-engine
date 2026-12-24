@@ -1,0 +1,28 @@
+diff --git a/engine/sc/source/ui/view/tabvwsh2.cxx b/engine/sc/source/ui/view/tabvwsh2.cxx
+index a6dbafc..1a4e746 100644
+--- a/engine/sc/source/ui/view/tabvwsh2.cxx
++++ b/engine/sc/source/ui/view/tabvwsh2.cxx
+@@ -507,6 +507,9 @@ void ScTabViewShell::ExecDraw(SfxRequest& rReq)
+         pFuActual->KeyInput( KeyEvent( 0, vcl::KeyCode( KEY_F2 ) ) );
+         break;
+     default:
++        // 글머리: 넣기 도구가 남으면 다음 누르기가 새 도형을 시작해, Shift로 눌러도 고른 것이 풀린다
++        if (bCreateDirectly)
++            GetViewData().GetDispatcher().Execute(nNewId, SfxCallMode::SLOT);
+         break;
+     }
+ }
+diff --git a/engine/sw/source/uibase/docvw/edtwin.cxx b/engine/sw/source/uibase/docvw/edtwin.cxx
+index dc6408e..ef86bb0 100644
+--- a/engine/sw/source/uibase/docvw/edtwin.cxx
++++ b/engine/sw/source/uibase/docvw/edtwin.cxx
+@@ -3893,7 +3893,8 @@ void SwEditWin::MouseButtonDown(const MouseEvent& _rMEvt)
+                         {
+                             m_rView.NoRotate();
+                             rSh.HideCursor();
+-                            if ( rSh.IsSelFrameMode() )
++                            // 글머리: 막 넣은 도형은 골라져 있어도 이 모드가 아니다
++                            if ( rSh.IsSelFrameMode() || rSh.GetSelectedObjCount() )
+                             {
+                                 rSh.SelectObj(aDocPos, SW_ADD_SELECT);
+ 

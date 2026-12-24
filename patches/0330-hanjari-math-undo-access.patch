@@ -1,0 +1,21 @@
+diff --git a/engine/editeng/source/editeng/impedit.hxx b/engine/editeng/source/editeng/impedit.hxx
+index 93f1528..1b1ff5e 100644
+--- a/engine/editeng/source/editeng/impedit.hxx
++++ b/engine/editeng/source/editeng/impedit.hxx
+@@ -782,7 +782,6 @@ private:
+     sal_Int32 firstLineOffsetBelow(const ContentAttribs& rAttribs,
+                                    const ContentAttribs* pUpperAttribs, bool bUpperValid) const;
+ 
+-    void                InsertUndo( std::unique_ptr<EditUndo> pUndo, bool bTryMerge = false );
+     void                ResetUndoManager();
+     bool            HasUndoManager() const  { return mpUndoManager != nullptr; }
+ 
+@@ -1265,6 +1264,8 @@ public:
+     std::optional<MathPlace> GetMathPlace(EditPaM aField);
+     /// 글머리: 글자 속성과 다른 글의 자리를 건드리지 않고 필드의 내용만 바꾼다
+     void ReplaceField(EditPaM aField, const SvxFieldItem& rItem);
++    // 글머리: 글 속 수식의 실행 취소도 넣는다
++    void InsertUndo(std::unique_ptr<EditUndo> pUndo, bool bTryMerge = false);
+     tools::Rectangle GetEditCursor(ParaPortion const& rPortion, EditLine const& rLine, sal_Int32 nIndex, CursorFlags aFlags);
+     /// The top and the bottom of the caret on rLine, from the top of the line. The top is above
+     /// the line when the text of the line is taller than the line.

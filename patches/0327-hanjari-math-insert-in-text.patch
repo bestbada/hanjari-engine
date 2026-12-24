@@ -1,0 +1,216 @@
+diff --git a/browser/src/control/Toolbar.js b/browser/src/control/Toolbar.js
+index 5ab8bf1..02d48c6 100644
+--- a/browser/src/control/Toolbar.js
++++ b/browser/src/control/Toolbar.js
+@@ -365,6 +365,11 @@ window.L.Map.include({
+ 			return;
+ 		}
+ 
++		// 글머리: 새 수식은 바로 고치기 시작하므로, 폰에서 커서가 나타나면 자판도 연다
++		if ((command === '.uno:InsertMath' || command === '.uno:InsertObjectStarMath') &&
++			!app.file.textCursor.visible && this._textInput)
++			this._textInput.requestKeyboardWhenCaretAppears();
++
+ 		const signingCommands = [
+ 			'.uno:Signature',
+ 			'.uno:MacroSignature',
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+index 22a819e..c56583a 100644
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -5568,6 +5568,31 @@ void COKitDocumentImpl::postUnoCommand(const char* pCommand, const char* pArgume
+         }
+     }
+ 
++    // 글머리: PPT와 엑셀의 수식은 기존 한자리처럼 글 속에 넣는다. 고치는 글이 없으면 글상자를 먼저
++    // 만든다. 글 속에 넣지 못하면 아래에서 전처럼 개체로 넣는다
++    const COKitDocumentType eDocType = getDocumentType();
++    if ((aCommand == ".uno:InsertMath" && eDocType == COKitDocumentType::PRESENTATION)
++        || (aCommand == ".uno:InsertObjectStarMath" && eDocType == COKitDocumentType::SPREADSHEET))
++    {
++        SdrView* pDrawView = pViewShell->GetDrawView();
++        if (!pDrawView || !pDrawView->GetTextEditOutlinerView())
++        {
++            comphelper::dispatchCommand(
++                eDocType == COKitDocumentType::PRESENTATION ? u".uno:Text"_ustr
++                                                            : u".uno:DrawText"_ustr,
++                comphelper::InitPropertySequence(
++                    { { u"CreateDirectly"_ustr, cpo::uno::Any(true) },
++                      { u"SynchronMode"_ustr, cpo::uno::Any(true) } }));
++            pDrawView = pViewShell->GetDrawView();
++        }
++        OutlinerView* pTextEditView = pDrawView ? pDrawView->GetTextEditOutlinerView() : nullptr;
++        if (pTextEditView && pTextEditView->GetEditView().InsertMath())
++        {
++            pDrawView->GetModel().SetChanged();
++            return;
++        }
++    }
++
+     if (aCommand != ".uno:Save")
+     {
+         if (KitChartHelper aChartHelper(SfxViewShell::Current()); aChartHelper.GetWindow())
+diff --git a/engine/editeng/source/editeng/editview.cxx b/engine/editeng/source/editeng/editview.cxx
+index 004933f..9eae0bf 100644
+--- a/engine/editeng/source/editeng/editview.cxx
++++ b/engine/editeng/source/editeng/editview.cxx
+@@ -595,6 +595,8 @@ bool EditView::InsertMathCommand(const OUString& rCommand)
+     return getImpl().MathInsertCommand(rCommand);
+ }
+ 
++bool EditView::InsertMath() { return getImpl().InsertMath(); }
++
+ void EditView::EndMathEdit() { getImpl().EndMathEdit(); }
+ 
+ bool EditView::MouseButtonUp( const MouseEvent& rMouseEvent )
+diff --git a/engine/editeng/source/editeng/impedit.hxx b/engine/editeng/source/editeng/impedit.hxx
+index e8d5bbd..93f1528 100644
+--- a/engine/editeng/source/editeng/impedit.hxx
++++ b/engine/editeng/source/editeng/impedit.hxx
+@@ -458,6 +458,8 @@ public:
+     /// 글이 아니라 고치고 있는 수식에 넣었으면 true
+     bool MathInsertText(const OUString& rText);
+     bool MathInsertCommand(const OUString& rCommand);
++    /// 커서 자리에 빈 수식을 넣고 고치기를 시작한다
++    bool InsertMath();
+     /// 서식을 줄 범위. 수식 안에는 부분 서식이 없어 수식 전체다. 서식을 준 뒤에 EndMathFormat()을 부른다
+     EditSelection BeginMathFormat();
+     void EndMathFormat() { RestartMathEdit(); }
+diff --git a/engine/editeng/source/editeng/impmathedit.cxx b/engine/editeng/source/editeng/impmathedit.cxx
+index 75bc9ed..35d0692 100644
+--- a/engine/editeng/source/editeng/impmathedit.cxx
++++ b/engine/editeng/source/editeng/impmathedit.cxx
+@@ -50,6 +50,14 @@ editeng::MathField lcl_withoutLive(const editeng::MathField& rField)
+     return editeng::MathField(rField.GetState(), rField.GetText());
+ }
+ 
++/// 새로 넣는 수식. 수식 모듈이 빈 수식은 열지 못해 네모 하나를 담고, 고치기를 시작할 때 비운다
++const OUString& lcl_getNewMathXml()
++{
++    static const OUString aXml
++        = u"<m:oMath xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><m:r><m:t>\u25A1</m:t></m:r></m:oMath>"_ustr;
++    return aXml;
++}
++
+ basegfx::B2DPoint lcl_toMathPoint(const MathPlace& rPlace, const Point& rDocPos)
+ {
+     return { (rDocPos.X() - rPlace.nLeft) / rPlace.fHeight,
+@@ -165,6 +173,13 @@ bool ImpEditView::StartMathEdit(const EditPaM& rField)
+     mbClickedInSelection = false;
+     mbMathEmpty = false;
+     mbMathTyping = false;
++    if (mpMathField->GetXml() == lcl_getNewMathXml())
++    {
++        mpMathEditor->moveTo(basegfx::B2DPoint(0, 0), false);
++        mpMathEditor->moveTo(
++            basegfx::B2DPoint(mpMathEditor->getEditState().mpLayout->mfWidth, 0), true);
++        mpMathEditor->insertCommand(u"<?>"_ustr);
++    }
+     maMathCaret = mpMathEditor->getEditState().maCaret.getCenter();
+     maMathInput.clear();
+     EditPaM aBehind(rField);
+@@ -191,7 +206,9 @@ void ImpEditView::ShowMathEdit(bool bTyped)
+         if (!mpMathField->operator==(aNew))
+         {
+             // 빈 수식은 담을 수 없어, 비운 것은 다음에 넣는 것과 한 번에 되돌린다
+-            if (getImpEditEngine().IsUndoEnabled() && !getImpEditEngine().IsInUndo())
++            // 새 수식의 네모를 비운 것은 고친 것이 아니다
++            if (aNew.GetXml() != lcl_getNewMathXml() && getImpEditEngine().IsUndoEnabled()
++                && !getImpEditEngine().IsInUndo())
+                 getImpEditEngine().InsertUndo(
+                     std::make_unique<EditUndoMathField>(
+                         &getEditEngine(), getImpEditEngine().CreateEPaM(aPaM),
+@@ -233,6 +250,34 @@ bool ImpEditView::HasMathSelection() const
+     return mpMathField && !mpMathEditor->getEditState().maSelection.isEmpty();
+ }
+ 
++bool ImpEditView::InsertMath()
++{
++    CheckMathEdit();
++    if (mpMathField)
++        return true;
++    if (IsReadOnly())
++        return false;
++    mpEditView->InsertField(SvxFieldItem(
++        editeng::MathField(lcl_getNewMathXml(), u"\u25A1"_ustr, COL_AUTO, nullptr),
++        EE_FEATURE_FIELD));
++    const EditPaM aBehind(maEditSelection.Max());
++    EditPaM aField(aBehind);
++    aField.SetIndex(aField.GetIndex() - 1);
++    if (!StartMathEdit(aField))
++    {
++        getImpEditEngine().UndoActionStart(EDITUNDO_DELETE);
++        SetEditSelection(EditSelection(
++            getImpEditEngine().DeleteSelected(EditSelection(aField, aBehind))));
++        getImpEditEngine().UndoActionEnd();
++        getImpEditEngine().FormatAndLayout(mpEditView);
++        return false;
++    }
++    // shortcut: 아무것도 넣지 않고 나간 수식은 지우지만 실행 취소로는 네모가 돌아온다,
++    // 거슬리면 넣은 기록까지 함께 없앤다
++    ShowMathEdit();
++    return true;
++}
++
+ bool ImpEditView::MathInsertText(const OUString& rText)
+ {
+     CheckMathEdit();
+diff --git a/engine/include/editeng/editview.hxx b/engine/include/editeng/editview.hxx
+index 2bb3dde..d98ae47 100644
+--- a/engine/include/editeng/editview.hxx
++++ b/engine/include/editeng/editview.hxx
+@@ -267,6 +267,8 @@ public:
+     bool IsMathEdit() const;
+     /// 글머리: 고치고 있는 수식에 StarMath 명령을 넣는다. 수식을 고치는 중이 아니면 false
+     bool InsertMathCommand(const OUString& rCommand);
++    /// 글머리: 커서 자리에 빈 수식을 넣고 고치기를 시작한다. 수식 모듈을 쓸 수 없으면 false
++    bool InsertMath();
+     /// 글머리: 글 고치기를 끝내기 전에 부른다
+     void EndMathEdit();
+ 
+diff --git a/engine/starmath/qa/cppunit/test_mathfield.cxx b/engine/starmath/qa/cppunit/test_mathfield.cxx
+index 1327dc3..3c12cf9 100644
+--- a/engine/starmath/qa/cppunit/test_mathfield.cxx
++++ b/engine/starmath/qa/cppunit/test_mathfield.cxx
+@@ -142,6 +142,32 @@ public:
+         CPPUNIT_ASSERT_EQUAL(u"b"_ustr, aState.maText);
+     }
+ 
++    // 글머리: 새 수식은 네모 하나로 열어, 고른 뒤 빈칸으로 바꾼다(ImpEditView::StartMathEdit())
++    void testNewMath()
++    {
++        const OUString aXml = inlineMath(u"<m:r><m:t>\u25A1</m:t></m:r>"_ustr);
++        CPPUNIT_ASSERT(start(aXml));
++        getEditor().moveTo(basegfx::B2DPoint(0, 0), false);
++        getEditor().moveTo(
++            basegfx::B2DPoint(getEditor().getEditState().mpLayout->mfWidth, 0), true);
++        getEditor().insertCommand(u"<?>"_ustr);
++        editeng::MathEditState aState = getEditor().getEditState();
++        CPPUNIT_ASSERT(aState.mbEmpty);
++        CPPUNIT_ASSERT_EQUAL(aXml, aState.maXml);
++        getEditor().insertText(u"b"_ustr);
++        aState = getEditor().getEditState();
++        CPPUNIT_ASSERT(!aState.mbEmpty);
++        CPPUNIT_ASSERT_EQUAL(u"b"_ustr, aState.maText);
++    }
++
++    // 글머리: 도구 모음이 넣는, 한쪽만 있는 바닥 괄호를 다시 열 수 있다
++    void testHalfFloor()
++    {
++        const OUString aOpen = u"<m:d><m:dPr><m:begChr m:val=\"\"/><m:endChr m:val=\"\u230B\"/>"
++                               "</m:dPr><m:e>"_ustr;
++        CPPUNIT_ASSERT(start(inlineMath(aOpen + aRunA + "</m:e></m:d>")));
++    }
++
+     void testKeysAtEdges()
+     {
+         CPPUNIT_ASSERT(!press(KEY_RIGHT)); // 아직 고치는 수식이 없다
+@@ -320,6 +346,8 @@ public:
+     CPPUNIT_TEST(testEditInFraction);
+     CPPUNIT_TEST(testDeleteStructure);
+     CPPUNIT_TEST(testEmptyKeepsLastMath);
++    CPPUNIT_TEST(testNewMath);
++    CPPUNIT_TEST(testHalfFloor);
+     CPPUNIT_TEST(testKeysAtEdges);
+     CPPUNIT_TEST(testReturnAddsRowsOnly);
+     CPPUNIT_TEST(testKeepsParagraphFrame);

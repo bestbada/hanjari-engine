@@ -1,0 +1,1013 @@
+diff --git a/browser/Makefile.am b/browser/Makefile.am
+index c5b20f4..b8e30c3 100644
+--- a/browser/Makefile.am
++++ b/browser/Makefile.am
+@@ -1062,6 +1062,7 @@ COOL_JS_LST =\
+ 	src/control/Notebookbar.HanjariDrawTab.ts \
+ 	src/control/Notebookbar.HanjariRibbon.js \
+ 	src/control/Notebookbar.HanjariSmartArt.js \
++	src/control/HanjariMathBar.ts \
+ 	src/control/Control.HanjariContextMenu.js \
+ 	src/control/NotebookbarLayoutSection.tsx \
+ 	src/control/Control.Notebookbar.js \
+@@ -2157,6 +2158,7 @@ pot:
+ 		src/control/Notebookbar.HanjariDrawTab.ts \
+ 		src/control/Notebookbar.HanjariRibbon.js \
+ 		src/control/Notebookbar.HanjariSmartArt.js \
++		src/control/HanjariMathBar.ts \
+ 		src/control/Control.HanjariContextMenu.js \
+ 		src/control/Sidebar.FromNotebookbarPanel.ts \
+ 		src/control/Control.Notebookbar.js \
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+index 669ef3d..49cf4d7 100644
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -112,3 +112,23 @@ html.hanjari-phone .jsdialog-window:has(#MailMergeFileDialog) .jsdialog-containe
+ html.hanjari-phone .lokdialog_container .spinfieldcontainer { min-width: 96px; }
+ /* 폰에는 Ctrl 글쇠가 없고 바로 아래에 저장 단추가 있다 */
+ html.hanjari-phone .cool-annotation-edit > p:has(> small) { display: none; }
++
++/* 수식을 고치는 동안 뜨는 도구 모음(HanjariMathBar.ts) */
++#hanjari-math-bar { position: fixed; z-index: 12; box-sizing: border-box; max-width: calc(100vw - 8px); border: 1px solid var(--color-toolbar-border); border-radius: var(--border-radius); background: var(--color-background-lighter); color: var(--color-main-text); box-shadow: 0 6px 18px var(--color-box-shadow-light); }
++#hanjari-math-bar .hanjari-math-groups { display: flex; overflow-x: auto; padding: 4px; scrollbar-width: none; }
++#hanjari-math-bar button { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; margin: 0; padding: 2px 5px; border: 1px solid transparent; border-radius: var(--border-radius); background: none; color: inherit; font-size: 15px; line-height: 1.1; }
++#hanjari-math-bar button:hover, #hanjari-math-bar button[aria-expanded='true'] { background: var(--color-background-dark); }
++#hanjari-math-bar button:focus-visible { border-color: var(--color-primary); outline: none; }
++#hanjari-math-bar button > span { display: none; }
++#hanjari-math-bar math { pointer-events: none; }
++#hanjari-math-bar mtd { padding: 1px 2px; }
++#hanjari-math-bar .hanjari-math-groups math { font-size: 12px; }
++#hanjari-math-bar .hanjari-math-items { position: absolute; top: 100%; left: 0; display: flex; flex-wrap: wrap; box-sizing: border-box; width: min(420px, 100vw - 8px); margin: 4px 0; padding: 4px; overflow-y: auto; border: 1px solid var(--color-toolbar-border); border-radius: var(--border-radius); background: var(--color-background-lighter); box-shadow: 0 6px 18px var(--color-box-shadow-light); }
++#hanjari-math-bar.hanjari-math-up .hanjari-math-items { top: auto; bottom: 100%; }
++/* 폰: 자판 바로 위에 화면 너비로 붙고, 옆으로 민다. 풍선 도움말이 없어 묶음 이름을 적는다 */
++html.hanjari-phone #hanjari-math-bar { width: 100vw; max-width: none; border-width: 1px 0; border-radius: 0; box-shadow: none; }
++html.hanjari-phone #hanjari-math-bar button { min-width: 48px; min-height: 44px; }
++html.hanjari-phone #hanjari-math-bar .hanjari-math-groups > button { min-width: 56px; height: 56px; }
++html.hanjari-phone #hanjari-math-bar .hanjari-math-groups > button > :first-child { margin-top: auto; }
++html.hanjari-phone #hanjari-math-bar button > span { display: block; margin-top: auto; font-size: 11px; white-space: nowrap; }
++html.hanjari-phone #hanjari-math-bar .hanjari-math-items { width: 100vw; margin: 0; border-width: 1px 0; border-radius: 0; }
+diff --git a/browser/mocha_tests/HanjariMathBar.test.ts b/browser/mocha_tests/HanjariMathBar.test.ts
+new file mode 100644
+index 0000000..5f9bd15
+--- /dev/null
++++ b/browser/mocha_tests/HanjariMathBar.test.ts
+@@ -0,0 +1,87 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * SPDX-License-Identifier: MPL-2.0
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++describe('HanjariMathBar', function () {
++	const jsdom = require('jsdom');
++	const saved = (globalThis as any).document;
++
++	before(function () {
++		(globalThis as any).document = new jsdom.JSDOM('').window.document;
++	});
++	after(function () {
++		(globalThis as any).document = saved;
++	});
++
++	it('keeps the groups in the order of the original', function () {
++		nodeassert.deepStrictEqual(
++			HanjariMathBar.groups().map((group) => group.name),
++			[
++				'기호',
++				'분수',
++				'첨자',
++				'근호',
++				'적분',
++				'대형 연산자',
++				'괄호',
++				'함수',
++				'악센트',
++				'극한 및 로그',
++				'연산자',
++				'행렬',
++			],
++		);
++	});
++
++	it('draws every command and names it once in its group', function () {
++		for (const group of HanjariMathBar.groups()) {
++			const names = group.items.map((item) => item[0]);
++			nodeassert.strictEqual(new Set(names).size, names.length, group.name);
++			for (const [name, command, glyph] of group.items) {
++				nodeassert.ok(name && command, group.name);
++				if (glyph) continue;
++				const math = HanjariMathBar.draw(command);
++				const boxes = (math.textContent || '').split('▢').length;
++				nodeassert.strictEqual(boxes, command.split('<?>').length, command);
++				// 못 알아본 명령은 이름 그대로 나온다
++				const words = Array.from(math.querySelectorAll('mi, mo'));
++				if (group.name !== '함수')
++					for (const word of words)
++						nodeassert.ok((word.textContent || '').length < 4, command);
++			}
++		}
++	});
++
++	it('draws a fraction, a root and limits as such', function () {
++		const drawn = (command: string) =>
++			HanjariMathBar.draw(command).innerHTML.replace(/<\/?mrow>/g, '');
++		nodeassert.strictEqual(
++			drawn('{<?>} over {2}'),
++			'<mfrac><mi>▢</mi><mn>2</mn></mfrac>',
++		);
++		nodeassert.strictEqual(
++			drawn('nroot{3}{<?>}'),
++			'<mroot><mi>▢</mi><mn>3</mn></mroot>',
++		);
++		nodeassert.strictEqual(
++			drawn('sum from{k} to{n} <?>'),
++			'<munderover><mo>∑</mo><mi>k</mi><mi>n</mi></munderover><mi>▢</mi>',
++		);
++	});
++
++	it('stays off the caret and inside the view', function () {
++		const view = { top: 100, bottom: 500 };
++		const spot = (phone: boolean, caret: number) =>
++			HanjariMathBar.spot(phone, view, { top: caret, bottom: caret + 20 }, 50);
++		nodeassert.strictEqual(spot(true, 200), 450);
++		nodeassert.strictEqual(spot(true, 440), 100);
++		nodeassert.strictEqual(spot(false, 300), 210);
++		nodeassert.strictEqual(spot(false, 120), 180);
++		nodeassert.strictEqual(spot(false, 900), 450);
++	});
++});
+diff --git a/browser/mocha_tests/sources.ts b/browser/mocha_tests/sources.ts
+index f71f9be..b2615e6 100644
+--- a/browser/mocha_tests/sources.ts
++++ b/browser/mocha_tests/sources.ts
+@@ -470,6 +470,7 @@
+ /// <reference path="../src/control/Notebookbar.CalcTableTab.ts" />
+ /// <reference path="../src/control/Notebookbar.HanjariDrawTab.ts" />
+ /// <reference path="../src/control/Notebookbar.HanjariSmartArt.js" />
++/// <reference path="../src/control/HanjariMathBar.ts" />
+ /// <reference path="../src/control/Notebookbar.ImpressAnimationTab.ts" />
+ /// <reference path="../src/control/Notebookbar.ImpressTableDesignTab.ts" />
+ /// <reference path="../src/control/Notebookbar.ImpressTransitionTab.ts" />
+diff --git a/browser/src/app/ViewLayout.ts b/browser/src/app/ViewLayout.ts
+index b254742..9cdb385 100644
+--- a/browser/src/app/ViewLayout.ts
++++ b/browser/src/app/ViewLayout.ts
+@@ -259,6 +259,7 @@ class ViewLayoutBase {
+ 			textInput.onVisibleAreaChanged();
+ 
+ 		if (app.map.contextToolbar) app.map.contextToolbar.onVisibleAreaChanged();
++		HanjariMathBar.place();
+ 
+ 		// The command counts as sent only while the connection is healthy, so the
+ 		// area goes out again after a drop.
+diff --git a/browser/src/control/HanjariMathBar.ts b/browser/src/control/HanjariMathBar.ts
+new file mode 100644
+index 0000000..0777eef
+--- /dev/null
++++ b/browser/src/control/HanjariMathBar.ts
+@@ -0,0 +1,791 @@
++/* -*- js-indent-level: 8 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++/*
++	글머리: 수식을 고치는 동안 뜨는 도구 모음. 묶음과 차례는 기존 한자리와 같다.
++	단추를 누르면 StarMath 명령을 커서 자리에 넣는다. <?>는 채울 빈칸이다.
++	그림 파일은 없다. 단추의 그림은 넣을 명령을 MathML로 그린 것이다.
++*/
++
++/// 이름, 명령, 그림 대신 보일 글자
++type HanjariMathItem = [name: string, command: string, glyph?: string];
++
++interface HanjariMathGroup {
++	name: string;
++	/// 묶음 단추에 그릴 명령
++	face: string;
++	items: HanjariMathItem[];
++}
++
++class HanjariMathBar {
++	private static readonly gap = 40;
++
++	private static bar: HTMLElement | null = null;
++	private static panel: HTMLElement | null = null;
++	/// 지금 자리를 정할 때의 커서 높이. 글자를 칠 때마다 도구 모음이 따라 움직이지 않게 한다
++	private static placedFor: number | null = null;
++
++	// ---- 넣을 것
++
++	private static greek(letters: string, names: string): HanjariMathItem[] {
++		const list = names.split(' ');
++		return Array.from(letters).map((letter, i): HanjariMathItem => [
++			list[i],
++			letter,
++			letter,
++		]);
++	}
++
++	/// 적분과 대형 연산자. 엔진은 한계를 위아래에 두는 것 하나로 담는다
++	private static limits(
++		name: string,
++		command: string,
++		lowerOnly: boolean,
++	): HanjariMathItem[] {
++		const list: HanjariMathItem[] = [
++			[name, command + ' <?>'],
++			[name + ' (아래, 위 한계)', command + ' from{<?>} to{<?>} <?>'],
++		];
++		if (lowerOnly)
++			list.push([name + ' (아래 한계)', command + ' from{<?>} <?>']);
++		return list;
++	}
++
++	private static functions(
++		names: string[][],
++		inverse: boolean,
++	): HanjariMathItem[] {
++		return names.map(([name, command]): HanjariMathItem => [
++			(inverse ? '역' : '') + name + ' 함수',
++			command + (inverse ? '^{-1}' : '') + ' <?>',
++		]);
++	}
++
++	/// 왼쪽만, 오른쪽만 있는 괄호
++	private static halves(
++		name: string,
++		left: string,
++		right: string,
++	): HanjariMathItem[] {
++		return [
++			['왼쪽 ' + name, 'left ' + left + ' <?> right none'],
++			['오른쪽 ' + name, 'left none <?> right ' + right],
++		];
++	}
++
++	private static cells(rows: number, columns: number): string {
++		const row = Array(columns).fill('<?>').join(' # ');
++		return 'matrix{' + Array(rows).fill(row).join(' ## ') + '}';
++	}
++
++	private static allGroups: HanjariMathGroup[] | null = null;
++
++	public static groups(): HanjariMathGroup[] {
++		if (HanjariMathBar.allGroups) return HanjariMathBar.allGroups;
++
++		const { greek, limits, functions, halves, cells } = HanjariMathBar;
++		const matrix = cells(2, 2);
++		const sparse =
++			'matrix{<?> # dotsaxis # <?> ## dotsvert # dotsdown # dotsvert ## <?> # dotsaxis # <?>}';
++		const circular = [
++			['사인', 'sin'],
++			['코사인', 'cos'],
++			['탄젠트', 'tan'],
++			['코시컨트', 'func csc'],
++			['시컨트', 'func sec'],
++			['코탄젠트', 'cot'],
++		];
++		const hyperbolic = [
++			['쌍곡 사인', 'sinh'],
++			['쌍곡 코사인', 'cosh'],
++			['쌍곡 탄젠트', 'tanh'],
++			['쌍곡 코시컨트', 'func csch'],
++			['쌍곡 시컨트', 'func sech'],
++			['쌍곡 코탄젠트', 'coth'],
++		];
++
++		// shortcut: StarMath에 없는 것(비스듬한 분수, 작은 분수, 합집합·교집합·논리 대형 연산자,
++		// 왼쪽 화살표 악센트, 테두리 상자)은 뺐다, 엔진이 담을 수 있게 되면 제자리에 넣는다.
++		HanjariMathBar.allGroups = [
++			{
++				name: '기호',
++				face: 'π',
++				items: [
++					['플러스 마이너스', '<?> +- <?>', '±'],
++					['무한대', 'infinity', '∞'],
++					['같음', '<?> = <?>', '='],
++					['같지 않음', '<?> neq <?>', '≠'],
++					['물결표', '<?> sim <?>', '~'],
++					['곱하기', '<?> times <?>', '×'],
++					['나누기', '<?> div <?>', '÷'],
++					['계승', '"!"', '!'],
++					['비례', '<?> prop <?>', '∝'],
++					['보다 작음', '<?> < <?>', '<'],
++					['훨씬 작음', '<?> ll <?>', '≪'],
++					['보다 큼', '<?> > <?>', '>'],
++					['훨씬 큼', '<?> gg <?>', '≫'],
++					['작거나 같음', '<?> le <?>', '≤'],
++					['크거나 같음', '<?> ge <?>', '≥'],
++					['마이너스 플러스', '<?> -+ <?>', '∓'],
++					['합동', '"≅"', '≅'],
++					['거의 같음', '<?> approx <?>', '≈'],
++					['항등', '<?> equiv <?>', '≡'],
++					['모든', 'forall', '∀'],
++					['여집합', '"∁"', '∁'],
++					['편미분', 'partial', '∂'],
++					['제곱근', 'sqrt{<?>}', '√'],
++					['세제곱근', 'nroot{3}{<?>}', '∛'],
++					['네제곱근', 'nroot{4}{<?>}', '∜'],
++					['합집합', '<?> union <?>', '∪'],
++					['교집합', '<?> intersection <?>', '∩'],
++					['공집합', 'emptyset', '∅'],
++					['퍼센트', '"%"', '%'],
++					['도', '"°"', '°'],
++					['화씨', '"℉"', '℉'],
++					['섭씨', '"℃"', '℃'],
++					['증분', '"∆"', '∆'],
++					['나블라', 'nabla', '∇'],
++					['존재함', 'exists', '∃'],
++					['존재하지 않음', 'notexists', '∄'],
++					['원소임', '<?> in <?>', '∈'],
++					['원소로 가짐', '<?> owns <?>', '∋'],
++					['왼쪽 화살표', 'leftarrow', '←'],
++					['위쪽 화살표', 'uparrow', '↑'],
++					['오른쪽 화살표', 'rightarrow', '→'],
++					['아래쪽 화살표', 'downarrow', '↓'],
++					['왼쪽 오른쪽 화살표', '"↔"', '↔'],
++					['그러므로', '"∴"', '∴'],
++					['더하기', '<?> + <?>', '+'],
++					['빼기', '<?> - <?>', '−'],
++					['부정', 'neg <?>', '¬'],
++					['별표', '<?> * <?>', '∗'],
++					['글머리표', '"•"', '•'],
++					['세로 줄임표', 'dotsvert', '⋮'],
++					['가운데 줄임표', 'dotsaxis', '⋯'],
++					['오른쪽 위 대각선 줄임표', 'dotsup', '⋰'],
++					['오른쪽 아래 대각선 줄임표', 'dotsdown', '⋱'],
++					['알레프', 'aleph', 'ℵ'],
++					['베트', '"ℶ"', 'ℶ'],
++					['증명 끝', '"∎"', '∎'],
++					...greek(
++						'αβγδεϵζηθϑικλμνξοπϖρϱσςτυφϕχψω',
++						'알파 베타 감마 델타 엡실론 엡실론(변형) 제타 에타 세타 세타(변형) 요타 카파 람다 뮤 뉴 크시 오미크론 파이 파이(변형) 로 로(변형) 시그마 시그마(끝) 타우 입실론 피 피(변형) 카이 프시 오메가',
++					),
++					...greek(
++						'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ',
++						'대문자\u00a0알파 대문자\u00a0베타 대문자\u00a0감마 대문자\u00a0델타 대문자\u00a0엡실론 대문자\u00a0제타 대문자\u00a0에타 대문자\u00a0세타 대문자\u00a0요타 대문자\u00a0카파 대문자\u00a0람다 대문자\u00a0뮤 대문자\u00a0뉴 대문자\u00a0크시 대문자\u00a0오미크론 대문자\u00a0파이 대문자\u00a0로 대문자\u00a0시그마 대문자\u00a0타우 대문자\u00a0입실론 대문자\u00a0피 대문자\u00a0카이 대문자\u00a0프시 대문자\u00a0오메가',
++					),
++				],
++			},
++			{
++				name: '분수',
++				face: '{<?>} over {<?>}',
++				items: [
++					['세로 분수', '{<?>} over {<?>}'],
++					['가로 분수', '{<?>} / {<?>}'],
++					['미분 dy/dx', '{d y} over {d x}'],
++					['미분 Δy/Δx', '{Δ y} over {Δ x}'],
++					['편미분 ∂y/∂x', '{partial y} over {partial x}'],
++					['미분 δy/δx', '{δ y} over {δ x}'],
++					['2분의 파이', '{π} over {2}'],
++				],
++			},
++			{
++				name: '첨자',
++				face: '<?>^{<?>}',
++				items: [
++					['위 첨자', '<?>^{<?>}'],
++					['아래 첨자', '<?>_{<?>}'],
++					['아래, 위 첨자', '<?>_{<?>}^{<?>}'],
++					['왼쪽 아래, 위 첨자', '<?> lsub{<?>} lsup{<?>}'],
++					['x 아래 y 제곱', 'x_{y^{2}}'],
++					['e의 -iωt 제곱', 'e^{- i ω t}'],
++					['x 제곱', 'x^{2}'],
++					['Y 왼쪽 위 n, 왼쪽 아래 1', 'Y lsub{1} lsup{n}'],
++				],
++			},
++			{
++				name: '근호',
++				face: 'sqrt{<?>}',
++				items: [
++					['제곱근', 'sqrt{<?>}'],
++					['차수가 있는 근호', 'nroot{<?>}{<?>}'],
++					['차수가 2인 근호', 'nroot{2}{<?>}'],
++					['세제곱근', 'nroot{3}{<?>}'],
++					['근의 공식', '{- b +- sqrt{b^{2} - 4 a c}} over {2 a}'],
++					['a 제곱 더하기 b 제곱의 제곱근', 'sqrt{a^{2} + b^{2}}'],
++				],
++			},
++			{
++				name: '적분',
++				face: 'int',
++				items: [
++					...limits('적분', 'int', false),
++					...limits('이중 적분', 'iint', false),
++					...limits('삼중 적분', 'iiint', false),
++					...limits('선적분', 'lint', false),
++					...limits('면적분', 'llint', false),
++					...limits('체적 적분', 'lllint', false),
++					['x의 미분', 'd x'],
++					['y의 미분', 'd y'],
++					['θ의 미분', 'd θ'],
++				],
++			},
++			{
++				name: '대형 연산자',
++				face: 'sum',
++				items: [
++					...limits('합', 'sum', true),
++					...limits('곱', 'prod', true),
++					...limits('쌍대곱', 'coprod', true),
++					['k에 대한 이항 계수의 합', 'sum from{k} left ( binom{n}{k} right )'],
++					['i=0부터 n까지의 합', 'sum from{i = 0} to{n} <?>'],
++					[
++						'조건이 두 줄인 합',
++						'sum from{stack{0 le i le m # 0 < j < n}} P left ( i , j right )',
++					],
++					['k=1부터 n까지의 곱', 'prod from{k = 1} to{n} A_{k}'],
++				],
++			},
++			{
++				name: '괄호',
++				face: 'left ( <?> right )',
++				items: [
++					['소괄호', 'left ( <?> right )'],
++					['대괄호', 'left [ <?> right ]'],
++					['중괄호', 'left lbrace <?> right rbrace'],
++					['홑화살괄호', 'left langle <?> right rangle'],
++					['바닥 괄호', 'left lfloor <?> right rfloor'],
++					['천장 괄호', 'left lceil <?> right rceil'],
++					['세로줄', 'left lline <?> right rline'],
++					['이중 세로줄', 'left ldline <?> right rdline'],
++					['왼쪽 대괄호 둘', 'left [ <?> right ['],
++					['오른쪽 대괄호 둘', 'left ] <?> right ]'],
++					['뒤집은 대괄호', 'left ] <?> right ['],
++					['이중 대괄호', 'left ldbracket <?> right rdbracket'],
++					['구분 기호가 있는 소괄호', 'left ( <?> mline <?> right )'],
++					['구분 기호가 있는 중괄호', 'left lbrace <?> mline <?> right rbrace'],
++					[
++						'구분 기호가 있는 홑화살괄호',
++						'left langle <?> mline <?> right rangle',
++					],
++					[
++						'구분 기호가 둘인 홑화살괄호',
++						'left langle <?> mline <?> mline <?> right rangle',
++					],
++					...halves('소괄호', '(', ')'),
++					...halves('대괄호', '[', ']'),
++					...halves('중괄호', 'lbrace', 'rbrace'),
++					...halves('홑화살괄호', 'langle', 'rangle'),
++					...halves('바닥 괄호', 'lfloor', 'rfloor'),
++					...halves('천장 괄호', 'lceil', 'rceil'),
++					...halves('세로줄', 'lline', 'rline'),
++					...halves('이중 세로줄', 'ldline', 'rdline'),
++					...halves('이중 대괄호', 'ldbracket', 'rdbracket'),
++					['경우 (조건 2개)', 'left lbrace stack{<?> # <?>} right none'],
++					['경우 (조건 3개)', 'left lbrace stack{<?> # <?> # <?>} right none'],
++					['위아래로 쌓기', 'stack{<?> # <?>}'],
++					['괄호 안에 위아래로 쌓기', 'left ( stack{<?> # <?>} right )'],
++					[
++						'경우 예',
++						'f left ( x right ) = left lbrace stack{- x , x < 0 # x , x ge 0} right none',
++					],
++					['이항 계수', 'left ( binom{n}{k} right )'],
++					['홑화살괄호 이항 계수', 'left langle binom{n}{k} right rangle'],
++				],
++			},
++			{
++				name: '함수',
++				face: 'sin',
++				items: [
++					...functions(circular, false),
++					...functions(circular, true),
++					...functions(hyperbolic, false),
++					...functions(hyperbolic, true),
++					['사인 세타', 'sin θ'],
++					['코사인 2x', 'cos {2 x}'],
++					['탄젠트 공식', 'tan θ = {sin θ} over {cos θ}'],
++				],
++			},
++			{
++				name: '악센트',
++				face: 'dot{a}',
++				items: [
++					['점', 'dot{<?>}'],
++					['점 두 개', 'ddot{<?>}'],
++					['점 세 개', 'dddot{<?>}'],
++					['모자', 'widehat{<?>}'],
++					['체크', 'check{<?>}'],
++					['양음 부호', 'acute{<?>}'],
++					['억음 부호', 'grave{<?>}'],
++					['반달표', 'breve{<?>}'],
++					['물결표', 'widetilde{<?>}'],
++					['막대', 'bar{<?>}'],
++					['이중 윗줄', 'overline{overline{<?>}}'],
++					['위쪽 묶음 괄호', '{<?>} overbrace {<?>}'],
++					['아래쪽 묶음 괄호', '{<?>} underbrace {<?>}'],
++					['위쪽 오른쪽 화살표', 'widevec{<?>}'],
++					['위쪽 오른쪽 반화살표', 'wideharpoon{<?>}'],
++					['윗줄', 'overline{<?>}'],
++					['밑줄', 'underline{<?>}'],
++					['벡터 A', 'overline{A}'],
++					['윗줄 친 ABC', 'overline{A B C}'],
++					['윗줄 친 x⊕y', 'overline{x oplus y}'],
++				],
++			},
++			{
++				name: '극한 및 로그',
++				face: 'lim',
++				items: [
++					['밑이 있는 로그', 'log_{<?>} <?>'],
++					['로그', 'log <?>'],
++					['극한', 'lim from{<?>} <?>'],
++					['최솟값', 'func min csub{<?>} <?>'],
++					['최댓값', 'func max csub{<?>} <?>'],
++					['자연로그', 'ln <?>'],
++					[
++						'극한 예',
++						'lim from{n rightarrow infinity} left ( 1 + {1} over {n} right )^{n}',
++					],
++					['최댓값 예', 'func max csub{0 le x le 1} {x e^{- x^{2}}}'],
++				],
++			},
++			{
++				name: '연산자',
++				face: '"≔"',
++				items: [
++					['콜론 등호', '"≔"'],
++					['이중 등호', '"=="'],
++					['더하기 등호', '"+="'],
++					['빼기 등호', '"-="'],
++					['정의에 의해 같음', '<?> def <?>', '≝'],
++					['측정 단위', '"≞"'],
++					['델타 등호', '"≜"'],
++					['왼쪽 화살표, 글은 위', 'leftarrow csup{<?>}'],
++					['오른쪽 화살표, 글은 위', 'rightarrow csup{<?>}'],
++					['왼쪽 화살표, 글은 아래', 'leftarrow csub{<?>}'],
++					['오른쪽 화살표, 글은 아래', 'rightarrow csub{<?>}'],
++					['왼쪽 이중 화살표, 글은 위', 'dlarrow csup{<?>}'],
++					['오른쪽 이중 화살표, 글은 위', 'drarrow csup{<?>}'],
++					['왼쪽 이중 화살표, 글은 아래', 'dlarrow csub{<?>}'],
++					['오른쪽 이중 화살표, 글은 아래', 'drarrow csub{<?>}'],
++					['양쪽 화살표, 글은 위', '"↔" csup{<?>}'],
++					['양쪽 화살표, 글은 아래', '"↔" csub{<?>}'],
++					['양쪽 이중 화살표, 글은 위', 'dlrarrow csup{<?>}'],
++					['양쪽 이중 화살표, 글은 아래', 'dlrarrow csub{<?>}'],
++					['생성', 'rightarrow csup{"yields"}'],
++					['델타 생성', 'rightarrow csup{Δ}'],
++				],
++			},
++			{
++				name: '행렬',
++				face: matrix,
++				items: [
++					['1x2 빈 행렬', cells(1, 2)],
++					['2x1 빈 행렬', cells(2, 1)],
++					['1x3 빈 행렬', cells(1, 3)],
++					['3x1 빈 행렬', cells(3, 1)],
++					['2x2 빈 행렬', matrix],
++					['2x3 빈 행렬', cells(2, 3)],
++					['3x2 빈 행렬', cells(3, 2)],
++					['3x3 빈 행렬', cells(3, 3)],
++					['가운데 줄임표', 'dotsaxis', '⋯'],
++					['기준선 줄임표', 'dotslow', '…'],
++					['세로 줄임표', 'dotsvert', '⋮'],
++					['대각선 줄임표', 'dotsdown', '⋱'],
++					['2x2 단위 행렬', 'matrix{1 # 0 ## 0 # 1}'],
++					['2x2 단위 행렬 (0 없이)', 'matrix{1 # {} ## {} # 1}'],
++					['3x3 단위 행렬', 'matrix{1 # 0 # 0 ## 0 # 1 # 0 ## 0 # 0 # 1}'],
++					[
++						'3x3 단위 행렬 (0 없이)',
++						'matrix{1 # {} # {} ## {} # 1 # {} ## {} # {} # 1}',
++					],
++					['소괄호 2x2 행렬', 'left ( ' + matrix + ' right )'],
++					['대괄호 2x2 행렬', 'left [ ' + matrix + ' right ]'],
++					['세로줄 2x2 행렬', 'left lline ' + matrix + ' right rline'],
++					['이중 세로줄 2x2 행렬', 'left ldline ' + matrix + ' right rdline'],
++					['소괄호 희소 행렬', 'left ( ' + sparse + ' right )'],
++					['대괄호 희소 행렬', 'left [ ' + sparse + ' right ]'],
++				],
++			},
++		];
++		return HanjariMathBar.allGroups;
++	}
++
++	// ---- 단추의 그림
++
++	private static readonly signs: { [word: string]: string } = {
++		'<?>': '▢',
++		'-': '−',
++		'+-': '±',
++		'*': '∗',
++		le: '≤',
++		ge: '≥',
++		infinity: '∞',
++		partial: '∂',
++		oplus: '⊕',
++		mline: '|',
++		int: '∫',
++		iint: '∬',
++		iiint: '∭',
++		lint: '∮',
++		llint: '∯',
++		lllint: '∰',
++		sum: '∑',
++		prod: '∏',
++		coprod: '∐',
++		leftarrow: '←',
++		rightarrow: '→',
++		dlarrow: '⇐',
++		drarrow: '⇒',
++		dlrarrow: '⇔',
++		dotsaxis: '⋯',
++		dotsvert: '⋮',
++		dotsdown: '⋱',
++		none: '',
++		lbrace: '{',
++		rbrace: '}',
++		langle: '⟨',
++		rangle: '⟩',
++		lfloor: '⌊',
++		rfloor: '⌋',
++		lceil: '⌈',
++		rceil: '⌉',
++		lline: '|',
++		rline: '|',
++		ldline: '‖',
++		rdline: '‖',
++		ldbracket: '⟦',
++		rdbracket: '⟧',
++	};
++
++	private static readonly accents: { [word: string]: string } = {
++		dot: '˙',
++		ddot: '¨',
++		dddot: '⃛',
++		widehat: '^',
++		check: 'ˇ',
++		acute: '´',
++		grave: '`',
++		breve: '˘',
++		widetilde: '~',
++		bar: '¯',
++		overline: '¯',
++		widevec: '→',
++		wideharpoon: '⇀',
++	};
++
++	private static element(tag: string, ...parts: (Element | string)[]): Element {
++		const element = document.createElementNS(
++			'http://www.w3.org/1998/Math/MathML',
++			tag,
++		);
++		for (const part of parts)
++			element.appendChild(
++				typeof part === 'string' ? document.createTextNode(part) : part,
++			);
++		return element;
++	}
++
++	/// 위 표에 쓴 명령만 안다. 그림을 그릴 때만 쓰고, 엔진에는 명령을 그대로 보낸다.
++	/// shortcut: 옛 WebView(109 전)는 MathML을 한 줄 글자로 보인다, 지원 기기에 있으면 그림을 넣는다.
++	public static draw(command: string): Element {
++		const element = HanjariMathBar.element;
++		const words =
++			command.match(/<\?>|"[^"]*"|##|\+-|[A-Za-z]+|[0-9]+|\S/g) || [];
++		let at = 0;
++
++		const row = (...ends: string[]): Element => {
++			const parts: Element[] = [];
++			while (at < words.length && ends.indexOf(words[at]) < 0) {
++				if (words[at] === 'over') {
++					at++;
++					parts.push(element('mfrac', parts.pop() as Element, term()));
++				} else parts.push(scripts(term()));
++			}
++			return element('mrow', ...parts);
++		};
++		const group = (): Element => {
++			at++;
++			const inside = row('}');
++			at++;
++			return inside;
++		};
++		const table = (): Element => {
++			const rows: Element[] = [];
++			const matrix = words[at++] === 'matrix';
++			let line: Element[] = [];
++			do {
++				at++;
++				line.push(element('mtd', row('#', '##', '}')));
++				if (words[at] !== '#' || !matrix) {
++					rows.push(element('mtr', ...line));
++					line = [];
++				}
++			} while (words[at] !== '}');
++			at++;
++			return element('mtable', ...rows);
++		};
++		const fence = (): Element => {
++			const sign = HanjariMathBar.signs[words[++at]];
++			return element('mo', sign === undefined ? words[at++] : (at++, sign));
++		};
++		const term = (): Element => {
++			const word = words[at];
++			if (word === '{') return group();
++			if (word === 'left') {
++				const open = fence();
++				const body = row('right');
++				return element('mrow', open, body, fence());
++			}
++			if (word === 'matrix' || word === 'stack') return table();
++			at++;
++			if (word === 'sqrt') return element('msqrt', term());
++			if (word === 'nroot') {
++				const degree = term();
++				return element('mroot', term(), degree);
++			}
++			if (word === 'binom') {
++				const top = element('mtr', element('mtd', term()));
++				return element('mtable', top, element('mtr', element('mtd', term())));
++			}
++			const accent = HanjariMathBar.accents[word];
++			if (accent) return element('mover', term(), element('mo', accent));
++			if (word === 'underline')
++				return element('munder', term(), element('mo', '_'));
++			if (word === 'func') return element('mi', words[at++]);
++			if (word[0] === '"') return element('mtext', word.slice(1, -1));
++			if (/^[0-9]/.test(word)) return element('mn', word);
++			const sign = HanjariMathBar.signs[word];
++			if (sign === undefined && /^[a-zα-ωΑ-Ω]/i.test(word))
++				return element('mi', word);
++			return element(
++				word === '<?>' ? 'mi' : 'mo',
++				sign === undefined ? word : sign,
++			);
++		};
++		const scripts = (base: Element): Element => {
++			const found: { [place: string]: Element } = {};
++			for (;;) {
++				const word = words[at];
++				if (word === 'overbrace' || word === 'underbrace') {
++					at++;
++					const over = word === 'overbrace';
++					const tag = over ? 'mover' : 'munder';
++					const brace = element('mo', over ? '⏞' : '⏟');
++					base = element(tag, element(tag, base, brace), term());
++					continue;
++				}
++				const place = (
++					{
++						_: 'sub',
++						'^': 'sup',
++						lsub: 'lsub',
++						lsup: 'lsup',
++						csub: 'under',
++						csup: 'over',
++						from: 'under',
++						to: 'over',
++					} as { [word: string]: string }
++				)[word];
++				if (!place) break;
++				at++;
++				found[place] = term();
++			}
++			const pair = (tag: string, low: Element, high: Element): Element =>
++				low && high ? element('m' + tag, base, low, high)
++				: low ? element(tag === 'subsup' ? 'msub' : 'munder', base, low)
++				: high ? element(tag === 'subsup' ? 'msup' : 'mover', base, high)
++				: base;
++			base = pair('underover', found.under, found.over);
++			base = pair('subsup', found.sub, found.sup);
++			return found.lsub ?
++					element(
++						'mmultiscripts',
++						base,
++						element('mprescripts'),
++						found.lsub,
++						found.lsup,
++					)
++				:	base;
++		};
++
++		const math = element('math', row());
++		math.setAttribute('displaystyle', 'true');
++		math.setAttribute('aria-hidden', 'true');
++		return math;
++	}
++
++	// ---- 화면
++
++	private static button(
++		name: string,
++		command: string,
++		glyph: string | undefined,
++		press: (button: HTMLElement) => void,
++	): HTMLElement {
++		const button = document.createElement('button');
++		button.type = 'button';
++		button.title = name;
++		button.setAttribute('aria-label', name);
++		if (glyph) button.textContent = glyph;
++		else button.appendChild(HanjariMathBar.draw(command));
++		button.addEventListener('click', () => press(button));
++		return button;
++	}
++
++	private static build(): HTMLElement {
++		const bar = document.createElement('div');
++		bar.id = 'hanjari-math-bar';
++		bar.setAttribute('role', 'toolbar');
++		bar.setAttribute('aria-label', '수식');
++		// 단추가 초점을 가져가면 폰의 자판이 닫힌다
++		bar.addEventListener('mousedown', (e) => e.preventDefault());
++
++		const row = document.createElement('div');
++		row.className = 'hanjari-math-groups';
++		for (const group of HanjariMathBar.groups()) {
++			const button = HanjariMathBar.button(
++				group.name,
++				group.face,
++				undefined,
++				(pressed) => HanjariMathBar.toggle(group, pressed),
++			);
++			button.setAttribute('aria-expanded', 'false');
++			const name = document.createElement('span');
++			name.textContent = group.name;
++			button.appendChild(name);
++			row.appendChild(button);
++		}
++		bar.appendChild(row);
++		document.body.appendChild(bar);
++		// 화면은 그대로 두고 보이는 곳만 줄이는 자판도 있다
++		if (window.visualViewport)
++			window.visualViewport.addEventListener('resize', () =>
++				HanjariMathBar.place(),
++			);
++		return bar;
++	}
++
++	private static closePanel(): void {
++		if (!HanjariMathBar.panel) return;
++		HanjariMathBar.panel.remove();
++		HanjariMathBar.panel = null;
++		HanjariMathBar.bar
++			?.querySelector('[aria-expanded="true"]')
++			?.setAttribute('aria-expanded', 'false');
++	}
++
++	private static toggle(group: HanjariMathGroup, button: HTMLElement): void {
++		const open = button.getAttribute('aria-expanded') === 'true';
++		HanjariMathBar.closePanel();
++		if (open) return;
++
++		const panel = document.createElement('div');
++		panel.className = 'hanjari-math-items';
++		panel.setAttribute('role', 'group');
++		panel.setAttribute('aria-label', group.name);
++		for (const [name, command, glyph] of group.items)
++			panel.appendChild(
++				HanjariMathBar.button(name, command, glyph, () =>
++					HanjariMathBar.insert(command),
++				),
++			);
++		button.setAttribute('aria-expanded', 'true');
++		HanjariMathBar.panel = panel;
++		HanjariMathBar.bar?.appendChild(panel);
++		HanjariMathBar.place(true);
++	}
++
++	private static insert(command: string): void {
++		HanjariMathBar.closePanel();
++		app.map.sendUnoCommand('.uno:InsertCommandText', {
++			Text: { type: 'string', value: command },
++		});
++		// 글쇠로 단추를 눌렀으면 초점이 단추에 있다. 자판의 상태는 바꾸지 않는다
++		if (HanjariMathBar.bar?.contains(document.activeElement)) app.map.focus();
++	}
++
++	/// 수식 안에서 커서가 움직일 때마다 불린다
++	public static show(): void {
++		if (!app.map.isEditMode()) return;
++		HanjariMathBar.closePanel();
++		if (!HanjariMathBar.bar) HanjariMathBar.bar = HanjariMathBar.build();
++		HanjariMathBar.bar.style.display = '';
++		HanjariMathBar.place(true);
++	}
++
++	public static hide(): void {
++		if (!HanjariMathBar.bar) return;
++		HanjariMathBar.closePanel();
++		HanjariMathBar.bar.style.display = 'none';
++		HanjariMathBar.placedFor = null;
++	}
++
++	/// 폰은 문서의 맨 아래(자판 바로 위), PC는 커서 위. 커서를 가리게 되면 반대쪽으로 옮긴다
++	/// @stay PC에서 커서 높이가 거의 그대로면 옮기지 않는다
++	public static place(stay: boolean = false): void {
++		const bar = HanjariMathBar.bar;
++		if (!bar || bar.style.display === 'none') return;
++
++		const canvas = app.sectionContainer.getCanvasBoundingClientRect();
++		const seen = window.visualViewport;
++		const top = Math.max(canvas.top, seen ? seen.offsetTop : 0);
++		const bottom = Math.min(
++			canvas.bottom,
++			seen ? seen.offsetTop + seen.height : window.innerHeight,
++		);
++		const caret = app.file.textCursor.rectangle;
++		const start = new cool.SimplePoint(caret.x1, caret.y1);
++		const end = new cool.SimplePoint(caret.x2, caret.y2);
++		const caretTop = start.vY / app.dpiScale + canvas.top;
++		const caretBottom = end.vY / app.dpiScale + canvas.top;
++		const caretLeft = start.vX / app.dpiScale + canvas.left;
++
++		const phone = document.documentElement.classList.contains('hanjari-phone');
++		const height = bar.offsetHeight;
++		const spot = HanjariMathBar.spot(
++			phone,
++			{ top, bottom },
++			{ top: caretTop, bottom: caretBottom },
++			height,
++		);
++		if (
++			phone ||
++			!stay ||
++			HanjariMathBar.placedFor === null ||
++			Math.abs(HanjariMathBar.placedFor - caretTop) > HanjariMathBar.gap / 2
++		) {
++			HanjariMathBar.placedFor = caretTop;
++			const room = window.innerWidth - bar.offsetWidth - 4;
++			const left = phone ? 0 : Math.max(4, Math.min(caretLeft - 40, room));
++			bar.style.left = left + 'px';
++			bar.style.top = spot + 'px';
++		}
++
++		if (HanjariMathBar.panel) {
++			const above = bar.offsetTop - top;
++			const below = bottom - bar.offsetTop - height;
++			bar.classList.toggle('hanjari-math-up', above > below);
++			HanjariMathBar.panel.style.maxHeight = Math.max(above, below) - 12 + 'px';
++		}
++	}
++
++	public static spot(
++		phone: boolean,
++		view: { top: number; bottom: number },
++		caret: { top: number; bottom: number },
++		height: number,
++	): number {
++		const low = view.bottom - height;
++		if (phone)
++			return caret.bottom > low && caret.top < view.bottom ? view.top : low;
++		const over = caret.top - HanjariMathBar.gap - height;
++		if (over >= view.top) return Math.min(over, low);
++		return Math.max(view.top, Math.min(caret.bottom + HanjariMathBar.gap, low));
++	}
++}
+diff --git a/browser/src/layer/tile/CanvasTileLayer.js b/browser/src/layer/tile/CanvasTileLayer.js
+index 5c7161c..3484480 100644
+--- a/browser/src/layer/tile/CanvasTileLayer.js
++++ b/browser/src/layer/tile/CanvasTileLayer.js
+@@ -1776,6 +1776,8 @@ window.L.CanvasTileLayer = window.L.Layer.extend({
+ 			for (const held of LocalCaret.release())
+ 				this._onSelectionMessage(held);
+ 		app.setCursorVisibility(visible);
++		if (!visible)
++			HanjariMathBar.hide();
+ 		CellSelectionMarkers.update();
+ 		const cellfillMarkerSection = app.sectionContainer.getSectionWithName(app.CSections.CellFillMarker.name);
+ 		if (cellfillMarkerSection)
+@@ -2121,6 +2123,8 @@ window.L.CanvasTileLayer = window.L.Layer.extend({
+ 			return;
+ 		}
+ 		DropCaretSection.hide();
++		if (weAreModifier && !obj.math)
++			HanjariMathBar.hide();
+ 
+ 		var recCursor = this._getEditCursorRectangle(obj);
+ 
+@@ -2173,6 +2177,8 @@ window.L.CanvasTileLayer = window.L.Layer.extend({
+ 			else
+ 				app.file.textCursor.anchor = null;
+ 		}
++		if (weAreModifier && obj.math)
++			HanjariMathBar.show();
+ 
+ 		if (this.isWriter()) {
+ 			app.sectionContainer.onCursorPositionChanged();
+diff --git a/engine/starmath/source/ooxmlimport.cxx b/engine/starmath/source/ooxmlimport.cxx
+index cd8fc2d..d0e0632 100644
+--- a/engine/starmath/source/ooxmlimport.cxx
++++ b/engine/starmath/source/ooxmlimport.cxx
+@@ -551,6 +551,15 @@ OUString SmOoxmlImport::handleD()
+         opening = u"left ldbracket "_ustr;
+     if( closing == u"\u27e7" )
+         closing = u" right rdbracket"_ustr;
++    // 글머리: 그대로 두면 낱글자로 읽혀, 한쪽에만 있을 때 수식이 깨진다
++    if( opening == OUStringChar( MS_LFLOOR ))
++        opening = u"left lfloor "_ustr;
++    if( closing == OUStringChar( MS_RFLOOR ))
++        closing = u" right rfloor"_ustr;
++    if( opening == OUStringChar( MS_LCEIL ))
++        opening = u"left lceil "_ustr;
++    if( closing == OUStringChar( MS_RCEIL ))
++        closing = u" right rceil"_ustr;
+     if( opening == "|" )
+         opening = u"left lline "_ustr;
+     if( closing == "|" )

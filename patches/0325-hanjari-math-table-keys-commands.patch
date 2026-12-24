@@ -1,0 +1,226 @@
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+index 537bfe9..22a819e 100644
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -266,6 +266,7 @@
+ #include <svx/strings.hrc>
+ #include <svx/svdmodel.hxx>
+ #include <svx/svdoutl.hxx>
++#include <editeng/outliner.hxx>
+ #include <svx/svdview.hxx>
+ #include <svx/svddrag.hxx>
+ #include <svx/svdhdl.hxx>
+@@ -5551,6 +5552,22 @@ void COKitDocumentImpl::postUnoCommand(const char* pCommand, const char* pArgume
+         return;
+     }
+ 
++    // 글머리: 이 명령은 수식 모듈에만 있어, 글 속 수식을 고치는 중이면 그 편집기로 바로 보낸다
++    if (aCommand == ".uno:InsertCommandText")
++    {
++        SdrView* pDrawView = pViewShell->GetDrawView();
++        OutlinerView* pTextEditView = pDrawView ? pDrawView->GetTextEditOutlinerView() : nullptr;
++        OUString aText;
++        for (const beans::PropertyValue& rArgument : aPropertyValuesVector)
++            if (rArgument.Name == "Text")
++                rArgument.Value >>= aText;
++        if (pTextEditView && pTextEditView->GetEditView().InsertMathCommand(aText))
++        {
++            pDrawView->GetModel().SetChanged();
++            return;
++        }
++    }
++
+     if (aCommand != ".uno:Save")
+     {
+         if (KitChartHelper aChartHelper(SfxViewShell::Current()); aChartHelper.GetWindow())
+diff --git a/engine/editeng/source/editeng/editview.cxx b/engine/editeng/source/editeng/editview.cxx
+index 6e8d271..004933f 100644
+--- a/engine/editeng/source/editeng/editview.cxx
++++ b/engine/editeng/source/editeng/editview.cxx
+@@ -590,6 +590,11 @@ bool EditView::PostKeyEvent( const KeyEvent& rKeyEvent, vcl::Window const * pFra
+ 
+ bool EditView::IsMathEdit() const { return getImpl().IsMathEdit(); }
+ 
++bool EditView::InsertMathCommand(const OUString& rCommand)
++{
++    return getImpl().MathInsertCommand(rCommand);
++}
++
+ void EditView::EndMathEdit() { getImpl().EndMathEdit(); }
+ 
+ bool EditView::MouseButtonUp( const MouseEvent& rMouseEvent )
+diff --git a/engine/editeng/source/editeng/impedit.cxx b/engine/editeng/source/editeng/impedit.cxx
+index dee5ab8..0415079 100644
+--- a/engine/editeng/source/editeng/impedit.cxx
++++ b/engine/editeng/source/editeng/impedit.cxx
+@@ -1577,6 +1577,9 @@ void ImpEditView::ShowCursor( bool bGotoCursor, bool bForceVisCursor )
+                             COKitCallbackType::INVALIDATE_VIEW_CURSOR, aMessageParams);
+ 
+                 aMessageParams.put("mispelledWord", bIsWrong ? 1 : 0);
++                // 글머리: 화면이 수식 도구 모음을 띄운다
++                if (IsMathEdit())
++                    aMessageParams.put("math", 1);
+                 // The caret's logical position: its paragraph and the character
+                 // offset within that paragraph.
+                 aMessageParams.put("paragraph", nPara);
+diff --git a/engine/editeng/source/editeng/impedit.hxx b/engine/editeng/source/editeng/impedit.hxx
+index 0317734..e8d5bbd 100644
+--- a/engine/editeng/source/editeng/impedit.hxx
++++ b/engine/editeng/source/editeng/impedit.hxx
+@@ -457,6 +457,7 @@ public:
+     OUString GetMathText() const { return mpMathField ? mpMathField->GetText() : OUString(); }
+     /// 글이 아니라 고치고 있는 수식에 넣었으면 true
+     bool MathInsertText(const OUString& rText);
++    bool MathInsertCommand(const OUString& rCommand);
+     /// 서식을 줄 범위. 수식 안에는 부분 서식이 없어 수식 전체다. 서식을 준 뒤에 EndMathFormat()을 부른다
+     EditSelection BeginMathFormat();
+     void EndMathFormat() { RestartMathEdit(); }
+diff --git a/engine/editeng/source/editeng/impmathedit.cxx b/engine/editeng/source/editeng/impmathedit.cxx
+index b13fb03..75bc9ed 100644
+--- a/engine/editeng/source/editeng/impmathedit.cxx
++++ b/engine/editeng/source/editeng/impmathedit.cxx
+@@ -243,6 +243,16 @@ bool ImpEditView::MathInsertText(const OUString& rText)
+     return true;
+ }
+ 
++bool ImpEditView::MathInsertCommand(const OUString& rCommand)
++{
++    CheckMathEdit();
++    if (!mpMathField)
++        return false;
++    mpMathEditor->insertCommand(rCommand);
++    ShowMathEdit();
++    return true;
++}
++
+ bool ImpEditView::MathClipboard(KeyFuncType eFunction)
+ {
+     CheckMathEdit();
+@@ -525,10 +535,13 @@ bool ImpEditView::MathSetCursor(const Point& rPos, bool bPoint, bool bClearMark)
+         EndMathEdit();
+         return false;
+     }
+-    // shortcut: 고른 범위의 시작 손잡이는 움직이지 않는다. 수식 편집기가 시작점 옮기기를 알면 넣는다
+-    if (const std::optional<MathPlace> oPlace = GetMathPlace(); oPlace && (bPoint || bClearMark))
++    if (const std::optional<MathPlace> oPlace = GetMathPlace())
+     {
+-        mpMathEditor->moveTo(lcl_toMathPoint(*oPlace, aDocPos), !bClearMark);
++        // 시작 손잡이는 고른 범위의 시작을 옮기고, 커서는 제자리에 둔다
++        const bool bAnchor = !bPoint && !bClearMark;
++        mpMathEditor->moveTo(lcl_toMathPoint(*oPlace, aDocPos), !bClearMark && !bAnchor);
++        if (bAnchor)
++            mpMathEditor->moveTo(maMathCaret, true);
+         ShowMathEdit();
+     }
+     return true;
+diff --git a/engine/include/editeng/editview.hxx b/engine/include/editeng/editview.hxx
+index ecd7495..2bb3dde 100644
+--- a/engine/include/editeng/editview.hxx
++++ b/engine/include/editeng/editview.hxx
+@@ -265,6 +265,8 @@ public:
+ 
+     /// 글머리: 글줄 안의 수식을 고치는 중이면 수식이 쓰는 글쇠를 PostKeyEvent()보다 먼저 가져가면 안 된다
+     bool IsMathEdit() const;
++    /// 글머리: 고치고 있는 수식에 StarMath 명령을 넣는다. 수식을 고치는 중이 아니면 false
++    bool InsertMathCommand(const OUString& rCommand);
+     /// 글머리: 글 고치기를 끝내기 전에 부른다
+     void EndMathEdit();
+ 
+diff --git a/engine/include/sfx2/kit/helper.hxx b/engine/include/sfx2/kit/helper.hxx
+index be38ebc..dcc12a2 100644
+--- a/engine/include/sfx2/kit/helper.hxx
++++ b/engine/include/sfx2/kit/helper.hxx
+@@ -300,12 +300,13 @@ public:
+     /// Makes a COKitCallbackType::INVALIDATE_VISIBLE_CURSOR payload. bDropPosition is true when the
+     /// cursor marks where a dragged selection would be dropped. roTextPosition adds the "object",
+     /// "paragraph" and "index" of the caret, and "anchorParagraph" and "anchorIndex" when text is
+-    /// selected.
++    /// selected. bMath is true when the caret is in a formula.
+     static OString makeVisCursorInvalidation(int nViewId, std::string_view rRectangle,
+                                              bool bMispelledWord = false, const OString& rHyperlink = ""_ostr,
+                                              int nEditorViewId = -1, bool bDropPosition = false,
+                                              const std::optional<KitCaretTextPosition>& roTextPosition
+-                                                 = std::nullopt);
++                                                 = std::nullopt,
++                                             bool bMath = false);
+ 
+     static OString makeViewCursorInvalidation(const SfxViewShell* pThisView, int nViewId,
+                                               std::string_view rRectangle, int nEditorViewId = -1);
+diff --git a/engine/sd/source/ui/view/viewshel.cxx b/engine/sd/source/ui/view/viewshel.cxx
+index 88a4fe2..093c6d2 100644
+--- a/engine/sd/source/ui/view/viewshel.cxx
++++ b/engine/sd/source/ui/view/viewshel.cxx
+@@ -516,8 +516,12 @@ bool ViewShell::KeyInput(const KeyEvent& rKEvt, ::sd::Window* pWin)
+ 
+             if( !bConsumed )
+             {
++                // 글머리: 글 속 수식을 고치는 동안은 표와 지금 기능이 Tab, 화살표, Esc를 먼저 가져가면 안 된다
++                OutlinerView* pTextEditView = pView->GetTextEditOutlinerView();
++                const bool bInMath = pTextEditView && pTextEditView->GetEditView().IsMathEdit()
++                                     && pView->KeyInput(rKEvt, pWin);
+                 rtl::Reference< sdr::SelectionController > xSelectionController( pView->getSelectionController() );
+-                if( !xSelectionController.is() || !xSelectionController->onKeyInput( rKEvt, pWin ) )
++                if( !bInMath && ( !xSelectionController.is() || !xSelectionController->onKeyInput( rKEvt, pWin ) ) )
+                 {
+                     if(HasCurrentFunction())
+                         bReturn = GetCurrentFunction()->KeyInput(rKEvt);
+diff --git a/engine/sfx2/source/view/kithelper.cxx b/engine/sfx2/source/view/kithelper.cxx
+index 1c0572e..6dae7ab 100644
+--- a/engine/sfx2/source/view/kithelper.cxx
++++ b/engine/sfx2/source/view/kithelper.cxx
+@@ -1018,7 +1018,7 @@ void KitHelper::notifyInvalidationViewsInMode(vcl::ITiledRenderable* pDoc, int n
+ 
+ OString KitHelper::makeVisCursorInvalidation(int nViewId, std::string_view rRectangle,
+     bool bMispelledWord, const OString& rHyperlink, int nEditorViewId, bool bDropPosition,
+-    const std::optional<KitCaretTextPosition>& roTextPosition)
++    const std::optional<KitCaretTextPosition>& roTextPosition, bool bMath)
+ {
+     // The numbers go out as strings.
+     tools::JsonWriter aJson;
+@@ -1029,6 +1029,8 @@ OString KitHelper::makeVisCursorInvalidation(int nViewId, std::string_view rRect
+     // The dropPosition key is present only while the cursor marks a drop position.
+     if (bDropPosition)
+         aJson.put("dropPosition", "1");
++    if (bMath)
++        aJson.put("math", "1");
+     // The hyperlink is a JSON object already.
+     const OString aHyperlink = rHyperlink.isEmpty() ? "{}"_ostr : rHyperlink;
+     aJson.putRaw(Concat2View("\"hyperlink\": " + aHyperlink));
+diff --git a/engine/starmath/source/view.cxx b/engine/starmath/source/view.cxx
+index 79e9d3b..75d87a6 100644
+--- a/engine/starmath/source/view.cxx
++++ b/engine/starmath/source/view.cxx
+@@ -2279,7 +2279,8 @@ std::optional<OString> SmViewShell::getKitPayload(COKitCallbackType eType, int n
+                 sRectangle
+                     = ToDocument(*this, widget, rCursor.GetCaretRectangle(rOutDev)).toString();
+             }
+-            return KitHelper::makeVisCursorInvalidation(nViewId, sRectangle, false, {});
++            return KitHelper::makeVisCursorInvalidation(nViewId, sRectangle, false, {}, -1, false,
++                                                        std::nullopt, /*bMath=*/true);
+         }
+         case COKitCallbackType::TEXT_SELECTION:
+         {
+diff --git a/engine/sw/source/uibase/shells/drwtxtex.cxx b/engine/sw/source/uibase/shells/drwtxtex.cxx
+index 3917887..17919e7 100644
+--- a/engine/sw/source/uibase/shells/drwtxtex.cxx
++++ b/engine/sw/source/uibase/shells/drwtxtex.cxx
+@@ -1138,8 +1138,7 @@ void SwDrawTextShell::ExecClpbrd(SfxRequest const &rReq)
+ 
+     OutlinerView* pOLV = m_pSdrView->GetTextEditOutlinerView();
+ 
+-    ESelection aSel(pOLV->GetSelection());
+-    const bool bCopy = aSel.HasRange();
++    const bool bCopy = pOLV->HasSelection();
+     sal_uInt16 nId = rReq.GetSlot();
+     switch( nId )
+     {
+@@ -1218,8 +1217,7 @@ void SwDrawTextShell::StateClpbrd(SfxItemSet &rSet)
+         return;
+ 
+     OutlinerView* pOLV = m_pSdrView->GetTextEditOutlinerView();
+-    ESelection aSel(pOLV->GetSelection());
+-    const bool bCopy = aSel.HasRange();
++    const bool bCopy = pOLV->HasSelection();
+ 
+     TransferableDataHelper aDataHelper( TransferableDataHelper::CreateFromSystemClipboard( &GetView().GetEditWin() ) );
+     const bool bPaste = aDataHelper.HasFormat( SotClipboardFormatId::STRING ) ||
