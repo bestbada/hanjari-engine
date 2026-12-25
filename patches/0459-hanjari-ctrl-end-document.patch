@@ -1,0 +1,57 @@
+diff --git a/engine/sw/source/uibase/shells/txtcrsr.cxx b/engine/sw/source/uibase/shells/txtcrsr.cxx
+--- a/engine/sw/source/uibase/shells/txtcrsr.cxx
++++ b/engine/sw/source/uibase/shells/txtcrsr.cxx
+@@ -21,6 +21,7 @@
+ 
+ #include <memory>
+ 
++#include <comphelper/kit.hxx>
+ #include <sfx2/request.hxx>
+ #include <svl/eitem.hxx>
+ #include <osl/diagnose.h>
+@@ -106,6 +107,24 @@
+     rTmpEditWin.SetUseInputLanguage( false );
+ }
+ 
++// 글머리: 기존 한자리처럼 본문에서는 목차 같은 구역이나 표의 끝에 멈추지 않고 문서의 처음과 끝으로 바로 간다.
++// 표 안에서 고르며 갈 때는 칸 밖으로 고르는 규칙이 따로 있어 원래대로 둔다
++static bool lcl_GoToDocEdge(SwWrtShell& rSh, bool bStart, bool bSelect)
++{
++    const bool bInBody = !(rSh.GetFrameType(nullptr, false)
++        & (FrameTypeFlags::FLY_ANY | FrameTypeFlags::HEADER | FrameTypeFlags::FOOTER
++           | FrameTypeFlags::FOOTNOTE));
++    if (!comphelper::COKit::isActive() || !bInBody || (bSelect && rSh.IsCursorInTable()))
++        return bStart ? rSh.StartOfSection(bSelect) : rSh.EndOfSection(bSelect);
++
++    rSh.ResetCursorStack(); // 원래 길처럼 Page Up·Down이 기억한 자리를 지운다
++    if (bSelect)
++        rSh.SttSelect();
++    else
++        rSh.EnterStdMode();
++    return rSh.SttEndDoc(bStart);
++}
++
+ void SwTextShell::ExecMove(SfxRequest &rReq)
+ {
+     SwWrtShell &rSh = GetShell();
+@@ -129,16 +148,16 @@
+             bRet = rSh.RightMargin( false, false );
+             break;
+         case FN_START_OF_DOCUMENT_SEL:
+-            bRet = rSh.StartOfSection( true );
++            bRet = lcl_GoToDocEdge(rSh, true, true);
+             break;
+         case FN_START_OF_DOCUMENT:
+-            bRet = rSh.StartOfSection();
++            bRet = lcl_GoToDocEdge(rSh, true, false);
+             break;
+         case FN_END_OF_DOCUMENT_SEL:
+-            bRet = rSh.EndOfSection( true );
++            bRet = lcl_GoToDocEdge(rSh, false, true);
+             break;
+         case FN_END_OF_DOCUMENT:
+-            bRet = rSh.EndOfSection();
++            bRet = lcl_GoToDocEdge(rSh, false, false);
+             break;
+         case FN_SELECT_WORD:
+             bRet = rSh.SelNearestWrd();

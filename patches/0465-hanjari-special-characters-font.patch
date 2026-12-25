@@ -1,0 +1,25 @@
+diff --git a/engine/svx/source/dialog/cuicharmap.cxx b/engine/svx/source/dialog/cuicharmap.cxx
+--- a/engine/svx/source/dialog/cuicharmap.cxx
++++ b/engine/svx/source/dialog/cuicharmap.cxx
+@@ -215,6 +215,21 @@
+         while ( nIndex >= 0 );
+     }
+ 
++    if (!bFound)
++    {
++        // 글머리: 문서의 글꼴이 기기에 없으면 맨 앞 글꼴로 열리는데, 안드로이드에서는 숫자뿐인 AndroidClock이다.
++        // 앱에 넣은 한글 글꼴로 연다. 목록의 이름은 언어에 따라 다르다
++        for (const OUString& rName : { u"NanumGothic"_ustr, u"나눔고딕"_ustr, u"Noto Sans KR"_ustr })
++        {
++            if (m_xFontLB->find_text(rName) != -1)
++            {
++                aDefStr = rName;
++                bFound = true;
++                break;
++            }
++        }
++    }
++
+     if (bFound)
+         m_xFontLB->set_active_text(aDefStr);
+     else if (m_xFontLB->get_count())

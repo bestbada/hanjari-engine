@@ -1,0 +1,40 @@
+diff --git a/browser/src/control/jsdialog/Widget.ColorPicker.ts b/browser/src/control/jsdialog/Widget.ColorPicker.ts
+--- a/browser/src/control/jsdialog/Widget.ColorPicker.ts
++++ b/browser/src/control/jsdialog/Widget.ColorPicker.ts
+@@ -129,23 +129,9 @@
+ 	const customColorRow = sanitizePaletteRow(window.prefs.get('customColor'));
+ 	const recentRow = sanitizePaletteRow(window.prefs.get('recentColor'));
+ 
+-	if (customColorRow) colorPalette.push(customColorRow);
+-	else colorPalette.push(['F2F2F2', 'F2F2F2', 'F2F2F2', 'F2F2F2', 'F2F2F2']); // custom colors (up to 4)
+-
+-	if (recentRow) {
+-		colorPalette.push(recentRow);
+-	} else {
+-		colorPalette.push([
+-			'F2F2F2',
+-			'F2F2F2',
+-			'F2F2F2',
+-			'F2F2F2',
+-			'F2F2F2',
+-			'F2F2F2',
+-			'F2F2F2',
+-			'F2F2F2',
+-		]); // recent colors (up to 8)
+-	}
++	// 글머리: 아직 없는 색의 자리를 회색으로 채우지 않는다. 채우면 그 회색이 진짜 색처럼 눌린다
++	colorPalette.push(customColorRow || []); // custom colors (up to 4)
++	colorPalette.push(recentRow || []); // recent colors (up to 8)
+ 
+ 	return colorPalette;
+ }
+@@ -501,6 +487,9 @@
+ 		recentContainer,
+ 	);
+ 
++	// 글머리: 기존 한자리처럼 최근 색이 없으면 제목도 감춘다
++	if (!recentContainer.hasChildNodes()) recentLabel.style.display = 'none';
++
+ 	listbox.addEventListener('change', () => {
+ 		const newPaletteName = listbox.value;
+ 		window.prefs.set('colorPalette', newPaletteName);

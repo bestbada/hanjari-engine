@@ -1,0 +1,19 @@
+diff --git a/browser/css/cool.css b/browser/css/cool.css
+--- a/browser/css/cool.css
++++ b/browser/css/cool.css
+@@ -629,6 +629,15 @@
+ 	background-color: var(--color-primary);
+ }
+ 
++/* 글머리: 폰에도 상태 표시줄(33px)과 시트 탭 줄(41px)이 있어, 그 위로 올려 쪽 화살표를 가리지 않게 한다 */
++.hanjari-phone #mobile-edit-button {
++	bottom: 49px;
++}
++
++.hanjari-phone body[data-docType='spreadsheet'] #mobile-edit-button {
++	bottom: 90px;
++}
++
+ #mobile-edit-button.impress.portrait {
+ 	bottom: 70px;
+ }

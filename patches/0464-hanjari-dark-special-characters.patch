@@ -1,0 +1,16 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -4334,6 +4334,12 @@
+ 	filter: invert(.9)
+ }
+ 
++/* 글머리: 특수 문자 창의 글자 칸과 미리 보기 */
++[data-theme='dark'] #SpecialCharactersDialog .ui-iconview-entry img,
++[data-theme='dark'] #SpecialCharactersDialog img.ui-drawing-area {
++	filter: invert(.95)
++}
++
+ /* Position and Size dialog - drawing area images */
+ [data-theme='dark'] #CTL_POSRECT img.ui-drawing-area,
+ [data-theme='dark'] #CTL_SIZERECT img.ui-drawing-area,

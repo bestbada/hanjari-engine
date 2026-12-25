@@ -1,0 +1,46 @@
+diff --git a/browser/src/app/TableMiddleware.ts b/browser/src/app/TableMiddleware.ts
+--- a/browser/src/app/TableMiddleware.ts
++++ b/browser/src/app/TableMiddleware.ts
+@@ -45,6 +45,7 @@
+ 	public setupTableOverlay() {
+ 		app.map.on('messagesdone', this.updateTableMarkers, this);
+ 		app.map.on('zoomend', this.onZoomForTableMarkers, this);
++		app.events.on('updatepermission', this.updateTableMarkers.bind(this));
+ 		this.initializeStyles();
+ 	}
+ 
+@@ -62,11 +63,6 @@
+ 	}
+ 
+ 	public onTableSelectedMsg(txtMessage: string) {
+-		if (!app.map.isEditMode()) {
+-			this.clearTableMarkers();
+-			return;
+-		}
+-
+ 		if (this.tableMarkersDragged === true) {
+ 			return;
+ 		}
+@@ -84,6 +80,7 @@
+ 		if (this.currentTableData.columns && this.currentTableData.rows)
+ 			this.ensureDataIntegrity();
+ 
++		if (!app.map.isEditMode()) return;
+ 		app.map.fire('resettopbottompagespacing', {
+ 			disableMarker: this.hasTableSelection(),
+ 		});
+@@ -752,6 +749,14 @@
+ 	private updateTableMarkers() {
+ 		if (this.currentTableData === undefined) return; // not writer, no table selected yet etc.
+ 
++		// 글머리: 표를 고른 채 보기 모드로 바꾸면 손잡이와 행·열 넣기 단추를 지운다. 고른 표는 계속 받아 두어
++		// 편집으로 돌아오면 지금의 표에 다시 그린다
++		if (!app.map.isEditMode()) {
++			this.clearTableMarkers();
++			this.lastTableMarkerJson = '';
++			return;
++		}
++
+ 		if (this.lastTableMarkerJson === this.currentTableMarkerJson) {
+ 			this.updateMoveMarkerVisibility();
+ 			return; // identical table setup.

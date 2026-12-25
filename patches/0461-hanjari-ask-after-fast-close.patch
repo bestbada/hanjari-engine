@@ -1,0 +1,70 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -142,6 +142,9 @@
+     private volatile boolean mDiscarding = false;
+     /** The close could not write the original. Only mTempFile holds what the user wrote. */
+     private volatile boolean mLeftUnsaved = false;
++    // 글머리: 글을 치자마자 닫으면 화면이 바뀐 줄 몰라 묻지 않는다. 닫히며 엔진이 저장한 것을 보고 그때 묻는다
++    /** The engine saved a change on its own that the user has not saved. */
++    private volatile boolean mSavedAside = false;
+ 
+     /// The actual file path of the document, when the app can write it directly.
+     private volatile File mResolvedFile = null;
+@@ -1128,6 +1131,7 @@
+                 copy.delete();
+         }
+         mAutosavedOver = false;
++        mSavedAside = false;
+         if (old != null)
+             old.delete();
+         dropRecoveryCopy();
+@@ -1279,8 +1283,15 @@
+         final long asked = mUserSaveAsked;
+         // 글머리: 원본에 쓰는 도중 앱이 꺼지면 원본이 잘린다. 새 내용의 사본을 먼저 남긴다. 다 쓰면 keepUserSaved가 지운다
+         final boolean kept = keepRecoveryCopy();
+-        if (asked == 0)
++        if (asked == 0) {
++            try {
++                if (new JSONObject(result).optBoolean("wasModified"))
++                    mSavedAside = true;
++            } catch (JSONException e) {
++                Log.w(TAG, "SAVE without a result: " + e.getMessage());
++            }
+             return;
++        }
+         final File note = kept && mResolvedFile == null ? noteWriting() : null;
+         if (!copyBackToIntent(mTempFile)) {
+             originalNotWritten();
+@@ -1821,11 +1832,31 @@
+         closeDocumentThen(() -> {
+             if (mLeftUnsaved)
+                 askToSaveElsewhere();
++            else if (mSavedAside && mTempFile != null && mTempFile.length() > 0 && !isFinishing() && !isDestroyed())
++                askToSaveClosed();
+             else
+                 finishAndRemoveTask();
+         });
+     }
+ 
++    /** The document is closed already, and only the temp file and the recovery copy hold its last changes. */
++    private void askToSaveClosed() {
++        new AlertDialog.Builder(this)
++                .setMessage(R.string.ask_save_before_close)
++                .setCancelable(false)
++                .setPositiveButton(R.string.save_and_close, (dialog, which) -> {
++                    mUserSaveAsked = SystemClock.uptimeMillis();
++                    mCloseAfterSave = false;
++                    documentSaved("{}");
++                    closeDocumentAndFinish(); // asks for another place when the original was not written
++                })
++                .setNegativeButton(R.string.close_without_saving, (dialog, which) -> {
++                    dropRecoveryCopy();
++                    finishAndRemoveTask();
++                })
++                .show();
++    }
++
+     // 한자리: 닫는 중에 원본에 쓰지 못하면 그대로 끝내지 않는다. 임시 파일에 남은 글을 다른 곳에 저장할지 묻는다
+     private void askToSaveElsewhere() {
+         if (isFinishing() || isDestroyed() || mTempFile == null || mTempFile.length() == 0) {

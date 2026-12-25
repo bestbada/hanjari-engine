@@ -1,0 +1,273 @@
+diff --git a/browser/css/cool.css b/browser/css/cool.css
+--- a/browser/css/cool.css
++++ b/browser/css/cool.css
+@@ -630,11 +630,11 @@
+ }
+ 
+ /* 글머리: 폰에도 상태 표시줄(33px)과 시트 탭 줄(41px)이 있어, 그 위로 올려 쪽 화살표를 가리지 않게 한다 */
+-.hanjari-phone #mobile-edit-button {
++.hanjari-android #mobile-edit-button {
+ 	bottom: 49px;
+ }
+ 
+-.hanjari-phone body[data-docType='spreadsheet'] #mobile-edit-button {
++.hanjari-android body[data-docType='spreadsheet'] #mobile-edit-button {
+ 	bottom: 90px;
+ }
+ 
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6442,7 +6442,7 @@
+ }
+ 
+ /* 메뉴를 누른 자리에 손가락의 :hover가 남아 고르지 않은 탭이 켜진 것처럼 보인다. id는 위 마우스용 규칙을 이기려고 쓴다 */
+-.hanjari-phone .ui-tab.jsdialog:not(.selected, #hanjari-top):hover {
++.hanjari-android .ui-tab.jsdialog:not(.selected, #hanjari-top):hover {
+ 	background-color: transparent !important;
+ 	color: var(--color-text-dark) !important;
+ }
+diff --git a/browser/css/notebookbar.css b/browser/css/notebookbar.css
+--- a/browser/css/notebookbar.css
++++ b/browser/css/notebookbar.css
+@@ -1732,16 +1732,16 @@
+ }
+ 
+ /* 한자리: 폰의 문서 창을 기존 한자리처럼 보인다. 어두운 띠에 홈·문서 이름, 저장 줄, 메뉴 탭이 차례로 오고 그 아래 단추 두 줄이 온다 */
+-html.hanjari-phone {
++html.hanjari-android {
+ 	--hanjari-bar: #2e3a46;
+ 	--hanjari-toolbar: #f1f1f1;
+ }
+ 
+-.hanjari-phone[data-theme='dark'] {
++.hanjari-android[data-theme='dark'] {
+ 	--hanjari-toolbar: #262626;
+ }
+ 
+-.hanjari-phone .main-nav.hasnotebookbar {
++.hanjari-android .main-nav.hasnotebookbar {
+ 	--color-main-text: #fff;
+ 	--color-text-darker: #fff;
+ 	--color-main-background: #46515c;
+@@ -1756,11 +1756,11 @@
+ 	color: #fff;
+ }
+ 
+-.hanjari-phone .main-nav.hasnotebookbar .notebookbar-shortcuts-bar,
+-.hanjari-phone .main-nav.hasnotebookbar #document-header,
+-.hanjari-phone .main-nav.hasnotebookbar #document-titlebar,
+-.hanjari-phone .main-nav.hasnotebookbar #closebuttonwrapper,
+-.hanjari-phone .main-nav.hasnotebookbar #closebuttonwrapperseparator {
++.hanjari-android .main-nav.hasnotebookbar .notebookbar-shortcuts-bar,
++.hanjari-android .main-nav.hasnotebookbar #document-header,
++.hanjari-android .main-nav.hasnotebookbar #document-titlebar,
++.hanjari-android .main-nav.hasnotebookbar #closebuttonwrapper,
++.hanjari-android .main-nav.hasnotebookbar #closebuttonwrapperseparator {
+ 	display: none !important;
+ }
+ 
+@@ -1779,7 +1779,7 @@
+ 	align-items: stretch;
+ }
+ 
+-.hanjari-phone .main-nav.hasnotebookbar .notebookbar-options-section {
++.hanjari-android .main-nav.hasnotebookbar .notebookbar-options-section {
+ 	order: 2;
+ 	align-self: center;
+ 	padding-inline-end: 8px;
+@@ -1796,7 +1796,7 @@
+ 	scrollbar-width: none;
+ }
+ 
+-.hanjari-phone .main-nav.hasnotebookbar .notebookbar-tabs-container {
++.hanjari-android .main-nav.hasnotebookbar .notebookbar-tabs-container {
+ 	order: 4;
+ 	flex: 0 0 100%;
+ 	height: 34px;
+@@ -1915,7 +1915,7 @@
+ 	color: #1c1f26 !important;
+ }
+ 
+-.hanjari-phone .main-nav.hasnotebookbar button.ui-tab.notebookbar {
++.hanjari-android .main-nav.hasnotebookbar button.ui-tab.notebookbar {
+ 	height: 100%;
+ 	padding: 0 9px;
+ 	border-radius: 0;
+@@ -1923,21 +1923,21 @@
+ 	box-shadow: none;
+ }
+ 
+-.hanjari-phone .main-nav.hasnotebookbar .ui-tabs.notebookbar,
+-.hanjari-phone .main-nav.hasnotebookbar .notebookbar-tabs-container > * {
++.hanjari-android .main-nav.hasnotebookbar .ui-tabs.notebookbar,
++.hanjari-android .main-nav.hasnotebookbar .notebookbar-tabs-container > * {
+ 	height: 100%;
+ }
+ 
+-.hanjari-phone .main-nav.hasnotebookbar .ui-tab.notebookbar.contextual:not(.selected) {
++.hanjari-android .main-nav.hasnotebookbar .ui-tab.notebookbar.contextual:not(.selected) {
+ 	color: #8fd3d9;
+ }
+ 
+-.hanjari-phone .main-nav.hasnotebookbar .ui-tab.selected.notebookbar {
++.hanjari-android .main-nav.hasnotebookbar .ui-tab.selected.notebookbar {
+ 	--color-text-darker: #1c1f26;
+ 	background-color: var(--hanjari-toolbar);
+ }
+ 
+-.hanjari-phone[data-theme='dark'] .main-nav.hasnotebookbar .ui-tab.selected.notebookbar {
++.hanjari-android[data-theme='dark'] .main-nav.hasnotebookbar .ui-tab.selected.notebookbar {
+ 	--color-text-darker: #fff;
+ }
+ 
+@@ -1957,8 +1957,8 @@
+ 	--color-text-darker: #fff;
+ }
+ 
+-.hanjari-phone #toolbar-wrapper.hasnotebookbar,
+-.hanjari-phone #toolbar-wrapper.hasnotebookbar .toolbar-row {
++.hanjari-android #toolbar-wrapper.hasnotebookbar,
++.hanjari-android #toolbar-wrapper.hasnotebookbar .toolbar-row {
+ 	background: var(--hanjari-toolbar);
+ }
+ 
+@@ -2009,18 +2009,39 @@
+ 	line-height: 11px;
+ }
+ 
+-.hanjari-phone .main-nav.readonly #hanjari-auto,
+-.hanjari-phone .main-nav.readonly #hanjari-save {
++.hanjari-android .main-nav.readonly #hanjari-auto,
++.hanjari-android .main-nav.readonly #hanjari-save {
+ 	display: none;
+ }
+ 
++/* 태블릿: 기존 한자리의 넓은 화면처럼 저장 단추들을 윗줄 오른쪽에 두고, 탭 줄 오른쪽에 편집·보기 단추를 둔다 */
++.hanjari-android:not(.hanjari-phone) #hanjari-top {
++	min-width: 210px; /* 탭 줄이 빼 둔 200px보다 넓어야 탭 줄이 늘 아래로 내려간다 */
++}
++
++.hanjari-android:not(.hanjari-phone) #hanjari-actions {
++	order: 1;
++	flex: 0 0 auto;
++	height: 44px;
++}
++
++.hanjari-android:not(.hanjari-phone) .main-nav.hasnotebookbar .notebookbar-tabs-container {
++	order: 2;
++	flex: 1 1 calc(100% - 200px);
++	min-width: 0;
++}
++
++.hanjari-android:not(.hanjari-phone) .main-nav.hasnotebookbar .notebookbar-options-section {
++	order: 3;
++}
++
+ /* 가로로 들었거나 화면 키보드가 떠 낮을 때는 저장 줄을 그림만 남겨 윗줄에 합친다 */
+ @media (max-height: 480px) {
+ 	#hanjari-top {
+ 		height: 38px;
+ 	}
+ 
+-	.hanjari-phone .main-nav.hasnotebookbar .notebookbar-options-section {
++	.hanjari-android .main-nav.hasnotebookbar .notebookbar-options-section {
+ 		order: 3;
+ 	}
+ 
+@@ -2050,7 +2071,7 @@
+ }
+ 
+ /* 읽기 전용으로 열었을 때도 같은 모양. 탭 대신 메뉴가 온다 */
+-.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) {
++.hanjari-android .main-nav.readonly:not(.hasnotebookbar) {
+ 	--color-main-text: #fff;
+ 	--color-text-darker: #fff;
+ 	--color-main-background: #46515c;
+@@ -2064,20 +2085,20 @@
+ 	color: #fff;
+ }
+ 
+-.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #document-header,
+-.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #document-titlebar,
+-.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #closebuttonwrapper,
+-.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #closebuttonwrapperseparator {
++.hanjari-android .main-nav.readonly:not(.hasnotebookbar) #document-header,
++.hanjari-android .main-nav.readonly:not(.hasnotebookbar) #document-titlebar,
++.hanjari-android .main-nav.readonly:not(.hasnotebookbar) #closebuttonwrapper,
++.hanjari-android .main-nav.readonly:not(.hasnotebookbar) #closebuttonwrapperseparator {
+ 	display: none !important;
+ }
+ 
+-.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #viewMode {
++.hanjari-android .main-nav.readonly:not(.hasnotebookbar) #viewMode {
+ 	order: 2;
+ 	align-self: center;
+ 	margin-inline-end: 8px;
+ }
+ 
+-.hanjari-phone .main-nav #main-menu {
++.hanjari-android .main-nav #main-menu {
+ 	order: 4;
+ 	flex: 0 0 100%;
+ 	box-sizing: border-box;
+@@ -2086,12 +2107,12 @@
+ 	background: none;
+ }
+ 
+-.hanjari-phone .main-nav.readonly:not(.hasnotebookbar) #main-menu > li > a {
++.hanjari-android .main-nav.readonly:not(.hasnotebookbar) #main-menu > li > a {
+ 	color: #fff;
+ }
+ 
+ /* 폰에는 자판이 없고, 어두운 바탕에서 읽히지도 않는다 */
+-.hanjari-phone #main-menu .shortcut {
++.hanjari-android #main-menu .shortcut {
+ 	display: none;
+ }
+ 
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -104,7 +104,7 @@
+ 		$('#toolbar-wrapper').addClass('hasnotebookbar');
+ 		this.map.uiManager.showNotebookbarLayoutClass();
+ 		$('.main-nav').addClass('hasnotebookbar');
+-		if (document.documentElement.classList.contains('hanjari-phone')) this._createPhoneTop();
++		if (document.documentElement.classList.contains('hanjari-android')) this._createPhoneTop();
+ 		this.floatingNavIcon = document.querySelector('.navigator-btn-wrapper');
+ 		if (this.floatingNavIcon)
+ 			this.floatingNavIcon.classList.add('hasnotebookbar');
+diff --git a/browser/src/control/Control.UIManager.ts b/browser/src/control/Control.UIManager.ts
+--- a/browser/src/control/Control.UIManager.ts
++++ b/browser/src/control/Control.UIManager.ts
+@@ -1705,7 +1705,7 @@
+ 		JSDialog.MessageRouter.flushPending('notebookbar');
+ 		if (showUI)
+ 			this.showNotebookbarControl();
+-		else if (document.documentElement.classList.contains('hanjari-phone'))
++		else if (document.documentElement.classList.contains('hanjari-android'))
+ 			this.notebookbar.impl._createPhoneTop(); // 한자리: 읽기 전용에도 같은 윗줄
+ 	}
+ 
+@@ -2722,7 +2722,7 @@
+ 				this.removeNotebookbarUI();
+ 				this.addClassicUI();
+ 				// 한자리: 위에서 폰 윗줄(홈·닫기)까지 지워지므로 다시 만든다
+-				if (document.documentElement.classList.contains('hanjari-phone'))
++				if (document.documentElement.classList.contains('hanjari-android'))
+ 					this.notebookbar.impl._createPhoneTop();
+ 			} else {
+ 				app.socket.sendMessage('uno .uno:SidebarHide');
+diff --git a/browser/src/initialization/androidAppInitializer.ts b/browser/src/initialization/androidAppInitializer.ts
+--- a/browser/src/initialization/androidAppInitializer.ts
++++ b/browser/src/initialization/androidAppInitializer.ts
+@@ -20,6 +20,8 @@
+ 		this.brandingUriPrefix = this.uriPrefix;
+ 		// 한자리: 이 앱에는 서명할 인증서를 넣는 길이 없어 서명 단추를 보이지 않는다(이미 서명된 문서의 상태 표시는 남는다)
+ 		window.documentSigningEnabled = false;
++		// 글머리: 홈·문서 이름·저장 줄(notebookbar.css)은 태블릿에도 둔다
++		document.documentElement.classList.add('hanjari-android');
+ 		// 한자리: 폰(짧은 변 768 미만)이면 탭 메뉴를 폰에 맞춘다(묶음 안 접기, 단추 이름표). mode.ts의 옛 폰 판정과 같은 기준
+ 		if (screen.width < 768 || screen.height < 768)
+ 			document.documentElement.classList.add('hanjari-phone');
