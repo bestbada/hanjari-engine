@@ -1,0 +1,366 @@
+diff --git a/engine/include/svx/svdotext.hxx b/engine/include/svx/svdotext.hxx
+index 8989db8..25cd985 100644
+--- a/engine/include/svx/svdotext.hxx
++++ b/engine/include/svx/svdotext.hxx
+@@ -593,6 +593,13 @@ public:
+     //          given vector
+     void RemoveOutlinerCharacterAttribs( const std::vector<sal_uInt16>& rCharWhichIds );
+ 
++    /** 한자리: 글자와 문단의 직접 서식을 지운다. 칠, 테두리, 크기, 목록 수준, 글 방향은 그대로 둔다.
++        pOnlyText를 주면 그 글(표의 칸)만 지운다. */
++    void RemoveTextFormatting(SdrText* pOnlyText = nullptr);
++
++    /** 한자리: 도형 자신에 적힌 글자·문단 서식만 지운다 */
++    void ClearTextItems();
++
+     // Get necessary data for text scroll animation. ATM base it on a Text-Metafile and a
+     // painting rectangle. Rotation is taken from the object.
+     GDIMetaFile* GetTextScrollMetaFileAndRectangle(tools::Rectangle& rScrollRectangle, tools::Rectangle& rPaintRectangle);
+diff --git a/engine/sd/source/ui/view/drviews2.cxx b/engine/sd/source/ui/view/drviews2.cxx
+index f82caf2..22d2333 100644
+--- a/engine/sd/source/ui/view/drviews2.cxx
++++ b/engine/sd/source/ui/view/drviews2.cxx
+@@ -3712,93 +3712,9 @@ void DrawViewShell::FuTemporary(SfxRequest& rReq)
+ 
+         case SID_SET_DEFAULT:
+         {
+-            std::optional<SfxItemSet> pSet;
+-
+-            if (mpDrawView->IsTextEdit())
+-            {
+-                pSet.emplace( GetPool(), svl::Items<EE_ITEMS_START, EE_ITEMS_END> );
+-                mpDrawView->SetAttributes( *pSet, true );
+-            }
+-            else
+-            {
+-                const size_t nCount = rMarkList.GetMarkCount();
+-
+-                // For every presentation object a SfxItemSet of hard attributes
+-                // and the UserCall is stored in this list. This is because
+-                // at the following mpDrawView->SetAttributes( *pSet, true )
+-                // they get lost and have to be restored.
+-                std::vector<std::pair<std::unique_ptr<SfxItemSet>,SdrObjUserCall*> > aAttrList;
+-                SdPage* pPresPage = static_cast<SdPage*>( mpDrawView->GetSdrPageView()->GetPage() );
+-
+-                for ( size_t i = 0; i < nCount; ++i )
+-                {
+-                    SdrObject* pObj = rMarkList.GetMark(i)->GetMarkedSdrObj();
+-
+-                    if( pPresPage->IsPresObj( pObj ) )
+-                    {
+-                        auto pNewSet = std::make_unique<SfxItemSetFixed<SDRATTR_TEXT_MINFRAMEHEIGHT, SDRATTR_TEXT_AUTOGROWHEIGHT>>( GetDoc()->GetPool() );
+-                        pNewSet->Put(pObj->GetMergedItemSet());
+-                        aAttrList.emplace_back(std::move(pNewSet), pObj->GetUserCall());
+-                    }
+-                }
+-
+-                pSet.emplace( GetPool() );
+-                mpDrawView->SetAttributes( *pSet, true );
+-
+-                sal_uLong j = 0;
+-
+-                for ( size_t i = 0; i < nCount; ++i )
+-                {
+-                    SfxStyleSheet* pSheet = nullptr;
+-                    SdrObject* pObj = rMarkList.GetMark(i)->GetMarkedSdrObj();
+-
+-                    if (pObj->GetObjIdentifier() == SdrObjKind::TitleText)
+-                    {
+-                        pSheet = mpActualPage->GetStyleSheetForPresObj(PresObjKind::Title);
+-                        if (pSheet)
+-                            pObj->SetStyleSheet(pSheet, false);
+-                    }
+-                    else if(pObj->GetObjIdentifier() == SdrObjKind::OutlineText)
+-                    {
+-                        for (sal_uInt16 nLevel = 1; nLevel < 10; nLevel++)
+-                        {
+-                            pSheet = mpActualPage->GetStyleSheetForPresObj( PresObjKind::Outline );
+-                            DBG_ASSERT(pSheet, "Template for outline object not found");
+-                            if (pSheet)
+-                            {
+-                                pObj->StartListening(*pSheet);
+-
+-                                if( nLevel == 1 )
+-                                    // text frame listens on StyleSheet of level1
+-                                    pObj->NbcSetStyleSheet(pSheet, false);
+-                            }
+-                        }
+-                    }
+-
+-                    if( pPresPage->IsPresObj( pObj ) )
+-                    {
+-                        std::pair<std::unique_ptr<SfxItemSet>,SdrObjUserCall*> &rAttr = aAttrList[j++];
+-
+-                        std::unique_ptr<SfxItemSet> & pNewSet(rAttr.first);
+-                        SdrObjUserCall* pUserCall = rAttr.second;
+-
+-                        if ( pNewSet && pNewSet->GetItemState( SDRATTR_TEXT_MINFRAMEHEIGHT ) == SfxItemState::SET )
+-                        {
+-                            pObj->SetMergedItem(pNewSet->Get(SDRATTR_TEXT_MINFRAMEHEIGHT));
+-                        }
+-
+-                        if ( pNewSet && pNewSet->GetItemState( SDRATTR_TEXT_AUTOGROWHEIGHT ) == SfxItemState::SET )
+-                        {
+-                            pObj->SetMergedItem(pNewSet->Get(SDRATTR_TEXT_AUTOGROWHEIGHT));
+-                        }
+-
+-                        if( pUserCall )
+-                            pObj->SetUserCall( pUserCall );
+-                    }
+-                }
+-            }
+-
+-            pSet.reset();
++            // 한자리: 기존 한자리처럼 글의 서식만 지운다. 상자째 골라도 칠과 테두리는 그대로 둔다
++            SfxItemSetFixed<EE_ITEMS_START, EE_ITEMS_END> aSet(GetPool());
++            mpDrawView->SetAttributes(aSet, true);
+             Cancel();
+         }
+         break;
+diff --git a/engine/svx/source/inc/cell.hxx b/engine/svx/source/inc/cell.hxx
+index 29e4d55..38df98e 100644
+--- a/engine/svx/source/inc/cell.hxx
++++ b/engine/svx/source/inc/cell.hxx
+@@ -75,6 +75,8 @@ public:
+ 
+     SVX_DLLPRIVATE void SetMergedItemSetAndBroadcast(const SfxItemSet& rSet, bool bClearAllItems);
+     void SetMergedItem(const SfxPoolItem& rItem);
++    /** 한자리: 칸 자신에 적힌 글자·문단 서식만 지운다. 바탕, 테두리, 글 방향과 회전은 그대로 둔다 */
++    SVX_DLLPRIVATE void ClearTextItems();
+ 
+     SVX_DLLPRIVATE sal_Int32 calcPreferredWidth( const Size aSize );
+     SVX_DLLPRIVATE sal_Int32 getMinimumWidth() const;
+diff --git a/engine/svx/source/svdraw/svdedtv1.cxx b/engine/svx/source/svdraw/svdedtv1.cxx
+index e64e059..e9182ed 100644
+--- a/engine/svx/source/svdraw/svdedtv1.cxx
++++ b/engine/svx/source/svdraw/svdedtv1.cxx
+@@ -32,6 +32,9 @@
+ #include <getallcharpropids.hxx>
+ #include <svx/dialmgr.hxx>
+ #include <svx/svditer.hxx>
++#include <svx/svdotable.hxx>
++#include <svx/svdotext.hxx>
++#include <cell.hxx>
+ #include <svx/strings.hrc>
+ 
+ #include <AffineMatrixItem.hxx>
+@@ -1232,11 +1235,14 @@ void SdrEditView::SetAttrToMarked(const SfxItemSet& rAttr, bool bReplaceAll)
+     std::vector<sal_uInt16> aCharWhichIds(GetAllCharPropIds(rAttr));
+ 
+     // To make Undo reconstruct text attributes correctly after Format.Standard
+-    bool bHasEEItems=SearchOutlinerItems(rAttr,bReplaceAll);
++    bool bOnlyEEItems = false;
++    bool bHasEEItems = SearchOutlinerItems(rAttr, bReplaceAll, &bOnlyEEItems);
++    // 한자리: 범위가 글 서식뿐이면 도형의 칠과 테두리는 지우지 않는다
++    const bool bClearTextOnly = bReplaceAll && bOnlyEEItems;
+ 
+     // save additional geometry information when paragraph or character attributes
+     // are changed and the geometrical shape of the text object might be changed
+-    bool bPossibleGeomChange(false);
++    bool bPossibleGeomChange(bClearTextOnly);
+     SfxWhichIter aIter(rAttr);
+     sal_uInt16 nWhich = aIter.FirstWhich();
+     while(!bPossibleGeomChange && nWhich)
+@@ -1323,6 +1329,16 @@ void SdrEditView::SetAttrToMarked(const SfxItemSet& rAttr, bool bReplaceAll)
+             // implementation itself.
+             const bool bRescueText = DynCastSdrTextObj(pObj) != nullptr;
+ 
++            // 한자리: 아래의 것은 표의 칸을 담지 않는다. 되돌릴 때 칸이 나중에 돌아오게 먼저 적는다
++            if (auto pTable = bClearTextOnly ? dynamic_cast<sdr::table::SdrTableObj*>(pObj) : nullptr)
++            {
++                for (sal_Int32 nText = 0; nText < pTable->getTextCount(); ++nText)
++                {
++                    if (auto pCell = dynamic_cast<sdr::table::Cell*>(pTable->getText(nText)))
++                        pCell->AddUndo();
++                }
++            }
++
+             // add attribute undo
+             AddUndo(GetModel().GetSdrUndoFactory().CreateUndoAttrObject(*pObj,false,bHasEEItems || bPossibleGeomChange || bRescueText));
+         }
+@@ -1386,7 +1402,24 @@ void SdrEditView::SetAttrToMarked(const SfxItemSet& rAttr, bool bReplaceAll)
+         }
+ 
+         // set attributes at object
+-        pObj->SetMergedItemSetAndBroadcast(aAttr, bReplaceAll);
++        if (bClearTextOnly)
++        {
++            SdrObjListIter aTextIter(*pObj, SdrIterMode::DeepNoGroups);
++            while (aTextIter.IsMore())
++            {
++                SdrTextObj* pTextObj = DynCastSdrTextObj(aTextIter.Next());
++                if (!pTextObj || pTextObj->IsEmptyPresObj())
++                    continue;
++                const tools::Rectangle aOldBoundRect = pTextObj->GetLastBoundRect();
++                pTextObj->RemoveTextFormatting();
++                if (dynamic_cast<sdr::table::SdrTableObj*>(pTextObj))
++                    pTextObj->NbcReformatText();
++                pTextObj->SetChanged();
++                pTextObj->BroadcastObjectChange();
++                pTextObj->SendUserCall(SdrUserCallType::ChangeAttr, aOldBoundRect);
++            }
++        }
++        pObj->SetMergedItemSetAndBroadcast(aAttr, bReplaceAll && !bClearTextOnly);
+ 
+         if(bAdaptStartEndWidths)
+         {
+diff --git a/engine/svx/source/svdraw/svdedxv.cxx b/engine/svx/source/svdraw/svdedxv.cxx
+index c2d75eb..e0436f6 100644
+--- a/engine/svx/source/svdraw/svdedxv.cxx
++++ b/engine/svx/source/svdraw/svdedxv.cxx
+@@ -2813,6 +2813,8 @@ bool SdrObjEditView::SetAttributes(const SfxItemSet& rSet, bool bReplaceAll)
+         bool bNoEEItems = !SearchOutlinerItems(*pSet, bReplaceAll, &bOnlyEEItems);
+         // everything selected? -> attributes to the border, too
+         // if no EEItems, attributes to the border only
++        // 한자리: 범위가 글 서식뿐이면 도형의 칠과 테두리는 지우지 않는다. 표의 칸은 선택 쪽이 맡는다
++        const bool bClearTextOnly = bReplaceAll && bOnlyEEItems;
+         if (bAllTextSelected || bNoEEItems)
+         {
+             if (mxSelectionController.is())
+@@ -2839,7 +2841,9 @@ bool SdrObjEditView::SetAttributes(const SfxItemSet& rSet, bool bReplaceAll)
+                     EndUndo();
+                 }
+ 
+-                pTextEditObj->SetMergedItemSetAndBroadcast(*pSet, bReplaceAll);
++                if (bClearTextOnly)
++                    pTextEditObj->ClearTextItems();
++                pTextEditObj->SetMergedItemSetAndBroadcast(*pSet, bReplaceAll && !bClearTextOnly);
+ 
+                 FlushComeBackTimer(); // to set ModeHasChanged immediately
+             }
+diff --git a/engine/svx/source/svdraw/svdotxat.cxx b/engine/svx/source/svdraw/svdotxat.cxx
+index c1b1385..f443168 100644
+--- a/engine/svx/source/svdraw/svdotxat.cxx
++++ b/engine/svx/source/svdraw/svdotxat.cxx
+@@ -26,7 +26,11 @@
+ #include <svx/svdoutl.hxx>
+ #include <svx/svdorect.hxx>
+ #include <svx/svdocapt.hxx>
++#include <svx/svdotable.hxx>
++#include <cell.hxx>
+ #include <editeng/editdata.hxx>
++#include <editeng/eeitem.hxx>
++#include <svl/itemset.hxx>
+ #include <svx/sdtfchim.hxx>
+ 
+ 
+@@ -435,6 +439,56 @@ void SdrTextObj::RemoveOutlinerCharacterAttribs( const std::vector<sal_uInt16>&
+     }
+ }
+ 
++void SdrTextObj::RemoveTextFormatting(SdrText* pOnlyText)
++{
++    for (sal_Int32 nText = getTextCount(); --nText >= 0;)
++    {
++        SdrText* pText = getText(nText);
++        if (!pText || (pOnlyText && pText != pOnlyText))
++            continue;
++
++        if (const OutlinerParaObject* pParaObject = pText->GetOutlinerParaObject())
++        {
++            SdrOutliner& rOutliner = ImpGetDrawOutliner();
++            rOutliner.SetText(*pParaObject);
++            const sal_Int32 nParaCount = rOutliner.GetParagraphCount();
++            for (sal_Int32 nPara = 0; nPara < nParaCount; ++nPara)
++            {
++                // 목록 수준과 글 방향은 서식이 아니라 글의 짜임이라 남긴다
++                SfxItemSetFixed<EE_PARA_WRITINGDIR, EE_PARA_WRITINGDIR, EE_PARA_OUTLLEVEL,
++                                EE_PARA_OUTLLEVEL>
++                    aKeep(*rOutliner.GetEmptyItemSet().GetPool());
++                aKeep.Put(rOutliner.GetParaAttribs(nPara));
++                rOutliner.RemoveAttribs(ESelection(nPara, 0, nPara, EE_TEXTPOS_MAX), true, 0);
++                rOutliner.SetParaAttribs(nPara, aKeep);
++            }
++
++            std::optional<OutlinerParaObject> pNew = rOutliner.CreateParaObject(0, nParaCount);
++            rOutliner.Clear();
++            NbcSetOutlinerParaObjectForText(std::move(pNew), pText);
++        }
++
++        if (auto pCell = dynamic_cast<sdr::table::Cell*>(pText))
++            pCell->ClearTextItems();
++    }
++
++    ClearTextItems();
++}
++
++void SdrTextObj::ClearTextItems()
++{
++    // 표의 글자 서식은 칸마다 따로 있다(Cell::ClearTextItems)
++    if (dynamic_cast<sdr::table::SdrTableObj*>(this))
++        return;
++
++    for (sal_uInt16 nWhich = EE_PARA_START; nWhich <= EE_CHAR_END; ++nWhich)
++    {
++        if (nWhich != EE_PARA_WRITINGDIR && nWhich != EE_PARA_OUTLLEVEL
++            && GetObjectItemSet().GetItemState(nWhich, false) == SfxItemState::SET)
++            ClearMergedItem(nWhich);
++    }
++}
++
+ bool SdrTextObj::HasText() const
+ {
+     if (mpEditingOutliner)
+diff --git a/engine/svx/source/table/cell.cxx b/engine/svx/source/table/cell.cxx
+index ecae88e..554760c 100644
+--- a/engine/svx/source/table/cell.cxx
++++ b/engine/svx/source/table/cell.cxx
+@@ -31,6 +31,7 @@
+ #include <svl/grabbagitem.hxx>
+ #include <svl/style.hxx>
+ #include <svl/itemset.hxx>
++#include <editeng/eeitem.hxx>
+ 
+ #include <utility>
+ #include <vcl/svapp.hxx>
+@@ -677,6 +678,20 @@ void Cell::SetMergedItemSetAndBroadcast(const SfxItemSet& rSet, bool bClearAllIt
+     }
+ }
+ 
++void Cell::ClearTextItems()
++{
++    if (!mpProperties)
++        return;
++
++    for (sal_uInt16 nWhich = EE_PARA_START; nWhich <= EE_CHAR_END; ++nWhich)
++    {
++        if (nWhich != EE_PARA_WRITINGDIR && nWhich != EE_PARA_OUTLLEVEL
++            && mpProperties->GetObjectItemSet().GetItemState(nWhich, false) == SfxItemState::SET)
++            mpProperties->ClearMergedItem(nWhich);
++    }
++    notifyModified();
++}
++
+ 
+ sal_Int32 Cell::calcPreferredWidth( const Size aSize )
+ {
+diff --git a/engine/svx/source/table/tablecontroller.cxx b/engine/svx/source/table/tablecontroller.cxx
+index 5176a27..ab1cc32 100644
+--- a/engine/svx/source/table/tablecontroller.cxx
++++ b/engine/svx/source/table/tablecontroller.cxx
+@@ -2945,6 +2945,11 @@ void SvxTableController::SetAttrToSelectedCells(const SfxItemSet& rAttr, bool bR
+     SfxItemSet aAttr(*rAttr.GetPool(), rAttr.GetRanges());
+     aAttr.Put(rAttr);
+ 
++    // 한자리: 범위가 글 서식뿐이면 칸의 바탕과 테두리는 지우지 않는다
++    bool bOnlyEEItems = false;
++    const bool bClearTextOnly
++        = SearchOutlinerItems(rAttr, bReplaceAll, &bOnlyEEItems) && bReplaceAll && bOnlyEEItems;
++
+     const bool bFrame = (rAttr.GetItemState( SDRATTR_TABLE_BORDER ) == SfxItemState::SET) || (rAttr.GetItemState( SDRATTR_TABLE_BORDER_INNER ) == SfxItemState::SET);
+ 
+     if( bFrame )
+@@ -2962,7 +2967,12 @@ void SvxTableController::SetAttrToSelectedCells(const SfxItemSet& rAttr, bool bR
+             {
+                 if( bUndo )
+                     xCell->AddUndo();
+-                xCell->SetMergedItemSetAndBroadcast(aAttr, bReplaceAll);
++                // 고치는 중인 글은 부른 쪽이 편집기에서 지운다
++                if (bClearTextOnly && mrView.IsTextEdit())
++                    xCell->ClearTextItems();
++                else if (bClearTextOnly)
++                    rTableObj.RemoveTextFormatting(xCell.get());
++                xCell->SetMergedItemSetAndBroadcast(aAttr, bReplaceAll && !bClearTextOnly);
+             }
+         }
+     }

@@ -1,0 +1,33 @@
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -19,7 +19,7 @@
+ /* global app HanjariMathBar JSDialog PageGridSettings */
+ 
+ (function () {
+-	const EDIT = ['잘라내기=~Cut', '복사=~Copy', '붙여넣기=Paste'];
++	const EDIT = ['잘라내기=~Cut', '복사=~Copy', '붙여넣기=~Paste'];
+ 	const ORDER = [
+ 		'순서',
+ 		[
+@@ -368,7 +368,7 @@
+ 			LINK_ANY,
+ 		],
+ 		presentationSlide: [
+-			'붙여넣기=Paste',
++			'붙여넣기=~Paste',
+ 			'|',
+ 			'새 슬라이드=InsertPage',
+ 			'슬라이드 삭제=DeletePage',
+diff --git a/browser/src/control/jsdialog/Util.Shortcuts.ts b/browser/src/control/jsdialog/Util.Shortcuts.ts
+--- a/browser/src/control/jsdialog/Util.Shortcuts.ts
++++ b/browser/src/control/jsdialog/Util.Shortcuts.ts
+@@ -27,6 +27,8 @@
+ 	insertcomment: '.uno:InsertAnnotation',
+ 	hyperlinkdialog: '.uno:HyperlinkDialog',
+ 	inserthyperlink: '.uno:HyperlinkDialog',
++	// 한자리: 글을 고르면 메뉴의 하이퍼링크가 이 명령으로 바뀌어 단축키가 빠진다
++	'.uno:InsertHyperlink': '.uno:HyperlinkDialog',
+ 	search: 'vnd.sun.star.findbar:FocusToFindbar',
+ 	'home-search': 'vnd.sun.star.findbar:FocusToFindbar',
+ };

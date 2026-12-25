@@ -1,0 +1,19 @@
+diff --git a/engine/sd/source/ui/func/fupoor.cxx b/engine/sd/source/ui/func/fupoor.cxx
+index 8fb23ac..a7bec65 100644
+--- a/engine/sd/source/ui/func/fupoor.cxx
++++ b/engine/sd/source/ui/func/fupoor.cxx
+@@ -953,7 +953,13 @@ bool FuPoor::Command(const CommandEvent& rCEvt)
+         }
+     }
+ 
+-    return mpView->Command(rCEvt,mpWindow);
++    const bool bReturn = mpView->Command(rCEvt, mpWindow);
++
++    // 한자리: 앱의 글자는 KeyInput이 아니라 여기로 와서 상태 줄의 단락·행·열이 멈춰 있었다
++    if (rCEvt.GetCommand() == CommandEventId::EndExtTextInput && mpView->IsTextEdit())
++        mrViewShell.GetViewFrame()->GetBindings().Invalidate(SID_CONTEXT);
++
++    return bReturn;
+ }
+ 
+ /**
