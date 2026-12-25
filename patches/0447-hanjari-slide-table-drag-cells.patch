@@ -1,0 +1,191 @@
+diff --git a/browser/src/canvas/CanvasSectionContainer.ts b/browser/src/canvas/CanvasSectionContainer.ts
+--- a/browser/src/canvas/CanvasSectionContainer.ts
++++ b/browser/src/canvas/CanvasSectionContainer.ts
+@@ -543,6 +543,11 @@
+ 		}
+ 	}
+ 
++	/// 글머리: 끌기를 다른 구역에 넘긴다. 끌던 구역이 없어져도 이어진다
++	public handDragTo (name: string): void {
++		this.sectionOnMouseDown = name;
++	}
++
+ 	/*
+ 		Ends a drag that is under way without waiting for the button to come up, as Escape does.
+ 		The section that started it is told, so what it shows of the drag goes with it.
+diff --git a/browser/src/canvas/sections/MouseControl.ts b/browser/src/canvas/sections/MouseControl.ts
+--- a/browser/src/canvas/sections/MouseControl.ts
++++ b/browser/src/canvas/sections/MouseControl.ts
+@@ -921,6 +921,20 @@
+ 		);
+ 	}
+ 
++	/// 글머리: 표의 칸에서 시작한 끌기를 손잡이 구역에서 넘겨받는다. 칸이 골라지면 그 구역은 없어진다
++	public takeDragFrom(
++		section: CanvasSectionObject,
++		press: cool.SimplePoint,
++		e: MouseEvent,
++	): void {
++		const at = cool.SimplePoint.fromCorePixels([
++			press.pX - section.position[0] + section.myTopLeft[0] - this.myTopLeft[0],
++			press.pY - section.position[1] + section.myTopLeft[1] - this.myTopLeft[1],
++		]);
++		this.onMouseDown(at, e);
++		this.containerObject.handDragTo(this.name);
++	}
++
+ 	/**
+ 	 * Take a press from another section, such as the fill handle, and leave
+ 	 * its drag to the engine.
+@@ -1261,6 +1275,8 @@
+ 	private selectCellsByDrag(): boolean {
+ 		const press = this.positionOnMouseDown;
+ 		if (!press) return false;
++		if (!RenderManager.drawsFromObjects())
++			return this.selectCellsInTilesByDrag(press);
+ 		const context = Interaction.context();
+ 		if (!(context instanceof ClassicTableContext)) return false;
+ 		const data = ClassicTableContext.data();
+@@ -1293,6 +1309,89 @@
+ 		return true;
+ 	}
+ 
++	/// 글머리: 타일로 그리는 PPT의 표. 화면이 개체를 모르므로 표의 자료와 selecttext로 칸을 고른다
++	private static tableInTiles(): TableLayout | null {
++		if (RenderManager.drawsFromObjects()) return null;
++		if (!['presentation', 'drawing'].includes(app.map._docLayer._docType))
++			return null;
++		const data = ClassicTableContext.data();
++		return data?.columns && data.rows ? ClassicTableContext.layout(data) : null;
++	}
++
++	/// 통째로 고른 표의 칸 위인지(twip). 기존 한자리처럼 칸에서 끌면 칸을 고르고, 옮기기는 테두리로 한다.
++	/// 손가락으로 끄는 폰은 전처럼 표를 옮긴다
++	public static onCellsOfSelectedTable(x: number, y: number): boolean {
++		if (
++			!(<any>window).mode.desktopView() ||
++			!app.map.isEditMode() ||
++			app.file.textCursor.visible ||
++			GraphicSelection.inPlaceActive ||
++			!GraphicSelection.hasActiveSelection()
++		)
++			return false;
++		const table = MouseControl.tableInTiles();
++		if (!table) return false;
++		const edge = 4 * app.dpiScale * app.pixelsToTwips;
++		return (
++			x > table.left + edge &&
++			x < table.right - edge &&
++			y > table.top + edge &&
++			y < table.bottom - edge
++		);
++	}
++
++	private static selectText(type: string, at: cool.SimplePoint): void {
++		app.map._docLayer._postSelectTextEvent(
++			type,
++			Math.round(at.x),
++			Math.round(at.y),
++		);
++	}
++
++	private selectCellsInTilesByDrag(press: cool.SimplePoint): boolean {
++		const table = MouseControl.tableInTiles();
++		if (!this.cellsFrom) {
++			if (
++				!table ||
++				this.mouseDownSent ||
++				this.modifierOnMouseDown !== 0 ||
++				!MouseControl.onCellsOfSelectedTable(press.x, press.y)
++			)
++				return false;
++			this.cellsFrom = ClassicTableContext.cellAt(table, press.x, press.y);
++			if (!this.cellsFrom) return false;
++		}
++
++		const point = this.currentPosition;
++		const now = table && ClassicTableContext.cellAt(table, point.x, point.y);
++		const last = this.cellsTo ?? this.cellsFrom;
++		if (now && (now.column !== last.column || now.row !== last.row)) {
++			if (!this.cellsTo) MouseControl.selectText('start', press);
++			this.cellsTo = now;
++			MouseControl.selectText('end', point);
++		}
++		return true;
++	}
++
++	private extendCellsInTiles(point: cool.SimplePoint): boolean {
++		const table = MouseControl.tableInTiles();
++		const to = table && ClassicTableContext.cellAt(table, point.x, point.y);
++		if (!table || !to) return false;
++		const from = ClassicTableContext.editedCell(table);
++		if (from) {
++			// 쓰던 칸 안에서는 엔진이 글을 고른다
++			if (from.column === to.column && from.row === to.row) return false;
++			const [x, y] = app.file.textCursor.rectangle.center;
++			MouseControl.selectText('start', new cool.SimplePoint(x, y));
++		} else if (
++			!app.map._docLayer._cellSelectionArea ||
++			GraphicSelection.hasActiveSelection()
++		)
++			return false;
++		MouseControl.selectText('end', point);
++		return true;
++	}
++
+ 	/*
+ 		Selects cells of a table by Shift and a click on a cell, in the table context: from the
+ 		cell being edited, or from the cell a selection of cells started at, to the clicked one.
+@@ -1305,6 +1404,8 @@
+ 	): boolean {
+ 		if (buttons !== app.LOButtons.left || modifier !== app.UNOModifier.SHIFT)
+ 			return false;
++		if (!RenderManager.drawsFromObjects())
++			return this.extendCellsInTiles(point);
+ 		const context = Interaction.context();
+ 		if (!(context instanceof ClassicTableContext)) return false;
+ 		const data = ClassicTableContext.data();
+diff --git a/browser/src/canvas/sections/ShapeHandlesSection.ts b/browser/src/canvas/sections/ShapeHandlesSection.ts
+--- a/browser/src/canvas/sections/ShapeHandlesSection.ts
++++ b/browser/src/canvas/sections/ShapeHandlesSection.ts
+@@ -1005,7 +1005,11 @@
+ 		this.removeStaleSubSections(currentNames);
+ 	}
+ 
++	/// 글머리: 마우스가 통째로 고른 표의 칸 위에 있는지
++	private overCells: boolean = false;
++
+ 	onMouseEnter() {
++		this.overCells = false;
+ 		this.context.canvas.style.cursor =
+ 			GraphicSelection.extraInfo?.isDraggable === false ? 'not-allowed' : 'move';
+ 	}
+@@ -1364,7 +1368,27 @@
+ 		}
+ 	}
+ 
+-	onMouseMove(position: cool.SimplePoint, dragDistance: number[]) {
++	/// 글머리: 표는 기존 한자리처럼 칸에서 끌면 칸을 고르고 테두리에서 끌면 옮긴다. 누르기는 그대로다
++	private dragsCells(position: cool.SimplePoint, e: MouseEvent): boolean {
++		const press = this.sectionProperties.positionOnMouseDown;
++		if (this.containerObject.isDraggingSomething()) {
++			if (!press || !MouseControl.onCellsOfSelectedTable(press.x, press.y)) return false;
++			app.activeDocument.mouseControl.takeDragFrom(this, press, e);
++			return true;
++		}
++		const at = cool.SimplePoint.fromCorePixels([position.pX + this.position[0], position.pY + this.position[1]]);
++		const over = MouseControl.onCellsOfSelectedTable(at.x, at.y);
++		if (over !== this.overCells) {
++			this.onMouseEnter();
++			this.overCells = over;
++			if (over) this.context.canvas.style.cursor = 'text';
++		}
++		return over;
++	}
++
++	onMouseMove(position: cool.SimplePoint, dragDistance: number[], e: MouseEvent) {
++		if (this.dragsCells(position, e)) return;
++
+ 		let canDrag = (GraphicSelection.inPlaceActive || !app.file.textCursor.visible) && GraphicSelection.extraInfo?.isDraggable !== false;
+ 
+ 		if (canDrag && app.map.getDocType() === 'presentation') {

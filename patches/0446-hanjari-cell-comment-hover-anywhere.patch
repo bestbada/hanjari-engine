@@ -26,7 +26,7 @@ diff --git a/browser/src/canvas/sections/CommentListSection.ts b/browser/src/can
 +		const comments: Comment[] = this.sectionProperties.commentList;
 +		let found: Comment | null = null;
 +		if (position && comments.length && app.map._docLayer.sheetGeometry) {
-+			const cell = app.map._docLayer._cellAtPosition(position);
++			const cell = (app.map._docLayer as any)._cellAtPosition(position);
 +			const part = app.map._docLayer._selectedPart;
 +			found = comments.find((comment) => {
 +				const data = comment.sectionProperties.data;

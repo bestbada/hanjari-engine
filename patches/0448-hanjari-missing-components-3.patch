@@ -1,0 +1,23 @@
+diff --git a/engine/solenv/bin/native-code.py b/engine/solenv/bin/native-code.py
+--- a/engine/solenv/bin/native-code.py
++++ b/engine/solenv/bin/native-code.py
+@@ -94,6 +94,10 @@
+     "com_sun_star_comp_chart2_ChartDocumentWrapper_get_implementation",
+     "com_sun_star_comp_chart2_ChartFrameLoader_get_implementation",
+     "com_sun_star_comp_chart2_WizardDialog_get_implementation",
++# 빠지면 차트 옆 창의 색 구성과 테마 단추를 눌러도 목록이 안 뜬다
++    "com_sun_star_comp_chart2_ChartColorPaletteControl_get_implementation",
++    "com_sun_star_comp_chart2_ChartGradientPaletteControl_get_implementation",
++    "com_sun_star_comp_chart2_ChartThemeControl_get_implementation",
+     "org_libreoffice_chart2_Chart2ToolboxController",
+     "org_libreoffice_comp_chart2_sidebar_ChartPanelFactory",
+ # comphelper/util/comphelp.component
+@@ -428,6 +432,8 @@
+     "com_sun_star_comp_graphic_PrimitiveFactory2D_get_implementation",
+     "com_sun_star_comp_Draw_GraphicExporter_get_implementation",
+     "com_sun_star_comp_svx_ColorToolBoxControl_get_implementation",
++# 빠지면 엑셀의 회계 표시 형식 옆 화살표를 눌러도 통화 목록이 안 뜬다
++    "com_sun_star_comp_svx_CurrencyToolBoxControl_get_implementation",
+     "com_sun_star_comp_svx_FontNameToolBoxControl_get_implementation",
+     "com_sun_star_comp_svx_FrameToolBoxControl_get_implementation",
+     "com_sun_star_comp_svx_LineEndToolBoxControl_get_implementation",
