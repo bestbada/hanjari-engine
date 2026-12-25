@@ -1,0 +1,344 @@
+diff --git a/engine/include/oox/export/chartexport.hxx b/engine/include/oox/export/chartexport.hxx
+--- a/engine/include/oox/export/chartexport.hxx
++++ b/engine/include/oox/export/chartexport.hxx
+@@ -362,6 +362,8 @@
+     void exportTextProps(const cpo::uno::Reference< css::beans::XPropertySet >& xPropSet, bool bIsChartex);
+ 
+     OOX_DLLPUBLIC void ExportContent();
++    /// XML_cx1, XML_cx2 or XML_cx4 when the chart is written as chartex, 0 when as a usual chart
++    OOX_DLLPUBLIC static sal_Int32 GetChartexToken(const cpo::uno::Reference<css::frame::XModel>& xModel, ::oox::core::XmlFilterBase* pFB);
+     void InitRangeSegmentationProperties(
+         const cpo::uno::Reference<
+             css::chart2::XChartDocument > & xChartDoc );
+diff --git a/engine/oox/inc/drawingml/chart/datasourcecontext.hxx b/engine/oox/inc/drawingml/chart/datasourcecontext.hxx
+--- a/engine/oox/inc/drawingml/chart/datasourcecontext.hxx
++++ b/engine/oox/inc/drawingml/chart/datasourcecontext.hxx
+@@ -95,12 +95,13 @@
+ {
+ public:
+     explicit            DataSourceCxContext( ::oox::core::ContextHandler2Helper& rParent,
+-            DataSourceCxModel& rModel);
++            DataSourceCxModel& rModel, OUString& rSheetPath);
+     virtual             ~DataSourceCxContext() override;
+ 
+     virtual ::oox::core::ContextHandlerRef onCreateContext( sal_Int32 nElement, const AttributeList& rAttribs ) override;
+ 
+     DataSourceCxModel::DataSourceMap *paCurSource;
++    OUString& mrSheetPath;
+ };
+ 
+ 
+diff --git a/engine/oox/source/drawingml/chart/chartspacefragment.cxx b/engine/oox/source/drawingml/chart/chartspacefragment.cxx
+--- a/engine/oox/source/drawingml/chart/chartspacefragment.cxx
++++ b/engine/oox/source/drawingml/chart/chartspacefragment.cxx
+@@ -146,7 +146,7 @@
+         case CX_TOKEN(chartSpace) :
+             switch (nElement) {
+                 case CX_TOKEN(chartData):
+-                    return new DataSourceCxContext(*this, mrModel.maCxData.create());
++                    return new DataSourceCxContext(*this, mrModel.maCxData.create(), mrModel.maSheetPath);
+                 case CX_TOKEN(chart):
+                     return this;
+                 case CX_TOKEN(spPr):
+diff --git a/engine/oox/source/drawingml/chart/datasourcecontext.cxx b/engine/oox/source/drawingml/chart/datasourcecontext.cxx
+--- a/engine/oox/source/drawingml/chart/datasourcecontext.cxx
++++ b/engine/oox/source/drawingml/chart/datasourcecontext.cxx
+@@ -378,9 +378,10 @@
+ // DataSourceCxContext: handler for chartex data sources
+ // =====
+ DataSourceCxContext::DataSourceCxContext( ContextHandler2Helper& rParent,
+-        DataSourceCxModel& rModel ) :
++        DataSourceCxModel& rModel, OUString& rSheetPath ) :
+     ContextBase< DataSourceCxModel >( rParent, rModel ),
+-    paCurSource(nullptr)
++    paCurSource(nullptr),
++    mrSheetPath(rSheetPath)
+ {
+ }
+ 
+@@ -395,7 +396,8 @@
+         case CX_TOKEN(chartData) :
+             switch (nElement) {
+                 case CX_TOKEN(externalData) :
+-                    return nullptr; // TODO
++                    mrSheetPath = getFragmentPathFromRelId(rAttribs.getStringDefaulted(R_TOKEN(id)));
++                    return nullptr;
+                 case CX_TOKEN(data) :
+                     paCurSource = &mrModel.maSourceMap.create(rAttribs.getInteger(XML_id, -1));
+                     return this;
+diff --git a/engine/oox/source/export/chartexport.cxx b/engine/oox/source/export/chartexport.cxx
+--- a/engine/oox/source/export/chartexport.cxx
++++ b/engine/oox/source/export/chartexport.cxx
+@@ -1511,10 +1511,36 @@
+         return;
+     InitRangeSegmentationProperties( xChartDoc );
+ 
++    // The DOCX export comes here without WriteChartObj()
++    mxNewDiagram.set( xChartDoc->getFirstDiagram() );
+     const bool bIsChartex = isChartexNotChartNS(nullptr);
+     ExportContent_( bIsChartex );
+ }
+ 
++sal_Int32 ChartExport::GetChartexToken(const Reference<frame::XModel>& xModel, XmlFilterBase* pFB)
++{
++    Reference<chart2::XChartDocument> xChartDoc(xModel, uno::UNO_QUERY);
++    if (!xChartDoc.is())
++        return 0;
++
++    ChartExport aExport(XML_w, nullptr, xModel, pFB, DOCUMENT_DOCX);
++    aExport.mxNewDiagram.set(xChartDoc->getFirstDiagram());
++    NamespaceAbbrev eNS = NamespaceAbbrev::NONE;
++    aExport.isChartexNotChartNS(&eNS);
++    switch (eNS)
++    {
++        case NamespaceAbbrev::CX1:
++            return XML_cx1;
++        case NamespaceAbbrev::CX2:
++            return XML_cx2;
++        case NamespaceAbbrev::CX4:
++            return XML_cx4;
++        case NamespaceAbbrev::NONE:
++            break;
++    }
++    return 0;
++}
++
+ void ChartExport::ExportContent_( bool bIsChartex )
+ {
+     Reference< css::chart::XChartDocument > xChartDoc( getModel(), uno::UNO_QUERY );
+@@ -2089,8 +2115,6 @@
+ 
+ void ChartExport::exportExternalData(bool bIsChartex)
+ {
+-    if (bIsChartex) return; // TODO!!
+-
+     // Only the DOCX and the PPTX export write the data file of a chart back, using GrabBag
+     if (!mbLinkToExternalData
+         || (GetDocumentType() != DOCUMENT_DOCX && GetDocumentType() != DOCUMENT_PPTX))
+@@ -2139,7 +2163,11 @@
+     OUString sRelId = GetFB()->addRelation(pFS->getOutputStream(),
+                     type,
+                     relationPath);
+-    pFS->singleElementNS(XML_c, XML_externalData, FSNS(XML_r, XML_id), sRelId);
++    if (bIsChartex)
++        pFS->singleElementNS(XML_cx, XML_externalData, FSNS(XML_r, XML_id), sRelId,
++                             FSNS(XML_cx, XML_autoUpdate), "0");
++    else
++        pFS->singleElementNS(XML_c, XML_externalData, FSNS(XML_r, XML_id), sRelId);
+ }
+ 
+ void ChartExport::exportAdditionalShapes( const Reference< css::chart::XChartDocument >& xChartDoc )
+diff --git a/engine/oox/source/shape/ShapeContextHandler.cxx b/engine/oox/source/shape/ShapeContextHandler.cxx
+--- a/engine/oox/source/shape/ShapeContextHandler.cxx
++++ b/engine/oox/source/shape/ShapeContextHandler.cxx
+@@ -264,6 +264,7 @@
+             xResult.set(getLockedCanvasContext(nStartToken));
+             break;
+         case NMSP_dmlChart:
++        case NMSP_cx:
+             xResult.set(getChartShapeContext(nStartToken));
+             break;
+         case NMSP_wps:
+@@ -291,6 +292,7 @@
+     mxShapeFilterBase->filter(maMediaDescriptor);
+ 
+     if (Element == DGM_TOKEN(relIds) || Element == LC_TOKEN(lockedCanvas) || Element == C_TOKEN(chart) ||
++        Element == CX_TOKEN(chart) ||
+         Element == WPS_TOKEN(wsp) || Element == WPG_TOKEN(wgp) || Element == OOX_TOKEN(dmlPicture, pic)
+         || Element == WPC_TOKEN(wpc))
+     {
+@@ -539,7 +541,8 @@
+         //NMSP_dmlChart == getNamespace( mnStartToken ) check is introduced to make sure that
+         //mnStartToken is set as NMSP_dmlChart in setStartToken.
+         //Only in case it is set then only the below block of code for ChartShapeContext should be executed.
+-        else if (mxChartShapeContext.is() && (NMSP_dmlChart == getNamespace( getStartToken() )))
++        else if (mxChartShapeContext.is() && (NMSP_dmlChart == getNamespace( getStartToken() )
++                                              || NMSP_cx == getNamespace( getStartToken() )))
+         {
+             basegfx::B2DHomMatrix aMatrix;
+             oox::drawingml::ShapePtr xShapePtr( mxChartShapeContext->getShape());
+diff --git a/engine/sw/source/filter/ww8/docxattributeoutput.cxx b/engine/sw/source/filter/ww8/docxattributeoutput.cxx
+--- a/engine/sw/source/filter/ww8/docxattributeoutput.cxx
++++ b/engine/sw/source/filter/ww8/docxattributeoutput.cxx
+@@ -46,6 +46,7 @@
+ #include <comphelper/string.hxx>
+ #include <comphelper/flagguard.hxx>
+ #include <comphelper/sequence.hxx>
++#include <oox/export/chartexport.hxx>
+ #include <oox/token/namespaces.hxx>
+ #include <oox/token/tokens.hxx>
+ #include <oox/export/utils.hxx>
+@@ -6189,6 +6190,22 @@
+ 
+             SAL_INFO("sw.ww8", "DocxAttributeOutput::WriteOLE2Obj: export chart ");
+ 
++            // 글머리: 새 차트(chartex)는 mc:Choice로 감싸야 한다. 이미 Choice 안이면 겹치지 않게 한다
++            const sal_Int32 nChartex = oox::drawingml::ChartExport::GetChartexToken(xChartDoc, &GetExport().GetFilter());
++            const bool bChartexChoice = nChartex != 0 && !IsAlternateContentChoiceOpen();
++            if (bChartexChoice)
++            {
++                m_pSerializer->startElementNS(XML_mc, XML_AlternateContent);
++                const bool bCx1 = nChartex == XML_cx1;
++                const bool bCx2 = nChartex == XML_cx2;
++                m_pSerializer->startElementNS(XML_mc, XML_Choice,
++                    FSNS(XML_xmlns, nChartex),
++                    bCx1 ? "http://schemas.microsoft.com/office/drawing/2015/9/8/chartex"
++                         : bCx2 ? "http://schemas.microsoft.com/office/drawing/2015/10/21/chartex"
++                                : "http://schemas.microsoft.com/office/drawing/2016/5/10/chartex",
++                    XML_Requires, bCx1 ? "cx1" : bCx2 ? "cx2" : "cx4");
++            }
++
+             m_rExport.SdrExporter().startDMLAnchorInline(rChart.frame, rChart.size);
+ 
+             OUString sName(u"Object 1"_ustr);
+@@ -6215,14 +6232,17 @@
+                     FSNS( XML_xmlns, XML_a ), GetExport().GetFilter().getNamespaceURL(OOX_NS(dml)) );
+ 
+             m_pSerializer->startElementNS( XML_a, XML_graphicData,
+-                    XML_uri, "http://schemas.openxmlformats.org/drawingml/2006/chart" );
++                    XML_uri, nChartex != 0 ? "http://schemas.microsoft.com/office/drawing/2014/chartex"
++                                           : "http://schemas.openxmlformats.org/drawingml/2006/chart" );
+ 
+             OString aRelId;
+             m_nChartCount++;
+             aRelId = m_rExport.OutputChart( xChartDoc, m_nChartCount, m_pSerializer );
+ 
+-            m_pSerializer->singleElementNS( XML_c, XML_chart,
+-                    FSNS( XML_xmlns, XML_c ), GetExport().GetFilter().getNamespaceURL(OOX_NS(dmlChart)),
++            const sal_Int32 nChartNs = nChartex != 0 ? XML_cx : XML_c;
++            m_pSerializer->singleElementNS( nChartNs, XML_chart,
++                    FSNS( XML_xmlns, nChartNs ), nChartex != 0 ? GetExport().GetFilter().getNamespaceURL(OOX_NS(cx))
++                                                               : GetExport().GetFilter().getNamespaceURL(OOX_NS(dmlChart)),
+                     FSNS( XML_xmlns, XML_r ), GetExport().GetFilter().getNamespaceURL(OOX_NS(officeRel)),
+                     FSNS( XML_r, XML_id ), aRelId );
+ 
+@@ -6230,6 +6250,12 @@
+             m_pSerializer->endElementNS( XML_a, XML_graphic );
+ 
+             m_rExport.SdrExporter().endDMLAnchorInline(rChart.frame);
++
++            if (bChartexChoice)
++            {
++                m_pSerializer->endElementNS(XML_mc, XML_Choice);
++                m_pSerializer->endElementNS(XML_mc, XML_AlternateContent);
++            }
+         }
+     }
+ 
+diff --git a/engine/sw/source/filter/ww8/docxexport.cxx b/engine/sw/source/filter/ww8/docxexport.cxx
+--- a/engine/sw/source/filter/ww8/docxexport.cxx
++++ b/engine/sw/source/filter/ww8/docxexport.cxx
+@@ -446,14 +446,17 @@
+ 
+ OString DocxExport::OutputChart( uno::Reference< frame::XModel > const & xModel, sal_Int32 nCount, ::sax_fastparser::FSHelperPtr const & m_pSerializer )
+ {
+-    OUString aFileName = "charts/chart" + OUString::number(nCount) + ".xml";
++    const bool bChartex = oox::drawingml::ChartExport::GetChartexToken(xModel, &m_rFilter) != 0;
++    const OUString aBaseName = (bChartex ? u"charts/chartEx"_ustr : u"charts/chart"_ustr) + OUString::number(nCount) + ".xml";
++    OUString aFileName = aBaseName;
+     OUString sId = m_rFilter.addRelation( m_pSerializer->getOutputStream(),
+-                    oox::getRelationship(Relationship::CHART),
++                    oox::getRelationship(bChartex ? Relationship::CHARTEX : Relationship::CHART),
+                     aFileName );
+-    aFileName = "word/charts/chart" + OUString::number(nCount) + ".xml";
++    aFileName = "word/" + aBaseName;
+     ::sax_fastparser::FSHelperPtr pChartFS =
+         m_rFilter.openFragmentStreamWithSerializer( aFileName,
+-            u"application/vnd.openxmlformats-officedocument.drawingml.chart+xml"_ustr );
++            bChartex ? u"application/vnd.ms-office.chartex+xml"_ustr
++                     : u"application/vnd.openxmlformats-officedocument.drawingml.chart+xml"_ustr );
+ 
+ #if !ENABLE_WASM_STRIP_CHART
+     // WASM_CHART change
+diff --git a/engine/sw/source/writerfilter/dmapper/GraphicImport.cxx b/engine/sw/source/writerfilter/dmapper/GraphicImport.cxx
+--- a/engine/sw/source/writerfilter/dmapper/GraphicImport.cxx
++++ b/engine/sw/source/writerfilter/dmapper/GraphicImport.cxx
+@@ -1567,6 +1567,7 @@
+         case NS_ooxml::LN_dgm_relIds:
+         case NS_ooxml::LN_lc_lockedCanvas:
+         case NS_ooxml::LN_c_chart:
++        case NS_ooxml::LN_cx_chart:
+         case NS_ooxml::LN_wps_wsp:
+         case NS_ooxml::LN_wpg_wgp:
+         case NS_ooxml::LN_sizeRelH_sizeRelH:
+diff --git a/engine/sw/source/writerfilter/ooxml/model.xml b/engine/sw/source/writerfilter/ooxml/model.xml
+--- a/engine/sw/source/writerfilter/ooxml/model.xml
++++ b/engine/sw/source/writerfilter/ooxml/model.xml
+@@ -20,6 +20,7 @@
+   xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+   xmlns:adec="http://schemas.microsoft.com/office/drawing/2017/decorative"
+   xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"
++  xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex"
+   xmlns:dgm="http://schemas.openxmlformats.org/drawingml/2006/diagram"
+   xmlns:lc="http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas"
+   xmlns:o="urn:schemas-microsoft-com:office:office"
+@@ -4036,6 +4037,7 @@
+         <ref name="relIds"/>
+         <ref name="lockedCanvas"/>
+         <ref name="chart"/>
++        <ref name="cxChart"/>
+         <ref name="wsp"/>
+         <ref name="wgp"/>
+         <ref name="wpc"/>
+@@ -8534,6 +8536,11 @@
+           <ref name="CT_Chart"/>
+         </element>
+       </define>
++      <define name="cxChart">
++        <element name="cx:chart">
++          <ref name="CT_Chart"/>
++        </element>
++      </define>
+       <define name="CT_WordprocessingShape">
+         <element name="cNvSpPr">
+           <ref name="CT_NonVisualDrawingShapeProps"/>
+@@ -8626,6 +8633,9 @@
+     <resource name="chart" resource="Shape">
+       <element name="c:chart" tokenid="ooxml:c_chart"/>
+     </resource>
++    <resource name="cxChart" resource="Shape">
++      <element name="cx:chart" tokenid="ooxml:cx_chart"/>
++    </resource>
+     <resource name="CT_WordprocessingShape" resource="Shape">
+       <element name="wps:cNvSpPr" tokenid="ooxml:CT_WordprocessingShape_cNvSpPr"/>
+       <element name="wps:spPr" tokenid="ooxml:CT_WordprocessingShape_spPr"/>
+diff --git a/engine/sw/source/writerfilter/ooxml/OOXMLDocumentImpl.cxx b/engine/sw/source/writerfilter/ooxml/OOXMLDocumentImpl.cxx
+--- a/engine/sw/source/writerfilter/ooxml/OOXMLDocumentImpl.cxx
++++ b/engine/sw/source/writerfilter/ooxml/OOXMLDocumentImpl.cxx
+@@ -811,7 +811,8 @@
+             for (const beans::StringPair& aPair : aSeq)
+             {
+                 if (aPair.Second == u"http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart"_ustr ||
+-                        aPair.Second == u"http://purl.oclc.org/ooxml/officeDocument/relationships/chart"_ustr)
++                        aPair.Second == u"http://purl.oclc.org/ooxml/officeDocument/relationships/chart"_ustr ||
++                        aPair.Second == u"http://schemas.microsoft.com/office/2014/relationships/chartEx"_ustr)
+                 {
+                     bFound = true;
+                 }
+diff --git a/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx b/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx
+--- a/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx
++++ b/engine/sw/source/writerfilter/ooxml/OOXMLFastContextHandler.cxx
+@@ -228,6 +228,10 @@
+                 "wpg",
+                 "w14",
+                 "wpc",
++                // 글머리: 깔때기·폭포 같은 새 차트
++                "cx1",
++                "cx2",
++                "cx4",
+             };
+             for (const char *p : aFeatures)
+             {
+diff --git a/engine/sw/source/writerfilter/ooxml/OOXMLStreamImpl.cxx b/engine/sw/source/writerfilter/ooxml/OOXMLStreamImpl.cxx
+--- a/engine/sw/source/writerfilter/ooxml/OOXMLStreamImpl.cxx
++++ b/engine/sw/source/writerfilter/ooxml/OOXMLStreamImpl.cxx
+@@ -259,6 +259,9 @@
+                 {
+                     bFound = true;
+                 }
++                else if (rPair.First == sType && nStreamType == StreamType_t::CHARTS &&
++                         rPair.Second == u"http://schemas.microsoft.com/office/2014/relationships/chartEx"_ustr)
++                    bFound = true;
+                 else if (rPair.First == sId &&
+                          rPair.Second == rId)
+                     bFound = true;

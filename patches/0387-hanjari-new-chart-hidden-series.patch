@@ -1,0 +1,115 @@
+diff --git a/engine/chart2/source/inc/DataSeriesProperties.hxx b/engine/chart2/source/inc/DataSeriesProperties.hxx
+--- a/engine/chart2/source/inc/DataSeriesProperties.hxx
++++ b/engine/chart2/source/inc/DataSeriesProperties.hxx
+@@ -59,7 +59,8 @@
+         PROP_DATASERIES_HAS_EXPLICIT_FILL,
+         PROP_DATASERIES_HAS_DATA_LABELS,
+         PROP_DATASERIES_CHARTEX_AXIS_IDS,
+-        PROP_DATASERIES_CHARTEX_OWNER_IDX
++        PROP_DATASERIES_CHARTEX_OWNER_IDX,
++        PROP_DATASERIES_CHARTEX_HIDDEN
+     };
+ 
+     void AddPropertiesToVector(
+diff --git a/engine/chart2/source/model/main/DataSeriesProperties.cxx b/engine/chart2/source/model/main/DataSeriesProperties.cxx
+--- a/engine/chart2/source/model/main/DataSeriesProperties.cxx
++++ b/engine/chart2/source/model/main/DataSeriesProperties.cxx
+@@ -225,6 +225,13 @@
+                   beans::PropertyAttribute::BOUND
+                   | beans::PropertyAttribute::MAYBEVOID );
+ 
++    // Chartex only: cx:series/@hidden. The series keeps its data but is not drawn.
++    rOutProperties.emplace_back( u"ChartexHidden"_ustr,
++                  PROP_DATASERIES_CHARTEX_HIDDEN,
++                  cppu::UnoType<bool>::get(),
++                  beans::PropertyAttribute::BOUND
++                  | beans::PropertyAttribute::MAYBEVOID );
++
+     // add properties of service DataPointProperties
+     DataPointProperties::AddPropertiesToVector( rOutProperties );
+ }
+diff --git a/engine/chart2/source/view/main/SeriesPlotterContainer.cxx b/engine/chart2/source/view/main/SeriesPlotterContainer.cxx
+--- a/engine/chart2/source/view/main/SeriesPlotterContainer.cxx
++++ b/engine/chart2/source/view/main/SeriesPlotterContainer.cxx
+@@ -279,6 +279,10 @@
+                 rtl::Reference<DataSeries> const& xDataSeries = aSeriesList[nS];
+                 if (!bIncludeHiddenCells && !xDataSeries->hasUnhiddenData())
+                     continue;
++                bool bChartexHidden = false;
++                xDataSeries->getPropertyValue(u"ChartexHidden"_ustr) >>= bChartexHidden;
++                if (bChartexHidden)
++                    continue;
+ 
+                 std::unique_ptr<VDataSeries> pSeries(new VDataSeries(xDataSeries));
+ 
+diff --git a/engine/oox/inc/drawingml/chart/seriesmodel.hxx b/engine/oox/inc/drawingml/chart/seriesmodel.hxx
+--- a/engine/oox/inc/drawingml/chart/seriesmodel.hxx
++++ b/engine/oox/inc/drawingml/chart/seriesmodel.hxx
+@@ -277,6 +277,7 @@
+                                             /// in the same plotAreaRegion whose
+                                             /// data this series shares. When
+                                             /// set, no cx:dataId is emitted.
++    bool                mbHidden = false;   /// cx:series/@hidden (chartex)
+ 
+     explicit            SeriesModel(bool bMSO2007Doc, sal_Int32 nTypeId = -1);
+                         ~SeriesModel();
+diff --git a/engine/oox/source/drawingml/chart/plotareacontext.cxx b/engine/oox/source/drawingml/chart/plotareacontext.cxx
+--- a/engine/oox/source/drawingml/chart/plotareacontext.cxx
++++ b/engine/oox/source/drawingml/chart/plotareacontext.cxx
+@@ -244,6 +244,7 @@
+                         if (rAttribs.hasAttribute(XML_ownerIdx))
+                             rSeries.monOwnerIdx
+                                 = rAttribs.getInteger(XML_ownerIdx, 0);
++                        rSeries.mbHidden = rAttribs.getBool(XML_hidden, false);
+                         return new ChartexSeriesContext(*this,
+                                 rSeries, mrModel.mnCurSeriesIdx++);
+                     }
+diff --git a/engine/oox/source/drawingml/chart/seriesconverter.cxx b/engine/oox/source/drawingml/chart/seriesconverter.cxx
+--- a/engine/oox/source/drawingml/chart/seriesconverter.cxx
++++ b/engine/oox/source/drawingml/chart/seriesconverter.cxx
+@@ -1055,6 +1055,9 @@
+             mrModel.monOwnerIdx.value());
+     }
+ 
++    if (mrModel.mbHidden)
++        aSeriesProp.setProperty(PROP_ChartexHidden, true);
++
+     return xDataSeries;
+ }
+ 
+diff --git a/engine/oox/source/export/chartexport.cxx b/engine/oox/source/export/chartexport.cxx
+--- a/engine/oox/source/export/chartexport.cxx
++++ b/engine/oox/source/export/chartexport.cxx
+@@ -4197,6 +4197,7 @@
+             // same plotAreaRegion via cx:series/@ownerIdx. When present, the
+             // schema requires that no cx:dataId child be emitted.
+             std::optional<sal_Int32> oOwnerIdx;
++            bool bHidden = false;
+             {
+                 Reference<beans::XPropertySet> xSeriesProp(rSeries, uno::UNO_QUERY);
+                 if (xSeriesProp.is())
+@@ -4206,11 +4207,13 @@
+                     sal_Int32 nVal = 0;
+                     if (aVal >>= nVal)
+                         oOwnerIdx = nVal;
++                    xSeriesProp->getPropertyValue(u"ChartexHidden"_ustr) >>= bHidden;
+                 }
+             }
+ 
+             pFS->startElement(FSNS(XML_cx, XML_series),
+                     XML_layoutId, sTypeName,
++                    XML_hidden, sax_fastparser::UseIf("1", bHidden),
+                     XML_ownerIdx, oOwnerIdx.has_value()
+                         ? OString::number(*oOwnerIdx)
+                         : std::optional<OString>());
+diff --git a/engine/oox/source/token/properties.txt b/engine/oox/source/token/properties.txt
+--- a/engine/oox/source/token/properties.txt
++++ b/engine/oox/source/token/properties.txt
+@@ -62,6 +62,7 @@
+ ChartexAxisIds
+ ChartexMajorUnit
+ ChartexMinorUnit
++ChartexHidden
+ ChartexOwnerIdx
+ ChartexUnit
+ ChartexValMax
