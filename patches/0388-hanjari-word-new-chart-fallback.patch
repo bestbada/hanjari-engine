@@ -1,0 +1,21 @@
+diff --git a/engine/sw/source/filter/ww8/docxattributeoutput.cxx b/engine/sw/source/filter/ww8/docxattributeoutput.cxx
+--- a/engine/sw/source/filter/ww8/docxattributeoutput.cxx
++++ b/engine/sw/source/filter/ww8/docxattributeoutput.cxx
+@@ -6254,6 +6254,17 @@
+             if (bChartexChoice)
+             {
+                 m_pSerializer->endElementNS(XML_mc, XML_Choice);
++                // 글머리: 새 차트를 모르는 앱에는 그림으로 보인다
++                const SwNodeIndex* pContentIdx = rChart.frame->GetContent().GetContentIdx();
++                SwOLENode* pOLENode = pContentIdx
++                    ? SwNodeIndex(*pContentIdx, 1).GetNode().GetOLENode() : nullptr;
++                const Graphic* pGraphic = pOLENode ? pOLENode->GetGraphic() : nullptr;
++                if (pGraphic && pGraphic->GetType() != GraphicType::NONE)
++                {
++                    m_pSerializer->startElementNS(XML_mc, XML_Fallback);
++                    FlyFrameGraphic(nullptr, rChart.size, rChart.frame, pOLENode);
++                    m_pSerializer->endElementNS(XML_mc, XML_Fallback);
++                }
+                 m_pSerializer->endElementNS(XML_mc, XML_AlternateContent);
+             }
+         }

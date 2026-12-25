@@ -1,0 +1,27 @@
+diff --git a/engine/svx/source/sdr/contact/viewobjectcontactofunocontrol.cxx b/engine/svx/source/sdr/contact/viewobjectcontactofunocontrol.cxx
+--- a/engine/svx/source/sdr/contact/viewobjectcontactofunocontrol.cxx
++++ b/engine/svx/source/sdr/contact/viewobjectcontactofunocontrol.cxx
+@@ -24,6 +24,7 @@
+ #include <svx/sdr/contact/objectcontactofpageview.hxx>
+ #include <svx/sdr/primitive2d/svx_primitivetypes2d.hxx>
+ #include <svx/svdouno.hxx>
++#include <svx/svdpage.hxx>
+ #include <svx/svdpagv.hxx>
+ #include <svx/svdview.hxx>
+ #include <svx/sdrpagewindow.hxx>
+@@ -1523,6 +1524,15 @@
+         double fRotate, fShearX;
+         _rViewInformation.getObjectToViewTransformation().decompose( aScale, aTranslate, fRotate, fShearX );
+     #endif
++        // 글머리: 타일에서는 KitControlHandler가 쪽 바로 아래의 컨트롤을 따로 그린다(슬라이드에서 두 벌로 보임).
++        // 묶음과 마스터 안의 컨트롤은 그쪽이 그리지 않으니 여기서 그린다
++        if ( comphelper::COKit::isTiledPainting() )
++        {
++            const SdrObject& rObject( m_pVOCImpl->getViewContact().GetSdrObject() );
++            const SdrPage* pPage( rObject.getSdrPageFromSdrObject() );
++            if ( pPage && !pPage->IsMasterPage() && !rObject.getParentSdrObjectFromSdrObject() )
++                return;
++        }
+         if ( m_pVOCImpl->hasControl() )
+             impl_positionAndZoomControl( _rViewInformation );
+         BufferedDecompositionPrimitive2D::get2DDecomposition( rVisitor, _rViewInformation );
