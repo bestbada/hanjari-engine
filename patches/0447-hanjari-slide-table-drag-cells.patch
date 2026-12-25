@@ -122,7 +122,7 @@ diff --git a/browser/src/canvas/sections/MouseControl.ts b/browser/src/canvas/se
 +		if (from) {
 +			// 쓰던 칸 안에서는 엔진이 글을 고른다
 +			if (from.column === to.column && from.row === to.row) return false;
-+			const [x, y] = app.file.textCursor.rectangle.center;
++			const [x, y] = app.file.textCursor.rectangle!.center;
 +			MouseControl.selectText('start', new cool.SimplePoint(x, y));
 +		} else if (
 +			!app.map._docLayer._cellSelectionArea ||
