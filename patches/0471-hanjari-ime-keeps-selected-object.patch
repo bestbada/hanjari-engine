@@ -1,0 +1,73 @@
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -4051,8 +4051,25 @@
+     return aJsonWriter.finishAndGetAsStdString();
+ }
+ 
++// 글머리: SmartArt나 여러 개체를 고른 채 친 글은 받을 곳이 없어 버려진다. 한글 조합은 앞 글자를
++// 지우고 다시 보내므로, 버린 글자 수만큼의 지우기도 버려야 고른 개체가 지워지지 않는다.
++static const SdrObject* spObjectTypedAt = nullptr; // 견주기만 하고 읽지 않는다
++static int snCharsTypedAtObject = 0;
++
++/// 글을 고치지 않고 골라 두기만 한 첫 개체
++static const SdrObject* lcl_getMarkedObjectWithoutEdit()
++{
++    const SfxViewShell* pViewShell = SfxViewShell::Current();
++    const SdrView* pView = pViewShell ? pViewShell->GetDrawView() : nullptr;
++    if (!pView || pView->IsTextEdit() || !pView->GetMarkedObjectList().GetMarkCount())
++        return nullptr;
++    return pView->GetMarkedObjectList().GetMark(0)->GetMarkedSdrObj();
++}
++
+ void COKitDocumentImpl::postKeyEvent(COKitKeyEventType eType, int nCharCode, int nKeyCode)
+ {
++    if (eType == COKitKeyEventType::DOWN)
++        snCharsTypedAtObject = 0;
+     comphelper::ProfileZone aZone("COKitDocumentImpl::postKeyEvent");
+ 
+     SolarMutexGuard aGuard;
+@@ -4152,6 +4169,18 @@
+         return;
+     }
+ 
++    if (nWindowId == 0 && eType == COKitExtTextInputType::TEXTINPUT
++        && getDocumentType() == COKitDocumentType::PRESENTATION)
++    {
++        const SdrObject* pObject = lcl_getMarkedObjectWithoutEdit();
++        if (pObject != spObjectTypedAt)
++            snCharsTypedAtObject = 0;
++        spObjectTypedAt = pObject;
++        if (pObject)
++            for (const char* p = pText; *p; ++p)
++                snCharsTypedAtObject += (*p & 0xC0) != 0x80; // UTF-8 글자의 첫 바이트만 센다
++    }
++
+     KitHelper::postExtTextEventAsync(pWindow, eType,
+                                      OUString::fromUtf8(std::string_view(pText, strlen(pText))));
+ }
+@@ -4191,6 +4220,15 @@
+     // order we do this synchronously here, unless we're in a dialog.
+     // A spreadsheet active in place edits its cells in its own view.
+     KitCalcHelper::ViewGuard aViewGuard(nKitWindowId == 0 ? pWindow.get() : nullptr);
++    if (nCharBefore > 0 && nKitWindowId == 0)
++    {
++        const SdrObject* pObject = lcl_getMarkedObjectWithoutEdit();
++        if (!pObject || pObject != spObjectTypedAt)
++            snCharsTypedAtObject = 0;
++        const int nLost = std::min(nCharBefore, snCharsTypedAtObject);
++        snCharsTypedAtObject -= nLost;
++        nCharBefore -= nLost;
++    }
+     if (nCharBefore > 0)
+     {
+         // backspace
+@@ -5750,6 +5788,8 @@
+     comphelper::ProfileZone aZone("COKitDocumentImpl::postMouseEvent");
+ 
+     SolarMutexGuard aGuard;
++    if (eType == COKitMouseEventType::BUTTONDOWN)
++        snCharsTypedAtObject = 0;
+     auto const scope = createRemoteDocumentScope();
+     SetLastExceptionMsg();
+ 
