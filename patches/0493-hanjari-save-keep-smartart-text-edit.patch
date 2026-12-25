@@ -1,0 +1,131 @@
+diff --git a/engine/sd/source/ui/docshell/docshel3.cxx b/engine/sd/source/ui/docshell/docshel3.cxx
+--- a/engine/sd/source/ui/docshell/docshel3.cxx
++++ b/engine/sd/source/ui/docshell/docshel3.cxx
+@@ -50,6 +50,7 @@
+ #include <ViewShellManager.hxx>
+ #include <slideshow.hxx>
+ #include <fuhhconv.hxx>
++#include <futext.hxx>
+ #include <memory>
+ 
+ using namespace ::com::sun::star;
+@@ -260,13 +261,14 @@
+                 SdrTextObj* pText = pView ? pView->GetTextEditObject() : nullptr;
+                 // 글머리: 저장은 치고 있던 글상자를 끝내지 않는다. 끝나면 한글 조합이 보내는
+                 // 지우기가 글자 대신 골라진 글상자를 지운다. 치던 글도 저장본에 담긴다.
+-                // SmartArt는 편집을 끝내야 자료에 글이 들어가므로 그대로 끝낸다.
+-                bool bKeepEditing = pText && comphelper::COKit::isActive();
+-                for (const SdrObject* pAbove = pText; bKeepEditing && pAbove;
+-                     pAbove = pAbove->getParentSdrObjectFromSdrObject())
+-                    bKeepEditing = !pAbove->isDiagram();
+-                if (bKeepEditing)
+-                    pText->BroadcastObjectChange(); // 앞선 저장 때 읽어 둔 글을 다시 쓰지 않게
++                // SmartArt는 편집을 끝내야 자료에 글이 들어가므로 끝냈다가 이어 간다.
++                if (pText && comphelper::COKit::isActive())
++                {
++                    FuText::SettleDiagramText(*mpViewShell);
++                    pText = pView->GetTextEditObject();
++                    if (pText)
++                        pText->BroadcastObjectChange(); // 앞선 저장 때 읽어 둔 글을 다시 쓰지 않게
++                }
+                 else if (pView && bCommitChanges)
+                     pView->SdrEndTextEdit();
+             }
+diff --git a/engine/sd/source/ui/docshell/docshel4.cxx b/engine/sd/source/ui/docshell/docshel4.cxx
+--- a/engine/sd/source/ui/docshell/docshel4.cxx
++++ b/engine/sd/source/ui/docshell/docshel4.cxx
+@@ -80,6 +80,7 @@
+ #include <sdhtmlfilter.hxx>
+ #include <sdpdffilter.hxx>
+ #include <framework/FrameworkHelper.hxx>
++#include <futext.hxx>
+ #include <o3tl/string_view.hxx>
+ 
+ #include <Window.hxx>
+@@ -723,6 +724,8 @@
+                 if ( pView->IsTextEdit() )
+                     pView->SdrEndTextEdit();
+             }
++            else if (mpViewShell)
++                FuText::SettleDiagramText(*mpViewShell);
+ 
+             bRet = xFilter->Export();
+         }
+diff --git a/engine/sd/source/ui/func/futext.cxx b/engine/sd/source/ui/func/futext.cxx
+--- a/engine/sd/source/ui/func/futext.cxx
++++ b/engine/sd/source/ui/func/futext.cxx
+@@ -26,6 +26,7 @@
+ #include <editeng/fhgtitem.hxx>
+ #include <svl/intitem.hxx>
+ #include <svl/stritem.hxx>
++#include <svx/svditer.hxx>
+ #include <svx/svdotext.hxx>
+ #include <editeng/flditem.hxx>
+ #include <svl/style.hxx>
+@@ -1017,6 +1018,53 @@
+     SetInEditMode(MouseEvent(), false);
+ }
+ 
++void FuText::SettleDiagramText(ViewShell& rViewShell)
++{
++    ::sd::View* pView = rViewShell.GetView();
++    rtl::Reference<SdrTextObj> xText(pView ? pView->GetTextEditObject() : nullptr);
++    rtl::Reference<SdrObject> xDiagram(xText.get());
++    while (xDiagram.is() && !xDiagram->isDiagram())
++        xDiagram = xDiagram->getParentSdrObjectFromSdrObject();
++
++    OutlinerView* pOLV = xDiagram.is() ? pView->GetTextEditOutlinerView() : nullptr;
++    if (!pOLV || !pView->GetTextEditOutliner()->IsModified())
++        return;
++
++    const ESelection aSelection(pOLV->GetSelection());
++    const OUString aTyped(pView->GetTextEditOutliner()->GetEditEngine().GetText());
++    const OUString aModelId(xText->getDiagramDataModelID());
++
++    pView->SdrEndTextEdit();
++
++    // 문단 수가 바뀌었으면 배치가 도형을 새로 만들었으므로 같은 자리의 새 도형을 찾는다
++    if (!xText->getSdrPageFromSdrObject())
++    {
++        xText.clear();
++        SdrObjListIter aIter(*xDiagram);
++        while (!aModelId.isEmpty() && !xText.is() && aIter.IsMore())
++        {
++            SdrObject* pObj = aIter.Next();
++            if (pObj->getDiagramDataModelID() == aModelId)
++                xText = DynCastSdrTextObj(pObj);
++        }
++    }
++
++    rtl::Reference<FuPoor> xFunc(rViewShell.GetCurrentFunction());
++    FuText* pFuText = dynamic_cast<FuText*>(xFunc.get());
++    if (pFuText && xText.is())
++        pFuText->EditCreatedText(*xText);
++
++    pOLV = pView->GetTextEditOutlinerView();
++    if (!pOLV)
++    {
++        // 이어 가지 못하면 골라 둔 것을 푼다. 한글 조합의 지우기가 SmartArt를 지우지 않게 한다
++        pView->UnmarkAll();
++        return;
++    }
++    if (pView->GetTextEditOutliner()->GetEditEngine().GetText() == aTyped)
++        pOLV->SetSelection(aSelection);
++}
++
+ // The pointer position is where the last mouse event of the view was. An edit that begins on a
+ // selected object without a press, by typing, by Enter or by the text tool, puts the caret at the
+ // end of its text there.
+diff --git a/engine/sd/source/ui/inc/futext.hxx b/engine/sd/source/ui/inc/futext.hxx
+--- a/engine/sd/source/ui/inc/futext.hxx
++++ b/engine/sd/source/ui/inc/futext.hxx
+@@ -56,6 +56,9 @@
+     /// Takes that text, inserted just now for this function, as the one it made itself, and
+     /// edits it: leaving it goes back to the selection, and a text left empty goes again.
+     void    EditCreatedText(SdrTextObj& rText);
++    /// 글머리: rViewShell에서 치고 있는 SmartArt의 글을 자료에 넣고, 같은 글상자의 같은 자리에서
++    /// 편집을 이어 간다. 다른 글상자이거나 더 친 글이 없으면 아무것도 하지 않는다.
++    static void SettleDiagramText(ViewShell& rViewShell);
+     void    DeleteDefaultText();
+     /// True for an empty placeholder on a slide whose prompt goes when an edit begins on it: a
+     /// title, an outline, a text or a notes placeholder.

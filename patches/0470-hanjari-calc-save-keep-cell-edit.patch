@@ -1,0 +1,27 @@
+diff --git a/engine/sc/source/ui/view/tabvwsha.cxx b/engine/sc/source/ui/view/tabvwsha.cxx
+--- a/engine/sc/source/ui/view/tabvwsha.cxx
++++ b/engine/sc/source/ui/view/tabvwsha.cxx
+@@ -916,6 +916,11 @@
+         maOldPattern = CellAttributeHolder(mrDoc.GetPattern(maPos));
+         pInputHandler->PutInputIntoCell(mrDoc);
+         mbTextInDocument = true;
++
++        // 글머리: "=1+"처럼 치다 만 수식을 수식으로 쓰면 Excel이 못 읽는 파일이 되므로 글로 담는다
++        const ScFormulaCell* pFormula = mrDoc.GetFormulaCell(maPos);
++        if (pFormula && pFormula->GetCode()->GetCodeError() != FormulaError::NONE)
++            mrDoc.SetTextCell(maPos, pInputHandler->GetEditString());
+     }
+ 
+     ~ScOpenCellEditInSave()
+@@ -949,6 +954,11 @@
+     if (bHasDontTerminateEdit && pItem)
+         bCommitChanges = !static_cast<const SfxBoolItem*>(pItem)->GetValue();
+ 
++    // 글머리: 저장이 칸을 확정하면 이어서 치는 글이 그 칸을 덮어쓴다. 치던 글은 아래에서 저장본에
++    // 담고 편집은 그대로 둔다
++    if (comphelper::COKit::isActive())
++        bCommitChanges = false;
++
+     // Finish entering unless 'DontTerminateEdit' is specified, even if a formula is being processed
+     if (bCommitChanges)
+     {
