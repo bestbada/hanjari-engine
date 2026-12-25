@@ -3684,7 +3684,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Insert Fontwork"
-msgstr "폰트워크 삽입"
+msgstr "텍스트 아트 삽입"
 
 #. 6S6oz
 #: GenericCommands.xcu
@@ -3694,7 +3694,7 @@ msgctxt ""
 "TooltipLabel\n"
 "value.text"
 msgid "Insert Fontwork Text"
-msgstr "폰트워크 글자 삽입"
+msgstr "텍스트 아트 글자 삽입"
 
 #. TQ2td
 #: GenericCommands.xcu
@@ -3704,7 +3704,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Fontwork Same Letter Heights"
-msgstr "폰트워크 문자 높이 같게"
+msgstr "텍스트 아트 문자 높이 같게"
 
 #. xPy4W
 #: GenericCommands.xcu
@@ -8064,7 +8064,7 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Fontwork Shape"
-msgstr "폰트워크 도형"
+msgstr "텍스트 아트 모양"
 
 #. 92W6B
 #: ImpressWindowState.xcu
@@ -12034,7 +12034,7 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Fontwork Shape"
-msgstr "폰트워크 도형"
+msgstr "텍스트 아트 모양"
 
 #. LeAwq
 #: WriterGlobalWindowState.xcu
@@ -12184,7 +12184,7 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Fontwork Shape"
-msgstr "폰트워크 도형"
+msgstr "텍스트 아트 모양"
 
 #. ogQzM
 #: WriterReportWindowState.xcu
@@ -12334,7 +12334,7 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Fontwork Shape"
-msgstr "폰트워크 도형"
+msgstr "텍스트 아트 모양"
 
 #. TnUEj
 #: WriterWebWindowState.xcu
@@ -12404,7 +12404,7 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Fontwork Shape"
-msgstr "폰트워크 도형"
+msgstr "텍스트 아트 모양"
 
 #. 67QjN
 #: WriterWebWindowState.xcu
@@ -12644,7 +12644,7 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Fontwork Shape"
-msgstr "폰트워크 도형"
+msgstr "텍스트 아트 모양"
 
 #. S4dvi
 #: WriterWindowState.xcu
@@ -12844,7 +12844,7 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Fontwork Shape"
-msgstr "폰트워크 도형"
+msgstr "텍스트 아트 모양"
 
 #: CalcCommands.xcu
 msgctxt ""
@@ -14606,7 +14606,7 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Fontwork Shape"
-msgstr "폰트워크 도형"
+msgstr "텍스트 아트 모양"
 
 #. 7TcBY
 #: DbReportWindowState.xcu
@@ -14646,7 +14646,7 @@ msgctxt ""
 "UIName\n"
 "value.text"
 msgid "Fontwork Shape"
-msgstr "폰트워크 도형"
+msgstr "텍스트 아트 모양"
 
 #. ek6Fb
 #: Effects.xcu
@@ -14686,7 +14686,7 @@ msgctxt ""
 "Label\n"
 "value.text"
 msgid "Fontwork Shape"
-msgstr "폰트워크 도형"
+msgstr "텍스트 아트 모양"
 
 #. eF3sV
 #: GenericCommands.xcu
@@ -15451,3 +15451,163 @@ msgctxt ""
 "value.text"
 msgid "Animation"
 msgstr "애니메이션"
+
+#. Q3eDF
+#: CalcWindowState.xcu
+msgctxt ""
+"CalcWindowState.xcu\n"
+"..CalcWindowState.UIElements.States.private:resource/toolbar/fontworkobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork"
+msgstr "텍스트 아트"
+
+#. NyiYB
+#: DrawWindowState.xcu
+msgctxt ""
+"DrawWindowState.xcu\n"
+"..DrawWindowState.UIElements.States.private:resource/toolbar/fontworkobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork"
+msgstr "텍스트 아트"
+
+#. 5UN6F
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkGalleryFloater\n"
+"ContextLabel\n"
+"value.text"
+msgid "Fontwork..."
+msgstr "텍스트 아트..."
+
+#. GsMvi
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkAlignmentFloater\n"
+"Label\n"
+"value.text"
+msgid "Fontwork Alignment"
+msgstr "텍스트 아트 맞춤"
+
+#. yZJce
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkCharacterSpacingFloater\n"
+"Label\n"
+"value.text"
+msgid "Fontwork Character Spacing"
+msgstr "텍스트 아트 문자 간격"
+
+#. CZJtv
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:ArrowShapes.chevron\n"
+"Label\n"
+"value.text"
+msgid "Chevron"
+msgstr "쉐브론"
+
+#. nYCbv
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkShapeType.fontwork-chevron-up\n"
+"Label\n"
+"value.text"
+msgid "Chevron Up"
+msgstr "위쪽 쉐브론"
+
+#. wcDFf
+#: GenericCommands.xcu
+msgctxt ""
+"GenericCommands.xcu\n"
+"..GenericCommands.UserInterface.Commands..uno:FontworkShapeType.fontwork-chevron-down\n"
+"Label\n"
+"value.text"
+msgid "Chevron Down"
+msgstr "아래쪽 쉐브론"
+
+#. 5sW2T
+#: ImpressWindowState.xcu
+msgctxt ""
+"ImpressWindowState.xcu\n"
+"..ImpressWindowState.UIElements.States.private:resource/toolbar/fontworkobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork"
+msgstr "텍스트 아트"
+
+#. BZBXi
+#: Sidebar.xcu
+msgctxt ""
+"Sidebar.xcu\n"
+"..Sidebar.Content.PanelList.FontworkPropertyPanel\n"
+"Title\n"
+"value.text"
+msgid "Fontwork"
+msgstr "텍스트 아트"
+
+#. bGjCA
+#: WriterFormWindowState.xcu
+msgctxt ""
+"WriterFormWindowState.xcu\n"
+"..WriterFormWindowState.UIElements.States.private:resource/toolbar/fontworkobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork"
+msgstr "텍스트 아트"
+
+#. 8KEY9
+#: WriterGlobalWindowState.xcu
+msgctxt ""
+"WriterGlobalWindowState.xcu\n"
+"..WriterGlobalWindowState.UIElements.States.private:resource/toolbar/fontworkobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork"
+msgstr "텍스트 아트"
+
+#. eNkXf
+#: WriterReportWindowState.xcu
+msgctxt ""
+"WriterReportWindowState.xcu\n"
+"..WriterReportWindowState.UIElements.States.private:resource/toolbar/fontworkobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork"
+msgstr "텍스트 아트"
+
+#. RnmGj
+#: WriterWebWindowState.xcu
+msgctxt ""
+"WriterWebWindowState.xcu\n"
+"..WriterWebWindowState.UIElements.States.private:resource/toolbar/fontworkobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork"
+msgstr "텍스트 아트"
+
+#. W55tM
+#: WriterWindowState.xcu
+msgctxt ""
+"WriterWindowState.xcu\n"
+"..WriterWindowState.UIElements.States.private:resource/toolbar/fontworkobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork"
+msgstr "텍스트 아트"
+
+#. DHFkA
+#: XFormsWindowState.xcu
+msgctxt ""
+"XFormsWindowState.xcu\n"
+"..XFormsWindowState.UIElements.States.private:resource/toolbar/fontworkobjectbar\n"
+"UIName\n"
+"value.text"
+msgid "Fontwork"
+msgstr "텍스트 아트"

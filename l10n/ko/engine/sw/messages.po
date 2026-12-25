@@ -92,7 +92,7 @@ msgstr "개요 수준은 레벨 %LEVEL_CURRENT%이(가) 아닌 레벨 1부터 �
 #: sw/inc/AccessibilityCheckStrings.hrc:42
 msgctxt "STR_FONTWORKS"
 msgid "Avoid Fontwork objects in your documents. Make sure you use it for samples or other meaningless text."
-msgstr "문서에서 폰트워크 개체를 피하십시오. 예제나 의미 없는 텍스트에만 사용하십시오."
+msgstr "문서에서 텍스트 아트 개체를 피하십시오. 예제나 의미 없는 텍스트에만 사용하십시오."
 
 #. EyCiU
 #: sw/inc/AccessibilityCheckStrings.hrc:43
@@ -10081,7 +10081,7 @@ msgstr "3D(_D)"
 #: sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:7949
 msgctxt "notebookbar_groupedbar_compact|GridButton"
 msgid "_Fontwork"
-msgstr "폰트워크(_F)"
+msgstr "텍스트 아트(_F)"
 
 #. SEFWn
 #: sw/uiconfig/swriter/ui/notebookbar_groupedbar_compact.ui:8904

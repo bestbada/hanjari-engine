@@ -398,13 +398,13 @@ msgstr "그라데이션 단계의 수"
 #: include/svx/strings.hrc:353
 msgctxt "SIP_XA_FORMTXTMIRROR"
 msgid "Fontwork mirror"
-msgstr "폰트워크 대칭 글꼴"
+msgstr "텍스트 아트 대칭 글꼴"
 
 #. 3sPPg
 #: include/svx/strings.hrc:360
 msgctxt "SIP_XA_FORMTXTSHDWTRANSP"
 msgid "Fontwork shadow transparency"
-msgstr "폰트워크 그림자 투명도"
+msgstr "텍스트 아트 그림자 투명도"
 
 #. u5baB
 #: include/svx/strings.hrc:365
@@ -686,7 +686,7 @@ msgstr "부드러운 가장자리 효과 반경"
 #: include/svx/strings.hrc:540
 msgctxt "STR_ObjNameSingulFONTWORK"
 msgid "Fontwork"
-msgstr "폰트워크"
+msgstr "텍스트 아트"
 
 #. FgChT
 #. Strings for the Draw-Dialog --------------------------------------------
@@ -5751,7 +5751,7 @@ msgstr "문자 쌍 커닝(_K)"
 #: svx/uiconfig/ui/fontworkgallerydialog.ui:123
 msgctxt "fontworkgallerydialog|extended_tip|ctlFavoriteWin"
 msgid "Select a Fontwork style and click OK to insert the Fontwork into your document. Double-click or Ctrl (Command) + double-click the Fontwork in your document to enter text edit mode and change the text."
-msgstr "폰트워크 스타일을 선택하고 확인을 클릭하면 문서에 폰트워크가 삽입됩니다. 문서의 폰트워크를 두 번 클릭하거나 Ctrl(Command) + 두 번 클릭하면 텍스트 편집 모드로 전환되어 텍스트를 변경할 수 있습니다."
+msgstr "텍스트 아트 스타일을 선택하고 확인을 클릭하면 문서에 텍스트 아트가 삽입됩니다. 문서의 텍스트 아트를 두 번 클릭하거나 Ctrl(Command) + 두 번 클릭하면 텍스트 편집 모드로 전환되어 텍스트를 변경할 수 있습니다."
 
 #. hDzDd
 #: svx/uiconfig/ui/formnavimenu.ui:104
@@ -8074,7 +8074,7 @@ msgstr "선 설명선 2"
 #: include/svx/strings.hrc
 msgctxt "RID_SVXSTR_SHAPETYPE_CHEVRON"
 msgid "Chevron"
-msgstr "갈매기형 수장"
+msgstr "쉐브론"
 
 #: include/svx/strings.hrc
 msgctxt "RID_SVXSTR_SHAPETYPE_NO_SYMBOL"
@@ -8685,3 +8685,111 @@ msgstr "레트로"
 msgctxt "RID_HANJARI_THEME_NAME"
 msgid "Sunset"
 msgstr "노을"
+
+#. TE8CS
+#: include/svx/strings.hrc:349
+msgctxt "SIP_XA_FORMTXTSTYLE"
+msgid "Fontwork style"
+msgstr "텍스트 아트 유형"
+
+#. qMnRZ
+#: include/svx/strings.hrc:350
+msgctxt "SIP_XA_FORMTXTADJUST"
+msgid "Fontwork alignment"
+msgstr "텍스트 아트 맞춤"
+
+#. fpGEZ
+#: include/svx/strings.hrc:351
+msgctxt "SIP_XA_FORMTXTDISTANCE"
+msgid "Fontwork spacing"
+msgstr "텍스트 아트 간격"
+
+#. CUBXL
+#: include/svx/strings.hrc:352
+msgctxt "SIP_XA_FORMTXTSTART"
+msgid "Fontwork font begin"
+msgstr "텍스트 아트 글꼴 시작"
+
+#. P5W29
+#: include/svx/strings.hrc:354
+msgctxt "SIP_XA_FORMTXTOUTLINE"
+msgid "Fontwork outline"
+msgstr "텍스트 아트 외곽선"
+
+#. LKCDD
+#: include/svx/strings.hrc:355
+msgctxt "SIP_XA_FORMTXTSHADOW"
+msgid "Fontwork shadow"
+msgstr "텍스트 아트 음영"
+
+#. oDiYn
+#: include/svx/strings.hrc:356
+msgctxt "SIP_XA_FORMTXTSHDWCOLOR"
+msgid "Fontwork shadow color"
+msgstr "텍스트 아트 음영 색상"
+
+#. sFLRA
+#: include/svx/strings.hrc:357
+msgctxt "SIP_XA_FORMTXTSHDWXVAL"
+msgid "Fontwork shadow offset X"
+msgstr "텍스트 아트 음영 오프셋 X"
+
+#. daERW
+#: include/svx/strings.hrc:358
+msgctxt "SIP_XA_FORMTXTSHDWYVAL"
+msgid "Fontwork shadow offset Y"
+msgstr "텍스트 아트 음영 오프셋 Y"
+
+#. LdeJZ
+#: include/svx/strings.hrc:359
+msgctxt "SIP_XA_FORMTXTHIDEFORM"
+msgid "Hide fontwork outline"
+msgstr "텍스트 아트 외곽선 숨기기"
+
+#. L962H
+#: include/svx/strings.hrc:1169
+msgctxt "RID_SVX_FONTWORK_BAR"
+msgid "Fontwork"
+msgstr "텍스트 아트"
+
+#. 7RVov
+#: include/svx/strings.hrc:1170
+msgctxt "RID_SVXSTR_UNDO_APPLY_FONTWORK_SHAPE"
+msgid "Apply Fontwork Shape"
+msgstr "텍스트 아트 모양 적용"
+
+#. h3CLw
+#: include/svx/strings.hrc:1171
+msgctxt "RID_SVXSTR_UNDO_APPLY_FONTWORK_SAME_LETTER_HEIGHT"
+msgid "Apply Fontwork Same Letter Heights"
+msgstr "텍스트 아트 내 문자 높이를 같게"
+
+#. 6h2dG
+#: include/svx/strings.hrc:1172
+msgctxt "RID_SVXSTR_UNDO_APPLY_FONTWORK_ALIGNMENT"
+msgid "Apply Fontwork Alignment"
+msgstr "텍스트 아트 맞춤 적용"
+
+#. eKHcV
+#: include/svx/strings.hrc:1173
+msgctxt "RID_SVXSTR_UNDO_APPLY_FONTWORK_CHARACTER_SPACING"
+msgid "Apply Fontwork Character Spacing"
+msgstr "텍스트 아트 문자 간격 적용"
+
+#. 8SKCU
+#: svx/uiconfig/ui/fontworkgallerydialog.ui:16
+msgctxt "fontworkgallerydialog|FontworkGalleryDialog"
+msgid "Fontwork Gallery"
+msgstr "텍스트 아트 갤러리"
+
+#. GB7pa
+#: svx/uiconfig/ui/fontworkgallerydialog.ui:96
+msgctxt "fontworkgallerydialog|label1"
+msgid "Select a Fontwork style:"
+msgstr "텍스트 아트 스타일 선택:"
+
+#. CVMKf
+#: svx/uiconfig/ui/fontworkspacingdialog.ui:14
+msgctxt "fontworkspacingdialog|FontworkSpacingDialog"
+msgid "Fontwork Character Spacing"
+msgstr "텍스트 아트 문자 간격"
