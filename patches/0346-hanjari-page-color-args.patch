@@ -1,0 +1,48 @@
+diff --git a/engine/sw/source/uibase/uiview/viewtab.cxx b/engine/sw/source/uibase/uiview/viewtab.cxx
+--- a/engine/sw/source/uibase/uiview/viewtab.cxx
++++ b/engine/sw/source/uibase/uiview/viewtab.cxx
+@@ -1323,8 +1323,14 @@
+         // 스타일에 넣는다.
+         if (pReqArgs && (nSlot == SID_ATTR_PAGE_COLOR || nSlot == SID_ATTR_PAGE_FILLSTYLE))
+         {
++            // 색판에서 온 색은 명령 번호로, 엔진의 옆 막대에서 온 색은 XATTR_FILLCOLOR로 들어 있다
++            const SfxPoolItem* pPageColor = nullptr;
++            pReqArgs->GetItemState(SID_ATTR_PAGE_COLOR, false, &pPageColor);
++            const XFillColorItem& rColorItem = pPageColor
++                                                   ? static_cast<const XFillColorItem&>(*pPageColor)
++                                                   : pReqArgs->Get(XATTR_FILLCOLOR);
+             const Color aColor = nSlot == SID_ATTR_PAGE_COLOR
+-                                     ? pReqArgs->Get(XATTR_FILLCOLOR).GetColorValue()
++                                     ? rColorItem.GetColorValue()
+                                      : COL_AUTO;
+             const bool bNone = nSlot == SID_ATTR_PAGE_COLOR
+                                    ? aColor == COL_AUTO || aColor == COL_TRANSPARENT
+@@ -1341,7 +1347,7 @@
+                                                                : drawing::FillStyle_SOLID));
+                     // 검정을 고른 뒤 채우기를 없애면 남은 검정이 docx에 바탕색으로 적힌다
+                     rMaster.SetFormatAttr(bNone ? XFillColorItem(OUString(), COL_AUTO)
+-                                                : XFillColorItem(pReqArgs->Get(XATTR_FILLCOLOR)));
++                                                : XFillColorItem(OUString(), aColor));
+                     rSh.ChgPageDesc(i, aDesc);
+                 }
+                 rSh.EndUndo();
+diff --git a/browser/src/control/jsdialog/Widget.ColorPickerButton.js b/browser/src/control/jsdialog/Widget.ColorPickerButton.js
+--- a/browser/src/control/jsdialog/Widget.ColorPickerButton.js
++++ b/browser/src/control/jsdialog/Widget.ColorPickerButton.js
+@@ -148,9 +148,13 @@
+ 	}
+ 
+ 	var params = {};
+-	var colorParameterID = data.command.replace('.uno:', '') + '.Color';
+-	var themeParameterID =
+-		data.command.replace('.uno:', '') + '.ComplexColorJSON';
++	// 글머리: 엔진(svx.sdi)에서 페이지 색상 명령의 인자 이름은 FillColor다
++	var parameterName =
++		data.command === '.uno:FillPageColor' ?
++			'FillColor'
++		:	data.command.replace('.uno:', '');
++	var colorParameterID = parameterName + '.Color';
++	var themeParameterID = parameterName + '.ComplexColorJSON';
+ 
+ 	var parsed = parseHexColor(color);
+ 

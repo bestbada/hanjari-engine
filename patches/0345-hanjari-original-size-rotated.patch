@@ -1,0 +1,119 @@
+diff --git a/engine/sw/source/uibase/shells/drawsh.cxx b/engine/sw/source/uibase/shells/drawsh.cxx
+--- a/engine/sw/source/uibase/shells/drawsh.cxx
++++ b/engine/sw/source/uibase/shells/drawsh.cxx
+@@ -169,6 +169,15 @@
+     }
+ }
+ 
++/// 글머리: 하나만 고른 그림. 돌린 docx 그림은 글 속 그림이 아니라 그리기 개체로 읽힌다
++static SdrGrafObj* lcl_GetMarkedPicture(const SdrView& rView)
++{
++    const SdrMarkList& rMarkList = rView.GetMarkedObjectList();
++    return rMarkList.GetMarkCount() == 1
++               ? dynamic_cast<SdrGrafObj*>(rMarkList.GetMark(0)->GetMarkedSdrObj())
++               : nullptr;
++}
++
+ void SwDrawShell::Execute(SfxRequest &rReq)
+ {
+     SwWrtShell          &rSh = GetShell();
+@@ -287,6 +296,19 @@
+             rSh.MirrorSelection( bMirror );
+             break;
+ 
++        case FN_GRAPHIC_ORIGINAL_SIZE:
++            if (SdrGrafObj* pPicture = lcl_GetMarkedPicture(*pSdrView))
++            {
++                tools::Rectangle aRect(pPicture->GetLogicRect());
++                aRect.SetSize(pPicture->getOriginalSize());
++                pSdrView->BegUndo();
++                pSdrView->AddUndo(
++                    pSdrView->GetModel().GetSdrUndoFactory().CreateUndoGeoObject(*pPicture));
++                pPicture->SetLogicRect(aRect);
++                pSdrView->EndUndo();
++            }
++            break;
++
+         case SID_FONTWORK:
+         {
+             FieldUnit eMetric = ::GetDfltMetric( dynamic_cast<SwWebView*>( &rSh.GetView()) != nullptr );
+@@ -449,6 +471,13 @@
+                     rSet.Put( SfxBoolItem( nWhich, !GetView().IsDrawSelMode()));
+             break;
+ 
++            case FN_GRAPHIC_ORIGINAL_SIZE:
++                if (rSh.IsSelObjProtected(FlyProtectFlags::Size | FlyProtectFlags::Parent)
++                        != FlyProtectFlags::NONE
++                    || !lcl_GetMarkedPicture(*pSdrView))
++                    rSet.DisableItem(nWhich);
++                break;
++
+             case SID_FLIP_VERTICAL:
+                 if ( !pSdrView->IsMirrorAllowed() || bProtected )
+                 {
+diff --git a/engine/sw/source/uibase/shells/grfsh.cxx b/engine/sw/source/uibase/shells/grfsh.cxx
+--- a/engine/sw/source/uibase/shells/grfsh.cxx
++++ b/engine/sw/source/uibase/shells/grfsh.cxx
+@@ -148,12 +148,12 @@
+         return;
+ 
+     SwFlyFrameAttrMgr aMgr(false, &rSh, Frmmgr_Type::NONE, nullptr);
+-    const Size aBorder(lcl_GetFrameBorder(aMgr));
++    // 테두리 폭은 더하지 않는다. 그림 창의 "원래 크기"와 docx에 적히는 크기가 그렇다
+     SwFormatFrameSize aFrameSize(aMgr.GetAttrSet().Get(RES_FRM_SIZE));
+     aFrameSize.SetWidthPercent(0);
+     aFrameSize.SetHeightPercent(0);
+-    aFrameSize.SetWidth(aSize.Width() + aBorder.Width());
+-    aFrameSize.SetHeight(aSize.Height() + aBorder.Height());
++    aFrameSize.SetWidth(aSize.Width());
++    aFrameSize.SetHeight(aSize.Height());
+     SfxItemSetFixed<RES_FRM_SIZE, RES_FRM_SIZE> aSet(rSh.GetAttrPool());
+     aSet.Put(aFrameSize);
+     aMgr.SetAttrSet(aSet);
+diff --git a/engine/sw/sdi/drawsh.sdi b/engine/sw/sdi/drawsh.sdi
+--- a/engine/sw/sdi/drawsh.sdi
++++ b/engine/sw/sdi/drawsh.sdi
+@@ -578,6 +578,13 @@
+         DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
+     ]
+ 
++    FN_GRAPHIC_ORIGINAL_SIZE
++    [
++        ExecMethod = Execute ;
++        StateMethod = GetState ;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
++
+     SID_MOVE_SHAPE_HANDLE
+     [
+         ExecMethod = Execute ;
+diff --git a/engine/sw/uiconfig/swriter/popupmenu/draw.xml b/engine/sw/uiconfig/swriter/popupmenu/draw.xml
+--- a/engine/sw/uiconfig/swriter/popupmenu/draw.xml
++++ b/engine/sw/uiconfig/swriter/popupmenu/draw.xml
+@@ -14,6 +14,7 @@
+   <menu:menuseparator/>
+   <menu:menuitem menu:id=".uno:ToggleObjectBezierMode"/>
+   <menu:menuitem menu:id=".uno:ToggleObjectRotateMode"/>
++  <menu:menuitem menu:id=".uno:OriginalSize"/>
+   <menu:menuseparator/>
+   <menu:menuitem menu:id=".uno:TransformDialog"/>
+   <menu:menuitem menu:id=".uno:FormatLine"/>
+diff --git a/engine/sc/source/ui/view/drawvie4.cxx b/engine/sc/source/ui/view/drawvie4.cxx
+--- a/engine/sc/source/ui/view/drawvie4.cxx
++++ b/engine/sc/source/ui/view/drawvie4.cxx
+@@ -494,7 +494,14 @@
+             tools::Rectangle aDrawRect = pObj->GetLogicRect();
+ 
+             pUndoGroup->AddAction( std::make_unique<SdrUndoGeoObj>( *pObj ) );
+-            pObj->Resize( aDrawRect.TopLeft(), double( aOriginalSize.Width() ) / aDrawRect.GetWidth(),
++            if (nIdent == SdrObjKind::Graphic)
++            {
++                // 글머리: 돌린 그림은 Resize로 바꾸면 화면의 가로세로로 늘어나 찌그러진다(PPT와 같게)
++                aDrawRect.SetSize(aOriginalSize);
++                pObj->SetLogicRect(aDrawRect);
++            }
++            else
++                pObj->Resize( aDrawRect.TopLeft(), double( aOriginalSize.Width() ) / aDrawRect.GetWidth(),
+                                                  double( aOriginalSize.Height() ) / aDrawRect.GetHeight() );
+             ++nDone;
+         }
