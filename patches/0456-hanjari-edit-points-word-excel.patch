@@ -1,0 +1,157 @@
+diff --git a/engine/sc/source/ui/drawfunc/drawsh2.cxx b/engine/sc/source/ui/drawfunc/drawsh2.cxx
+--- a/engine/sc/source/ui/drawfunc/drawsh2.cxx
++++ b/engine/sc/source/ui/drawfunc/drawsh2.cxx
+@@ -30,6 +30,8 @@
+ #include <svl/ptitem.hxx>
+ #include <svx/svdobj.hxx>
+ #include <svx/svdouno.hxx>
++#include <svx/svdoashp.hxx>
++#include <svx/EnhancedCustomShape2d.hxx>
+ #include <svx/extrusionbar.hxx>
+ #include <svx/fontworkbar.hxx>
+ #include <svx/sidebar/SelectionChangeHandler.hxx>
+@@ -98,11 +100,20 @@
+     rSet.Put( SfxBoolItem( SID_OBJECT_ROTATE, eMode == SdrDragMode::Rotate ) );
+     rSet.Put( SfxBoolItem( SID_OBJECT_MIRROR, eMode == SdrDragMode::Mirror ) );
+     rSet.Put( SfxBoolItem( SID_BEZIER_EDIT, !pView->IsFrameDragSingles() ) );
+-    // 글머리: 기본 도형의 점은 아직 PPT에서만 고칠 수 있다
++    // 글머리: 기본 도형은 점마다 조절점을 달아 고친다(PPT와 같음). 점으로 적을 수 없으면 흐리게 한다
+     const SdrMarkList& rPointMarks = pView->GetMarkedObjectList();
+-    if (rPointMarks.GetMarkCount() == 1
+-        && rPointMarks.GetMark(0)->GetMarkedSdrObj()->GetObjIdentifier() == SdrObjKind::CustomShape)
+-        rSet.DisableItem(SID_BEZIER_EDIT);
++    if (SfxItemState::SET == rSet.GetItemState(SID_BEZIER_EDIT) && rPointMarks.GetMarkCount() == 1)
++    {
++        if (auto pShape
++            = dynamic_cast<SdrObjCustomShape*>(rPointMarks.GetMark(0)->GetMarkedSdrObj()))
++        {
++            EnhancedCustomShape2d aShape2d(*pShape);
++            if (!pShape->getDiagramDataModelID().isEmpty() || !aShape2d.MakePointGeometry(true))
++                rSet.DisableItem(SID_BEZIER_EDIT);
++            else
++                rSet.Put(SfxBoolItem(SID_BEZIER_EDIT, aShape2d.ArePointsShown()));
++        }
++    }
+     rSet.Put(SfxBoolItem(SID_CLICK_CHANGE_ROTATION,
+                          ScModule::get()->GetAppOptions().IsClickChangeRotation()));
+ 
+diff --git a/engine/sc/source/ui/drawfunc/drawsh5.cxx b/engine/sc/source/ui/drawfunc/drawsh5.cxx
+--- a/engine/sc/source/ui/drawfunc/drawsh5.cxx
++++ b/engine/sc/source/ui/drawfunc/drawsh5.cxx
+@@ -28,6 +28,8 @@
+ #include <svx/hlnkitem.hxx>
+ #include <svx/svdoole2.hxx>
+ #include <svx/svdouno.hxx>
++#include <svx/svdoashp.hxx>
++#include <svx/EnhancedCustomShape2d.hxx>
+ #include <svx/extrusionbar.hxx>
+ #include <svx/fontworkbar.hxx>
+ #include <svx/svdogrp.hxx>
+@@ -485,6 +487,29 @@
+             break;
+         case SID_BEZIER_EDIT:
+             {
++                // 글머리: 기본 도형은 개체를 바꾸지 않고 점마다 조절점을 달거나 뗀다(PPT와 같음)
++                const SdrMarkList& rPointMarks = pView->GetMarkedObjectList();
++                if (rPointMarks.GetMarkCount() == 1)
++                {
++                    if (auto pShape = dynamic_cast<SdrObjCustomShape*>(
++                            rPointMarks.GetMark(0)->GetMarkedSdrObj()))
++                    {
++                        EnhancedCustomShape2d aShape2d(*pShape);
++                        if (const auto oGeometry
++                            = aShape2d.MakePointGeometry(!aShape2d.ArePointsShown()))
++                        {
++                            SfxItemSetFixed<SDRATTR_CUSTOMSHAPE_GEOMETRY,
++                                            SDRATTR_CUSTOMSHAPE_GEOMETRY>
++                                aSet(GetPool());
++                            aSet.Put(*oGeometry);
++                            pView->SetAttrToMarked(aSet, false);
++                            pView->AdjustMarkHdl();
++                        }
++                        rBindings.Invalidate(SID_BEZIER_EDIT);
++                        break;
++                    }
++                }
++
+                 bool bOld = pView->IsFrameDragSingles();
+                 pView->SetFrameDragSingles( !bOld );
+                 rBindings.Invalidate( SID_BEZIER_EDIT );
+diff --git a/engine/sw/source/uibase/shells/drawsh.cxx b/engine/sw/source/uibase/shells/drawsh.cxx
+--- a/engine/sw/source/uibase/shells/drawsh.cxx
++++ b/engine/sw/source/uibase/shells/drawsh.cxx
+@@ -34,6 +34,7 @@
+ #include <swmodule.hxx>
+ 
+ #include <svx/svdoashp.hxx>
++#include <svx/EnhancedCustomShape2d.hxx>
+ #include <svx/xfillit0.hxx>
+ #include <vcl/EnumContext.hxx>
+ #include <svx/svdoole2.hxx>
+@@ -178,6 +179,15 @@
+                : nullptr;
+ }
+ 
++/// 글머리: 하나만 고른 기본 도형
++static SdrObjCustomShape* lcl_GetMarkedCustomShape(const SdrView& rView)
++{
++    const SdrMarkList& rMarkList = rView.GetMarkedObjectList();
++    return rMarkList.GetMarkCount() == 1
++               ? dynamic_cast<SdrObjCustomShape*>(rMarkList.GetMark(0)->GetMarkedSdrObj())
++               : nullptr;
++}
++
+ void SwDrawShell::Execute(SfxRequest &rReq)
+ {
+     SwWrtShell          &rSh = GetShell();
+@@ -237,6 +247,24 @@
+         }
+         break;
+         case SID_BEZIER_EDIT:
++            // 글머리: 기본 도형은 개체를 바꾸지 않고 점마다 조절점을 달거나 뗀다(PPT와 같음).
++            // 글상자와 고정 위치가 그대로 남는다
++            if (SdrObjCustomShape* pShape = lcl_GetMarkedCustomShape(*pSdrView))
++            {
++                EnhancedCustomShape2d aShape2d(*pShape);
++                if (const auto oGeometry = aShape2d.MakePointGeometry(!aShape2d.ArePointsShown()))
++                {
++                    SfxItemSetFixed<SDRATTR_CUSTOMSHAPE_GEOMETRY, SDRATTR_CUSTOMSHAPE_GEOMETRY>
++                        aSet(pSdrView->GetModel().GetItemPool());
++                    aSet.Put(*oGeometry);
++                    rSh.StartAction();
++                    pSdrView->SetAttrToMarked(aSet, false);
++                    rSh.EndAction();
++                    pSdrView->AdjustMarkHdl();
++                }
++                rBnd.Invalidate(SID_BEZIER_EDIT);
++                break;
++            }
+             if (GetView().IsDrawRotate())
+             {
+                 rSh.SetDragMode(SdrDragMode::Move);
+@@ -462,12 +490,19 @@
+             break;
+ 
+             case SID_BEZIER_EDIT:
+-                // 글머리: 기본 도형의 점은 아직 PPT에서만 고칠 수 있다
+-                if (pSdrView->GetMarkedObjectList().GetMarkCount() == 1
+-                    && pSdrView->GetMarkedObjectList().GetMark(0)->GetMarkedSdrObj()->GetObjIdentifier()
+-                           == SdrObjKind::CustomShape)
+-                    rSet.DisableItem(nWhich);
+-                else if (!Disable(rSet, nWhich))
++                if (Disable(rSet, nWhich))
++                    break;
++                // 글머리: 기본 도형은 점으로 적을 수 있을 때만 켜 두고, 조절점이 보이는지 알린다
++                if (SdrObjCustomShape* pShape = lcl_GetMarkedCustomShape(*pSdrView))
++                {
++                    EnhancedCustomShape2d aShape2d(*pShape);
++                    if (!pShape->getDiagramDataModelID().isEmpty()
++                        || !aShape2d.MakePointGeometry(true))
++                        rSet.DisableItem(nWhich);
++                    else
++                        rSet.Put(SfxBoolItem(nWhich, aShape2d.ArePointsShown()));
++                }
++                else
+                     rSet.Put( SfxBoolItem( nWhich, !GetView().IsDrawSelMode()));
+             break;
+ 
