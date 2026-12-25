@@ -1,0 +1,55 @@
+diff --git a/engine/sc/source/ui/drawfunc/fusel.cxx b/engine/sc/source/ui/drawfunc/fusel.cxx
+index 98692b6..8578bfc 100644
+--- a/engine/sc/source/ui/drawfunc/fusel.cxx
++++ b/engine/sc/source/ui/drawfunc/fusel.cxx
+@@ -83,6 +83,7 @@ bool FuSelection::MouseButtonDown(const MouseEvent& rMEvt)
+     }
+ 
+     bIsInDragMode = false;      //  somewhere it has to be reset (#50033#)
++    m_bUnmarkOnUp = false;
+ 
+     bool bReturn = FuDraw::MouseButtonDown(rMEvt);
+     auto aLogicPosition = rMEvt.getLogicPosition();
+@@ -145,7 +146,10 @@ bool FuSelection::MouseButtonDown(const MouseEvent& rMEvt)
+                     bDrag = true;   // different object
+             }
+             else
++            {
+                 bDrag = true;       // several objects
++                m_bUnmarkOnUp = !pHdl && rMEvt.IsShift();
++            }
+ 
+             if ( bDrag )
+             {
+@@ -450,7 +454,16 @@ bool FuSelection::MouseButtonUp(const MouseEvent& rMEvt)
+                     return true;
+                 }
+             }
+-            bWasDragged = pView->EndDragObj( rMEvt.IsMod1() );
++            // 글머리: 함께 고른 도형 하나를 Shift를 누른 채 다시 누르면 그것만 푼다. 끌었으면 옮기기다
++            if (m_bUnmarkOnUp && rMEvt.IsShift() && !rMEvt.IsMod1() && !rMEvt.IsMod2() &&
++                std::abs(aPnt.X() - aMDPos.X()) < nDrgLog &&
++                std::abs(aPnt.Y() - aMDPos.Y()) < nDrgLog)
++            {
++                pView->BrkDragObj();
++                pView->MarkObj(aMDPos, -2, /*bToggle=*/true);
++            }
++            else
++                bWasDragged = pView->EndDragObj( rMEvt.IsMod1() );
+             pView->ForceMarkedToAnotherPage();
+ 
+             bReturn = true;
+diff --git a/engine/sc/source/ui/inc/fusel.hxx b/engine/sc/source/ui/inc/fusel.hxx
+index d5832b7..b82a413 100644
+--- a/engine/sc/source/ui/inc/fusel.hxx
++++ b/engine/sc/source/ui/inc/fusel.hxx
+@@ -29,6 +29,9 @@ class SdrPageView;
+ /** Base class for all functions */
+ class FuSelection : public FuDraw
+ {
++    // 글머리: 누를 때 이미 골라져 있던 도형이라, 끌지 않고 떼면 선택에서 뺀다
++    bool m_bUnmarkOnUp = false;
++
+ public:
+     FuSelection(ScTabViewShell& rViewSh, vcl::Window* pWin, ScDrawView* pView,
+            SdrModel& rDoc, const SfxRequest& rReq );

@@ -1,0 +1,58 @@
+diff --git a/browser/src/app/TableMiddleware.ts b/browser/src/app/TableMiddleware.ts
+--- a/browser/src/app/TableMiddleware.ts
++++ b/browser/src/app/TableMiddleware.ts
+@@ -437,8 +437,9 @@
+ 
+ 		const anchorSize = ShapeHandleAnchorSubSection.tableAnchorIconSize;
+ 
+-		x -= Math.round(anchorSize[0] * app.pixelsToTwips);
+-		y -= Math.round(anchorSize[1] * app.pixelsToTwips);
++		// 글머리: 크기는 CSS 픽셀이라 화면 배율을 곱해야 첫 칸의 글을 덮지 않는다
++		x -= Math.round(anchorSize[0] * app.dpiScale * app.pixelsToTwips);
++		y -= Math.round(anchorSize[1] * app.dpiScale * app.pixelsToTwips);
+ 
+ 		this.tableAnchorSection = new ShapeHandleAnchorSubSection(
+ 			null,
+diff --git a/browser/src/canvas/sections/ShapeHandleAnchorSubSection.ts b/browser/src/canvas/sections/ShapeHandleAnchorSubSection.ts
+--- a/browser/src/canvas/sections/ShapeHandleAnchorSubSection.ts
++++ b/browser/src/canvas/sections/ShapeHandleAnchorSubSection.ts
+@@ -19,7 +19,9 @@
+ 	static tableAnchorIconSize = [20, 20]; // CSS pixels.
+ 
+ 	constructor (parentHandlerSection: ShapeHandlesSection | null, sectionName: string, size: number[], documentPosition: cool.SimplePoint, ownInfo: any) {
+-        super(sectionName, size[0], size[1], documentPosition, 'anchor-marker');
++        super(sectionName, size[0], size[1], documentPosition,
++			// 글머리: 표는 닻이 아니라 기존 한자리처럼 네 방향 화살표로 옮긴다
++			parentHandlerSection ? 'anchor-marker' : 'table-move-marker');
+ 
+         this.sectionProperties.parentHandlerSection = parentHandlerSection;
+ 		this.sectionProperties.ownInfo = ownInfo;
+@@ -37,14 +39,16 @@
+ 	}
+ 
+ 	tableMouseUp(point: cool.SimplePoint, e: MouseEvent) {
++		// 글머리: 표식의 오른쪽 아래가 표의 왼쪽 위 모서리다. 누른 자리와 상관없이 끈 거리만큼만 옮긴다
++		const dragged = this.containerObject.getDragDistance();
+ 		const parameters = {
+ 			'TransformPosX': {
+ 				'type': 'long',
+-				'value': Math.round((point.pX + this.position[0]) * app.pixelsToTwips)
++				'value': Math.round((this.position[0] + this.size[0] + dragged[0]) * app.pixelsToTwips)
+ 			},
+ 			'TransformPosY': {
+ 				'type': 'long',
+-				'value': Math.round((point.pY + this.position[1]) * app.pixelsToTwips)
++				'value': Math.round((this.position[1] + this.size[1] + dragged[1]) * app.pixelsToTwips)
+ 			}
+ 		};
+ 
+@@ -77,7 +81,8 @@
+ 				this.tableMouseUp(point, e);
+ 			}
+ 
+-			this.sectionProperties.parentHandlerSection.hideSVG();
++			// 글머리: 표에는 부모가 없어 여기서 오류가 났다
++			this.sectionProperties.parentHandlerSection?.hideSVG();
+ 		}
+ 	}
+ 

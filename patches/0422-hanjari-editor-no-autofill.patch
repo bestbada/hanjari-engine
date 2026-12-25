@@ -1,0 +1,58 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/COWebView.java b/android/lib/src/main/java/org/libreoffice/androidlib/COWebView.java
+index 1dcad95..438cf00 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/COWebView.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/COWebView.java
+@@ -6,6 +6,7 @@
+  */
+ package org.libreoffice.androidlib;
+ import android.content.Context;
++import android.content.ContextWrapper;
+ import android.util.AttributeSet;
+ import android.view.inputmethod.BaseInputConnection;
+ import android.view.inputmethod.EditorInfo;
+@@ -19,26 +20,41 @@ public class COWebView extends WebView {
+     private Context mContext;
+ 
+     public COWebView(Context context) {
+-        super(context);
++        super(withoutAutofill(context));
+         mContext = context;
+         setWebViewClient(new COWebViewClient());
+     }
+ 
+     public COWebView(Context context, AttributeSet attrs) {
+-        super(context, attrs);
++        super(withoutAutofill(context), attrs);
+         setWebViewClient(new COWebViewClient());
+     }
+ 
+     public COWebView(Context context, AttributeSet attrs, int defStyleAttr) {
+-        super(context, attrs, defStyleAttr);
++        super(withoutAutofill(context), attrs, defStyleAttr);
+         setWebViewClient(new COWebViewClient());
+     }
+ 
+     public COWebView(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+-        super(context, attrs, defStyleAttr, defStyleRes);
++        super(withoutAutofill(context), attrs, defStyleAttr, defStyleRes);
+         setWebViewClient(new COWebViewClient());
+     }
+ 
++    /*
++     * 글머리: 편집기에서는 안드로이드 자동 완성을 끈다. 창을 여닫을 때마다 시스템에 연결이 쌓여
++     * 6000개가 되면 안드로이드가 앱을 강제로 끝낸다. 웹뷰는 자동 완성을 시스템에 바로 부르므로
++     * setImportantForAutofill로는 꺼지지 않고, 서비스를 못 받으면 스스로 끈다.
++     */
++    private static Context withoutAutofill(Context context) {
++        return new ContextWrapper(context) {
++            @Override
++            public Object getSystemService(String name) {
++                // Context.AUTOFILL_MANAGER_SERVICE는 공개되지 않은 이름이라 값을 쓴다
++                return "autofill".equals(name) ? null : super.getSystemService(name);
++            }
++        };
++    }
++
+     @NonNull
+     @Override
+     public COWebViewClient getWebViewClient() {
