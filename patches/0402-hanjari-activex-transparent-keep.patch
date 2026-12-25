@@ -1,0 +1,31 @@
+diff --git a/engine/oox/source/ole/axcontrol.cxx b/engine/oox/source/ole/axcontrol.cxx
+--- a/engine/oox/source/ole/axcontrol.cxx
++++ b/engine/oox/source/ole/axcontrol.cxx
+@@ -1231,9 +1231,9 @@
+     ControlConverter::convertToMSColor( rPropSet, PROP_TextColor, mnTextColor );
+     // VerticalAlign doesn't seem to be read from binary
+ 
+-    // not sure about background color, how do we decide when to set
+-    // AX_FLAGS_OPAQUE ?
+     ControlConverter::convertToMSColor( rPropSet, PROP_BackgroundColor, mnBackColor  );
++    // 글머리: 가져오기가 투명한 라벨의 배경색을 비워 두므로, 비었으면 투명으로 되돌린다
++    setFlag( mnFlags, AX_FLAGS_OPAQUE, mnBackColor != 0 );
+     ControlConverter::convertToAxBorder( rPropSet, mnBorderColor, mnBorderStyle, mnSpecialEffect );
+ 
+     AxFontDataModel::convertFromProperties( rPropSet, rConv );
+@@ -1764,6 +1764,7 @@
+ 
+     ControlConverter::convertToAxVisualEffect( rPropSet, mnSpecialEffect );
+     ControlConverter::convertToMSColor( rPropSet, PROP_BackgroundColor, mnBackColor );
++    setFlag( mnFlags, AX_FLAGS_OPAQUE, mnBackColor != 0 ); // 글머리: 비었으면 투명(라벨과 같음)
+     ControlConverter::convertToMSColor( rPropSet, PROP_TextColor, mnTextColor );
+     // need to process the image if one exists
+     ControlConverter::convertToAxState( rPropSet, maValue, mnMultiSelect, API_DEFAULTSTATE_TRISTATE );
+@@ -1827,6 +1828,7 @@
+ 
+     ControlConverter::convertToAxVisualEffect( rPropSet, mnSpecialEffect );
+     ControlConverter::convertToMSColor( rPropSet, PROP_BackgroundColor, mnBackColor );
++    setFlag( mnFlags, AX_FLAGS_OPAQUE, mnBackColor != 0 ); // 글머리: 비었으면 투명(라벨과 같음)
+     ControlConverter::convertToMSColor( rPropSet, PROP_TextColor, mnTextColor );
+     // need to process the image if one exists
+     ControlConverter::convertToAxState( rPropSet, maValue, mnMultiSelect, API_DEFAULTSTATE_BOOLEAN );

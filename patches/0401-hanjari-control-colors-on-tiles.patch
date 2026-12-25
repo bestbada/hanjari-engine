@@ -1,0 +1,33 @@
+diff --git a/engine/vcl/source/window/paint.cxx b/engine/vcl/source/window/paint.cxx
+--- a/engine/vcl/source/window/paint.cxx
++++ b/engine/vcl/source/window/paint.cxx
+@@ -1363,8 +1363,18 @@
+     if (comphelper::COKit::isActive())
+     {
+         VclPtrInstance<VirtualDevice> pDevice(*i_pTargetOutDev, DeviceFormat::WITH_ALPHA);
++        // 글머리: 테두리와 스핀의 색은 창의 설정에 있다
++        pDevice->SetSettings(GetSettings());
+         pDevice->EnableRTL(IsRTLEnabled());
+ 
++        // 글머리: 숨은 창으로 두면 바탕색과 글상자의 글을 안 그린다(아래의 보통 길도 이렇게 한다)
++        const bool bOldReallyVisible = mpWindowImpl->mbReallyVisible;
++        const bool bOldDevOutput = GetOutDev()->mbDevOutput;
++        const bool bOldOutput = GetOutDev()->IsOutputEnabled();
++        mpWindowImpl->mbReallyVisible = mpWindowImpl->mbVisible;
++        GetOutDev()->mbDevOutput = true;
++        GetOutDev()->EnableOutput();
++
+         Size aSize(GetOutputSizePixel());
+         pDevice->SetOutputSizePixel(aSize, true, true);
+ 
+@@ -1414,6 +1424,10 @@
+ 
+         Paint(*pDevice, tools::Rectangle(Point(), GetOutputSizePixel()));
+ 
++        GetOutDev()->EnableOutput(bOldOutput);
++        GetOutDev()->mbDevOutput = bOldDevOutput;
++        mpWindowImpl->mbReallyVisible = bOldReallyVisible;
++
+         i_pTargetOutDev->DrawOutDev(i_rPos, aSize, Point(), pDevice->PixelToLogic(aSize), *pDevice);
+ 
+         bool bHasMirroredGraphics = pDevice->HasMirroredGraphics();
