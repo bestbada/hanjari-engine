@@ -1,0 +1,3768 @@
+diff --git a/engine/include/editeng/MathField.hxx b/engine/include/editeng/MathField.hxx
+index 06844bb..5b963fd 100644
+--- a/engine/include/editeng/MathField.hxx
++++ b/engine/include/editeng/MathField.hxx
+@@ -91,6 +91,9 @@ public:
+     virtual void insertText(const OUString& rText) = 0;
+     /// StarMath 명령을 넣고 첫 빈칸을 고른다
+     virtual void insertCommand(const OUString& rCommand) = 0;
++    /** Word의 "선형"(linear)이나 "전문가"(professional)로 바꾼다. rForm에 latex도 있으면 LaTeX로 쓰고 읽는다.
++        이미 그 꼴이거나 바꾸면 잃는 것이 있으면 그대로 두고 false */
++    virtual bool convertForm(const OUString& rForm) = 0;
+     virtual MathEditState getEditState() = 0;
+ 
+ protected:
+diff --git a/engine/include/oox/mathml/imexport.hxx b/engine/include/oox/mathml/imexport.hxx
+index 2ca2429..98aece0 100644
+--- a/engine/include/oox/mathml/imexport.hxx
++++ b/engine/include/oox/mathml/imexport.hxx
+@@ -90,6 +90,11 @@ public:
+     virtual void keepFormulaOoxml( const oox::formulaimport::XmlStream& rStream ) = 0;
+     /// 글머리: 고쳐도 docx에서 읽은 구조를 잃지 않는지
+     virtual bool isFormulaEditable() = 0;
++    /** 글머리: Word의 "선형"이나 "전문가"로 바꾼 수식의 "Formula" 속성 값. 바꿀 것이 없거나 바꾸면 잃는 것이 있으면
++        비어 있다
++
++        @param rForm .uno:HanjariMathForm의 인수: linear나 professional, LaTeX면 latex도 */
++    virtual OUString getFormulaInForm(const OUString& rForm) = 0;
+     virtual Size getFormulaSize() const = 0; // Unit is mm100
+     /** The font size in half points that the OOXML markup gave for the formula. It is 0 when
+         the markup carried no size, and the formula then has whatever size the text around it
+diff --git a/engine/starmath/CppunitTest_starmath_qa_cppunit.mk b/engine/starmath/CppunitTest_starmath_qa_cppunit.mk
+index 786143a..93d459b 100644
+--- a/engine/starmath/CppunitTest_starmath_qa_cppunit.mk
++++ b/engine/starmath/CppunitTest_starmath_qa_cppunit.mk
+@@ -60,6 +60,7 @@ $(eval $(call gb_CppunitTest_set_include,starmath_qa_cppunit,\
+ 
+ $(eval $(call gb_CppunitTest_add_exception_objects,starmath_qa_cppunit,\
+     starmath/qa/cppunit/test_cursor \
++    starmath/qa/cppunit/test_linearmath \
+     starmath/qa/cppunit/test_mathfield \
+     starmath/qa/cppunit/test_node \
+     starmath/qa/cppunit/test_nodetotextvisitors \
+diff --git a/engine/starmath/Library_sm.mk b/engine/starmath/Library_sm.mk
+index 0cb6fdc..d1aaf4d 100644
+--- a/engine/starmath/Library_sm.mk
++++ b/engine/starmath/Library_sm.mk
+@@ -82,7 +82,9 @@ $(eval $(call gb_Library_add_exception_objects,sm,\
+         starmath/source/edit \
+         starmath/source/smediteng \
+         starmath/source/format \
++        starmath/source/linearmath \
+         starmath/source/mathautocorrect \
++        starmath/source/mathform \
+         starmath/source/mathtype \
+         starmath/source/node \
+         starmath/source/ooxmlexport \
+diff --git a/engine/starmath/inc/cursor.hxx b/engine/starmath/inc/cursor.hxx
+index ae4c0d1..4b5779a 100644
+--- a/engine/starmath/inc/cursor.hxx
++++ b/engine/starmath/inc/cursor.hxx
+@@ -109,6 +109,9 @@ public:
+      */
+     void DeletePrev(OutputDevice* pDev);
+ 
++    /// 글머리: 선형인 수식인지. 치는 글자가 구조가 되지 않는다
++    bool IsLinear() const;
++
+     /** Insert text at the current position */
+     void InsertText(const OUString& aString);
+ 
+diff --git a/engine/starmath/inc/node.hxx b/engine/starmath/inc/node.hxx
+index 0b113e6..3b85ea8 100644
+--- a/engine/starmath/inc/node.hxx
++++ b/engine/starmath/inc/node.hxx
+@@ -1140,6 +1140,7 @@ class SmTableNode final : public SmStructureNode
+ {
+     tools::Long mnFormulaBaseline;
+     std::vector<sal_Int32> maBreaks;
++    bool mbLinear = false;
+     /// 글머리: 첫 줄은 이미 놓였을 때, 강제 줄바꿈 뒤의 줄 nLine을 놓을 왼쪽 끝
+     tools::Long GetBreakLeft(size_t nLine, const SmNode & rOperator) const;
+ public:
+@@ -1158,6 +1159,10 @@ public:
+     void InsertBreak(size_t nLine, sal_Int32 nBreak);
+     void EraseBreak(size_t nLine);
+ 
++    /** 글머리: Word의 "선형", 곧 한 줄 글로 둔 수식인지. 글 아닌 것이 들어 있으면 아니다 */
++    bool IsLinear() const;
++    void SetLinear(bool bLinear) { mbLinear = bLinear; }
++
+     /// 글머리: 강제 줄바꿈이 걸린 연산자. 보통 줄이거나 연산자로 시작하지 않으면 nullptr
+     const SmNode * GetBreakOperator(size_t nLine) const;
+ 
+diff --git a/engine/starmath/inc/parse5.hxx b/engine/starmath/inc/parse5.hxx
+index 419c04c..f0b0242 100644
+--- a/engine/starmath/inc/parse5.hxx
++++ b/engine/starmath/inc/parse5.hxx
+@@ -123,6 +123,13 @@ const SmTokenTableEntry* GetTokenTableEntry(const OUString& rName);
+ 
+ OUString encloseOrEscapeLiteral(const OUString& string, bool force);
+ 
++/// 글머리: 다시 읽으면 rText인 따옴표 글. 닫는 따옴표 앞의 \\는 그 따옴표를 글로 만드므로 빈칸을 둔다
++OUString quoteText(const OUString& rText);
++
++/** 글머리: 선형인 수식에 쓸 명령. rStyle은 m:sty이고, 비었으면 Word처럼 글자만 기울인다.
++    읽는 곳은 SmParser5::DoTable() */
++OUString quoteLinearText(const OUString& rText, std::u16string_view rStyle);
++
+ inline bool isSingleCharMathOperator(sal_Unicode c)
+ {
+     return c == '+' || c == '-' || c == '*' || c == '/'
+diff --git a/engine/starmath/inc/starmath.hrc b/engine/starmath/inc/starmath.hrc
+index be325b6..5615d36 100644
+--- a/engine/starmath/inc/starmath.hrc
++++ b/engine/starmath/inc/starmath.hrc
+@@ -77,5 +77,7 @@ class SfxUInt16Item;
+ #define SID_SAVE_FORMULA            (SID_SMA_START + 132)
+ /* 글머리: 연산자 앞의 강제 줄바꿈 */
+ #define SID_MATH_BREAK              (SID_SMA_START + 133)
++/* 글머리: 선형과 전문가 */
++#define SID_MATH_FORM               TypedWhichId<SfxStringItem>(SID_SMA_START + 134)
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/starmath/inc/unomodel.hxx b/engine/starmath/inc/unomodel.hxx
+index 89f1337..78a0730 100644
+--- a/engine/starmath/inc/unomodel.hxx
++++ b/engine/starmath/inc/unomodel.hxx
+@@ -97,6 +97,7 @@ public:
+     virtual void readFormulaOoxml( oox::formulaimport::XmlStream& stream ) override;
+     virtual void keepFormulaOoxml( const oox::formulaimport::XmlStream& rStream ) override;
+     virtual bool isFormulaEditable() override;
++    virtual OUString getFormulaInForm(const OUString& rForm) override;
+     virtual Size getFormulaSize() const override;
+     virtual sal_Int32 getFormulaFontSizeInHalfPoints() const override;
+     virtual void setFormulaFontSizeInHalfPoints(sal_Int32 nFontSize) override;
+@@ -108,6 +109,7 @@ public:
+     virtual bool keyInput(const KeyEvent& rKEvt, vcl::Window* pWindow) override;
+     virtual void insertText(const OUString& rText) override;
+     virtual void insertCommand(const OUString& rCommand) override;
++    virtual bool convertForm(const OUString& rForm) override;
+     virtual editeng::MathEditState getEditState() override;
+ 
+ private:
+diff --git a/engine/starmath/inc/visitors.hxx b/engine/starmath/inc/visitors.hxx
+index 21b4da8..b0e1651 100644
+--- a/engine/starmath/inc/visitors.hxx
++++ b/engine/starmath/inc/visitors.hxx
+@@ -540,6 +540,7 @@ private:
+     /** Output text generated from the pNodes */
+     OUStringBuffer maCmdText;
+     const bool mbKeepGroups;
++    bool mbLinear = false;
+ };
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/starmath/qa/cppunit/test_linearmath.cxx b/engine/starmath/qa/cppunit/test_linearmath.cxx
+new file mode 100644
+index 0000000..ec44e90
+--- /dev/null
++++ b/engine/starmath/qa/cppunit/test_linearmath.cxx
+@@ -0,0 +1,118 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
++/*
++ * This file is part of the Collabora Office project.
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++// 글머리: 수식을 한 줄 글로, 한 줄 글을 수식으로 바꾸는 linearmath
++
++#include <sal/config.h>
++#include <cppunit/TestAssert.h>
++#include <cppunit/TestFixture.h>
++#include <cppunit/extensions/HelperMacros.h>
++
++#include <linearmath.hxx>
++#include <rtl/string.hxx>
++#include <rtl/ustring.hxx>
++
++#include <optional>
++#include <string>
++#include <string_view>
++
++namespace
++{
++std::u16string line(std::u16string_view aText)
++{
++    std::u16string aXml = u"<m:oMath><m:r><m:t></m:t></m:r><m:r><m:t>";
++    for (const char16_t c : aText)
++    {
++        if (c == '&')
++            aXml += u"&amp;";
++        else if (c == '<')
++            aXml += u"&lt;";
++        else if (c == '>')
++            aXml += u"&gt;";
++        else
++            aXml += c;
++    }
++    return aXml + u"</m:t></m:r></m:oMath>";
++}
++
++std::string message(std::u16string_view aText)
++{
++    return std::string(OUString(aText).toUtf8().getStr());
++}
++
++class Test : public CppUnit::TestFixture
++{
++    /// 읽은 수식을 다시 쓰고 읽어도 같은지. 다른 방식의 글로도 쓸 수 있어야 한다
++    static void checkRoundTrip(std::u16string_view aText, bool bLatex)
++    {
++        const std::optional<std::u16string> oMath
++            = linearmath::toProfessional(line(aText), bLatex);
++        CPPUNIT_ASSERT_MESSAGE(message(aText), oMath);
++        const std::u16string aLinear = linearmath::getLinearText(*oMath, bLatex);
++        const std::optional<std::u16string> oAgain
++            = linearmath::toProfessional(line(aLinear), bLatex);
++        CPPUNIT_ASSERT_MESSAGE(message(aLinear), oAgain);
++        CPPUNIT_ASSERT_EQUAL_MESSAGE(message(aText), message(*oMath), message(*oAgain));
++        CPPUNIT_ASSERT_MESSAGE(message(aText),
++                               !linearmath::getLinearText(*oMath, !bLatex).empty());
++    }
++
++public:
++    void testUnicode()
++    {
++        for (const std::u16string_view aText :
++             { u"x_i^2", u"(a+b)/c", u"x=(-b±√(b^2-4ac))/2a", u"√(3&x)", u"∑_(k=1)^n k^2",
++               u"∑_(k=1)^n▒〖k(k+1)〗", u"∫_0^1 f(x)dx", u"lim┬(n→∞) a_n", u"sin^2 x+cos^2 x=1",
++               u"(■(1&0@0&1))", u"{█(x+y=1@x-y=3)┤", u"|x-1|+|y|", u"[0,1)", u"{x|x>0}",
++               u"(n¦k)", u"⏟(1+2+3)_6", u"(_6^14)C", u"⋃_(i=1)^n A_i", u"\"속도\"=s/t" })
++            checkRoundTrip(aText, false);
++    }
++
++    void testLatex()
++    {
++        for (const std::u16string_view aText :
++             { u"\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}", u"\\sqrt[3]{x}", u"\\sum_{k=1}^{n}k^2",
++               u"\\lim_{x\\to 0}\\frac{\\sin x}{x}", u"\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
++               u"\\begin{cases}x&x>0\\\\-x&x<0\\end{cases}", u"\\left|x\\right|",
++               u"\\binom{n}{k}", u"\\overbrace{a+b}^{n}", u"\\text{속도 a}=1", u"\\vec{AB}" })
++            checkRoundTrip(aText, true);
++    }
++
++    /// 해석하지 못하는 글은 바꾸지 않는다
++    void testRejected()
++    {
++        for (const std::u16string_view aText :
++             { u"(a+b", u"a+b)", u"x^", u"^2", u"a/", u"√", u"x^y^2", u"\\foo x", u"\"abc",
++               u"■(a&b", u"〖x", u"x\\", u"" })
++            CPPUNIT_ASSERT_MESSAGE(message(aText),
++                                   !linearmath::toProfessional(line(aText), false));
++        for (const std::u16string_view aText :
++             { u"\\frac{a}", u"\\left(x", u"\\begin{matrix}a\\end{pmatrix}", u"x^{2", u"x_1_2",
++               u"\\color{red}x", u"a}" })
++            CPPUNIT_ASSERT_MESSAGE(message(aText),
++                                   !linearmath::toProfessional(line(aText), true));
++        std::u16string aDeep;
++        for (int i = 0; i < 4000; ++i)
++            aDeep += u"√(";
++        CPPUNIT_ASSERT(!linearmath::toProfessional(line(aDeep), false));
++        CPPUNIT_ASSERT(
++            !linearmath::toProfessional(line(aDeep + u"x" + std::u16string(4000, ')')), false));
++    }
++
++    CPPUNIT_TEST_SUITE(Test);
++    CPPUNIT_TEST(testUnicode);
++    CPPUNIT_TEST(testLatex);
++    CPPUNIT_TEST(testRejected);
++    CPPUNIT_TEST_SUITE_END();
++};
++
++CPPUNIT_TEST_SUITE_REGISTRATION(Test);
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/starmath/qa/cppunit/test_mathfield.cxx b/engine/starmath/qa/cppunit/test_mathfield.cxx
+index 5e743c2..63d6496 100644
+--- a/engine/starmath/qa/cppunit/test_mathfield.cxx
++++ b/engine/starmath/qa/cppunit/test_mathfield.cxx
+@@ -512,6 +512,49 @@ public:
+         CPPUNIT_ASSERT_EQUAL(u"\"a\\alphab\""_ustr, m_xDocShell->GetText().trim());
+     }
+ 
++    /// Word의 "선형"과 "전문가"
++    void testLinearForm()
++    {
++        const auto isFraction
++            = [this] { return getEditor().getEditState().maXml.indexOf("<m:f>") >= 0; };
++        const OUString aLinear = u"linear"_ustr;
++        const OUString aProfessional = u"professional"_ustr;
++        CPPUNIT_ASSERT(start(inlineMath(aFraction)));
++        CPPUNIT_ASSERT(isFraction());
++        CPPUNIT_ASSERT(getEditor().convertForm(aLinear));
++        editeng::MathEditState aState = getEditor().getEditState();
++        CPPUNIT_ASSERT(aState.mbEdited);
++        CPPUNIT_ASSERT(!isFraction());
++        CPPUNIT_ASSERT_EQUAL(u"a/b"_ustr, aState.maText);
++        // 이미 선형이다
++        CPPUNIT_ASSERT(!getEditor().convertForm(aLinear));
++
++        // 저장했다 열어도 선형이고, 이어서 치는 것도 글이다. 단추가 넣는 분수도 글로 들어간다
++        CPPUNIT_ASSERT(start(aState.maXml));
++        getEditor().moveTo(basegfx::B2DPoint(aState.mpLayout->mfWidth, 0), false);
++        getEditor().insertText(u"^2+"_ustr);
++        getEditor().insertCommand(u"{c} over {d}"_ustr);
++        CPPUNIT_ASSERT_EQUAL(u"a/b^2+c/d"_ustr, getEditor().getEditState().maText);
++        CPPUNIT_ASSERT(!isFraction());
++        CPPUNIT_ASSERT(getEditor().convertForm(aProfessional));
++        CPPUNIT_ASSERT(isFraction());
++        CPPUNIT_ASSERT(getEditor().getEditState().maXml.indexOf("<m:sSup>") > 0);
++
++        // 해석하지 못하는 글은 그대로 둔다
++        CPPUNIT_ASSERT(start(aState.maXml));
++        getEditor().moveTo(basegfx::B2DPoint(aState.mpLayout->mfWidth, 0), false);
++        getEditor().insertText(u"/"_ustr);
++        const OUString aBroken = getEditor().getEditState().maXml;
++        CPPUNIT_ASSERT(!getEditor().convertForm(aProfessional));
++        CPPUNIT_ASSERT_EQUAL(aBroken, getEditor().getEditState().maXml);
++
++        CPPUNIT_ASSERT(start(inlineMath(aFraction)));
++        CPPUNIT_ASSERT(getEditor().convertForm(u"linear-latex"_ustr));
++        CPPUNIT_ASSERT_EQUAL(u"\\frac{a}{b}"_ustr, getEditor().getEditState().maText);
++        CPPUNIT_ASSERT(getEditor().convertForm(u"professional-latex"_ustr));
++        CPPUNIT_ASSERT(isFraction());
++    }
++
+     /// extract-math.py가 뽑은 수식으로 고칠 수 없는 비율과 키 하나의 시간을 잰다
+     void testSamples()
+     {
+@@ -566,6 +609,7 @@ public:
+     CPPUNIT_TEST(testLimitsSurvive);
+     CPPUNIT_TEST(testTextColorIsNotKept);
+     CPPUNIT_TEST(testAutoCorrect);
++    CPPUNIT_TEST(testLinearForm);
+     CPPUNIT_TEST(testSamples);
+     CPPUNIT_TEST_SUITE_END();
+ };
+diff --git a/engine/starmath/sdi/smath.sdi b/engine/starmath/sdi/smath.sdi
+index 9cfb6f4..f2fdb5d 100644
+--- a/engine/starmath/sdi/smath.sdi
++++ b/engine/starmath/sdi/smath.sdi
+@@ -472,6 +472,22 @@ SfxBoolItem HanjariMathBreak SID_MATH_BREAK
+ ]
+ 
+ 
++SfxVoidItem HanjariMathForm SID_MATH_FORM
++(SfxStringItem Form SID_MATH_FORM)
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::Insert;
++]
++
++
+ SfxStringItem TextStatus SID_TEXTSTATUS
+ 
+ [
+diff --git a/engine/starmath/sdi/smslots.sdi b/engine/starmath/sdi/smslots.sdi
+index 2aaf49d..ee2b5ed 100644
+--- a/engine/starmath/sdi/smslots.sdi
++++ b/engine/starmath/sdi/smslots.sdi
+@@ -304,6 +304,11 @@ interface FormulaView
+         ExecMethod = Execute ;
+         StateMethod = GetState ;
+     ]
++    SID_MATH_FORM
++    [
++        ExecMethod = Execute ;
++        StateMethod = GetState ;
++    ]
+ }
+ 
+ shell SmViewShell
+diff --git a/engine/starmath/source/cursor.cxx b/engine/starmath/source/cursor.cxx
+index 2f525af..f2f953b 100644
+--- a/engine/starmath/source/cursor.cxx
++++ b/engine/starmath/source/cursor.cxx
+@@ -12,6 +12,7 @@
+ #include <document.hxx>
+ #include <mathautocorrect.hxx>
+ #include <view.hxx>
++#include "mathform.hxx"
+ #include <comphelper/string.hxx>
+ #include <comphelper/kit.hxx>
+ #include <editeng/editeng.hxx>
+@@ -818,7 +819,7 @@ SmNode *SmCursor::CreateBracket(SmBracketType eBracketType, bool bIsLeft) {
+ 
+ const SmNode* SmCursor::GetOperatorAtCaret(size_t& rLine) const
+ {
+-    if (HasSelection() || !mpPosition || mpTree->GetType() != SmNodeType::Table
++    if (HasSelection() || !mpPosition || mpTree->GetType() != SmNodeType::Table || IsLinear()
+         || mpDocShell->GetFormat().IsTextmode())
+         return nullptr;
+     const SmCaretPos& rPos = mpPosition->CaretPos;
+@@ -902,6 +903,9 @@ bool SmCursor::ShiftBreak(bool bNext)
+ }
+ 
+ bool SmCursor::InsertRow(bool bBreak) {
++    // 글머리: 선형인 수식은 한 줄이다
++    if (IsLinear())
++        return false;
+     AnnotateSelection();
+ 
+     //Find line
+@@ -1229,6 +1233,12 @@ void SmCursor::InsertFraction(bool bTakePrevious) {
+     FinishEdit(std::move(aLineList), pLineParent, nParentIndex, SmCaretPos(pSelectedNode, 1));
+ }
+ 
++bool SmCursor::IsLinear() const
++{
++    return mpTree->GetType() == SmNodeType::Table
++           && static_cast<const SmTableNode*>(mpTree)->IsLinear();
++}
++
+ void SmCursor::InsertText(const OUString& aString)
+ {
+     BeginEdit();
+@@ -1398,6 +1408,14 @@ void lcl_CollectPlaceNodes(const SmNode* pNode, std::vector<const SmNode*>& rPla
+ }
+ 
+ void SmCursor::InsertCommandText(const OUString& aCommandText, bool bCaretInFirstPlace) {
++    if (IsLinear())
++    {
++        if (const OUString aText = mathform::getLinearText(*mpDocShell, aCommandText);
++            !aText.isEmpty())
++            InsertText(aText);
++        return;
++    }
++
+     //Parse the sub expression
+     auto xSubExpr = mpDocShell->GetParser()->ParseExpression(aCommandText);
+ 
+@@ -1435,6 +1453,19 @@ void SmCursor::InsertCommandText(const OUString& aCommandText, bool bCaretInFirs
+     EndEdit();
+ }
+ 
++/// 글머리: 선형인 수식에서 고른 글. 다른 프로그램에도 보이는 대로 붙는다
++static OUString lcl_getPlainText(const SmNode* pNode)
++{
++    if (!pNode)
++        return OUString();
++    if (pNode->GetType() == SmNodeType::Text)
++        return static_cast<const SmTextNode*>(pNode)->GetToken().aText;
++    OUString aText;
++    for (size_t i = 0; i < pNode->GetNumSubNodes(); ++i)
++        aText += lcl_getPlainText(pNode->GetSubNode(i));
++    return aText;
++}
++
+ void SmCursor::Copy(vcl::Window* pWindow)
+ {
+     if(!HasSelection())
+@@ -1476,7 +1507,10 @@ void SmCursor::Copy(vcl::Window* pWindow)
+ 
+     // Parse the tree to a string
+     OUString aString;
+-    SmNodeToTextVisitor(pTree.get(), aString);
++    if (IsLinear())
++        aString = lcl_getPlainText(pTree.get());
++    else
++        SmNodeToTextVisitor(pTree.get(), aString);
+ 
+     //Set clipboard
+     auto xClipboard(pWindow ? pWindow->GetClipboard() : GetSystemClipboard());
+@@ -1485,6 +1519,8 @@ void SmCursor::Copy(vcl::Window* pWindow)
+ 
+ void SmCursor::Paste(vcl::Window* pWindow)
+ {
++    // 지우고 나면 빈 수식일 수 있다
++    const bool bLinear = IsLinear();
+     BeginEdit();
+     Delete();
+ 
+@@ -1498,7 +1534,12 @@ void SmCursor::Paste(vcl::Window* pWindow)
+         {
+             OUString aString;
+             if (aDataHelper.GetString(nId, aString))
+-                InsertCommandText(aString);
++            {
++                if (bLinear)
++                    InsertText(aString.replace('\n', ' ').replace('\r', ' '));
++                else
++                    InsertCommandText(aString);
++            }
+         }
+     }
+ 
+@@ -1744,6 +1785,10 @@ void SmCursor::EndEdit(){
+     //Request a repaint...
+     RequestRepaint();
+ 
++    // 글머리: 다 지운 선형 수식은 보통 수식이다
++    if (mpTree->GetType() == SmNodeType::Table)
++        static_cast<SmTableNode*>(mpTree)->SetLinear(IsLinear());
++
+     //Update the edit engine and text of the document
+     OUString formula;
+     SmNodeToTextVisitor(mpTree, formula);
+diff --git a/engine/starmath/source/linearmath.cxx b/engine/starmath/source/linearmath.cxx
+new file mode 100644
+index 0000000..d29e036
+--- /dev/null
++++ b/engine/starmath/source/linearmath.cxx
+@@ -0,0 +1,2527 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
++/*
++ * SPDX-License-Identifier: MPL-2.0
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#include "linearmath.hxx"
++
++#include <algorithm>
++#include <cstdint>
++#include <iterator>
++#include <map>
++#include <utility>
++#include <vector>
++
++namespace linearmath
++{
++namespace
++{
++/// 옮길 수 없는 수식이나 글. 이 파일 밖으로는 나가지 않는다
++struct Unreadable
++{
++};
++
++constexpr int MAX_DEPTH = 100;
++constexpr size_t MAX_LENGTH = 10000;
++
++// XML
++
++struct Element
++{
++    std::u16string aName;
++    std::map<std::u16string, std::u16string> aAttributes;
++    std::u16string aText;
++    std::vector<Element> aChildren;
++
++    const Element* find(std::u16string_view aChild) const
++    {
++        for (const Element& rChild : aChildren)
++            if (rChild.aName == aChild)
++                return &rChild;
++        return nullptr;
++    }
++    /// 성질 요소 aProperties의 aChild가 가진 m:val
++    std::optional<std::u16string> get(std::u16string_view aProperties,
++                                      std::u16string_view aChild) const
++    {
++        const Element* pProperties = find(aProperties);
++        const Element* pChild = pProperties ? pProperties->find(aChild) : nullptr;
++        if (!pChild)
++            return std::nullopt;
++        const auto it = pChild->aAttributes.find(u"m:val");
++        return it == pChild->aAttributes.end() ? std::u16string() : it->second;
++    }
++    bool isOn(std::u16string_view aProperties, std::u16string_view aChild) const
++    {
++        const std::optional<std::u16string> oValue = get(aProperties, aChild);
++        return oValue && *oValue != u"0" && *oValue != u"off" && *oValue != u"false";
++    }
++};
++
++void appendCode(std::u16string& rText, char32_t c)
++{
++    if (c < 0x10000)
++        rText += static_cast<char16_t>(c);
++    else
++    {
++        rText += static_cast<char16_t>(0xD800 + ((c - 0x10000) >> 10));
++        rText += static_cast<char16_t>(0xDC00 + ((c - 0x10000) & 0x3FF));
++    }
++}
++
++std::u32string toCodes(std::u16string_view aText)
++{
++    std::u32string aCodes;
++    for (size_t i = 0; i < aText.size(); ++i)
++    {
++        char32_t c = aText[i];
++        if (c >= 0xD800 && c < 0xDC00 && i + 1 < aText.size() && aText[i + 1] >= 0xDC00
++            && aText[i + 1] < 0xE000)
++            c = 0x10000 + ((c - 0xD800) << 10) + (aText[++i] - 0xDC00);
++        aCodes += c;
++    }
++    return aCodes;
++}
++
++/// SmOoxmlExport가 쓴 글만 읽는다. DOCTYPE이나 CDATA는 없다
++class XmlReader
++{
++    std::u16string_view m_aXml;
++    size_t m_nPos = 0;
++
++    bool match(std::u16string_view aText)
++    {
++        if (m_aXml.substr(m_nPos, aText.size()) != aText)
++            return false;
++        m_nPos += aText.size();
++        return true;
++    }
++
++    std::u16string readUntil(std::u16string_view aEnds)
++    {
++        const size_t nEnd = m_aXml.find_first_of(aEnds, m_nPos);
++        if (nEnd == std::u16string_view::npos)
++            throw Unreadable();
++        std::u16string aText;
++        while (m_nPos < nEnd)
++        {
++            const char16_t c = m_aXml[m_nPos++];
++            if (c != '&')
++            {
++                aText += c;
++                continue;
++            }
++            const size_t nSemicolon = m_aXml.find(u';', m_nPos);
++            if (nSemicolon >= nEnd)
++                throw Unreadable();
++            const std::u16string_view aName = m_aXml.substr(m_nPos, nSemicolon - m_nPos);
++            m_nPos = nSemicolon + 1;
++            if (aName == u"amp")
++                aText += '&';
++            else if (aName == u"lt")
++                aText += '<';
++            else if (aName == u"gt")
++                aText += '>';
++            else if (aName == u"quot")
++                aText += '"';
++            else if (aName == u"apos")
++                aText += '\'';
++            else
++                aText += ' '; // 줄바꿈과 탭
++        }
++        return aText;
++    }
++
++    void skipSpaces()
++    {
++        while (m_nPos < m_aXml.size() && m_aXml[m_nPos] <= ' ')
++            ++m_nPos;
++    }
++
++public:
++    explicit XmlReader(std::u16string_view aXml)
++        : m_aXml(aXml)
++    {
++        if (m_aXml.starts_with(u"<?"))
++            m_nPos = std::min(m_aXml.size(), m_aXml.find(u'>')) + 1;
++        skipSpaces();
++    }
++
++    Element read(int nDepth = 0)
++    {
++        if (nDepth > 2 * MAX_DEPTH || !match(u"<"))
++            throw Unreadable();
++        Element aElement;
++        aElement.aName = readUntil(u" />");
++        for (skipSpaces(); !match(u"/>"); skipSpaces())
++        {
++            if (!match(u">"))
++            {
++                const std::u16string aName = readUntil(u"=");
++                if (!match(u"=\""))
++                    throw Unreadable();
++                aElement.aAttributes[aName] = readUntil(u"\"");
++                ++m_nPos;
++                continue;
++            }
++            for (aElement.aText += readUntil(u"<"); !match(u"</"); aElement.aText += readUntil(u"<"))
++                aElement.aChildren.push_back(read(nDepth + 1));
++            if (readUntil(u">") != aElement.aName)
++                throw Unreadable();
++            ++m_nPos;
++            break;
++        }
++        return aElement;
++    }
++};
++
++// 수식의 나무
++
++struct Style
++{
++    std::u16string aType; ///< m:sty. 비면 기울인 보통 글자
++    std::u16string aColor;
++    bool operator==(const Style&) const = default;
++};
++
++struct Item;
++using Row = std::vector<Item>;
++
++enum class Kind
++{
++    Char,
++    Text, ///< 따옴표 글
++    Group, ///< 보이지 않는 묶음. 다 읽으면 푼다
++    Place, ///< 빈칸
++    Fraction,
++    Script, ///< 밑, 아래, 위
++    Limit, ///< 밑, 바로 위나 아래
++    PreScript, ///< 아래, 위, 밑
++    Function, ///< 이름, 인수
++    Root, ///< 차수, 속
++    Nary, ///< 아래, 위, 본문
++    Delimiter,
++    Accent,
++    Bar,
++    Brace, ///< 위나 아래의 가로 괄호
++    Strike,
++    Matrix,
++    Stack
++};
++
++constexpr int BAR = 0, LINEAR = 1, NO_BAR = 2; // Fraction
++constexpr int LOWER = 1, UPPER = 2; // Script, Limit, Nary, Bar
++constexpr int BESIDE = 4; // Nary: 한계를 옆에 둔다
++
++struct Item
++{
++    Kind eKind = Kind::Char;
++    char32_t c = 0;
++    Style aStyle;
++    std::u16string aText;
++    int nType = 0; ///< 종류마다의 위 값, Root는 차수가 있는지, Matrix는 열의 수
++    std::vector<Row> aParts;
++    std::u32string aOpen, aClose; ///< 없으면 비어 있다
++};
++
++Item makeItem(Kind eKind, const Style& rStyle, std::vector<Row> aParts = {}, int nType = 0,
++              char32_t c = 0)
++{
++    Item aItem;
++    aItem.eKind = eKind;
++    aItem.c = c;
++    // 글꼴은 글자마다 있고, 구조에는 색만 있다
++    aItem.aStyle = eKind == Kind::Char || eKind == Kind::Text ? rStyle : Style{ {}, rStyle.aColor };
++    aItem.nType = nType;
++    aItem.aParts = std::move(aParts);
++    return aItem;
++}
++
++// 글자의 갈래
++
++bool isIn(char32_t c, std::u32string_view aSet) { return aSet.find(c) != aSet.npos; }
++bool isDigit(char32_t c) { return c >= '0' && c <= '9'; }
++bool isAsciiLetter(char32_t c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
++bool isCombining(char32_t c)
++{
++    return (c >= 0x300 && c <= 0x36F) || (c >= 0x20D0 && c <= 0x20F0);
++}
++
++/// 앞뒤의 것과 한 피연산자로 이어지지 않는 글자
++bool isOperator(char32_t c)
++{
++    if (c < 0x80)
++        return !isDigit(c) && !isAsciiLetter(c) && !isIn(c, U".'!%$#");
++    if (isIn(c, U"\u2202\u2207\u221E\u2205\u2200\u2203\u2032\u2033\u2034"))
++        return false;
++    return c == 0xB1 || c == 0xB7 || c == 0xD7 || c == 0xF7 || (c >= 0x2000 && c < 0x2070)
++           || (c >= 0x2190 && c < 0x2400) || (c >= 0x2500 && c < 0x2C00) || c == 0x3016
++           || c == 0x3017;
++}
++
++bool isIntegral(char32_t c) { return c >= 0x222B && c <= 0x2233; }
++/// StarMath가 한계와 본문을 가진 것으로 아는 연산자
++bool isNary(char32_t c)
++{
++    return (c >= 0x222B && c <= 0x2230) || (c >= 0x220F && c <= 0x2211) || c == 0x1EEF0
++           || c == 0x1EEF1;
++}
++/// 한계는 위아래에 두지만 본문은 없는 것
++bool isBigOperator(char32_t c) { return (c >= 0x22C0 && c <= 0x22C3) || (c >= 0x2A00 && c <= 0x2A06); }
++
++/// 첨자를 _ ^로 적어도 위아래에 두는 밑. 이미 nSide 쪽 한계가 있으면 아니다
++bool isBigBase(const Row& rRow, int nSide = 0)
++{
++    if (rRow.size() != 1)
++        return false;
++    const Item& r = rRow[0];
++    return (r.eKind == Kind::Char && isBigOperator(r.c))
++           || (r.eKind == Kind::Limit && r.nType != nSide && isBigBase(r.aParts[0], nSide));
++}
++
++constexpr std::u32string_view OPENING = U"([{\u27E8\u230A\u2308";
++constexpr std::u32string_view CLOSING = U")]}\u27E9\u230B\u2309";
++constexpr std::u32string_view BARS = U"|\u2016";
++/// 유니코드 수식에서 뜻이 있어, 글자로 쓰려면 \를 붙이는 것
++constexpr std::u32string_view SYNTAX
++    = U"\\/^_&@\" ([{\u27E8\u230A\u2308)]}\u27E9\u230B\u2309|\u2016"
++      U"\u00A6\u00AF\u2215\u221A\u221B\u221C\u2502\u251C\u2524\u252C\u2534\u2581\u2588\u2592\u25A0"
++      U"\u23DE\u23DF\u3016\u3017\u2061\u2B1A";
++constexpr char32_t APPLY = 0x2061, PLACE = 0x2B1A, GROUP_OPEN = 0x3016, GROUP_CLOSE = 0x3017;
++
++bool isFunctionName(std::u16string_view aName)
++{
++    static constexpr std::u16string_view aNames[]
++        = { u"Pr",     u"arccos", u"arccot", u"arcosh", u"arcoth", u"arcsin", u"arctan", u"arg",
++            u"arsinh", u"artanh", u"cos",    u"cosh",   u"cot",    u"coth",   u"csc",    u"csch",
++            u"deg",    u"det",    u"dim",    u"exp",    u"gcd",    u"hom",    u"inf",    u"ker",
++            u"lg",     u"lim",    u"liminf", u"limsup", u"ln",     u"log",    u"max",    u"min",
++            u"sec",    u"sech",   u"sin",    u"sinh",   u"sup",    u"tan",    u"tanh" };
++    return std::binary_search(std::begin(aNames), std::end(aNames), aName);
++}
++
++/// LaTeX에 명령이 없는 이름
++bool isLatexFunction(std::u16string_view aName)
++{
++    static constexpr std::u16string_view aMissing[]
++        = { u"arccot", u"arcosh", u"arcoth", u"arsinh", u"artanh", u"csch", u"sech" };
++    return isFunctionName(aName)
++           && std::find(std::begin(aMissing), std::end(aMissing), aName) == std::end(aMissing);
++}
++
++/// 첨자가 바로 아래로 가는 이름
++bool isLimitName(std::u16string_view aName)
++{
++    return aName == u"lim" || aName == u"limsup" || aName == u"liminf" || aName == u"max"
++           || aName == u"min" || aName == u"sup" || aName == u"inf";
++}
++
++struct Symbol
++{
++    std::u16string_view aName;
++    char32_t c;
++};
++
++/// 앞의 것이 쓰는 이름이고, 같은 글자의 뒤의 것은 읽기만 한다
++constexpr Symbol SYMBOLS[] = {
++    { u"alpha", 0x3B1 }, { u"beta", 0x3B2 }, { u"gamma", 0x3B3 }, { u"delta", 0x3B4 },
++    { u"varepsilon", 0x3B5 }, { u"epsilon", 0x3F5 }, { u"zeta", 0x3B6 }, { u"eta", 0x3B7 },
++    { u"theta", 0x3B8 }, { u"vartheta", 0x3D1 }, { u"iota", 0x3B9 }, { u"kappa", 0x3BA },
++    { u"lambda", 0x3BB }, { u"mu", 0x3BC }, { u"nu", 0x3BD }, { u"xi", 0x3BE }, { u"pi", 0x3C0 },
++    { u"varpi", 0x3D6 }, { u"rho", 0x3C1 }, { u"varrho", 0x3F1 }, { u"sigma", 0x3C3 },
++    { u"varsigma", 0x3C2 }, { u"tau", 0x3C4 }, { u"upsilon", 0x3C5 }, { u"varphi", 0x3C6 },
++    { u"phi", 0x3D5 }, { u"chi", 0x3C7 }, { u"psi", 0x3C8 }, { u"omega", 0x3C9 },
++    { u"Gamma", 0x393 }, { u"Delta", 0x394 }, { u"Theta", 0x398 }, { u"Lambda", 0x39B },
++    { u"Xi", 0x39E }, { u"Pi", 0x3A0 }, { u"Sigma", 0x3A3 }, { u"Upsilon", 0x3A5 },
++    { u"Phi", 0x3A6 }, { u"Psi", 0x3A8 }, { u"Omega", 0x3A9 },
++    { u"pm", 0xB1 }, { u"mp", 0x2213 }, { u"times", 0xD7 }, { u"div", 0xF7 }, { u"cdot", 0x22C5 },
++    { u"ast", 0x2217 }, { u"star", 0x22C6 }, { u"circ", 0x2218 }, { u"bullet", 0x2219 },
++    { u"oplus", 0x2295 }, { u"ominus", 0x2296 }, { u"otimes", 0x2297 }, { u"oslash", 0x2298 },
++    { u"odot", 0x2299 }, { u"wedge", 0x2227 }, { u"land", 0x2227 }, { u"vee", 0x2228 },
++    { u"lor", 0x2228 }, { u"cap", 0x2229 }, { u"cup", 0x222A }, { u"setminus", 0x2216 },
++    { u"le", 0x2264 }, { u"leq", 0x2264 }, { u"ge", 0x2265 }, { u"geq", 0x2265 }, { u"ne", 0x2260 },
++    { u"neq", 0x2260 }, { u"ll", 0x226A }, { u"gg", 0x226B }, { u"approx", 0x2248 },
++    { u"equiv", 0x2261 }, { u"sim", 0x223C }, { u"simeq", 0x2243 }, { u"cong", 0x2245 },
++    { u"propto", 0x221D }, { u"prec", 0x227A }, { u"succ", 0x227B }, { u"in", 0x2208 },
++    { u"notin", 0x2209 }, { u"ni", 0x220B }, { u"subset", 0x2282 }, { u"supset", 0x2283 },
++    { u"subseteq", 0x2286 }, { u"supseteq", 0x2287 }, { u"perp", 0x22A5 }, { u"parallel", 0x2225 },
++    { u"mid", 0x2223 }, { u"angle", 0x2220 }, { u"therefore", 0x2234 }, { u"because", 0x2235 },
++    { u"forall", 0x2200 }, { u"exists", 0x2203 }, { u"nexists", 0x2204 }, { u"neg", 0xAC },
++    { u"lnot", 0xAC }, { u"emptyset", 0x2205 }, { u"varnothing", 0x2205 }, { u"infty", 0x221E },
++    { u"partial", 0x2202 }, { u"nabla", 0x2207 }, { u"hbar", 0x210F }, { u"ell", 0x2113 },
++    { u"Re", 0x211C }, { u"Im", 0x2111 }, { u"wp", 0x2118 }, { u"aleph", 0x2135 },
++    { u"degree", 0xB0 }, { u"prime", 0x2032 }, { u"to", 0x2192 }, { u"rightarrow", 0x2192 },
++    { u"leftarrow", 0x2190 }, { u"gets", 0x2190 }, { u"uparrow", 0x2191 }, { u"downarrow", 0x2193 },
++    { u"leftrightarrow", 0x2194 }, { u"Rightarrow", 0x21D2 }, { u"Leftarrow", 0x21D0 },
++    { u"Leftrightarrow", 0x21D4 }, { u"implies", 0x21D2 }, { u"iff", 0x21D4 },
++    { u"mapsto", 0x21A6 }, { u"ldots", 0x2026 }, { u"dots", 0x2026 }, { u"cdots", 0x22EF },
++    { u"vdots", 0x22EE }, { u"ddots", 0x22F1 }, { u"bigwedge", 0x22C0 }, { u"bigvee", 0x22C1 },
++    { u"bigcap", 0x22C2 }, { u"bigcup", 0x22C3 }, { u"bigodot", 0x2A00 }, { u"bigoplus", 0x2A01 },
++    { u"bigotimes", 0x2A02 },
++    // LaTeX에서 글자로 쓰는 것
++    { u"backslash", '\\' }, { u"lbrace", '{' }, { u"rbrace", '}' }, { u"lparen", '(' },
++    { u"rparen", ')' }, { u"lbrack", '[' }, { u"rbrack", ']' }, { u"vert", '|' },
++    { u"textasciicircum", '^' }, { u"textasciitilde", '~' }, { u"quad", ' ' }, { u"qquad", ' ' }
++};
++
++constexpr Symbol NARY[] = { { u"sum", 0x2211 }, { u"prod", 0x220F }, { u"coprod", 0x2210 },
++                            { u"int", 0x222B }, { u"iint", 0x222C }, { u"iiint", 0x222D },
++                            { u"oint", 0x222E }, { u"oiint", 0x222F }, { u"oiiint", 0x2230 } };
++
++constexpr Symbol ACCENTS[]
++    = { { u"hat", 0x302 }, { u"widehat", 0x302 }, { u"tilde", 0x303 }, { u"widetilde", 0x303 },
++        { u"bar", 0x304 }, { u"vec", 0x20D7 }, { u"overrightarrow", 0x20D7 },
++        { u"overrightharpoon", 0x20D1 }, { u"dot", 0x307 }, { u"ddot", 0x308 }, { u"dddot", 0x20DB },
++        { u"check", 0x30C }, { u"acute", 0x301 }, { u"grave", 0x300 }, { u"breve", 0x306 },
++        { u"mathring", 0x30A } };
++
++constexpr Symbol BRACKETS[]
++    = { { u"langle", 0x27E8 }, { u"rangle", 0x27E9 }, { u"lfloor", 0x230A }, { u"rfloor", 0x230B },
++        { u"lceil", 0x2308 },  { u"rceil", 0x2309 },  { u"Vert", 0x2016 },   { u"lVert", 0x2016 },
++        { u"rVert", 0x2016 },  { u"lvert", '|' },     { u"rvert", '|' } };
++
++template <size_t N> char32_t findCode(const Symbol (&rTable)[N], std::u16string_view aName)
++{
++    for (const Symbol& rSymbol : rTable)
++        if (rSymbol.aName == aName)
++            return rSymbol.c;
++    return 0;
++}
++
++template <size_t N> std::u16string_view findName(const Symbol (&rTable)[N], char32_t c)
++{
++    for (const Symbol& rSymbol : rTable)
++        if (rSymbol.c == c)
++            return rSymbol.aName;
++    return {};
++}
++
++// OMML 읽기
++
++Row readRow(const Element* pParent, int nDepth);
++
++void readRun(const Element& rRun, Row& rRow)
++{
++    Style aStyle;
++    aStyle.aType = rRun.get(u"m:rPr", u"m:sty").value_or(u"");
++    if (rRun.get(u"m:rPr", u"m:brk") || rRun.get(u"m:rPr", u"m:aln")
++        || rRun.get(u"m:rPr", u"m:scr"))
++        throw Unreadable();
++    if (const Element* pProperties = rRun.find(u"a:rPr"))
++        if (const Element* pFill = pProperties->find(u"a:solidFill"))
++            if (const Element* pColor = pFill->find(u"a:srgbClr"))
++                if (const auto it = pColor->aAttributes.find(u"val");
++                    it != pColor->aAttributes.end())
++                    aStyle.aColor = it->second;
++    const Element* pText = rRun.find(u"m:t");
++    if (!pText)
++        return;
++    if (rRun.isOn(u"m:rPr", u"m:nor") || rRun.get(u"m:rPr", u"m:nor") == u"")
++    {
++        if (!rRow.empty() && rRow.back().eKind == Kind::Text && rRow.back().aStyle == aStyle)
++            rRow.back().aText += pText->aText;
++        else if (!pText->aText.empty())
++        {
++            rRow.push_back(makeItem(Kind::Text, aStyle));
++            rRow.back().aText = pText->aText;
++        }
++        return;
++    }
++    for (const char32_t c : toCodes(pText->aText))
++        rRow.push_back(makeItem(Kind::Char, aStyle, {}, 0, c));
++}
++
++/// 빈칸 글자 하나는 첨자가 없다는 뜻이다
++Row readPreScript(const Element* pParent, int nDepth)
++{
++    Row aRow = readRow(pParent, nDepth);
++    if (aRow.size() == 1 && aRow[0].eKind == Kind::Char && aRow[0].c == ' ')
++        aRow.clear();
++    return aRow;
++}
++
++char32_t getCode(const std::optional<std::u16string>& rText, char32_t cDefault)
++{
++    const std::u32string aCodes = toCodes(rText.value_or(u""));
++    return aCodes.empty() ? cDefault : aCodes[0];
++}
++
++Row readRow(const Element* pParent, int nDepth)
++{
++    if (nDepth > MAX_DEPTH)
++        throw Unreadable();
++    Row aRow;
++    if (!pParent)
++        return aRow;
++    for (const Element& r : pParent->aChildren)
++    {
++        const auto part = [&r, nDepth](std::u16string_view aName) {
++            return readRow(r.find(aName), nDepth + 1);
++        };
++        const std::u16string aProperties = r.aName + u"Pr";
++        Style aStyle;
++        if (const Element* pProperties = r.find(aProperties))
++            if (const Element* pControl = pProperties->find(u"m:ctrlPr"))
++            {
++                // m:ctrlPr의 색은 m:r의 것과 같은 꼴이다
++                Row aProbe;
++                Element aRun(*pControl);
++                aRun.aChildren.push_back({ u"m:t", {}, u"x", {} });
++                readRun(aRun, aProbe);
++                aStyle.aColor = aProbe[0].aStyle.aColor;
++            }
++        const auto add = [&aRow, &aStyle](Kind eKind, std::vector<Row> aParts, int nType = 0,
++                                          char32_t c = 0) {
++            aRow.push_back(makeItem(eKind, aStyle, std::move(aParts), nType, c));
++        };
++
++        if (r.aName == u"m:r")
++            readRun(r, aRow);
++        else if (r.aName == u"m:f")
++        {
++            const std::u16string aType = r.get(u"m:fPr", u"m:type").value_or(u"bar");
++            if (aType != u"bar" && aType != u"lin" && aType != u"noBar")
++                throw Unreadable();
++            add(Kind::Fraction, { part(u"m:num"), part(u"m:den") },
++                aType == u"lin" ? LINEAR : aType == u"noBar" ? NO_BAR : BAR);
++        }
++        else if (r.aName == u"m:sSub" || r.aName == u"m:sSup" || r.aName == u"m:sSubSup")
++            add(Kind::Script, { part(u"m:e"), part(u"m:sub"), part(u"m:sup") },
++                (r.aName != u"m:sSup" ? LOWER : 0) | (r.aName != u"m:sSub" ? UPPER : 0));
++        else if (r.aName == u"m:sPre")
++            add(Kind::PreScript, { readPreScript(r.find(u"m:sub"), nDepth + 1),
++                                   readPreScript(r.find(u"m:sup"), nDepth + 1), part(u"m:e") });
++        else if (r.aName == u"m:limLow" || r.aName == u"m:limUpp")
++            add(Kind::Limit, { part(u"m:e"), part(u"m:lim") },
++                r.aName == u"m:limLow" ? LOWER : UPPER);
++        else if (r.aName == u"m:func")
++            add(Kind::Function, { part(u"m:fName"), part(u"m:e") });
++        else if (r.aName == u"m:rad")
++            add(Kind::Root, { part(u"m:deg"), part(u"m:e") },
++                r.isOn(u"m:radPr", u"m:degHide") ? 0 : 1);
++        else if (r.aName == u"m:nary")
++        {
++            const int nLimits = (r.isOn(u"m:naryPr", u"m:subHide") ? 0 : LOWER)
++                                | (r.isOn(u"m:naryPr", u"m:supHide") ? 0 : UPPER);
++            const char32_t c = getCode(r.get(u"m:naryPr", u"m:chr"), 0x222B);
++            if (!isNary(c))
++                throw Unreadable();
++            add(Kind::Nary, { part(u"m:sub"), part(u"m:sup"), part(u"m:e") },
++                nLimits
++                    | (nLimits && r.get(u"m:naryPr", u"m:limLoc") == u"subSup" ? BESIDE : 0),
++                c);
++        }
++        else if (r.aName == u"m:d")
++        {
++            if (r.get(u"m:dPr", u"m:sepChr").value_or(u"|") != u"|")
++                throw Unreadable();
++            std::vector<Row> aParts;
++            for (const Element& rChild : r.aChildren)
++                if (rChild.aName == u"m:e")
++                    aParts.push_back(readRow(&rChild, nDepth + 1));
++            add(Kind::Delimiter, std::move(aParts));
++            aRow.back().aOpen = toCodes(r.get(u"m:dPr", u"m:begChr").value_or(u"("));
++            aRow.back().aClose = toCodes(r.get(u"m:dPr", u"m:endChr").value_or(u")"));
++        }
++        else if (r.aName == u"m:acc")
++        {
++            const char32_t c = getCode(r.get(u"m:accPr", u"m:chr"), 0x302);
++            if (c == 0x305) // 문자 위의 줄은 m:bar로도 적는다
++                add(Kind::Bar, { part(u"m:e") }, UPPER);
++            else
++                add(Kind::Accent, { part(u"m:e") }, 0, c);
++        }
++        else if (r.aName == u"m:bar")
++            add(Kind::Bar, { part(u"m:e") },
++                r.get(u"m:barPr", u"m:pos") == u"top" ? UPPER : LOWER);
++        else if (r.aName == u"m:groupChr")
++        {
++            const char32_t c = getCode(r.get(u"m:groupChrPr", u"m:chr"), 0x23DF);
++            if (c != 0x23DE && c != 0x23DF)
++                throw Unreadable();
++            add(Kind::Brace, { part(u"m:e") }, 0, c);
++        }
++        else if (r.aName == u"m:borderBox" && r.isOn(u"m:borderBoxPr", u"m:strikeH")
++                 && r.isOn(u"m:borderBoxPr", u"m:hideTop"))
++            add(Kind::Strike, { part(u"m:e") });
++        else if (r.aName == u"m:box")
++            add(Kind::Group, { part(u"m:e") });
++        else if (r.aName == u"m:m" || r.aName == u"m:eqArr")
++        {
++            std::vector<Row> aCells;
++            int nRows = 0;
++            for (const Element& rLine : r.aChildren)
++            {
++                if (rLine.aName == u"m:e")
++                    aCells.push_back(readRow(&rLine, nDepth + 1));
++                if (rLine.aName != u"m:mr")
++                    continue;
++                ++nRows;
++                for (const Element& rCell : rLine.aChildren)
++                    if (rCell.aName == u"m:e")
++                        aCells.push_back(readRow(&rCell, nDepth + 1));
++            }
++            if (aCells.empty() || (nRows && aCells.size() % nRows))
++                throw Unreadable();
++            const int nColumns = nRows ? static_cast<int>(aCells.size()) / nRows : 1;
++            add(nRows ? Kind::Matrix : Kind::Stack, std::move(aCells), nColumns);
++        }
++        else if (!r.aName.ends_with(u"Pr"))
++            throw Unreadable();
++    }
++    return aRow;
++}
++
++/// 보이지 않는 묶음을 풀고 빈칸을 뺀다. LaTeX에는 빗금 분수가 따로 없어 글자로 푼다
++void simplify(Row& rRow, bool bLatex)
++{
++    Row aNew;
++    for (Item& rItem : rRow)
++    {
++        for (Row& rPart : rItem.aParts)
++            simplify(rPart, bLatex);
++        if (rItem.eKind == Kind::Place)
++            continue;
++        const bool bSlash
++            = bLatex && rItem.eKind == Kind::Fraction && rItem.nType == LINEAR;
++        if (rItem.eKind != Kind::Group && !bSlash)
++        {
++            aNew.push_back(std::move(rItem));
++            continue;
++        }
++        std::move(rItem.aParts[0].begin(), rItem.aParts[0].end(), std::back_inserter(aNew));
++        if (bSlash)
++        {
++            aNew.push_back(makeItem(Kind::Char, rItem.aStyle, {}, 0, '/'));
++            std::move(rItem.aParts[1].begin(), rItem.aParts[1].end(), std::back_inserter(aNew));
++        }
++    }
++    rRow = std::move(aNew);
++}
++
++// OMML 쓰기
++
++class OoxmlWriter
++{
++    std::u16string m_aXml;
++    const bool m_bStyles;
++
++    void appendText(std::u16string_view aText)
++    {
++        for (const char16_t c : aText)
++        {
++            if (c == '&')
++                m_aXml += u"&amp;";
++            else if (c == '<')
++                m_aXml += u"&lt;";
++            else if (c == '>')
++                m_aXml += u"&gt;";
++            else if (c == '"')
++                m_aXml += u"&quot;";
++            else
++                m_aXml += c;
++        }
++    }
++
++    void appendColor(const Style& rStyle)
++    {
++        if (!m_bStyles || rStyle.aColor.empty())
++            return;
++        m_aXml += u"<a:rPr><a:solidFill><a:srgbClr val=\"";
++        appendText(rStyle.aColor);
++        m_aXml += u"\"/></a:solidFill><a:latin typeface=\"Cambria Math\"/></a:rPr>";
++    }
++
++    void appendRun(std::u16string_view aText, const Style& rStyle, bool bNormal)
++    {
++        m_aXml += u"<m:r>";
++        if (bNormal)
++            m_aXml += u"<m:rPr><m:nor/></m:rPr>";
++        else if (m_bStyles && !rStyle.aType.empty())
++        {
++            m_aXml += u"<m:rPr><m:sty m:val=\"";
++            appendText(rStyle.aType);
++            m_aXml += u"\"/></m:rPr>";
++        }
++        appendColor(rStyle);
++        m_aXml += u"<m:t xml:space=\"preserve\">";
++        appendText(aText);
++        m_aXml += u"</m:t></m:r>";
++    }
++
++    void appendValue(std::u16string_view aName, std::u16string_view aValue)
++    {
++        m_aXml += u"<";
++        m_aXml += aName;
++        m_aXml += u" m:val=\"";
++        appendText(aValue);
++        m_aXml += u"\"/>";
++    }
++
++    void appendPart(std::u16string_view aName, const Row& rRow, bool bBlank = false)
++    {
++        m_aXml += u"<";
++        m_aXml += aName;
++        m_aXml += u">";
++        if (bBlank && rRow.empty())
++            appendRun(u" ", Style(), false); // 빈 요소는 Word가 빈칸 상자로 보인다
++        append(rRow);
++        m_aXml += u"</";
++        m_aXml += aName;
++        m_aXml += u">";
++    }
++
++    void appendItem(const Item& r)
++    {
++        const auto open = [this](std::u16string_view aName) {
++            m_aXml += u"<";
++            m_aXml += aName;
++            m_aXml += u"><";
++            m_aXml += aName;
++            m_aXml += u"Pr>";
++        };
++        const auto endProperties = [this, &r](std::u16string_view aName) {
++            if (m_bStyles && !r.aStyle.aColor.empty())
++            {
++                m_aXml += u"<m:ctrlPr>";
++                appendColor(r.aStyle);
++                m_aXml += u"</m:ctrlPr>";
++            }
++            m_aXml += u"</";
++            m_aXml += aName;
++            m_aXml += u"Pr>";
++        };
++        const auto close = [this](std::u16string_view aName) {
++            m_aXml += u"</";
++            m_aXml += aName;
++            m_aXml += u">";
++        };
++        const auto toText = [](std::u32string_view aCodes) {
++            std::u16string aText;
++            for (const char32_t c : aCodes)
++                appendCode(aText, c);
++            return aText;
++        };
++        const std::u16string aCode = toText(std::u32string(1, r.c));
++        std::u16string_view aName;
++        switch (r.eKind)
++        {
++            case Kind::Char:
++            case Kind::Text:
++            case Kind::Group:
++            case Kind::Place:
++                return;
++            case Kind::Fraction:
++                aName = u"m:f";
++                open(aName);
++                if (r.nType != BAR)
++                    appendValue(u"m:type", r.nType == LINEAR ? u"lin" : u"noBar");
++                endProperties(aName);
++                appendPart(u"m:num", r.aParts[0]);
++                appendPart(u"m:den", r.aParts[1]);
++                break;
++            case Kind::Script:
++                aName = r.nType == LOWER ? u"m:sSub" : r.nType == UPPER ? u"m:sSup" : u"m:sSubSup";
++                open(aName);
++                endProperties(aName);
++                appendPart(u"m:e", r.aParts[0]);
++                if (r.nType & LOWER)
++                    appendPart(u"m:sub", r.aParts[1]);
++                if (r.nType & UPPER)
++                    appendPart(u"m:sup", r.aParts[2]);
++                break;
++            case Kind::PreScript:
++                aName = u"m:sPre";
++                open(aName);
++                endProperties(aName);
++                appendPart(u"m:sub", r.aParts[0], true);
++                appendPart(u"m:sup", r.aParts[1], true);
++                appendPart(u"m:e", r.aParts[2]);
++                break;
++            case Kind::Limit:
++                aName = r.nType == LOWER ? u"m:limLow" : u"m:limUpp";
++                open(aName);
++                endProperties(aName);
++                appendPart(u"m:e", r.aParts[0]);
++                appendPart(u"m:lim", r.aParts[1]);
++                break;
++            case Kind::Function:
++                aName = u"m:func";
++                open(aName);
++                endProperties(aName);
++                appendPart(u"m:fName", r.aParts[0]);
++                appendPart(u"m:e", r.aParts[1]);
++                break;
++            case Kind::Root:
++                aName = u"m:rad";
++                open(aName);
++                if (!r.nType)
++                    appendValue(u"m:degHide", u"1");
++                endProperties(aName);
++                appendPart(u"m:deg", r.aParts[0]);
++                appendPart(u"m:e", r.aParts[1]);
++                break;
++            case Kind::Nary:
++                aName = u"m:nary";
++                open(aName);
++                appendValue(u"m:chr", aCode);
++                if (r.nType & BESIDE)
++                    appendValue(u"m:limLoc", u"subSup");
++                if (!(r.nType & LOWER))
++                    appendValue(u"m:subHide", u"1");
++                if (!(r.nType & UPPER))
++                    appendValue(u"m:supHide", u"1");
++                endProperties(aName);
++                appendPart(u"m:sub", r.aParts[0]);
++                appendPart(u"m:sup", r.aParts[1]);
++                appendPart(u"m:e", r.aParts[2]);
++                break;
++            case Kind::Delimiter:
++                aName = u"m:d";
++                open(aName);
++                appendValue(u"m:begChr", toText(r.aOpen));
++                appendValue(u"m:endChr", toText(r.aClose));
++                endProperties(aName);
++                for (const Row& rPart : r.aParts)
++                    appendPart(u"m:e", rPart);
++                break;
++            case Kind::Accent:
++                aName = u"m:acc";
++                open(aName);
++                appendValue(u"m:chr", aCode);
++                endProperties(aName);
++                appendPart(u"m:e", r.aParts[0]);
++                break;
++            case Kind::Bar:
++                aName = u"m:bar";
++                open(aName);
++                appendValue(u"m:pos", r.nType == UPPER ? u"top" : u"bot");
++                endProperties(aName);
++                appendPart(u"m:e", r.aParts[0]);
++                break;
++            case Kind::Brace:
++                aName = u"m:groupChr";
++                open(aName);
++                appendValue(u"m:chr", aCode);
++                appendValue(u"m:pos", r.c == 0x23DE ? u"top" : u"bot");
++                appendValue(u"m:vertJc", r.c == 0x23DE ? u"bot" : u"top");
++                endProperties(aName);
++                appendPart(u"m:e", r.aParts[0]);
++                break;
++            case Kind::Strike:
++                aName = u"m:borderBox";
++                open(aName);
++                for (const std::u16string_view aSide :
++                     { u"m:hideTop", u"m:hideBot", u"m:hideLeft", u"m:hideRight", u"m:strikeH" })
++                    appendValue(aSide, u"1");
++                endProperties(aName);
++                appendPart(u"m:e", r.aParts[0]);
++                break;
++            case Kind::Matrix:
++                aName = u"m:m";
++                open(aName);
++                endProperties(aName);
++                for (size_t i = 0; i < r.aParts.size(); ++i)
++                {
++                    if (i % r.nType == 0)
++                        m_aXml += u"<m:mr>";
++                    appendPart(u"m:e", r.aParts[i]);
++                    if (i % r.nType + 1 == size_t(r.nType))
++                        m_aXml += u"</m:mr>";
++                }
++                break;
++            case Kind::Stack:
++                aName = u"m:eqArr";
++                open(aName);
++                endProperties(aName);
++                for (const Row& rPart : r.aParts)
++                    appendPart(u"m:e", rPart);
++                break;
++        }
++        close(aName);
++    }
++
++public:
++    explicit OoxmlWriter(bool bStyles)
++        : m_bStyles(bStyles)
++    {
++    }
++
++    void append(const Row& rRow)
++    {
++        for (size_t i = 0; i < rRow.size(); ++i)
++        {
++            if (rRow[i].eKind == Kind::Text)
++                appendRun(rRow[i].aText, rRow[i].aStyle, true);
++            else if (rRow[i].eKind != Kind::Char)
++                appendItem(rRow[i]);
++            else
++            {
++                std::u16string aText;
++                const size_t nStart = i;
++                for (; i < rRow.size() && rRow[i].eKind == Kind::Char
++                       && (!m_bStyles || rRow[i].aStyle == rRow[nStart].aStyle);
++                     ++i)
++                    appendCode(aText, rRow[i].c);
++                --i;
++                appendRun(aText, rRow[nStart].aStyle, false);
++            }
++        }
++    }
++
++    /// 선형이라는 표시
++    void appendMark() { m_aXml += u"<m:r><m:t></m:t></m:r>"; }
++
++    std::u16string getContent() const { return m_aXml; }
++    std::u16string getMath() const
++    {
++        return u"<m:oMath xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\""
++               u" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\">"
++               + m_aXml + u"</m:oMath>";
++    }
++};
++
++/// 꾸밈을 뺀 내용
++std::u16string getKey(Row aRow, bool bLatex)
++{
++    simplify(aRow, bLatex);
++    // 이름 속의 빈칸은 lim sup에만 있고, 있든 없든 같은 함수다
++    const auto dropSpaces = [](auto& rSelf, Row& rRow, bool bName) -> void {
++        if (bName)
++            std::erase_if(rRow,
++                          [](const Item& r) { return r.eKind == Kind::Char && r.c == ' '; });
++        for (Item& rItem : rRow)
++            for (size_t i = 0; i < rItem.aParts.size(); ++i)
++                rSelf(rSelf, rItem.aParts[i],
++                      (rItem.eKind == Kind::Function && i == 0)
++                          || (bName && i == 0
++                              && (rItem.eKind == Kind::Limit || rItem.eKind == Kind::Script)));
++    };
++    dropSpaces(dropSpaces, aRow, false);
++    OoxmlWriter aWriter(false);
++    aWriter.append(aRow);
++    return aWriter.getContent();
++}
++
++// 한 줄로 쓰기
++
++std::u16string getLetters(const Row& rRow)
++{
++    std::u16string aName;
++    for (const Item& rItem : rRow)
++    {
++        if (rItem.eKind == Kind::Char && rItem.c == ' ')
++            continue;
++        if (rItem.eKind != Kind::Char || !isAsciiLetter(rItem.c))
++            return {};
++        aName += static_cast<char16_t>(rItem.c);
++    }
++    return aName;
++}
++
++class LinearWriter
++{
++    const bool m_bLatex;
++    Row m_aOut;
++    bool m_bAfterCommand = false;
++
++    void put(char32_t c, const Style& rStyle)
++    {
++        if (m_bAfterCommand && isAsciiLetter(c))
++            m_aOut.push_back(makeItem(Kind::Char, rStyle, {}, 0, ' '));
++        m_bAfterCommand = false;
++        m_aOut.push_back(makeItem(Kind::Char, rStyle, {}, 0, c));
++    }
++
++    void put(std::u32string_view aText, const Style& rStyle)
++    {
++        for (const char32_t c : aText)
++            put(c, rStyle);
++    }
++
++    void putCommand(std::u16string_view aName, const Style& rStyle)
++    {
++        put('\\', rStyle);
++        for (const char16_t c : aName)
++            put(c, rStyle);
++        m_bAfterCommand = isAsciiLetter(aName.back());
++    }
++
++    /// 유니코드 수식에서 앞의 것이 이어지는 피연산자에 들지 않게 한다
++    void separate(const Style& rStyle)
++    {
++        if (m_aOut.empty())
++            return;
++        const char32_t c = m_aOut.back().c;
++        const bool bEscaped = m_aOut.size() > 1 && m_aOut[m_aOut.size() - 2].c == '\\';
++        if (bEscaped || !isOperator(c) || isIn(c, CLOSING) || isIn(c, BARS) || c == GROUP_CLOSE
++            || c == '"')
++            put(' ', rStyle);
++    }
++
++    void writeChar(const Item& rItem)
++    {
++        const char32_t c = rItem.c;
++        if (!m_bLatex)
++        {
++            if (isIn(c, SYNTAX) || isNary(c))
++                put('\\', rItem.aStyle);
++            put(c, rItem.aStyle);
++        }
++        else if (isIn(c, U"&%#$_ "))
++        {
++            put('\\', rItem.aStyle);
++            put(c, rItem.aStyle);
++        }
++        else if (const std::u16string_view aName = findName(SYMBOLS, c); !aName.empty())
++            putCommand(aName, rItem.aStyle);
++        else
++            put(c, rItem.aStyle);
++    }
++
++    static bool isPlain(const Item& rItem) { return rItem.eKind == Kind::Char && !isOperator(rItem.c); }
++
++    static bool isPlainRow(const Row& rRow)
++    {
++        return !rRow.empty() && std::all_of(rRow.begin(), rRow.end(), isPlain);
++    }
++
++    static bool isDigits(const Row& rRow)
++    {
++        return isPlainRow(rRow)
++               && std::all_of(rRow.begin(), rRow.end(),
++                              [](const Item& r) { return isDigit(r.c) || r.c == '.'; });
++    }
++
++    static bool isBracket(const Item& rItem)
++    {
++        return rItem.eKind == Kind::Delimiter && rItem.aOpen.size() == 1
++               && rItem.aClose.size() == 1 && isIn(rItem.aOpen[0], OPENING)
++               && isIn(rItem.aClose[0], CLOSING);
++    }
++
++    /// 묶지 않아도 한 피연산자로 읽히는 것
++    static bool isOperand(const Row& rRow)
++    {
++        for (size_t i = 0; i < rRow.size(); ++i)
++        {
++            const Item& r = rRow[i];
++            if (isPlain(r) || isBracket(r))
++                continue;
++            if (r.eKind != Kind::Script || i + 1 != rRow.size())
++                return false;
++            if (!(r.aParts[0].size() == 1 && isPlain(r.aParts[0][0]))
++                && !(i == 0 && isDigits(r.aParts[0])))
++                return false;
++        }
++        return !rRow.empty();
++    }
++
++    void writeGroup(const Row& rRow, const Style& rStyle, char32_t cOpen, char32_t cClose)
++    {
++        put(cOpen, rStyle);
++        write(rRow);
++        put(cClose, rStyle);
++    }
++
++    void writeInvisible(const Row& rRow, const Style& rStyle)
++    {
++        writeGroup(rRow, rStyle, m_bLatex ? '{' : GROUP_OPEN, m_bLatex ? '}' : GROUP_CLOSE);
++    }
++
++    /// 첨자, 근호처럼 괄호를 벗기는 자리
++    void writeArgument(const Row& rRow, const Style& rStyle)
++    {
++        if (m_bLatex)
++            writeGroup(rRow, rStyle, '{', '}');
++        else if (rRow.empty())
++            put(PLACE, rStyle);
++        else if (isPlainRow(rRow))
++            write(rRow);
++        else
++            writeGroup(rRow, rStyle, '(', ')');
++    }
++
++    void writeScript(char32_t cSign, const Row& rRow, const Style& rStyle)
++    {
++        put(cSign, rStyle);
++        if (m_bLatex && rRow.size() == 1 && rRow[0].eKind == Kind::Char
++            && (isDigit(rRow[0].c) || isAsciiLetter(rRow[0].c)))
++            write(rRow);
++        else
++            writeArgument(rRow, rStyle);
++    }
++
++    void writeFractionPart(const Row& rRow, const Style& rStyle)
++    {
++        const bool bBrackets = rRow.size() == 1 && rRow[0].eKind == Kind::Delimiter;
++        if (isOperand(rRow) && !bBrackets)
++            write(rRow);
++        else
++            writeArgument(rRow, rStyle);
++    }
++
++    void writeScriptBase(const Row& rRow, const Style& rStyle)
++    {
++        if (rRow.empty())
++            put(PLACE, rStyle);
++        else if (rRow.size() == 1
++                 && (rRow[0].eKind == Kind::Char
++                     || (rRow[0].eKind == Kind::Delimiter && isBracket(rRow[0]))))
++            write(rRow);
++        else if (!m_bLatex && isDigits(rRow))
++        {
++            separate(rStyle);
++            write(rRow);
++        }
++        else
++            writeInvisible(rRow, rStyle);
++    }
++
++    /// 함수와 큰 연산자의 뒤. bLast가 아니면 뒤의 것이 딸려 들어가지 않아야 한다
++    void writeBody(const Row& rRow, const Style& rStyle, bool bLast)
++    {
++        if (rRow.empty() && bLast)
++            return;
++        if (isOperand(rRow) && (bLast || !m_bLatex))
++            write(rRow);
++        else
++            writeInvisible(rRow, rStyle);
++    }
++
++    void writeName(const Row& rRow, const Style& rStyle)
++    {
++        const std::u16string aName = getLetters(rRow);
++        if (m_bLatex && !aName.empty())
++        {
++            if (isLatexFunction(aName))
++                putCommand(aName, rRow[0].aStyle);
++            else
++            {
++                putCommand(u"operatorname", rRow[0].aStyle);
++                writeGroup(rRow, rRow[0].aStyle, '{', '}');
++            }
++            return;
++        }
++        if (isFunctionName(aName))
++        {
++            for (const Item& rItem : rRow)
++                if (rItem.c != ' ')
++                    writeChar(rItem);
++            return;
++        }
++        if (rRow.size() == 1 && (rRow[0].eKind == Kind::Script || rRow[0].eKind == Kind::Limit))
++        {
++            const Item& r = rRow[0];
++            writeName(r.aParts[0], rStyle);
++            if (r.eKind == Kind::Limit)
++                writeScript(m_bLatex ? (r.nType == LOWER ? '_' : '^')
++                                     : (r.nType == LOWER ? 0x252C : 0x2534),
++                            r.aParts[1], r.aStyle);
++            else
++                writeScripts(r);
++            return;
++        }
++        if (m_bLatex)
++            throw Unreadable();
++        write(rRow);
++    }
++
++    void writeScripts(const Item& r)
++    {
++        if (r.nType & LOWER)
++            writeScript('_', r.aParts[1], r.aStyle);
++        if (r.nType & UPPER)
++            writeScript('^', r.aParts[2], r.aStyle);
++    }
++
++    /// 이름에 붙은 첨자를 벗긴 이름
++    static std::u16string getFunctionName(const Row& rRow)
++    {
++        if (rRow.size() == 1 && (rRow[0].eKind == Kind::Script || rRow[0].eKind == Kind::Limit))
++            return getFunctionName(rRow[0].aParts[0]);
++        return getLetters(rRow);
++    }
++
++    void writeBracketSign(std::u32string_view aSign, const Style& rStyle)
++    {
++        if (aSign.empty())
++            put('.', rStyle);
++        else if (const std::u16string_view aName = findName(BRACKETS, aSign[0]);
++                 m_bLatex && !aName.empty() && aSign[0] != '|')
++            putCommand(aName, rStyle);
++        else
++        {
++            if (m_bLatex && isIn(aSign[0], U"{}"))
++                put('\\', rStyle);
++            put(aSign, rStyle);
++        }
++    }
++
++    void writeDelimiter(const Item& r)
++    {
++        const Style& rStyle = r.aStyle;
++        if (r.aParts.empty())
++            throw Unreadable();
++        const auto writeParts = [this, &r, &rStyle](bool bCommand) {
++            for (size_t i = 0; i < r.aParts.size(); ++i)
++            {
++                if (i && bCommand)
++                {
++                    putCommand(u"middle", rStyle);
++                    put('|', rStyle);
++                }
++                else if (i)
++                    put(0x2502, rStyle);
++                write(r.aParts[i]);
++            }
++        };
++        if (m_bLatex && r.aParts.size() == 1 && r.aParts[0].size() == 1
++            && r.aParts[0][0].eKind == Kind::Fraction && r.aParts[0][0].nType == NO_BAR
++            && r.aOpen == U"(" && r.aClose == U")")
++        {
++            putCommand(u"binom", rStyle);
++            writeArgument(r.aParts[0][0].aParts[0], rStyle);
++            writeArgument(r.aParts[0][0].aParts[1], rStyle);
++            return;
++        }
++        const bool bBars = r.aOpen.size() == 1 && r.aOpen == r.aClose && isIn(r.aOpen[0], BARS);
++        const bool bDirect
++            = m_bLatex ? isBracket(r) && isIn(r.aOpen[0], U"([") && isIn(r.aClose[0], U")]")
++                             && r.aParts.size() == 1
++                       : bBars
++                             || ((r.aOpen.empty() || (r.aOpen.size() == 1 && isIn(r.aOpen[0], OPENING)))
++                                 && (r.aClose.empty()
++                                     || (r.aClose.size() == 1 && isIn(r.aClose[0], CLOSING))));
++        if (bDirect)
++        {
++            if (bBars)
++                separate(rStyle);
++            put(r.aOpen.empty() ? U"\u251C" : std::u32string_view(r.aOpen), rStyle);
++            writeParts(false);
++            put(r.aClose.empty() ? U"\u2524" : std::u32string_view(r.aClose), rStyle);
++            return;
++        }
++        putCommand(u"left", rStyle);
++        writeBracketSign(r.aOpen, rStyle);
++        writeParts(true);
++        putCommand(u"right", rStyle);
++        writeBracketSign(r.aClose, rStyle);
++    }
++
++    void writeCells(const Item& r)
++    {
++        const Style& rStyle = r.aStyle;
++        const std::u32string_view aName = r.eKind == Kind::Matrix ? U"{matrix}" : U"{gathered}";
++        if (m_bLatex)
++        {
++            putCommand(u"begin", rStyle);
++            put(aName, rStyle);
++        }
++        else
++        {
++            put(r.eKind == Kind::Matrix ? 0x25A0 : 0x2588, rStyle);
++            put('(', rStyle);
++        }
++        for (size_t i = 0; i < r.aParts.size(); ++i)
++        {
++            if (i && i % r.nType)
++                put('&', rStyle);
++            else if (i)
++                put(m_bLatex ? U"\\\\" : U"@", rStyle);
++            write(r.aParts[i]);
++        }
++        if (m_bLatex)
++        {
++            putCommand(u"end", rStyle);
++            put(aName, rStyle);
++        }
++        else
++            put(')', rStyle);
++    }
++
++    void writeText(const Item& r)
++    {
++        if (m_bLatex)
++        {
++            putCommand(u"text", r.aStyle);
++            put('{', r.aStyle);
++        }
++        else
++            put('"', r.aStyle);
++        for (const char32_t c : toCodes(r.aText))
++        {
++            if (c == '\\' || (m_bLatex ? isIn(c, U"{}") : c == '"'))
++                put('\\', r.aStyle);
++            put(c, r.aStyle);
++        }
++        put(m_bLatex ? '}' : '"', r.aStyle);
++    }
++
++    void writeNary(const Item& r, bool bLast)
++    {
++        const Style& rStyle = r.aStyle;
++        const std::u16string_view aName = findName(NARY, r.c);
++        if (m_bLatex && !aName.empty())
++            putCommand(aName, rStyle);
++        else if (m_bLatex)
++            throw Unreadable();
++        else
++            put(r.c, rStyle);
++        const bool bLimits = r.nType & (LOWER | UPPER);
++        const bool bBeside = r.nType & BESIDE;
++        if (bLimits && !isIntegral(r.c) && bBeside)
++            putCommand(u"nolimits", rStyle);
++        const bool bUnusual = isIntegral(r.c) && !bBeside;
++        if (bLimits && m_bLatex && bUnusual)
++            putCommand(u"limits", rStyle);
++        if (r.nType & LOWER)
++            writeScript(!m_bLatex && bUnusual ? 0x252C : '_', r.aParts[0], rStyle);
++        if (r.nType & UPPER)
++            writeScript(!m_bLatex && bUnusual ? 0x2534 : '^', r.aParts[1], rStyle);
++        if (r.aParts[2].empty() && bLast)
++            return;
++        if (!m_bLatex)
++            put(0x2592, rStyle);
++        else if (isOperand(r.aParts[2]) && bLast)
++            put(' ', rStyle);
++        writeBody(r.aParts[2], rStyle, bLast);
++    }
++
++    void writeItem(const Item& r, bool bLast)
++    {
++        const Style& rStyle = r.aStyle;
++        switch (r.eKind)
++        {
++            case Kind::Char:
++                writeChar(r);
++                break;
++            case Kind::Text:
++                writeText(r);
++                break;
++            case Kind::Group:
++            case Kind::Place:
++                break;
++            case Kind::Fraction:
++                if (!m_bLatex)
++                {
++                    separate(rStyle);
++                    writeFractionPart(r.aParts[0], rStyle);
++                    put(r.nType == BAR ? '/' : r.nType == LINEAR ? 0x2215 : 0xA6, rStyle);
++                    writeFractionPart(r.aParts[1], rStyle);
++                }
++                else if (r.nType == BAR)
++                {
++                    putCommand(u"frac", rStyle);
++                    writeArgument(r.aParts[0], rStyle);
++                    writeArgument(r.aParts[1], rStyle);
++                }
++                else
++                {
++                    put('{', rStyle);
++                    write(r.aParts[0]);
++                    putCommand(u"atop", rStyle);
++                    put(' ', rStyle);
++                    write(r.aParts[1]);
++                    put('}', rStyle);
++                }
++                break;
++            case Kind::Script:
++                writeScriptBase(r.aParts[0], rStyle);
++                writeScripts(r);
++                break;
++            case Kind::PreScript:
++                put(m_bLatex ? U"{}" : U"(", rStyle);
++                writeScript('_', r.aParts[0], rStyle);
++                writeScript('^', r.aParts[1], rStyle);
++                if (!m_bLatex)
++                    put(')', rStyle);
++                if (!m_bLatex && isPlainRow(r.aParts[2]))
++                    write(r.aParts[2]);
++                else
++                    writeInvisible(r.aParts[2], rStyle);
++                break;
++            case Kind::Limit:
++                if (r.aParts[0].size() == 1
++                    && ((r.aParts[0][0].eKind == Kind::Brace
++                         && (r.aParts[0][0].c == 0x23DE) == (r.nType == UPPER))
++                        || isBigBase(r.aParts[0], r.nType)))
++                {
++                    write(r.aParts[0]);
++                    writeScript(r.nType == LOWER ? '_' : '^', r.aParts[1], rStyle);
++                }
++                else if (m_bLatex)
++                {
++                    putCommand(r.nType == LOWER ? u"underset" : u"overset", rStyle);
++                    writeArgument(r.aParts[1], rStyle);
++                    writeArgument(r.aParts[0], rStyle);
++                }
++                else
++                {
++                    writeScriptBase(r.aParts[0], rStyle);
++                    writeScript(r.nType == LOWER ? 0x252C : 0x2534, r.aParts[1], rStyle);
++                }
++                break;
++            case Kind::Function:
++            {
++                if (!m_bLatex)
++                    separate(rStyle);
++                writeName(r.aParts[0], rStyle);
++                if (!m_bLatex && !isFunctionName(getFunctionName(r.aParts[0])))
++                    put(APPLY, rStyle);
++                else if (isOperand(r.aParts[1]) && (bLast || !m_bLatex))
++                    put(' ', rStyle);
++                // 인수가 없으면 이름만으로는 함수가 되지 않는다
++                if (r.aParts[1].empty())
++                    writeInvisible(r.aParts[1], rStyle);
++                else
++                    writeBody(r.aParts[1], rStyle, bLast);
++                break;
++            }
++            case Kind::Root:
++                if (m_bLatex)
++                {
++                    putCommand(u"sqrt", rStyle);
++                    if (r.nType)
++                        writeGroup(r.aParts[0], rStyle, '[', ']');
++                    writeArgument(r.aParts[1], rStyle);
++                }
++                else if (r.nType)
++                {
++                    put(U"\u221A(", rStyle);
++                    write(r.aParts[0]);
++                    put('&', rStyle);
++                    write(r.aParts[1]);
++                    put(')', rStyle);
++                }
++                else
++                {
++                    put(0x221A, rStyle);
++                    writeArgument(r.aParts[1], rStyle);
++                }
++                break;
++            case Kind::Nary:
++                writeNary(r, bLast);
++                break;
++            case Kind::Delimiter:
++                writeDelimiter(r);
++                break;
++            case Kind::Accent:
++                if (m_bLatex)
++                {
++                    const std::u16string_view aName = findName(ACCENTS, r.c);
++                    if (aName.empty())
++                        throw Unreadable();
++                    putCommand(aName, rStyle);
++                    writeArgument(r.aParts[0], rStyle);
++                    break;
++                }
++                if (r.aParts[0].size() == 1 && isPlain(r.aParts[0][0]))
++                    write(r.aParts[0]);
++                else
++                    writeInvisible(r.aParts[0], rStyle);
++                put(r.c, rStyle);
++                break;
++            case Kind::Bar:
++                if (m_bLatex)
++                    putCommand(r.nType == UPPER ? u"overline" : u"underline", rStyle);
++                else
++                    put(r.nType == UPPER ? 0xAF : 0x2581, rStyle);
++                writeArgument(r.aParts[0], rStyle);
++                break;
++            case Kind::Brace:
++                if (m_bLatex)
++                    putCommand(r.c == 0x23DE ? u"overbrace" : u"underbrace", rStyle);
++                else
++                    put(r.c, rStyle);
++                writeArgument(r.aParts[0], rStyle);
++                break;
++            case Kind::Strike:
++                putCommand(u"hcancel", rStyle);
++                writeArgument(r.aParts[0], rStyle);
++                break;
++            case Kind::Matrix:
++            case Kind::Stack:
++                writeCells(r);
++                break;
++        }
++    }
++
++public:
++    explicit LinearWriter(bool bLatex)
++        : m_bLatex(bLatex)
++    {
++    }
++
++    void write(const Row& rRow)
++    {
++        for (size_t i = 0; i < rRow.size(); ++i)
++        {
++            const Item& r = rRow[i];
++            const bool bLast = i + 1 == rRow.size()
++                               || (rRow[i + 1].eKind == Kind::Char && isOperator(rRow[i + 1].c));
++            writeItem(r, bLast);
++            if (!m_bLatex && !bLast && r.eKind != Kind::Char && r.eKind != Kind::Text
++                && r.eKind != Kind::Delimiter)
++                put(' ', r.aStyle);
++        }
++    }
++
++    Row take() { return std::move(m_aOut); }
++};
++
++// 한 줄을 해석하기
++
++struct Token
++{
++    enum class Type
++    {
++        End,
++        Space,
++        Char, ///< 그대로 쓰는 글자
++        Syntax, ///< 뜻이 있는 글자
++        Command,
++        Text
++    };
++    Type eType = Type::End;
++    char32_t c = 0;
++    std::u16string aText; ///< 명령의 이름이나 따옴표 글
++    Style aStyle;
++};
++
++class Tokenizer
++{
++    const Row& m_rInput;
++    const bool m_bLatex;
++    size_t m_nPos = 0;
++    std::vector<Token> m_aTokens;
++
++    char32_t peek(size_t nAhead = 0) const
++    {
++        return m_nPos + nAhead < m_rInput.size() ? m_rInput[m_nPos + nAhead].c : 0;
++    }
++
++    void add(Token::Type eType, char32_t c, const Style& rStyle, std::u16string aText = {})
++    {
++        m_aTokens.push_back({ eType, c, std::move(aText), rStyle });
++    }
++
++    std::u16string readBraces(bool bEscapes)
++    {
++        while (peek() == ' ')
++            ++m_nPos;
++        if (peek() != '{')
++            throw Unreadable();
++        ++m_nPos;
++        std::u16string aText;
++        int nOpen = 0;
++        for (; nOpen || peek() != '}'; ++m_nPos)
++        {
++            if (!peek())
++                throw Unreadable();
++            if (bEscapes && peek() == '\\' && isIn(peek(1), U"\\{}"))
++                ++m_nPos;
++            else
++                nOpen += peek() == '{' ? 1 : peek() == '}' ? -1 : 0;
++            appendCode(aText, peek());
++        }
++        ++m_nPos;
++        return aText;
++    }
++
++    void readCommand(const Style& rStyle)
++    {
++        std::u16string aName;
++        while (isAsciiLetter(peek()))
++            aName += static_cast<char16_t>(m_rInput[m_nPos++].c);
++        if (aName == u"text" || aName == u"mbox" || aName == u"textrm")
++            add(Token::Type::Text, 0, rStyle, readBraces(true));
++        else if (aName == u"begin" || aName == u"end")
++        {
++            std::u16string aKind = readBraces(false);
++            if (aKind.ends_with(u"*"))
++                aKind.pop_back();
++            if (aName == u"begin" && aKind == u"array")
++                readBraces(false);
++            add(Token::Type::Command, 0, rStyle, aName + u":" + aKind);
++        }
++        else if (aName == u"displaystyle" || aName == u"textstyle")
++            return;
++        else if (const char32_t c = findCode(BRACKETS, aName))
++            add(Token::Type::Syntax, c, rStyle);
++        else if (const char32_t cSymbol = findCode(SYMBOLS, aName))
++            add(Token::Type::Char, cSymbol, rStyle);
++        else
++            add(Token::Type::Command, 0, rStyle, aName);
++    }
++
++public:
++    Tokenizer(const Row& rInput, bool bLatex)
++        : m_rInput(rInput)
++        , m_bLatex(bLatex)
++    {
++    }
++
++    std::vector<Token> read()
++    {
++        while (m_nPos < m_rInput.size())
++        {
++            const Style aStyle = m_rInput[m_nPos].aStyle;
++            const char32_t c = m_rInput[m_nPos++].c;
++            if (c == '\\')
++            {
++                const char32_t cNext = peek();
++                if (!cNext)
++                    throw Unreadable();
++                if (isAsciiLetter(cNext))
++                {
++                    readCommand(aStyle);
++                    continue;
++                }
++                const Style aNextStyle = m_rInput[m_nPos++].aStyle;
++                if (!m_bLatex || isIn(cNext, U"&%#$_ "))
++                    add(Token::Type::Char, cNext, aNextStyle);
++                else if (cNext == '\\')
++                    add(Token::Type::Syntax, '@', aStyle);
++                else if (cNext == '{' || cNext == '}')
++                    // 보이지 않는 묶음의 중괄호와 가른다
++                    add(Token::Type::Syntax, cNext, aStyle, u"\\");
++                else if (cNext == '|')
++                    add(Token::Type::Syntax, 0x2016, aStyle);
++                else if (!isIn(cNext, U",;:!"))
++                    throw Unreadable();
++            }
++            else if (c == ' ' || c == 0xA0)
++                add(Token::Type::Space, c, aStyle);
++            else if (m_bLatex)
++            {
++                if (c == '~')
++                    add(Token::Type::Char, ' ', aStyle);
++                else if (c == '$' || c == '#')
++                    throw Unreadable();
++                else
++                    add(isIn(c, U"^_&{}()[]|") || c == PLACE || isCombining(c)
++                            ? Token::Type::Syntax
++                            : Token::Type::Char,
++                        c, aStyle);
++            }
++            else if (c == '"')
++            {
++                std::u16string aText;
++                for (; peek() != '"'; ++m_nPos)
++                {
++                    if (!peek())
++                        throw Unreadable();
++                    if (peek() == '\\' && isIn(peek(1), U"\\\""))
++                        ++m_nPos;
++                    appendCode(aText, peek());
++                }
++                ++m_nPos;
++                add(Token::Type::Text, 0, aStyle, aText);
++            }
++            else
++                add(isIn(c, SYNTAX) || isNary(c) || isCombining(c) ? Token::Type::Syntax
++                                                                   : Token::Type::Char,
++                    c, aStyle);
++        }
++        add(Token::Type::End, 0, Style());
++        return std::move(m_aTokens);
++    }
++};
++
++class Parser
++{
++    const bool m_bLatex;
++    const std::vector<Token> m_aTokens;
++    size_t m_nPos = 0;
++    int m_nDepth = 0;
++
++    /// 어디까지 읽는지
++    enum class Mode
++    {
++        Full, ///< 닫는 것까지
++        Term, ///< 분모
++        Body, ///< 함수와 큰 연산자의 뒤
++        Atom ///< 첨자
++    };
++
++    const Token& cur() const { return m_aTokens[m_nPos]; }
++    const Token& next() const { return m_aTokens[std::min(m_nPos + 1, m_aTokens.size() - 1)]; }
++    bool isSyntax(char32_t c) const { return cur().eType == Token::Type::Syntax && cur().c == c; }
++    bool isCommand(std::u16string_view aName) const
++    {
++        return cur().eType == Token::Type::Command && cur().aText == aName;
++    }
++    void skipSpaces()
++    {
++        while (cur().eType == Token::Type::Space)
++            ++m_nPos;
++    }
++    void expect(char32_t c)
++    {
++        if (!isSyntax(c))
++            throw Unreadable();
++        ++m_nPos;
++    }
++
++    static bool isOperatorItem(const Item& r) { return r.eKind == Kind::Char && isOperator(r.c); }
++
++    static Row strip(Row aRow)
++    {
++        while (aRow.size() == 1
++               && (aRow[0].eKind == Kind::Group
++                   || (aRow[0].eKind == Kind::Delimiter && aRow[0].nType && aRow[0].aOpen == U"("
++                       && aRow[0].aClose == U")" && aRow[0].aParts.size() == 1)))
++        {
++            const bool bBrackets = aRow[0].eKind == Kind::Delimiter;
++            aRow = Row(std::move(aRow[0].aParts[0]));
++            if (bBrackets)
++                break; // 겹친 괄호의 안쪽은 보이는 괄호다
++        }
++        return aRow;
++    }
++
++    /// 명령이나 첨자의 인수. 유니코드 수식에서도 {}로 묶을 수 있다
++    Row readArgument()
++    {
++        skipSpaces();
++        if (!m_bLatex && isSyntax('{'))
++        {
++            ++m_nPos;
++            Row aRow = read(Mode::Full);
++            expect('}');
++            return aRow;
++        }
++        Row aRow = read(Mode::Atom);
++        if (aRow.empty())
++            throw Unreadable();
++        return strip(std::move(aRow));
++    }
++
++    void setType(Row& rRow, std::u16string_view aType)
++    {
++        for (Item& rItem : rRow)
++        {
++            if (rItem.eKind == Kind::Char)
++                rItem.aStyle.aType = aType;
++            for (Row& rPart : rItem.aParts)
++                setType(rPart, aType);
++        }
++    }
++
++    /// 밑에 첨자를 단다. 밑이 이미 다른 쪽 첨자를 가졌으면 합친다
++    static Item addScript(Row aBase, int nSide, Row aScript, const Style& rStyle, bool bLimit)
++    {
++        if (aBase.size() == 1 && aBase[0].eKind == Kind::Brace)
++            bLimit = (aBase[0].c == 0x23DE) == (nSide == UPPER);
++        const Item* pLast = aBase.size() == 1 ? &aBase[0] : nullptr;
++        if (bLimit)
++            return makeItem(Kind::Limit, rStyle, { std::move(aBase), std::move(aScript) }, nSide);
++        if (pLast && pLast->eKind == Kind::Script)
++        {
++            if (pLast->nType & nSide)
++                throw Unreadable();
++            Item aItem = std::move(aBase[0]);
++            aItem.nType |= nSide;
++            aItem.aParts[nSide] = std::move(aScript);
++            return aItem;
++        }
++        Item aItem = makeItem(Kind::Script, rStyle, { std::move(aBase), Row(), Row() }, nSide);
++        aItem.aParts[nSide] = std::move(aScript);
++        return aItem;
++    }
++
++    void readScript(Row& rRow)
++    {
++        const Token aSign = cur();
++        ++m_nPos;
++        const int nSide = aSign.c == '_' || aSign.c == 0x252C ? LOWER : UPPER;
++        Row aBase;
++        if (rRow.empty())
++            throw Unreadable();
++        // 유니코드 수식의 12^2는 12의 제곱이다
++        size_t nBase = rRow.size() - 1;
++        const auto isNumber
++            = [](const Item& r) { return r.eKind == Kind::Char && (isDigit(r.c) || r.c == '.'); };
++        while (!m_bLatex && nBase > 0 && isNumber(rRow[nBase]) && isNumber(rRow[nBase - 1]))
++            --nBase;
++        aBase.assign(std::make_move_iterator(rRow.begin() + nBase),
++                     std::make_move_iterator(rRow.end()));
++        rRow.erase(rRow.begin() + nBase, rRow.end());
++        const bool bGroup = aBase[0].eKind == Kind::Group;
++        const bool bPre = m_bLatex && bGroup && aBase[0].aParts[0].empty();
++        const bool bLimit = aSign.c == 0x252C || aSign.c == 0x2534 || isBigBase(aBase);
++        Row aScript = readArgument();
++        if (bPre)
++        {
++            Row aScripts[2];
++            aScripts[nSide - 1] = std::move(aScript);
++            skipSpaces();
++            if (isSyntax(nSide == LOWER ? '^' : '_'))
++            {
++                ++m_nPos;
++                aScripts[2 - nSide] = readArgument();
++            }
++            Row aBody = readArgument();
++            rRow.push_back(makeItem(Kind::PreScript, aSign.aStyle,
++                                    { std::move(aScripts[0]), std::move(aScripts[1]),
++                                      std::move(aBody) }));
++            return;
++        }
++        // 묶음 안의 첨자에는 합치지 않는다
++        rRow.push_back(addScript(std::move(aBase), nSide, std::move(aScript), aSign.aStyle, bLimit));
++    }
++
++    std::u16string peekFunctionName() const
++    {
++        std::u16string aName;
++        for (size_t i = m_nPos; m_aTokens[i].eType == Token::Type::Char
++                                && isAsciiLetter(m_aTokens[i].c);
++             ++i)
++            aName += static_cast<char16_t>(m_aTokens[i].c);
++        return isFunctionName(aName) ? aName : std::u16string();
++    }
++
++    /// 이름을 읽은 뒤의 첨자와 인수
++    void readFunction(Row aName, const Style& rStyle, Row& rRow)
++    {
++        const std::u16string aLetters = getLetters(aName);
++        const Row aPlain(aName);
++        // lim sup은 StarMath가 아는 대로 띄어 쓴다
++        if (aLetters == u"limsup" || aLetters == u"liminf")
++            aName.insert(aName.begin() + 3, makeItem(Kind::Char, aName[0].aStyle, {}, 0, ' '));
++        for (Item& rItem : aName)
++            if (rItem.eKind == Kind::Char && rItem.aStyle.aType.empty())
++                rItem.aStyle.aType = u"p";
++        bool bScripts = false;
++        for (;; bScripts = true)
++        {
++            const size_t nBefore = m_nPos;
++            if (m_bLatex)
++                skipSpaces();
++            if (!isSyntax('_') && !isSyntax('^') && !isSyntax(0x252C) && !isSyntax(0x2534))
++            {
++                m_nPos = nBefore;
++                break;
++            }
++            const Token aSign = cur();
++            ++m_nPos;
++            const int nSide = aSign.c == '_' || aSign.c == 0x252C ? LOWER : UPPER;
++            const bool bLimit = aSign.c > 0x2500 || isLimitName(aLetters);
++            aName = { addScript(std::move(aName), nSide, readArgument(), aSign.aStyle, bLimit) };
++        }
++        const bool bApply = isSyntax(APPLY);
++        if (bApply)
++            ++m_nPos;
++        Row aBody = readBody();
++        if (aBody.empty() && !bApply)
++        {
++            // 인수가 없으면 글자로 둔다
++            const Row& rPlain = bScripts || m_bLatex ? aName : aPlain;
++            rRow.insert(rRow.end(), rPlain.begin(), rPlain.end());
++            return;
++        }
++        rRow.push_back(
++            makeItem(Kind::Function, rStyle, { std::move(aName), std::move(aBody) }));
++    }
++
++    Row readBody()
++    {
++        const size_t nBefore = m_nPos;
++        skipSpaces();
++        Row aBody = read(Mode::Body);
++        if (aBody.empty())
++            m_nPos = nBefore;
++        return aBody;
++    }
++
++    void readNary(char32_t c, const Style& rStyle, Row& rRow)
++    {
++        Item aItem
++            = makeItem(Kind::Nary, rStyle, { Row(), Row(), Row() }, isIntegral(c) ? BESIDE : 0, c);
++        for (;;)
++        {
++            if (m_bLatex)
++                skipSpaces();
++            const Token aSign = cur();
++            if (isCommand(u"limits") || isCommand(u"nolimits"))
++            {
++                aItem.nType = (aItem.nType & ~BESIDE) | (aSign.aText == u"limits" ? 0 : BESIDE);
++                ++m_nPos;
++                continue;
++            }
++            if (!isSyntax('_') && !isSyntax('^') && !isSyntax(0x252C) && !isSyntax(0x2534))
++                break;
++            ++m_nPos;
++            const int nSide = aSign.c == '_' || aSign.c == 0x252C ? LOWER : UPPER;
++            if (aItem.nType & nSide)
++                throw Unreadable();
++            if (aSign.c > 0x2500)
++                aItem.nType &= ~BESIDE;
++            aItem.nType |= nSide;
++            aItem.aParts[nSide - 1] = readArgument();
++        }
++        if (!(aItem.nType & (LOWER | UPPER)))
++            aItem.nType = 0;
++        if (isSyntax(0x2592))
++            ++m_nPos;
++        aItem.aParts[2] = readBody();
++        rRow.push_back(std::move(aItem));
++    }
++
++    std::u32string readBracketSign()
++    {
++        skipSpaces();
++        const Token aSign = cur();
++        ++m_nPos;
++        if (aSign.eType == Token::Type::Char && aSign.c == '.')
++            return {};
++        if ((aSign.eType != Token::Type::Char && aSign.eType != Token::Type::Syntax)
++            || !(isIn(aSign.c, OPENING) || isIn(aSign.c, CLOSING) || isIn(aSign.c, BARS)))
++            throw Unreadable();
++        return std::u32string(1, aSign.c);
++    }
++
++    void readDelimiter(Row& rRow)
++    {
++        const Token aOpen = cur();
++        ++m_nPos;
++        Item aItem = makeItem(Kind::Delimiter, aOpen.aStyle);
++        if (aOpen.eType == Token::Type::Command)
++        {
++            aItem.aOpen = readBracketSign();
++            aItem.aParts.push_back(read(Mode::Full));
++            while (isCommand(u"middle"))
++            {
++                ++m_nPos;
++                if (readBracketSign() != U"|")
++                    throw Unreadable();
++                aItem.aParts.push_back(read(Mode::Full));
++            }
++            if (!isCommand(u"right"))
++                throw Unreadable();
++            ++m_nPos;
++            aItem.aClose = readBracketSign();
++            rRow.push_back(std::move(aItem));
++            return;
++        }
++        const bool bBars = isIn(aOpen.c, BARS);
++        aItem.nType = 1; // 분수나 첨자에서 벗길 수 있다
++        if (aOpen.c != 0x251C)
++            aItem.aOpen = aOpen.c;
++        aItem.aParts.push_back(read(Mode::Full));
++        while (isSyntax(0x2502) || (!bBars && isSyntax('|')))
++        {
++            ++m_nPos;
++            aItem.aParts.push_back(read(Mode::Full));
++        }
++        const Token aClose = cur();
++        if (aClose.eType != Token::Type::Syntax
++            || (bBars ? aClose.c != aOpen.c
++                      : !(isIn(aClose.c, CLOSING) || (!m_bLatex && aClose.c == 0x2524)))
++            || (m_bLatex && aClose.c == '}' && aClose.aText.empty()))
++            throw Unreadable();
++        ++m_nPos;
++        if (aClose.c != 0x2524)
++            aItem.aClose = aClose.c;
++        rRow.push_back(std::move(aItem));
++    }
++
++    /// 막대가 여는 것인지. 아니면 닫거나 나눈다
++    bool isOpeningBar(const Row& rRow, bool bInBars) const
++    {
++        if (rRow.empty() || isOperatorItem(rRow.back()))
++            return true;
++        const Token& rNext = next();
++        const bool bSpace = m_nPos > 0 && m_aTokens[m_nPos - 1].eType == Token::Type::Space;
++        if (bSpace)
++            return rNext.eType != Token::Type::Space && rNext.eType != Token::Type::End
++                   && !(rNext.eType == Token::Type::Char && isOperator(rNext.c))
++                   && !(rNext.eType == Token::Type::Syntax && isIn(rNext.c, CLOSING));
++        if (bInBars)
++            return false;
++        // 같은 묶음 안에 짝이 남았는지
++        int nOpen = 0;
++        for (size_t i = m_nPos + 1; i < m_aTokens.size(); ++i)
++        {
++            const Token& r = m_aTokens[i];
++            if (r.eType != Token::Type::Syntax)
++                continue;
++            if (nOpen == 0 && r.c == cur().c)
++                return true;
++            if (isIn(r.c, OPENING) || r.c == GROUP_OPEN || r.c == 0x251C)
++                ++nOpen;
++            else if (isIn(r.c, CLOSING) || r.c == GROUP_CLOSE || r.c == 0x2524)
++                --nOpen;
++            else if (nOpen == 0 && isIn(r.c, U"&@"))
++                break;
++            if (nOpen < 0)
++                break;
++        }
++        return false;
++    }
++    std::vector<char32_t> m_aBars; ///< 열린 괄호마다 막대면 그 글자
++
++    Row readCells(int& rColumns)
++    {
++        // 칸을 돌려주고, 줄마다 모자란 칸은 채운다
++        std::vector<Row> aLines(1);
++        for (;;)
++        {
++            aLines.back().push_back(makeItem(Kind::Group, Style(), { read(Mode::Full) }));
++            if (isSyntax('@'))
++                aLines.emplace_back();
++            else if (!isSyntax('&'))
++                break;
++            ++m_nPos;
++        }
++        // 마지막 \\ 뒤의 빈 줄
++        if (m_bLatex && aLines.size() > 1 && aLines.back().size() == 1
++            && aLines.back()[0].aParts[0].empty())
++            aLines.pop_back();
++        size_t nColumns = 0;
++        for (const Row& rLine : aLines)
++            nColumns = std::max(nColumns, rLine.size());
++        if (nColumns * aLines.size() > MAX_LENGTH)
++            throw Unreadable();
++        Row aCells;
++        for (Row& rLine : aLines)
++        {
++            rLine.resize(nColumns, makeItem(Kind::Group, Style(), { Row() }));
++            std::move(rLine.begin(), rLine.end(), std::back_inserter(aCells));
++        }
++        rColumns = static_cast<int>(nColumns);
++        return aCells;
++    }
++
++    static Item makeCells(Row aCells, int nColumns, bool bStack, const Style& rStyle)
++    {
++        std::vector<Row> aParts;
++        for (size_t i = 0; i < aCells.size(); ++i)
++        {
++            if (bStack && i % nColumns)
++                // 맞추는 자리는 담을 곳이 없어 이어 붙인다
++                std::move(aCells[i].aParts[0].begin(), aCells[i].aParts[0].end(),
++                          std::back_inserter(aParts.back()));
++            else
++                aParts.push_back(std::move(aCells[i].aParts[0]));
++        }
++        return makeItem(bStack ? Kind::Stack : Kind::Matrix, rStyle, std::move(aParts),
++                        bStack ? 1 : nColumns);
++    }
++
++    void readEnvironment(const Token& rBegin, Row& rRow)
++    {
++        const std::u16string aName = rBegin.aText.substr(6);
++        int nColumns = 0;
++        Row aCells = readCells(nColumns);
++        if (!isCommand(u"end:" + aName))
++            throw Unreadable();
++        ++m_nPos;
++        const bool bStack = aName == u"gathered" || aName == u"aligned" || aName == u"align"
++                            || aName == u"split"
++                            || ((aName == u"cases" || aName == u"array") && nColumns == 1);
++        Item aItem = makeCells(std::move(aCells), nColumns, bStack, rBegin.aStyle);
++        static constexpr struct
++        {
++            std::u16string_view aName, aOpen, aClose;
++        } aKinds[] = { { u"pmatrix", u"(", u")" }, { u"bmatrix", u"[", u"]" },
++                       { u"Bmatrix", u"{", u"}" }, { u"vmatrix", u"|", u"|" },
++                       { u"Vmatrix", u"\u2016", u"\u2016" }, { u"cases", u"{", u"" } };
++        for (const auto& rKind : aKinds)
++        {
++            if (rKind.aName != aName)
++                continue;
++            Item aDelimiter = makeItem(Kind::Delimiter, rBegin.aStyle, { { std::move(aItem) } });
++            aDelimiter.aOpen = toCodes(rKind.aOpen);
++            aDelimiter.aClose = toCodes(rKind.aClose);
++            rRow.push_back(std::move(aDelimiter));
++            return;
++        }
++        if (!bStack && aName != u"matrix" && aName != u"array")
++            throw Unreadable();
++        rRow.push_back(std::move(aItem));
++    }
++
++    void readCommand(Row& rRow)
++    {
++        const Token aToken = cur();
++        const std::u16string& rName = aToken.aText;
++        const Style& rStyle = aToken.aStyle;
++        if (rName == u"left")
++            return readDelimiter(rRow);
++        ++m_nPos;
++        const auto add = [&rRow, &rStyle](Kind eKind, std::vector<Row> aParts, int nType = 0,
++                                          char32_t c = 0) {
++            rRow.push_back(makeItem(eKind, rStyle, std::move(aParts), nType, c));
++        };
++        if (rName.starts_with(u"begin:"))
++            readEnvironment(aToken, rRow);
++        else if (rName == u"frac" || rName == u"dfrac" || rName == u"tfrac")
++        {
++            Row aNumerator = readArgument();
++            add(Kind::Fraction, { std::move(aNumerator), readArgument() }, BAR);
++        }
++        else if (rName == u"binom")
++        {
++            Row aUpper = readArgument();
++            Item aBinomial
++                = makeItem(Kind::Fraction, rStyle, { std::move(aUpper), readArgument() }, NO_BAR);
++            add(Kind::Delimiter, { { std::move(aBinomial) } });
++            rRow.back().aOpen = U"(";
++            rRow.back().aClose = U")";
++        }
++        else if (rName == u"sqrt")
++        {
++            Row aDegree;
++            skipSpaces();
++            const bool bDegree = isSyntax('[');
++            if (bDegree)
++            {
++                ++m_nPos;
++                aDegree = read(Mode::Full);
++                expect(']');
++            }
++            add(Kind::Root, { std::move(aDegree), readArgument() }, bDegree);
++        }
++        else if (rName == u"operatorname")
++            readFunction(readArgument(), rStyle, rRow);
++        else if (rName == u"overline" || rName == u"underline")
++            add(Kind::Bar, { readArgument() }, rName == u"overline" ? UPPER : LOWER);
++        else if (rName == u"overbrace" || rName == u"underbrace")
++            add(Kind::Brace, { readArgument() }, 0, rName == u"overbrace" ? 0x23DE : 0x23DF);
++        else if (rName == u"overset" || rName == u"stackrel" || rName == u"underset")
++        {
++            Row aLimit = readArgument();
++            add(Kind::Limit, { readArgument(), std::move(aLimit) },
++                rName == u"underset" ? LOWER : UPPER);
++        }
++        else if (rName == u"hcancel")
++            add(Kind::Strike, { readArgument() });
++        else if (rName == u"mathrm" || rName == u"mathbf" || rName == u"boldsymbol"
++                 || rName == u"bm" || rName == u"mathit")
++        {
++            Row aRow = readArgument();
++            setType(aRow, rName == u"mathrm"   ? u"p"
++                          : rName == u"mathbf" ? u"b"
++                          : rName == u"mathit" ? u""
++                                               : u"bi");
++            add(Kind::Group, { std::move(aRow) });
++        }
++        else if (rName == u"mathbb")
++        {
++            static constexpr Symbol aLetters[]
++                = { { u"C", 0x2102 }, { u"H", 0x210D }, { u"N", 0x2115 }, { u"P", 0x2119 },
++                    { u"Q", 0x211A }, { u"R", 0x211D }, { u"Z", 0x2124 } };
++            const char32_t c = findCode(aLetters, getLetters(readArgument()));
++            if (!c)
++                throw Unreadable();
++            add(Kind::Char, {}, 0, c);
++        }
++        else if (const char32_t cAccent = findCode(ACCENTS, rName))
++            add(Kind::Accent, { readArgument() }, 0, cAccent);
++        else if (const char32_t cNary = findCode(NARY, rName))
++            readNary(cNary, rStyle, rRow);
++        else if (isFunctionName(rName))
++        {
++            Row aName;
++            for (const char16_t c : rName)
++                aName.push_back(makeItem(Kind::Char, rStyle, {}, 0, c));
++            readFunction(std::move(aName), rStyle, rRow);
++        }
++        else
++            throw Unreadable();
++    }
++
++    /// 유니코드 수식에서 뜻이 있는 글자. 닫는 것이면 false
++    bool readSyntax(Row& rRow, size_t& rStart)
++    {
++        const Token aToken = cur();
++        const char32_t c = aToken.c;
++        const Style& rStyle = aToken.aStyle;
++        if (isIn(c, BARS))
++        {
++            if (!isOpeningBar(rRow, !m_aBars.empty() && m_aBars.back() == c))
++            {
++                // 묶음 밖의 막대는 글자다
++                if (!m_aBars.empty())
++                    return false;
++                ++m_nPos;
++                rRow.push_back(makeItem(Kind::Char, rStyle, {}, 0, c));
++                return true;
++            }
++            m_aBars.push_back(c);
++            readDelimiter(rRow);
++            m_aBars.pop_back();
++            return true;
++        }
++        if (m_bLatex && c == '{' && aToken.aText.empty())
++        {
++            ++m_nPos;
++            m_aBars.push_back(0);
++            rRow.push_back(makeItem(Kind::Group, rStyle, { read(Mode::Full) }));
++            m_aBars.pop_back();
++            if (!isSyntax('}') || !cur().aText.empty())
++                throw Unreadable();
++            ++m_nPos;
++            return true;
++        }
++        if (c == '(' && !m_bLatex
++            && next().eType == Token::Type::Syntax && (next().c == '_' || next().c == '^'))
++        {
++            ++m_nPos;
++            Row aScripts[2];
++            while (isSyntax('_') || isSyntax('^'))
++            {
++                Row& rScript = aScripts[cur().c == '_' ? 0 : 1];
++                if (!rScript.empty())
++                    throw Unreadable();
++                ++m_nPos;
++                rScript = readArgument();
++            }
++            expect(')');
++            Row aBase = readArgument();
++            rRow.push_back(makeItem(
++                Kind::PreScript, rStyle,
++                { std::move(aScripts[0]), std::move(aScripts[1]), std::move(aBase) }));
++            return true;
++        }
++        if (isIn(c, OPENING) || c == 0x251C)
++        {
++            m_aBars.push_back(0);
++            readDelimiter(rRow);
++            m_aBars.pop_back();
++            return true;
++        }
++        if (isCombining(c))
++        {
++            if (rRow.empty())
++                throw Unreadable();
++            ++m_nPos;
++            Row aBase{ std::move(rRow.back()) };
++            rRow.back() = c == 0x305 ? makeItem(Kind::Bar, rStyle, { std::move(aBase) }, UPPER)
++                                     : makeItem(Kind::Accent, rStyle, { std::move(aBase) }, 0, c);
++            return true;
++        }
++        if (isNary(c))
++        {
++            ++m_nPos;
++            readNary(c, rStyle, rRow);
++            return true;
++        }
++        switch (c)
++        {
++            case '^':
++            case '_':
++            case 0x252C:
++            case 0x2534:
++                readScript(rRow);
++                return true;
++            case '/':
++            case 0x2215:
++            case 0xA6:
++            {
++                rStart = std::min(rStart, rRow.size());
++                Row aNumerator(std::make_move_iterator(rRow.begin() + rStart),
++                               std::make_move_iterator(rRow.end()));
++                rRow.erase(rRow.begin() + rStart, rRow.end());
++                ++m_nPos;
++                skipSpaces();
++                Row aDenominator = read(Mode::Term);
++                if (aNumerator.empty() || aDenominator.empty())
++                    throw Unreadable();
++                rRow.push_back(makeItem(
++                    Kind::Fraction, rStyle,
++                    { strip(std::move(aNumerator)), strip(std::move(aDenominator)) },
++                    c == '/' ? BAR : c == 0x2215 ? LINEAR : NO_BAR));
++                return true;
++            }
++            case APPLY:
++            {
++                rStart = std::min(rStart, rRow.size());
++                Row aName(std::make_move_iterator(rRow.begin() + rStart),
++                          std::make_move_iterator(rRow.end()));
++                rRow.erase(rRow.begin() + rStart, rRow.end());
++                if (aName.empty())
++                    throw Unreadable();
++                readFunction(std::move(aName), rStyle, rRow);
++                return true;
++            }
++            case GROUP_OPEN:
++                ++m_nPos;
++                m_aBars.push_back(0);
++                rRow.push_back(makeItem(Kind::Group, rStyle, { read(Mode::Full) }));
++                m_aBars.pop_back();
++                expect(GROUP_CLOSE);
++                return true;
++            case PLACE:
++                ++m_nPos;
++                rRow.push_back(makeItem(Kind::Place, rStyle));
++                return true;
++            case 0x221A:
++            case 0x221B:
++            case 0x221C:
++            {
++                ++m_nPos;
++                Row aDegree;
++                bool bDegree = c != 0x221A;
++                if (bDegree)
++                    aDegree.push_back(makeItem(Kind::Char, rStyle, {}, 0, c == 0x221B ? '3' : '4'));
++                if (!isSyntax('('))
++                {
++                    rRow.push_back(makeItem(Kind::Root, rStyle,
++                                            { std::move(aDegree), readArgument() }, bDegree));
++                    return true;
++                }
++                ++m_nPos;
++                m_aBars.push_back(0);
++                Row aBody = read(Mode::Full);
++                if (!bDegree && isSyntax('&'))
++                {
++                    ++m_nPos;
++                    bDegree = true;
++                    aDegree = std::move(aBody);
++                    aBody = read(Mode::Full);
++                }
++                m_aBars.pop_back();
++                expect(')');
++                rRow.push_back(makeItem(Kind::Root, rStyle,
++                                        { std::move(aDegree), std::move(aBody) }, bDegree));
++                return true;
++            }
++            case 0x25A0:
++            case 0x2588:
++            {
++                ++m_nPos;
++                expect('(');
++                m_aBars.push_back(0);
++                int nColumns = 0;
++                Row aCells = readCells(nColumns);
++                m_aBars.pop_back();
++                expect(')');
++                rRow.push_back(makeCells(std::move(aCells), nColumns, c == 0x2588, rStyle));
++                return true;
++            }
++            case 0xAF:
++            case 0x2581:
++                ++m_nPos;
++                rRow.push_back(makeItem(Kind::Bar, rStyle, { readArgument() },
++                                        c == 0xAF ? UPPER : LOWER));
++                return true;
++            case 0x23DE:
++            case 0x23DF:
++                ++m_nPos;
++                rRow.push_back(makeItem(Kind::Brace, rStyle, { readArgument() }, 0, c));
++                return true;
++            default:
++                return false;
++        }
++    }
++
++    Row read(Mode eMode)
++    {
++        if (++m_nDepth > MAX_DEPTH)
++            throw Unreadable();
++        Row aRow;
++        size_t nStart = 0; ///< 지금의 피연산자가 시작한 곳
++        for (;;)
++        {
++            const Token& r = cur();
++            const bool bScriptSign = isSyntax('_') || isSyntax('^') || isSyntax(0x252C)
++                                     || isSyntax(0x2534);
++            // 첨자는 이어진 글자나 구조 하나까지다. LaTeX는 하나만
++            if (eMode == Mode::Atom && !aRow.empty()
++                && !(isCombining(r.c) && r.eType == Token::Type::Syntax)
++                && (m_bLatex || r.eType != Token::Type::Char || isOperator(r.c)
++                    || aRow.back().eKind != Kind::Char
++                    || (isOperatorItem(aRow.back())
++                        && !(aRow.size() == 1 && isIn(aRow[0].c, U"+-\u2212")))))
++                break;
++            // 묶은 본문은 거기서 끝난다
++            if (eMode == Mode::Body && aRow.size() == 1 && aRow[0].eKind == Kind::Group
++                && !bScriptSign)
++                break;
++            if (r.eType == Token::Type::End)
++                break;
++            if (r.eType == Token::Type::Space)
++            {
++                if (eMode != Mode::Full && !m_bLatex && !aRow.empty())
++                    break;
++                ++m_nPos;
++                nStart = aRow.size();
++                continue;
++            }
++            if (r.eType == Token::Type::Text)
++            {
++                aRow.push_back(makeItem(Kind::Text, r.aStyle));
++                aRow.back().aText = r.aText;
++                ++m_nPos;
++                continue;
++            }
++            if (r.eType == Token::Type::Char)
++            {
++                const bool bOperator = isOperator(r.c);
++                if (bOperator
++                    && (eMode == Mode::Body
++                        || (eMode == Mode::Term
++                            && !(aRow.empty() && isIn(r.c, U"+-\u2212")))))
++                    break;
++                if (!m_bLatex && !bOperator && eMode != Mode::Atom
++                    && !(m_nPos > 0 && m_aTokens[m_nPos - 1].eType == Token::Type::Char
++                         && isAsciiLetter(m_aTokens[m_nPos - 1].c)))
++                {
++                    if (const std::u16string aName = peekFunctionName(); !aName.empty())
++                    {
++                        if (eMode == Mode::Body && !aRow.empty())
++                            break;
++                        const Style aStyle = r.aStyle;
++                        Row aLetters;
++                        for (size_t i = 0; i < aName.size(); ++i, ++m_nPos)
++                            aLetters.push_back(makeItem(Kind::Char, cur().aStyle, {}, 0, cur().c));
++                        readFunction(std::move(aLetters), aStyle, aRow);
++                        continue;
++                    }
++                }
++                aRow.push_back(makeItem(Kind::Char, r.aStyle, {}, 0, r.c));
++                ++m_nPos;
++                if (bOperator && eMode == Mode::Full)
++                    nStart = aRow.size();
++                continue;
++            }
++            if (r.eType == Token::Type::Command)
++            {
++                if (r.aText == u"right" || r.aText == u"middle" || r.aText.starts_with(u"end:"))
++                    break;
++                if (r.aText == u"atop" || r.aText == u"choose")
++                {
++                    if (eMode != Mode::Full)
++                        break;
++                    const Token aToken = r;
++                    ++m_nPos;
++                    Row aLower = read(Mode::Full);
++                    Item aFraction = makeItem(Kind::Fraction, aToken.aStyle,
++                                              { std::move(aRow), std::move(aLower) }, NO_BAR);
++                    aRow.clear();
++                    if (aToken.aText == u"atop")
++                        aRow.push_back(std::move(aFraction));
++                    else
++                    {
++                        aRow.push_back(makeItem(Kind::Delimiter, aToken.aStyle,
++                                                { { std::move(aFraction) } }));
++                        aRow.back().aOpen = U"(";
++                        aRow.back().aClose = U")";
++                    }
++                    break;
++                }
++                if (eMode == Mode::Body && !aRow.empty() && isFunctionName(r.aText))
++                    break;
++                readCommand(aRow);
++                continue;
++            }
++            if (eMode == Mode::Term && (isSyntax('/') || isSyntax(0x2215) || isSyntax(0xA6)))
++                break;
++            if (!readSyntax(aRow, nStart))
++                break;
++        }
++        --m_nDepth;
++        return aRow;
++    }
++
++public:
++    Parser(const Row& rInput, bool bLatex)
++        : m_bLatex(bLatex)
++        , m_aTokens(Tokenizer(rInput, bLatex).read())
++    {
++    }
++
++    Row parse()
++    {
++        Row aRow = read(Mode::Full);
++        if (cur().eType != Token::Type::End)
++            throw Unreadable();
++        simplify(aRow, false);
++        return aRow;
++    }
++};
++
++Row readMath(std::u16string_view aMath)
++{
++    const Element aRoot = XmlReader(aMath).read();
++    if (aRoot.aName != u"m:oMath")
++        throw Unreadable();
++    return readRow(&aRoot, 0);
++}
++
++/// 다시 읽어 같은 수식이 되는 것만 준다
++Row getLinear(std::u16string_view aMath, bool bLatex)
++{
++    Row aRow = readMath(aMath);
++    simplify(aRow, bLatex);
++    LinearWriter aWriter(bLatex);
++    aWriter.write(aRow);
++    Row aLinear = aWriter.take();
++    if (aLinear.empty() || aLinear.size() > MAX_LENGTH
++        || getKey(Parser(aLinear, bLatex).parse(), bLatex) != getKey(std::move(aRow), bLatex))
++        throw Unreadable();
++    return aLinear;
++}
++}
++
++std::optional<std::u16string> toLinear(std::u16string_view aMath, bool bLatex)
++{
++    try
++    {
++        OoxmlWriter aWriter(true);
++        aWriter.appendMark();
++        aWriter.append(getLinear(aMath, bLatex));
++        return aWriter.getMath();
++    }
++    catch (const Unreadable&)
++    {
++        return std::nullopt;
++    }
++}
++
++std::optional<std::u16string> toProfessional(std::u16string_view aMath, bool bLatex)
++{
++    try
++    {
++        const Row aInput = readMath(aMath);
++        if (aInput.size() > MAX_LENGTH
++            || !std::all_of(aInput.begin(), aInput.end(),
++                            [](const Item& r) { return r.eKind == Kind::Char; }))
++            return std::nullopt;
++        const Row aRow = Parser(aInput, bLatex).parse();
++        if (aRow.empty())
++            return std::nullopt;
++        OoxmlWriter aWriter(true);
++        aWriter.append(aRow);
++        return aWriter.getMath();
++    }
++    catch (const Unreadable&)
++    {
++        return std::nullopt;
++    }
++}
++
++std::u16string getLinearText(std::u16string_view aMath, bool bLatex)
++{
++    std::u16string aText;
++    try
++    {
++        for (const Item& rItem : getLinear(aMath, bLatex))
++            appendCode(aText, rItem.c);
++    }
++    catch (const Unreadable&)
++    {
++        aText.clear();
++    }
++    return aText;
++}
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/starmath/source/linearmath.hxx b/engine/starmath/source/linearmath.hxx
+new file mode 100644
+index 0000000..566d7fb
+--- /dev/null
++++ b/engine/starmath/source/linearmath.hxx
+@@ -0,0 +1,31 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
++/*
++ * SPDX-License-Identifier: MPL-2.0
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#pragma once
++
++#include <optional>
++#include <string>
++#include <string_view>
++
++/** 글머리: Word의 "선형"과 "전문가". OMML을 받아 OMML을 준다. 선형인 수식은 구조 없이 m:r만 있는
++    m:oMath이고, 맨 앞의 빈 m:r가 그 표시다. bLatex가 아니면 유니코드 수식(UnicodeMath)이다.
++    엔진의 다른 부분에 기대지 않아 따로 시험할 수 있다. */
++namespace linearmath
++{
++/// 한 줄 글로 바꾼다. 되돌렸을 때 같은 수식이 되지 않으면 비어 있다
++std::optional<std::u16string> toLinear(std::u16string_view aMath, bool bLatex);
++
++/// 선형인 수식을 해석한다. 선형이 아니거나 해석하지 못하면 비어 있다
++std::optional<std::u16string> toProfessional(std::u16string_view aMath, bool bLatex);
++
++/// toLinear()의 글만. 바꿀 수 없으면 비어 있다
++std::u16string getLinearText(std::u16string_view aMath, bool bLatex);
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/starmath/source/mathform.cxx b/engine/starmath/source/mathform.cxx
+new file mode 100644
+index 0000000..e179fed
+--- /dev/null
++++ b/engine/starmath/source/mathform.cxx
+@@ -0,0 +1,120 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
++/*
++ * This file is part of the Collabora Office project.
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#include "mathform.hxx"
++
++#include <action.hxx>
++#include <document.hxx>
++#include <node.hxx>
++#include <parse5.hxx>
++
++#include "linearmath.hxx"
++#include "ooxmlexport.hxx"
++#include "ooxmlimport.hxx"
++
++#include <comphelper/memorystream.hxx>
++#include <editeng/MathField.hxx>
++#include <oox/mathml/imexport.hxx>
++#include <oox/mathml/importutils.hxx>
++#include <sax/fshelper.hxx>
++#include <svl/undo.hxx>
++
++#include <memory>
++#include <optional>
++#include <string>
++#include <string_view>
++#include <utility>
++
++OUString mathform::writeMath(const SmNode& rTree, const OUString& rOriginal)
++{
++    const rtl::Reference<comphelper::UNOMemoryStream> xStream(new comphelper::UNOMemoryStream);
++    const auto pSerializer = std::make_shared<sax_fastparser::FastSerializerHelper>(
++        xStream->getOutputStream(), false);
++    // PPTX의 수식에는 글자 크기를 쓰지 않는다
++    SmOoxmlExport(&rTree, oox::core::ISOIEC_29500_2008, oox::drawingml::DOCUMENT_PPTX, 0)
++        .ConvertFromStarMath(pSerializer, oox::FormulaImExportBase::eFormulaAlign::INLINE);
++    pSerializer->endDocument();
++    cpo::uno::Sequence<sal_Int8> aBytes;
++    const sal_Int32 nLength = static_cast<sal_Int32>(xStream->getLength());
++    xStream->seek(0);
++    xStream->readBytes(aBytes, nLength);
++    return oox::formulaimport::replaceMathContent(
++        rOriginal, OUString(reinterpret_cast<const char*>(aBytes.getConstArray()),
++                            aBytes.getLength(), RTL_TEXTENCODING_UTF8));
++}
++
++OUString mathform::readCommands(std::vector<oox::formulaimport::XmlStreamBuilder> aFormulas)
++{
++    OUString aText;
++    for (oox::formulaimport::XmlStreamBuilder& rFormula : aFormulas)
++        aText += (aText.isEmpty() ? u""_ustr : u" newline "_ustr)
++                 + SmOoxmlImport(rFormula).ConvertToStarMath();
++    return aText;
++}
++
++OUString mathform::convert(SmDocShell& rDocShell, const OUString& rForm)
++{
++    const bool bLinear = rForm.indexOf("linear") >= 0;
++    const bool bLatex = rForm.indexOf("latex") >= 0;
++    rDocShell.ArrangeFormula();
++    const SmTableNode* pTree = rDocShell.GetFormulaTree();
++    // 해석하지 못한 명령은 OMML로 쓰면 사라진다
++    if (!pTree || rDocShell.GetParser()->GetError() || (bLinear && pTree->IsLinear()))
++        return OUString();
++
++    const OUString aOld = writeMath(*pTree, editeng::aNewMathXml);
++    const std::optional<std::u16string> oNew
++        = bLinear ? linearmath::toLinear(aOld, bLatex) : linearmath::toProfessional(aOld, bLatex);
++    if (!oNew)
++        return OUString();
++    const OUString aNew{ std::u16string_view(*oNew) };
++    // 선형으로 만들지 않았어도 글자뿐인 수식은 해석할 수 있다. 구조가 생기지 않으면 그대로 둔다
++    if (!bLinear && !pTree->IsLinear() && oox::formulaimport::isSameMath(aOld, aNew))
++        return OUString();
++
++    const OUString aCommands = readCommands(oox::formulaimport::readMathXml(aNew));
++    SmParser5 aParser;
++    const std::unique_ptr<SmTableNode> pNew = aParser.Parse(aCommands);
++    if (aCommands.isEmpty() || !pNew || aParser.GetError() || pNew->IsLinear() != bLinear)
++        return OUString();
++    pNew->Prepare(rDocShell.GetFormat(), rDocShell, 0);
++    if (!oox::formulaimport::isSameMath(aNew, writeMath(*pNew, editeng::aNewMathXml)))
++        return OUString();
++    return aCommands;
++}
++
++bool mathform::apply(SmDocShell& rDocShell, const OUString& rForm)
++{
++    const OUString aNew = convert(rDocShell, rForm);
++    if (aNew.isEmpty())
++        return false;
++    auto pAction = std::make_unique<SmTextAction>(&rDocShell, rDocShell.GetText(), aNew);
++    // 명령 창의 글도 같은 기록을 쓴다. 그 글이 바뀐 것은 따로 남기지 않는다
++    SfxUndoManager& rUndoManager = *rDocShell.GetUndoManager();
++    const bool bUndo = rUndoManager.IsUndoEnabled();
++    rUndoManager.EnableUndo(false);
++    pAction->Redo();
++    rUndoManager.EnableUndo(bUndo);
++    rUndoManager.AddUndoAction(std::move(pAction));
++    return true;
++}
++
++OUString mathform::getLinearText(const SmDocShell& rDocShell, const OUString& rCommands)
++{
++    SmParser5 aParser;
++    const std::unique_ptr<SmTableNode> pTree = aParser.Parse(rCommands);
++    if (!pTree || aParser.GetError())
++        return OUString();
++    pTree->Prepare(rDocShell.GetFormat(), rDocShell, 0);
++    const std::u16string aText = linearmath::getLinearText(
++        writeMath(*pTree, editeng::aNewMathXml), rCommands.startsWith("%%latex\n"));
++    return OUString{ std::u16string_view(aText) };
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/starmath/source/mathform.hxx b/engine/starmath/source/mathform.hxx
+new file mode 100644
+index 0000000..c9c4278
+--- /dev/null
++++ b/engine/starmath/source/mathform.hxx
+@@ -0,0 +1,44 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
++/*
++ * This file is part of the Collabora Office project.
++ *
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#pragma once
++
++#include <rtl/ustring.hxx>
++
++#include <vector>
++
++class SmDocShell;
++class SmNode;
++namespace oox::formulaimport
++{
++class XmlStreamBuilder;
++}
++
++/** 글머리: Word의 "선형"과 "전문가". 수식을 OMML로 쓰고 linearmath로 바꾼 뒤 다시 읽는다. 색과 굵기는 글자마다의
++    서식이라 따라간다. rForm은 .uno:HanjariMathForm의 인수로, linear가 들어 있으면 선형, 아니면 전문가이고
++    latex가 들어 있으면 유니코드 수식 대신 LaTeX로 쓰고 읽는다 */
++namespace mathform
++{
++/// 배치가 끝난 수식을 rOriginal의 겉에 넣은 OMML
++OUString writeMath(const SmNode& rTree, const OUString& rOriginal);
++
++/// OMML의 StarMath 명령
++OUString readCommands(std::vector<oox::formulaimport::XmlStreamBuilder> aFormulas);
++
++/// 바꾼 수식의 명령. 이미 그 꼴이거나 바꾸면 잃는 것이 있으면 비어 있다
++OUString convert(SmDocShell& rDocShell, const OUString& rForm);
++
++/// 수식을 그 자리에서 바꾸고 실행 취소 한 단계로 남긴다. 바꾸지 않았으면 false
++bool apply(SmDocShell& rDocShell, const OUString& rForm);
++
++/// 선형인 수식에 넣을 명령의 글. "%%latex" 줄로 시작하면 LaTeX이고, 옮길 수 없으면 비어 있다
++OUString getLinearText(const SmDocShell& rDocShell, const OUString& rCommands);
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/starmath/source/node.cxx b/engine/starmath/source/node.cxx
+index faa29da..61c5111 100644
+--- a/engine/starmath/source/node.cxx
++++ b/engine/starmath/source/node.cxx
+@@ -537,6 +537,31 @@ void SmTableNode::EraseBreak(size_t nLine)
+         maBreaks.erase(maBreaks.begin() + nLine);
+ }
+ 
++bool SmTableNode::IsLinear() const
++{
++    if (!mbLinear || GetNumSubNodes() != 1)
++        return false;
++    std::vector<const SmNode *> aItems;
++    CollectLine(GetSubNode(0), aItems);
++    return !aItems.empty() && std::all_of(aItems.begin(), aItems.end(), [](const SmNode *pNode) {
++        return pNode->GetType() == SmNodeType::Text;
++    });
++}
++
++namespace
++{
++/// 글머리: 한 줄 글이 색이나 글꼴이 바뀌는 자리에서 벌어지지 않게 한다
++void lcl_DropExtraSpaces(SmNode * pNode)
++{
++    if (!pNode)
++        return;
++    if (SmLineNode *pLine = dynamic_cast<SmLineNode *>(pNode))
++        pLine->SetUseExtraSpaces(false);
++    for (size_t i = 0; i < pNode->GetNumSubNodes(); ++i)
++        lcl_DropExtraSpaces(pNode->GetSubNode(i));
++}
++}
++
+ const SmNode * SmTableNode::GetBreakOperator(size_t nLine) const
+ {
+     if (nLine == 0 || GetBreak(nLine) < 0 || nLine >= GetNumSubNodes())
+@@ -593,6 +618,8 @@ void SmTableNode::Arrange(OutputDevice &rDev, const SmFormat &rFormat)
+ {
+     SmNode *pNode;
+     size_t nSize = GetNumSubNodes();
++    if (IsLinear())
++        lcl_DropExtraSpaces(this);
+ 
+     // make distance depend on font size
+     tools::Long  nDist = +(rFormat.GetDistance(DIS_VERTICAL)
+diff --git a/engine/starmath/source/ooxmlexport.cxx b/engine/starmath/source/ooxmlexport.cxx
+index 100f172..772ad90 100644
+--- a/engine/starmath/source/ooxmlexport.cxx
++++ b/engine/starmath/source/ooxmlexport.cxx
+@@ -41,6 +41,15 @@ void SmOoxmlExport::ConvertFromStarMath( const ::sax_fastparser::FSHelperPtr& se
+     {
+         if( rOriginal.isEmpty())
+         {
++            m_bLinear = GetTree()->GetType() == SmNodeType::Table
++                        && static_cast<const SmTableNode*>( GetTree())->IsLinear();
++            // 읽는 곳은 ooxmlimport.cxx의 lcl_IsLinear. Word는 빈 m:r를 보이지 않는다
++            if( m_bLinear )
++            {
++                m_pSerializer->startElementNS( XML_m, XML_r );
++                m_pSerializer->singleElementNS( XML_m, XML_t );
++                m_pSerializer->endElementNS( XML_m, XML_r );
++            }
+             HandleNode( GetTree(), 0 );
+             return;
+         }
+@@ -313,8 +322,10 @@ void SmOoxmlExport::HandleText( const SmNode* pNode, int /*nLevel*/)
+ 
+     const SmTextNode* pTemp = static_cast<const SmTextNode* >(pNode);
+     const bool bBold = IsBold( pNode->GetFont());
+-    const bool bItalic = IsItalic( pNode->GetFont());
+-    const bool bLiteral = pNode->GetToken().eType == TTEXT;
++    const bool bQuoted = pNode->GetToken().eType == TTEXT;
++    // 쳐서 넣은 2x는 화면에서 곧지만 기울인 글자다
++    const bool bItalic = ( m_bLinear && !bQuoted ) || IsItalic( pNode->GetFont());
++    const bool bLiteral = bQuoted && !m_bLinear;
+     // m:nor and m:sty exclude each other, so normal text keeps its bold and italic in
+     // the w:rPr
+     const char* pStyle = bLiteral ? nullptr : lcl_GetOoxmlStyle( bBold, bItalic, pTemp->GetText(),
+diff --git a/engine/starmath/source/ooxmlexport.hxx b/engine/starmath/source/ooxmlexport.hxx
+index 6533e20..32fbb26 100644
+--- a/engine/starmath/source/ooxmlexport.hxx
++++ b/engine/starmath/source/ooxmlexport.hxx
+@@ -68,6 +68,8 @@ private:
+     /// 글머리: 지금 쓰는 줄에서 m:brk를 달 연산자와 맞출 자리
+     const SmNode* m_pBreakOperator = nullptr;
+     sal_Int32 m_nBreak = 0;
++    /// 글머리: 선형으로 둔 수식이라 따옴표 글도 수식의 글자로 쓴다
++    bool m_bLinear = false;
+     oox::core::OoxmlVersion version;
+     /// needed to determine markup for nested run properties
+     oox::drawingml::DocumentType const m_DocumentType;
+diff --git a/engine/starmath/source/ooxmlimport.cxx b/engine/starmath/source/ooxmlimport.cxx
+index dc5204b..10cc6ad 100644
+--- a/engine/starmath/source/ooxmlimport.cxx
++++ b/engine/starmath/source/ooxmlimport.cxx
+@@ -262,12 +262,56 @@ sal_Int32 SmOoxmlImport::GetFontSizeInHalfPoints() const
+     return nFontSize;
+ }
+ 
++/** 글머리: Word의 "선형"으로 둔 수식인지. 구조 없이 글자만 있고, 맨 앞의 빈 m:r가 SmOoxmlExport가 남긴
++    표시다. 표시가 없어도 구조로 바뀌고 나면 글자로 남지 않는 기호가 있으면 선형이다 */
++static bool lcl_IsLinear( XmlStream aStream )
++{
++    bool bLinear = false;
++    bool bFirst = true;
++    aStream.moveToNextTag();
++    while( !aStream.atEnd() && aStream.currentToken() == OPENING( M_TOKEN( r )))
++    {
++        OUString sText;
++        for( aStream.moveToNextTag();
++             !aStream.atEnd() && aStream.currentToken() != CLOSING( M_TOKEN( r ));
++             aStream.moveToNextTag())
++        {
++            switch( aStream.currentToken())
++            {
++                case OPENING( M_TOKEN( lit )):
++                case OPENING( M_TOKEN( nor )):
++                case OPENING( M_TOKEN( scr )):
++                case OPENING( M_TOKEN( brk )):
++                case OPENING( M_TOKEN( aln )):
++                    return false;
++                case OPENING( M_TOKEN( t )):
++                    sText += aStream.currentTag().text;
++                    break;
++                default:
++                    break;
++            }
++        }
++        if( bFirst && sText.isEmpty())
++            bLinear = true;
++        bFirst = false;
++        for( sal_Int32 i = 0; i < sText.getLength(); ++i )
++            if( std::u16string_view( u"^_\u2524\u251C\u252C\u2534\u2588\u2592\u25A0\u3016\u3017" )
++                    .find( sText[i] ) != std::u16string_view::npos )
++                bLinear = true;
++        if( !aStream.atEnd())
++            aStream.moveToNextTag();
++    }
++    return bLinear && !bFirst && !aStream.atEnd()
++           && aStream.currentToken() == CLOSING( M_TOKEN( oMath ));
++}
++
+ // "toplevel" of reading, there will be oMath (if there was oMathPara, that was
+ // up to the parent component to handle)
+ 
+ // NOT complete
+ OUString SmOoxmlImport::handleStream()
+ {
++    m_bLinear = m_rStream.currentToken() == OPENING( M_TOKEN( oMath )) && lcl_IsLinear( m_rStream );
+     m_rStream.ensureOpeningTag( M_TOKEN( oMath ));
+     OUStringBuffer ret;
+     while( !m_rStream.atEnd() && m_rStream.currentToken() != CLOSING( M_TOKEN( oMath )))
+@@ -282,6 +326,9 @@ OUString SmOoxmlImport::handleStream()
+         ret.append(item);
+     }
+     m_rStream.ensureClosingTag( M_TOKEN( oMath ));
++    // 글의 {}는 빈칸이 아니다
++    if( m_bLinear )
++        return ret.isEmpty() ? OUString() : "%%linear\n" + ret.makeStringAndClear();
+     OUString ret1 = m_sLinesBefore + lcl_AddMissingOperands( getParser(), ret.makeStringAndClear());
+     // Placeholders are written out as nothing (i.e. nothing inside e.g. the <e> element),
+     // which will result in "{}" in the formula text. Fix this up.
+@@ -1091,6 +1138,9 @@ OUString SmOoxmlImport::handleR()
+     }
+     m_rStream.ensureClosingTag( M_TOKEN( r ));
+     const OUString sText = text.makeStringAndClear();
++    if( m_bLinear )
++        return lcl_ApplyColorCommand( quoteLinearText( sText, styString ), sColorCommand,
++            m_sColorCommandInEffect );
+     OUString sFontCommand;
+     if( normal )
+     {
+diff --git a/engine/starmath/source/ooxmlimport.hxx b/engine/starmath/source/ooxmlimport.hxx
+index 57e8e38..0198fe1 100644
+--- a/engine/starmath/source/ooxmlimport.hxx
++++ b/engine/starmath/source/ooxmlimport.hxx
+@@ -69,6 +69,8 @@ private:
+     bool m_bInFunctionName = false;
+     // 글머리: 마지막에 읽은 m:r의 m:brk. SmTableNode::GetBreak()의 수
+     sal_Int32 m_nBreak = -1;
++    // 글머리: 선형으로 둔 수식을 읽는 중
++    bool m_bLinear = false;
+     // 글머리: 강제 줄바꿈 앞에서 끝난 줄들
+     OUString m_sLinesBefore;
+     OUString m_sFunctionNameStyle;
+diff --git a/engine/starmath/source/parse5.cxx b/engine/starmath/source/parse5.cxx
+index cc89f02..1e4e44f 100644
+--- a/engine/starmath/source/parse5.cxx
++++ b/engine/starmath/source/parse5.cxx
+@@ -33,7 +33,10 @@
+ #include <symbol.hxx>
+ #include <cfgitem.hxx>
+ #include <starmathdatabase.hxx>
++#include <node.hxx>
++#include <unicode/uchar.h>
+ 
++#include <memory>
+ #include <stack>
+ #include <string_view>
+ #include <unordered_set>
+@@ -338,6 +341,48 @@ const SmTokenTableEntry* GetTokenTableEntry(const OUString& rName)
+     return nullptr; //not found
+ }
+ 
++OUString quoteText(const OUString& rText)
++{
++    const OUString aEnd = rText.endsWith(u"\\") ? u" \""_ustr : u"\""_ustr;
++    return "\"" + rText.replaceAll(u"\"", u"\\\"") + aEnd;
++}
++
++OUString quoteLinearText(const OUString& rText, std::u16string_view rStyle)
++{
++    if (rText.isEmpty())
++        return OUString();
++    if (rStyle == u"p")
++        return quoteText(rText);
++    if (rStyle == u"b")
++        return "bold " + quoteText(rText);
++    if (rStyle == u"bi")
++        return "bold ital " + quoteText(rText);
++    // \는 뒤의 글자와 떼지 않는다. 따옴표 앞에 놓이면 빈칸이 끼어든다
++    const auto isItalic = [](sal_uInt32 c) { return c == '\\' || u_isalpha(c); };
++    OUStringBuffer aResult;
++    for (sal_Int32 nPos = 0; nPos < rText.getLength();)
++    {
++        const sal_Int32 nStart = nPos;
++        sal_uInt32 cLast = rText.iterateCodePoints(&nPos);
++        const bool bItalic = isItalic(cLast);
++        while (nPos < rText.getLength())
++        {
++            sal_Int32 nNext = nPos;
++            const sal_uInt32 c = rText.iterateCodePoints(&nNext);
++            if (cLast != '\\' && isItalic(c) != bItalic)
++                break;
++            cLast = c;
++            nPos = nNext;
++        }
++        if (nStart > 0)
++            aResult.append(' ');
++        if (bItalic)
++            aResult.append("ital ");
++        aResult.append(quoteText(rText.copy(nStart, nPos - nStart)));
++    }
++    return aResult.makeStringAndClear();
++}
++
+ OUString encloseOrEscapeLiteral(const OUString& string, bool force)
+ {
+     if (string.getLength() == 1 && isSingleCharMathOperator(string[0]))
+@@ -1240,6 +1285,48 @@ sal_Int32 lcl_ReadBreak(std::u16string_view aText)
+                    && aNumber == OUString::number(nBreak)
+                ? nBreak : -1;
+ }
++
++bool lcl_HasLetter(const OUString& rText)
++{
++    for (sal_Int32 nPos = 0; nPos < rText.getLength();)
++        if (u_isalpha(rText.iterateCodePoints(&nPos)))
++            return true;
++    return false;
++}
++
++/** 글머리: 선형인 수식의 ital "x"와 "+2"를, 쳐서 넣은 것과 같은 글로 바꾼다. 명령으로 두면 커서가 그 앞뒤에서
++    한 번씩 더 서고, 일부만 골라도 명령째 골라진다. 곧게 쓴 글자만 따옴표 글로 남는다 */
++void lcl_MergeLinearText(SmNode* pParent)
++{
++    if (!pParent)
++        return;
++    for (size_t i = 0; i < pParent->GetNumSubNodes(); ++i)
++    {
++        SmNode* pChild = pParent->GetSubNode(i);
++        const SmNode* pText = pChild;
++        const bool bItalic = pChild && pChild->GetType() == SmNodeType::Font
++                             && pChild->GetToken().eType == TITALIC;
++        if (bItalic)
++        {
++            pText = pChild->GetSubNode(1);
++            while (pText && pText->GetType() == SmNodeType::Expression
++                   && pText->GetNumSubNodes() == 1)
++                pText = pText->GetSubNode(0);
++        }
++        if (!pText || pText->GetType() != SmNodeType::Text || pText->GetToken().eType != TTEXT
++            || (!bItalic && lcl_HasLetter(pText->GetToken().aText)))
++        {
++            lcl_MergeLinearText(pChild);
++            continue;
++        }
++        SmToken aToken(pText->GetToken());
++        aToken.eType = TIDENT;
++        auto pNew = std::make_unique<SmTextNode>(aToken, bItalic ? FNT_VARIABLE : FNT_NUMBER);
++        pNew->SetSelection(pText->GetSelection());
++        static_cast<SmStructureNode*>(pParent)->SetSubNode(i, pNew.release());
++        delete pChild;
++    }
++}
+ } //end namespace
+ 
+ // grammar
+@@ -1265,6 +1352,13 @@ std::unique_ptr<SmTableNode> SmParser5::DoTable()
+     for (size_t i = 0; i < aBreaks.size(); ++i)
+         if (aBreaks[i] >= 0)
+             xSNode->SetBreak(i + 1, aBreaks[i]);
++    // 글머리: 맨 앞의 "%%linear"는 Word의 선형이다. 다른 LibreOffice는 따옴표 글로 읽는다
++    if (m_aBufferString.startsWith("%%linear\n"))
++    {
++        xSNode->SetLinear(true);
++        if (xSNode->IsLinear())
++            lcl_MergeLinearText(xSNode.get());
++    }
+     return xSNode;
+ }
+ 
+diff --git a/engine/starmath/source/unomodel.cxx b/engine/starmath/source/unomodel.cxx
+index bada4c6..2b52021 100644
+--- a/engine/starmath/source/unomodel.cxx
++++ b/engine/starmath/source/unomodel.cxx
+@@ -39,7 +39,6 @@
+ #include <com/sun/star/beans/PropertyAttribute.hpp>
+ #include <com/sun/star/formula/SymbolDescriptor.hpp>
+ #include <com/sun/star/awt/Size.hpp>
+-#include <comphelper/memorystream.hxx>
+ #include <comphelper/propertysetinfo.hxx>
+ #include <comphelper/propertyvalue.hxx>
+ #include <comphelper/sequence.hxx>
+@@ -52,7 +51,7 @@
+ #include <basegfx/polygon/b2dpolygontools.hxx>
+ #include <editeng/paperinf.hxx>
+ #include <oox/mathml/importutils.hxx>
+-#include <sax/fshelper.hxx>
++#include <oox/mathml/imexport.hxx>
+ #include <unotools/moduleoptions.hxx>
+ #include <tools/mapunit.hxx>
+ #include <tools/stream.hxx>
+@@ -67,7 +66,7 @@
+ #include <smmod.hxx>
+ #include <parse5.hxx>
+ #include <visitors.hxx>
+-#include "ooxmlimport.hxx"
++#include "mathform.hxx"
+ #include <cfgitem.hxx>
+ 
+ using namespace ::cppu;
+@@ -1298,15 +1297,6 @@ struct MathDevice
+     MathDevice& operator=(const MathDevice&) = delete;
+ };
+ 
+-OUString lcl_readMathCommands(std::vector<oox::formulaimport::XmlStreamBuilder> aFormulas)
+-{
+-    OUString aText;
+-    for (oox::formulaimport::XmlStreamBuilder& rFormula : aFormulas)
+-        aText += (aText.isEmpty() ? u""_ustr : u" newline "_ustr)
+-                 + SmOoxmlImport(rFormula).ConvertToStarMath();
+-    return aText;
+-}
+-
+ SmFormat lcl_createMathFormat(const OUString& rXml)
+ {
+     SmFormat aFormat(SmModule::get()->GetConfig()->GetStandardFormat());
+@@ -1346,27 +1336,14 @@ SmTableNode& lcl_getArrangedTree(SmDocShell& rDocShell)
+ /// 글머리: 지금 수식을 rOriginal의 겉에 넣은 OMML
+ OUString lcl_writeMath(SmDocShell& rDocShell, const OUString& rOriginal)
+ {
+-    const rtl::Reference<comphelper::UNOMemoryStream> xStream(new comphelper::UNOMemoryStream);
+-    const auto pSerializer = std::make_shared<sax_fastparser::FastSerializerHelper>(
+-        xStream->getOutputStream(), false);
+-    rDocShell.writeFormulaOoxml(pSerializer, oox::core::ISOIEC_29500_2008,
+-                                oox::drawingml::DOCUMENT_PPTX,
+-                                oox::FormulaImExportBase::eFormulaAlign::INLINE);
+-    pSerializer->endDocument();
+-    uno::Sequence<sal_Int8> aBytes;
+-    const sal_Int32 nLength = static_cast<sal_Int32>(xStream->getLength());
+-    xStream->seek(0);
+-    xStream->readBytes(aBytes, nLength);
+-    return oox::formulaimport::replaceMathContent(
+-        rOriginal, OUString(reinterpret_cast<const char*>(aBytes.getConstArray()),
+-                            aBytes.getLength(), RTL_TEXTENCODING_UTF8));
++    return mathform::writeMath(lcl_getArrangedTree(rDocShell), rOriginal);
+ }
+ }
+ 
+ bool SmModel::layoutMath(const OUString& rXml, editeng::MathLayout& rLayout)
+ {
+     SolarMutexGuard aGuard;
+-    const OUString aText = lcl_readMathCommands(oox::formulaimport::readMathXml(rXml));
++    const OUString aText = mathform::readCommands(oox::formulaimport::readMathXml(rXml));
+     if (aText.isEmpty())
+         return false;
+ 
+@@ -1419,7 +1396,7 @@ bool SmModel::startEdit(const editeng::MathField& rField, Color aTextColor)
+     if ((!rField.IsEdited() || !bOwnColors)
+         && !oox::formulaimport::dropMathTextColor(aFormulas, !bOwnColors))
+         return false;
+-    const OUString aCommands = lcl_readMathCommands(std::move(aFormulas));
++    const OUString aCommands = mathform::readCommands(std::move(aFormulas));
+     if (aCommands.isEmpty())
+         return false;
+ 
+@@ -1519,6 +1496,18 @@ void SmModel::insertCommand(const OUString& rCommand)
+         GetSmDocShell()->GetCursor().InsertCommandText(rCommand, true);
+ }
+ 
++bool SmModel::convertForm(const OUString& rForm)
++{
++    SolarMutexGuard aGuard;
++    return m_oMathEdit && mathform::apply(*GetSmDocShell(), rForm);
++}
++
++OUString SmModel::getFormulaInForm(const OUString& rForm)
++{
++    SolarMutexGuard aGuard;
++    return isFormulaEditable() ? mathform::convert(*GetSmDocShell(), rForm) : OUString();
++}
++
+ editeng::MathEditState SmModel::getEditState()
+ {
+     SolarMutexGuard aGuard;
+diff --git a/engine/starmath/source/view.cxx b/engine/starmath/source/view.cxx
+index 581e8c0..313a6fe 100644
+--- a/engine/starmath/source/view.cxx
++++ b/engine/starmath/source/view.cxx
+@@ -90,6 +90,7 @@
+ #include <mathmlimport.hxx>
+ #include <cursor.hxx>
+ #include "accessibility.hxx"
++#include "mathform.hxx"
+ #include <svl/hint.hxx>
+ #include <ElementsDockingWindow.hxx>
+ #include <NotebookbarElements.hxx>
+@@ -672,6 +673,12 @@ SmBracketType BracketTypeOf(sal_uInt32 c)
+ 
+ bool SmInputChar(sal_uInt32 c, SmCursor& rCursor, OutputDevice& rDevice)
+ {
++    // 글머리: 선형인 수식에서는 /도 글자다
++    if (c != 0 && rCursor.IsLinear())
++    {
++        rCursor.InsertText(OUString(&c, 1));
++        return true;
++    }
+     if (c != 0 && (rCursor.AutoCorrectWord(c) || rCursor.AutoCorrectSymbol(c)))
+         return true;
+ 
+@@ -1621,6 +1628,15 @@ void SmViewShell::Execute(SfxRequest& rReq)
+             }
+             break;
+ 
++        case SID_MATH_FORM:
++            if (const SfxStringItem* pForm = rReq.GetArg(SID_MATH_FORM);
++                pForm && IsInlineEditEnabled())
++            {
++                mathform::apply(*GetDoc(), pForm->GetValue());
++                GetGraphicWidget().GrabFocus();
++            }
++            break;
++
+         case SID_INSERTSPECIAL:
+         {
+             const SfxStringItem& rItem = rReq.GetArgs()->Get(SID_INSERTSPECIAL);
+diff --git a/engine/starmath/source/visitors.cxx b/engine/starmath/source/visitors.cxx
+index 98c49fa..957a0b8 100644
+--- a/engine/starmath/source/visitors.cxx
++++ b/engine/starmath/source/visitors.cxx
+@@ -1970,6 +1970,10 @@ void SmNodeToTextVisitor::Visit( SmTableNode* pNode )
+         Separate( );
+         Append(u"}");
+     } else { //Assume it's a toplevel table, containing lines
++        // 글머리: 읽는 곳은 SmParser5::DoTable()
++        mbLinear = pNode->IsLinear();
++        if( mbLinear )
++            Append(u"%%linear\n");
+         bool bFirst = true;
+         for( size_t i = 0; i < pNode->GetNumSubNodes(); ++i )
+         {
+@@ -2410,13 +2414,6 @@ void SmNodeToTextVisitor::Visit( SmPlaceNode* )
+ 
+ namespace
+ {
+-// 글머리: 닫는 따옴표 앞의 \는 그 따옴표를 글로 만드므로 빈칸을 둔다
+-OUString lcl_quoteText(const OUString& rText)
+-{
+-    const OUString aEnd = rText.endsWith(u"\\") ? u" \""_ustr : u"\""_ustr;
+-    return "\"" + rText.replaceAll(u"\"", u"\\\"") + aEnd;
+-}
+-
+ /** 글머리: or, in, over처럼 글자로 친 예약어를 o r로 띄어 쓴다. 붙여 쓰면 다시 읽을 때 명령이 된다.
+     따옴표를 쓰면 기울임을 잃는다. sin 같은 함수 이름은 읽어도 같은 글이라 그대로 둔다 */
+ OUString lcl_spellOutKeywords(const OUString& rText)
+@@ -2492,14 +2489,24 @@ void SmNodeToTextVisitor::Visit( SmTextNode* pNode )
+     SmTokenType type = pNode->GetToken( ).eType;
+     switch(type){
+         case TTEXT:
+-            Append(lcl_quoteText(pNode->GetToken().aText));
++            Append(quoteText(pNode->GetToken().aText));
+             break;
+         case TNUMBER:
+         case TIDENT:
++            if (mbLinear)
++            {
++                const bool bBraces = lcl_isCommandOperand(pNode, mbKeepGroups);
++                if (bBraces)
++                    Append(u"{ ");
++                Append(quoteLinearText(pNode->GetToken().aText, {}));
++                if (bBraces)
++                    Append(u" }");
++                break;
++            }
+             // 글머리: 맨 글로 적은 \와 "는 다시 읽을 때 뒤의 글까지 사라진다
+             if (const OUString& rText = pNode->GetToken().aText;
+                 rText.indexOf('\\') >= 0 || rText.indexOf('"') >= 0)
+-                Append(lcl_quoteText(rText));
++                Append(quoteText(rText));
+             else
+             {
+                 const OUString aText = lcl_spellOutKeywords(rText);

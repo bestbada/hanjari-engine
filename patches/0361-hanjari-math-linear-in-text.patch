@@ -1,0 +1,464 @@
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+index d44a76c..d7fee64 100644
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -5571,6 +5571,34 @@ void COKitDocumentImpl::postUnoCommand(const char* pCommand, const char* pArgume
+         }
+     }
+ 
++    // 글머리: 선형과 전문가. 고치고 있는 수식 하나면 그 편집기로 보내고, 수식 개체는 아래에서 수식으로 간다
++    if (aCommand == ".uno:HanjariMathForm")
++    {
++        OUString aForm;
++        for (const beans::PropertyValue& rArgument : aPropertyValuesVector)
++            if (rArgument.Name == "Form")
++                rArgument.Value >>= aForm;
++        const bool bAll = aForm.indexOf("all") >= 0;
++        SfxInPlaceClient* pClient = pViewShell->GetIPClient();
++        if (bAll && pClient)
++            pClient->DeactivateObject();
++        if (bAll || !pClient)
++        {
++            if (getDocumentType() == COKitDocumentType::TEXT)
++                comphelper::dispatchCommand(aCommand, pViewShell->GetController(),
++                                            comphelper::containerToSequence(aPropertyValuesVector));
++            else if (SdrView* pDrawView = pViewShell->GetDrawView())
++            {
++                OutlinerView* pTextEditView = pDrawView->GetTextEditOutlinerView();
++                if (bAll)
++                    pDrawView->ConvertMathForm(aForm);
++                else if (pTextEditView && pTextEditView->GetEditView().ConvertMathForm(aForm))
++                    pDrawView->GetModel().SetChanged();
++            }
++            return;
++        }
++    }
++
+     // 글머리: 수식의 인라인/디스플레이는 수식이 아니라 그것을 담은 Word 문서가 바꾸므로, 고치고 있으면 끝낸다
+     if (aCommand == ".uno:HanjariMathDisplay")
+     {
+diff --git a/engine/editeng/source/editeng/editeng.cxx b/engine/editeng/source/editeng/editeng.cxx
+index 2e624a2..2ea2a83 100644
+--- a/engine/editeng/source/editeng/editeng.cxx
++++ b/engine/editeng/source/editeng/editeng.cxx
+@@ -1537,6 +1537,11 @@ bool EditEngine::UpdateFieldsOnly()
+     return getImpl().UpdateFields();
+ }
+ 
++bool EditEngine::ConvertMathForm(const OUString& rForm)
++{
++    return getImpl().ConvertMathForm(rForm);
++}
++
+ void EditEngine::RemoveFields( const std::function<bool ( const SvxFieldData* )>& isFieldData )
+ {
+     getImpl().UpdateFields();
+diff --git a/engine/editeng/source/editeng/editview.cxx b/engine/editeng/source/editeng/editview.cxx
+index 9eae0bf..7b5de46 100644
+--- a/engine/editeng/source/editeng/editview.cxx
++++ b/engine/editeng/source/editeng/editview.cxx
+@@ -595,6 +595,8 @@ bool EditView::InsertMathCommand(const OUString& rCommand)
+     return getImpl().MathInsertCommand(rCommand);
+ }
+ 
++bool EditView::ConvertMathForm(const OUString& rForm) { return getImpl().MathConvertForm(rForm); }
++
+ bool EditView::InsertMath() { return getImpl().InsertMath(); }
+ 
+ void EditView::EndMathEdit() { getImpl().EndMathEdit(); }
+diff --git a/engine/editeng/source/editeng/impedit.hxx b/engine/editeng/source/editeng/impedit.hxx
+index 1b1ff5e..8f88652 100644
+--- a/engine/editeng/source/editeng/impedit.hxx
++++ b/engine/editeng/source/editeng/impedit.hxx
+@@ -458,6 +458,8 @@ public:
+     /// 글이 아니라 고치고 있는 수식에 넣었으면 true
+     bool MathInsertText(const OUString& rText);
+     bool MathInsertCommand(const OUString& rCommand);
++    /// 고치고 있는 수식을 선형이나 전문가로 바꾼다. 수식을 고치는 중이 아니면 false
++    bool MathConvertForm(const OUString& rForm);
+     /// 커서 자리에 빈 수식을 넣고 고치기를 시작한다
+     bool InsertMath();
+     /// 서식을 줄 범위. 수식 안에는 부분 서식이 없어 수식 전체다. 서식을 준 뒤에 EndMathFormat()을 부른다
+@@ -1264,6 +1266,8 @@ public:
+     std::optional<MathPlace> GetMathPlace(EditPaM aField);
+     /// 글머리: 글자 속성과 다른 글의 자리를 건드리지 않고 필드의 내용만 바꾼다
+     void ReplaceField(EditPaM aField, const SvxFieldItem& rItem);
++    /// 글머리: 모든 수식을 선형이나 전문가로 바꾼다. 실행 취소는 부르는 쪽이 남긴다. 바뀐 것이 있으면 true
++    bool ConvertMathForm(const OUString& rForm);
+     // 글머리: 글 속 수식의 실행 취소도 넣는다
+     void InsertUndo(std::unique_ptr<EditUndo> pUndo, bool bTryMerge = false);
+     tools::Rectangle GetEditCursor(ParaPortion const& rPortion, EditLine const& rLine, sal_Int32 nIndex, CursorFlags aFlags);
+diff --git a/engine/editeng/source/editeng/impmathedit.cxx b/engine/editeng/source/editeng/impmathedit.cxx
+index 52819da..4ee921e 100644
+--- a/engine/editeng/source/editeng/impmathedit.cxx
++++ b/engine/editeng/source/editeng/impmathedit.cxx
+@@ -22,6 +22,7 @@
+ #include <editeng/editview.hxx>
+ #include <editeng/eerdll.hxx>
+ #include <editeng/flditem.hxx>
++#include <editeng/svxfont.hxx>
+ #include <vcl/commandevent.hxx>
+ #include <vcl/event.hxx>
+ #include <vcl/keycodes.hxx>
+@@ -73,6 +74,37 @@ tools::Rectangle lcl_toDocRect(const MathPlace& rPlace, const basegfx::B2DRange&
+ }
+ }
+ 
++/// 화면 없는 수식 편집기. 없으면 nullptr이고, 있으면 rxModel을 lcl_closeMathModel()로 닫아야 한다
++static editeng::MathLayouter* lcl_openMathModel(uno::Reference<uno::XInterface>& rxModel)
++{
++    try
++    {
++        rxModel = editeng::MathLayouter::createModel();
++        const uno::Reference<frame::XLoadable> xLoadable(rxModel, uno::UNO_QUERY_THROW);
++        xLoadable->initNew();
++        return dynamic_cast<editeng::MathLayouter*>(rxModel.get());
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("editeng", "no math editor");
++    }
++    return nullptr;
++}
++
++static void lcl_closeMathModel(uno::Reference<uno::XInterface>& rxModel)
++{
++    try
++    {
++        if (const uno::Reference<util::XCloseable> xClose{ rxModel, uno::UNO_QUERY })
++            xClose->close(false);
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("editeng", "math editor is not closed");
++    }
++    rxModel.clear();
++}
++
+ void editeng::showMathNotEditable(weld::Window* pParent)
+ {
+     // 닫히면 비므로, 떠 있는 동안 다시 눌러도 겹쳐 쌓이지 않는다
+@@ -158,19 +190,7 @@ bool ImpEditView::StartMathEdit(const EditPaM& rField)
+         return false;
+ 
+     if (!mpMathEditor)
+-    {
+-        try
+-        {
+-            mxMathModel = editeng::MathLayouter::createModel();
+-            const uno::Reference<frame::XLoadable> xLoadable(mxMathModel, uno::UNO_QUERY_THROW);
+-            xLoadable->initNew();
+-            mpMathEditor = dynamic_cast<editeng::MathLayouter*>(mxMathModel.get());
+-        }
+-        catch (const uno::Exception&)
+-        {
+-            TOOLS_WARN_EXCEPTION("editeng", "no math editor");
+-        }
+-    }
++        mpMathEditor = lcl_openMathModel(mxMathModel);
+     if (!mpMathEditor || !mpMathEditor->startEdit(*pField, oPlace->aTextColor))
+         return false;
+ 
+@@ -309,6 +329,20 @@ bool ImpEditView::MathInsertCommand(const OUString& rCommand)
+     return true;
+ }
+ 
++bool ImpEditView::MathConvertForm(const OUString& rForm)
++{
++    CheckMathEdit();
++    if (!mpMathField)
++        return false;
++    if (mpMathEditor->convertForm(rForm))
++    {
++        const auto pLayout = mpMathEditor->getEditState().mpLayout;
++        mpMathEditor->moveTo(basegfx::B2DPoint(pLayout ? pLayout->mfWidth : 0, 0), false);
++        ShowMathEdit();
++    }
++    return true;
++}
++
+ bool ImpEditView::MathClipboard(KeyFuncType eFunction)
+ {
+     CheckMathEdit();
+@@ -616,16 +650,45 @@ bool ImpEditView::MathSetCursor(const Point& rPos, bool bPoint, bool bClearMark)
+ void ImpEditView::CloseMathModel()
+ {
+     mpMathEditor = nullptr;
+-    try
+-    {
+-        if (const uno::Reference<util::XCloseable> xClose{ mxMathModel, uno::UNO_QUERY })
+-            xClose->close(false);
+-    }
+-    catch (const uno::Exception&)
++    lcl_closeMathModel(mxMathModel);
++}
++
++bool ImpEditEngine::ConvertMathForm(const OUString& rForm)
++{
++    uno::Reference<uno::XInterface> xModel;
++    editeng::MathLayouter* pEditor = nullptr;
++    bool bChanged = false;
++    EditDoc& rDoc = GetEditDoc();
++    for (sal_Int32 nPara = 0; nPara < rDoc.Count(); ++nPara)
+     {
+-        TOOLS_WARN_EXCEPTION("editeng", "math editor is not closed");
++        ContentNode& rNode = rDoc.GetObject(nPara);
++        const EditCharAttrib* pFeature = rNode.GetCharAttribs().FindFeature(0);
++        while (pFeature)
++        {
++            const sal_Int32 nPos = pFeature->GetStart();
++            const EditPaM aField(rNode, nPos);
++            if (const editeng::MathField* pField = lcl_getMathField(aField))
++            {
++                if (!xModel)
++                    pEditor = lcl_openMathModel(xModel);
++                SvxFont aFont;
++                SeekCursor(&rNode, nPos + 1, aFont);
++                // 고칠 수 없는 수식은 건너뛴다
++                if (pEditor && pEditor->startEdit(*pField, aFont.GetColor())
++                    && pEditor->convertForm(rForm))
++                {
++                    const editeng::MathEditState aState = pEditor->getEditState();
++                    ReplaceField(aField, SvxFieldItem(editeng::MathField(aState.maXml, aState.maText,
++                                                                         aFont.GetColor(), nullptr),
++                                                      EE_FEATURE_FIELD));
++                    bChanged = true;
++                }
++            }
++            pFeature = rNode.GetCharAttribs().FindFeature(nPos + 1);
++        }
+     }
+-    mxMathModel.clear();
++    lcl_closeMathModel(xModel);
++    return bChanged;
+ }
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/include/editeng/editeng.hxx b/engine/include/editeng/editeng.hxx
+index 170234c..2ed7756 100644
+--- a/engine/include/editeng/editeng.hxx
++++ b/engine/include/editeng/editeng.hxx
+@@ -499,6 +499,9 @@ public:
+     virtual bool    ConvertNextDocument();
+ 
+     bool            UpdateFields();
++    /** 글머리: 글 속의 모든 수식을 Word의 "선형"이나 "전문가"로 바꾼다. 고칠 수 없거나 해석하지 못하는 수식은
++        그대로 둔다. 실행 취소는 부르는 쪽이 남긴다. 바뀐 것이 있으면 true */
++    bool            ConvertMathForm(const OUString& rForm);
+     SAL_DLLPRIVATE bool            UpdateFieldsOnly();
+     void            RemoveFields( const std::function<bool ( const SvxFieldData* )>& isFieldData = [] (const SvxFieldData* ){return true;} );
+ 
+diff --git a/engine/include/editeng/editview.hxx b/engine/include/editeng/editview.hxx
+index d98ae47..a85342e 100644
+--- a/engine/include/editeng/editview.hxx
++++ b/engine/include/editeng/editview.hxx
+@@ -267,6 +267,9 @@ public:
+     bool IsMathEdit() const;
+     /// 글머리: 고치고 있는 수식에 StarMath 명령을 넣는다. 수식을 고치는 중이 아니면 false
+     bool InsertMathCommand(const OUString& rCommand);
++    /** 글머리: 고치고 있는 수식을 Word의 "선형"이나 "전문가"로 바꾼다. rForm은 .uno:HanjariMathForm의 인수.
++        수식을 고치는 중이 아니면 false */
++    bool ConvertMathForm(const OUString& rForm);
+     /// 글머리: 커서 자리에 빈 수식을 넣고 고치기를 시작한다. 수식 모듈을 쓸 수 없으면 false
+     bool InsertMath();
+     /// 글머리: 글 고치기를 끝내기 전에 부른다
+diff --git a/engine/include/svx/svdedxv.hxx b/engine/include/svx/svdedxv.hxx
+index af244c4..f9223a2 100644
+--- a/engine/include/svx/svdedxv.hxx
++++ b/engine/include/svx/svdedxv.hxx
+@@ -186,6 +186,9 @@ protected:
+ 
+     virtual ~SdrObjEditView() override;
+ 
++    /// 글머리: 문서가 고치지 못하게 막아 둔 개체인지
++    virtual bool IsProtectedByDocument(const SdrObject&) const { return false; }
++
+ public:
+ 
+     // used to call the old ImpPaintOutlinerView. Will be replaced when the
+@@ -249,6 +252,11 @@ public:
+     virtual SdrEndTextEditKind SdrEndTextEdit(bool bDontDeleteReally = false);
+     virtual bool IsTextEdit() const final override;
+ 
++    /** 글머리: 문서에 있는 글 속 수식을 모두 Word의 "선형"이나 "전문가"로 바꾸고 실행 취소 한 번으로 남긴다.
++        글 고치기는 끝낸다. rForm은 .uno:HanjariMathForm의 인수.
++        shortcut: 마스터와 스마트아트, 개체로 넣은 수식은 바꾸지 않는다, 거기에 수식을 쓰는 문서가 있으면 더한다 */
++    void ConvertMathForm(const OUString& rForm);
++
+     // This method returns true, if the point rHit is inside the
+     // objectspace or the OutlinerView.
+     bool IsTextEditHit(const Point& rHit) const;
+diff --git a/engine/sc/qa/unit/subsequent_export_test5.cxx b/engine/sc/qa/unit/subsequent_export_test5.cxx
+index afa0fe6..8c64781 100644
+--- a/engine/sc/qa/unit/subsequent_export_test5.cxx
++++ b/engine/sc/qa/unit/subsequent_export_test5.cxx
+@@ -44,6 +44,8 @@
+ #include <svx/svdoedge.hxx>
+ #include <svx/svdotext.hxx>
+ #include <svx/svdpage.hxx>
++#include <svx/svdview.hxx>
++#include <sfx2/viewsh.hxx>
+ 
+ #include <com/sun/star/chart2/XChartDocument.hpp>
+ #include <com/sun/star/chart2/XChartTypeContainer.hpp>
+@@ -2133,6 +2135,41 @@ CPPUNIT_TEST_FIXTURE(ScExportTest5, testMathFields)
+     assertXPath(pDoc, aRuns + "[2]/a:rPr/a:solidFill/a:srgbClr", "val", u"FF0000");
+ }
+ 
++CPPUNIT_TEST_FIXTURE(ScExportTest5, testMathForm)
++{
++    // 글머리: "전체 - 선형"과 "전체 - 전문가"는 문서의 글 속 수식을 모두 바꾸고 한 번에 되돌아간다
++    createScDoc("xlsx/math-fields.xlsx");
++    const auto check = [this](const int nExpected) {
++        save(TestFilter::XLSX);
++        xmlDocUniquePtr pDoc = parseExport(u"xl/drawings/drawing1.xml"_ustr);
++        CPPUNIT_ASSERT(pDoc);
++        assertXPath(pDoc, "//mc:Choice//a14:m", 3);
++        for (const char* pStructure : { "m:f", "m:sSup", "m:rad" })
++            assertXPath(pDoc, "//mc:Choice//a14:m//"_ostr + pStructure, nExpected);
++    };
++    const auto convert = [](const OUString& rForm) {
++        SdrView* pView = SfxViewShell::Current()->GetDrawView();
++        CPPUNIT_ASSERT(pView);
++        pView->ConvertMathForm(rForm);
++    };
++    check(1);
++    convert(u"all-linear"_ustr);
++    check(0);
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    check(1);
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    check(0);
++    convert(u"all-professional"_ustr);
++    check(1);
++
++    // 보호한 시트는 바꾸지 않는다
++    ScTableProtection aProtect;
++    aProtect.setProtected(true);
++    getScDoc()->SetTabProtection(0, &aProtect);
++    convert(u"all-linear"_ustr);
++    check(1);
++}
++
+ CPPUNIT_PLUGIN_IMPLEMENT();
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
+diff --git a/engine/sc/source/ui/inc/drawview.hxx b/engine/sc/source/ui/inc/drawview.hxx
+index 64dca85..aa12dcd 100644
+--- a/engine/sc/source/ui/inc/drawview.hxx
++++ b/engine/sc/source/ui/inc/drawview.hxx
+@@ -85,6 +85,9 @@ public:
+ 
+     virtual SdrEndTextEditKind SdrEndTextEdit( bool bDontDeleteReally = false ) override;
+ 
++    /// 글머리: 보호된 시트의 개체
++    virtual bool    IsProtectedByDocument(const SdrObject& rObj) const override;
++
+     void            MarkDropObj( SdrObject* pObj );
+ 
+     void            SetMarkedToLayer( SdrLayerID nLayerNo );
+diff --git a/engine/sc/source/ui/view/drawview.cxx b/engine/sc/source/ui/view/drawview.cxx
+index ccb802b..da564db 100644
+--- a/engine/sc/source/ui/view/drawview.cxx
++++ b/engine/sc/source/ui/view/drawview.cxx
+@@ -605,6 +605,13 @@ SdrEndTextEditKind ScDrawView::SdrEndTextEdit( bool bDontDeleteReally )
+     return eRet;
+ }
+ 
++bool ScDrawView::IsProtectedByDocument(const SdrObject& rObj) const
++{
++    // 시트마다 그림 쪽이 하나다
++    const SdrPage* pPage = rObj.getSdrPageFromSdrObject();
++    return pPage && rDoc.IsTabProtected(static_cast<SCTAB>(pPage->GetPageNum()));
++}
++
+ void ScDrawView::ModelHasChanged()
+ {
+     SdrObject* pEditObj = GetTextEditObject();
+diff --git a/engine/svx/source/svdraw/svdedxv.cxx b/engine/svx/source/svdraw/svdedxv.cxx
+index 66950e1..c2d75eb 100644
+--- a/engine/svx/source/svdraw/svdedxv.cxx
++++ b/engine/svx/source/svdraw/svdedxv.cxx
+@@ -22,6 +22,7 @@
+ #include <editeng/editeng.hxx>
+ #include <editeng/editobj.hxx>
+ #include <editeng/editstat.hxx>
++#include <editeng/MathField.hxx>
+ #include <editeng/outlobj.hxx>
+ #include <editeng/unotext.hxx>
+ #include <o3tl/deleter.hxx>
+@@ -35,6 +36,7 @@
+ #include <svx/diagram/DiagramHelper_svx.hxx>
+ #include <svx/svdogrp.hxx>
+ #include <svx/svdetc.hxx>
++#include <svx/svditer.hxx>
+ #include <svx/svdotable.hxx>
+ #include <svx/svdotext.hxx>
+ #include <svx/svdoutl.hxx>
+@@ -78,6 +80,8 @@
+ #include <svx/sdr/contact/viewcontact.hxx>
+ 
+ #include <memory>
++#include <optional>
++#include <utility>
+ 
+ SdrObjEditView::SdrObjEditView(SdrModel& rSdrModel, OutputDevice* pOut)
+     : SdrGlueEditView(rSdrModel, pOut)
+@@ -3401,6 +3405,57 @@ void SdrObjEditView::ApplyFormatPaintBrushToText(SfxItemSet const& rFormatSet, S
+     rTextObj.NbcSetOutlinerParaObjectForText(std::move(pTemp), pText);
+ }
+ 
++void SdrObjEditView::ConvertMathForm(const OUString& rForm)
++{
++    SdrEndTextEdit();
++    SdrModel& rModel = GetModel();
++    const bool bUndo = IsUndoEnabled();
++    bool bChanged = false;
++    for (sal_uInt16 nPage = 0; nPage < rModel.GetPageCount(); ++nPage)
++    {
++        SdrObjListIter aIter(rModel.GetPage(nPage), SdrIterMode::DeepNoGroups);
++        while (aIter.IsMore())
++        {
++            SdrTextObj* pObj = DynCastSdrTextObj(aIter.Next());
++            if (!pObj || pObj->IsLinkedText() || IsProtectedByDocument(*pObj)
++                || (SdrObject::useAdvancedDiagramFeatures() && diagramOfShape(*pObj)))
++                continue;
++            bool bObjChanged = false;
++            for (sal_Int32 nText = 0; nText < pObj->getTextCount(); ++nText)
++            {
++                SdrText* pText = pObj->getText(nText);
++                const OutlinerParaObject* pOld = pText ? pText->GetOutlinerParaObject() : nullptr;
++                if (!pOld || !pOld->GetTextObject().HasField(editeng::MathField::CLASS_ID))
++                    continue;
++                SdrOutliner& rOutliner = pObj->ImpGetDrawOutliner();
++                rOutliner.SetText(*pOld);
++                std::optional<OutlinerParaObject> oNew;
++                if (rOutliner.GetEditEngine().ConvertMathForm(rForm))
++                    oNew = rOutliner.CreateParaObject();
++                rOutliner.Clear();
++                if (!oNew)
++                    continue;
++                if (!bChanged && bUndo)
++                    BegUndo(SvxResId(STR_UndoObjSetText), pObj->TakeObjNameSingul());
++                if (bUndo)
++                    AddUndo(rModel.GetSdrUndoFactory().CreateUndoObjectSetText(*pObj, nText));
++                pObj->NbcSetOutlinerParaObjectForText(std::move(oNew), pText);
++                bChanged = bObjChanged = true;
++            }
++            if (bObjChanged)
++            {
++                pObj->SetChanged();
++                pObj->BroadcastObjectChange();
++            }
++        }
++    }
++    if (!bChanged)
++        return;
++    if (bUndo)
++        EndUndo();
++    rModel.SetChanged();
++}
++
+ void SdrObjEditView::DisposeUndoManager()
+ {
+     if (mpTextEditOutliner)

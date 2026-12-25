@@ -1,0 +1,26 @@
+diff --git a/engine/svx/source/dialog/ThemeColorsPaneBase.cxx b/engine/svx/source/dialog/ThemeColorsPaneBase.cxx
+--- a/engine/svx/source/dialog/ThemeColorsPaneBase.cxx
++++ b/engine/svx/source/dialog/ThemeColorsPaneBase.cxx
+@@ -11,6 +11,8 @@
+ #include <docmodel/theme/ColorSet.hxx>
+ #include <docmodel/theme/Theme.hxx>
+ #include <svx/ColorSets.hxx>
++#include <svx/dialmgr.hxx>
++#include <unotools/resmgr.hxx>
+ #include <vcl/virdev.hxx>
+ #include <tools/color.hxx>
+ 
+@@ -88,6 +90,13 @@
+             Bitmap aBitmap(pVirDev->GetBitmap(Point(0, 0), pVirDev->GetOutputSizePixel()));
+             OUString sId = OUString::number(i);
+             OUString sName = rColorSet.getName();
++            // 글머리: 문서에 적히는 이름은 두고 보이는 이름만 번역한다. 번역이 없으면 그대로 나온다
++            OString sAsciiName;
++            if (!sName.isEmpty()
++                && sName.convertToString(&sAsciiName, RTL_TEXTENCODING_ASCII_US,
++                                         RTL_UNICODETOTEXT_FLAGS_UNDEFINED_ERROR
++                                             | RTL_UNICODETOTEXT_FLAGS_INVALID_ERROR))
++                sName = SvxResId(TranslateId("RID_HANJARI_THEME_NAME", sAsciiName.getStr()));
+             mxIconViewThemeColors->insert(-1, &sName, &sId, &aBitmap, nullptr);
+ 
+             if (nFirstVisiblePos < 0)

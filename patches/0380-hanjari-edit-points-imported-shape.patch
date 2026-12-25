@@ -1,0 +1,55 @@
+diff --git a/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx b/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx
+--- a/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx
++++ b/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx
+@@ -2841,6 +2841,14 @@
+         mrSdrObjCustomShape.GetMergedItem(SDRATTR_CUSTOMSHAPE_GEOMETRY));
+     if (const Any* pAny = rItem.GetPropertyValueByName(u"HanjariPoints"_ustr))
+         *pAny >>= bShown;
++    else if (const Any* pType = rItem.GetPropertyValueByName(u"Type"_ustr))
++    {
++        // 켠 채 저장한 파일에는 위의 표시가 없다. PowerPoint의 자유형에는 조절점이 없으므로,
++        // 조절점이 있으면 켜 둔 것으로 본다
++        OUString sType;
++        *pType >>= sType;
++        bShown = sType == "ooxml-non-primitive" && m_seqHandles.hasElements();
++    }
+     return bShown;
+ }
+ 
+@@ -2860,6 +2868,27 @@
+     // 면이 여럿인 도형(정육면체 등)은 묶음으로 나와 여기서 걸러진다
+     const rtl::Reference<SdrObject> xOutline(CreatePathObj(false));
+     const SdrPathObj* pPath = dynamic_cast<const SdrPathObj*>(xOutline.get());
++    bool bFillApart = false;
++    const SdrObjList* pParts = xOutline ? xOutline->GetSubList() : nullptr;
++    if (pParts && pParts->GetObjCount() == 2)
++    {
++        // 파일에서 읽은 도형과 열린 길은 면 하나도 채움과 선 두 개체로 나온다. 모양이 같으면 하나로 본다
++        const SdrPathObj* pFill = dynamic_cast<const SdrPathObj*>(pParts->GetObj(0));
++        const SdrPathObj* pLine = dynamic_cast<const SdrPathObj*>(pParts->GetObj(1));
++        if (pFill && pLine
++            && pLine->GetMergedItem(XATTR_FILLSTYLE).GetValue() == drawing::FillStyle_NONE)
++        {
++            basegfx::B2DPolyPolygon aFill(pFill->GetPathPoly());
++            basegfx::B2DPolyPolygon aLine(pLine->GetPathPoly());
++            aFill.setClosed(true);
++            aLine.setClosed(true);
++            if (aFill == aLine)
++            {
++                pPath = pLine;
++                bFillApart = true;
++            }
++        }
++    }
+     if (!pPath)
+         return std::nullopt;
+     basegfx::B2DPolyPolygon aPolyPolygon(basegfx::utils::simplifyCurveSegments(pPath->GetPathPoly()));
+@@ -2978,7 +3007,7 @@
+         return std::nullopt;
+ 
+     // 채우지 않거나 선을 긋지 않던 길은 그대로 둔다
+-    if (m_bFilled
++    if (m_bFilled && !bFillApart
+         && pPath->GetMergedItem(XATTR_FILLSTYLE).GetValue() == drawing::FillStyle_NONE)
+         aAddSegment(NOFILL, 0);
+     if (m_bStroked

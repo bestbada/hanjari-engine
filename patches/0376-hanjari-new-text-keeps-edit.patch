@@ -1,0 +1,29 @@
+diff --git a/engine/sd/source/ui/func/futext.cxx b/engine/sd/source/ui/func/futext.cxx
+--- a/engine/sd/source/ui/func/futext.cxx
++++ b/engine/sd/source/ui/func/futext.cxx
+@@ -540,9 +540,6 @@ void FuText::ImpSetAttributesForNewTextObject(SdrTextObj* pTxtObj, sal_uInt16 nS
+         aSet.Put(makeSdrTextAutoGrowHeightItem(true));
+         pTxtObj->SetMergedItemSet(aSet);
+         pTxtObj->AdjustTextFrameWidthAndHeight();
+-        const SfxViewShell* pCurrentViewShell = SfxViewShell::Current();
+-        if (pCurrentViewShell && (pCurrentViewShell->isKitMobilePhone() || pCurrentViewShell->isKitTablet()))
+-            pTxtObj->SetText(SdResId(STR_PRESOBJ_TEXT_EDIT_MOBILE));
+     }
+     else if( nSlotId == SID_ATTR_CHAR_VERTICAL )
+     {
+diff --git a/engine/sd/source/ui/view/drviewse.cxx b/engine/sd/source/ui/view/drviewse.cxx
+--- a/engine/sd/source/ui/view/drviewse.cxx
++++ b/engine/sd/source/ui/view/drviewse.cxx
+@@ -1164,7 +1164,11 @@ void DrawViewShell::FuPermanent(SfxRequest& rReq)
+             // a text the client dragged out or clicked is edited by the text function that made
+             // it, which goes back to the selection when the edit ends and removes a text left
+             // empty, as the office's text tool does
+-            if (bTextInRectangle)
++            // 글머리: 자리 없이 바로 만든 글도 그렇게 한다. 아래 길은 곧 선택 도구로 돌아가며 편집을
++            // 끝내, 막 넣은 빈 수식이 지워진다
++            if (bTextInRectangle
++                || (bCreateDirectly && comphelper::COKit::isActive()
++                    && (nSId == SID_ATTR_CHAR || nSId == SID_ATTR_CHAR_VERTICAL)))
+             {
+                 FuText* pFuText = dynamic_cast<FuText*>(GetCurrentFunction().get());
+                 SdrTextObj* pText = DynCastSdrTextObj(pObjTmp);

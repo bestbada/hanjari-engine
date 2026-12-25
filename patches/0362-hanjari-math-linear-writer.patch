@@ -1,0 +1,335 @@
+diff --git a/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu b/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu
+index 9a89815..76b74bb 100644
+--- a/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu
++++ b/engine/officecfg/registry/data/org/openoffice/Office/UI/WriterCommands.xcu
+@@ -1999,6 +1999,11 @@
+           <value>1</value>
+         </prop>
+       </node>
++      <node oor:name=".uno:HanjariMathForm" oor:op="replace">
++        <prop oor:name="Label" oor:type="xs:string">
++          <value xml:lang="en-US">Change Equation Form</value>
++        </prop>
++      </node>
+       <node oor:name=".uno:HanjariMathDisplay" oor:op="replace">
+         <prop oor:name="Label" oor:type="xs:string">
+           <value xml:lang="en-US">Change to Display</value>
+diff --git a/engine/sw/inc/cmdid.h b/engine/sw/inc/cmdid.h
+index fc3b0fd..e301f96 100644
+--- a/engine/sw/inc/cmdid.h
++++ b/engine/sw/inc/cmdid.h
+@@ -500,6 +500,8 @@ class SwUINumRuleItem;
+ #define FN_TABLE_DELETE_CELL         (FN_FORMAT2 + 18)
+ /* 고른 수식을 인라인이나 디스플레이로 */
+ #define FN_MATH_DISPLAY              (FN_FORMAT2 + 19)
++/* 수식을 선형이나 전문가로 */
++#define FN_MATH_FORM                 TypedWhichId<SfxStringItem>(FN_FORMAT2 + 20)
+ 
+ #define FN_NUMBER_FORMAT                    TypedWhichId<SfxStringItem>(FN_FORMAT2 + 120) /* set Boxes/NumberFormatter */
+ #define FN_NUMBER_STANDARD                  (FN_FORMAT2 + 121)
+diff --git a/engine/sw/inc/swundo.hxx b/engine/sw/inc/swundo.hxx
+index 0ba84bd..8b19fd6 100644
+--- a/engine/sw/inc/swundo.hxx
++++ b/engine/sw/inc/swundo.hxx
+@@ -190,7 +190,8 @@ enum class SwUndoId
+     TABLE_STYLE = 157,
+     SECURITY_LABEL = 158,
+     WATERMARK = 159,
+-    MATH_DISPLAY = 160 // 글머리: 수식의 인라인/디스플레이
++    MATH_DISPLAY = 160, // 글머리: 수식의 인라인/디스플레이
++    MATH_FORM = 161 // 글머리: 수식의 선형/전문가
+ };
+ 
+ /// Whether a step with this id is one whose undo deletes the headers and footers that the step
+diff --git a/engine/sw/qa/uibase/wrtsh/wrtsh.cxx b/engine/sw/qa/uibase/wrtsh/wrtsh.cxx
+index 3480f38..59e32fb 100644
+--- a/engine/sw/qa/uibase/wrtsh/wrtsh.cxx
++++ b/engine/sw/qa/uibase/wrtsh/wrtsh.cxx
+@@ -1717,6 +1717,50 @@ CPPUNIT_TEST_FIXTURE(Test, testMathDisplay)
+     CPPUNIT_ASSERT(!isDisplay());
+ }
+ 
++CPPUNIT_TEST_FIXTURE(Test, testMathForm)
++{
++    // 글머리: 문서의 두 수식을 한 번에 선형으로 바꾸고 한 번에 되돌린다
++    createSwDoc("math-inner-break.docx");
++    const auto getFormula = [this](int nShape) {
++        return getShape(nShape)
++            .queryThrow<beans::XPropertySet>()
++            ->getPropertyValue(u"Model"_ustr)
++            .queryThrow<beans::XPropertySet>()
++            ->getPropertyValue(u"Formula"_ustr)
++            .get<OUString>();
++    };
++    const auto setFormula = [this](int nShape) {
++        getShape(nShape)
++            .queryThrow<beans::XPropertySet>()
++            ->getPropertyValue(u"Model"_ustr)
++            .queryThrow<beans::XPropertySet>()
++            ->setPropertyValue(u"Formula"_ustr, uno::Any(u"{1} over {2}"_ustr));
++    };
++    const auto isLinear = [&](int nShape) { return getFormula(nShape).startsWith("%%linear\n"); };
++    setFormula(1);
++    setFormula(2);
++    CPPUNIT_ASSERT(!isLinear(1));
++    dispatchCommand(mxComponent, u".uno:HanjariMathForm"_ustr,
++                    { comphelper::makePropertyValue(u"Form"_ustr, u"all-linear"_ustr) });
++    CPPUNIT_ASSERT(isLinear(1));
++    CPPUNIT_ASSERT(isLinear(2));
++    dispatchCommand(mxComponent, u".uno:Undo"_ustr, {});
++    CPPUNIT_ASSERT(!isLinear(1));
++    CPPUNIT_ASSERT(!isLinear(2));
++    dispatchCommand(mxComponent, u".uno:Redo"_ustr, {});
++    CPPUNIT_ASSERT(isLinear(1));
++
++    // 저장하고 다시 열어도 선형이고, 고른 것 하나만 되돌릴 수 있다
++    saveAndReload(TestFilter::DOCX);
++    CPPUNIT_ASSERT(isLinear(1));
++    CPPUNIT_ASSERT(isLinear(2));
++    selectShape(1);
++    getSwDocShell()->GetWrtShell()->SetMathForm(u"professional"_ustr);
++    CPPUNIT_ASSERT(!isLinear(1));
++    CPPUNIT_ASSERT(getFormula(1).indexOf("over") > 0);
++    CPPUNIT_ASSERT(isLinear(2));
++}
++
+ CPPUNIT_TEST_FIXTURE(Test, testMathInnerBreak)
+ {
+     // Word가 줄바꿈을 수식 안의 w:br로 적은 문서. 문단은 차례로
+diff --git a/engine/sw/sdi/swriter.sdi b/engine/sw/sdi/swriter.sdi
+index 37291f0..188c1d1 100644
+--- a/engine/sw/sdi/swriter.sdi
++++ b/engine/sw/sdi/swriter.sdi
+@@ -759,6 +759,22 @@ SfxBoolItem HanjariMathDisplay FN_MATH_DISPLAY
+     GroupId = SfxGroupId::Format;
+ ]
+ 
++SfxVoidItem HanjariMathForm FN_MATH_FORM
++(SfxStringItem Form FN_MATH_FORM)
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::Format;
++]
++
+ SfxVoidItem DeleteTableCells FN_TABLE_DELETE_CELL
+ ()
+ [
+diff --git a/engine/sw/sdi/viewsh.sdi b/engine/sw/sdi/viewsh.sdi
+--- a/engine/sw/sdi/viewsh.sdi
++++ b/engine/sw/sdi/viewsh.sdi
+@@ -432,6 +432,11 @@ interface TextEditView : BaseTextEditView
+         ExecMethod = ExecDraw ;
+         StateMethod = GetDrawState ;
+     ]
++    // 글머리: "전체"는 수식을 고르지 않아도 되므로 여기에 둔다
++    FN_MATH_FORM
++    [
++        ExecMethod = Execute ;
++    ]
+ }
+ 
+ shell SwView
+diff --git a/engine/sw/source/core/undo/undobj.cxx b/engine/sw/source/core/undo/undobj.cxx
+index 4685248..1c8b0b6 100644
+--- a/engine/sw/source/core/undo/undobj.cxx
++++ b/engine/sw/source/core/undo/undobj.cxx
+@@ -284,6 +284,7 @@ OUString GetUndoComment(SwUndoId eId)
+             break;
+         case SwUndoId::INSATTR:
+         case SwUndoId::MATH_DISPLAY:
++        case SwUndoId::MATH_FORM:
+             pId = STR_INSATTR_UNDO;
+             break;
+         case SwUndoId::SETFMTCOLL:
+diff --git a/engine/sw/source/core/undo/undoflystrattr.cxx b/engine/sw/source/core/undo/undoflystrattr.cxx
+index 5cc3735..b76c348 100644
+--- a/engine/sw/source/core/undo/undoflystrattr.cxx
++++ b/engine/sw/source/core/undo/undoflystrattr.cxx
+@@ -25,6 +25,20 @@
+ #include <utility>
+ 
+ 
++/// 글머리: 틀에 든 수식의 속성을 바꾼다
++static void lcl_SetMathProperty(const SwFlyFrameFormat& rFlyFrameFormat, const OUString& rName,
++                                const cpo::uno::Any& rValue)
++{
++    const SwNodeIndex* pStart = rFlyFrameFormat.GetContent().GetContentIdx();
++    if (!pStart)
++        return;
++    const SwOLENode* pOLENode = SwNodeIndex(*pStart, 1).GetNode().GetOLENode();
++    if (!pOLENode)
++        return;
++    if (const cpo::uno::Reference<css::beans::XPropertySet> xMath = pOLENode->GetMathProperties())
++        xMath->setPropertyValue(rName, rValue);
++}
++
+ SwUndoFlyStrAttr::SwUndoFlyStrAttr( SwFlyFrameFormat& rFlyFrameFormat,
+                                     const SwUndoId eUndoId,
+                                     OUString sOldStr,
+@@ -35,7 +49,8 @@ SwUndoFlyStrAttr::SwUndoFlyStrAttr( SwFlyFrameFormat& rFlyFrameFormat,
+       msNewStr(std::move( sNewStr ))
+ {
+     assert(eUndoId == SwUndoId::FLYFRMFMT_TITLE
+-        || eUndoId == SwUndoId::FLYFRMFMT_DESCRIPTION);
++        || eUndoId == SwUndoId::FLYFRMFMT_DESCRIPTION
++        || eUndoId == SwUndoId::MATH_FORM);
+ }
+ 
+ SwUndoFlyStrAttr::~SwUndoFlyStrAttr()
+@@ -56,6 +71,9 @@ void SwUndoFlyStrAttr::UndoImpl(::sw::UndoRedoContext &)
+             mrFlyFrameFormat.SetObjDescription( msOldStr, true );
+         }
+         break;
++        case SwUndoId::MATH_FORM:
++            lcl_SetMathProperty(mrFlyFrameFormat, u"Formula"_ustr, cpo::uno::Any(msOldStr));
++        break;
+         default:
+         {
+         }
+@@ -76,6 +94,9 @@ void SwUndoFlyStrAttr::RedoImpl(::sw::UndoRedoContext &)
+             mrFlyFrameFormat.SetObjDescription( msNewStr, true );
+         }
+         break;
++        case SwUndoId::MATH_FORM:
++            lcl_SetMathProperty(mrFlyFrameFormat, u"Formula"_ustr, cpo::uno::Any(msNewStr));
++        break;
+         default:
+         {
+         }
+@@ -100,14 +121,7 @@ SwUndoMathDisplay::SwUndoMathDisplay(SwFlyFrameFormat& rFlyFrameFormat, const bo
+ 
+ void SwUndoMathDisplay::Set(const SwFlyFrameFormat& rFlyFrameFormat, const bool bDisplay)
+ {
+-    const SwNodeIndex* pStart = rFlyFrameFormat.GetContent().GetContentIdx();
+-    if (!pStart)
+-        return;
+-    const SwOLENode* pOLENode = SwNodeIndex(*pStart, 1).GetNode().GetOLENode();
+-    if (!pOLENode)
+-        return;
+-    if (const cpo::uno::Reference<css::beans::XPropertySet> xMath = pOLENode->GetMathProperties())
+-        xMath->setPropertyValue(u"IsTextMode"_ustr, cpo::uno::Any(!bDisplay));
++    lcl_SetMathProperty(rFlyFrameFormat, u"IsTextMode"_ustr, cpo::uno::Any(!bDisplay));
+ }
+ 
+ void SwUndoMathDisplay::UndoImpl(::sw::UndoRedoContext &)
+diff --git a/engine/sw/source/uibase/inc/wrtsh.hxx b/engine/sw/source/uibase/inc/wrtsh.hxx
+index fd151c8..c54855b 100644
+--- a/engine/sw/source/uibase/inc/wrtsh.hxx
++++ b/engine/sw/source/uibase/inc/wrtsh.hxx
+@@ -369,6 +369,10 @@ typedef bool (SwWrtShell::*FNSimpleMove)();
+     SW_DLLPUBLIC std::optional<bool> IsMathDisplay();
+     /// 글머리: 문단을 나누지 않고 줄바꿈과 빈칸으로 바꾼다
+     SW_DLLPUBLIC void SetMathDisplay(bool bDisplay);
++    /** 글머리: 고른 수식이나(rForm에 all이 있으면) 문서의 모든 수식을 선형이나 전문가로 바꾼다. 고칠 수 없거나
++        해석하지 못하는 수식은 그대로 둔다.
++        shortcut: 도형 속 글과 머리글의 연결된 사본은 보지 않는다, 도형 글에 수식을 담게 되면 더한다 */
++    SW_DLLPUBLIC void SetMathForm(const OUString& rForm);
+     virtual void MoveObjectIfActive( svt::EmbeddedObjectRef& xObj, const Point& rOffset ) override;
+     virtual void CalcAndSetScale( svt::EmbeddedObjectRef& xObj,
+                                   const SwRect *pFlyPrtRect = nullptr,
+diff --git a/engine/sw/source/uibase/uiview/view2.cxx b/engine/sw/source/uibase/uiview/view2.cxx
+index 52b18a3..1a4ec89 100644
+--- a/engine/sw/source/uibase/uiview/view2.cxx
++++ b/engine/sw/source/uibase/uiview/view2.cxx
+@@ -731,6 +731,11 @@ void SwView::Execute(SfxRequest &rReq)
+             m_pWrtShell->getIDocumentDrawModelAccess().GetOrCreateDrawModel();
+             break;
+ 
++        case FN_MATH_FORM:
++            if (const SfxStringItem* pForm = rReq.GetArg(FN_MATH_FORM))
++                m_pWrtShell->SetMathForm(pForm->GetValue());
++            break;
++
+         case SID_SECURITY_LABEL_ANSWER:
+             svx::seclabel::answerLabelRequest(*this, rReq);
+             break;
+diff --git a/engine/sw/source/uibase/wrtsh/wrtsh1.cxx b/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
+index 602be09..55e11d5 100644
+--- a/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
++++ b/engine/sw/source/uibase/wrtsh/wrtsh1.cxx
+@@ -134,6 +134,11 @@
+ #include <IDocumentUndoRedo.hxx>
+ #include <UndoInsert.hxx>
+ #include <UndoCore.hxx>
++#include <fmtcntnt.hxx>
++#include <flyenum.hxx>
++#include <ndindex.hxx>
++#include <editeng/protitem.hxx>
++#include <vector>
+ #include <formatlinebreak.hxx>
+ #include <formatcontentcontrol.hxx>
+ #include <textcontentcontrol.hxx>
+@@ -838,6 +843,64 @@ void SwWrtShell::SetMathDisplay(const bool bDisplay)
+     EndUndo(SwUndoId::MATH_DISPLAY);
+ }
+ 
++void SwWrtShell::SetMathForm(const OUString& rForm)
++{
++    SwDoc& rDoc = *GetDoc();
++    std::vector<const SwFrameFormat*> aFormats;
++    if (rForm.indexOf("all") >= 0)
++        aFormats = rDoc.GetFlyFrameFormats(FLYCNTTYPE_OLE, /*bIgnoreTextBoxes=*/true);
++    else if (!IsMultipleFlyFramesSelected() && GetCntType() == CNT_OLE && !HasReadonlySel()
++             && IsSelObjProtected(FlyProtectFlags::Content) == FlyProtectFlags::NONE)
++        aFormats.push_back(GetFlyFrameFormat());
++
++    // 아직 놓지 않은 쪽의 수식도 크기를 맞춘다
++    if (aFormats.size() > 1)
++        CalcLayout();
++
++    bool bChanged = false;
++    for (const SwFrameFormat* pFormat : aFormats)
++    {
++        const SwNodeIndex* pStart = pFormat ? pFormat->GetContent().GetContentIdx() : nullptr;
++        SwOLENode* pNode = pStart ? SwNodeIndex(*pStart, 1).GetNode().GetOLENode() : nullptr;
++        if (!pNode || pNode->IsProtect() || pFormat->GetProtect().IsContentProtected())
++            continue;
++        // 숨긴 글의 수식은 틀이 없어 크기를 맞출 수 없다
++        const auto& rFormat = static_cast<const SwFlyFrameFormat&>(*pFormat);
++        if (!rFormat.GetFrame())
++            continue;
++        const uno::Reference<beans::XPropertySet> xMath = pNode->GetMathProperties();
++        auto* pFormula = dynamic_cast<oox::FormulaImExportBase*>(xMath.get());
++        const OUString aNew = pFormula ? pFormula->getFormulaInForm(rForm) : OUString();
++        if (aNew.isEmpty())
++            continue;
++        OUString aOld;
++        xMath->getPropertyValue(u"Formula"_ustr) >>= aOld;
++
++        if (!bChanged)
++        {
++            bChanged = true;
++            StartUndo(SwUndoId::MATH_FORM);
++            StartAllAction();
++        }
++        // 수식의 크기가 바뀌면 이것이 알림을 받아 틀의 크기와 기준선을 맞춘다. 되돌릴 때도 같다
++        svt::EmbeddedObjectRef& xRef = pNode->GetOLEObj().GetObject();
++        if (!GetView().FindIPClient(xRef.GetObject(), &GetView().GetEditWin()))
++            new SwOleClient(&GetView(), &GetView().GetEditWin(), xRef);
++        CalcAndSetScale(xRef);
++
++        if (rDoc.GetIDocumentUndoRedo().DoesUndo())
++            rDoc.GetIDocumentUndoRedo().AppendUndo(std::make_unique<SwUndoFlyStrAttr>(
++                const_cast<SwFlyFrameFormat&>(rFormat),
++                SwUndoId::MATH_FORM, aOld, aNew));
++        xMath->setPropertyValue(u"Formula"_ustr, uno::Any(aNew));
++    }
++    if (!bChanged)
++        return;
++    rDoc.getIDocumentState().SetModified();
++    EndAllAction();
++    EndUndo(SwUndoId::MATH_FORM);
++}
++
+ // The current selected OLE object will be loaded with the
+ // verb into the server.
+ void SwWrtShell::LaunchOLEObj(sal_Int32 nVerb)

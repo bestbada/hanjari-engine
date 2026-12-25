@@ -1,0 +1,348 @@
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+index 49cf4d7..cbcc956 100644
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -124,6 +124,9 @@ html.hanjari-phone .cool-annotation-edit > p:has(> small) { display: none; }
+ #hanjari-math-bar mtd { padding: 1px 2px; }
+ #hanjari-math-bar .hanjari-math-groups math { font-size: 12px; }
+ #hanjari-math-bar .hanjari-math-items { position: absolute; top: 100%; left: 0; display: flex; flex-wrap: wrap; box-sizing: border-box; width: min(420px, 100vw - 8px); margin: 4px 0; padding: 4px; overflow-y: auto; border: 1px solid var(--color-toolbar-border); border-radius: var(--border-radius); background: var(--color-background-lighter); box-shadow: 0 6px 18px var(--color-box-shadow-light); }
++/* ⋮의 줄은 글이라 세로로 놓는다. 켜진 줄에는 체크를 보인다 */
++#hanjari-math-bar .hanjari-math-form { flex: 1 0 100%; align-items: flex-start; padding-inline-start: 26px; font-size: 13px; }
++#hanjari-math-bar .hanjari-math-form[aria-pressed='true']::before { content: '✓'; position: absolute; margin-inline-start: -18px; }
+ #hanjari-math-bar.hanjari-math-up .hanjari-math-items { top: auto; bottom: 100%; }
+ /* 폰: 자판 바로 위에 화면 너비로 붙고, 옆으로 민다. 풍선 도움말이 없어 묶음 이름을 적는다 */
+ html.hanjari-phone #hanjari-math-bar { width: 100vw; max-width: none; border-width: 1px 0; border-radius: 0; box-shadow: none; }
+diff --git a/browser/mocha_tests/HanjariMathBar.test.ts b/browser/mocha_tests/HanjariMathBar.test.ts
+index 2a87dc0..0015cf6 100644
+--- a/browser/mocha_tests/HanjariMathBar.test.ts
++++ b/browser/mocha_tests/HanjariMathBar.test.ts
+@@ -94,6 +94,42 @@ describe('HanjariMathBar', function () {
+ 		(app as any).map = savedMap;
+ 	});
+ 
++	it('keeps Unicode or LaTeX here and sends the form with it', function () {
++		const savedMap = (app as any).map;
++		const savedPrefs = (window as any).prefs;
++		const sent: any[] = [];
++		let latex = false;
++		(app as any).map = {
++			sendUnoCommand: (command: string, args?: any) =>
++				sent.push(args ? [command, args.Form.value] : [command]),
++		};
++		(window as any).prefs = {
++			getBoolean: () => latex,
++			set: (key: string, value: boolean) => (latex = value),
++		};
++		const press = (line: number) =>
++			nodeassert.ok(HanjariMathBar.send(HanjariMathBar.forms()[line].command));
++		const checked = () => HanjariMathBar.forms().map((form) => form.checked);
++		press(1);
++		nodeassert.deepStrictEqual(checked().slice(4), [true, false]);
++		press(5);
++		nodeassert.deepStrictEqual(checked().slice(4), [false, true]);
++		press(2);
++		press(4);
++		press(0);
++		nodeassert.ok(HanjariMathBar.send('.uno:HanjariMathBreak?Menu:bool=true'));
++		nodeassert.ok(!HanjariMathBar.send('.uno:HanjariMathBreak'));
++		nodeassert.ok(!HanjariMathBar.send('.uno:Merge?Fragment:bool=true'));
++		nodeassert.deepStrictEqual(sent, [
++			['.uno:HanjariMathForm', 'linear'],
++			['.uno:HanjariMathForm', 'all-professional-latex'],
++			['.uno:HanjariMathForm', 'professional'],
++			['.uno:HanjariMathBreak'],
++		]);
++		(app as any).map = savedMap;
++		(window as any).prefs = savedPrefs;
++	});
++
+ 	it('stays off the caret and inside the view', function () {
+ 		const view = { top: 100, bottom: 500 };
+ 		const spot = (phone: boolean, caret: number) =>
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+index d91b58e..8d3f6fe 100644
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -16,7 +16,7 @@
+  * '+'로 시작하는 명령은 상태를 묻지 않고 넣는다.
+  */
+ 
+-/* global app JSDialog PageGridSettings */
++/* global app HanjariMathBar JSDialog PageGridSettings */
+ 
+ (function () {
+ 	const EDIT = ['잘라내기=~Cut', '복사=~Copy', '붙여넣기=Paste'];
+@@ -686,29 +686,64 @@
+ 		],
+ 	};
+ 
++	const mathForms = () => ({
++		type: 'menu',
++		text: on() ? '수식' : 'Equation',
++		translated: true,
++		command: '',
++		enabled: 'true',
++		menu: HanjariMathBar.forms().flatMap((form, i) => {
++			const item = {
++				type: 'command',
++				text: form.name,
++				translated: true,
++				command: form.command,
++				enabled: 'true',
++			};
++			if (form.checked !== undefined) {
++				item.checktype = 'checkmark';
++				item.checked = String(form.checked);
++			}
++			// 전문가와 선형, 전체, 방식을 나눈다
++			return i === 4 ?
++					[{ type: 'separator', command: '', enabled: 'true' }, item]
++				:	[item];
++		}),
++	});
++
+ 	JSDialog.HanjariContextMenu = {
+ 		/** 엔진이 보낸 메뉴를 무료판의 순서로 바꾼다. */
+-		arrange: function (type, menu) {
++		arrange: function (type, menu, mathDone) {
+ 			// Word의 수식. 기존처럼 지금 상태의 반대를 보이고, 다른 묶음에 들어가지 않게 맨 위에 둔다
+-			const at = (menu || []).findIndex((m) => MATH[m.command]);
+-			if (at >= 0) {
+-				const math = menu[at];
+-				const rest = this.arrange(
+-					type,
+-					menu.filter((m, i) => i !== at),
+-				);
+-				if (math.enabled === 'false') return rest;
+-				const names = MATH[math.command][math.checked === 'true' ? 1 : 0];
+-				return [
+-					{
++			const math = (menu || []).find((m) => MATH[m.command]);
++			// PPT와 엑셀의 글 속 수식은 엔진 메뉴에 수식 줄이 없다
++			const inMath = HanjariMathBar.isShown();
++			if (menu && !mathDone && (math || inMath)) {
++				const top = [];
++				if (math && math.enabled !== 'false')
++					top.push({
+ 						type: 'command',
+-						text: names[on() ? 0 : 1],
++						text: MATH[math.command][math.checked === 'true' ? 1 : 0][
++							on() ? 0 : 1
++						],
+ 						translated: true,
+-						command: math.command,
++						// 인수가 없으면 메뉴가 이 이름 대신 명령의 이름을 보인다. 보낼 때 뗀다
++						command: math.command + '?Menu:bool=true',
+ 						enabled: 'true',
+-					},
++					});
++				// 수식이 아닌 개체에도 꺼진 줄이 온다
++				if (top.length || inMath || math.command === '.uno:HanjariMathBreak')
++					top.push(mathForms());
++				const rest = this.arrange(
++					type,
++					menu.filter((m) => m !== math),
++					true,
++				);
++				if (!top.length) return rest;
++				return top.concat(
+ 					{ type: 'separator', command: '', enabled: 'true' },
+-				].concat(rest);
++					rest,
++				);
+ 			}
+ 			greyed.clear();
+ 			const table = on() && menu ? tableOf(type, menu) : null;
+diff --git a/browser/src/control/HanjariMathBar.ts b/browser/src/control/HanjariMathBar.ts
+index 23ef0de..d425bd5 100644
+--- a/browser/src/control/HanjariMathBar.ts
++++ b/browser/src/control/HanjariMathBar.ts
+@@ -661,6 +661,16 @@ class HanjariMathBar {
+ 			button.appendChild(name);
+ 			row.appendChild(button);
+ 		}
++		const more = HanjariMathBar.button('선형과 LaTeX', '', '⋮', (pressed) =>
++			HanjariMathBar.openPanel(
++				'선형과 LaTeX',
++				HanjariMathBar.formButtons(),
++				pressed,
++			),
++		);
++		more.classList.add('hanjari-math-more');
++		more.setAttribute('aria-expanded', 'false');
++		row.appendChild(more);
+ 		bar.appendChild(row);
+ 		document.body.appendChild(bar);
+ 		// 화면은 그대로 두고 보이는 곳만 줄이는 자판도 있다
+@@ -681,6 +691,23 @@ class HanjariMathBar {
+ 	}
+ 
+ 	private static toggle(group: HanjariMathGroup, button: HTMLElement): void {
++		HanjariMathBar.openPanel(
++			group.name,
++			group.items.map(([name, command, glyph]) =>
++				HanjariMathBar.button(name, command, glyph, () =>
++					HanjariMathBar.insert(command),
++				),
++			),
++			button,
++		);
++	}
++
++	/// 이미 열려 있으면 닫는다
++	private static openPanel(
++		name: string,
++		buttons: HTMLElement[],
++		button: HTMLElement,
++	): void {
+ 		const open = button.getAttribute('aria-expanded') === 'true';
+ 		HanjariMathBar.closePanel();
+ 		if (open) return;
+@@ -688,13 +715,8 @@ class HanjariMathBar {
+ 		const panel = document.createElement('div');
+ 		panel.className = 'hanjari-math-items';
+ 		panel.setAttribute('role', 'group');
+-		panel.setAttribute('aria-label', group.name);
+-		for (const [name, command, glyph] of group.items)
+-			panel.appendChild(
+-				HanjariMathBar.button(name, command, glyph, () =>
+-					HanjariMathBar.insert(command),
+-				),
+-			);
++		panel.setAttribute('aria-label', name);
++		panel.append(...buttons);
+ 		button.setAttribute('aria-expanded', 'true');
+ 		HanjariMathBar.panel = panel;
+ 		HanjariMathBar.bar?.appendChild(panel);
+@@ -704,12 +726,83 @@ class HanjariMathBar {
+ 	private static insert(command: string): void {
+ 		HanjariMathBar.closePanel();
+ 		app.map.sendUnoCommand('.uno:InsertCommandText', {
+-			Text: { type: 'string', value: command },
++			// 선형인 수식에는 단추가 넣는 것도 지금 방식의 글로 들어간다. 이 줄은 명령에서 주석이다
++			Text: {
++				type: 'string',
++				value: (HanjariMathBar.usesLatex() ? '%%latex\n' : '') + command,
++			},
+ 		});
+ 		// 글쇠로 단추를 눌렀으면 초점이 단추에 있다. 자판의 상태는 바꾸지 않는다
+ 		if (HanjariMathBar.bar?.contains(document.activeElement)) app.map.focus();
+ 	}
+ 
++	// ---- 선형과 전문가
++
++	private static readonly latexKey = 'HanjariMathLatex';
++
++	private static usesLatex(): boolean {
++		return window.prefs.getBoolean(HanjariMathBar.latexKey, false);
++	}
++
++	/// 도구 모음의 ⋮와 오른쪽 단추 메뉴가 함께 쓰는 줄. checked가 있으면 켜고 끄는 줄이다
++	public static forms(): {
++		name: string;
++		command: string;
++		checked?: boolean;
++	}[] {
++		const latex = HanjariMathBar.usesLatex();
++		const korean = document.documentElement.lang.startsWith('ko');
++		const form = (name: string, english: string, value: string) => ({
++			name: korean ? name : english,
++			command: '.uno:HanjariMathForm?Form:string=' + value,
++		});
++		return [
++			form('현재 - 전문가', 'Current - Professional', 'professional'),
++			form('현재 - 선형', 'Current - Linear', 'linear'),
++			form('전체 - 전문가', 'All - Professional', 'all-professional'),
++			form('전체 - 선형', 'All - Linear', 'all-linear'),
++			{ ...form('유니코드', 'Unicode', 'unicode'), checked: !latex },
++			{ ...form('LaTeX', 'LaTeX', 'latex'), checked: latex },
++		];
++	}
++
++	private static formButtons(): HTMLElement[] {
++		return HanjariMathBar.forms().map((form) => {
++			const button = HanjariMathBar.button(form.name, '', form.name, () => {
++				HanjariMathBar.closePanel();
++				app.map.sendUnoCommand(form.command);
++				if (HanjariMathBar.bar?.contains(document.activeElement))
++					app.map.focus();
++			});
++			button.classList.add('hanjari-math-form');
++			if (form.checked !== undefined)
++				button.setAttribute('aria-pressed', String(form.checked));
++			return button;
++		});
++	}
++
++	/// 메뉴가 보내는 수식 명령을 엔진이 아는 것으로 바꿔 보낸다. 유니코드와 LaTeX는 기기의 설정이다
++	public static send(command: string): boolean {
++		const [name, argument] = command.split('?');
++		if (!argument || !name.startsWith('.uno:HanjariMath')) return false;
++		if (name !== '.uno:HanjariMathForm') {
++			// 메뉴에서 이름을 바꿔 보이려고 붙인 인수는 뗀다
++			app.map.sendUnoCommand(name);
++			return true;
++		}
++		const value = argument.split('=')[1];
++		if (value === 'unicode' || value === 'latex')
++			window.prefs.set(HanjariMathBar.latexKey, value === 'latex');
++		else
++			app.map.sendUnoCommand(name, {
++				Form: {
++					type: 'string',
++					value: value + (HanjariMathBar.usesLatex() ? '-latex' : ''),
++				},
++			});
++		return true;
++	}
++
+ 	/// 인라인/디스플레이 단추. 상태는 Word가 수식을 열 때 보내므로 PPT와 엑셀에는 없다
+ 	public static updateMode(bar: HTMLElement): void {
+ 		const state = app.map.stateChangeHandler.getItemValue(
+@@ -737,7 +830,8 @@ class HanjariMathBar {
+ 		const label = document.createElement('span');
+ 		label.textContent = name;
+ 		button.appendChild(label);
+-		bar.querySelector('.hanjari-math-groups')?.appendChild(button);
++		const row = bar.querySelector('.hanjari-math-groups');
++		row?.insertBefore(button, row.querySelector('.hanjari-math-more'));
+ 	}
+ 
+ 	/// 수식 안에서 커서가 움직일 때마다 불린다
+diff --git a/browser/src/control/Toolbar.js b/browser/src/control/Toolbar.js
+index 02d48c6..0d054e7 100644
+--- a/browser/src/control/Toolbar.js
++++ b/browser/src/control/Toolbar.js
+@@ -13,7 +13,7 @@
+  * Toolbar handler
+  */
+ 
+-/* global app $ window DocUtil GraphicSelection _ Interaction ClassicCreateContext ClassicLineCreateContext ClassicConnectorCreateContext ClassicPathCreateContext ClassicFormControlCreateContext PageGridSettings JSDialog */
++/* global app $ window DocUtil GraphicSelection _ Interaction ClassicCreateContext ClassicLineCreateContext ClassicConnectorCreateContext ClassicPathCreateContext ClassicFormControlCreateContext PageGridSettings JSDialog HanjariMathBar */
+ 
+ window.L.Map.include({
+ 
+@@ -365,6 +365,9 @@ window.L.Map.include({
+ 			return;
+ 		}
+ 
++		if (HanjariMathBar.send(command))
++			return;
++
+ 		// 글머리: 새 수식은 바로 고치기 시작하므로, 폰에서 커서가 나타나면 자판도 연다
+ 		if ((command === '.uno:InsertMath' || command === '.uno:InsertObjectStarMath') &&
+ 			!app.file.textCursor.visible && this._textInput)
+diff --git a/browser/src/control/jsdialog/Definitions.MenuCommands.ts b/browser/src/control/jsdialog/Definitions.MenuCommands.ts
+index da33e5b..b443e03 100644
+--- a/browser/src/control/jsdialog/Definitions.MenuCommands.ts
++++ b/browser/src/control/jsdialog/Definitions.MenuCommands.ts
+@@ -62,7 +62,8 @@ const MenuCommands: MenuCommandsInterface = {
+ 				  'SpellCheckIgnoreAll', 'LanguageStatus', 'SpellCheckApplySuggestion', 'PageDialog',
+ 				  'ChangePicture', 'CompressGraphic', 'SaveGraphic', 'GraphicDialog', 'InsertCaptionDialog', 'EditQrCode',
+ 				  'AnimationEffects', 'ExecuteAnimationEffect',
+-				  'InsertAnnotation', 'FormatGroup', 'FormatUngroup'],
++				  'InsertAnnotation', 'FormatGroup', 'FormatUngroup',
++				  'HanjariMathForm', 'HanjariMathDisplay', 'HanjariMathBreak'],
+ 
+ 		tracking: ['NextTrackedChange', 'PreviousTrackedChange', 'RejectTrackedChange', 'AcceptTrackedChange', 'ReinstateTrackedChange'],
+ 
