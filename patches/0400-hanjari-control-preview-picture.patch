@@ -1,0 +1,82 @@
+diff --git a/engine/oox/source/export/vmlexport.cxx b/engine/oox/source/export/vmlexport.cxx
+--- a/engine/oox/source/export/vmlexport.cxx
++++ b/engine/oox/source/export/vmlexport.cxx
+@@ -34,6 +34,7 @@
+ #include <comphelper/sequenceashashmap.hxx>
+ #include <svx/msdffdef.hxx>
+ #include <svx/svdotext.hxx>
++#include <svx/svdxcgv.hxx>
+ #include <svx/svdograf.hxx>
+ #include <svx/sdmetitm.hxx>
+ #include <utility>
+@@ -1614,6 +1615,15 @@
+         m_pSerializer->endElementNS(XML_v, XML_textbox);
+     }
+ 
++    // 글머리: 컨트롤을 실행하지 않는 앱이 대신 보여 줄 그림(엑셀은 m_pTextExport가 없어 xeescher가 쓴다)
++    if (m_pTextExport && m_nShapeType == ESCHER_ShpInst_HostControl)
++    {
++        const OUString aImageId = m_pTextExport->GetDrawingML().writeGraphicToStorage(
++            SdrExchangeView::GetObjGraphic(*m_pSdrObject));
++        if (!aImageId.isEmpty())
++            m_pSerializer->singleElementNS(XML_v, XML_imagedata, FSNS(XML_r, XML_id), aImageId);
++    }
++
+     if (m_pWrapAttrList)
+     {
+         m_pSerializer->singleElementNS(XML_w10, XML_wrap, m_pWrapAttrList);
+diff --git a/engine/sc/source/filter/excel/xeescher.cxx b/engine/sc/source/filter/excel/xeescher.cxx
+--- a/engine/sc/source/filter/excel/xeescher.cxx
++++ b/engine/sc/source/filter/excel/xeescher.cxx
+@@ -53,6 +53,7 @@
+ #include <vcl/BitmapReadAccess.hxx>
+ #include <svx/svdoole2.hxx>
+ #include <svx/svdocapt.hxx>
++#include <svx/svdxcgv.hxx>
+ #include <editeng/outlobj.hxx>
+ #include <unotools/tempfile.hxx>
+ #include <unotools/ucbstreamhelper.hxx>
+@@ -864,15 +865,17 @@
+     tools::Rectangle maAreaFrom;
+     tools::Rectangle maAreaTo;
+     OUString maControlName;
++    OUString maImageId;
+ 
+ public:
+     VmlActiveXControlExporter(const sax_fastparser::FSHelperPtr& rFS,
+                               const tools::Rectangle& rAreaFrom, const tools::Rectangle& rAreaTo,
+-                              OUString aControlName)
++                              OUString aControlName, OUString aImageId)
+         : oox::vml::VMLExport(rFS)
+         , maAreaFrom(rAreaFrom)
+         , maAreaTo(rAreaTo)
+         , maControlName(std::move(aControlName))
++        , maImageId(std::move(aImageId))
+     {
+     }
+ 
+@@ -892,6 +895,10 @@
+     {
+         sax_fastparser::FSHelperPtr pVmlDrawing = GetFS();
+ 
++        if (!maImageId.isEmpty())
++            pVmlDrawing->singleElement(FSNS(XML_v, XML_imagedata), FSNS(XML_o, XML_relid),
++                                       maImageId, FSNS(XML_o, XML_title), "");
++
+         pVmlDrawing->startElement(FSNS(XML_x, XML_ClientData), XML_ObjectType, "Pict");
+         pVmlDrawing->singleElement(FSNS(XML_x, XML_SizeWithCells));
+         const OString aAnchor
+@@ -973,7 +980,12 @@
+     tools::Rectangle aAreaTo;
+     lcl_GetFromTo( *this, pObj->GetLogicRect(), GetTab(), aAreaFrom, aAreaTo );
+ 
+-    VmlActiveXControlExporter aExporter( rStrm.GetCurrentStream(), aAreaFrom, aAreaTo, maCtrlName );
++    // 글머리: 컨트롤을 실행하지 않는 앱이 대신 보여 줄 그림
++    DrawingML aDML( rStrm.GetCurrentStream(), &rStrm, drawingml::DOCUMENT_XLSX );
++    const OUString aImageId = aDML.writeGraphicToStorage( SdrExchangeView::GetObjGraphic( *pObj ) );
++
++    VmlActiveXControlExporter aExporter( rStrm.GetCurrentStream(), aAreaFrom, aAreaTo, maCtrlName,
++                                         aImageId );
+     aExporter.SetSkipwzName( true );
+     aExporter.OverrideShapeIDGen( true, "_x0000_s"_ostr );
+     aExporter.AddSdrObject( *pObj, /*bIsFollowingTextFlow=*/false, /*eHOri=*/-1, /*eVOri=*/-1,
