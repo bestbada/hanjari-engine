@@ -1,0 +1,38 @@
+diff --git a/engine/editeng/source/outliner/outliner.cxx b/engine/editeng/source/outliner/outliner.cxx
+index 1f3740c..a3a9231 100644
+--- a/engine/editeng/source/outliner/outliner.cxx
++++ b/engine/editeng/source/outliner/outliner.cxx
+@@ -297,7 +297,8 @@ sal_Int32 Outliner::GetBulletsNumberingStatus(
+     for (sal_Int32 nPara = nParaStart; nPara <= nParaEnd; ++nPara)
+     {
+         const SvxNumberFormat* pFmt = GetNumberFormat(nPara);
+-        if (!pFmt)
++        // 글머리: "번호 없음" 형식을 번호로 세면 처음 누를 때 켜지 않고 끈다
++        if (!pFmt || pFmt->GetNumberingType() == SVX_NUM_NUMBER_NONE)
+         {
+             // At least, exists one paragraph that has no Bullets/Numbering.
+             break;
+diff --git a/engine/editeng/source/outliner/outlvw.cxx b/engine/editeng/source/outliner/outlvw.cxx
+index 7ba1024..05a80ba 100644
+--- a/engine/editeng/source/outliner/outlvw.cxx
++++ b/engine/editeng/source/outliner/outlvw.cxx
+@@ -947,6 +947,8 @@ bool OutlinerView::IsBulletOrNumbering(bool& bBullets, bool& bNumbering)
+         if (pFmt)
+         {
+             sal_Int16 nNumType = pFmt->GetNumberingType();
++            if (nNumType == SVX_NUM_NUMBER_NONE)
++                return false; // 글머리: 보이는 번호가 없으면 꺼진 것이다
+             if (nNumType != SVX_NUM_BITMAP && nNumType != SVX_NUM_CHAR_SPECIAL)
+                 bNumberingFound = true;
+             else
+@@ -1097,7 +1099,9 @@ void OutlinerView::ApplyBulletsNumbering(
+                         bApplyNumRule = true;
+                     }
+                     else if ( !bHandleBullets
+-                              && (nNumType == SVX_NUM_BITMAP || nNumType == SVX_NUM_CHAR_SPECIAL))
++                              && (nNumType == SVX_NUM_BITMAP || nNumType == SVX_NUM_CHAR_SPECIAL
++                                  // 글머리: 제목 칸의 형식은 "번호 없음"이라 새 번호를 넣어야 보인다
++                                  || nNumType == SVX_NUM_NUMBER_NONE))
+                     {
+                         // Set to Numbering bullet, old bullet type is Normal bullet.
+                         bApplyNumRule = true;

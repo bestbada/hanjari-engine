@@ -1,0 +1,95 @@
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -509,6 +509,15 @@
+ 		'.uno:WrapLeft': '왼쪽에만 텍스트',
+ 		'.uno:WrapRight': '오른쪽에만 텍스트',
+ 		'.uno:WrapAnchorOnly': '첫 문단만 배치',
++		// 파워포인트 표. 칸 안의 정렬과 헷갈리지 않게 도형 메뉴와 같은 이름으로 쓴다
++		'.uno:ObjectAlignLeft': '왼쪽 정렬',
++		'.uno:AlignCenter': '가운데 정렬',
++		'.uno:ObjectAlignRight': '오른쪽 정렬',
++		'.uno:AlignUp': '위쪽 정렬',
++		'.uno:AlignMiddle': '중간 정렬',
++		'.uno:AlignDown': '아래쪽 정렬',
++		'.uno:Forward': '앞으로 보내기',
++		'.uno:Backward': '뒤로 보내기',
+ 	};
+ 	// 지금 열리는 우클릭 메뉴에서 흐리게 보일 명령
+ 	const greyed = new Set();
+diff --git a/engine/sd/source/ui/view/drviews2.cxx b/engine/sd/source/ui/view/drviews2.cxx
+--- a/engine/sd/source/ui/view/drviews2.cxx
++++ b/engine/sd/source/ui/view/drviews2.cxx
+@@ -97,6 +97,7 @@
+ #include <svx/hlnkitem.hxx>
+ #include <svx/imapdlg.hxx>
+ #include <svx/sdtagitm.hxx>
++#include <svx/selectioncontroller.hxx>
+ #include <svx/svdetc.hxx>
+ #include <svx/svdograf.hxx>
+ #include <svx/svdomedia.hxx>
+@@ -129,8 +130,10 @@
+ #include <unotools/useroptions.hxx>
+ 
+ #include <vcl/abstdlg.hxx>
++#include <vcl/event.hxx>
+ #include <vcl/graph.hxx>
+ #include <vcl/graphicfilter.hxx>
++#include <vcl/keycodes.hxx>
+ #include <vcl/svapp.hxx>
+ #include <vcl/unohelp2.hxx>
+ #include <vcl/weld.hxx>
+@@ -4855,6 +4858,11 @@
+                 const SvxHyperlinkItem* pHLItem =
+                     &pReqArgs->Get(SID_HYPERLINK_SETLINK);
+ 
++                // 글머리: 표가 골라졌으면 고른 칸의 글 편집을 시작해 링크 글이 그 칸에 들어가게 한다
++                rtl::Reference<sdr::SelectionController> xTable(mpDrawView->getSelectionController());
++                if (xTable.is() && !mpDrawView->IsTextEdit())
++                    xTable->onKeyInput(KeyEvent(0, vcl::KeyCode(KEY_F2)), GetActiveWindow());
++
+                 if (pHLItem->GetInsertMode() == HLINK_FIELD)
+                 {
+                     InsertURLField(pHLItem->GetURL(), pHLItem->GetName(),
+diff --git a/engine/sd/source/ui/view/drviewsf.cxx b/engine/sd/source/ui/view/drviewsf.cxx
+--- a/engine/sd/source/ui/view/drviewsf.cxx
++++ b/engine/sd/source/ui/view/drviewsf.cxx
+@@ -24,6 +24,7 @@
+ #include <svx/svxids.hrc>
+ #include <svx/sdmetitm.hxx>
+ #include <svx/hlnkitem.hxx>
++#include <svx/selectioncontroller.hxx>
+ #include <editeng/cmapitem.hxx>
+ #include <editeng/eeitem.hxx>
+ #include <editeng/flditem.hxx>
+@@ -118,7 +119,14 @@
+         else
+         {
+             const SdrMarkList& rMarkList = mpDrawView->GetMarkedObjectList();
+-            if (rMarkList.GetMarkCount() > 0)
++            // 글머리: 표는 도형처럼 통째로 링크를 걸지 않고 칸에 링크 글을 넣는다(SID_HYPERLINK_SETLINK)
++            if (mpDrawView->getSelectionController().is())
++            {
++                aHLinkItem.SetShowText(true);
++                aHLinkItem.SetShowName(true);
++                aHLinkItem.SetShowTitle(true);
++            }
++            else if (rMarkList.GetMarkCount() > 0)
+             {
+                 aHLinkItem.SetShowText(false);
+                 aHLinkItem.SetShowName(false);
+diff --git a/engine/svx/source/table/tablecontroller.cxx b/engine/svx/source/table/tablecontroller.cxx
+--- a/engine/svx/source/table/tablecontroller.cxx
++++ b/engine/svx/source/table/tablecontroller.cxx
+@@ -1920,8 +1920,9 @@
+         }
+         else if( mbCellSelectionMode )
+         {
+-            // f2 with selected cells removes selection
+-            nAction = TblAction::RemoveSelection;
++            // 글머리: 고른 칸에서 F2를 누르면 그 칸의 글을 고친다. 원래는 고른 것만 풀었다
++            RemoveSelection();
++            nAction = TblAction::EditCell;
+         }
+         else
+         {

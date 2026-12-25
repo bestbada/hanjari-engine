@@ -1,0 +1,47 @@
+diff --git a/engine/sd/source/ui/view/viewshel.cxx b/engine/sd/source/ui/view/viewshel.cxx
+--- a/engine/sd/source/ui/view/viewshel.cxx
++++ b/engine/sd/source/ui/view/viewshel.cxx
+@@ -595,6 +595,11 @@
+     {
+         if(HasCurrentFunction())
+             GetCurrentFunction()->MouseButtonDown(rMEvt);
++
++        // 글머리: 우클릭으로 표가 막 골라졌으면 누른 칸까지 고른다
++        rtl::Reference<sdr::SelectionController> xNewController(pView->getSelectionController());
++        if (rMEvt.IsRight() && xNewController.is() && xNewController != xSelectionController)
++            xNewController->onMouseButtonDown(rMEvt, pWin);
+     }
+     else
+     {
+diff --git a/engine/svx/source/table/tablecontroller.cxx b/engine/svx/source/table/tablecontroller.cxx
+--- a/engine/svx/source/table/tablecontroller.cxx
++++ b/engine/svx/source/table/tablecontroller.cxx
+@@ -297,6 +297,28 @@
+ 
+     mbLeftButtonDown = (rMEvt.GetClicks() == 1) && rMEvt.IsLeft();
+ 
++    // 글머리: 우클릭 메뉴의 명령이 표 전체가 아니라 누른 칸에 걸리게 그 칸을 고른다.
++    // 고른 칸들이나 글을 쓰던 칸을 누르면 그대로 둔다. 테두리를 누르면 표 전체다
++    if( rMEvt.IsRight() && (eHit == TableHitKind::Cell || eHit == TableHitKind::CellTextArea) )
++    {
++        bool bKeep = false;
++        if( mbCellSelectionMode || mrView.IsTextEdit() )
++        {
++            CellPos aFirst, aLast;
++            getSelectedCells( aFirst, aLast );
++            bKeep = maMouseDownPos.mnCol >= aFirst.mnCol && maMouseDownPos.mnCol <= aLast.mnCol
++                    && maMouseDownPos.mnRow >= aFirst.mnRow && maMouseDownPos.mnRow <= aLast.mnRow;
++        }
++        if( !bKeep )
++        {
++            setSelectedCells( maMouseDownPos, maMouseDownPos );
++            mrView.AdjustMarkHdl();
++            return true;
++        }
++        if( mbCellSelectionMode )
++            return true;
++    }
++
+     if( eHit == TableHitKind::Cell )
+     {
+         StartSelection( maMouseDownPos );

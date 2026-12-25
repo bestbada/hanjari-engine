@@ -1,0 +1,127 @@
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -634,15 +634,67 @@
+ 		return { list: lines(table), used: used };
+ 	}
+ 
++	const isSpelling = (menu) =>
++		menu.some(
++			(m) =>
++				/SpellCheckIgnore|SpellCheckApplySuggestion/.test(m.command || '') &&
++				m.enabled !== 'false',
++		);
++
++	/** 맞춤법 줄. 무료판처럼 고칠 말은 셋까지만 바로 보이고, 언어는 한 묶음에 둔다. */
++	function spelling(menu) {
++		const shown = menu.filter((m) => m.enabled !== 'false');
++		const pick = (rule) => shown.filter((m) => rule.test(m.command || ''));
++		const groups = [
++			['추가 변형 ...', pick(/SpellCheckApplySuggestion/).slice(3)],
++			['언어 선택', pick(/^\.uno:(LanguageStatus|Set\w+LanguageMenu)/)],
++		];
++		return tidy(
++			shown.flatMap((m) => {
++				const group = groups.find((g) => g[1].includes(m));
++				if (group)
++					return group[1][0] === m ?
++							[
++								{
++									type: 'menu',
++									text: group[0],
++									translated: true,
++									command: '',
++									enabled: 'true',
++									menu: group[1],
++								},
++							]
++						:	[];
++				const ignore = /SpellCheckIgnore(All)?/.exec(m.command || '');
++				if (!ignore) return [m];
++				return [
++					Object.assign({}, m, {
++						text: ignore[1] ? '모두 무시' : '무시',
++						translated: true,
++					}),
++				];
++			}),
++		);
++	}
++
++	/** 맞춤법 줄 뒤에 이을 표. 엔진은 틀린 낱말 위에서 평소의 메뉴를 보내지 않는다. */
++	function afterSpelling(type, menu) {
++		const widget =
++			document.activeElement &&
++			document.activeElement.closest('.ui-editengine');
++		if (widget) return EDIT;
++		if (type === 'presentation') return TABLES.presentationText;
++		// Word의 도형 속 글에는 이 줄이 없다. 본문의 쪽 나누기 같은 줄은 거기서 쓸 수 없다
++		const body = menu.some((m) => m.command === '.uno:SetSelectionLanguageMenu');
++		return type === 'text' && body ? TABLES.textText : EDIT;
++	}
++
+ 	function tableOf(type, menu) {
+ 		const has = (name) => menu.some((m) => m.command === '.uno:' + name);
+-		// 맞춤법과 자동 채우기 메뉴는 고칠 말이 먼저 나와야 하므로 엔진의 것을 그대로 둔다
++		// 자동 채우기 메뉴는 엔진의 것을 그대로 둔다
+ 		if (
+ 			menu.some(
+-				(m) =>
+-					/SpellCheckIgnore|AutoFill\?|SpellCheckApplySuggestion/.test(
+-						m.command || '',
+-					) && m.enabled !== 'false',
++				(m) => /AutoFill\?/.test(m.command || '') && m.enabled !== 'false',
+ 			)
+ 		)
+ 			return null;
+@@ -710,7 +762,23 @@
+ 
+ 	JSDialog.HanjariContextMenu = {
+ 		/** 엔진이 보낸 메뉴를 무료판의 순서로 바꾼다. */
+-		arrange: function (type, menu, mathDone) {
++		arrange: function (type, menu, mathDone, given) {
++			if (on() && menu && !given && isSpelling(menu)) {
++				const table = afterSpelling(type, menu);
++				// 표에서 '!'가 붙은 줄은 엔진 메뉴에 있어야 나오므로 쓸 수 있는 것을 넣어 준다
++				const usual = ['InsertAnnotation', 'ParagraphDialog']
++					.map(uno)
++					.filter((command) => table !== EDIT && usable(command))
++					.map((command) => ({
++						type: 'command',
++						command: command,
++						enabled: 'true',
++					}));
++				return spelling(menu).concat(
++					{ type: 'separator', command: '', enabled: 'true' },
++					this.arrange(type, usual, true, table),
++				);
++			}
+ 			// Word의 수식. 기존처럼 지금 상태의 반대를 보이고, 다른 묶음에 들어가지 않게 맨 위에 둔다
+ 			const math = (menu || []).find((m) => MATH[m.command]);
+ 			// PPT와 엑셀의 글 속 수식은 엔진 메뉴에 수식 줄이 없다
+@@ -743,7 +811,7 @@
+ 				);
+ 			}
+ 			greyed.clear();
+-			const table = on() && menu ? tableOf(type, menu) : null;
++			const table = given || (on() && menu ? tableOf(type, menu) : null);
+ 			if (!table) return menu;
+ 			const all = {};
+ 			const collect = (list) =>
+diff --git a/browser/src/control/jsdialog/Control.ContextMenu.ts b/browser/src/control/jsdialog/Control.ContextMenu.ts
+--- a/browser/src/control/jsdialog/Control.ContextMenu.ts
++++ b/browser/src/control/jsdialog/Control.ContextMenu.ts
+@@ -333,7 +333,12 @@
+ 					app.map._docLayer.followNextCursorJump();
+ 				app.map.sendUnoCommand(uno);
+ 				// For spelling context menu we need to remove selection
+-				if (this._spellingContextMenu) app.map._docLayer._clearSelections();
++				// 한자리: 뒤에 이은 평소의 줄은 고른 글을 그대로 쓴다
++				if (
++					this._spellingContextMenu &&
++					/^\.uno:(Spell|Language|AddToWordbook)/.test(uno)
++				)
++					app.map._docLayer._clearSelections();
+ 			}
+ 
+ 			if (!this._editEngine) this._map?.focus();
