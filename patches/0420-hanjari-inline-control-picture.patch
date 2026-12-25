@@ -1,0 +1,21 @@
+diff --git a/engine/oox/source/export/vmlexport.cxx b/engine/oox/source/export/vmlexport.cxx
+--- a/engine/oox/source/export/vmlexport.cxx
++++ b/engine/oox/source/export/vmlexport.cxx
+@@ -34,6 +34,7 @@
+ #include <comphelper/sequenceashashmap.hxx>
+ #include <svx/msdffdef.hxx>
+ #include <svx/svdotext.hxx>
++#include <svx/svdouno.hxx>
+ #include <svx/svdxcgv.hxx>
+ #include <svx/svdograf.hxx>
+ #include <svx/sdmetitm.hxx>
+@@ -1616,7 +1617,8 @@ void VMLExport::EndShape( sal_Int32 nShapeElement )
+     }
+ 
+     // 글머리: 컨트롤을 실행하지 않는 앱이 대신 보여 줄 그림(엑셀은 m_pTextExport가 없어 xeescher가 쓴다)
+-    if (m_pTextExport && m_nShapeType == ESCHER_ShpInst_HostControl)
++    // 글줄 안의 컨트롤은 형이 PictureFrame이고, 묶음 안의 컨트롤이면 m_pSdrObject가 묶음이라 그림이 다르다
++    if (m_pTextExport && dynamic_cast<const SdrUnoObj*>(m_pSdrObject))
+     {
+         const OUString aImageId = m_pTextExport->GetDrawingML().writeGraphicToStorage(
+             SdrExchangeView::GetObjGraphic(*m_pSdrObject));
