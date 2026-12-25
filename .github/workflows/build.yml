@@ -98,16 +98,21 @@ jobs:
         run: |
           set -euo pipefail
           d=/mnt/w/co/android/lib/hanjari-fonts; mkdir -p "$d"; cd "$d"
-          g=https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl
-          n=https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78
+          # GitHub의 파일 서버가 503을 낼 때가 있어, 안 되면 같은 커밋을 jsDelivr에서 받는다. 내용은 아래 해시가 지킨다
+          get() { # <저장할 이름> <저장소> <커밋> <경로>
+            curl -fsSL --retry 3 -o "$1" "https://raw.githubusercontent.com/$2/$3/$4" ||
+              curl -fsSL --retry 5 --retry-all-errors -o "$1" "https://cdn.jsdelivr.net/gh/$2@$3/$4"
+          }
+          g="google/fonts ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9"
+          n="notofonts/noto-cjk 523d033d6cb47f4a80c58a35753646f5c3608a78"
           for w in Regular Bold; do
-            curl -fsSLO --retry 3 $g/nanumgothic/NanumGothic-$w.ttf
-            curl -fsSLO --retry 3 $g/nanummyeongjo/NanumMyeongjo-$w.ttf
-            curl -fsSLO --retry 3 $n/Sans/SubsetOTF/KR/NotoSansKR-$w.otf
+            get NanumGothic-$w.ttf $g ofl/nanumgothic/NanumGothic-$w.ttf
+            get NanumMyeongjo-$w.ttf $g ofl/nanummyeongjo/NanumMyeongjo-$w.ttf
+            get NotoSansKR-$w.otf $n Sans/SubsetOTF/KR/NotoSansKR-$w.otf
           done
-          curl -fsSL --retry 3 -o NanumGothic-OFL.txt $g/nanumgothic/OFL.txt
-          curl -fsSL --retry 3 -o NanumMyeongjo-OFL.txt $g/nanummyeongjo/OFL.txt
-          curl -fsSL --retry 3 -o NotoSansKR-OFL.txt $n/LICENSE
+          get NanumGothic-OFL.txt $g ofl/nanumgothic/OFL.txt
+          get NanumMyeongjo-OFL.txt $g ofl/nanummyeongjo/OFL.txt
+          get NotoSansKR-OFL.txt $n LICENSE
           sha256sum -c <<'SUM'
           76f45ef4a6bcff344c837c95a7dcc26e017e38b5846d5ae0cdcb5b86be2e2d31  NanumGothic-Regular.ttf
           f96298f9fb18e364d2370f4c3ce948ac67a2b61af992d7234bc15c42b033c674  NanumGothic-Bold.ttf
