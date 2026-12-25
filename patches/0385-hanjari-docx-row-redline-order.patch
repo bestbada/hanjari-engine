@@ -1,0 +1,20 @@
+diff --git a/engine/sw/source/filter/ww8/docxattributeoutput.cxx b/engine/sw/source/filter/ww8/docxattributeoutput.cxx
+--- a/engine/sw/source/filter/ww8/docxattributeoutput.cxx
++++ b/engine/sw/source/filter/ww8/docxattributeoutput.cxx
+@@ -5365,7 +5365,6 @@
+             m_pSerializer->singleElementNS(XML_w, XML_tblHeader, FSNS(XML_w, XML_val), "false");
+     }
+ 
+-    TableRowRedline( pTableTextNodeInfoInner );
+     TableHeight( pTableTextNodeInfoInner );
+     TableCanSplit( pTableTextNodeInfoInner );
+ 
+@@ -5383,6 +5382,8 @@
+     }
+ 
+ 
++    // 글머리: 규격은 ins·del을 trPr의 다른 속성 뒤에 두게 한다
++    TableRowRedline( pTableTextNodeInfoInner );
+     m_pSerializer->endElementNS( XML_w, XML_trPr );
+ 
+     /*  A moved row is deleted in one place and inserted in the other, and a range around both
