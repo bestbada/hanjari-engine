@@ -1,0 +1,18 @@
+diff --git a/browser/src/canvas/sections/ShapeHandlesSection.ts b/browser/src/canvas/sections/ShapeHandlesSection.ts
+--- a/browser/src/canvas/sections/ShapeHandlesSection.ts
++++ b/browser/src/canvas/sections/ShapeHandlesSection.ts
+@@ -426,8 +426,12 @@
+ 
+ 		const diff = 30 * app.dpiScale;
+ 
+-		let y = centerY - diff * Math.sin(rotationInfo.coreAngle + Math.PI * 0.5);
+-		let x = centerX + diff * Math.cos(rotationInfo.coreAngle + Math.PI * 0.5);
++		// 글머리: 그림과 글 상자는 돌려도 엔진이 똑바른 바깥 네모의 점을 보낸다. 개체의 각도를
++		// 더하면 손잡이가 그림 위에 겹치므로 받은 점들이 향한 쪽을 쓴다. 높이가 없으면 방향을 알 수 없다
++		const angle = this.getShapeHeight(handles) > 0 ? this.getShapeAngleRadians(handles) : rotationInfo.coreAngle;
++
++		let y = centerY - diff * Math.sin(angle + Math.PI * 0.5);
++		let x = centerX + diff * Math.cos(angle + Math.PI * 0.5);
+ 
+ 		x -= this.sectionProperties.rotationHandleWidth * 0.5;
+ 		y -= this.sectionProperties.rotationHandleHeight * 0.5;

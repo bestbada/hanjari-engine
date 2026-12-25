@@ -1,0 +1,14 @@
+diff --git a/engine/vcl/jsdialog/jsdialogregister.cxx b/engine/vcl/jsdialog/jsdialogregister.cxx
+--- a/engine/vcl/jsdialog/jsdialogregister.cxx
++++ b/engine/vcl/jsdialog/jsdialogregister.cxx
+@@ -42,7 +42,9 @@
+ void JSInstanceBuilder::RememberWidget(OUString sId, weld::Widget* pWidget)
+ {
+     // do not use the same id for two widgets inside one builder
+-    static std::atomic<unsigned long long int> nNotRepeatIndex = 0;
++    // 글머리: 0부터 세면 하이퍼링크 창의 "frame"이 "frame1"이 되어 주소 칸이 든 묶음과 이름이
++    // 같아지고, 화면이 그 묶음을 덮어쓴다. .ui 파일에 없는 큰 수부터 센다
++    static std::atomic<unsigned long long int> nNotRepeatIndex = 1000;
+     auto aWindowIt = JSInstanceBuilder::Widgets().Find(getMapIdFromWindowId());
+     if (aWindowIt)
+     {

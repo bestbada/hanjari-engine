@@ -1,0 +1,21 @@
+diff --git a/engine/svx/source/svdraw/svdoole2.cxx b/engine/svx/source/svdraw/svdoole2.cxx
+--- a/engine/svx/source/svdraw/svdoole2.cxx
++++ b/engine/svx/source/svdraw/svdoole2.cxx
+@@ -1556,6 +1556,17 @@
+     rInfo.bCanConvToPathLineToArea = false;
+     rInfo.bCanConvToPolyLineToArea = false;
+     rInfo.bCanConvToContour = true;
++
++    // 글머리: 차트는 돌리거나 뒤집지 못한다. 기존 한자리와 같고, OOXML의 차트 틀에도 각도가 없다
++    if (IsChart())
++    {
++        rInfo.bRotateFreeAllowed = false;
++        rInfo.bRotate90Allowed = false;
++        rInfo.bMirrorFreeAllowed = false;
++        rInfo.bMirror45Allowed = false;
++        rInfo.bMirror90Allowed = false;
++        rInfo.bShearAllowed = false;
++    }
+ }
+ 
+ SdrObjKind SdrOle2Obj::GetObjIdentifier() const
