@@ -1,0 +1,79 @@
+diff --git a/browser/src/control/Control.JSDialogBuilder.js b/browser/src/control/Control.JSDialogBuilder.js
+--- a/browser/src/control/Control.JSDialogBuilder.js
++++ b/browser/src/control/Control.JSDialogBuilder.js
+@@ -184,6 +184,10 @@
+ 		this._toolitemHandlers['.uno:Color'] = JSDialog.colorPickerButton;
+ 		this._toolitemHandlers['.uno:FillColor'] = JSDialog.colorPickerButton;
+ 		this._toolitemHandlers['.uno:Extrusion3DColor'] = JSDialog.colorPickerButton;
++		// 글머리: 폰 엔진에는 이 단추의 목록을 만드는 부품이 없어 화면이 메뉴로 연다
++		this._toolitemHandlers['.uno:FontworkShapeType'] = function (parentContainer, data, builder) {
++			JSDialog.menubuttonControl(parentContainer, Object.assign({}, data, {id: 'fontworkshape:FontworkShapeMenu'}), builder);
++		};
+ 
+ 		this._toolitemHandlers['.uno:InsertFormula'] = function () {};
+ 
+diff --git a/browser/src/control/Control.MobileWizardBuilder.js b/browser/src/control/Control.MobileWizardBuilder.js
+--- a/browser/src/control/Control.MobileWizardBuilder.js
++++ b/browser/src/control/Control.MobileWizardBuilder.js
+@@ -574,8 +574,8 @@
+ 							},
+ 							{
+ 								type: 'toolitem',
+-								text: _UNO('.uno:FontworkShapeType.fontwork-arch-down-pour'),
+-								command: '.uno:FontworkShapeType.fontwork-arch-down-pour'
++								text: _UNO('.uno:FontworkShapeType.fontwork-arch-left-pour'),
++								command: '.uno:FontworkShapeType.fontwork-arch-left-pour'
+ 							},
+ 							{
+ 								type: 'toolitem',
+diff --git a/browser/src/control/jsdialog/Definitions.Menu.ts b/browser/src/control/jsdialog/Definitions.Menu.ts
+--- a/browser/src/control/jsdialog/Definitions.Menu.ts
++++ b/browser/src/control/jsdialog/Definitions.Menu.ts
+@@ -2536,6 +2536,47 @@
+ 	] as Array<MenuDefinition>;
+ }
+ 
++// 글머리: 텍스트 아트의 모양. 이름의 번역은 Control.MobileWizardBuilder.js의 같은 목록에서 모인다
++menuDefinitions.set(
++	'FontworkShapeMenu',
++	[
++		'plain-text',
++		'wave',
++		'inflate',
++		'stop',
++		'curve-up',
++		'curve-down',
++		'triangle-up',
++		'triangle-down',
++		'fade-right',
++		'fade-left',
++		'fade-up',
++		'fade-down',
++		'slant-up',
++		'slant-down',
++		'fade-up-and-right',
++		'fade-up-and-left',
++		'chevron-up',
++		'chevron-down',
++		'arch-up-curve',
++		'arch-down-curve',
++		'arch-left-curve',
++		'arch-right-curve',
++		'circle-curve',
++		'open-circle-curve',
++		'arch-up-pour',
++		'arch-down-pour',
++		'arch-left-pour',
++		'arch-right-pour',
++		'circle-pour',
++		'open-circle-pour',
++	].map((name) => ({
++		text: _UNO('.uno:FontworkShapeType.fontwork-' + name),
++		img: 'fontworkshapetype.fontwork-' + name,
++		uno: '.uno:FontworkShapeType.fontwork-' + name,
++	})) as Array<MenuDefinition>,
++);
++
+ // The ways to change the selected shape into one whose points can be edited. The first one is
+ // also what a press of the button does.
+ menuDefinitions.set('ConvertShapeMenu', [

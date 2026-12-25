@@ -1,0 +1,58 @@
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -1324,7 +1324,12 @@
+ 							'datetime',
+ 							'HanjariSlideDate',
+ 						),
+-						'insert-insert-slide-field=슬라이드 번호@pagenum',
++						item(
++							'slidenumber',
++							'슬라이드 번호',
++							'hanjarislidenumber',
++							'pagenum',
++						),
+ 					],
+ 				},
+ 				{
+@@ -1439,6 +1444,8 @@
+ 		'online-help',
+ 		'latestupdates',
+ 		'about',
++		// 슬라이드 번호(hj-slidenumber)가 대신한다
++		'insert-insert-slide-field',
+ 	];
+ 	// 엔진 명령이 아니라 화면이 하는 일
+ 	const SCREEN = ['keyboard-shortcuts', 'fullscreen'];
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -63,6 +63,14 @@
+ 				:	list.resolve(comment),
+ 			);
+ 
++		// 글머리: 기존 한자리처럼 글을 고치는 중에만 번호를 넣고, 아니면 머리말/꼬리말 창을 연다
++		this.actionsMap['hanjarislidenumber'] = () =>
++			app.map.sendUnoCommand(
++				app.file.textCursor.visible ?
++					'.uno:InsertPageField'
++				:	'.uno:HeaderAndFooter',
++			);
++
+ 		// 글머리: 그리기 탭의 선택. 켜진 펜은 dispatch가 이미 껐다
+ 		this.actionsMap['hanjaridrawselect'] = () => app.map.focus();
+ 		this.actionsMap['hanjaridrawcolor'] = (entry: any) => {
+diff --git a/engine/sd/source/ui/view/drviews2.cxx b/engine/sd/source/ui/view/drviews2.cxx
+--- a/engine/sd/source/ui/view/drviews2.cxx
++++ b/engine/sd/source/ui/view/drviews2.cxx
+@@ -5087,6 +5087,10 @@
+                 ::tools::Rectangle aRect( aPos, GetActiveWindow()->GetOutputSizePixel() );
+                 aPos = aRect.Center();
+                 aPos = GetActiveWindow()->PixelToLogic(aPos);
++                // 글머리: 앱에는 화면만 한 창이 없어 창의 가운데가 슬라이드 밖이 된다
++                if (comphelper::COKit::isActive())
++                    aPos = ::tools::Rectangle(
++                               Point(), mpDrawView->GetSdrPageView()->GetPage()->GetSize()).Center();
+                 aPos.AdjustX( -(aSize.Width() / 2) );
+                 aPos.AdjustY( -(aSize.Height() / 2) );
+ 

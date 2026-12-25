@@ -1,0 +1,77 @@
+diff --git a/browser/src/control/Control.JSDialogBuilder.js b/browser/src/control/Control.JSDialogBuilder.js
+--- a/browser/src/control/Control.JSDialogBuilder.js
++++ b/browser/src/control/Control.JSDialogBuilder.js
+@@ -1933,6 +1933,9 @@
+ 					const msgId = isContextualButton ? 'Clicked_ContextualButton' : 'Clicked_Button';
+ 					builder.map.fire('postMessage', {msgId: msgId, args: {Id: data.id} });
+ 				}
++				// 글머리: 기존 한자리의 다단계 목록은 어디를 눌러도 목록을 연다
++				else if (data.command === '.uno:SetOutline' && isDropdownButton)
++					openToolBoxMenu(e);
+ 				else if (isRealUnoCommand && data.dropdown !== true)
+ 					builder.callback('toolbutton', 'click', button, data.command, builder);
+ 				else {
+diff --git a/browser/src/control/jsdialog/Widget.MenuButton.ts b/browser/src/control/jsdialog/Widget.MenuButton.ts
+--- a/browser/src/control/jsdialog/Widget.MenuButton.ts
++++ b/browser/src/control/jsdialog/Widget.MenuButton.ts
+@@ -194,8 +194,21 @@
+ 
+ 		// A split button applies its command from the button and opens the menu from the arrow.
+ 		if (isSplitButton) {
+-			jsdialog.AddOnClick(control.button, applyCallback);
++			// 글머리: 큰 단추는 화살표를 숨기고 이름에 그린다. 그때는 이름을 누르면 메뉴를 연다
++			jsdialog.AddOnClick(control.button, (event: Event) => {
++				const onLabel = control.label?.contains(event.target as Node);
++				if (onLabel && control.arrow && !control.arrow.offsetWidth)
++					clickFunction();
++				else applyCallback();
++			});
+ 			if (control.arrow) jsdialog.AddOnClick(control.arrow, clickFunction);
++			// 글머리: 화살표가 숨겨진 큰 단추도 키보드로 메뉴를 열 수 있게 한다
++			control.button.addEventListener('keydown', (event: KeyboardEvent) => {
++				if (!event.altKey || event.key !== 'ArrowDown') return;
++				event.preventDefault();
++				event.stopPropagation();
++				clickFunction();
++			});
+ 		} else {
+ 			// The container handles the click, so its border and padding belong to the hit area,
+ 			// and a click on the inner button, its label or the arrow bubbles up to this one
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -1443,6 +1443,24 @@
+ 	// 엔진 명령이 아니라 화면이 하는 일
+ 	const SCREEN = ['keyboard-shortcuts', 'fullscreen'];
+ 
++	// 기존 한자리에서 누르면 바로 실행하고 화살표만 목록을 여는 단추
++	const APPLY = {
++		HanjariForward: '.uno:ObjectForwardOne',
++		HanjariBackward: '.uno:ObjectBackOne',
++		HanjariBorders: box(1, 1, 1, 1),
++		HanjariText: '.uno:DrawText',
++		HanjariSlideText: '.uno:Text',
++		HanjariBreak: '.uno:InsertPagebreak',
++		HanjariContents: '.uno:InsertMultiIndex',
++		HanjariUpdate: '.uno:UpdateAllIndexes',
++		HanjariNotes: '.uno:InsertFootnote',
++		HanjariDeleteNote: 'hanjaricommentdelete',
++		HanjariDeleteSlideNote: 'hanjaricommentdelete',
++		HanjariMergeCells: '.uno:ToggleMergeCells',
++		HanjariShow: '.uno:PresentationCurrentSlide',
++		HanjariGuides: '.uno:HelplinesVisible',
++		HanjariGrid: '.uno:GridVisible',
++	};
+ 	for (const name in MENUS)
+ 		JSDialog.MenuDefinitions.set(
+ 			name,
+@@ -1714,7 +1732,8 @@
+ 				else if (!entry.menu && !entry.command.startsWith('.uno:'))
+ 					base.type = 'customtoolitem';
+ 				if (entry.dropdown) base.dropdown = true;
+-				if (entry.apply) base.applyCallback = entry.apply;
++				const apply = entry.apply || APPLY[entry.menu];
++				if (apply) base.applyCallback = apply;
+ 				if (entry.command === 'hanjarizoom') {
+ 					base.class = 'hanjari-zoom';
+ 					base.image = false;

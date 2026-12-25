@@ -1,0 +1,89 @@
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -297,6 +297,10 @@
+ 			['오른쪽', '.uno:PageColumnType?PageColumnType:short=4'],
+ 			['사용자 정의 열...', '.uno:FormatColumns'],
+ 		],
++		HanjariHyphenation: [
++			['없음', '.uno:Hyphenate?Auto:bool=false'],
++			['자동', '.uno:Hyphenate?Auto:bool=true'],
++		],
+ 		HanjariContents: [
+ 			['목차 삽입...', '.uno:InsertMultiIndex'],
+ 			['목차 삭제', '.uno:RemoveTableOf'],
+@@ -587,7 +591,13 @@
+ 						),
+ 						breaks,
+ 						'layout-line-numbering-dialog=행번호@line-numbering',
+-						'layout-hyphenate=하이픈@hyphenation',
++						item(
++							'hyphenation',
++							'하이픈',
++							'.uno:Hyphenate',
++							'hyphenation',
++							'HanjariHyphenation',
++						),
+ 					],
+ 				},
+ 				{
+diff --git a/engine/sw/sdi/swriter.sdi b/engine/sw/sdi/swriter.sdi
+--- a/engine/sw/sdi/swriter.sdi
++++ b/engine/sw/sdi/swriter.sdi
+@@ -2259,7 +2259,7 @@
+ ]
+ 
+ SfxVoidItem Hyphenate FN_HYPHENATE_OPT_DLG
+-()
++(SfxBoolItem Auto FN_PARAM_1)
+ [
+     AutoUpdate = FALSE,
+     FastCall = FALSE,
+diff --git a/engine/sw/source/uibase/uiview/viewling.cxx b/engine/sw/source/uibase/uiview/viewling.cxx
+--- a/engine/sw/source/uibase/uiview/viewling.cxx
++++ b/engine/sw/source/uibase/uiview/viewling.cxx
+@@ -52,6 +52,9 @@
+ #include <ndtxt.hxx>
+ #include <txtfrm.hxx>
+ #include <cmdid.h>
++#include <doc.hxx>
++#include <fmtcol.hxx>
++#include <poolfmt.hxx>
+ #include <strings.hrc>
+ #include <hhcwrp.hxx>
+ 
+@@ -76,9 +79,11 @@
+ #include <vcl/unohelp.hxx>
+ #include <rtl/ustring.hxx>
+ 
++#include <svl/eitem.hxx>
+ #include <svtools/langtab.hxx>
+ 
+ #include <editeng/editerr.hxx>
++#include <editeng/hyphenzoneitem.hxx>
+ #include <COKit/COKit.hxx>
+ 
+ #include <memory>
+@@ -165,6 +170,22 @@
+             break;
+         }
+         case FN_HYPHENATE_OPT_DLG:
++            // 글머리: 기존 한자리의 하이픈 없음·자동. docx의 autoHyphenation을 읽을 때처럼 Standard 스타일에 적는다
++            if (const SfxBoolItem* pAuto = rReq.GetArg<SfxBoolItem>(FN_PARAM_1))
++            {
++                SwTextFormatColl* pColl = m_pWrtShell->GetTextCollFromPool(SwPoolFormatId::COLL_STANDARD);
++                SvxHyphenZoneItem aItem(pColl->GetFormatAttr(RES_PARATR_HYPHENZONE));
++                aItem.SetHyphen(pAuto->GetValue());
++                SfxItemSetFixed<RES_PARATR_HYPHENZONE, RES_PARATR_HYPHENZONE> aSet(
++                    m_pWrtShell->GetAttrPool());
++                aSet.Put(aItem);
++                m_pWrtShell->StartAllAction();
++                m_pWrtShell->GetDoc()->ChgFormat(*pColl, aSet);
++                m_pWrtShell->EndAllAction();
++                m_pWrtShell->SetModified();
++                rReq.Done();
++                break;
++            }
+             HyphenateDocument();
+             break;
+         default:
