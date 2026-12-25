@@ -1,0 +1,47 @@
+diff --git a/engine/sc/source/filter/xcl97/xcl97rec.cxx b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+--- a/engine/sc/source/filter/xcl97/xcl97rec.cxx
++++ b/engine/sc/source/filter/xcl97/xcl97rec.cxx
+@@ -1266,6 +1266,12 @@
+         }
+     }
+ 
++    // 글머리: 시트의 왼쪽이나 위로 나간 자리는 음수로 적혀, 다시 열면 도형이 사라진다. 시트 안으로 들인다.
++    // 오른쪽에서 왼쪽으로 쓰는 시트의 가로 자리는 본디 음수다
++    if (!rStrm.GetRoot().GetDoc().IsNegativePage(nTab))
++        aTopLeft.X = std::max<sal_Int32>(aTopLeft.X, 0);
++    aTopLeft.Y = std::max<sal_Int32>(aTopLeft.Y, 0);
++
+     tools::Rectangle   aLocation( aTopLeft.X, aTopLeft.Y, aTopLeft.X + aSize.Width, aTopLeft.Y + aSize.Height );
+     ScRange     aRange      = rStrm.GetRoot().GetDoc().GetRange( nTab, aLocation );
+     tools::Rectangle   aRangeRect  = rStrm.GetRoot().GetDoc().GetMMRect( aRange.aStart.Col(), aRange.aStart.Row(),
+diff --git a/engine/sc/source/filter/oox/drawingbase.cxx b/engine/sc/source/filter/oox/drawingbase.cxx
+--- a/engine/sc/source/filter/oox/drawingbase.cxx
++++ b/engine/sc/source/filter/oox/drawingbase.cxx
+@@ -298,6 +298,11 @@
+ 
+     aEmuPoint.X = std::min(aEmuPoint.X, aEmuMaxOffset.X);
+     aEmuPoint.Y = std::min(aEmuPoint.Y, aEmuMaxOffset.Y);
++    // 글머리: 시트 밖으로 나간 채 저장된 도형을 버리지 않고 시트 끝에 둔다
++    if (rModel.mnColOffset < 0)
++        aEmuPoint.X = std::max<sal_Int64>(aEmuPoint.X, 0);
++    if (rModel.mnRowOffset < 0)
++        aEmuPoint.Y = std::max<sal_Int64>(aEmuPoint.Y, 0);
+ 
+     return aEmuPoint;
+ }
+diff --git a/engine/sc/source/ui/view/drawvie4.cxx b/engine/sc/source/ui/view/drawvie4.cxx
+--- a/engine/sc/source/ui/view/drawvie4.cxx
++++ b/engine/sc/source/ui/view/drawvie4.cxx
+@@ -497,8 +497,12 @@
+             if (nIdent == SdrObjKind::Graphic)
+             {
+                 // 글머리: 돌린 그림은 Resize로 바꾸면 화면의 가로세로로 늘어나 찌그러진다(PPT와 같게)
++                const Point aTopLeft(pObj->GetSnapRect().TopLeft());
+                 aDrawRect.SetSize(aOriginalSize);
+                 pObj->SetLogicRect(aDrawRect);
++                // 보이는 왼쪽 위를 그대로 두어 시트 밖으로 밀려 나가지 않게 한다
++                const Point aMoved(aTopLeft - pObj->GetSnapRect().TopLeft());
++                pObj->Move(Size(aMoved.X(), aMoved.Y()));
+             }
+             else
+                 pObj->Resize( aDrawRect.TopLeft(), double( aOriginalSize.Width() ) / aDrawRect.GetWidth(),
