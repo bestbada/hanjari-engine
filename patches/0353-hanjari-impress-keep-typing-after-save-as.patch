@@ -1,0 +1,20 @@
+diff --git a/browser/src/layer/tile/ImpressTileLayer.js b/browser/src/layer/tile/ImpressTileLayer.js
+index bfb66a1..8b4421a 100644
+--- a/browser/src/layer/tile/ImpressTileLayer.js
++++ b/browser/src/layer/tile/ImpressTileLayer.js
+@@ -672,6 +672,15 @@ window.L.ImpressTileLayer = window.L.CanvasTileLayer.extend({
+ 					const selectedPart = this.getSelectedPart();
+ 					if (selectedPart && !statusJSON.reattached)
+ 						app.socket.sendMessage('setclientpart part=' + selectedPart);
++					// 글머리: 새 이름으로 저장하면 문서를 다시 열어 글 편집이 풀린다.
++					// 보이던 커서 자리를 눌러, 이어 치는 글이 사라지지 않게 한다.
++					const cursor = app.file.textCursor;
++					if (!statusJSON.reattached && cursor.visible && app.activeDocument.activeModes[0] === 0) {
++						const at = cursor.rectangle;
++						const y = Math.round((at.y1 + at.y2) / 2);
++						for (const type of ['buttondown', 'buttonup'])
++							this._postMouseEvent(type, Math.round(at.x1), y, 1, 1, 0);
++					}
+ 				} else {
+ 					// The status names the selected slide by its part
+ 					// identifier. Find the index of the slide carrying it. The

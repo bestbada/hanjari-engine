@@ -1,0 +1,15 @@
+diff --git a/browser/src/control/Control.IdleHandler.ts b/browser/src/control/Control.IdleHandler.ts
+index 9616a91..9517384 100644
+--- a/browser/src/control/Control.IdleHandler.ts
++++ b/browser/src/control/Control.IdleHandler.ts
+@@ -255,7 +255,9 @@ class IdleHandler {
+ 			return;
+ 		}
+ 
+-		if (app.map)
++		// 글머리: 다른 앱이나 창에 다녀와도 칸에 치던 글을 이어 친다. 여기서 확정하면 이어 친 글이 앞의 글을
++		// 덮는다. 치던 글은 편집을 끝내지 않는 저장에도 들어간다
++		if (app.map && !window.ThisIsTheAndroidApp && !window.ThisIsTheWindowsApp)
+ 			app.map.acceptPendingCellEdit();
+ 
+ 		this._startOutOfFocusTimer();

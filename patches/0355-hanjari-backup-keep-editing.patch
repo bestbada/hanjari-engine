@@ -1,0 +1,31 @@
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+index 6682240..1d063c8 100644
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -2847,6 +2847,9 @@ static bool doc_saveAs(COKitDocument* pThis, const char* sUrl, const char* pForm
+             }
+             else if (rArgument.Name == "FullSheetPreview")
+                 bFullSheetPreview = isTrue(rArgument.Value);
++            // 글머리: 임시 보관은 치고 있던 칸 편집을 끝내지 않는다
++            else if (rArgument.Name == "DontTerminateEdit")
++                aSaveMediaDescriptor[u"DontTerminateEdit"_ustr] <<= isTrue(rArgument.Value);
+         }
+ 
+         if (bCreateFromTemplate && bTakeOwnership)
+diff --git a/engine/sfx2/source/doc/objstor.cxx b/engine/sfx2/source/doc/objstor.cxx
+index b4476ba..48c8888 100644
+--- a/engine/sfx2/source/doc/objstor.cxx
++++ b/engine/sfx2/source/doc/objstor.cxx
+@@ -3268,7 +3268,11 @@ bool SfxObjectShell::PreDoSaveAs_Impl(const OUString& rFileName, const OUString&
+         return false;
+     }
+ 
+-    if (comphelper::COKit::isActive())
++    bool bKeepEditing = false;
++    for (const auto& rArg : rArgs)
++        if (rArg.Name == "DontTerminateEdit")
++            rArg.Value >>= bKeepEditing;
++    if (comphelper::COKit::isActive() && !bKeepEditing)
+     {
+         // Before saving, commit in-flight changes.
+         TerminateEditing();

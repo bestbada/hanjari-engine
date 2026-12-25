@@ -1,0 +1,27 @@
+diff --git a/browser/src/control/Control.JSDialogBuilder.js b/browser/src/control/Control.JSDialogBuilder.js
+index 8f3c3dc3f..30f66288f 100644
+--- a/browser/src/control/Control.JSDialogBuilder.js
++++ b/browser/src/control/Control.JSDialogBuilder.js
+@@ -336,7 +336,8 @@ window.L.Control.JSDialogBuilder = window.L.Control.extend({
+ 			// The text import and macro security warning dialogs are shown before the document
+ 			// loads. Closing or cancelling the first of them ends the load, so the app returns to
+ 			// the integration.
+-			if (!builder.map._docLoaded &&
++			// Save as loads the document again and closes the open dialogs, which must not end the app.
++			if (!builder.map._docLoadedOnce &&
+ 				 !window._firstDialogHandled &&
+ 				 (eventType === 'close' ||
+ 				 (objectType === 'responsebutton' && data == 7))) {
+diff --git a/browser/src/control/Control.LokDialog.js b/browser/src/control/Control.LokDialog.js
+index 125285685..cfd989b08 100644
+--- a/browser/src/control/Control.LokDialog.js
++++ b/browser/src/control/Control.LokDialog.js
+@@ -260,7 +260,7 @@ window.L.Control.LokDialog = window.L.Control.extend({
+ 		app.socket.sendMessage('windowcommand ' + id + ' close');
+ 		// The text import and macro security warning dialogs are shown before the document
+ 		// loads. Closing the first of them ends the load, so the app returns to the integration.
+-		if (!this._map._docLoaded && !window._firstDialogHandled) {
++		if (!this._map._docLoadedOnce && !window._firstDialogHandled) {
+ 			app.definitions['dispatcher'].current().dispatch('closeapp');
+ 		}
+ 	},
