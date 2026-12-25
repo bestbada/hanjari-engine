@@ -1,0 +1,16 @@
+diff --git a/browser/src/control/jsdialog/Control.ContextMenu.ts b/browser/src/control/jsdialog/Control.ContextMenu.ts
+--- a/browser/src/control/jsdialog/Control.ContextMenu.ts
++++ b/browser/src/control/jsdialog/Control.ContextMenu.ts
+@@ -846,7 +846,11 @@
+ 				}
+ 
+ 				contextMenu[item.command] = {
+-					name: _(itemName),
++					// 고칠 말은 메뉴 이름이 아니라 문서에 넣을 낱말이다. "Table"이 "표"로 바뀌지 않게 한다
++					name:
++						commandName === 'SpellCheckApplySuggestion' ?
++							itemName
++						:	_(itemName),
+ 					isHtmlName: true,
+ 				};
+ 

@@ -1,0 +1,108 @@
+diff --git a/browser/src/canvas/sections/CommentListSection.ts b/browser/src/canvas/sections/CommentListSection.ts
+--- a/browser/src/canvas/sections/CommentListSection.ts
++++ b/browser/src/canvas/sections/CommentListSection.ts
+@@ -1618,7 +1618,7 @@
+ 
+ 	private scrollCommentIntoView (comment: Comment) {
+ 		if (CommentSection.importingComments || CommentSection.showingEveryComment
+-			|| !comment)
++			|| this.shownByHover || !comment)
+ 			return;
+ 
+ 		if (!comment.sectionProperties || !comment.sectionProperties.data) {
+@@ -2665,6 +2665,36 @@
+ 		}
+ 	}
+ 
++	/// 마우스를 올려 코멘트를 띄우는 중인지
++	public shownByHover: boolean = false;
++
++	/// 마우스를 올려 코멘트를 띄운 칸의 코멘트
++	private hoveredCalcComment: Comment | null = null;
++
++	/// 기존 한자리처럼 칸 어디에 마우스를 올려도 코멘트를 띄운다. 코멘트가 마우스를 받는 자리를
++	/// 넓히면 그 칸에서 끌어 고를 수 없어, 마우스 아래의 칸으로 찾는다. 자리가 없으면 띄운 것을 닫는다
++	public hoverCalcCell (position: cool.SimplePoint | null): void {
++		const comments: Comment[] = this.sectionProperties.commentList;
++		let found: Comment | null = null;
++		if (position && comments.length && app.map._docLayer.sheetGeometry) {
++			const cell = app.map._docLayer._cellAtPosition(position);
++			const part = app.map._docLayer._selectedPart;
++			found = comments.find((comment) => {
++				const data = comment.sectionProperties.data;
++				return comment.isSectionShown() && data.cellRange
++					&& (data.resolved !== 'true' || this.sectionProperties.showResolved)
++					&& parseInt(data.tab) === part && data.cellRange.contains(cell);
++			}) || null;
++		}
++
++		const before = this.hoveredCalcComment;
++		this.hoveredCalcComment = found;
++		if (before && before !== found && comments.includes(before))
++			before.onMouseLeave(new cool.SimplePoint(0, 0));
++		if (found && this.sectionProperties.selectedComment !== found)
++			found.onMouseEnter();
++	}
++
+ 	public selectById (commentId: any): void {
+ 		const idx = this.getRootIndexOf(commentId);
+ 		const annotation = this.sectionProperties.commentList[idx];
+diff --git a/browser/src/canvas/sections/CommentSection.ts b/browser/src/canvas/sections/CommentSection.ts
+--- a/browser/src/canvas/sections/CommentSection.ts
++++ b/browser/src/canvas/sections/CommentSection.ts
+@@ -2375,8 +2375,12 @@
+ 				var containerWidth: number = this.sectionProperties.container.getBoundingClientRect().width;
+ 				var cellPos = app.map._docLayer._cellRangeToTwipRect(this.sectionProperties.data.cellRange).toRectangle();
+ 				this.size = [Math.round((cellPos[2]) * app.twipsToPixels + containerWidth), Math.round((cellPos[3]) * app.twipsToPixels)];
+-				this.sectionProperties.commentListSection.selectById(this.sectionProperties.data.id);
++				// 마우스가 지나가기만 해도 화면이 밀리지 않게 한다. 상자는 화면 안에 놓인다(keepCalcCommentInView)
++				const list = this.sectionProperties.commentListSection;
++				list.shownByHover = !(<any>window).mode.phoneView() && !(<any>window).mode.tabletView();
++				list.selectById(this.sectionProperties.data.id);
+ 				this.show();
++				list.shownByHover = false;
+ 			}
+ 		}
+ 	}
+diff --git a/browser/src/canvas/sections/MouseControl.ts b/browser/src/canvas/sections/MouseControl.ts
+--- a/browser/src/canvas/sections/MouseControl.ts
++++ b/browser/src/canvas/sections/MouseControl.ts
+@@ -567,6 +567,9 @@
+ 				point.pY + this.myTopLeft[1],
+ 			]);
+ 
++		if (e.type === 'mousemove' && !e.buttons)
++			this.hoverCellComment(this.currentPosition);
++
+ 		if (this.clickTimer) return;
+ 
+ 		clearTimeout(this.mouseMoveTimer);
+@@ -948,6 +951,9 @@
+ 			return;
+ 		}
+ 
++		// 뜬 코멘트가 오른쪽으로 끌어 고르는 길을 막지 않게 닫는다
++		if (e.type === 'mousedown') this.hoverCellComment(null);
++
+ 		this.positionOnMouseDown = this.currentPosition.clone();
+ 		this.modifierOnMouseDown = MouseControl.readModifier(e);
+ 		this.timeOfPress = Date.now();
+@@ -1041,7 +1047,18 @@
+ 		this.context.canvas.style.cursor = '';
+ 	}
+ 
++	private hoverCellComment(position: cool.SimplePoint | null): void {
++		if (app.map._docLayer._docType !== 'spreadsheet') return;
++		(
++			app.sectionContainer.getSectionWithName(
++				app.CSections.CommentList.name,
++			) as any
++		)?.hoverCalcCell(position);
++	}
++
+ 	onMouseLeave(point: cool.SimplePoint, e: MouseEvent): void {
++		// 자리가 없으면 캔버스를 벗어난 것이다. 뜬 코멘트로 옮겨 갔을 수 있어 닫지 않는다
++		if (point) this.hoverCellComment(null);
+ 		// Normally, we don't change the cursor style on mouse leave.
+ 		// That is responsibility of the new target section.
+ 		// But this is a class name and we need to remove it.
