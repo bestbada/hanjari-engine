@@ -1,0 +1,31 @@
+diff --git a/engine/sc/source/filter/excel/excrecds.cxx b/engine/sc/source/filter/excel/excrecds.cxx
+--- a/engine/sc/source/filter/excel/excrecds.cxx
++++ b/engine/sc/source/filter/excel/excrecds.cxx
+@@ -598,6 +598,15 @@
+     if( IsEmpty() )
+         return;
+ 
++    // 글머리: 비어 있지 않은 셀과, 다른 조건에 묶인 빈 셀. "**none**"은 파일 규칙에 없는 값이다
++    if (nType == EXC_AFTYPE_EMPTY || nType == EXC_AFTYPE_NOTEMPTY)
++    {
++        rStrm.GetCurrentStream()->singleElement( XML_customFilter,
++                XML_operator,   nType == EXC_AFTYPE_EMPTY ? "equal" : "notEqual",
++                XML_val,        " " );
++        return;
++    }
++
+     rStrm.GetCurrentStream()->singleElement( XML_customFilter,
+             XML_operator,   lcl_GetOperator( nOper ),
+             XML_val,        lcl_GetValue(nType, pText.get()) );
+@@ -853,6 +862,11 @@
+                         // OOXTODO: XML_filterVal
+                 );
+             }
++            else if (bHasBlankValue && aCond[1].IsEmpty())
++            {
++                // 글머리: 빈 셀만 고르는 조건은 아래 BlankValue와 같게 적는다
++                rWorksheet->singleElement(XML_filters, XML_blank, "1");
++            }
+             else
+             {
+                 rWorksheet->startElement(XML_customFilters, XML_and,

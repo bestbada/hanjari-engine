@@ -1,0 +1,16 @@
+diff --git a/engine/editeng/source/outliner/outlvw.cxx b/engine/editeng/source/outliner/outlvw.cxx
+--- a/engine/editeng/source/outliner/outlvw.cxx
++++ b/engine/editeng/source/outliner/outlvw.cxx
+@@ -1090,6 +1090,12 @@
+                         // Set to Normal bullet, old bullet type is Numbering bullet.
+                         bApplyNumRule = true;
+                     }
++                    else if (bHandleBullets && nDepth == -1 && nNumType == SVX_NUM_CHAR_SPECIAL
++                             && pFmt->GetBulletChar() == 0x25CF)
++                    {
++                        // 글머리: 꺼져 있던 문단에 남은 엔진 기본 기호 대신 기존 한자리의 기본 기호를 쓴다
++                        bApplyNumRule = true;
++                    }
+                     else if ( !bHandleBullets
+                               && (nNumType == SVX_NUM_BITMAP || nNumType == SVX_NUM_CHAR_SPECIAL))
+                     {
