@@ -1,0 +1,368 @@
+diff --git a/engine/include/svx/EnhancedCustomShape2d.hxx b/engine/include/svx/EnhancedCustomShape2d.hxx
+--- a/engine/include/svx/EnhancedCustomShape2d.hxx
++++ b/engine/include/svx/EnhancedCustomShape2d.hxx
+@@ -36,6 +36,8 @@
+ 
+ #include <svx/EnhancedCustomShapeFunctionParser.hxx>
+ #include <svx/EnhancedCustomShapeFormulas.hxx>
++#include <svx/sdasitm.hxx>
++#include <optional>
+ #include <tools/gen.hxx>
+ #include <o3tl/typed_flags_set.hxx>
+ #include <basegfx/point/b2dpoint.hxx>
+@@ -143,6 +145,12 @@
+         rtl::Reference<SdrObject>      CreateObject( bool bLineGeometryNeededOnly, SfxStyleSheet* pNewStyleSheet );
+         void                    ApplyGluePoints( SdrObject* pObj );
+ 
++        /// 글머리: 도형 개체는 그대로 두고 모양만 점으로 적은 모양으로 바꾼 값. bShowPoints면 점마다
++        /// 끌 수 있는 조절점을 단다. 점으로 적을 수 없는 도형이면 값이 없다.
++        std::optional<SdrCustomShapeGeometryItem> MakePointGeometry(bool bShowPoints);
++        /// 글머리: 점마다 조절점이 달려 있는지
++        bool ArePointsShown() const;
++
+         sal_uInt32              GetHdlCount() const;
+         bool                    GetHandlePosition( const sal_uInt32 nIndex, Point& rReturnPosition ) const;
+ 
+diff --git a/engine/sc/source/ui/drawfunc/drawsh2.cxx b/engine/sc/source/ui/drawfunc/drawsh2.cxx
+--- a/engine/sc/source/ui/drawfunc/drawsh2.cxx
++++ b/engine/sc/source/ui/drawfunc/drawsh2.cxx
+@@ -98,6 +98,11 @@
+     rSet.Put( SfxBoolItem( SID_OBJECT_ROTATE, eMode == SdrDragMode::Rotate ) );
+     rSet.Put( SfxBoolItem( SID_OBJECT_MIRROR, eMode == SdrDragMode::Mirror ) );
+     rSet.Put( SfxBoolItem( SID_BEZIER_EDIT, !pView->IsFrameDragSingles() ) );
++    // 글머리: 기본 도형의 점은 아직 PPT에서만 고칠 수 있다
++    const SdrMarkList& rPointMarks = pView->GetMarkedObjectList();
++    if (rPointMarks.GetMarkCount() == 1
++        && rPointMarks.GetMark(0)->GetMarkedSdrObj()->GetObjIdentifier() == SdrObjKind::CustomShape)
++        rSet.DisableItem(SID_BEZIER_EDIT);
+     rSet.Put(SfxBoolItem(SID_CLICK_CHANGE_ROTATION,
+                          ScModule::get()->GetAppOptions().IsClickChangeRotation()));
+ 
+diff --git a/engine/sd/source/ui/view/drviews7.cxx b/engine/sd/source/ui/view/drviews7.cxx
+--- a/engine/sd/source/ui/view/drviews7.cxx
++++ b/engine/sd/source/ui/view/drviews7.cxx
+@@ -31,6 +31,8 @@
+ #include <svx/rulritem.hxx>
+ #include <svx/svdouno.hxx>
+ #include <svx/svdopath.hxx>
++#include <svx/svdoashp.hxx>
++#include <svx/EnhancedCustomShape2d.hxx>
+ #include <editeng/eeitem.hxx>
+ #include <editeng/sizeitem.hxx>
+ #include <editeng/urlfieldhelper.hxx>
+@@ -580,6 +582,23 @@
+     else
+         rSet.Put(SfxBoolItem(SID_BEZIER_EDIT, false));
+ 
++    // 글머리: 점을 고칠 수 없는 도형에서는 "꼭짓점 수정"을 흐리게 한다
++    if (SfxItemState::SET == rSet.GetItemState(SID_BEZIER_EDIT))
++    {
++        const SdrMarkList& rPointMarks = mpDrawView->GetMarkedObjectList();
++        SdrObject* pPointObj
++            = rPointMarks.GetMarkCount() == 1 ? rPointMarks.GetMark(0)->GetMarkedSdrObj() : nullptr;
++        if (auto pShape = dynamic_cast<SdrObjCustomShape*>(pPointObj))
++        {
++            EnhancedCustomShape2d aShape2d(*pShape);
++            if (mpDrawView->IsPresObjSelected() || !pShape->getDiagramDataModelID().isEmpty()
++                || !aShape2d.MakePointGeometry(true))
++                rSet.DisableItem(SID_BEZIER_EDIT);
++            else
++                rSet.Put(SfxBoolItem(SID_BEZIER_EDIT, aShape2d.ArePointsShown()));
++        }
++    }
++
+     if(dynamic_cast<FuEditGluePoints*>( GetCurrentFunction().get()))
+         rSet.Put(SfxBoolItem(SID_GLUE_EDITMODE, true));
+     else
+diff --git a/engine/sd/source/ui/view/drviewse.cxx b/engine/sd/source/ui/view/drviewse.cxx
+--- a/engine/sd/source/ui/view/drviewse.cxx
++++ b/engine/sd/source/ui/view/drviewse.cxx
+@@ -110,6 +110,7 @@
+ #include <CustomAnimationEffect.hxx>
+ #include <undoanim.hxx>
+ #include <svx/VectorObjectContent.hxx>
++#include <svx/EnhancedCustomShape2d.hxx>
+ #include <svx/svditer.hxx>
+ #include <FrameView.hxx>
+ #include <zoomlist.hxx>
+@@ -1753,6 +1754,29 @@
+ 
+         case SID_BEZIER_EDIT:
+         {
++            // 글머리: 기본 도형은 개체를 바꾸지 않고 점마다 조절점을 달거나 뗀다. 글, 애니메이션,
++            // 연결선이 그대로 남는다
++            const SdrMarkList& rPointMarks = mpDrawView->GetMarkedObjectList();
++            if (rPointMarks.GetMarkCount() == 1)
++            {
++                if (auto pShape = dynamic_cast<SdrObjCustomShape*>(
++                        rPointMarks.GetMark(0)->GetMarkedSdrObj()))
++                {
++                    EnhancedCustomShape2d aShape2d(*pShape);
++                    if (const auto oGeometry
++                        = aShape2d.MakePointGeometry(!aShape2d.ArePointsShown()))
++                    {
++                        SfxItemSetFixed<SDRATTR_CUSTOMSHAPE_GEOMETRY, SDRATTR_CUSTOMSHAPE_GEOMETRY>
++                            aSet(GetPool());
++                        aSet.Put(*oGeometry);
++                        mpDrawView->SetAttrToMarked(aSet, false);
++                        mpDrawView->AdjustMarkHdl();
++                    }
++                    Invalidate(SID_BEZIER_EDIT);
++                    break;
++                }
++            }
++
+             mpDrawView->SetFrameDragSingles(!mpDrawView->IsFrameDragSingles());
+ 
+             /******************************************************************
+diff --git a/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx b/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx
+--- a/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx
++++ b/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx
+@@ -46,6 +46,7 @@
+ #include <svx/xhatch.hxx>
+ #include <svx/sdshitm.hxx>
+ #include <comphelper/configuration.hxx>
++#include <comphelper/sequence.hxx>
+ #include <com/sun/star/awt/Rectangle.hpp>
+ #include <com/sun/star/awt/Size.hpp>
+ #include <com/sun/star/drawing/EnhancedCustomShapeParameterType.hpp>
+@@ -57,6 +58,7 @@
+ #include <basegfx/color/bcolortools.hxx>
+ #include <basegfx/polygon/b2dpolygon.hxx>
+ #include <basegfx/polygon/b2dpolygontools.hxx>
++#include <basegfx/polygon/b2dpolypolygontools.hxx>
+ #include <basegfx/matrix/b2dhommatrixtools.hxx>
+ #include <sal/log.hxx>
+ #include <tools/debug.hxx>
+@@ -2832,6 +2834,214 @@
+     return pRet;
+ }
+ 
++bool EnhancedCustomShape2d::ArePointsShown() const
++{
++    bool bShown = false;
++    const SdrCustomShapeGeometryItem& rItem(
++        mrSdrObjCustomShape.GetMergedItem(SDRATTR_CUSTOMSHAPE_GEOMETRY));
++    if (const Any* pAny = rItem.GetPropertyValueByName(u"HanjariPoints"_ustr))
++        *pAny >>= bShown;
++    return bShown;
++}
++
++std::optional<SdrCustomShapeGeometryItem>
++EnhancedCustomShape2d::MakePointGeometry(bool bShowPoints)
++{
++    SdrCustomShapeGeometryItem aItem(
++        mrSdrObjCustomShape.GetMergedItem(SDRATTR_CUSTOMSHAPE_GEOMETRY));
++
++    bool bExtrusion = false;
++    if (const Any* pAny = aItem.GetPropertyValueByName(u"Extrusion"_ustr, u"Extrusion"_ustr))
++        *pAny >>= bExtrusion;
++    if (bExtrusion || mrSdrObjCustomShape.IsTextPath() || m_aLogicRect.GetWidth() <= 1
++        || m_aLogicRect.GetHeight() <= 1)
++        return std::nullopt;
++
++    // 면이 여럿인 도형(정육면체 등)은 묶음으로 나와 여기서 걸러진다
++    const rtl::Reference<SdrObject> xOutline(CreatePathObj(false));
++    const SdrPathObj* pPath = dynamic_cast<const SdrPathObj*>(xOutline.get());
++    if (!pPath)
++        return std::nullopt;
++    basegfx::B2DPolyPolygon aPolyPolygon(basegfx::utils::simplifyCurveSegments(pPath->GetPathPoly()));
++    aPolyPolygon.removeDoublePoints();
++
++    auto aParameter = [](sal_Int16 nType, sal_Int32 nValue) {
++        EnhancedCustomShapeParameter aRet;
++        aRet.Type = nType;
++        aRet.Value <<= nValue;
++        return aRet;
++    };
++    auto aFixedPair = [&aParameter](const Point& rPoint) {
++        EnhancedCustomShapeParameterPair aRet;
++        aRet.First = aParameter(EnhancedCustomShapeParameterType::NORMAL, rPoint.X());
++        aRet.Second = aParameter(EnhancedCustomShapeParameterType::NORMAL, rPoint.Y());
++        return aRet;
++    };
++    auto aToPoint = [this](const basegfx::B2DPoint& rPoint) {
++        return Point(basegfx::fround<tools::Long>(rPoint.getX()) - m_aLogicRect.Left(),
++                     basegfx::fround<tools::Long>(rPoint.getY()) - m_aLogicRect.Top());
++    };
++
++    std::vector<EnhancedCustomShapeParameterPair> aCoordinates;
++    std::vector<EnhancedCustomShapeSegment> aSegments;
++    std::vector<EnhancedCustomShapeAdjustmentValue> aAdjustments;
++    std::vector<OUString> aEquations;
++    std::vector<beans::PropertyValues> aHandles;
++
++    auto aAddSegment = [&aSegments](sal_Int16 nCommand, sal_Int16 nCount) {
++        EnhancedCustomShapeSegment aSegment;
++        aSegment.Command = nCommand;
++        aSegment.Count = nCount;
++        aSegments.push_back(aSegment);
++    };
++
++    for (const basegfx::B2DPolygon& rPolygon : aPolyPolygon)
++    {
++        const sal_uInt32 nCount = rPolygon.count();
++        if (nCount < 2)
++            continue;
++
++        // 점마다 조절값 둘(가로, 세로)과 그것을 끄는 조절점 하나
++        const sal_Int32 nFirstAdjustment = aAdjustments.size();
++        std::vector<EnhancedCustomShapeParameterPair> aAnchors;
++        for (sal_uInt32 n = 0; n < nCount; ++n)
++        {
++            const Point aPoint(aToPoint(rPolygon.getB2DPoint(n)));
++            if (!bShowPoints)
++            {
++                aAnchors.push_back(aFixedPair(aPoint));
++                continue;
++            }
++            const sal_Int32 nAdjustment = aAdjustments.size();
++            for (const sal_Int32 nValue : { sal_Int32(aPoint.X()), sal_Int32(aPoint.Y()) })
++            {
++                EnhancedCustomShapeAdjustmentValue aValue;
++                aValue.Value <<= nValue;
++                aValue.State = beans::PropertyState_DIRECT_VALUE;
++                aAdjustments.push_back(aValue);
++            }
++            EnhancedCustomShapeParameterPair aAnchor;
++            aAnchor.First = aParameter(EnhancedCustomShapeParameterType::ADJUSTMENT, nAdjustment);
++            aAnchor.Second
++                = aParameter(EnhancedCustomShapeParameterType::ADJUSTMENT, nAdjustment + 1);
++            aAnchors.push_back(aAnchor);
++
++            beans::PropertyValue aPosition;
++            aPosition.Name = u"Position"_ustr;
++            aPosition.Value <<= aAnchor;
++            aHandles.push_back(beans::PropertyValues{ aPosition });
++        }
++
++        // 곡선의 당김점은 제 점을 따라 움직인다
++        auto aControl = [&](sal_uInt32 nAnchor, const basegfx::B2DPoint& rControl) {
++            const Point aPoint(aToPoint(rControl));
++            if (!bShowPoints)
++                return aFixedPair(aPoint);
++            const Point aDistance(aPoint - aToPoint(rPolygon.getB2DPoint(nAnchor)));
++            auto aFollow = [&](sal_Int32 nAdjustment, sal_Int32 nDistance) {
++                aEquations.push_back("$" + OUString::number(nAdjustment)
++                                     + (nDistance < 0 ? u" - "_ustr : u" + "_ustr)
++                                     + OUString::number(std::abs(nDistance)));
++                return aParameter(EnhancedCustomShapeParameterType::EQUATION,
++                                  aEquations.size() - 1);
++            };
++            const sal_Int32 nAdjustment = nFirstAdjustment + 2 * nAnchor;
++            EnhancedCustomShapeParameterPair aRet;
++            aRet.First = aFollow(nAdjustment, aDistance.X());
++            aRet.Second = aFollow(nAdjustment + 1, aDistance.Y());
++            return aRet;
++        };
++
++        aAddSegment(MOVETO, 1);
++        aCoordinates.push_back(aAnchors[0]);
++        const sal_uInt32 nEdges = rPolygon.isClosed() ? nCount : nCount - 1;
++        for (sal_uInt32 n = 0; n < nEdges; ++n)
++        {
++            const sal_uInt32 nNext = (n + 1) % nCount;
++            if (rPolygon.isNextControlPointUsed(n) || rPolygon.isPrevControlPointUsed(nNext))
++            {
++                aAddSegment(CURVETO, 1);
++                aCoordinates.push_back(aControl(n, rPolygon.getNextControlPoint(n)));
++                aCoordinates.push_back(aControl(nNext, rPolygon.getPrevControlPoint(nNext)));
++                aCoordinates.push_back(aAnchors[nNext]);
++            }
++            else if (nNext != 0)
++            {
++                aAddSegment(LINETO, 1);
++                aCoordinates.push_back(aAnchors[nNext]);
++            }
++        }
++        if (rPolygon.isClosed())
++            aAddSegment(CLOSESUBPATH, 0);
++    }
++    if (aCoordinates.empty())
++        return std::nullopt;
++
++    // 채우지 않거나 선을 긋지 않던 길은 그대로 둔다
++    if (m_bFilled
++        && pPath->GetMergedItem(XATTR_FILLSTYLE).GetValue() == drawing::FillStyle_NONE)
++        aAddSegment(NOFILL, 0);
++    if (m_bStroked
++        && pPath->GetMergedItem(XATTR_LINESTYLE).GetValue() == drawing::LineStyle_NONE)
++        aAddSegment(NOSTROKE, 0);
++    aAddSegment(ENDSUBPATH, 0);
++
++    // 글 자리와 연결점은 지금 자리의 값으로 굳힌다. 좌우·위아래 뒤집기는 도형에 그대로 남는다
++    std::vector<beans::PropertyValue> aPath;
++    if (const Any* pAny = aItem.GetPropertyValueByName(u"Path"_ustr))
++    {
++        cpo::uno::Sequence<beans::PropertyValue> aOldPath;
++        *pAny >>= aOldPath;
++        for (const beans::PropertyValue& rOld : aOldPath)
++        {
++            if (rOld.Name != "Coordinates" && rOld.Name != "Segments" && rOld.Name != "SubViewSize"
++                && rOld.Name != "StretchX" && rOld.Name != "StretchY" && rOld.Name != "TextFrames"
++                && rOld.Name != "GluePoints")
++                aPath.push_back(rOld);
++        }
++    }
++    auto aAddPath = [&aPath](const OUString& rName, const Any& rValue) {
++        beans::PropertyValue aProperty;
++        aProperty.Name = rName;
++        aProperty.Value = rValue;
++        aPath.push_back(aProperty);
++    };
++    aAddPath(u"Coordinates"_ustr, Any(comphelper::containerToSequence(aCoordinates)));
++    aAddPath(u"Segments"_ustr, Any(comphelper::containerToSequence(aSegments)));
++    if (m_seqTextFrames.hasElements())
++    {
++        EnhancedCustomShapeTextFrame aFrame;
++        aFrame.TopLeft = aFixedPair(GetPoint(m_seqTextFrames[0].TopLeft, !m_bOOXMLShape, true));
++        aFrame.BottomRight
++            = aFixedPair(GetPoint(m_seqTextFrames[0].BottomRight, !m_bOOXMLShape, true));
++        aAddPath(u"TextFrames"_ustr,
++                 Any(cpo::uno::Sequence<EnhancedCustomShapeTextFrame>{ aFrame }));
++    }
++    if (m_seqGluePoints.hasElements())
++    {
++        std::vector<EnhancedCustomShapeParameterPair> aGluePoints;
++        for (const EnhancedCustomShapeParameterPair& rGluePoint : m_seqGluePoints)
++            aGluePoints.push_back(aFixedPair(GetPoint(rGluePoint, !m_bOOXMLShape, true)));
++        aAddPath(u"GluePoints"_ustr, Any(comphelper::containerToSequence(aGluePoints)));
++    }
++
++    auto aSet = [&aItem](const OUString& rName, const Any& rValue) {
++        beans::PropertyValue aProperty;
++        aProperty.Name = rName;
++        aProperty.Value = rValue;
++        aItem.SetPropertyValue(aProperty);
++    };
++    aSet(u"Type"_ustr, Any(u"non-primitive"_ustr));
++    aSet(u"ViewBox"_ustr,
++         Any(awt::Rectangle(0, 0, m_aLogicRect.GetWidth(), m_aLogicRect.GetHeight())));
++    aSet(u"Path"_ustr, Any(comphelper::containerToSequence(aPath)));
++    aSet(u"AdjustmentValues"_ustr, Any(comphelper::containerToSequence(aAdjustments)));
++    aSet(u"Equations"_ustr, Any(comphelper::containerToSequence(aEquations)));
++    aSet(u"Handles"_ustr, Any(comphelper::containerToSequence(aHandles)));
++    aSet(u"HanjariPoints"_ustr, Any(bShowPoints));
++    return aItem;
++}
++
+ static SdrEscapeDirection lcl_GetEscapeDirection(sal_Int32 nDirection)
+ {
+     switch (nDirection)
+diff --git a/engine/sw/source/uibase/shells/drawsh.cxx b/engine/sw/source/uibase/shells/drawsh.cxx
+--- a/engine/sw/source/uibase/shells/drawsh.cxx
++++ b/engine/sw/source/uibase/shells/drawsh.cxx
+@@ -440,7 +440,12 @@
+             break;
+ 
+             case SID_BEZIER_EDIT:
+-                if (!Disable(rSet, nWhich))
++                // 글머리: 기본 도형의 점은 아직 PPT에서만 고칠 수 있다
++                if (pSdrView->GetMarkedObjectList().GetMarkCount() == 1
++                    && pSdrView->GetMarkedObjectList().GetMark(0)->GetMarkedSdrObj()->GetObjIdentifier()
++                           == SdrObjKind::CustomShape)
++                    rSet.DisableItem(nWhich);
++                else if (!Disable(rSet, nWhich))
+                     rSet.Put( SfxBoolItem( nWhich, !GetView().IsDrawSelMode()));
+             break;
+ 

@@ -1,0 +1,29 @@
+diff --git a/engine/svtools/source/misc/embedtransfer.cxx b/engine/svtools/source/misc/embedtransfer.cxx
+--- a/engine/svtools/source/misc/embedtransfer.cxx
++++ b/engine/svtools/source/misc/embedtransfer.cxx
+@@ -25,6 +25,7 @@
+ #include <osl/diagnose.h>
+ #include <sot/exchange.hxx>
+ #include <svtools/embedtransfer.hxx>
++#include <svtools/insdlg.hxx>
+ #include <tools/mapunit.hxx>
+ #include <vcl/outdev.hxx>
+ #include <vcl/filter/SvmWriter.hxx>
+@@ -202,12 +203,15 @@
+     const Graphic* pGraphic,
+     sal_Int64 nAspect )
+ {
+-    //TODO/LATER: need TypeName to fill it into the Descriptor (will be shown in listbox)
+     css::datatransfer::DataFlavor aFlavor;
+     SotExchange::GetFormatDataFlavor( SotClipboardFormatId::OBJECTDESCRIPTOR, aFlavor );
+ 
+     rDesc.maClassName = SvGlobalName( xObj->getClassID() );
+-    rDesc.maTypeName = aFlavor.HumanPresentableName;
++    // 글머리: "선택하여 붙여넣기" 창에 엔진 안쪽 이름 대신 개체의 이름(글머리 차트 등)이 보이게 한다
++    SvObjectServerList aServers;
++    aServers.FillInsertObjects();
++    const SvObjectServer* pServer = aServers.Get( rDesc.maClassName );
++    rDesc.maTypeName = pServer ? pServer->GetHumanName() : aFlavor.HumanPresentableName;
+ 
+     //TODO/LATER: the aspect size in the descriptor is wrong, unfortunately the stream
+     // representation of the descriptor allows only 4 bytes for the aspect
