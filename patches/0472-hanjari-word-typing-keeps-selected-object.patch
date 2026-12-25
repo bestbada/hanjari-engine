@@ -1,0 +1,95 @@
+diff --git a/engine/sw/source/uibase/docvw/edtwin.cxx b/engine/sw/source/uibase/docvw/edtwin.cxx
+--- a/engine/sw/source/uibase/docvw/edtwin.cxx
++++ b/engine/sw/source/uibase/docvw/edtwin.cxx
+@@ -39,6 +39,7 @@
+ #include <vcl/help.hxx>
+ #include <vcl/weld.hxx>
+ #include <vcl/ptrstyle.hxx>
++#include <optional>
+ #include <svl/macitem.hxx>
+ #include <unotools/securityoptions.hxx>
+ #include <basic/sbxvar.hxx>
+@@ -197,6 +198,75 @@
+     return false;
+ }
+ 
++/// 개체를 고른 채 글을 치면 개체를 지우지 않는다. 글을 받는 도형이면 그 안으로 들어가고,
++/// 그 밖에는 선택을 풀고 개체가 놓인 자리의 본문으로 간다.
++static void lcl_leaveObjectForTyping(SwEditWin& rEditWin, SwWrtShell& rSh)
++{
++    if (rSh.HasDrawView() && rSh.GetDrawView()->IsTextEdit())
++        return;
++
++    const SelectionType nType = rSh.GetSelectionType();
++    if (!(nType & (SelectionType::Frame | SelectionType::Graphic | SelectionType::Ole
++                   | SelectionType::DrawObject | SelectionType::DbForm)))
++        return;
++
++    std::optional<SwPosition> oAnchor;
++    bool bIntoFrame(nType & SelectionType::Frame);
++    const SdrMarkList& rMarkList = rSh.GetDrawView()->GetMarkedObjectList();
++    if (rMarkList.GetMarkCount())
++    {
++        SdrObject* pObj = rMarkList.GetMark(0)->GetMarkedSdrObj();
++        if (const SwFrameFormat* pFormat = ::FindFrameFormat(pObj))
++        {
++            const SwPosition* pAnchor = pFormat->GetAnchor().GetContentAnchor();
++            if (pAnchor && pAnchor->GetNode().IsTextNode())
++                oAnchor = *pAnchor;
++        }
++
++        if (rMarkList.GetMarkCount() == 1 && (nType & SelectionType::DrawObject)
++            && !(nType & SelectionType::Media))
++        {
++            if (lcl_goIntoTextBox(rEditWin, rSh))
++                bIntoFrame = true;
++            else
++            {
++                if (pObj->isDiagram())
++                {
++                    SdrObject* pSub = pObj->getDiagramSubSelection();
++                    pObj = pSub && pSub->isDiagramTextNode() ? pSub : nullptr;
++                }
++                const SdrObjKind eKind = pObj ? pObj->GetObjIdentifier() : SdrObjKind::NONE;
++                // 선과 연결선은 글을 받지 않는다
++                if (pObj && eKind != SdrObjKind::Line && eKind != SdrObjKind::Edge
++                    && eKind != SdrObjKind::PolyLine && eKind != SdrObjKind::PathLine
++                    && eKind != SdrObjKind::PathPolyLine && eKind != SdrObjKind::FreehandLine
++                    && eKind != SdrObjKind::Measure)
++                {
++                    rEditWin.EnterDrawTextMode(pObj->GetLogicRect().Center());
++                    if (rSh.GetDrawView()->IsTextEdit())
++                    {
++                        if (auto pShell = dynamic_cast<SwDrawTextShell*>(rEditWin.GetView().GetCurShell()))
++                            pShell->Init();
++                        return;
++                    }
++                }
++            }
++        }
++    }
++
++    rEditWin.StopInsFrame();
++    rSh.UnSelectFrame();
++    rSh.LeaveSelFrameMode();
++    if (bIntoFrame)
++        rSh.MoveSection(GoCurrSection, fnSectionEnd);
++    else if (oAnchor)
++    {
++        rSh.ClearMark();
++        rSh.SetSelection(SwPaM(*oAnchor));
++    }
++    rEditWin.GetView().AttrChangedNotify(nullptr);
++}
++
+ class SwAnchorMarker
+ {
+     SdrHdl* m_pHdl;
+@@ -5959,6 +6029,7 @@
+         bool bIsViewReadOnly = IsViewReadonly();
+         if(!bIsViewReadOnly)
+         {
++            lcl_leaveObjectForTyping(*this, rSh);
+             if( rSh.HasDrawView() && rSh.GetDrawView()->IsTextEdit() )
+             {
+                 bCallBase = false;

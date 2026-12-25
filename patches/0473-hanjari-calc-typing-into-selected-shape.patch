@@ -1,0 +1,28 @@
+diff --git a/engine/sc/source/ui/view/gridwin.cxx b/engine/sc/source/ui/view/gridwin.cxx
+--- a/engine/sc/source/ui/view/gridwin.cxx
++++ b/engine/sc/source/ui/view/gridwin.cxx
+@@ -3365,6 +3365,24 @@
+             SdrView* pSdrView = mrViewData.GetView()->GetScDrawView();
+             if ( pSdrView )
+             {
++                // 글을 받는 도형 하나를 고른 채 글을 치면 칸이 아니라 도형 안에 쓴다(글쇠로 칠 때와 같게)
++                const SdrMarkList& rMarkList = pSdrView->GetMarkedObjectList();
++                if (nCmd == CommandEventId::StartExtTextInput && comphelper::COKit::isActive()
++                    && !pSdrView->IsTextEdit() && rMarkList.GetMarkCount() == 1)
++                {
++                    switch (rMarkList.GetMark(0)->GetMarkedSdrObj()->GetObjIdentifier())
++                    {
++                        case SdrObjKind::CustomShape:
++                        case SdrObjKind::Text:
++                        case SdrObjKind::Rectangle:
++                        case SdrObjKind::CircleOrEllipse:
++                            DrawKeyInput(KeyEvent(0, vcl::KeyCode(KEY_F2)), this);
++                            break;
++                        default:
++                            break;
++                    }
++                }
++
+                 OutlinerView* pOlView = pSdrView->GetTextEditOutlinerView();
+                 if ( pOlView && pOlView->GetWindow() == this )
+                 {
