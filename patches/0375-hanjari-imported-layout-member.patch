@@ -1,0 +1,65 @@
+diff --git a/engine/sd/inc/sdpage.hxx b/engine/sd/inc/sdpage.hxx
+--- a/engine/sd/inc/sdpage.hxx
++++ b/engine/sd/inc/sdpage.hxx
+@@ -129,6 +129,7 @@ friend class sd::UndoAttrObject;
+     bool    mbScaleObjects;           ///< Objects should be scaled
+     rtl_TextEncoding meCharSet;           ///< Text encoding
+     sal_uInt16  mnPaperBin;               ///< PaperBin
++    sal_Int32   mnImportedLayout = -1;    ///< 글머리: SlideLayout 속성과 같은 값
+     SdPageLink* mpPageLink;               ///< Page link (at left sides only)
+     bool    mbIsCanvasPage;               ///< whether the page is a canvas page
+     bool    mbIsCanvasMasterPage;         ///< whether it is the master page of canvas page
+@@ -241,7 +242,8 @@ public:
+     SD_DLLPUBLIC void ResetToLayout();
+     void            CreateTitleAndLayout(bool bInit=false, bool bCreate=false);
+     /// 글머리: pptx에서 읽은 마스터 쪽이 나타내는 레이아웃의 배치 번호. 다른 문서면 -1
+-    sal_Int32       GetImportedLayout() const;
++    sal_Int32       GetImportedLayout() const { return mnImportedLayout; }
++    void            SetImportedLayout(sal_Int32 nLayout) { mnImportedLayout = nLayout; }
+     SdrObject*      InsertAutoLayoutShape(SdrObject* pObj, PresObjKind eObjKind, bool bVertical, const ::tools::Rectangle& rRect, const OUString& rCustomPrompt, bool bInit);
+ 
+     SD_DLLPUBLIC virtual void       NbcInsertObject(SdrObject* pObj, size_t nPos=SAL_MAX_SIZE) override;
+diff --git a/engine/sd/source/core/sdpage.cxx b/engine/sd/source/core/sdpage.cxx
+--- a/engine/sd/source/core/sdpage.cxx
++++ b/engine/sd/source/core/sdpage.cxx
+@@ -68,9 +68,7 @@
+ #include <comphelper/diagnose_ex.hxx>
+ #include <com/sun/star/animations/XAnimationNode.hpp>
+ #include <com/sun/star/animations/XTimeContainer.hpp>
+-#include <com/sun/star/beans/XPropertySet.hpp>
+ #include <com/sun/star/container/XEnumerationAccess.hpp>
+-#include <com/sun/star/drawing/XDrawPage.hpp>
+ #include <com/sun/star/embed/XEmbeddedObject.hpp>
+ #include <com/sun/star/xml/dom/XNode.hpp>
+ #include <com/sun/star/xml/dom/XNodeList.hpp>
+@@ -888,19 +886,6 @@ void SdPage::Changed(const SdrObject& rObj, SdrUserCallType eType, const ::tools
+     }
+ }
+ 
+-sal_Int32 SdPage::GetImportedLayout() const
+-{
+-    sal_Int32 nLayout = -1;
+-    if (mxUnoPage.is())
+-    {
+-        Reference<drawing::XDrawPage> xPage(mxUnoPage);
+-        Reference<beans::XPropertySet> xProps(xPage, UNO_QUERY);
+-        if (xProps.is())
+-            xProps->getPropertyValue(u"SlideLayout"_ustr) >>= nLayout;
+-    }
+-    return nLayout;
+-}
+-
+ /*************************************************************************
+ |*
+ |* Creates on a master page: background, title- and layout area
+diff --git a/engine/sd/source/ui/unoidl/unopage.cxx b/engine/sd/source/ui/unoidl/unopage.cxx
+--- a/engine/sd/source/ui/unoidl/unopage.cxx
++++ b/engine/sd/source/ui/unoidl/unopage.cxx
+@@ -639,6 +639,7 @@ void SdGenericDrawPage::setPropertyValue( const OUString& aPropertyName, const A
+                 break;
+             case WID_PAGE_SLIDE_LAYOUT:
+                 mSlideLayout <<= nValue;
++                GetPage()->SetImportedLayout(nValue);
+                 break;
+             case WID_PAGE_DURATION:
+                 GetPage()->SetTime(nValue);

@@ -1,0 +1,29 @@
+diff --git a/engine/sc/source/ui/view/cellsh.cxx b/engine/sc/source/ui/view/cellsh.cxx
+--- a/engine/sc/source/ui/view/cellsh.cxx
++++ b/engine/sc/source/ui/view/cellsh.cxx
+@@ -935,7 +935,8 @@
+                             nErrCode = pCell->GetErrCode();
+ 
+                         OUString aFuncStr;
+-                        if ( pTabViewShell->GetFunction( aFuncStr, nErrCode ) )
++                        // 글머리: 보일 값이 없을 때도 빈 글을 보내야 앞의 합계가 지워진다
++                        pTabViewShell->GetFunction( aFuncStr, nErrCode );
+                         {
+                             // 한자리: 기존 한자리처럼 값이 든 셀을 둘 이상 골랐을 때만 합계를 보인다(셀 오류는 그대로 보인다)
+                             double nCount = 0.0;
+diff --git a/engine/sc/source/ui/view/tabvwsha.cxx b/engine/sc/source/ui/view/tabvwsha.cxx
+--- a/engine/sc/source/ui/view/tabvwsha.cxx
++++ b/engine/sc/source/ui/view/tabvwsha.cxx
+@@ -136,6 +136,12 @@
+ 
+             ScAddress aCursor( nPosX, nPosY, nTab );
+             double nVal;
++            // 글머리: 기존 한자리처럼 고른 셀에 숫자가 없으면 평균·합계·최소·최대를 보이지 않는다
++            if ((eFunc == SUBTOTAL_FUNC_AVE || eFunc == SUBTOTAL_FUNC_SUM
++                 || eFunc == SUBTOTAL_FUNC_MIN || eFunc == SUBTOTAL_FUNC_MAX)
++                && rDoc.GetSelectionFunction(SUBTOTAL_FUNC_CNT, aCursor, rMark, nVal)
++                && nVal == 0.0)
++                continue;
+             if ( rDoc.GetSelectionFunction( eFunc, aCursor, rMark, nVal ) )
+             {
+                 if ( nVal == 0.0 )
