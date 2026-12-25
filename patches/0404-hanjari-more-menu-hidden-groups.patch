@@ -1,0 +1,40 @@
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -1631,14 +1631,15 @@
+ 			'tabpage',
+ 		].includes(n.type);
+ 	const empty = () => ({ items: {}, groups: {}, pages: {}, boxes: {} });
+-	const walk = (nodes, found) => {
++	const hidden = (n) => n.visible === false || n.visible === 'false';
++	const walk = (nodes, found, shownOnly) => {
+ 		for (const n of nodes || []) {
+ 			if (!n || n.type === 'separator' || n.type === 'spacer') continue;
+ 			if (n.type === 'overflowgroup' && n.id) found.groups[n.id] = n;
+ 			if (leaf(n)) {
+ 				if (n.id && !found.items[n.id]) found.items[n.id] = n;
+ 				if (!found.first) found.first = n;
+-			} else walk(n.children, found);
++			} else if (!shownOnly || !hidden(n)) walk(n.children, found, shownOnly);
+ 			// 엔진은 펼침 단추의 누름과 화살표를 이 상자의 이름으로 받는다
+ 			if (n.type === 'toolbox' && /WeldedToolbar$/.test(n.id))
+ 				for (const c of n.children || []) found.boxes[c.id] = n.id;
+@@ -1941,15 +1942,15 @@
+ 			for (const page of pages) {
+ 				if (!page || !(TABS[type][page.name] || REST[type][page.name]))
+ 					continue;
+-				const own = walk([page], empty()).items;
++				// 숨긴 묶음(Zotero 인용)의 항목은 눌러도 되지 않는다
++				const own = walk([page], empty(), true).items;
+ 				for (const id in own) {
+ 					const n = own[id];
+ 					if (
+ 						used.has(id) ||
+ 						(n.command && used.has(n.command) && !/menubutton$/.test(n.type)) ||
+ 						n.type === 'fixedtext' ||
+-						n.visible === 'false' ||
+-						n.visible === false ||
++						hidden(n) ||
+ 						ADMIN.includes(id) ||
+ 						(id === 'fullscreen' && !document.fullscreenEnabled)
+ 					)
