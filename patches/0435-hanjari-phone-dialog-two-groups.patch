@@ -1,0 +1,13 @@
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -112,6 +112,9 @@
+ 
+ /* 폰의 창: 숫자 칸이 좁아 "12.93 cm"의 끝이 잘린다 */
+ html.hanjari-phone .lokdialog_container .spinfieldcontainer { min-width: 80px; }
++/* 표 속성의 텍스트 흐름, 페이지 스타일의 텍스트 격자: 한 줄에 두 묶음이라 글이 낱말 가운데에서 꺾인다. 뒤 묶음을 다음 줄로 내린다 */
++html.hanjari-phone .lokdialog_container .ui-grid:has(> #pagenoft) { grid-template-columns: auto minmax(0, 1fr) !important; }
++html.hanjari-phone .lokdialog_container .ui-grid:has(> .ui-grid > #labelFT_LINERANGE) { grid-template-columns: minmax(0, 1fr) !important; }
+ /* 글머리 기호·번호 목록의 "사용자 지정"이 두 줄로 꺾인다 */
+ html.hanjari-phone #more-button { width: max-content; max-width: none; white-space: nowrap; }
+ /* 아래 메뉴가 남은 자리에 맞춰 줄어 글이 꺾인다. 안 꺾으면 넘친 만큼 옆으로 옮겨진다 */

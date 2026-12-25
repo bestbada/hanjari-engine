@@ -1,0 +1,43 @@
+diff --git a/browser/src/layer/tile/CalcTileLayer.js b/browser/src/layer/tile/CalcTileLayer.js
+--- a/browser/src/layer/tile/CalcTileLayer.js
++++ b/browser/src/layer/tile/CalcTileLayer.js
+@@ -1590,23 +1590,10 @@
+ 	},
+ 
+ 	_onRowColSelCount: function (state) {
+-		if (state.trim() !== '') {
+-			var rowCount = parseInt(state.split(', ')[0].trim().split(' ')[0].replace(',', '').replace(',', ''));
+-			var columnCount = parseInt(state.split(', ')[1].trim().split(' ')[0].replace(',', '').replace(',', ''));
+-			if (rowCount === app.calc.maxRowCount)
+-				this._map.wholeColumnSelected = true;
+-			else
+-				this._map.wholeColumnSelected = false;
+-
+-			if (columnCount === app.calc.maxColumnCount)
+-				this._map.wholeRowSelected = true;
+-			else
+-				this._map.wholeRowSelected = false;
+-		}
+-		else {
+-			this._map.wholeColumnSelected = false;
+-			this._map.wholeRowSelected = false;
+-		}
++		// 글머리: "Selected: 1,048,576 rows, 2 columns"도 "선택됨: 행 1,048,576개, 열 2개"도 행 수가 먼저다
++		const counts = (state.match(/\d[\d,]*/g) || []).map((n) => parseInt(n.replace(/,/g, '')));
++		this._map.wholeColumnSelected = counts[0] === app.calc.maxRowCount;
++		this._map.wholeRowSelected = counts[1] === app.calc.maxColumnCount;
+ 	},
+ 
+ 	_onCommandStateChanged: function (e) {
+@@ -1619,8 +1606,9 @@
+ 		}
+ 		else if (e.commandName === '.uno:RowColSelCount') {
+ 			// We also call the function when state is empty, because row/column variables should be set.
+-			if (e.state.trim() === '' || e.state.startsWith('Selected'))
+-				this._onRowColSelCount(e.state.replace('Selected:', '').replace('row', '').replace('column', '').replace('s', ''));
++			// 글머리: 엔진은 이 글을 번역해서 보낸다. 거른 행 수("%1 of %2 records found")는 여기 것이 아니다
++			if (e.state.trim() === '' || /^(Selected|선택됨)/.test(e.state))
++				this._onRowColSelCount(e.state);
+ 		}
+ 		else if (e.commandName === '.uno:InsertMode') {
+ 			/* If we get textselection message from core:

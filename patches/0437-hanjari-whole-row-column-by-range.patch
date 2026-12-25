@@ -1,0 +1,42 @@
+diff --git a/browser/src/layer/tile/CalcTileLayer.js b/browser/src/layer/tile/CalcTileLayer.js
+--- a/browser/src/layer/tile/CalcTileLayer.js
++++ b/browser/src/layer/tile/CalcTileLayer.js
+@@ -330,6 +330,11 @@
+ 
+ 		this.showTextSelection(rawRectangles);
+ 		this._cellSelections = rectangles;
++		// 글머리: 상태 줄의 글은 번역되고 필터로 숨은 행을 빼고 센다. 고른 범위로 본다
++		this._map.wholeColumnSelected = cellRanges.length > 0 &&
++			cellRanges.every((r) => r[1] === 0 && r[3] === app.calc.maxRowCount - 1);
++		this._map.wholeRowSelected = cellRanges.length > 0 &&
++			cellRanges.every((r) => r[0] === 0 && r[2] === app.calc.maxColumnCount - 1);
+ 		this._refreshRowColumnHeaders();
+ 
+ 		if (!cellRanges.length) {
+@@ -1589,13 +1594,6 @@
+ 		app.calc.splitCoordinate.pY = Math.round(splitPos.y * app.dpiScale);
+ 	},
+ 
+-	_onRowColSelCount: function (state) {
+-		// 글머리: "Selected: 1,048,576 rows, 2 columns"도 "선택됨: 행 1,048,576개, 열 2개"도 행 수가 먼저다
+-		const counts = (state.match(/\d[\d,]*/g) || []).map((n) => parseInt(n.replace(/,/g, '')));
+-		this._map.wholeColumnSelected = counts[0] === app.calc.maxRowCount;
+-		this._map.wholeRowSelected = counts[1] === app.calc.maxColumnCount;
+-	},
+-
+ 	_onCommandStateChanged: function (e) {
+ 
+ 		if (e.commandName === '.uno:FreezePanesColumn') {
+@@ -1604,12 +1602,6 @@
+ 		else if (e.commandName === '.uno:FreezePanesRow') {
+ 			this._onSplitStateChanged(e, false /* isSplitCol */);
+ 		}
+-		else if (e.commandName === '.uno:RowColSelCount') {
+-			// We also call the function when state is empty, because row/column variables should be set.
+-			// 글머리: 엔진은 이 글을 번역해서 보낸다. 거른 행 수("%1 of %2 records found")는 여기 것이 아니다
+-			if (e.state.trim() === '' || /^(Selected|선택됨)/.test(e.state))
+-				this._onRowColSelCount(e.state);
+-		}
+ 		else if (e.commandName === '.uno:InsertMode') {
+ 			/* If we get textselection message from core:
+ 				When insertMode is active:  User is selecting some text.
