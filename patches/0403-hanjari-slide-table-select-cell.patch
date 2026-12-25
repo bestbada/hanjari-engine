@@ -1,0 +1,80 @@
+diff --git a/engine/include/svx/svxids.hrc b/engine/include/svx/svxids.hrc
+--- a/engine/include/svx/svxids.hrc
++++ b/engine/include/svx/svxids.hrc
+@@ -1141,8 +1141,11 @@
+ // 글머리: SmartArt 새로 넣기. 인자는 layout, data, colors, quickStyle XML
+ #define SID_INSERT_SMARTART                             ( SID_SVX_START + 1278 )
+ 
++// 글머리: PPT 표의 "선택 > 셀"
++#define SID_TABLE_SELECT_CELL                           ( SID_SVX_START + 1279 )
++
+ // IMPORTANT NOTE: adjust SID_SVX_FIRSTFREE, when adding new slot id
+-#define SID_SVX_FIRSTFREE                               ( SID_SVX_START + 1278 + 1 )
++#define SID_SVX_FIRSTFREE                               ( SID_SVX_START + 1279 + 1 )
+ 
+ // Overflow check for slot IDs
+ #if SID_SVX_FIRSTFREE > SID_SVX_END
+diff --git a/engine/svx/sdi/svx.sdi b/engine/svx/sdi/svx.sdi
+--- a/engine/svx/sdi/svx.sdi
++++ b/engine/svx/sdi/svx.sdi
+@@ -10463,6 +10463,21 @@
+     GroupId = SfxGroupId::Table;
+ ]
+ 
++SfxVoidItem EntireCell SID_TABLE_SELECT_CELL
++()
++[
++    AutoUpdate = FALSE,
++    FastCall = TRUE,
++    ReadOnlyDoc = TRUE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = TRUE,
++    MenuConfig = TRUE,
++    ToolBoxConfig = TRUE,
++    GroupId = SfxGroupId::Table;
++]
++
+ SfxVoidItem TableDialog SID_FORMAT_TABLE_DLG
+ ()
+ [
+diff --git a/engine/sd/sdi/tables.sdi b/engine/sd/sdi/tables.sdi
+--- a/engine/sd/sdi/tables.sdi
++++ b/engine/sd/sdi/tables.sdi
+@@ -143,6 +143,11 @@
+         ExecMethod = Execute;
+         StateMethod = GetState;
+     ]
++    SID_TABLE_SELECT_CELL
++    [
++        ExecMethod = Execute;
++        StateMethod = GetState;
++    ]
+     SID_FORMAT_TABLE_DLG
+     [
+         ExecMethod = Execute;
+diff --git a/engine/svx/source/table/tablecontroller.cxx b/engine/svx/source/table/tablecontroller.cxx
+--- a/engine/svx/source/table/tablecontroller.cxx
++++ b/engine/svx/source/table/tablecontroller.cxx
+@@ -1165,6 +1165,7 @@
+     case SID_TABLE_SELECT_ALL:
+     case SID_TABLE_SELECT_COL:
+     case SID_TABLE_SELECT_ROW:
++    case SID_TABLE_SELECT_CELL: // 글머리: 넓히지 않고 지금 있는 칸만 고른다
+         onSelect( nSId );
+         break;
+     case SID_FORMAT_TABLE_DLG:
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -396,9 +396,6 @@
+ 		],
+ 	};
+ 	TABLES.presentationTable = TABLES.textTable.flatMap((x) => {
+-		// EntireCell은 워드에만 있는 명령이다
+-		if (x === SELECT)
+-			return [[x[0], x[1].filter((row) => !row.endsWith('EntireCell'))]];
+ 		// 기존 한자리는 파워포인트의 표만 그림으로 저장할 수 있다
+ 		if (String(x).startsWith('표 고급 설정='))
+ 			return ['그림으로 저장=+HanjariExportAsPicture', '|', x];
