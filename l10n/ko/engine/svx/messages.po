@@ -8605,3 +8605,83 @@ msgstr "상위 개체 설정 사용"
 msgctxt "RID_SVXITEMS_PAGE_NUM_ARABIC"
 msgid "Arabic"
 msgstr "아라비아 숫자"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Beach"
+msgstr "해변"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Blue"
+msgstr "파랑"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Breeze"
+msgstr "산들바람"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Chalk"
+msgstr "분필"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Chart Classic"
+msgstr "차트 클래식"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Classic"
+msgstr "클래식"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Forest"
+msgstr "숲"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Green"
+msgstr "초록"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Grey"
+msgstr "회색"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Ocean"
+msgstr "바다"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Orange"
+msgstr "주황"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Purple"
+msgstr "보라"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Rainbow"
+msgstr "무지개"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Red"
+msgstr "빨강"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Retro"
+msgstr "레트로"
+
+#: svx/source/dialog/ThemeColorsPaneBase.cxx
+msgctxt "RID_HANJARI_THEME_NAME"
+msgid "Sunset"
+msgstr "노을"
