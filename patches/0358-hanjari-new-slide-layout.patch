@@ -1,0 +1,108 @@
+diff --git a/engine/sd/source/core/drawdoc2.cxx b/engine/sd/source/core/drawdoc2.cxx
+--- a/engine/sd/source/core/drawdoc2.cxx
++++ b/engine/sd/source/core/drawdoc2.cxx
+@@ -65,6 +65,7 @@
+ #include <svx/constructhelper.hxx>
+ 
+ #include <svx/strings.hrc>
++#include <svx/unopage.hxx>
+ #include <svx/svdobj.hxx>
+ #include <svx/svdotext.hxx>
+ #include <svx/svdtext.hxx>
+@@ -72,6 +73,8 @@
+ #include <svx/xlnedit.hxx>
+ #include <svx/xlnedwit.hxx>
+ #include <editeng/outlobj.hxx>
++#include <com/sun/star/beans/XPropertySet.hpp>
++#include <com/sun/star/drawing/XDrawPage.hpp>
+ #include <com/sun/star/text/textfield/Type.hpp>
+ #include <tools/json_writer.hxx>
+ 
+@@ -1615,6 +1618,56 @@ void SdDrawDocument::CheckMasterPages()
+     }
+ }
+ 
++/// 글머리: pptx에서 읽은 마스터 쪽이 나타내는 레이아웃의 배치 번호. 다른 문서면 -1
++static sal_Int32 lcl_getImportedLayout(SdPage& rMaster)
++{
++    sal_Int32 nLayout = -1;
++    cpo::uno::Reference<drawing::XDrawPage> xPage(rMaster.getUnoPage());
++    cpo::uno::Reference<beans::XPropertySet> xProps(xPage, cpo::uno::UNO_QUERY);
++    if (xProps.is())
++        xProps->getPropertyValue(u"SlideLayout"_ustr) >>= nLayout;
++    return nLayout;
++}
++
++/** 글머리: pptx는 레이아웃마다 마스터 쪽이 하나다. 앞 쪽의 레이아웃과 다른 배치로 쪽을 더하면 같은
++    테마에서 그 배치의 레이아웃을 찾는다. 그러지 않으면 새 쪽이 앞 쪽의 레이아웃 모양을 쓰고,
++    저장할 때마다 레이아웃이 하나씩 는다. 맞는 것이 없으면 앞 쪽의 것을 그대로 쓴다. */
++static SdPage& lcl_getMasterForLayout(SdDrawDocument& rDoc, SdPage& rMaster, AutoLayout& rLayout)
++{
++    const sal_Int32 nCurrent = lcl_getImportedLayout(rMaster);
++    const sal_Int32 nWanted = rLayout;
++    const auto& pTheme = rMaster.getSdrPageProperties().getTheme();
++    if (nCurrent < 0 || !pTheme || nCurrent == nWanted)
++        return rMaster;
++
++    // PowerPoint의 "제목 및 내용"은 AUTOLAYOUT_OBJ로 읽힌다
++    const bool bContent = nWanted == AUTOLAYOUT_TITLE_CONTENT;
++    if (bContent && nCurrent == AUTOLAYOUT_OBJ)
++    {
++        rLayout = AUTOLAYOUT_OBJ;
++        return rMaster;
++    }
++
++    SdPage* pFound = nullptr;
++    for (sal_uInt16 i = 0; i < rDoc.GetMasterSdPageCount(PageKind::Standard); ++i)
++    {
++        SdPage* pMaster = rDoc.GetMasterSdPage(i, PageKind::Standard);
++        if (!pMaster || pMaster->getSdrPageProperties().getTheme() != pTheme)
++            continue;
++        const sal_Int32 nLayout = lcl_getImportedLayout(*pMaster);
++        if (bContent && nLayout == AUTOLAYOUT_OBJ)
++        {
++            rLayout = AUTOLAYOUT_OBJ;
++            return *pMaster;
++        }
++        // 엔진이 모르는 레이아웃도 빈 쪽 번호로 읽히므로 제목 자리가 없는 것만 빈 쪽으로 본다
++        if (!pFound && nLayout == nWanted
++            && (nWanted != AUTOLAYOUT_NONE || !pMaster->GetPresObj(PresObjKind::Title)))
++            pFound = pMaster;
++    }
++    return pFound ? *pFound : rMaster;
++}
++
+ sal_uInt16 SdDrawDocument::CreatePage (
+     SdPage* pActualPage,
+     PageKind ePageKind,
+@@ -1662,10 +1715,15 @@ sal_uInt16 SdDrawDocument::CreatePage (
+                               pPreviousStandardPage->GetLowerBorder() );
+ 
+     // Use master page of current page.
+-    pStandardPage->TRG_SetMasterPage(pPreviousStandardPage->TRG_GetMasterPage());
++    // 글머리: pptx에서 온 문서는 배치가 맞는 레이아웃을 쓴다
++    SdPage& rMaster = lcl_getMasterForLayout(
++        *this, static_cast<SdPage&>(pPreviousStandardPage->TRG_GetMasterPage()), eStandardLayout);
++    pStandardPage->TRG_SetMasterPage(rMaster);
+ 
+     // User layout of current standard page
+-    pStandardPage->SetLayoutName( pPreviousStandardPage->GetLayoutName() );
++    pStandardPage->SetLayoutName(&rMaster == &pPreviousStandardPage->TRG_GetMasterPage()
++                                     ? pPreviousStandardPage->GetLayoutName()
++                                     : rMaster.GetLayoutName());
+     pStandardPage->SetAutoLayout(eStandardLayout, true);
+     pStandardPage->setHeaderFooterSettings( pPreviousStandardPage->getHeaderFooterSettings() );
+ 
+diff --git a/engine/sd/source/core/sdpage.cxx b/engine/sd/source/core/sdpage.cxx
+--- a/engine/sd/source/core/sdpage.cxx
++++ b/engine/sd/source/core/sdpage.cxx
+@@ -1365,7 +1365,8 @@ static const LayoutDescriptor& GetLayoutDescriptor( AutoLayout eLayout )
+         LayoutDescriptor( PresObjKind::Title, PresObjKind::Outline ),                              // AUTOLAYOUT_TAB
+         LayoutDescriptor( PresObjKind::Title, PresObjKind::Outline, PresObjKind::Outline ),             // AUTOLAYOUT_CLIPTEXT
+         LayoutDescriptor( PresObjKind::Title, PresObjKind::Outline, PresObjKind::Outline ),             // AUTOLAYOUT_TEXTOBJ
+-        LayoutDescriptor( PresObjKind::Title, PresObjKind::Object ),                               // AUTOLAYOUT_OBJ
++        // 글머리: PowerPoint의 "제목 및 내용"이다. 개체 틀을 만들면 더한 쪽에 글을 칠 수 없다
++        LayoutDescriptor( PresObjKind::Title, PresObjKind::Outline ),                              // AUTOLAYOUT_OBJ
+         LayoutDescriptor( PresObjKind::Title, PresObjKind::Outline, PresObjKind::Outline, PresObjKind::Outline ),    // AUTOLAYOUT_TITLE_CONTENT_2CONTENT
+         LayoutDescriptor( PresObjKind::Title, PresObjKind::Outline, PresObjKind::Outline ),             // AUTOLAYOUT_TEXTOBJ
+         LayoutDescriptor( PresObjKind::Title, PresObjKind::Outline, PresObjKind::Outline ),             // AUTOLAYOUT_TITLE_CONTENT_OVER_CONTENT

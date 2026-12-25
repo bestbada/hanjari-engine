@@ -1,0 +1,13 @@
+diff --git a/engine/sfx2/source/control/unoctitm.cxx b/engine/sfx2/source/control/unoctitm.cxx
+--- a/engine/sfx2/source/control/unoctitm.cxx
++++ b/engine/sfx2/source/control/unoctitm.cxx
+@@ -1425,6 +1425,9 @@ const std::map<std::u16string_view, KitUnoCommand>& GetKitUnoCommandList()
+         { u"SplitCell", { PayloadType::EnabledPayload, true } },
+         { u"DeleteNote", { PayloadType::EnabledPayload, true } },
+         { u"AcceptChanges", { PayloadType::EnabledPayload, true } },
++        { u"FillSeries", { PayloadType::EnabledPayload, true } },
++        { u"ShowChanges", { PayloadType::EnabledPayload, true } },
++        { u"ProtectTraceChangeMode", { PayloadType::EnabledPayload, true } },
+         { u"CommentChange", { PayloadType::EnabledPayload, true } },
+         { u"SetDefault", { PayloadType::EnabledPayload, true } },
+         { u"ParaspaceIncrease", { PayloadType::EnabledPayload, true } },

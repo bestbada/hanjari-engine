@@ -1,0 +1,37 @@
+diff --git a/engine/sw/source/core/fields/fldbas.cxx b/engine/sw/source/core/fields/fldbas.cxx
+--- a/engine/sw/source/core/fields/fldbas.cxx
++++ b/engine/sw/source/core/fields/fldbas.cxx
+@@ -682,6 +682,10 @@
+             else
+                 m_Cache = ExpandImpl(pLayout);
+         }
++        // 글머리: 메일 머지 미리보기를 켜면 캐시에 화면의 값이 들어 있다. 저장에는 필드 글을 쓴다
++        else if (GetTypeId() == SwFieldTypesEnum::Database
++                 && static_cast<const SwDBFieldType*>(GetTyp())->GetPreview())
++            return ExpandImpl(nullptr);
+         return m_Cache;
+     }
+ 
+diff --git a/engine/sw/source/uibase/dbui/filemailmerge.cxx b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+--- a/engine/sw/source/uibase/dbui/filemailmerge.cxx
++++ b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+@@ -281,6 +281,9 @@
+ 
+     const size_t nSkip = startsWith({ 0xEF, 0xBB, 0xBF }) ? 3 : 0;
+     const std::string_view aView(aBytes.data() + nSkip, aBytes.size() - nSkip);
++    // 깨진 xlsx처럼 글이 아닌 파일
++    if (aView.find('\0') != std::string_view::npos)
++        return {};
+     OUString aText;
+     // UTF-8로 안 읽히면 엑셀이 한국어 Windows에서 저장한 CSV로 본다
+     if (!rtl_convertStringToUString(&aText.pData, aView.data(), aView.size(), RTL_TEXTENCODING_UTF8,
+@@ -337,6 +340,9 @@
+     SfxFilterMatcher aMatcher(u"scalc"_ustr);
+     if (aMatcher.GuessFilter(*pMedium, pFilter) != ERRCODE_NONE || !pFilter)
+         return {};
++    // 이름만 xls인 글 파일과 깨진 파일은 엔진이 CSV로 보고 아무 글로나 읽는다
++    if (pFilter->GetFilterName() == "Text - txt - csv (StarCalc)")
++        return lcl_ReadTextFile(rURL);
+     pMedium->SetFilter(pFilter);
+ 
+     uno::Reference<frame::XModel> xModel(
