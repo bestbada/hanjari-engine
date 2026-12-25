@@ -29,7 +29,7 @@ diff --git a/browser/src/control/Control.MobileWizardBuilder.js b/browser/src/co
 diff --git a/browser/src/control/jsdialog/Definitions.Menu.ts b/browser/src/control/jsdialog/Definitions.Menu.ts
 --- a/browser/src/control/jsdialog/Definitions.Menu.ts
 +++ b/browser/src/control/jsdialog/Definitions.Menu.ts
-@@ -2536,6 +2536,47 @@
+@@ -2536,6 +2536,48 @@
  	] as Array<MenuDefinition>;
  }
  
@@ -67,11 +67,12 @@ diff --git a/browser/src/control/jsdialog/Definitions.Menu.ts b/browser/src/cont
 +		'arch-right-pour',
 +		'circle-pour',
 +		'open-circle-pour',
-+	].map((name) => ({
-+		text: _UNO('.uno:FontworkShapeType.fontwork-' + name),
-+		img: 'fontworkshapetype.fontwork-' + name,
-+		uno: '.uno:FontworkShapeType.fontwork-' + name,
-+	})) as Array<MenuDefinition>,
++	].map((name) => {
++		// 빌드가 _UNO( 줄에서 명령 이름을 모으므로 덜 된 이름을 그 줄에 적지 않는다
++		const uno = '.uno:FontworkShapeType.fontwork-' + name;
++		const img = 'fontworkshapetype.fontwork-' + name;
++		return { text: _UNO(uno), img: img, uno: uno };
++	}) as Array<MenuDefinition>,
 +);
 +
  // The ways to change the selected shape into one whose points can be edited. The first one is

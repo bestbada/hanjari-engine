@@ -1,0 +1,20 @@
+diff --git a/engine/sw/source/uibase/shells/drwbassh.cxx b/engine/sw/source/uibase/shells/drwbassh.cxx
+--- a/engine/sw/source/uibase/shells/drwbassh.cxx
++++ b/engine/sw/source/uibase/shells/drwbassh.cxx
+@@ -390,6 +390,8 @@
+                 else
+                 {
+                     pSh->StartAllAction();
++                    // 글머리: 고정점 옮기기가 따로 쌓이지 않게 위의 창처럼 한 번의 실행 취소로 묶는다
++                    pSh->StartUndo(SwUndoId::INSFMTATTR);
+                     pSdrView->SetGeoAttrToMarked( *pArgs );
+                     const SdrMarkList& rMarkList = pSdrView->GetMarkedObjectList();
+                     SdrObject* pObj = rMarkList.GetMark(0)->GetMarkedSdrObj();
+@@ -404,6 +406,7 @@
+                             pSh->ChgAnchor(rAnchor.GetAnchorId(), /*bSameOnly=*/true);
+                         }
+                     }
++                    pSh->EndUndo(SwUndoId::INSFMTATTR);
+                     pSh->EndAllAction();
+                 }
+             }

@@ -1,0 +1,451 @@
+diff --git a/browser/src/control/jsdialog/Util.Dropdown.ts b/browser/src/control/jsdialog/Util.Dropdown.ts
+--- a/browser/src/control/jsdialog/Util.Dropdown.ts
++++ b/browser/src/control/jsdialog/Util.Dropdown.ts
+@@ -120,7 +120,9 @@
+ 				const target = boolMatch[1] === 'true';
+ 				const expectedState = target ? 'isLandscape' : 'isPortrait';
+ 				entries[i].checked =
+-					String(val).toLowerCase() === expectedState.toLowerCase();
++					String(val).toLowerCase() === expectedState.toLowerCase() ||
++					// 글머리: 하이픈처럼 켜짐·꺼짐을 그대로 알리는 명령
++					String(val) === boolMatch[1];
+ 			} else if (val) {
+ 				const index = parseInt(val);
+ 				if (index === i) {
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -298,8 +298,17 @@
+ 			['사용자 정의 열...', '.uno:FormatColumns'],
+ 		],
+ 		HanjariHyphenation: [
+-			['없음', '.uno:Hyphenate?Auto:bool=false'],
+-			['자동', '.uno:Hyphenate?Auto:bool=true'],
++			[
++				'없음',
++				'.uno:Hyphenate?Auto:bool=false',
++				{ statusCommand: '.uno:Hyphenate' },
++			],
++			[
++				'자동',
++				'.uno:Hyphenate?Auto:bool=true',
++				{ statusCommand: '.uno:Hyphenate' },
++			],
++			['붙임표 옵션...', '.uno:Hyphenate?Options:bool=true'],
+ 		],
+ 		HanjariContents: [
+ 			['목차 삽입...', '.uno:InsertMultiIndex'],
+@@ -591,12 +600,16 @@
+ 						),
+ 						breaks,
+ 						'layout-line-numbering-dialog=행번호@line-numbering',
+-						item(
+-							'hyphenation',
+-							'하이픈',
+-							'.uno:Hyphenate',
+-							'hyphenation',
+-							'HanjariHyphenation',
++						// 켜짐은 목록의 체크로만 보인다. 맞는 값이 없으면 단추는 눌린 모양이 되지 않는다
++						Object.assign(
++							item(
++								'hyphenation',
++								'하이픈',
++								'.uno:Hyphenate',
++								'hyphenation',
++								'HanjariHyphenation',
++							),
++							{ stateValue: 'never' },
+ 						),
+ 					],
+ 				},
+@@ -1749,6 +1762,7 @@
+ 				else if (!entry.menu && !entry.command.startsWith('.uno:'))
+ 					base.type = 'customtoolitem';
+ 				if (entry.dropdown) base.dropdown = true;
++				if (entry.stateValue) base.stateValue = entry.stateValue;
+ 				const apply = entry.apply || APPLY[entry.menu];
+ 				if (apply) base.applyCallback = apply;
+ 				if (entry.command === 'hanjarizoom') {
+diff --git a/engine/sfx2/source/control/unoctitm.cxx b/engine/sfx2/source/control/unoctitm.cxx
+--- a/engine/sfx2/source/control/unoctitm.cxx
++++ b/engine/sfx2/source/control/unoctitm.cxx
+@@ -1299,6 +1299,7 @@
+         { u"Underline", { PayloadType::IsActivePayload, true } },
+         { u"ModifiedStatus", { PayloadType::IsActivePayload, true } },
+         { u"TrackChanges", { PayloadType::IsActivePayload, true } },
++        { u"Hyphenate", { PayloadType::IsActiveOrDisabledPayload, true } },
+         { u"TrackChangesInThisView", { PayloadType::IsActivePayload, true } },
+         { u"TrackChangesInAllViews", { PayloadType::IsActivePayload, true } },
+         { u"ShowTrackedChanges", { PayloadType::IsActivePayload, true } },
+diff --git a/engine/sw/sdi/swriter.sdi b/engine/sw/sdi/swriter.sdi
+--- a/engine/sw/sdi/swriter.sdi
++++ b/engine/sw/sdi/swriter.sdi
+@@ -2259,7 +2259,7 @@
+ ]
+ 
+ SfxVoidItem Hyphenate FN_HYPHENATE_OPT_DLG
+-(SfxBoolItem Auto FN_PARAM_1)
++(SfxBoolItem Auto FN_PARAM_1,SfxBoolItem Options FN_PARAM_2)
+ [
+     AutoUpdate = FALSE,
+     FastCall = FALSE,
+diff --git a/engine/sw/source/uibase/uiview/viewling.cxx b/engine/sw/source/uibase/uiview/viewling.cxx
+--- a/engine/sw/source/uibase/uiview/viewling.cxx
++++ b/engine/sw/source/uibase/uiview/viewling.cxx
+@@ -30,6 +30,7 @@
+ #include <comphelper/scopeguard.hxx>
+ #include <toolkit/helper/vclunohelper.hxx>
+ #include <vcl/weld.hxx>
++#include <sfx2/bindings.hxx>
+ #include <sfx2/dispatch.hxx>
+ #include <sfx2/viewfrm.hxx>
+ #include <sfx2/request.hxx>
+@@ -38,6 +39,7 @@
+ #include <svx/svxerr.hxx>
+ #include <svx/svxdlg.hxx>
+ #include <svx/chinese_translation_unodialog.hxx>
++#include <o3tl/unit_conversion.hxx>
+ #include <osl/diagnose.h>
+ #include <swwait.hxx>
+ #include <uitool.hxx>
+@@ -95,6 +97,71 @@
+ using namespace ::cpo::uno;
+ using namespace ::com::sun::star::linguistic2;
+ 
++namespace
++{
++SvxHyphenZoneItem lcl_GetHyphenZone(SwWrtShell& rSh)
++{
++    return rSh.GetTextCollFromPool(SwPoolFormatId::COLL_STANDARD)
++        ->GetFormatAttr(RES_PARATR_HYPHENZONE);
++}
++
++void lcl_SetHyphenZone(SwView& rView, const SvxHyphenZoneItem& rItem)
++{
++    SwWrtShell& rSh = rView.GetWrtShell();
++    SfxItemSetFixed<RES_PARATR_HYPHENZONE, RES_PARATR_HYPHENZONE> aSet(rSh.GetAttrPool());
++    aSet.Put(rItem);
++    rSh.StartAllAction();
++    rSh.GetDoc()->ChgFormat(*rSh.GetTextCollFromPool(SwPoolFormatId::COLL_STANDARD), aSet);
++    rSh.EndAllAction();
++    rSh.SetModified();
++    rView.GetViewFrame().GetBindings().Invalidate(FN_HYPHENATE_OPT_DLG);
++}
++
++/// 글머리: 기존 한자리의 "붙임표 옵션" 창
++class HyphenOptionsDialog final : public weld::GenericDialogController
++{
++    SvxHyphenZoneItem maItem;
++    std::unique_ptr<weld::CheckButton> mxAuto;
++    std::unique_ptr<weld::CheckButton> mxCaps;
++    std::unique_ptr<weld::MetricSpinButton> mxZone;
++    std::unique_ptr<weld::SpinButton> mxLimit;
++
++public:
++    HyphenOptionsDialog(weld::Window* pParent, const SvxHyphenZoneItem& rItem)
++        : GenericDialogController(pParent, u"modules/swriter/ui/hyphenoptionsdlg.ui"_ustr,
++                                  u"HyphenOptionsDialog"_ustr)
++        , maItem(rItem)
++        , mxAuto(m_xBuilder->weld_check_button(u"auto"_ustr))
++        , mxCaps(m_xBuilder->weld_check_button(u"caps"_ustr))
++        , mxZone(m_xBuilder->weld_metric_spin_button(u"zone"_ustr, FieldUnit::CM))
++        , mxLimit(m_xBuilder->weld_spin_button(u"limit"_ustr))
++    {
++        mxAuto->set_active(rItem.IsHyphen());
++        mxCaps->set_active(!rItem.IsNoCapsHyphenation());
++        mxZone->set_range(0, 55870, FieldUnit::MM_100TH);
++        mxZone->set_value(o3tl::convert(tools::Long(rItem.GetTextHyphenZone()),
++                                        o3tl::Length::twip, o3tl::Length::mm100),
++                          FieldUnit::MM_100TH);
++        mxZone->save_value();
++        mxLimit->set_range(0, 255);
++        mxLimit->set_value(rItem.GetMaxHyphens());
++    }
++
++    SvxHyphenZoneItem getItem() const
++    {
++        SvxHyphenZoneItem aItem(maItem);
++        aItem.SetHyphen(mxAuto->get_active());
++        aItem.SetNoCapsHyphenation(!mxCaps->get_active());
++        // 창은 0.01 cm까지만 보이므로 손대지 않은 값은 그대로 둔다
++        if (mxZone->get_value_changed_from_saved())
++            aItem.GetTextHyphenZone() = static_cast<sal_uInt16>(o3tl::convert(
++                mxZone->get_value(FieldUnit::MM_100TH), o3tl::Length::mm100, o3tl::Length::twip));
++        aItem.GetMaxHyphens() = static_cast<sal_uInt8>(mxLimit->get_value());
++        return aItem;
++    }
++};
++}
++
+ // Lingu-Dispatcher
+ 
+ void SwView::ExecLingu(SfxRequest &rReq)
+@@ -173,19 +240,22 @@
+             // 글머리: 기존 한자리의 하이픈 없음·자동. docx의 autoHyphenation을 읽을 때처럼 Standard 스타일에 적는다
+             if (const SfxBoolItem* pAuto = rReq.GetArg<SfxBoolItem>(FN_PARAM_1))
+             {
+-                SwTextFormatColl* pColl = m_pWrtShell->GetTextCollFromPool(SwPoolFormatId::COLL_STANDARD);
+-                SvxHyphenZoneItem aItem(pColl->GetFormatAttr(RES_PARATR_HYPHENZONE));
++                SvxHyphenZoneItem aItem(lcl_GetHyphenZone(*m_pWrtShell));
+                 aItem.SetHyphen(pAuto->GetValue());
+-                SfxItemSetFixed<RES_PARATR_HYPHENZONE, RES_PARATR_HYPHENZONE> aSet(
+-                    m_pWrtShell->GetAttrPool());
+-                aSet.Put(aItem);
+-                m_pWrtShell->StartAllAction();
+-                m_pWrtShell->GetDoc()->ChgFormat(*pColl, aSet);
+-                m_pWrtShell->EndAllAction();
+-                m_pWrtShell->SetModified();
++                lcl_SetHyphenZone(*this, aItem);
+                 rReq.Done();
+                 break;
+             }
++            if (rReq.GetArg<SfxBoolItem>(FN_PARAM_2))
++            {
++                auto xDialog = std::make_shared<HyphenOptionsDialog>(
++                    GetFrameWeld(), lcl_GetHyphenZone(*m_pWrtShell));
++                weld::DialogController::runAsync(xDialog, [this, xDialog](sal_Int32 nResult) {
++                    if (nResult == RET_OK)
++                        lcl_SetHyphenZone(*this, xDialog->getItem());
++                });
++                break;
++            }
+             HyphenateDocument();
+             break;
+         default:
+diff --git a/engine/sw/source/uibase/uiview/viewstat.cxx b/engine/sw/source/uibase/uiview/viewstat.cxx
+--- a/engine/sw/source/uibase/uiview/viewstat.cxx
++++ b/engine/sw/source/uibase/uiview/viewstat.cxx
+@@ -33,6 +33,7 @@
+ #include <editeng/langitem.hxx>
+ #include <editeng/brushitem.hxx>
+ #include <editeng/tstpitem.hxx>
++#include <editeng/hyphenzoneitem.hxx>
+ #include <sfx2/htmlmode.hxx>
+ #include <swmodule.hxx>
+ #include <tox.hxx>
+@@ -45,6 +46,9 @@
+ #include <wview.hxx>
+ #include <globdoc.hxx>
+ #include <svl/stritem.hxx>
++#include <svl/eitem.hxx>
++#include <fmtcol.hxx>
++#include <poolfmt.hxx>
+ #include <svx/svdograf.hxx>
+ #include <unotools/moduleoptions.hxx>
+ #include <comphelper/kit.hxx>
+@@ -118,6 +122,13 @@
+                 }
+             }
+             break;
++            case FN_HYPHENATE_OPT_DLG:
++                // 글머리: 하이픈 목록의 켜짐 표시
++                rSet.Put(SfxBoolItem(
++                    nWhich, m_pWrtShell->GetTextCollFromPool(SwPoolFormatId::COLL_STANDARD)
++                                ->GetFormatAttr(RES_PARATR_HYPHENZONE)
++                                .IsHyphen()));
++            break;
+             case FN_CLEAR_EMBEDDED_DATABASE:
+             {
+ #if HAVE_FEATURE_DBCONNECTIVITY && !ENABLE_FUZZERS
+diff --git a/engine/sw/uiconfig/swriter/ui/hyphenoptionsdlg.ui b/engine/sw/uiconfig/swriter/ui/hyphenoptionsdlg.ui
+new file mode 100644
+--- /dev/null
++++ b/engine/sw/uiconfig/swriter/ui/hyphenoptionsdlg.ui
+@@ -0,0 +1,175 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<interface domain="sw">
++  <requires lib="gtk+" version="3.24"/>
++  <object class="GtkAdjustment" id="adj_zone">
++    <property name="lower">0</property>
++    <property name="upper">1000000</property>
++    <property name="value">0</property>
++    <property name="step-increment">0.1</property>
++    <property name="page-increment">1</property>
++  </object>
++  <object class="GtkAdjustment" id="adj_limit">
++    <property name="lower">0</property>
++    <property name="upper">255</property>
++    <property name="value">0</property>
++    <property name="step-increment">1</property>
++    <property name="page-increment">1</property>
++  </object>
++  <object class="GtkDialog" id="HyphenOptionsDialog">
++    <property name="can-focus">False</property>
++    <property name="border-width">6</property>
++    <property name="title">하이픈</property>
++    <property name="modal">True</property>
++    <property name="default-width">0</property>
++    <property name="default-height">0</property>
++    <property name="type-hint">dialog</property>
++    <child internal-child="vbox">
++      <object class="GtkBox">
++        <property name="can-focus">False</property>
++        <property name="orientation">vertical</property>
++        <property name="spacing">6</property>
++        <child internal-child="action_area">
++          <object class="GtkButtonBox">
++            <property name="can-focus">False</property>
++            <property name="layout-style">end</property>
++            <child>
++              <object class="GtkButton" id="ok">
++                <property name="label" translatable="yes" context="stock">_OK</property>
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="receives-default">True</property>
++                <property name="use-underline">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">0</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkButton" id="cancel">
++                <property name="label" translatable="yes" context="stock">_Cancel</property>
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="receives-default">True</property>
++                <property name="use-underline">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="fill">True</property>
++                <property name="position">1</property>
++              </packing>
++            </child>
++          </object>
++          <packing>
++            <property name="expand">False</property>
++            <property name="fill">True</property>
++            <property name="pack-type">end</property>
++            <property name="position">0</property>
++          </packing>
++        </child>
++        <child>
++          <object class="GtkGrid">
++            <property name="visible">True</property>
++            <property name="can-focus">False</property>
++            <property name="border-width">6</property>
++            <property name="row-spacing">6</property>
++            <property name="column-spacing">12</property>
++            <child>
++              <object class="GtkCheckButton" id="auto">
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="label">문서를 자동으로 하이픈으로 바꿉니다</property>
++                <property name="receives-default">False</property>
++                <property name="halign">start</property>
++                <property name="draw-indicator">True</property>
++              </object>
++              <packing>
++                <property name="left-attach">0</property>
++                <property name="top-attach">0</property>
++                <property name="width">2</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkCheckButton" id="caps">
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="label">대문자로 단어에 하이픈 넣기</property>
++                <property name="receives-default">False</property>
++                <property name="halign">start</property>
++                <property name="draw-indicator">True</property>
++              </object>
++              <packing>
++                <property name="left-attach">0</property>
++                <property name="top-attach">1</property>
++                <property name="width">2</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkLabel">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="label">붙임표 존</property>
++                <property name="xalign">0</property>
++                <property name="mnemonic-widget">zone</property>
++              </object>
++              <packing>
++                <property name="left-attach">0</property>
++                <property name="top-attach">2</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkSpinButton" id="zone">
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="activates-default">True</property>
++                <property name="truncate-multiline">True</property>
++                <property name="adjustment">adj_zone</property>
++                <property name="digits">2</property>
++              </object>
++              <packing>
++                <property name="left-attach">1</property>
++                <property name="top-attach">2</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkLabel">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="label">연속 하이픈 제한(0은 제한 없음)</property>
++                <property name="xalign">0</property>
++                <property name="mnemonic-widget">limit</property>
++              </object>
++              <packing>
++                <property name="left-attach">0</property>
++                <property name="top-attach">3</property>
++              </packing>
++            </child>
++            <child>
++              <object class="GtkSpinButton" id="limit">
++                <property name="visible">True</property>
++                <property name="can-focus">True</property>
++                <property name="activates-default">True</property>
++                <property name="truncate-multiline">True</property>
++                <property name="adjustment">adj_limit</property>
++              </object>
++              <packing>
++                <property name="left-attach">1</property>
++                <property name="top-attach">3</property>
++              </packing>
++            </child>
++          </object>
++          <packing>
++            <property name="expand">False</property>
++            <property name="fill">True</property>
++            <property name="position">1</property>
++          </packing>
++        </child>
++      </object>
++    </child>
++    <action-widgets>
++      <action-widget response="-5">ok</action-widget>
++      <action-widget response="-6">cancel</action-widget>
++    </action-widgets>
++  </object>
++</interface>
+diff --git a/engine/sw/UIConfig_swriter.mk b/engine/sw/UIConfig_swriter.mk
+--- a/engine/sw/UIConfig_swriter.mk
++++ b/engine/sw/UIConfig_swriter.mk
+@@ -204,6 +204,7 @@
+ 	sw/uiconfig/swriter/ui/mailconfigpage \
+ 	sw/uiconfig/swriter/ui/mailmergedialog \
+ 	sw/uiconfig/swriter/ui/mailmergefile \
++	sw/uiconfig/swriter/ui/hyphenoptionsdlg \
+ 	sw/uiconfig/swriter/ui/mergeconnectdialog \
+ 	sw/uiconfig/swriter/ui/mergetabledialog \
+ 	sw/uiconfig/swriter/ui/newuserindexdialog \
+diff --git a/engine/vcl/jsdialog/enabled.cxx b/engine/vcl/jsdialog/enabled.cxx
+--- a/engine/vcl/jsdialog/enabled.cxx
++++ b/engine/vcl/jsdialog/enabled.cxx
+@@ -331,6 +331,7 @@
+         { u"modules/swriter/ui/inserttable.ui" },
+         { u"modules/swriter/ui/insertsectiondialog.ui" },
+         { u"modules/swriter/ui/linenumbering.ui" },
++        { u"modules/swriter/ui/hyphenoptionsdlg.ui" },
+         { u"modules/swriter/ui/mailmergefile.ui" },
+         { u"modules/swriter/ui/newuserindexdialog.ui" },
+         { u"modules/swriter/ui/numberingnamedialog.ui" },
