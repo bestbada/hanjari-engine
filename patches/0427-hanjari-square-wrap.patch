@@ -1,0 +1,43 @@
+diff --git a/engine/sw/source/uibase/shells/basesh.cxx b/engine/sw/source/uibase/shells/basesh.cxx
+index d59dd4f..303dd19 100644
+--- a/engine/sw/source/uibase/shells/basesh.cxx
++++ b/engine/sw/source/uibase/shells/basesh.cxx
+@@ -2144,7 +2144,8 @@ void SwBaseShell::GetState( SfxItemSet &rSet )
+                         break;
+                         case FN_FRAME_WRAP:
+                             bDisable |= bHtmlMode;
+-                            bSet = nSurround == css::text::WrapTextMode_PARALLEL;
++                            // 글머리: 윤곽을 따르는 것은 "빽빽하게"다
++                            bSet = nSurround == css::text::WrapTextMode_PARALLEL && !rWrap.IsContour();
+                         break;
+                         case FN_FRAME_WRAP_IDEAL:
+                             bDisable |= bHtmlMode;
+@@ -2365,6 +2366,10 @@ void SwBaseShell::SetWrapMode( sal_uInt16 nSlot )
+             if (aWrap.IsContour())
+                 aWrap.SetContour(false);
+             break;
++        case FN_FRAME_WRAP:
++            // 글머리: "정사각형"은 도형의 윤곽을 따르지 않는다
++            aWrap.SetContour(false);
++            break;
+         case FN_FRAME_WRAP_IDEAL:
+             nSurround = css::text::WrapTextMode_DYNAMIC;
+             break;
+@@ -2381,6 +2386,8 @@ void SwBaseShell::SetWrapMode( sal_uInt16 nSlot )
+             break;
+         case FN_FRAME_WRAP_CONTOUR:
+             aWrap.SetContour(!aWrap.IsContour());
++            // 글머리: 메뉴의 "빽빽하게"는 도형 안쪽의 빈 곳에는 글을 넣지 않는다(docx의 wrapTight)
++            aWrap.SetOutside(aWrap.IsContour());
+             // Contour is meaningless in no-wrap or wrap-through context. Otherwise keep existing wrap.
+             if ( !aWrap.IsContour() ||
+                  ( nOldSurround != css::text::WrapTextMode_NONE &&
+@@ -2411,7 +2418,7 @@ void SwBaseShell::SetWrapMode( sal_uInt16 nSlot )
+     }
+     aWrap.SetSurround(nSurround);
+ 
+-    if (nSlot != FN_FRAME_WRAP_CONTOUR)
++    if (nSlot != FN_FRAME_WRAP_CONTOUR && nSlot != FN_FRAME_WRAP)
+     {
+         // Defaulting the contour wrap on draw objects.
+         if (bObj && nOldSurround != nSurround &&

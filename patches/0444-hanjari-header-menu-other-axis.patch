@@ -1,0 +1,34 @@
+diff --git a/browser/src/control/Control.Header.ts b/browser/src/control/Control.Header.ts
+--- a/browser/src/control/Control.Header.ts
++++ b/browser/src/control/Control.Header.ts
+@@ -49,6 +49,8 @@
+ 	_hitResizeArea: boolean;
+ 	_menuItem: any;
+ 	_headerMenuID: string;
++	/// 메뉴를 연 행이나 열이 열기 전부터 통째로 골라져 있었는지
++	private _menuOnSelection: boolean = false;
+ 	_menuPosEl: HTMLElement;
+ 	_dragDistance: number[];
+ 	_isColumn: boolean;
+@@ -179,8 +181,10 @@
+ 	private _showHeaderContextMenu(posEl: HTMLElement): void {
+ 		// 한자리: 잘라내기, 지우기 같은 항목은 고른 곳에 듣는다. 무료판처럼 누른 열이나 행을 먼저 고른다
+ 		const wholeSelected = this._isColumn ? this._map.wholeColumnSelected : this._map.wholeRowSelected;
++		// 열을 고르면 행 머리도 모두 강조되므로, 강조만으로는 이 행을 고른 것인지 모른다
++		this._menuOnSelection = wholeSelected && this._isRowColumnInSelectedRange(this._lastMouseOverIndex);
+ 		if (JSDialog.HanjariContextMenu.on() && this._lastMouseOverIndex !== undefined
+-			&& !(wholeSelected && this._isRowColumnInSelectedRange(this._lastMouseOverIndex)))
++			&& !this._menuOnSelection)
+ 			this.selectIndex(this._lastMouseOverIndex, 0);
+ 
+ 		if (window.mode.phoneView()) {
+@@ -608,7 +612,8 @@
+ 	}
+ 
+ 	private _isCommandDisabledForSelection(command: string): boolean {
+-		if (!this._isRowColumnInSelectedRange(this._lastMouseOverIndex))
++		// 방금 고른 행이나 열의 상태는 아직 오지 않았다. 지금 있는 것은 앞서 고른 곳의 상태다
++		if (!this._menuOnSelection)
+ 			return false;
+ 
+ 		return this._map.stateChangeHandler.getItemValue(command) === 'disabled';

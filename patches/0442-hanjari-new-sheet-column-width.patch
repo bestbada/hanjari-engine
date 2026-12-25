@@ -1,0 +1,55 @@
+diff --git a/engine/sc/inc/table.hxx b/engine/sc/inc/table.hxx
+--- a/engine/sc/inc/table.hxx
++++ b/engine/sc/inc/table.hxx
+@@ -187,6 +187,8 @@
+ 
+     // Standard row height for this sheet - benefits XLSX because default height defined per sheet
+     sal_uInt16 mnOptimalMinRowHeight; // in Twips
++    // 글머리: xlsx에서 읽은 이 시트의 기본 열 너비(트윕), 없으면 0
++    sal_uInt16 mnDefaultColWidth = 0;
+ 
+     std::unique_ptr<ScTableProtection> pTabProtection;
+ 
+@@ -924,6 +926,9 @@
+     };
+     void SetOptimalMinRowHeight(sal_uInt16 nSet) { mnOptimalMinRowHeight = nSet; }
+ 
++    sal_uInt16 GetDefaultColWidth() const { return mnDefaultColWidth; }
++    void SetDefaultColWidth(sal_uInt16 nSet) { mnDefaultColWidth = nSet; }
++
+     sal_uInt16      GetColWidth( SCCOL nCol, bool bHiddenAsZero = true ) const;
+     tools::Long     GetColWidth( SCCOL nStartCol, SCCOL nEndCol ) const;
+     sal_uInt16 GetRowHeight( SCROW nRow, SCROW* pStartRow, SCROW* pEndRow, bool bHiddenAsZero = true ) const;
+diff --git a/engine/sc/source/core/data/document.cxx b/engine/sc/source/core/data/document.cxx
+--- a/engine/sc/source/core/data/document.cxx
++++ b/engine/sc/source/core/data/document.cxx
+@@ -548,9 +548,11 @@
+ 
+     rNew.SetOptimalMinRowHeight( nHeight );
+     rNew.SetRowHeightOnly( 0, rDoc.MaxRow(), nHeight );
+-    // shortcut: Calibri 11pt의 8.43자(64px), 기본 글꼴이 다른 문서도 맞춰야 하면 그 글꼴로 잰다
++    // 읽은 기본 너비가 없으면 Calibri 11pt의 8.43자(64px)
++    const sal_uInt16 nWidth = pOther->GetDefaultColWidth() ? pOther->GetDefaultColWidth() : 960;
++    rNew.SetDefaultColWidth( nWidth );
+     for (SCCOL nCol = 0; nCol <= rDoc.MaxCol(); ++nCol)
+-        rNew.SetColWidthOnly( nCol, 960 );
++        rNew.SetColWidthOnly( nCol, nWidth );
+ }
+ 
+ bool ScDocument::InsertTab(
+diff --git a/engine/sc/source/filter/oox/worksheethelper.cxx b/engine/sc/source/filter/oox/worksheethelper.cxx
+--- a/engine/sc/source/filter/oox/worksheethelper.cxx
++++ b/engine/sc/source/filter/oox/worksheethelper.cxx
+@@ -1014,7 +1014,12 @@
+ 
+     ScTable* pTable = rDoc.FetchTable(nTab);
+     if (pTable)
++    {
+         pTable->SetOptimalMinRowHeight(maDefRowModel.mfHeight * 20); // in TWIPS
++        // 글머리: 새로 넣는 시트가 같은 열 너비를 쓰게 적어 둔다. 셈은 convertColumns와 같다
++        pTable->SetDefaultColWidth(std::round(
++            getUnitConverter().scaleValue(maDefColModel.mfWidth, Unit::Digit, Unit::Twip)));
++    }
+ 
+     ScDBData* pDBData = rDoc.GetAnonymousDBData(nTab);
+     if (pDBData && pDBData->HasAutoFilter())

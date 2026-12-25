@@ -1,0 +1,74 @@
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -30,6 +30,12 @@
+ html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper #hj-pen1 .unobutton img { border-bottom: 3px solid var(--hanjari-pen, #3d8a44); box-sizing: border-box; }
+ html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper #hj-pen2 .unobutton img { border-bottom: 3px solid var(--hanjari-pen2, #d43230); box-sizing: border-box; }
+ html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper #hj-highlighter .unobutton img { border-bottom: 3px solid var(--hanjari-highlighter, #fffc54); box-sizing: border-box; }
++/* 켜져 있는 그리기 도구. 색은 기존 앱의 눌린 단추 색 */
++[data-theme='dark'] { --hanjari-pressed: #666666; }
++html[data-hanjari-pen='pen']:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper #hj-pen1,
++html[data-hanjari-pen='pen2']:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper #hj-pen2,
++html[data-hanjari-pen='highlighter']:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper #hj-highlighter,
++html[data-hanjari-pen='eraser']:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper #hj-eraser { background-color: var(--hanjari-pressed, #cbcbcb); }
+ /* 기존 앱의 엑셀 아래 줄에는 언어 칸이 없다 */
+ html:lang(ko) [data-doctype='spreadsheet'] #languagestatus, html:lang(ko) [data-doctype='spreadsheet'] #languagestatusbreak { display: none !important; }
+ /* 전환 탭: 이름이 두 줄로 꺾이거나 시간 칸이 잘리지 않게 */
+diff --git a/browser/src/app/CreateContext.ts b/browser/src/app/CreateContext.ts
+--- a/browser/src/app/CreateContext.ts
++++ b/browser/src/app/CreateContext.ts
+@@ -135,7 +135,7 @@
+ 
+ 	/// The elements whose click finishes the mode, as a selector: the bar of the mode with its
+ 	/// buttons, and the buttons that offer the kind, whose classes are named from their commands.
+-	private finishers(): string {
++	protected finishers(): string {
+ 		return ['#' + InteractionModeBar.id]
+ 			.concat(
+ 				this.offeredBy().map(
+diff --git a/browser/src/app/HanjariPenMode.ts b/browser/src/app/HanjariPenMode.ts
+--- a/browser/src/app/HanjariPenMode.ts
++++ b/browser/src/app/HanjariPenMode.ts
+@@ -55,6 +55,20 @@
+ 	public static enter(tool: HanjariPenTool): void {
+ 		if (!app.map.isEditMode()) return;
+ 		Interaction.enterMode(new HanjariPenMode(tool));
++		// 켜진 도구의 단추를 눌린 모양으로(hanjari-ribbon.css)
++		document.documentElement.dataset.hanjariPen = tool;
++	}
++
++	/// 켜져 있는 도구
++	public static toolOn(): HanjariPenTool | null {
++		const mode = Interaction.modeOn();
++		return mode instanceof HanjariPenMode ? mode.tool : null;
++	}
++
++	/// 켜진 도구의 단추를 누르는 것은 dispatch가 보고 끈다. 여기서 먼저 끄면 다시 켜진다.
++	protected finishers(): string {
++		const id = this.tool === 'pen' ? 'pen1' : this.tool;
++		return super.finishers() + ', #hj-' + id + ' .unobutton';
+ 	}
+ 
+ 	public static setColor(
+@@ -147,6 +161,7 @@
+ 
+ 	ended(): void {
+ 		super.ended();
++		delete document.documentElement.dataset.hanjariPen;
+ 		this.dragCancelled();
+ 	}
+ 
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -1960,7 +1960,10 @@
+ 
+ 	public dispatch(action: string, data?: any) {
+ 		// an action ends a mode one was put into, as creating a shape by a drag
++		const pen = HanjariPenMode.toolOn();
+ 		Interaction.leaveMode();
++		// 글머리: 켜져 있는 그리기 도구를 다시 누르면 끄기만 한다
++		if (pen && action === 'hanjaridraw' + pen) return;
+ 
+ 		// Don't allow to execute new actions while a dialog that blocks is visible.
+ 		// It prevents launching multiple instances of the same dialog.
