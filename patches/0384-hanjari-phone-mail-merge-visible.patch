@@ -1,0 +1,15 @@
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -94,9 +94,9 @@
+ /* 창의 목록에서 고른 줄은 기존처럼 회색에 흰 글씨 */
+ .ui-treeview-entry.selected { background-color: #7d858c; border-color: #7d858c; }
+ :where(.ui-treeview:not(.disabled)) .ui-treeview-entry.selected:not(:hover) { color: #fff; }
+-/* 폰: 메일 머지 창이 문서를 다 가리면 미리보기를 볼 수 없으므로 화면 아래에 낮게 붙인다 */
++/* 폰: 메일 머지 창이 문서를 다 가리면 미리보기를 볼 수 없으므로 화면 아래에 낮게 붙인다. 안쪽 상자가 absolute면 창 높이가 0이라 화면 밖으로 나간다 */
+ html.hanjari-phone .jsdialog-window:has(#MailMergeFileDialog) { position: fixed; inset: auto 0 0 0; margin: 0 !important; }
+-html.hanjari-phone .jsdialog-window:has(#MailMergeFileDialog) .jsdialog-container { box-sizing: border-box; width: 100%; min-width: 0; max-height: 45vh; overflow-y: auto; }
++html.hanjari-phone .jsdialog-window:has(#MailMergeFileDialog) .jsdialog-container { position: relative; margin: 0 !important; box-sizing: border-box; width: 100%; min-width: 0; max-height: 45vh; overflow-y: auto; }
+ /* 세로 눈금자의 길이를 화면 너비로만 잡아, 세로로 든 폰에서는 중간에서 끊긴다 */
+ .cool-ruler.vruler { width: max(100vw, 100vh); }
+ /* 엑셀: 그리기 안내 띠가 위에 있으면 열 머리와 1·2행을 가리고, 더 밀어 내릴 수 없어 거기에는 그리지 못한다 */
