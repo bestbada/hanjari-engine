@@ -1,0 +1,50 @@
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -110,6 +110,9 @@
+ 	height: 200px;
+ }
+ 
++/* 애니메이션 탭: "위로 이동"이 낱말 가운데에서 두 줄로 꺾인다 */
++#Animation.notebookbar .ui-grid .ui-pushbutton { white-space: nowrap; }
++
+ /* 폰의 창: 숫자 칸이 좁아 "12.93 cm"의 끝이 잘린다 */
+ html.hanjari-phone .lokdialog_container .spinfieldcontainer { min-width: 80px; }
+ /* 표 속성의 텍스트 흐름, 페이지 스타일의 텍스트 격자: 한 줄에 두 묶음이라 글이 낱말 가운데에서 꺾인다. 뒤 묶음을 다음 줄로 내린다 */
+diff --git a/engine/sd/uiconfig/simpress/ui/animationtab.ui b/engine/sd/uiconfig/simpress/ui/animationtab.ui
+--- a/engine/sd/uiconfig/simpress/ui/animationtab.ui
++++ b/engine/sd/uiconfig/simpress/ui/animationtab.ui
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+-<!-- 한자리: 애니메이션 탭에만 있는 칸. 보이는 이름은 browser의 ImpressAnimationTab이 붙인다 -->
++<!-- 한자리: 애니메이션 탭에만 있는 칸. 체크 칸의 이름은 상태가 바뀔 때 엔진의 것이 browser의 것을 덮으므로 여기서도 번역한다 -->
+ <interface domain="sd">
+   <requires lib="gtk+" version="3.24"/>
+   <object class="GtkBox" id="AnimationTab">
+@@ -26,7 +26,7 @@
+         <property name="can-focus">False</property>
+         <child internal-child="accessible">
+           <object class="AtkObject" id="animation_tab_effect-atkobject">
+-            <property name="AtkObject::accessible-name">Effect</property>
++            <property name="AtkObject::accessible-name" translatable="yes" context="animationtab|animation_tab_effect-atkobject">Effect</property>
+           </object>
+         </child>
+       </object>
+@@ -42,7 +42,7 @@
+         <property name="can-focus">False</property>
+         <child internal-child="accessible">
+           <object class="AtkObject" id="animation_tab_repeat-atkobject">
+-            <property name="AtkObject::accessible-name">Repeat</property>
++            <property name="AtkObject::accessible-name" translatable="yes" context="animationtab|animation_tab_repeat-atkobject">Repeat</property>
+           </object>
+         </child>
+       </object>
+@@ -54,7 +54,7 @@
+     </child>
+     <child>
+       <object class="GtkCheckButton" id="animation_tab_rewind">
+-        <property name="label">Rewind</property>
++        <property name="label" translatable="yes" context="animationtab|animation_tab_rewind">Rewind</property>
+         <property name="visible">True</property>
+         <property name="can-focus">True</property>
+         <property name="receives-default">False</property>

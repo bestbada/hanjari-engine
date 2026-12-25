@@ -1,0 +1,71 @@
+diff --git a/engine/include/sfx2/kit/ControlHandler.hxx b/engine/include/sfx2/kit/ControlHandler.hxx
+--- a/engine/include/sfx2/kit/ControlHandler.hxx
++++ b/engine/include/sfx2/kit/ControlHandler.hxx
+@@ -52,6 +52,11 @@
+ 
+                 if (aControlRectHMM.Contains(aPointHmm))
+                 {
++                    // 글머리: 우클릭과 Ctrl+누르기는 컨트롤을 개체로 고르고, 고른 컨트롤은 끌어 옮긴다(기존 한자리와 같게)
++                    if ((nButtons & MOUSE_RIGHT) || (nModifier & KEY_MOD1)
++                        || pDrawView->IsObjMarked(pUnoObect))
++                        break;
++
+                     cpo::uno::Reference<css::awt::XControl> xControl
+                         = pUnoObect->GetUnoControl(*pDrawView, *rMainWindow.GetOutDev());
+                     if (!xControl.is())
+diff --git a/engine/include/svx/svdmrkv.hxx b/engine/include/svx/svdmrkv.hxx
+--- a/engine/include/svx/svdmrkv.hxx
++++ b/engine/include/svx/svdmrkv.hxx
+@@ -214,7 +214,7 @@
+ 
+     virtual void ClearPageView() override;
+     SAL_DLLPRIVATE virtual void HideSdrPage() override;
+-    bool IsObjMarkable(SdrObject const * pObj, SdrPageView const * pPV) const;
++    virtual bool IsObjMarkable(SdrObject const * pObj, SdrPageView const * pPV) const;
+ 
+     // Returns true if objects, points or gluepoints are selected by drawing a frame
+     // (as long as the frame is drawn).
+diff --git a/engine/svx/source/svdraw/svdmrkv.cxx b/engine/svx/source/svdraw/svdmrkv.cxx
+--- a/engine/svx/source/svdraw/svdmrkv.cxx
++++ b/engine/svx/source/svdraw/svdmrkv.cxx
+@@ -2387,7 +2387,8 @@
+     if (pObj)
+     {
+         if (pObj->IsMarkProtect() ||
+-            (!mbDesignMode && pObj->IsUnoObj()))
++            // 글머리: 컨트롤을 쓰는 누름은 KitControlHandler가 먼저 가져가므로 여기 온 것은 고르려는 것이다
++            (!mbDesignMode && pObj->IsUnoObj() && !comphelper::COKit::isActive()))
+         {
+             // object not selectable or
+             // SdrUnoObj not in DesignMode
+diff --git a/engine/sw/source/core/draw/dview.cxx b/engine/sw/source/core/draw/dview.cxx
+--- a/engine/sw/source/core/draw/dview.cxx
++++ b/engine/sw/source/core/draw/dview.cxx
+@@ -845,6 +845,15 @@
+     m_rImp.GetShell().MakeVisible( SwRect( rRect ) );
+ }
+ 
++bool SwDrawView::IsObjMarkable(SdrObject const * pObj, SdrPageView const * pPV) const
++{
++    // 글머리: 양식 보호에서는 SwFrame::IsProtected가 거짓이라 고르면 지울 수 있게 된다
++    if (pObj && pObj->IsUnoObj() && !IsDesignMode()
++        && Imp().GetShell().GetDoc()->GetDocumentSettingManager().get(DocumentSettingId::PROTECT_FORM))
++        return false;
++    return FmFormView::IsObjMarkable(pObj, pPV);
++}
++
+ void SwDrawView::CheckPossibilities()
+ {
+     FmFormView::CheckPossibilities();
+diff --git a/engine/sw/source/core/inc/dview.hxx b/engine/sw/source/core/inc/dview.hxx
+--- a/engine/sw/source/core/inc/dview.hxx
++++ b/engine/sw/source/core/inc/dview.hxx
+@@ -101,6 +101,8 @@
+     virtual bool TakeDragLimit(SdrDragMode eMode, tools::Rectangle& rRect) const override;
+     virtual void MakeVisible( const tools::Rectangle&, vcl::Window &rWin ) override;
+     virtual void CheckPossibilities() override;
++    // 글머리: 양식 보호된 문서의 컨트롤은 쓰기만 하고 고르지 못한다
++    virtual bool IsObjMarkable(SdrObject const * pObj, SdrPageView const * pPV) const override;
+ 
+     const SwViewShellImp &Imp() const { return m_rImp; }
+           SwViewShellImp &Imp()       { return m_rImp; }

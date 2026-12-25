@@ -1,0 +1,14 @@
+diff --git a/engine/sd/source/core/drawdoc4.cxx b/engine/sd/source/core/drawdoc4.cxx
+--- a/engine/sd/source/core/drawdoc4.cxx
++++ b/engine/sd/source/core/drawdoc4.cxx
+@@ -926,6 +926,10 @@
+     if (!(pObj && pObj->GetOutlinerParaObject()) /* && pObj != pView->GetTextEditObject() */)
+         return;
+ 
++    // 글머리: 빈 칸의 안내 글("두 번 탭하여 제목 추가")은 문서의 글이 아니다
++    if (pObj->IsEmptyPresObj())
++        return;
++
+     mbHasOnlineSpellErrors = false;
+     SdOutliner* pOutl = GetInternalOutliner();
+     pOutl->SetUpdateLayout(true);
