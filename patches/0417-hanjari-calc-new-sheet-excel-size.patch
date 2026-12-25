@@ -1,0 +1,45 @@
+diff --git a/engine/sc/source/core/data/document.cxx b/engine/sc/source/core/data/document.cxx
+--- a/engine/sc/source/core/data/document.cxx
++++ b/engine/sc/source/core/data/document.cxx
+@@ -539,6 +539,20 @@
+     }
+ }
+ 
++// 글머리: 엑셀 문서에 넣은 시트는 LibreOffice 기본값이 아니라 다른 시트처럼 엑셀의 기본 칸 크기를 쓴다
++static void lcl_SetExcelDefaultCellSize( ScTable& rNew, const ScTable* pOther, const ScDocument& rDoc )
++{
++    const sal_uInt16 nHeight = pOther ? pOther->GetOptimalMinRowHeight() : ScGlobal::nStdRowHeight;
++    if (nHeight == ScGlobal::nStdRowHeight)
++        return;     // 엑셀에서 읽은 기본 행 높이가 없다
++
++    rNew.SetOptimalMinRowHeight( nHeight );
++    rNew.SetRowHeightOnly( 0, rDoc.MaxRow(), nHeight );
++    // shortcut: Calibri 11pt의 8.43자(64px), 기본 글꼴이 다른 문서도 맞춰야 하면 그 글꼴로 잰다
++    for (SCCOL nCol = 0; nCol <= rDoc.MaxCol(); ++nCol)
++        rNew.SetColWidthOnly( nCol, 960 );
++}
++
+ bool ScDocument::InsertTab(
+     SCTAB nPos, const OUString& rName, bool bExternalDocument, bool bUndoDeleteTab )
+ {
+@@ -618,6 +632,9 @@
+ 
+     if (bValid)
+     {
++        if (maTabs[nPos] && maTabs.size() > 1)
++            lcl_SetExcelDefaultCellSize( *maTabs[nPos], maTabs[nPos == 0 ? 1 : 0].get(), *this );
++
+         sc::SetFormulaDirtyContext aCxt;
+         aCxt.mbClearTabDeletedFlag = bUndoDeleteTab;
+         aCxt.mnTabDeletedStart = nPos;
+@@ -710,6 +727,10 @@
+ 
+     if (bValid)
+     {
++        const SCTAB nFirst = (nPos == SC_TAB_APPEND || nPos >= nTabCount) ? nTabCount : nPos;
++        for (SCTAB i = nFirst; nTabCount > 0 && i < nFirst + nNewSheets; ++i)
++            lcl_SetExcelDefaultCellSize( *maTabs[i], maTabs[nFirst == 0 ? nNewSheets : 0].get(), *this );
++
+         sc::SetFormulaDirtyContext aCxt;
+         SetAllFormulasDirty(aCxt);
+     }

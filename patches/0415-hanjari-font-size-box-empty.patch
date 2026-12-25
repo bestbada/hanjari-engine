@@ -1,0 +1,18 @@
+diff --git a/engine/svx/source/tbxctrls/tbunocontroller.cxx b/engine/svx/source/tbxctrls/tbunocontroller.cxx
+--- a/engine/svx/source/tbxctrls/tbunocontroller.cxx
++++ b/engine/svx/source/tbxctrls/tbunocontroller.cxx
+@@ -245,10 +245,13 @@
+ void SvxFontSizeBox_Base::UpdateFont()
+ {
+     // filling up the sizes list
++    // 글머리: 크기가 섞였거나 아직 안 와 빈 칸이면 0이 최솟값으로 올라가 "2 pt"가 되므로 비워 둔다
++    const bool bEmpty = m_xWidget->get_active_text().isEmpty();
+     auto nOldVal = m_xWidget->get_value(); // memorize old value
+     m_xWidget->Fill();
+ 
+-    m_xWidget->set_value(nOldVal); // restore old value
++    if (!bEmpty)
++        m_xWidget->set_value(nOldVal); // restore old value
+     m_aCurText = m_xWidget->get_active_text(); // memorize to reset at ESC
+ }
+ 

@@ -1,0 +1,14 @@
+diff --git a/browser/src/control/Control.Tabs.js b/browser/src/control/Control.Tabs.js
+--- a/browser/src/control/Control.Tabs.js
++++ b/browser/src/control/Control.Tabs.js
+@@ -634,7 +634,9 @@
+ 		}
+ 
+ 		this._map._docLayer._clearReferences();
+-		this._map.setPart(index, /*external:*/ false, /*calledFromSetPartHandler:*/ true);
++		// 글머리: 이미 보고 있는 시트를 또 고르면 셀 테두리만 숨고 엔진이 다시 보내지 않는다
++		if (index !== this._map._docLayer._selectedPart)
++			this._map.setPart(index, /*external:*/ false, /*calledFromSetPartHandler:*/ true);
+ 	},
+ 
+ 	_setPart: function (e) {
