@@ -1,0 +1,14 @@
+diff --git a/browser/src/map/handler/Map.FileInserter.js b/browser/src/map/handler/Map.FileInserter.js
+--- a/browser/src/map/handler/Map.FileInserter.js
++++ b/browser/src/map/handler/Map.FileInserter.js
+@@ -415,7 +415,9 @@
+ 				}
+ 
+ 				if (type === 'multimedia') {
+-					window.postMobileMessage('insertfile name=' + encodeURIComponent(name) + ' type=' + type +
++					// 글머리: 엔진은 이름의 확장자(소문자)로 영상 형식을 알아낸다. 없으면 저장본에 형식 없이 들어간다.
++					const extension = (/\.[a-z0-9]+$/i.exec(file.name || '') || [''])[0].toLowerCase();
++					window.postMobileMessage('insertfile name=' + encodeURIComponent(name + extension) + ' type=' + type +
+ 										       ' data=' + window.btoa(strBytes) +
+ 										       ' width=' + size.width + ' height=' + size.height);
+ 				} else if (type === 'filepicker') {
