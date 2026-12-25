@@ -1,0 +1,12 @@
+diff --git a/browser/src/canvas/sections/CommentListSection.ts b/browser/src/canvas/sections/CommentListSection.ts
+--- a/browser/src/canvas/sections/CommentListSection.ts
++++ b/browser/src/canvas/sections/CommentListSection.ts
+@@ -690,6 +690,8 @@
+ 	public keepsSelectedCommentBesideThePage(): boolean {
+ 		// A small screen shows a comment in the mobile wizard, not beside the page.
+ 		return !(<any>window).mode.phoneView()
++			// 한자리: 폰은 쪽 옆에 자리가 없어 상자가 잘린다. 고른 상자를 쪽 위로 끌어와 저장 단추까지 보인다
++			&& !document.documentElement.classList.contains('hanjari-phone')
+ 			&& app.map._docLayer._docType === 'text'
+ 			&& (!CommentSection.isMultiColumnLayout()
+ 				|| app.activeDocument.activeLayout.type === 'ViewLayoutMultiPage')

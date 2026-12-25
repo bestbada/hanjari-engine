@@ -1,0 +1,12 @@
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -85,6 +85,8 @@
+ /* 열·행 머리, 시트 탭, 슬라이드 메뉴: 그림이 없는 항목도 글자 시작 자리를 그림이 있는 항목과 맞춘다 */
+ html:lang(ko) :is([id^='col-header-menu'], [id^='row-header-menu'], [id^='spreadsheet-tab-menu'], [id^='slide-img-menu'], [id^='hanjari-slides-menu'])[id$='-entries'] .ui-combobox-entry > img { flex: none; }
+ html:lang(ko) :is([id^='col-header-menu'], [id^='row-header-menu'], [id^='spreadsheet-tab-menu'], [id^='slide-img-menu'], [id^='hanjari-slides-menu'])[id$='-entries']:has(.ui-combobox-entry > img) .ui-combobox-entry:not(:has(> img)) > span:first-of-type { padding-inline-start: calc(var(--btn-size) + 7px); /* 그림 칸과 테두리 2px, 글자의 원래 여백 5px */ }
++/* 엔진은 셀·글 메뉴만 목록 높이 제한(화면의 45%)에서 뺐다. 머리·탭·슬라이드 메뉴도 자리가 있으면 끝까지 보인다 */
++:is(#col-header-menu-entries, #row-header-menu-entries, #spreadsheet-tab-menu-entries, #slide-img-menu-entries, #hanjari-slides-menu-entries).ui-grid { max-height: none; }
+ /* 한 줄에 하나뿐인 작은 단추(도형 정렬)가 묶음의 폭만큼 늘어나 펼침 화살표가 이름에서 멀어진다 */
+ html:lang(ko) #toolbar-wrapper .notebookbar-scroll-wrapper .unotoolbutton.notebookbar.no-label.has-dropdown { width: max-content; justify-self: start; }
+ /* 문서 종류를 알기 전에 뜨는 창(암호, 매크로 경고)의 단추가 엔진의 기본 파랑으로 나온다 */

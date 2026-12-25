@@ -1,0 +1,89 @@
+diff --git a/engine/sw/source/uibase/shells/drwbassh.cxx b/engine/sw/source/uibase/shells/drwbassh.cxx
+--- a/engine/sw/source/uibase/shells/drwbassh.cxx
++++ b/engine/sw/source/uibase/shells/drwbassh.cxx
+@@ -32,6 +32,8 @@
+ #include <svx/hlnkitem.hxx>
+ #include <osl/diagnose.h>
+ #include <drawdoc.hxx>
++#include <doc.hxx>
++#include <fmtanchr.hxx>
+ #include <uitool.hxx>
+ #include <fmtornt.hxx>
+ #include <cmdid.h>
+@@ -108,6 +110,13 @@
+     SwTransferable::ClearSelection( GetShell() );
+ }
+ 
++// 글머리: 정렬은 단락이나 줄이 아니라 쪽 여백에 맞춘다(기존 한자리와 같게)
++static bool lcl_IsAlignedToMargins(const SwFrameFormat& rFormat)
++{
++    const RndStdIds eAnchor = rFormat.GetAnchor().GetAnchorId();
++    return eAnchor != RndStdIds::FLY_AS_CHAR && eAnchor != RndStdIds::FLY_AT_FLY;
++}
++
+ void SwDrawBaseShell::Execute(SfxRequest& rReq)
+ {
+     SwWrtShell *pSh = &GetShell();
+@@ -587,7 +596,10 @@
+                         SwFrameFormat* pFrameFormat = FindFrameFormat( pObj );
+                         SwFormatHoriOrient aHOrient(pFrameFormat->GetFormatAttr(RES_HORI_ORIENT));
+                         aHOrient.SetHoriOrient( nHorizOrient );
+-                        pFrameFormat->SetFormatAttr(aHOrient);
++                        if (lcl_IsAlignedToMargins(*pFrameFormat))
++                            aHOrient.SetRelationOrient( text::RelOrientation::PAGE_PRINT_AREA );
++                        // 글머리: SwDoc을 거쳐야 실행 취소에 남는다
++                        pSh->GetDoc()->SetAttr(aHOrient, *pFrameFormat);
+                         pSh->EndAction();
+                     }
+ 
+@@ -598,7 +610,10 @@
+                         SwFrameFormat* pFrameFormat = FindFrameFormat( pObj );
+                         SwFormatVertOrient aVOrient(pFrameFormat->GetFormatAttr(RES_VERT_ORIENT));
+                         aVOrient.SetVertOrient( nVertOrient );
+-                        pFrameFormat->SetFormatAttr(aVOrient);
++                        if (lcl_IsAlignedToMargins(*pFrameFormat))
++                            aVOrient.SetRelationOrient( text::RelOrientation::PAGE_PRINT_AREA );
++                        // 글머리: SwDoc을 거쳐야 실행 취소에 남는다
++                        pSh->GetDoc()->SetAttr(aVOrient, *pFrameFormat);
+                         pSh->EndAction();
+                     }
+ 
+diff --git a/engine/sw/source/uibase/shells/frmsh.cxx b/engine/sw/source/uibase/shells/frmsh.cxx
+--- a/engine/sw/source/uibase/shells/frmsh.cxx
++++ b/engine/sw/source/uibase/shells/frmsh.cxx
+@@ -60,6 +60,7 @@
+ #include <frmsh.hxx>
+ #include <tabsh.hxx>
+ #include <frmmgr.hxx>
++#include <com/sun/star/text/RelOrientation.hpp>
+ #include <edtwin.hxx>
+ #include <swdtflvr.hxx>
+ #include <viewopt.hxx>
+@@ -902,6 +903,27 @@
+             assert(!"wrong dispatcher");
+             return;
+     }
++    // 글머리: 정렬은 단락이나 줄이 아니라 쪽 여백에 맞춘다(기존 한자리와 같게)
++    if (lcl_IsObjectAlignSlot(nSlot) && aMgr.GetAnchor() != RndStdIds::FLY_AS_CHAR
++        && aMgr.GetAnchor() != RndStdIds::FLY_AT_FLY)
++    {
++        SfxItemSetFixed<RES_VERT_ORIENT, RES_HORI_ORIENT> aSet(GetPool());
++        if (nSlot == SID_OBJECT_ALIGN_UP || nSlot == SID_OBJECT_ALIGN_MIDDLE
++            || nSlot == SID_OBJECT_ALIGN_DOWN)
++        {
++            SwFormatVertOrient aVert(aMgr.GetVertOrient());
++            aVert.SetRelationOrient(text::RelOrientation::PAGE_PRINT_AREA);
++            aSet.Put(aVert);
++        }
++        else
++        {
++            SwFormatHoriOrient aHori(aMgr.GetHoriOrient());
++            aHori.SetRelationOrient(text::RelOrientation::PAGE_PRINT_AREA);
++            aSet.Put(aHori);
++        }
++        aMgr.SetAttrSet(aSet);
++    }
++
+     if ( bUpdateMgr )
+     {
+         SwFrameFormat* pFormat = rSh.GetSelectedFrameFormat();

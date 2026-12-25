@@ -1,0 +1,14 @@
+diff --git a/browser/src/canvas/sections/CommentSection.ts b/browser/src/canvas/sections/CommentSection.ts
+--- a/browser/src/canvas/sections/CommentSection.ts
++++ b/browser/src/canvas/sections/CommentSection.ts
+@@ -519,7 +519,9 @@
+ 			// In the per-page layout a selected or edited card stays beside its
+ 			// page, so it is kept inside the view vertically only in full view.
+ 			const clampY = !this.sectionProperties.commentListSection.usePerPageLayout()
+-				|| this.sectionProperties.commentListSection.isShownBig(this);
++				|| this.sectionProperties.commentListSection.isShownBig(this)
++				// 한자리: 폰에서 쓰는 중이면 저장 단추가 자판 뒤로 숨지 않게 한다
++				|| (this.isEdit() && document.documentElement.classList.contains('hanjari-phone'));
+ 
+ 			if (left < canvasContainerBounds.left) {
+ 				left = canvasContainerBounds.left;

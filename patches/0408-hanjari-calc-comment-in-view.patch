@@ -1,0 +1,65 @@
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -112,6 +112,8 @@
+ html.hanjari-phone .lokdialog_container .spinfieldcontainer { min-width: 80px; }
+ /* 글머리 기호·번호 목록의 "사용자 지정"이 두 줄로 꺾인다 */
+ html.hanjari-phone #more-button { width: max-content; max-width: none; white-space: nowrap; }
++/* 아래 메뉴가 남은 자리에 맞춰 줄어 글이 꺾인다. 안 꺾으면 넘친 만큼 옆으로 옮겨진다 */
++html.hanjari-phone [id^='jsd-context-menu'][id$='-entries'] .ui-combobox-entry { white-space: nowrap; }
+ /* 폰에는 Ctrl 글쇠가 없고 바로 아래에 저장 단추가 있다 */
+ html.hanjari-phone .cool-annotation-edit > p:has(> small) { display: none; }
+ 
+diff --git a/browser/src/canvas/sections/CommentSection.ts b/browser/src/canvas/sections/CommentSection.ts
+--- a/browser/src/canvas/sections/CommentSection.ts
++++ b/browser/src/canvas/sections/CommentSection.ts
+@@ -1168,10 +1168,37 @@
+ 				: this.myTopLeft[0] + cellSize - 3;
+ 
+ 			var pos: Array<number> = [Math.round(startX / app.dpiScale), Math.round(this.myTopLeft[1] / app.dpiScale)];
++			this.keepCalcCommentInView(pos);
+ 			this.sectionProperties.container.style.transform = 'translate3d(' + pos[0] + 'px, ' + pos[1] + 'px, 0px)';
+ 		}
+ 	}
+ 
++	// 한자리: 칸 오른쪽에 자리가 없으면 왼쪽에, 거기도 없으면(폰) 칸 아래에 두어 저장 단추가 화면 밖으로 나가지 않게 한다.
++	// 칸이 화면 밖으로 밀려난 때는 고치는 중이 아니면 따라 나가게 둔다.
++	private keepCalcCommentInView(pos: Array<number>): void {
++		const card = this.sectionProperties.container;
++		const viewWidth = this.containerObject.getWidth() / app.dpiScale;
++		const viewHeight = this.containerObject.getHeight() / app.dpiScale;
++		const left = this.myTopLeft[0] / app.dpiScale;
++		const top = this.myTopLeft[1] / app.dpiScale;
++		// 크기를 재는 일은 비싸므로 보이는 칸만 한다
++		const inView = left >= 0 && left < viewWidth && top >= 0 && top < viewHeight;
++		if (!inView && !this.isEdit())
++			return;
++
++		if (!this.isCalcRTL() && pos[0] + card.offsetWidth > viewWidth) {
++			const before = Math.round(left - card.offsetWidth + 3);
++			if (before >= 0 && before + card.offsetWidth <= viewWidth)
++				pos[0] = before;
++			else {
++				pos[0] = Math.max(0, Math.floor(viewWidth - card.offsetWidth));
++				pos[1] += Math.round(this.calcOptimumSizeForCalc()[1] / app.dpiScale);
++			}
++		}
++		if (pos[1] + card.offsetHeight > viewHeight)
++			pos[1] = Math.max(0, Math.floor(viewHeight - card.offsetHeight));
++	}
++
+ 	// True when the comment was put on display, false when it belongs to another
+ 	// slide or page and was left alone.
+ 	private showImpressDraw(): boolean {
+diff --git a/browser/src/layer/tile/CalcTileLayer.js b/browser/src/layer/tile/CalcTileLayer.js
+--- a/browser/src/layer/tile/CalcTileLayer.js
++++ b/browser/src/layer/tile/CalcTileLayer.js
+@@ -61,6 +61,8 @@
+ 			comment.positionCalcComment();
+ 		}
+ 		app.sectionContainer.getSectionWithName(app.CSections.CommentList.name).modify(comment);
++		// 한자리: 쓰기 칸이 열리면 상자가 커지므로 자리를 다시 잡는다
++		comment.positionCalcComment();
+ 		comment.focus();
+ 	},
+ 

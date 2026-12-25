@@ -1,0 +1,15 @@
+diff --git a/browser/src/initialization/androidAppInitializer.ts b/browser/src/initialization/androidAppInitializer.ts
+index 7d22c0b..28d4121 100644
+--- a/browser/src/initialization/androidAppInitializer.ts
++++ b/browser/src/initialization/androidAppInitializer.ts
+@@ -14,6 +14,10 @@ class AndroidAppInitializer extends AppInitializerBase {
+ 		super();
+ 
+ 		window.ThisIsTheAndroidApp = true;
++		// 글머리: device-*.css와 branding-*.css(앱에 없어 404)는 문서를 불러오는 중에 끼어든다. file:이면 웹뷰가 쓰기 전에 파일 종류를 브라우저에
++		// 동기로 묻고, 그 답을 받을 스레드와 서로 기다려 멈출 수 있다. COWebViewClient가 내주는 주소로 읽어 묻지 않게 한다
++		this.uriPrefix = 'cool:/cool/asset/';
++		this.brandingUriPrefix = this.uriPrefix;
+ 		// 한자리: 이 앱에는 서명할 인증서를 넣는 길이 없어 서명 단추를 보이지 않는다(이미 서명된 문서의 상태 표시는 남는다)
+ 		window.documentSigningEnabled = false;
+ 		// 한자리: 폰(짧은 변 768 미만)이면 탭 메뉴를 폰에 맞춘다(묶음 안 접기, 단추 이름표). mode.ts의 옛 폰 판정과 같은 기준
