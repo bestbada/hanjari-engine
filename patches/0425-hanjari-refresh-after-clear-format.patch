@@ -1,0 +1,13 @@
+diff --git a/engine/sd/source/ui/view/drviews2.cxx b/engine/sd/source/ui/view/drviews2.cxx
+index 74838de..4d7bb34 100644
+--- a/engine/sd/source/ui/view/drviews2.cxx
++++ b/engine/sd/source/ui/view/drviews2.cxx
+@@ -3718,6 +3718,8 @@ void DrawViewShell::FuTemporary(SfxRequest& rReq)
+             // 한자리: 기존 한자리처럼 글의 서식만 지운다. 상자째 골라도 칠과 테두리는 그대로 둔다
+             SfxItemSetFixed<EE_ITEMS_START, EE_ITEMS_END> aSet(GetPool());
+             mpDrawView->SetAttributes(aSet, true);
++            // 글머리: 커서가 그대로라 굵게 같은 단추가 저절로 새로 고쳐지지 않는다
++            GetViewFrame()->GetBindings().InvalidateAll(false);
+             Cancel();
+         }
+         break;

@@ -1,0 +1,22 @@
+diff --git a/wsd/DocumentBroker.cpp b/wsd/DocumentBroker.cpp
+index fcbb64c..16c58c6 100644
+--- a/wsd/DocumentBroker.cpp
++++ b/wsd/DocumentBroker.cpp
+@@ -5815,9 +5815,15 @@ bool DocumentBroker::autoSave(std::shared_ptr<ClientSession> savingSession, cons
+                     (isBackgroundSaveWorking(_backgroundAutoSave) ||
+                      inactivityTime >= _saveManager.idleSaveInterval());
+ 
++        // 글머리: 쉬지 않고 쓰는 중에 앱이 죽어도 5분치를 잃지 않게 1분마다 저장한다. 저장하는 동안 친 글이
++        // 늦게 나타나므로, 오래 걸리는 문서는 저장이 전체 시간의 5% 안에 들게 늘린다(설정 값까지만)
++        const std::chrono::milliseconds autoSaveInterval =
++            std::min(_saveManager.autoSaveInterval(),
++                     std::max(std::chrono::milliseconds(60 * 1000),
++                              20 * _saveManager.lastSaveDuration()));
++
+         // Save if it's been long enough since the last save and/or upload.
+-        if (!save && _saveManager.isAutoSaveEnabled() &&
+-            timeSinceLastSave >= _saveManager.autoSaveInterval())
++        if (!save && _saveManager.isAutoSaveEnabled() && timeSinceLastSave >= autoSaveInterval)
+         {
+             save = true;
+         }

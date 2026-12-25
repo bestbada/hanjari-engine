@@ -1,0 +1,14 @@
+diff --git a/scripts/unocommands.py b/scripts/unocommands.py
+index 7118a65..a9fe3b0 100755
+--- a/scripts/unocommands.py
++++ b/scripts/unocommands.py
+@@ -323,7 +323,8 @@ def writeUnocommandsJS(
+ 
+     descriptions = {}
+     dir = lofficeDir + '/officecfg/registry/data/org/openoffice/Office/UI'
+-    for file in os.listdir(dir):
++    # 글머리: 순서가 빌드마다 달라 같은 명령의 이름이 바뀌던 것(대체 텍스트 ↔ 설명). 뒤 파일이 이기므로 공용 이름을 맨 뒤에
++    for file in sorted(os.listdir(dir), key=lambda f: (f == 'GenericCommands.xcu', f)):
+         if file.endswith('.xcu'):
+             type = 'global'
+             if file.startswith('Writer'):
