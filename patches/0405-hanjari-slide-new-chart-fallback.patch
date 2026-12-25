@@ -1,0 +1,52 @@
+diff --git a/engine/oox/source/export/chartexport.cxx b/engine/oox/source/export/chartexport.cxx
+--- a/engine/oox/source/export/chartexport.cxx
++++ b/engine/oox/source/export/chartexport.cxx
+@@ -116,6 +116,7 @@
+ 
+ #include <svl/numformat.hxx>
+ #include <svl/numuno.hxx>
++#include <svx/svdoole2.hxx>
+ #include <svx/xdef.hxx>
+ #include <svx/xhatch.hxx>
+ #include <comphelper/diagnose_ex.hxx>
+@@ -1272,7 +1273,39 @@
+         pFS->endElementNS(XML_mc, XML_Choice);
+ 
+         DocumentType eDocType = GetDocumentType();
+-        writeChartexAlternateContent(pFS, eDocType);
++        // 글머리: 새 차트를 모르는 파워포인트에는 같은 자리에 그림으로 보인다
++        auto pOleObj = dynamic_cast<SdrOle2Obj*>(SdrObject::getSdrObjectFromXShape(xShape));
++        const Graphic* pGraphic
++            = pOleObj && eDocType == DOCUMENT_PPTX ? pOleObj->GetGraphic() : nullptr;
++        OUString sPicture;
++        if (pGraphic && pGraphic->GetType() != GraphicType::NONE)
++            sPicture = writeGraphicToStorage(*pGraphic);
++        if (!sPicture.isEmpty())
++        {
++            pFS->startElementNS(XML_mc, XML_Fallback);
++            pFS->startElementNS(XML_p, XML_pic);
++            pFS->startElementNS(XML_p, XML_nvPicPr);
++            pFS->singleElementNS(XML_p, XML_cNvPr, XML_id, OString::number(nID), XML_name, sName,
++                                 XML_descr, sax_fastparser::UseIf(sDescr, !sDescr.isEmpty()));
++            pFS->singleElementNS(XML_p, XML_cNvPicPr);
++            pFS->singleElementNS(XML_p, XML_nvPr);
++            pFS->endElementNS(XML_p, XML_nvPicPr);
++            pFS->startElementNS(XML_p, XML_blipFill);
++            pFS->singleElementNS(XML_a, XML_blip, FSNS(XML_r, XML_embed), sPicture);
++            pFS->startElementNS(XML_a, XML_stretch);
++            pFS->singleElementNS(XML_a, XML_fillRect);
++            pFS->endElementNS(XML_a, XML_stretch);
++            pFS->endElementNS(XML_p, XML_blipFill);
++            pFS->startElementNS(XML_p, XML_spPr);
++            WriteShapeTransformation(xShape, XML_a);
++            pFS->startElementNS(XML_a, XML_prstGeom, XML_prst, "rect");
++            pFS->singleElementNS(XML_a, XML_avLst);
++            pFS->endElementNS(XML_a, XML_prstGeom);
++            pFS->endElementNS(XML_p, XML_spPr);
++            pFS->endElementNS(XML_p, XML_pic);
++        }
++        else
++            writeChartexAlternateContent(pFS, eDocType);
+ 
+         pFS->endElementNS(XML_mc, XML_Fallback);
+         pFS->endElementNS(XML_mc, XML_AlternateContent);
