@@ -1,0 +1,11 @@
+diff --git a/engine/sw/source/uibase/dbui/filemailmerge.cxx b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+--- a/engine/sw/source/uibase/dbui/filemailmerge.cxx
++++ b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+@@ -28,6 +28,7 @@
+ #include <comphelper/scopeguard.hxx>
+ #include <sfx2/app.hxx>
+ #include <sfx2/docfile.hxx>
++#include <sfx2/docfilt.hxx>
+ #include <sfx2/fcontnr.hxx>
+ #include <sfx2/filedlghelper.hxx>
+ #include <sfx2/kit/helper.hxx>
