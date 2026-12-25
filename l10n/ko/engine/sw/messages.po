@@ -15666,3 +15666,15 @@ msgstr "그림 삽입"
 msgctxt "STR_REREAD"
 msgid "Replace Image"
 msgstr "이미지 바꾸기"
+
+#. GHR9r
+#: sw/uiconfig/swriter/ui/objectdialog.ui:8
+msgctxt "objectdialog|ObjectDialog"
+msgid "OLE Object"
+msgstr "개체 - 고급 설정"
+
+#. D9Fj4
+#: sw/uiconfig/swriter/ui/picturedialog.ui:8
+msgctxt "picturedialog|PictureDialog"
+msgid "Image"
+msgstr "이미지 - 고급 설정"
