@@ -1,0 +1,27 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6564,6 +6564,23 @@
+ 	grid-template-columns: auto auto minmax(0, 1fr) !important;
+ }
+ 
++/* 색 눈금과 데이터 막대는 최소·중간·최대가 한 줄에 똑같은 폭으로 놓인다. 색 이름이 길면 줄인다 */
++.hanjari-phone #ConditionalFormatDialog #grid2:has(> #colscalemax:not(.hidden)) {
++	grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
++	column-gap: 8px;
++}
++
++.hanjari-phone #ConditionalFormatDialog #grid2 > :is(#colscalemin, #colscalemiddle, #colscalemax, #edcolscalemin, #edcolscalemiddle, #edcolscalemax, .menubutton) {
++	min-width: 0;
++}
++
++.hanjari-phone #ConditionalFormatDialog #grid2 > .menubutton > [id*='-value'] {
++	min-width: 0;
++	overflow: hidden;
++	text-overflow: ellipsis;
++	white-space: nowrap;
++}
++
+ .hanjari-phone #AdvancedFilterDialog #grid1 {
+ 	grid-template-columns: auto auto minmax(0, 1fr) auto !important;
+ }
