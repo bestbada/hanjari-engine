@@ -1,0 +1,530 @@
+diff --git a/browser/src/control/Control.JSDialogBuilder.js b/browser/src/control/Control.JSDialogBuilder.js
+--- a/browser/src/control/Control.JSDialogBuilder.js
++++ b/browser/src/control/Control.JSDialogBuilder.js
+@@ -189,6 +189,17 @@
+ 			JSDialog.menubuttonControl(parentContainer, Object.assign({}, data, {id: 'fontworkshape:FontworkShapeMenu'}), builder);
+ 		};
+ 
++		// 글머리: 기존 한자리의 "도형 편집" 단추. 꼭짓점 수정과 도형 변경을 연다
++		this._toolitemHandlers['.uno:HanjariChangeShape'] = function (parentContainer, data, builder) {
++			JSDialog.menubuttonControl(parentContainer, Object.assign({}, data, {
++				id: 'editshape:HanjariEditShapeMenu',
++				text: _('Edit Shape'),
++				icon: 'lc_basicshapes.svg',
++				noLabel: false,
++				inlineLabel: true,
++			}), builder);
++		};
++
+ 		this._toolitemHandlers['.uno:InsertFormula'] = function () {};
+ 
+ 		this._menus = JSDialog.MenuDefinitions;
+diff --git a/browser/src/control/Control.Toolbar.js b/browser/src/control/Control.Toolbar.js
+--- a/browser/src/control/Control.Toolbar.js
++++ b/browser/src/control/Control.Toolbar.js
+@@ -598,6 +598,16 @@
+ 	'Curves and Polygons': _UNO('.uno:LineToolbox')
+ };
+ 
++// 글머리: "도형 변경"의 목록. 도형 넣기와 같은 그림이고, 기존 한자리처럼 선과 연결선은 뺀다
++shapes.changeshapes = {};
++for (const group in shapes.insertshapes) {
++	const kinds = shapes.insertshapes[group].filter((shape) => shape.uno.includes('.'));
++	if (kinds.length)
++		shapes.changeshapes[group] = kinds.map((shape) => Object.assign({}, shape, {
++			uno: 'HanjariChangeShape?Type:string=' + shape.uno.split('.')[1]
++		}));
++}
++
+ function createShapesPanel(shapeType) {
+ 	const wrapper = document.createElement('div');
+ 	wrapper.className = 'ui-grid-cell';
+@@ -838,6 +848,10 @@
+ 	return wrapperContainer;
+ }
+ 
++function getChangeShapesPopupElements() {
++	return getGridPopupElements('changeshapes', 10, () => JSDialog.CloseAllDropdowns());
++}
++
+ function getConnectorsPopupElements(closeCallback) {
+ 	return getGridPopupElements('insertconnectors', 2, closeCallback);
+ }
+@@ -1386,6 +1400,7 @@
+ global.setupToolbar = setupToolbar;
+ global.getInsertTablePopupElements = getInsertTablePopupElements;
+ global.getShapesPopupElements = getShapesPopupElements;
++global.getChangeShapesPopupElements = getChangeShapesPopupElements;
+ global.getConnectorsPopupElements = getConnectorsPopupElements;
+ global.getLinesPopupElements = getLinesPopupElements;
+ global.getCurvesPopupElements = getCurvesPopupElements;
+diff --git a/browser/src/control/jsdialog/Definitions.Menu.ts b/browser/src/control/jsdialog/Definitions.Menu.ts
+--- a/browser/src/control/jsdialog/Definitions.Menu.ts
++++ b/browser/src/control/jsdialog/Definitions.Menu.ts
+@@ -2282,6 +2282,19 @@
+ 	{ type: 'separator' }, // required to show dropdown arrow
+ ] as Array<MenuDefinition>);
+ 
++menuDefinitions.set('HanjariEditShapeMenu', [
++	{
++		text: _('Edit Points'),
++		img: 'toggleobjectbeziermode',
++		uno: '.uno:ToggleObjectBezierMode',
++	},
++	{
++		id: 'changeshape',
++		text: _('Change Shape'),
++		items: [{ type: 'html', htmlId: 'changeshapespopup' }],
++	},
++] as Array<MenuDefinition>);
++
+ menuDefinitions.set('InsertConnectorsMenu', [
+ 	{ type: 'html', htmlId: 'insertconnectorspopup' },
+ 	{ type: 'separator' }, // required to show dropdown arrow
+diff --git a/browser/src/control/jsdialog/Widget.HTMLContent.ts b/browser/src/control/jsdialog/Widget.HTMLContent.ts
+--- a/browser/src/control/jsdialog/Widget.HTMLContent.ts
++++ b/browser/src/control/jsdialog/Widget.HTMLContent.ts
+@@ -318,6 +318,8 @@
+ 		return window.getInsertTablePopupElements(closeCallback);
+ 	else if (id === 'insertshapespopup')
+ 		return window.getShapesPopupElements(closeCallback);
++	else if (id === 'changeshapespopup')
++		return window.getChangeShapesPopupElements();
+ 	else if (id === 'insertconnectorspopup')
+ 		return window.getConnectorsPopupElements(closeCallback);
+ 	else if (id === 'insertlinespopup')
+diff --git a/browser/src/global.d.ts b/browser/src/global.d.ts
+--- a/browser/src/global.d.ts
++++ b/browser/src/global.d.ts
+@@ -642,6 +642,7 @@
+ 		more: string,
+ 		dropdown: boolean,
+ 	) => HTMLElement;
++	getChangeShapesPopupElements: () => HTMLElement;
+ 	getConnectorsPopupElements: (
+ 		callback: EventListenerOrEventListenerObject,
+ 	) => HTMLElement;
+diff --git a/engine/include/svx/svdedtv.hxx b/engine/include/svx/svdedtv.hxx
+--- a/engine/include/svx/svdedtv.hxx
++++ b/engine/include/svx/svdedtv.hxx
+@@ -318,6 +318,11 @@
+     // 글머리: 겹친 자리와 겹치지 않은 자리를 모두 따로 떼어 도형으로 만든다(도형 병합의 "조각")
+     void FragmentMarkedObjects();
+ 
++    // 글머리: 고른 도형(묶음 속 도형도)의 모양만 rType으로 바꾼다. 개체, 자리, 크기, 돌림, 뒤집기,
++    // 채움, 선, 글은 그대로 둔다. rType은 도형을 넣는 명령의 점 뒤 이름이다(예: right-arrow)
++    void ChangeMarkedShapeType(const OUString& rType);
++    bool IsChangeShapeTypePossible() const;
++
+     // for distribution dialog function
+     void DistributeMarkedObjects(sal_uInt16 SlotID);
+ 
+diff --git a/engine/include/svx/svxids.hrc b/engine/include/svx/svxids.hrc
+--- a/engine/include/svx/svxids.hrc
++++ b/engine/include/svx/svxids.hrc
+@@ -1144,8 +1144,11 @@
+ // 글머리: PPT 표의 "선택 > 셀"
+ #define SID_TABLE_SELECT_CELL                           ( SID_SVX_START + 1279 )
+ 
++// 글머리: "도형 편집 > 도형 변경". 고른 도형의 모양만 바꾼다
++#define SID_CHANGE_SHAPE_TYPE                           ( SID_SVX_START + 1280 )
++
+ // IMPORTANT NOTE: adjust SID_SVX_FIRSTFREE, when adding new slot id
+-#define SID_SVX_FIRSTFREE                               ( SID_SVX_START + 1279 + 1 )
++#define SID_SVX_FIRSTFREE                               ( SID_SVX_START + 1280 + 1 )
+ 
+ // Overflow check for slot IDs
+ #if SID_SVX_FIRSTFREE > SID_SVX_END
+diff --git a/engine/sc/sdi/drawsh.sdi b/engine/sc/sdi/drawsh.sdi
+--- a/engine/sc/sdi/drawsh.sdi
++++ b/engine/sc/sdi/drawsh.sdi
+@@ -138,6 +138,7 @@
+     SID_ENTER_GROUP     [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+     SID_LEAVE_GROUP     [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+     // 글머리: 도형 병합
++    SID_CHANGE_SHAPE_TYPE [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+     SID_POLY_MERGE [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+     SID_POLY_SUBSTRACT [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+     SID_POLY_INTERSECT [ ExecMethod = ExecDrawFunc; StateMethod = GetDrawFuncState; ]
+diff --git a/engine/sc/source/ui/drawfunc/drawsh2.cxx b/engine/sc/source/ui/drawfunc/drawsh2.cxx
+--- a/engine/sc/source/ui/drawfunc/drawsh2.cxx
++++ b/engine/sc/source/ui/drawfunc/drawsh2.cxx
+@@ -194,6 +194,8 @@
+ 
+     if ( nMarkCount <= 1 || !pView->IsGroupPossible() )
+         rSet.DisableItem( SID_GROUP );
++    if ( !pView->IsChangeShapeTypePossible() )
++        rSet.DisableItem( SID_CHANGE_SHAPE_TYPE );
+     if ( !pView->IsCombinePossible() || pView->HasMarkedControl() || pView->HasMarkedInternal() )
+     {
+         rSet.DisableItem( SID_POLY_MERGE );
+diff --git a/engine/sc/source/ui/drawfunc/drawsh5.cxx b/engine/sc/source/ui/drawfunc/drawsh5.cxx
+--- a/engine/sc/source/ui/drawfunc/drawsh5.cxx
++++ b/engine/sc/source/ui/drawfunc/drawsh5.cxx
+@@ -28,6 +28,7 @@
+ #include <svx/hlnkitem.hxx>
+ #include <svx/svdoole2.hxx>
+ #include <svx/svdouno.hxx>
++#include <svl/stritem.hxx>
+ #include <svx/svdoashp.hxx>
+ #include <svx/EnhancedCustomShape2d.hxx>
+ #include <svx/extrusionbar.hxx>
+@@ -282,6 +283,16 @@
+             pView->LeaveOneGroup();
+             break;
+ 
++        // 글머리: "도형 편집 > 도형 변경"
++        case SID_CHANGE_SHAPE_TYPE:
++            if (const SfxStringItem* pType = rReq.GetArg<SfxStringItem>(FN_PARAM_1))
++            {
++                pView->ChangeMarkedShapeType(pType->GetValue());
++                rBindings.Invalidate(SID_BEZIER_EDIT);
++            }
++            rReq.Done();
++            break;
++
+         // 글머리: 도형 병합. PPT(drviews2.cxx)와 같은 함수를 쓰고, 새 도형은 원래 도형처럼 칸에 붙인다
+         case SID_POLY_MERGE:
+         case SID_POLY_SUBSTRACT:
+diff --git a/engine/sd/sdi/_drvwsh.sdi b/engine/sd/sdi/_drvwsh.sdi
+--- a/engine/sd/sdi/_drvwsh.sdi
++++ b/engine/sd/sdi/_drvwsh.sdi
+@@ -2276,6 +2276,11 @@
+         StateMethod = GetMenuState ;
+     ]
+      // slots in the option pane
++    SID_CHANGE_SHAPE_TYPE
++    [
++        ExecMethod = FuSupport ;
++        StateMethod = GetMenuState ;
++    ]
+     SID_BEZIER_EDIT // ole : no, status : ?
+     [
+         ExecMethod = FuSupport ;
+diff --git a/engine/sd/source/ui/view/drviews7.cxx b/engine/sd/source/ui/view/drviews7.cxx
+--- a/engine/sd/source/ui/view/drviews7.cxx
++++ b/engine/sd/source/ui/view/drviews7.cxx
+@@ -582,6 +582,9 @@
+     else
+         rSet.Put(SfxBoolItem(SID_BEZIER_EDIT, false));
+ 
++    if (!mpDrawView->IsChangeShapeTypePossible())
++        rSet.DisableItem(SID_CHANGE_SHAPE_TYPE);
++
+     // 글머리: 점을 고칠 수 없는 도형에서는 "꼭짓점 수정"을 흐리게 한다
+     if (SfxItemState::SET == rSet.GetItemState(SID_BEZIER_EDIT))
+     {
+diff --git a/engine/sd/source/ui/view/drviewse.cxx b/engine/sd/source/ui/view/drviewse.cxx
+--- a/engine/sd/source/ui/view/drviewse.cxx
++++ b/engine/sd/source/ui/view/drviewse.cxx
+@@ -1756,6 +1756,18 @@
+         }
+         break;
+ 
++        // 글머리: "도형 편집 > 도형 변경"
++        case SID_CHANGE_SHAPE_TYPE:
++        {
++            if (const SfxStringItem* pType = rReq.GetArg<SfxStringItem>(FN_PARAM_1))
++            {
++                mpDrawView->ChangeMarkedShapeType(pType->GetValue());
++                Invalidate(SID_BEZIER_EDIT);
++            }
++            rReq.Done();
++        }
++        break;
++
+         case SID_BEZIER_EDIT:
+         {
+             // 글머리: 기본 도형은 개체를 바꾸지 않고 점마다 조절점을 달거나 뗀다. 글, 애니메이션,
+diff --git a/engine/svx/sdi/svx.sdi b/engine/svx/sdi/svx.sdi
+--- a/engine/svx/sdi/svx.sdi
++++ b/engine/svx/sdi/svx.sdi
+@@ -11736,6 +11736,21 @@
+     GroupId = SfxGroupId::Format;
+ ]
+ 
++SfxVoidItem HanjariChangeShape SID_CHANGE_SHAPE_TYPE
++(SfxStringItem Type FN_PARAM_1)
++[
++    AutoUpdate = FALSE,
++    FastCall = FALSE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = TRUE,
++    GroupId = SfxGroupId::Modify;
++]
++
+ SfxVoidItem InsertSmartArt SID_INSERT_SMARTART
+ (SfxStringItem Layout FN_PARAM_1, SfxStringItem Data FN_PARAM_2, SfxStringItem Colors FN_PARAM_3, SfxStringItem QuickStyle FN_PARAM_4)
+ [
+diff --git a/engine/svx/source/sidebar/possize/PosSizePropertyPanel.cxx b/engine/svx/source/sidebar/possize/PosSizePropertyPanel.cxx
+--- a/engine/svx/source/sidebar/possize/PosSizePropertyPanel.cxx
++++ b/engine/svx/source/sidebar/possize/PosSizePropertyPanel.cxx
+@@ -89,6 +89,8 @@
+     mxAlignDispatch(new ToolbarUnoDispatcher(*mxAlignTbx, *m_xBuilder, rxFrame)),
+     mxAlignTbx2(m_xBuilder->weld_toolbar(u"aligntoolbar2"_ustr)),
+     mxAlignDispatch2(new ToolbarUnoDispatcher(*mxAlignTbx2, *m_xBuilder, rxFrame)),
++    mxEditShapeTbx(m_xBuilder->weld_toolbar(u"editshapetoolbar"_ustr)),
++    mxEditShapeDispatch(new ToolbarUnoDispatcher(*mxEditShapeTbx, *m_xBuilder, rxFrame)),
+     mxBtnEditOLEObject(m_xBuilder->weld_button(u"btnEditObject"_ustr)),
+     mpView(nullptr),
+     mlOldWidth(1),
+@@ -172,6 +174,8 @@
+     mxArrangeDispatch2.reset();
+     mxArrangeTbx.reset();
+     mxArrangeTbx2.reset();
++    mxEditShapeDispatch.reset();
++    mxEditShapeTbx.reset();
+     mxBtnEditOLEObject.reset();
+ 
+     maTransfPosXControl.dispose();
+@@ -354,6 +358,10 @@
+     mxFtFlip->set_visible(bShowFlip);
+     mxFlipTbx->set_visible(bShowFlip);
+ 
++    // 글머리: "도형 편집". 그림, 차트, 선에서는 기존 한자리처럼 감춘다
++    mxEditShapeTbx->set_visible(maContext.GetContext() == vcl::EnumContext::Context::Draw
++                                || maContext.GetContext() == vcl::EnumContext::Context::MultiObject);
++
+     // Edit Object
+     mxBtnEditOLEObject->set_visible(bShowEditObject);
+ 
+diff --git a/engine/svx/source/sidebar/possize/PosSizePropertyPanel.hxx b/engine/svx/source/sidebar/possize/PosSizePropertyPanel.hxx
+--- a/engine/svx/source/sidebar/possize/PosSizePropertyPanel.hxx
++++ b/engine/svx/source/sidebar/possize/PosSizePropertyPanel.hxx
+@@ -115,6 +115,10 @@
+     std::unique_ptr<weld::Toolbar> mxAlignTbx2;
+     std::unique_ptr<ToolbarUnoDispatcher> mxAlignDispatch2;
+ 
++    // 글머리: "도형 편집" 단추
++    std::unique_ptr<weld::Toolbar> mxEditShapeTbx;
++    std::unique_ptr<ToolbarUnoDispatcher> mxEditShapeDispatch;
++
+     //edit objects button for online's mobile view
+     std::unique_ptr<weld::Button> mxBtnEditOLEObject;
+ 
+diff --git a/engine/svx/source/svdraw/svdedtv2.cxx b/engine/svx/source/svdraw/svdedtv2.cxx
+--- a/engine/svx/source/svdraw/svdedtv2.cxx
++++ b/engine/svx/source/svdraw/svdedtv2.cxx
+@@ -43,6 +43,10 @@
+ #include <basegfx/polygon/b2dpolypolygontools.hxx>
+ #include <svx/strings.hrc>
+ #include <svx/svdoashp.hxx>
++#include <svx/sdasitm.hxx>
++#include <svx/gallery.hxx>
++#include <svx/fmmodel.hxx>
++#include <svx/EnhancedCustomShapeTypeNames.hxx>
+ #include <svx/diagram/DiagramHelper_svx.hxx>
+ #include <basegfx/polygon/b2dpolypolygoncutter.hxx>
+ #include <i18nutil/unicode.hxx>
+@@ -1089,6 +1093,115 @@
+ }
+ }
+ 
++namespace
++{
++std::vector<SdrObjCustomShape*> lcl_changeableShapes(const SdrMarkList& rMarkList)
++{
++    std::vector<SdrObjCustomShape*> aShapes;
++    for (size_t a = 0; a < rMarkList.GetMarkCount(); ++a)
++    {
++        SdrObjListIter aIter(*rMarkList.GetMark(a)->GetMarkedSdrObj(), SdrIterMode::DeepNoGroups);
++        while (aIter.IsMore())
++        {
++            // 텍스트 아트와 SmartArt는 뺀다
++            auto pShape = dynamic_cast<SdrObjCustomShape*>(aIter.Next());
++            if (pShape && !pShape->IsTextPath() && pShape->getDiagramDataModelID().isEmpty())
++                aShapes.push_back(pShape);
++        }
++    }
++    return aShapes;
++}
++
++/// 도형을 새로 넣을 때와 같은 모양 값. 갤러리에 있는 이름이면 그것을 쓴다
++std::optional<SdrCustomShapeGeometryItem> lcl_defaultGeometry(SdrModel& rModel,
++                                                              const OUString& rType)
++{
++    std::vector<OUString> aTitles;
++    GalleryExplorer::FillObjListTitle(GALLERY_THEME_POWERPOINT, aTitles);
++    for (size_t i = 0; i < aTitles.size(); ++i)
++    {
++        if (!aTitles[i].equalsIgnoreAsciiCase(rType))
++            continue;
++        FmFormModel aModel;
++        if (GalleryExplorer::GetSdrObj(GALLERY_THEME_POWERPOINT, i, &aModel))
++        {
++            const SdrPage* pPage = aModel.GetPage(0);
++            if (pPage && pPage->GetObjCount())
++                return pPage->GetObj(0)->GetMergedItem(SDRATTR_CUSTOMSHAPE_GEOMETRY);
++        }
++        break;
++    }
++
++    if (EnhancedCustomShapeTypeNames::Get(rType) == mso_sptNil)
++        return std::nullopt;
++    rtl::Reference<SdrObjCustomShape> xShape(new SdrObjCustomShape(rModel));
++    xShape->MergeDefaultAttributes(&rType);
++    return xShape->GetMergedItem(SDRATTR_CUSTOMSHAPE_GEOMETRY);
++}
++}
++
++bool SdrEditView::IsChangeShapeTypePossible() const
++{
++    return !lcl_changeableShapes(GetMarkedObjectList()).empty();
++}
++
++void SdrEditView::ChangeMarkedShapeType(const OUString& rType)
++{
++    const std::vector<SdrObjCustomShape*> aShapes = lcl_changeableShapes(GetMarkedObjectList());
++    if (aShapes.empty())
++        return;
++    const std::optional<SdrCustomShapeGeometryItem> oGeometry
++        = lcl_defaultGeometry(GetModel(), rType);
++    if (!oGeometry)
++        return;
++
++    const bool bUndo = IsUndoEnabled();
++    if (bUndo)
++    {
++        EndTextEditCurrentView();
++        BegUndo(SvxResId(STR_EditSetAttributes), GetMarkedObjectList().GetMarkDescription());
++    }
++
++    for (SdrObjCustomShape* pShape : aShapes)
++    {
++        // 뒤집기, 글의 방향, 3차원 효과는 모양 값 안에 적혀 있어 옮겨 적는다
++        const SdrCustomShapeGeometryItem& rOld = pShape->GetMergedItem(SDRATTR_CUSTOMSHAPE_GEOMETRY);
++        SdrCustomShapeGeometryItem aNew(*oGeometry);
++        for (const OUString& rName :
++             { u"MirroredX"_ustr, u"MirroredY"_ustr, u"TextPreRotateAngle"_ustr,
++               u"TextRotateAngle"_ustr, u"Extrusion"_ustr })
++        {
++            if (const cpo::uno::Any* pOld = rOld.GetPropertyValueByName(rName))
++            {
++                css::beans::PropertyValue aProperty;
++                aProperty.Name = rName;
++                aProperty.Value = *pOld;
++                aNew.SetPropertyValue(aProperty);
++            }
++        }
++
++        // 크기 되돌리기를 앞뒤에 두어, 취소와 다시 실행 모두 Word의 글상자가 새 글 자리를 따라가게 한다
++        if (bUndo)
++        {
++            AddUndoActions(CreateConnectorUndo(*pShape));
++            AddUndo(GetModel().GetSdrUndoFactory().CreateUndoGeoObject(*pShape));
++            AddUndo(GetModel().GetSdrUndoFactory().CreateUndoAttrObject(*pShape, false, true));
++        }
++        const tools::Rectangle aOldBound(pShape->GetLastBoundRect());
++        SfxItemSetFixed<SDRATTR_CUSTOMSHAPE_GEOMETRY, SDRATTR_CUSTOMSHAPE_GEOMETRY> aSet(
++            GetModel().GetItemPool());
++        aSet.Put(aNew);
++        pShape->SetMergedItemSetAndBroadcast(aSet);
++        pShape->SendUserCall(SdrUserCallType::Resize, aOldBound);
++        if (bUndo)
++            AddUndo(GetModel().GetSdrUndoFactory().CreateUndoGeoObject(*pShape));
++    }
++
++    if (bUndo)
++        EndUndo();
++    AdjustMarkHdl();
++}
++
+ void SdrEditView::FragmentMarkedObjects()
+ {
+     const SdrMarkList& rMarkList = GetMarkedObjectList();
+diff --git a/engine/svx/uiconfig/ui/sidebarpossize.ui b/engine/svx/uiconfig/ui/sidebarpossize.ui
+--- a/engine/svx/uiconfig/ui/sidebarpossize.ui
++++ b/engine/svx/uiconfig/ui/sidebarpossize.ui
+@@ -463,6 +463,31 @@
+           </packing>
+         </child>
+         <child>
++          <object class="GtkToolbar" id="editshapetoolbar">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="toolbar-style">icons</property>
++            <property name="show-arrow">False</property>
++            <property name="icon_size">2</property>
++            <child>
++              <object class="GtkToolButton" id=".uno:HanjariChangeShape">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="use-underline">True</property>
++              </object>
++              <packing>
++                <property name="expand">False</property>
++                <property name="homogeneous">True</property>
++              </packing>
++            </child>
++          </object>
++          <packing>
++            <property name="left-attach">0</property>
++            <property name="top-attach">10</property>
++            <property name="width">3</property>
++          </packing>
++        </child>
++        <child>
+           <object class="GtkLabel" id="alignlabel">
+             <property name="visible">True</property>
+             <property name="can-focus">False</property>
+diff --git a/engine/sw/sdi/drwbassh.sdi b/engine/sw/sdi/drwbassh.sdi
+--- a/engine/sw/sdi/drwbassh.sdi
++++ b/engine/sw/sdi/drwbassh.sdi
+@@ -26,6 +26,12 @@
+     import TextDrawBase;
+     import Sidebar;
+ 
++    SID_CHANGE_SHAPE_TYPE
++    [
++        ExecMethod = Execute;
++        StateMethod = GetState;
++        DisableFlags="SfxDisableFlags::SwOnProtectedCursor";
++    ]
+     // 글머리: 도형 병합
+     SID_POLY_MERGE
+     [
+diff --git a/engine/sw/source/uibase/shells/drwbassh.cxx b/engine/sw/source/uibase/shells/drwbassh.cxx
+--- a/engine/sw/source/uibase/shells/drwbassh.cxx
++++ b/engine/sw/source/uibase/shells/drwbassh.cxx
+@@ -26,6 +26,7 @@
+ #include <svx/svdview.hxx>
+ #include <svx/svxids.hrc>
+ #include <svl/eitem.hxx>
++#include <svl/stritem.hxx>
+ #include <svl/whiter.hxx>
+ #include <svx/swframevalidation.hxx>
+ #include <svx/anchorid.hxx>
+@@ -469,6 +470,17 @@
+             }
+             break;
+ 
++        // 글머리: "도형 편집 > 도형 변경"
++        case SID_CHANGE_SHAPE_TYPE:
++            if (const SfxStringItem* pType = rReq.GetArg<SfxStringItem>(FN_PARAM_1))
++            {
++                pSh->StartAction();
++                pSdrView->ChangeMarkedShapeType(pType->GetValue());
++                pSh->EndAction();
++                rBind.Invalidate(SID_BEZIER_EDIT);
++            }
++            break;
++
+         // 글머리: 도형 병합. PPT(drviews2.cxx)와 같은 함수를 쓴다
+         case SID_POLY_MERGE:
+         case SID_POLY_SUBSTRACT:
+@@ -863,6 +875,10 @@
+                 if ( rSh.GetSelectedObjCount() < 2 || bProtected || !rSh.IsGroupAllowed() )
+                     rSet.DisableItem( nWhich );
+                 break;
++            case SID_CHANGE_SHAPE_TYPE:
++                if ( bProtected || !pSdrView->IsChangeShapeTypePossible() )
++                    rSet.DisableItem( nWhich );
++                break;
+             case SID_POLY_MERGE:
+             case SID_POLY_SUBSTRACT:
+             case SID_POLY_INTERSECT:
