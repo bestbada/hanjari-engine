@@ -1,0 +1,29 @@
+diff --git a/engine/vcl/source/outdev/rect.cxx b/engine/vcl/source/outdev/rect.cxx
+--- a/engine/vcl/source/outdev/rect.cxx
++++ b/engine/vcl/source/outdev/rect.cxx
+@@ -209,6 +209,8 @@ void OutputDevice::DrawCheckered(const Point& rPos, const Size& rSize, sal_uInt3
+ 
+     const sal_uInt32 nMaxX(rPos.X() + rSize.Width());
+     const sal_uInt32 nMaxY(rPos.Y() + rSize.Height());
++    // 글머리: 아주 작은 그림에서 부르는 쪽이 셈한 0이 오면 아래가 끝나지 않는다
++    nLen = std::max<sal_uInt32>(nLen, 1);
+ 
+     auto popIt = ScopedPush(vcl::PushFlags::LINECOLOR | vcl::PushFlags::FILLCOLOR);
+     SetLineColor();
+diff --git a/engine/vcl/source/window/window.cxx b/engine/vcl/source/window/window.cxx
+--- a/engine/vcl/source/window/window.cxx
++++ b/engine/vcl/source/window/window.cxx
+@@ -1194,6 +1194,13 @@ void Window::ImplInitAppFontData( vcl::Window const * pWindow )
+ {
+     ImplSVData* pSVData = ImplGetSVData();
+     tools::Long nTextHeight = pWindow->GetTextHeight();
++    if (nTextHeight <= 0)
++    {
++        // 글머리: 글자를 못 재는 창이면 0이 되는데, 그대로 두면 앱이 꺼질 때까지 이 단위를 쓰는 크기가 모두 0이다
++        if (pSVData->maGDIData.mnAppFontX > 0 && pSVData->maGDIData.mnAppFontY > 0)
++            return;
++        nTextHeight = 16;
++    }
+     tools::Long nTextWidth = pWindow->approximate_char_width() * 8;
+     tools::Long nSymHeight = nTextHeight*4;
+     // Make the basis wider if the font is too narrow
