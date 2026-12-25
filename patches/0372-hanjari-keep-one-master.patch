@@ -1,0 +1,20 @@
+diff --git a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+--- a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
++++ b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+@@ -3111,8 +3111,15 @@ void PowerPointExport::FindEquivalentMasterPages()
+                 || j == mnCanvasMasterIndex)
+                 continue;
+ 
++            // 글머리: 읽어 온 레이아웃끼리 테마가 같으면 한 마스터에서 온 것이다. 레이아웃의 장식까지
++            // 견주면 장식이 있는 레이아웃이 따로 떨어져 저장할 때 마스터가 는다. 장식은 레이아웃마다 적힌다
++            const bool bSameMaster
++                = maMastersLayouts[i].second != -1 && maMastersLayouts[j].second != -1
++                  && maMastersLayouts[i].first->getSdrPageProperties().getTheme();
+             if (lcl_ComparePageProperties(maMastersLayouts[i].first, maMastersLayouts[j].first)
+-                && lcl_ComparePageObjects(maMastersLayouts[i].first, maMastersLayouts[j].first))
++                && (bSameMaster
++                    || lcl_ComparePageObjects(maMastersLayouts[i].first,
++                                              maMastersLayouts[j].first)))
+             {
+                 // If both masters have the same properties and objects,
+                 // we assume they are the same and only export the first one

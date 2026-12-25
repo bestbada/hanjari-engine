@@ -1,0 +1,104 @@
+diff --git a/engine/sd/inc/drawdoc.hxx b/engine/sd/inc/drawdoc.hxx
+--- a/engine/sd/inc/drawdoc.hxx
++++ b/engine/sd/inc/drawdoc.hxx
+@@ -969,6 +969,12 @@ public:
+     SAL_DLLPRIVATE bool MovePages(sal_uInt16 nTargetPage, const std::vector<SdPage*>& rSelectedPages);
+ 
+     SdPage*GetMasterSdPage(sal_uInt16 nPgNum, PageKind ePgKind);
++    /** 글머리: pptx는 레이아웃마다 마스터 쪽이 하나다. 쪽의 배치가 레이아웃과 달라질 때 같은 테마에서
++        그 배치의 레이아웃을 찾는다. 그러지 않으면 쪽이 옛 레이아웃의 모양을 쓰고, 저장할 때마다
++        레이아웃이 하나씩 는다. 맞는 것이 없으면 rMaster를 돌려준다.
++        @param rLayout
++            바라는 배치. 찾은 레이아웃의 번호로 바뀔 수 있다. */
++    SAL_DLLPRIVATE SdPage& GetMasterForLayout(SdPage& rMaster, AutoLayout& rLayout);
+     sal_uInt16 GetMasterSdPageCount(PageKind ePgKind) const;
+ 
+     sal_uInt16 GetActiveSdPageCount() const;
+diff --git a/engine/sd/source/core/drawdoc2.cxx b/engine/sd/source/core/drawdoc2.cxx
+--- a/engine/sd/source/core/drawdoc2.cxx
++++ b/engine/sd/source/core/drawdoc2.cxx
+@@ -1629,10 +1629,7 @@ static sal_Int32 lcl_getImportedLayout(SdPage& rMaster)
+     return nLayout;
+ }
+ 
+-/** 글머리: pptx는 레이아웃마다 마스터 쪽이 하나다. 앞 쪽의 레이아웃과 다른 배치로 쪽을 더하면 같은
+-    테마에서 그 배치의 레이아웃을 찾는다. 그러지 않으면 새 쪽이 앞 쪽의 레이아웃 모양을 쓰고,
+-    저장할 때마다 레이아웃이 하나씩 는다. 맞는 것이 없으면 앞 쪽의 것을 그대로 쓴다. */
+-static SdPage& lcl_getMasterForLayout(SdDrawDocument& rDoc, SdPage& rMaster, AutoLayout& rLayout)
++SdPage& SdDrawDocument::GetMasterForLayout(SdPage& rMaster, AutoLayout& rLayout)
+ {
+     const sal_Int32 nCurrent = lcl_getImportedLayout(rMaster);
+     const sal_Int32 nWanted = rLayout;
+@@ -1649,9 +1646,9 @@ static SdPage& lcl_getMasterForLayout(SdDrawDocument& rDoc, SdPage& rMaster, Aut
+     }
+ 
+     SdPage* pFound = nullptr;
+-    for (sal_uInt16 i = 0; i < rDoc.GetMasterSdPageCount(PageKind::Standard); ++i)
++    for (sal_uInt16 i = 0; i < GetMasterSdPageCount(PageKind::Standard); ++i)
+     {
+-        SdPage* pMaster = rDoc.GetMasterSdPage(i, PageKind::Standard);
++        SdPage* pMaster = GetMasterSdPage(i, PageKind::Standard);
+         if (!pMaster || pMaster->getSdrPageProperties().getTheme() != pTheme)
+             continue;
+         const sal_Int32 nLayout = lcl_getImportedLayout(*pMaster);
+@@ -1716,8 +1713,8 @@ sal_uInt16 SdDrawDocument::CreatePage (
+ 
+     // Use master page of current page.
+     // 글머리: pptx에서 온 문서는 배치가 맞는 레이아웃을 쓴다
+-    SdPage& rMaster = lcl_getMasterForLayout(
+-        *this, static_cast<SdPage&>(pPreviousStandardPage->TRG_GetMasterPage()), eStandardLayout);
++    SdPage& rMaster = GetMasterForLayout(
++        static_cast<SdPage&>(pPreviousStandardPage->TRG_GetMasterPage()), eStandardLayout);
+     pStandardPage->TRG_SetMasterPage(rMaster);
+ 
+     // User layout of current standard page
+diff --git a/engine/sd/source/ui/view/ViewShellImplementation.cxx b/engine/sd/source/ui/view/ViewShellImplementation.cxx
+--- a/engine/sd/source/ui/view/ViewShellImplementation.cxx
++++ b/engine/sd/source/ui/view/ViewShellImplementation.cxx
+@@ -28,6 +28,7 @@
+ #include <strings.hrc>
+ #include <app.hrc>
+ #include <unmodpg.hxx>
++#include <unprlout.hxx>
+ #include <DrawDocShell.hxx>
+ #include <FactoryIds.hxx>
+ #include <ViewShellBase.hxx>
+@@ -159,6 +160,18 @@ void ViewShell::Implementation::ProcessModifyPageSlot (
+ 
+         if( pUndoManager )
+         {
++            // 글머리: 배치를 바꾸면 pptx에서 온 레이아웃도 맞는 것으로 바꾼다
++            SdPage* pNewMaster = nullptr;
++            if (!bHandoutMode && ePageKind == PageKind::Standard && !pCurrentPage->IsMasterPage()
++                && pCurrentPage->TRG_HasMasterPage()
++                && aNewAutoLayout != pCurrentPage->GetAutoLayout())
++            {
++                SdPage& rOldMaster = static_cast<SdPage&>(pCurrentPage->TRG_GetMasterPage());
++                pNewMaster = &pDocument->GetMasterForLayout(rOldMaster, aNewAutoLayout);
++                if (pNewMaster == &rOldMaster)
++                    pNewMaster = nullptr;
++            }
++
+             OUString aComment( SdResId(STR_UNDO_MODIFY_PAGE) );
+             pUndoManager->EnterListAction(aComment, aComment, 0, mrViewShell.GetViewShellBase().GetViewShellId());
+             pUndoManager->AddUndoAction(
+@@ -184,6 +197,19 @@ void ViewShell::Implementation::ProcessModifyPageSlot (
+                     }
+                 }
+ 
++                if (pNewMaster)
++                {
++                    const OUString aOldLayout
++                        = SdDrawDocument::GetBaseLayoutName(pCurrentPage->GetLayoutName());
++                    const OUString aNewLayout
++                        = SdDrawDocument::GetBaseLayoutName(pNewMaster->GetLayoutName());
++                    // 배치는 ModifyPageUndoAction이 되돌린다
++                    pUndoManager->AddUndoAction(std::make_unique<SdPresentationLayoutUndoAction>(
++                        *pDocument, aOldLayout, aNewLayout, pCurrentPage->GetAutoLayout(),
++                        aNewAutoLayout, false, pCurrentPage));
++                    pCurrentPage->SetPresentationLayout(aNewLayout);
++                }
++
+                 pCurrentPage->SetAutoLayout(aNewAutoLayout, true);
+ 
+                 SdrLayerID aBckgrnd = rLayerAdmin.GetLayerID(sUNO_LayerName_background);

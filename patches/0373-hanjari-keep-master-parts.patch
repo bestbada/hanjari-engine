@@ -1,0 +1,214 @@
+diff --git a/engine/oox/source/ppt/presentationfragmenthandler.cxx b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+--- a/engine/oox/source/ppt/presentationfragmenthandler.cxx
++++ b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+@@ -521,6 +521,40 @@ readExtension(XmlFilterBase& rFilter, const OUString& rFragmentPath, std::u16str
+     return nullptr;
+ }
+ 
++/// 글머리: 마스터의 p:otherStyle(자리가 아닌 글의 기본 서식)을 통째로 새 문서에 옮긴다. 없으면 빈 것
++static uno::Reference<xml::dom::XDocument> readOtherStyle(XmlFilterBase& rFilter,
++                                                          const OUString& rFragmentPath)
++{
++    try
++    {
++        const uno::Reference<xml::dom::XDocument> xPart = rFilter.importFragment(rFragmentPath);
++        if (!xPart.is() || !xPart->getDocumentElement().is())
++            return nullptr;
++        for (uno::Reference<xml::dom::XNode> xStyles = xPart->getDocumentElement()->getFirstChild();
++             xStyles.is(); xStyles = xStyles->getNextSibling())
++        {
++            if (xStyles->getLocalName() != "txStyles")
++                continue;
++            for (uno::Reference<xml::dom::XNode> xNode = xStyles->getFirstChild(); xNode.is();
++                 xNode = xNode->getNextSibling())
++            {
++                if (xNode->getLocalName() != "otherStyle")
++                    continue;
++                const uno::Reference<xml::dom::XDocument> xDocument
++                    = xml::dom::DocumentBuilder::create(rFilter.getComponentContext())
++                          ->newDocument();
++                xDocument->appendChild(xDocument->importNode(xNode, true));
++                return xDocument;
++            }
++        }
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("oox", "readOtherStyle");
++    }
++    return nullptr;
++}
++
+ /// 글머리: 화면에 쓰지 않는 안내선을 저장할 때까지 문서에 보관한다. 마스터 페이지는 이름과 차례가
+ /// 바뀌어도 그대로인 식별자로, 노트는 "Notes"로 찾는다
+ static void keepMasterGuides(const XmlFilterBase& rFilter, const OUString& rPageKey,
+@@ -554,6 +588,8 @@ void PresentationFragmentHandler::importMasterSlide(const Reference<frame::XMode
+     Reference< drawing::XDrawPages > xMasterPages( xMPS->getMasterPages(), uno::UNO_SET_THROW );
+     RelationsRef xMasterRelations = rFilter.importRelations( rMasterFragmentPath );
+     uno::Reference<xml::dom::XDocument> xMasterGuides;
++    const uno::Reference<xml::dom::XDocument> xOtherStyle
++        = readOtherStyle(rFilter, rMasterFragmentPath);
+ 
+     for (const OUString& aLayoutFragmentPath :
+          getLayoutFragmentPaths(rFilter, rMasterFragmentPath, *xMasterRelations))
+@@ -627,6 +663,8 @@ void PresentationFragmentHandler::importMasterSlide(const Reference<frame::XMode
+         const sal_Int32 nLayoutType = pMasterPersistPtr->getLayoutValueToken();
+         aGuides[u"LayoutType"_ustr]
+             <<= nLayoutType > 0 ? TokenMap::getUnicodeTokenName(nLayoutType) : OUString();
++        if (xOtherStyle.is())
++            aGuides[u"OtherStyle"_ustr] <<= xOtherStyle;
+         if (xMasterGuides.is())
+             aGuides[u"Master"_ustr] <<= xMasterGuides;
+         if (pMasterPersistPtr->hasGuides())
+diff --git a/engine/oox/source/ppt/slidepersist.cxx b/engine/oox/source/ppt/slidepersist.cxx
+--- a/engine/oox/source/ppt/slidepersist.cxx
++++ b/engine/oox/source/ppt/slidepersist.cxx
+@@ -259,6 +259,12 @@ void SlidePersist::createBackground( const XmlFilterBase& rFilterBase )
+ {
+     if ( mpBackgroundPropertiesPtr )
+     {
++        // 글머리: 테마의 채우기가 자리 색 그대로면 bgRef의 색을 바로 쓴다. 그래야 테마 색으로 남는다
++        if (maBackgroundColor.isUsed() && mpBackgroundPropertiesPtr->moFillType == XML_solidFill
++            && mpBackgroundPropertiesPtr->maFillColor.isPlaceHolder()
++            && !mpBackgroundPropertiesPtr->maFillColor.getTransformations().hasElements())
++            mpBackgroundPropertiesPtr->maFillColor = maBackgroundColor;
++
+         ::Color nPhClr = maBackgroundColor.isUsed() ?
+             maBackgroundColor.getColor( rFilterBase.getGraphicHelper() ) : API_RGB_TRANSPARENT;
+ 
+diff --git a/engine/sd/inc/sdpage.hxx b/engine/sd/inc/sdpage.hxx
+--- a/engine/sd/inc/sdpage.hxx
++++ b/engine/sd/inc/sdpage.hxx
+@@ -240,6 +240,8 @@ public:
+         글은 남긴다. 실행 취소는 부르는 쪽이 연 묶음에 쌓인다 */
+     SD_DLLPUBLIC void ResetToLayout();
+     void            CreateTitleAndLayout(bool bInit=false, bool bCreate=false);
++    /// 글머리: pptx에서 읽은 마스터 쪽이 나타내는 레이아웃의 배치 번호. 다른 문서면 -1
++    sal_Int32       GetImportedLayout() const;
+     SdrObject*      InsertAutoLayoutShape(SdrObject* pObj, PresObjKind eObjKind, bool bVertical, const ::tools::Rectangle& rRect, const OUString& rCustomPrompt, bool bInit);
+ 
+     SD_DLLPUBLIC virtual void       NbcInsertObject(SdrObject* pObj, size_t nPos=SAL_MAX_SIZE) override;
+diff --git a/engine/sd/source/core/drawdoc2.cxx b/engine/sd/source/core/drawdoc2.cxx
+--- a/engine/sd/source/core/drawdoc2.cxx
++++ b/engine/sd/source/core/drawdoc2.cxx
+@@ -1618,20 +1618,9 @@ void SdDrawDocument::CheckMasterPages()
+     }
+ }
+ 
+-/// 글머리: pptx에서 읽은 마스터 쪽이 나타내는 레이아웃의 배치 번호. 다른 문서면 -1
+-static sal_Int32 lcl_getImportedLayout(SdPage& rMaster)
+-{
+-    sal_Int32 nLayout = -1;
+-    cpo::uno::Reference<drawing::XDrawPage> xPage(rMaster.getUnoPage());
+-    cpo::uno::Reference<beans::XPropertySet> xProps(xPage, cpo::uno::UNO_QUERY);
+-    if (xProps.is())
+-        xProps->getPropertyValue(u"SlideLayout"_ustr) >>= nLayout;
+-    return nLayout;
+-}
+-
+ SdPage& SdDrawDocument::GetMasterForLayout(SdPage& rMaster, AutoLayout& rLayout)
+ {
+-    const sal_Int32 nCurrent = lcl_getImportedLayout(rMaster);
++    const sal_Int32 nCurrent = rMaster.GetImportedLayout();
+     const sal_Int32 nWanted = rLayout;
+     const auto& pTheme = rMaster.getSdrPageProperties().getTheme();
+     if (nCurrent < 0 || !pTheme || nCurrent == nWanted)
+@@ -1651,7 +1640,7 @@ SdPage& SdDrawDocument::GetMasterForLayout(SdPage& rMaster, AutoLayout& rLayout)
+         SdPage* pMaster = GetMasterSdPage(i, PageKind::Standard);
+         if (!pMaster || pMaster->getSdrPageProperties().getTheme() != pTheme)
+             continue;
+-        const sal_Int32 nLayout = lcl_getImportedLayout(*pMaster);
++        const sal_Int32 nLayout = pMaster->GetImportedLayout();
+         if (bContent && nLayout == AUTOLAYOUT_OBJ)
+         {
+             rLayout = AUTOLAYOUT_OBJ;
+diff --git a/engine/sd/source/core/sdpage.cxx b/engine/sd/source/core/sdpage.cxx
+--- a/engine/sd/source/core/sdpage.cxx
++++ b/engine/sd/source/core/sdpage.cxx
+@@ -68,7 +68,9 @@
+ #include <comphelper/diagnose_ex.hxx>
+ #include <com/sun/star/animations/XAnimationNode.hpp>
+ #include <com/sun/star/animations/XTimeContainer.hpp>
++#include <com/sun/star/beans/XPropertySet.hpp>
+ #include <com/sun/star/container/XEnumerationAccess.hpp>
++#include <com/sun/star/drawing/XDrawPage.hpp>
+ #include <com/sun/star/embed/XEmbeddedObject.hpp>
+ #include <com/sun/star/xml/dom/XNode.hpp>
+ #include <com/sun/star/xml/dom/XNodeList.hpp>
+@@ -886,6 +888,19 @@ void SdPage::Changed(const SdrObject& rObj, SdrUserCallType eType, const ::tools
+     }
+ }
+ 
++sal_Int32 SdPage::GetImportedLayout() const
++{
++    sal_Int32 nLayout = -1;
++    if (mxUnoPage.is())
++    {
++        Reference<drawing::XDrawPage> xPage(mxUnoPage);
++        Reference<beans::XPropertySet> xProps(xPage, UNO_QUERY);
++        if (xProps.is())
++            xProps->getPropertyValue(u"SlideLayout"_ustr) >>= nLayout;
++    }
++    return nLayout;
++}
++
+ /*************************************************************************
+ |*
+ |* Creates on a master page: background, title- and layout area
+@@ -957,7 +972,10 @@ void SdPage::CreateTitleAndLayout(bool bInit, bool bCreate )
+         }
+     }
+ 
+-    if( mePageKind != PageKind::Handout )
++    // 글머리: pptx에서 온 레이아웃에 제목이나 본문 자리가 없으면 없는 채로 둔다. 만들면 쪽을 더하거나
++    // 배치를 바꿀 때마다 원본에 없던 빈 틀이 레이아웃에 저장된다
++    if( mePageKind != PageKind::Handout
++        && !(mePageKind == PageKind::Standard && pMasterPage->GetImportedLayout() >= 0) )
+     {
+         SdrObject* pMasterTitle = pMasterPage->GetPresObj( PresObjKind::Title );
+         if( pMasterTitle == nullptr )
+diff --git a/engine/sd/source/filter/eppt/epptooxml.hxx b/engine/sd/source/filter/eppt/epptooxml.hxx
+--- a/engine/sd/source/filter/eppt/epptooxml.hxx
++++ b/engine/sd/source/filter/eppt/epptooxml.hxx
+@@ -212,7 +212,8 @@ private:
+     void WriteControls(const ::sax_fastparser::FSHelperPtr& pFS);
+ 
+     /// Writes the text styles a master holds for its title and for the nine outline levels.
+-    void WriteTextStyles(const ::sax_fastparser::FSHelperPtr& pFS);
++    /// 글머리: 원본 마스터에 p:otherStyle이 있었으면 그대로 돌려준다
++    void WriteTextStyles(const ::sax_fastparser::FSHelperPtr& pFS, sal_uInt32 nMasterNum);
+ 
+     void FindEquivalentMasterPages();
+     sal_uInt32 GetEquivalentMasterPage(sal_uInt32 nMasterPage);
+diff --git a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+--- a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
++++ b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+@@ -3426,7 +3426,7 @@ void PowerPointExport::ImplWriteSlideMaster(sal_uInt32 nPageNum, Reference< XPro
+ 
+     pFS->endElementNS(XML_p, XML_sldLayoutIdLst);
+ 
+-    WriteTextStyles(pFS);
++    WriteTextStyles(pFS, nPageNum);
+ 
+     // p:extLst is the last child of p:sldMaster.
+     WritePageExtLst(pFS, xMasterPagePropSet, 0, OUString(),
+@@ -3768,7 +3768,7 @@ void PowerPointExport::WriteControls(const FSHelperPtr& pFS)
+     pVmlFS->endDocument();
+ }
+ 
+-void PowerPointExport::WriteTextStyles(const FSHelperPtr& pFS)
++void PowerPointExport::WriteTextStyles(const FSHelperPtr& pFS, sal_uInt32 nMasterNum)
+ {
+     // The nine outline levels of a master and its title live as presentation styles, named after
+     // the master. A placeholder writes the levels it holds paragraphs for, which leaves the ones
+@@ -3813,6 +3813,10 @@ void PowerPointExport::WriteTextStyles(const FSHelperPtr& pFS)
+                    static_cast<sal_Int16>(nLevel));
+     pFS->endElementNS(XML_p, XML_bodyStyle);
+ 
++    if (const auto xOther = GetKeptGuides(GetMasterPageKey(nMasterNum), u"OtherStyle"_ustr);
++        xOther.is())
++        lcl_writeKeptXml(pFS, xOther);
++
+     pFS->endElementNS(XML_p, XML_txStyles);
+ }
+ 

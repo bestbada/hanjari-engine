@@ -1,0 +1,81 @@
+diff --git a/engine/oox/source/ppt/presentationfragmenthandler.cxx b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+--- a/engine/oox/source/ppt/presentationfragmenthandler.cxx
++++ b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+@@ -92,6 +92,7 @@
+ #include <oox/ppt/pptimport.hxx>
+ #include <oox/token/namespaces.hxx>
+ #include <oox/token/relationship.hxx>
++#include <oox/token/tokenmap.hxx>
+ #include <oox/token/tokens.hxx>
+ #include <sax/fastattribs.hxx>
+ #include <sax/tools/converter.hxx>
+@@ -622,6 +623,10 @@ void PresentationFragmentHandler::importMasterSlide(const Reference<frame::XMode
+         saveMasterPlaceholdersToGrabBag(pMasterPersistPtr->getPage(), aMasterPlaceholders);
+ 
+         comphelper::SequenceAsHashMap aGuides;
++        // 엔진의 배치 번호로 옮기면 구역 머리글, 비교 같은 종류를 잃으므로 이름을 함께 둔다. 없으면 빈 글
++        const sal_Int32 nLayoutType = pMasterPersistPtr->getLayoutValueToken();
++        aGuides[u"LayoutType"_ustr]
++            <<= nLayoutType > 0 ? TokenMap::getUnicodeTokenName(nLayoutType) : OUString();
+         if (xMasterGuides.is())
+             aGuides[u"Master"_ustr] <<= xMasterGuides;
+         if (pMasterPersistPtr->hasGuides())
+diff --git a/engine/sd/source/filter/eppt/epptooxml.hxx b/engine/sd/source/filter/eppt/epptooxml.hxx
+--- a/engine/sd/source/filter/eppt/epptooxml.hxx
++++ b/engine/sd/source/filter/eppt/epptooxml.hxx
+@@ -125,6 +125,8 @@ private:
+     /// 글머리: 가져올 때 보관한 안내선의 p:ext. rPart는 "Master", "Layout", "List"(노트 목록)
+     cpo::uno::Reference<css::xml::dom::XDocument> GetKeptGuides(const OUString& rPageKey,
+                                                                 const OUString& rPart) const;
++    /// 글머리: 읽어 온 레이아웃의 종류. 종류가 없던 것은 빈 글, 읽어 온 것이 아니면 없음
++    std::optional<OUString> GetKeptLayoutType(const OUString& rPageKey) const;
+     /// 글머리: 마스터 페이지가 문서 안에서 갖는 식별자
+     OUString GetMasterPageKey(sal_uInt32 nMasterNum);
+ 
+diff --git a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+--- a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
++++ b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+@@ -1684,6 +1684,18 @@ uno::Reference<xml::dom::XDocument> PowerPointExport::GetKeptGuides(const OUStri
+     return xDocument;
+ }
+ 
++std::optional<OUString> PowerPointExport::GetKeptLayoutType(const OUString& rPageKey) const
++{
++    const comphelper::SequenceAsHashMap aGrabBag(
++        mXModel->getPropertyValue(u"InteropGrabBag"_ustr));
++    const comphelper::SequenceAsHashMap aPerPage(aGrabBag.getValue(u"OOXMasterGuides"_ustr));
++    const comphelper::SequenceAsHashMap aKept(aPerPage.getValue(rPageKey));
++    OUString sType;
++    if (!(aKept.getValue(u"LayoutType"_ustr) >>= sType))
++        return std::nullopt;
++    return sType;
++}
++
+ OUString PowerPointExport::GetMasterPageKey(sal_uInt32 nMasterNum)
+ {
+     GetEquivalentMasterPage(nMasterNum); // 처음이면 여기서 목록을 채운다
+@@ -3539,7 +3551,15 @@ void PowerPointExport::ImplWritePPTXLayoutWithContent(
+                             + OUString::number(nMasterFileNum + 1) + ".xml"));
+ 
+     auto pAttributes = presentationNamespaces(*this);
+-    pAttributes->add(XML_type, aLayoutInfo[nOffset].sType);
++    // 글머리: 읽어 온 레이아웃은 그 파일의 종류를 그대로 적는다. 종류가 없던 것은 적지 않는다
++    const OUString aPageKey = GetMasterPageKey(nMasterNum);
++    std::optional<OUString> oType;
++    if (nOffset == maMastersLayouts[nMasterNum].second)
++        oType = GetKeptLayoutType(aPageKey);
++    if (!oType)
++        pAttributes->add(XML_type, aLayoutInfo[nOffset].sType);
++    else if (!oType->isEmpty())
++        pAttributes->add(XML_type, *oType);
+     pAttributes->add(XML_preserve, "1");
+ 
+     pFS->startElementNS(XML_p, XML_sldLayout, pAttributes);
+@@ -3564,7 +3584,6 @@ void PowerPointExport::ImplWritePPTXLayoutWithContent(
+ 
+     // 글머리: 한 마스터 페이지를 다른 레이아웃으로 쓰는 슬라이드가 있으면 그 레이아웃도 여기서
+     // 나온다. 안내선은 읽어 온 레이아웃에만 돌려준다
+-    const OUString aPageKey = GetMasterPageKey(nMasterNum);
+     if (nOffset == maMastersLayouts[nMasterNum].second)
+     {
+         if (const auto xGuides = GetKeptGuides(aPageKey, u"Layout"_ustr); xGuides.is())
