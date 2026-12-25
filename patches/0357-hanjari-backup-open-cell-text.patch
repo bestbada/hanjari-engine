@@ -1,0 +1,61 @@
+diff --git a/engine/include/sfx2/objsh.hxx b/engine/include/sfx2/objsh.hxx
+index 885dbe7..d330ecb 100644
+--- a/engine/include/sfx2/objsh.hxx
++++ b/engine/include/sfx2/objsh.hxx
+@@ -343,6 +343,8 @@ public:
+     virtual bool                DoSaveCompleted( SfxMedium* pNewStor=nullptr, bool bRegisterRecent=true );
+     /// Terminate any in-flight editing. Used before saving, primarily by Calc to commit cell changes.
+     virtual void                TerminateEditing() {}
++    /// 글머리: 편집을 끝내지 않고 저장할 때, 돌려준 값이 살아 있는 동안 치던 글을 문서에 담아 둔다
++    virtual std::shared_ptr<void> HoldOpenEdit() { return {}; }
+ 
+     bool                        LoadOwnFormat( SfxMedium& pMedium );
+     virtual bool                SaveAsOwnFormat( SfxMedium& pMedium );
+diff --git a/engine/sc/source/ui/inc/docsh.hxx b/engine/sc/source/ui/inc/docsh.hxx
+index 05db655..8ec63bf 100644
+--- a/engine/sc/source/ui/inc/docsh.hxx
++++ b/engine/sc/source/ui/inc/docsh.hxx
+@@ -221,6 +221,7 @@ public:
+     SC_DLLPUBLIC virtual void SetVisArea( const tools::Rectangle & rVisArea ) override;
+ 
+     virtual void    TerminateEditing() override;
++    virtual std::shared_ptr<void> HoldOpenEdit() override;
+ 
+     using SfxObjectShell::GetVisArea;
+     virtual tools::Rectangle GetVisArea( sal_uInt16 nAspect ) const override;
+diff --git a/engine/sc/source/ui/view/tabvwsha.cxx b/engine/sc/source/ui/view/tabvwsha.cxx
+index 9c4cba4..f3bcace 100644
+--- a/engine/sc/source/ui/view/tabvwsha.cxx
++++ b/engine/sc/source/ui/view/tabvwsha.cxx
+@@ -923,6 +923,15 @@ public:
+ };
+ }
+ 
++std::shared_ptr<void> ScDocShell::HoldOpenEdit()
++{
++    ScTabViewShell* pViewShell = GetBestViewShell(false);
++    if (!pViewShell)
++        return {};
++    return std::make_shared<ScOpenCellEditInSave>(GetDocument(),
++                                                  ScModule::get()->GetInputHdl(pViewShell));
++}
++
+ void ScTabViewShell::ExecuteSave( SfxRequest& rReq )
+ {
+     // only SID_SAVEDOC / SID_SAVEASDOC
+diff --git a/engine/sfx2/source/doc/objstor.cxx b/engine/sfx2/source/doc/objstor.cxx
+index 48c8888..11a3669 100644
+--- a/engine/sfx2/source/doc/objstor.cxx
++++ b/engine/sfx2/source/doc/objstor.cxx
+@@ -3272,7 +3272,10 @@ bool SfxObjectShell::PreDoSaveAs_Impl(const OUString& rFileName, const OUString&
+     for (const auto& rArg : rArgs)
+         if (rArg.Name == "DontTerminateEdit")
+             rArg.Value >>= bKeepEditing;
+-    if (comphelper::COKit::isActive() && !bKeepEditing)
++    std::shared_ptr<void> xOpenEdit;
++    if (bKeepEditing)
++        xOpenEdit = HoldOpenEdit();
++    else if (comphelper::COKit::isActive())
+     {
+         // Before saving, commit in-flight changes.
+         TerminateEditing();

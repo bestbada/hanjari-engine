@@ -1,0 +1,30 @@
+diff --git a/browser/src/control/Control.UIManager.ts b/browser/src/control/Control.UIManager.ts
+index 29ea52b..311bb27 100644
+--- a/browser/src/control/Control.UIManager.ts
++++ b/browser/src/control/Control.UIManager.ts
+@@ -4022,6 +4022,8 @@ class UIManager extends window.L.Control {
+ 	 * Defaults on for the CODA desktop app and off for browser-based online.
+ 	 */
+ 	shouldShowPresenterConsole(): boolean {
++		// 글머리: 폰은 창을 둘로 열 수 없다. 켜 두면 슬라이드 쇼까지 막힌다
++		if (window.ThisIsTheAndroidApp) return false;
+ 		return this.getBooleanDocTypePref(
+ 			'ShowPresenterConsole',
+ 			window.mode.isCODesktop(),
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+index 7184379..0bd11b4 100644
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -263,7 +263,11 @@
+ 		HanjariShow: [
+ 			['처음부터 보기', '.uno:Presentation'],
+ 			['현재 슬라이드부터 보기', '.uno:PresentationCurrentSlide'],
+-			['발표자 보기', 'presenterconsole'],
++			[
++				'발표자 보기',
++				'presenterconsole',
++				{ hidden: !!window.ThisIsTheAndroidApp },
++			],
+ 		],
+ 		HanjariFreeze: [
+ 			['창 고정', '.uno:FreezePanes'],
