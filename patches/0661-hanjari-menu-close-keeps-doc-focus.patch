@@ -1,0 +1,22 @@
+diff --git a/browser/src/control/Control.JSDialog.js b/browser/src/control/Control.JSDialog.js
+--- a/browser/src/control/Control.JSDialog.js
++++ b/browser/src/control/Control.JSDialog.js
+@@ -362,6 +362,10 @@ window.L.Control.JSDialog = window.L.Control.extend({
+ 			return;
+ 
+ 		app.layoutingService.appendLayoutingTask(() => {
++			// 한자리: 메뉴에서 고른 명령이 그사이 문서에 초점을 줬으면 뺏지 않는다(이어 친 글이 사라졌다)
++			if (dialog.isDropdown && !dialog.dismissed && document.activeElement && document.activeElement.id === 'clipboard-area')
++				return;
++
+ 			if (!dialog.lastFocusedElement || dialog.lastFocusedElement === document.body) {
+ 				this.map.focus();
+ 				return;
+@@ -748,6 +752,7 @@ window.L.Control.JSDialog = window.L.Control.extend({
+ 						&& (parentEntry === event.relatedTarget
+ 							|| parentEntry.contains(event.relatedTarget)))
+ 					return;
++				instance.dismissed = true; // 한자리: 고르지 않고 물렸으니 초점은 메뉴를 연 단추로(focusToLastElement)
+ 				instance.builder.callback('combobox', 'hidedropdown', {id: instance.id}, null, instance.builder);
+ 			});
+ 		}
