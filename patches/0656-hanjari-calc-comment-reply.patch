@@ -1,0 +1,542 @@
+diff --git a/browser/css/cool.css b/browser/css/cool.css
+--- a/browser/css/cool.css
++++ b/browser/css/cool.css
+@@ -1018,6 +1018,17 @@
+ 	min-width: 200px;
+ }
+ 
++.hanjari-annotation-reply {
++	margin-top: 8px;
++	padding-top: 8px;
++	border-top: 1px solid var(--color-border);
++}
++
++.hanjari-annotation-reply-text {
++	white-space: pre-wrap;
++	word-break: break-word;
++}
++
+ .cool-annotation-info-collapsed {
+ 	display: flex;
+ 	justify-content: center;
+diff --git a/browser/src/canvas/sections/CommentListSection.ts b/browser/src/canvas/sections/CommentListSection.ts
+--- a/browser/src/canvas/sections/CommentListSection.ts
++++ b/browser/src/canvas/sections/CommentListSection.ts
+@@ -1922,7 +1922,9 @@
+ 				} }
+ 		};
+ 
+-		this.expectAddedComment();
++		// 한자리: 엑셀의 답글은 새 코멘트(Add)가 아니라 원래 코멘트의 고침(Modify)으로 온다
++		if (app.map._docLayer._docType !== 'spreadsheet')
++			this.expectAddedComment();
+ 		if (app.map._docLayer._docType === 'text' || app.map._docLayer._docType === 'spreadsheet')
+ 			this.map.sendUnoCommand('.uno:ReplyComment', comment);
+ 		else if (app.map._docLayer._docType === 'presentation')
+@@ -2570,6 +2572,7 @@
+ 			}
+ 		} else if (action === 'Modify') {
+ 			id = obj[dataroot].id;
++			this.updateCalcMasterList(obj.comment);
+ 			var modified = this.getComment(id);
+ 			if (modified) {
+ 				var modifiedObj;
+@@ -2611,6 +2614,7 @@
+ 			}
+ 		} else if (action === 'Resolve') {
+ 			id = obj[dataroot].id;
++			this.updateCalcMasterList(obj.comment);
+ 			var resolved = this.getComment(id);
+ 			if (resolved) {
+ 				var resolvedObj;
+@@ -4118,6 +4122,16 @@
+ 		this.sectionProperties.commentList = newOrder;
+ 	}
+ 
++	// 한자리: 시트를 바꾸면 이 목록으로 카드를 다시 만든다. 고친 것을 넣지 않으면 옛 글이 돌아온다
++	private updateCalcMasterList(comment: any): void {
++		if (app.map._docLayer._docType !== 'spreadsheet' || !comment)
++			return;
++		const list = this.sectionProperties.calcMasterList;
++		const index = list.findIndex((entry: any) => entry.id == comment.id);
++		if (index >= 0)
++			list[index] = structuredClone(comment);
++	}
++
+ 	// Needed in the case of a document with lots of comments(30K)
+ 	// filters out comments that don't below to current tab.
+ 	// Doing this at this outer level makes a big difference.
+diff --git a/browser/src/canvas/sections/CommentSection.ts b/browser/src/canvas/sections/CommentSection.ts
+--- a/browser/src/canvas/sections/CommentSection.ts
++++ b/browser/src/canvas/sections/CommentSection.ts
+@@ -294,6 +294,7 @@
+ 		this.sectionProperties.nodeModifyText.setAttribute('aria-label', Comment.editCommentLabel);
+ 		this.sectionProperties.nodeModifyText.id = 'annotation-modify-textarea-' + this.sectionProperties.data.id;
+ 		this.sectionProperties.contentText = window.L.DomUtil.create('div', '', this.sectionProperties.contentNode);
++		this.sectionProperties.repliesNode = window.L.DomUtil.create('div', '', this.sectionProperties.contentNode);
+ 		this.sectionProperties.nodeReply = window.L.DomUtil.create('div', 'cool-annotation-edit' + ' reply-annotation', this.sectionProperties.wrapper);
+ 		this.sectionProperties.nodeReplyText = window.L.DomUtil.create('div', 'cool-annotation-textarea', this.sectionProperties.nodeReply);
+ 		this.createReplyHint(this.sectionProperties.nodeReply);
+@@ -801,6 +802,11 @@
+ 		else
+ 			contentRaw = this.sectionProperties.data.text ? this.sectionProperties.data.text: '';
+ 
++		// 한자리: 엑셀의 답글은 따로 된 카드가 아니라 이 카드 안에 보인다
++		const replies: any[] = this.sectionProperties.data.replies || [];
++		if (replies.length)
++			contentRaw += JSON.stringify(replies);
++
+ 		if (this.sectionProperties.lastContentRaw === contentRaw) contentModified = false;
+ 
+ 		// happens when comment anchor is moved due to typing in the same paragraph
+@@ -808,6 +814,23 @@
+ 
+ 		this.sectionProperties.lastContentRaw = contentRaw;
+ 
++		this.sectionProperties.repliesNode.replaceChildren(...replies.map((reply: any) => {
++			const node = document.createElement('div');
++			node.className = 'hanjari-annotation-reply';
++			const add = (className: string, text: string) => {
++				const child = document.createElement('div');
++				child.className = className;
++				child.innerText = text;
++				node.appendChild(child);
++			};
++			const date = new Date(reply.dateTimeUtc);
++			add('cool-annotation-content-author', reply.author);
++			add('cool-annotation-date', isNaN(date.getTime()) ? '' : date.toLocaleDateString((<any>String).locale,
++				{ weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: 'numeric' }));
++			add('hanjari-annotation-reply-text', reply.text);
++			return node;
++		}));
++
+ 		if (this.sectionProperties.data.html)
+ 			// eslint-disable-next-line no-restricted-syntax -- sanitized markup
+ 			this.sectionProperties.contentText.innerHTML = app.LOUtil.sanitize(this.sectionProperties.data.html);
+@@ -1414,6 +1437,7 @@
+ 				entries.push({ text: _('Modify'), type: 'action', id: 'modify', pos: String(pos++) });
+ 
+ 			if ((docLayer._docType === 'text' && isShown('.uno:ReplyComment'))
++				|| (docLayer._docType === 'spreadsheet' && isShown('.uno:ReplyComment'))
+ 				|| (docLayer._docType === 'presentation' && isShown('.uno:ReplyToAnnotation')))
+ 				entries.push({ text: _('Reply'), type: 'action', id: 'reply', pos: String(pos++) });
+ 
+@@ -1968,7 +1992,9 @@
+ 				this.sectionProperties.contentText.uneditedHTML = this.sectionProperties.contentText.origHTML;
+ 			if (!this.sectionProperties.contentText.uneditedText)
+ 				this.sectionProperties.contentText.uneditedText = this.sectionProperties.contentText.origText;
+-			cool.CommentSection.autoSavedComment = this;
++			// 한자리: 엑셀의 답글은 새 카드로 오지 않으므로, 이것을 켜면 원래 코멘트의 고치기 칸이 열린다
++			if (app.map._docLayer._docType !== 'spreadsheet')
++				cool.CommentSection.autoSavedComment = this;
+ 			this.onReplyClick(e);
+ 		}
+ 		else {
+diff --git a/engine/sc/inc/postit.hxx b/engine/sc/inc/postit.hxx
+--- a/engine/sc/inc/postit.hxx
++++ b/engine/sc/inc/postit.hxx
+@@ -35,7 +35,7 @@
+ class SdrPage;
+ 
+ class ScDocument;
+-namespace tools { class Rectangle; }
++namespace tools { class Rectangle; class JsonWriter; }
+ struct ScCaptionInitData;
+ 
+ /** A single entry in a threaded comment (root or reply).
+@@ -193,6 +193,8 @@
+     void                UpdateCaptionPos( const ScAddress& rPos );
+ 
+     static OString      NoteRangeToJsonString(const ScDocument& rDoc, const ScAddress& rPos);
++    /// 글머리: 답글들을 화면에 보낸다
++    static void         RepliesToJson(tools::JsonWriter& rJsonWriter, const ScDocument& rDoc, const ScThreadedCommentData& rData);
+ 
+     /** Returns true if this note has been resolved (threaded comment "done" flag). */
+     bool IsResolved() const { return mpThreadedCommentData && mpThreadedCommentData->mbDone; }
+diff --git a/engine/sc/inc/sc.hrc b/engine/sc/inc/sc.hrc
+--- a/engine/sc/inc/sc.hrc
++++ b/engine/sc/inc/sc.hrc
+@@ -477,6 +477,7 @@
+ #define SID_DELETE_NOTE         (SID_API_SLOTS+2)
+ #define SID_INSERT_THREADED_COMMENT  (SID_API_SLOTS+3)
+ #define SID_RESOLVE_THREADED_COMMENT (SID_API_SLOTS+4)
++#define SID_REPLY_THREADED_COMMENT   (SID_API_SLOTS+5) // 글머리
+ 
+ #define SID_PREVIEW_START       (SID_API_SLOTS+20)
+ #define SID_PREVIEW_NEXT        (SID_PREVIEW_START)
+diff --git a/engine/sc/sdi/cellsh.sdi b/engine/sc/sdi/cellsh.sdi
+--- a/engine/sc/sdi/cellsh.sdi
++++ b/engine/sc/sdi/cellsh.sdi
+@@ -254,6 +254,7 @@
+     SID_DELETE_NOTE                     [ ExecMethod = ExecuteEdit; StateMethod = GetState; ]
+     SID_INSERT_THREADED_COMMENT         [ ExecMethod = ExecuteEdit; StateMethod = GetCellState; ]
+     SID_RESOLVE_THREADED_COMMENT        [ ExecMethod = ExecuteEdit; StateMethod = GetState; ]
++    SID_REPLY_THREADED_COMMENT          [ ExecMethod = ExecuteEdit; StateMethod = GetState; ]
+     SID_DEC_INDENT                      [ ExecMethod = ExecuteEdit; StateMethod = GetState; ]
+     SID_INC_INDENT                      [ ExecMethod = ExecuteEdit; StateMethod = GetState; ]
+     SID_SELECT_UNPROTECTED_CELLS        [ ExecMethod = ExecuteEdit;]
+diff --git a/engine/sc/sdi/scalc.sdi b/engine/sc/sdi/scalc.sdi
+--- a/engine/sc/sdi/scalc.sdi
++++ b/engine/sc/sdi/scalc.sdi
+@@ -3641,6 +3641,22 @@
+     GroupId = SfxGroupId::Edit;
+ ]
+ 
++SfxVoidItem ReplyComment SID_REPLY_THREADED_COMMENT
++(SvxPostItIdItem Id SID_ATTR_POSTIT_ID,
++ SvxPostItTextItem Text SID_ATTR_POSTIT_TEXT)
++[
++    AutoUpdate = FALSE,
++    FastCall = TRUE,
++    ReadOnlyDoc = FALSE,
++    Toggle = FALSE,
++    Container = FALSE,
++
++    AccelConfig = FALSE,
++    MenuConfig = FALSE,
++    ToolBoxConfig = FALSE,
++    GroupId = SfxGroupId::Edit;
++]
++
+ SfxVoidItem ResolveComment SID_RESOLVE_THREADED_COMMENT
+ (SvxPostItIdItem Id SID_ATTR_POSTIT_ID)
+ [
+diff --git a/engine/sc/source/ui/docshell/docsh4.cxx b/engine/sc/source/ui/docshell/docsh4.cxx
+--- a/engine/sc/source/ui/docshell/docsh4.cxx
++++ b/engine/sc/source/ui/docshell/docsh4.cxx
+@@ -3199,6 +3199,7 @@
+             if (const auto* pData = pNote->GetThreadedCommentData())
+             {
+                 aAnnotation.put("text", pData->maRoot.maText);
++                ScPostIt::RepliesToJson(aAnnotation, rDocument, *pData);
+                 aAnnotation.put("threaded", "true");
+                 aAnnotation.put("resolved", pNote->IsResolved() ? "true" : "false");
+             }
+diff --git a/engine/sc/source/ui/inc/operation/InsertThreadedCommentOperation.hxx b/engine/sc/source/ui/inc/operation/InsertThreadedCommentOperation.hxx
+--- a/engine/sc/source/ui/inc/operation/InsertThreadedCommentOperation.hxx
++++ b/engine/sc/source/ui/inc/operation/InsertThreadedCommentOperation.hxx
+@@ -37,6 +37,22 @@
+     InsertThreadedCommentOperation(ScDocShell& rDocShell, const ScAddress& rPos,
+                                    const OUString& rText, const OUString* pAuthor, bool bApi);
+ };
++
++/** 글머리: 칸의 코멘트에 답글을 단다. 보통 코멘트(메모)면 스레드 코멘트로 바꿔 단다. */
++class ReplyThreadedCommentOperation : public Operation
++{
++private:
++    ScDocShell& mrDocShell;
++    ScAddress maPos;
++    OUString maText;
++    OUString maAuthor;
++
++    bool runImplementation() override;
++
++public:
++    ReplyThreadedCommentOperation(ScDocShell& rDocShell, const ScAddress& rPos,
++                                  const OUString& rText, const OUString& rAuthor);
++};
+ } // end sc namespace
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/sc/source/ui/operation/InsertThreadedCommentOperation.cxx b/engine/sc/source/ui/operation/InsertThreadedCommentOperation.cxx
+--- a/engine/sc/source/ui/operation/InsertThreadedCommentOperation.cxx
++++ b/engine/sc/source/ui/operation/InsertThreadedCommentOperation.cxx
+@@ -24,6 +24,7 @@
+ #include <document.hxx>
+ #include <drwlayer.hxx>
+ #include <editable.hxx>
++#include <globstr.hrc>
+ #include <postit.hxx>
+ #include <scresid.hxx>
+ #include <strings.hrc>
+@@ -31,6 +32,94 @@
+ 
+ namespace sc
+ {
++namespace
++{
++OUString lcl_GetPersonId(ScDocument& rDoc, const OUString& aAuthor)
++{
++    // Resolve the person entry; create one with a stable UUIDv5 derived from
++    // the author name so the same user gets the same person-id across documents.
++    OUString aPersonId;
++    for (const auto& rPerson : rDoc.GetPersonList())
++    {
++        if (rPerson.maDisplayName == aAuthor)
++        {
++            aPersonId = rPerson.maId;
++            break;
++        }
++    }
++    if (aPersonId.isEmpty())
++    {
++        // Namespace string is wire-stable; changing it remaps every existing
++        // document's person-ids and breaks author matching on reopen.
++        OString aInput = "CollaboraOffice:ThreadedCommentPerson:"
++                         + OUStringToOString(aAuthor, RTL_TEXTENCODING_UTF8);
++        ::std::vector<sal_uInt8> aDigest{ ::comphelper::Hash::calculateHash(
++            aInput.getStr(), aInput.getLength(), ::comphelper::HashType::SHA1) };
++        aDigest[6] = (aDigest[6] & 0x0F) | 0x50; // version 5
++        aDigest[8] = (aDigest[8] & 0x3F) | 0x80; // variant RFC 4122
++        tools::Guid aPersonGuid(aDigest.data());
++
++        ScPersonData aPerson;
++        aPerson.maId = aPersonGuid.getOUString();
++        aPerson.maDisplayName = aAuthor;
++        aPerson.maUserId = aAuthor;
++        aPerson.maProviderId = u"None"_ustr;
++        aPersonId = aPerson.maId;
++        rDoc.AddPerson(aPerson);
++    }
++    return aPersonId;
++}
++
++/// 글머리: 답글 달기를 되돌린다. 답글은 ScNoteData 밖에 있어 스레드 자료만 바꿔 끼운다
++class UndoReplyThreadedComment : public ScSimpleUndo
++{
++public:
++    UndoReplyThreadedComment(ScDocShell& rDocShell, const ScAddress& rPos,
++                             std::unique_ptr<ScThreadedCommentData> pOld,
++                             std::unique_ptr<ScThreadedCommentData> pNew)
++        : ScSimpleUndo(rDocShell)
++        , maPos(rPos)
++        , mpOld(std::move(pOld))
++        , mpNew(std::move(pNew))
++    {
++    }
++
++    void Undo() override
++    {
++        BeginUndo();
++        apply(mpOld.get());
++        EndUndo();
++    }
++    void Redo() override
++    {
++        BeginRedo();
++        apply(mpNew.get());
++        EndRedo();
++    }
++    void Repeat(SfxRepeatTarget&) override {}
++    bool CanRepeat(SfxRepeatTarget&) const override { return false; }
++    OUString GetComment() const override { return ScResId(STR_UNDO_EDITNOTE); }
++    std::optional<ScRange> getAffectedRange() const override { return ScRange(maPos); }
++
++private:
++    void apply(const ScThreadedCommentData* pData)
++    {
++        ScDocument& rDoc = rDocShell.GetDocument();
++        ScPostIt* pNote = rDoc.GetNote(maPos);
++        if (!pNote)
++            return;
++        pNote->SetThreadedCommentData(pData ? std::make_unique<ScThreadedCommentData>(*pData)
++                                            : nullptr);
++        rDoc.SetStreamValid(maPos.Tab(), false);
++        ScDocShell::KitCommentNotify(KitCommentNotificationType::Modify, rDoc, maPos, pNote);
++    }
++
++    ScAddress maPos;
++    std::unique_ptr<ScThreadedCommentData> mpOld;
++    std::unique_ptr<ScThreadedCommentData> mpNew;
++};
++}
++
+ InsertThreadedCommentOperation::InsertThreadedCommentOperation(ScDocShell& rDocShell,
+                                                                const ScAddress& rPos,
+                                                                const OUString& rText,
+@@ -101,37 +190,7 @@
+         if (aAuthor.isEmpty())
+             aAuthor = ScResId(STR_CHG_UNKNOWN_AUTHOR);
+ 
+-        // Resolve the person entry; create one with a stable UUIDv5 derived from
+-        // the author name so the same user gets the same person-id across documents.
+-        OUString aPersonId;
+-        for (const auto& rPerson : rDoc.GetPersonList())
+-        {
+-            if (rPerson.maDisplayName == aAuthor)
+-            {
+-                aPersonId = rPerson.maId;
+-                break;
+-            }
+-        }
+-        if (aPersonId.isEmpty())
+-        {
+-            // Namespace string is wire-stable; changing it remaps every existing
+-            // document's person-ids and breaks author matching on reopen.
+-            OString aInput = "CollaboraOffice:ThreadedCommentPerson:"
+-                             + OUStringToOString(aAuthor, RTL_TEXTENCODING_UTF8);
+-            ::std::vector<sal_uInt8> aDigest{ ::comphelper::Hash::calculateHash(
+-                aInput.getStr(), aInput.getLength(), ::comphelper::HashType::SHA1) };
+-            aDigest[6] = (aDigest[6] & 0x0F) | 0x50; // version 5
+-            aDigest[8] = (aDigest[8] & 0x3F) | 0x80; // variant RFC 4122
+-            tools::Guid aPersonGuid(aDigest.data());
+-
+-            ScPersonData aPerson;
+-            aPerson.maId = aPersonGuid.getOUString();
+-            aPerson.maDisplayName = aAuthor;
+-            aPerson.maUserId = aAuthor;
+-            aPerson.maProviderId = u"None"_ustr;
+-            aPersonId = aPerson.maId;
+-            rDoc.AddPerson(aPerson);
+-        }
++        const OUString aPersonId = lcl_GetPersonId(rDoc, aAuthor);
+ 
+         auto pThreaded = std::make_unique<ScThreadedCommentData>();
+         pThreaded->maRoot.maGuid = tools::Guid(tools::Guid::Generate).getOUString();
+@@ -172,6 +231,69 @@
+ 
+     return true;
+ }
++
++ReplyThreadedCommentOperation::ReplyThreadedCommentOperation(ScDocShell& rDocShell,
++                                                             const ScAddress& rPos,
++                                                             const OUString& rText,
++                                                             const OUString& rAuthor)
++    : Operation(OperationType::InsertThreadedComment, false, true)
++    , mrDocShell(rDocShell)
++    , maPos(rPos)
++    , maText(rText)
++    , maAuthor(rAuthor)
++{
++}
++
++bool ReplyThreadedCommentOperation::runImplementation()
++{
++    ScDocShellModificator aModificator(mrDocShell);
++    ScDocument& rDoc = mrDocShell.GetDocument();
++    ScAddress aPos = convertAddress(maPos);
++
++    ScEditableTester aTester = ScEditableTester::CreateAndTestBlock(
++        rDoc, aPos.Tab(), aPos.Col(), aPos.Row(), aPos.Col(), aPos.Row());
++    ScPostIt* pNote = rDoc.GetNote(aPos);
++    if (!aTester.IsEditable())
++    {
++        mrDocShell.ErrorMessage(aTester.GetMessageId());
++        return false;
++    }
++    if (!pNote)
++        return false;
++
++    std::unique_ptr<ScThreadedCommentData> pOld;
++    if (const ScThreadedCommentData* pData = pNote->GetThreadedCommentData())
++        pOld = std::make_unique<ScThreadedCommentData>(*pData);
++
++    const OUString aNow = utl::toISO8601(DateTime::CreateSystemUTC().GetUNODateTime());
++    ScThreadedCommentData aNew = pOld ? *pOld : ScThreadedCommentData();
++    if (aNew.maRoot.maGuid.isEmpty())
++    {
++        aNew.maRoot.maGuid = tools::Guid(tools::Guid::Generate).getOUString();
++        aNew.maRoot.maPersonId = lcl_GetPersonId(
++            rDoc, pNote->GetAuthor().isEmpty() ? maAuthor : pNote->GetAuthor());
++        aNew.maRoot.maDateTime = pNote->GetDateUTC().isEmpty() ? aNow : pNote->GetDateUTC();
++        aNew.maRoot.maText = pNote->GetText();
++    }
++
++    ScThreadedCommentEntry aReply;
++    aReply.maGuid = tools::Guid(tools::Guid::Generate).getOUString();
++    aReply.maPersonId = lcl_GetPersonId(rDoc, maAuthor);
++    aReply.maDateTime = aNow;
++    aReply.maText = maText;
++    aNew.maReplies.push_back(aReply);
++
++    pNote->SetThreadedCommentData(std::make_unique<ScThreadedCommentData>(aNew));
++    if (rDoc.IsUndoEnabled())
++        mrDocShell.GetUndoManager()->AddUndoAction(std::make_unique<UndoReplyThreadedComment>(
++            mrDocShell, aPos, std::move(pOld), std::make_unique<ScThreadedCommentData>(aNew)));
++
++    rDoc.SetStreamValid(aPos.Tab(), false);
++    syncSheetViews();
++    aModificator.SetDocumentModified();
++    ScDocShell::KitCommentNotify(KitCommentNotificationType::Modify, rDoc, aPos, pNote);
++    return true;
++}
+ }
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/sc/source/ui/unoobj/docuno.cxx b/engine/sc/source/ui/unoobj/docuno.cxx
+--- a/engine/sc/source/ui/unoobj/docuno.cxx
++++ b/engine/sc/source/ui/unoobj/docuno.cxx
+@@ -1472,6 +1472,7 @@
+         if (const auto* pData = aNote.mpNote->GetThreadedCommentData())
+         {
+             rJsonWriter.put("text", pData->maRoot.maText);
++            ScPostIt::RepliesToJson(rJsonWriter, rDoc, *pData);
+             rJsonWriter.put("threaded", "true");
+             rJsonWriter.put("resolved", aNote.mpNote->IsResolved() ? "true" : "false");
+         }
+@@ -1490,6 +1491,23 @@
+     }
+ }
+ 
++void ScPostIt::RepliesToJson(tools::JsonWriter& rJsonWriter, const ScDocument& rDoc, const ScThreadedCommentData& rData)
++{
++    auto repliesNode = rJsonWriter.startArray("replies");
++    for (const ScThreadedCommentEntry& rReply : rData.maReplies)
++    {
++        auto replyNode = rJsonWriter.startStruct();
++        const ScPersonData* pPerson = rDoc.GetPersonById(rReply.maPersonId);
++        rJsonWriter.put("author", pPerson ? pPerson->maDisplayName : OUString());
++        // 파일의 시각은 UTC인데 표시(Z)가 없을 수 있고, 새로 단 것에는 쉼표 뒤에 나노초가 붙는다
++        OUString aDateTime = rReply.maDateTime.getToken(0, ',');
++        if (!aDateTime.isEmpty() && !aDateTime.endsWith("Z"))
++            aDateTime += "Z";
++        rJsonWriter.put("dateTimeUtc", aDateTime);
++        rJsonWriter.put("text", rReply.maText);
++    }
++}
++
+ OString ScPostIt::NoteRangeToJsonString(const ScDocument& rDoc, const ScAddress& rPos)
+ {
+     SCCOL nX(rPos.Col());
+diff --git a/engine/sc/source/ui/view/cellsh1.cxx b/engine/sc/source/ui/view/cellsh1.cxx
+--- a/engine/sc/source/ui/view/cellsh1.cxx
++++ b/engine/sc/source/ui/view/cellsh1.cxx
+@@ -73,6 +73,7 @@
+ #include <transobj.hxx>
+ #include <drwtrans.hxx>
+ #include <docfunc.hxx>
++#include <operation/InsertThreadedCommentOperation.hxx>
+ #include <dociter.hxx>
+ #include <editutil.hxx>
+ #include <viewutil.hxx>
+@@ -3052,6 +3053,40 @@
+             rReq.Done();
+         }
+         break;
++
++        case SID_REPLY_THREADED_COMMENT:
++        {
++            const SvxPostItIdItem* pIdItem = nullptr;
++            const SvxPostItTextItem* pTextItem = nullptr;
++            if (pReqArgs)
++            {
++                pIdItem = pReqArgs->GetItemIfSet(SID_ATTR_POSTIT_ID);
++                pTextItem = pReqArgs->GetItemIfSet(SID_ATTR_POSTIT_TEXT);
++            }
++            if (pIdItem && pTextItem && !pTextItem->GetValue().isEmpty())
++            {
++                const sal_uInt32 nId = pIdItem->GetValue().toUInt32();
++                std::vector<sc::NoteEntry> aNotes;
++                GetViewData().GetDocument().GetAllNoteEntries(aNotes);
++                for (const auto& rEntry : aNotes)
++                {
++                    if (rEntry.mpNote->GetId() != nId)
++                        continue;
++                    OUString aAuthor = comphelper::COKit::isActive()
++                                           ? pTabViewShell->GetKitAuthor()
++                                           : SvtUserOptions().GetFullName();
++                    if (aAuthor.isEmpty())
++                        aAuthor = ScResId(STR_CHG_UNKNOWN_AUTHOR);
++                    sc::ReplyThreadedCommentOperation aOperation(
++                        *GetViewData().GetDocShell(), rEntry.maPos, pTextItem->GetValue(),
++                        aAuthor);
++                    aOperation.run();
++                    break;
++                }
++            }
++            rReq.Done();
++        }
++        break;
+ 
+         case SID_RESOLVE_THREADED_COMMENT:
+         {

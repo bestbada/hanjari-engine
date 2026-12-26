@@ -1,0 +1,274 @@
+PPT의 답글을 원래 코멘트에 합치지 않고 따로 단다. sd의 tiledrendering 시험 testCommentCallbacks는 옛 합치기를 기대하므로 돌리면 실패한다.
+
+diff --git a/browser/src/canvas/sections/CommentListSection.ts b/browser/src/canvas/sections/CommentListSection.ts
+--- a/browser/src/canvas/sections/CommentListSection.ts
++++ b/browser/src/canvas/sections/CommentListSection.ts
+@@ -2809,6 +2809,8 @@
+ 
+ 		if (comment.parentId)
+ 			comment.parent = String(comment.parentId);
++		else if (app.map._docLayer._docType === 'presentation')
++			comment.parent = '0';
+ 
+ 		if (comment.rectangle) {
+ 			comment.rectangle = this.stringToRectangles(comment.rectangle)[0]; // This is the position of the marker (Impress & Draw).
+@@ -3859,6 +3861,8 @@
+ 
+ 		if (app.map._docLayer._docType === 'text')
+ 			this.orderTextComments();
++		else if (app.map._docLayer._docType === 'presentation')
++			this.orderSlideComments();
+ 
+ 		// idIndexMap is now invalid, update it.
+ 		this.updateIdIndexMap();
+@@ -4065,6 +4069,33 @@
+ 		}.bind(this));
+ 	}
+ 
++	// 한자리: 맨 위 코멘트를 옮기면 답글과 자리가 갈리므로, 답글은 늘 그 코멘트 바로 뒤에 단 차례로 놓는다
++	private orderSlideComments() {
++		const list: Comment[] = this.sectionProperties.commentList;
++		const ids = new Set(list.map((comment: Comment) => comment.sectionProperties.data.id));
++		for (const comment of list) {
++			if (!comment.isRootComment() && !ids.has(comment.sectionProperties.data.parent))
++				comment.setAsRootComment();
++		}
++
++		// PDF에서 온 문서는 답글이 여러 단계일 수 있어 맨 위까지 따라간다. 고리면 제 자리에 남긴다
++		const rootId = (comment: Comment) => {
++			let current = comment;
++			for (let step = 0; step < list.length && !current.isRootComment(); step++)
++				current = list.find((other: Comment) => other.sectionProperties.data.id === current.sectionProperties.data.parent);
++			return (current.isRootComment() ? current : comment).sectionProperties.data.id;
++		};
++		const threads = new Map<any, Comment[]>();
++		for (const comment of list) {
++			const id = rootId(comment);
++			threads.set(id, (threads.get(id) || []).concat(comment));
++		}
++		// 맨 위 코멘트가 먼저, 답글은 단 차례(번호는 단 차례로 커진다)
++		this.sectionProperties.commentList = Array.from(threads.values()).flatMap((thread: Comment[]) =>
++			thread.sort((a: Comment, b: Comment) => Number(b.isRootComment()) - Number(a.isRootComment())
++				|| Number(a.sectionProperties.data.id) - Number(b.sectionProperties.data.id)));
++	}
++
+ 	private orderTextComments() {
+ 		var newOrder = [];
+ 		const ids = new Set(this.sectionProperties.commentList.map(
+@@ -4176,7 +4207,7 @@
+ 				this.idIndexMap.set(commentSection.sectionProperties.data.id, i);
+ 			}
+ 
+-			if (app.map._docLayer._docType === 'text')
++			if (app.map._docLayer._docType === 'text' || app.map._docLayer._docType === 'presentation')
+ 				this.addUpdateChildGroups();
+ 
+ 			this.orderCommentList();
+diff --git a/browser/src/canvas/sections/CommentSection.ts b/browser/src/canvas/sections/CommentSection.ts
+--- a/browser/src/canvas/sections/CommentSection.ts
++++ b/browser/src/canvas/sections/CommentSection.ts
+@@ -305,7 +305,8 @@
+ 
+ 		this.sectionProperties.container.style.visibility = 'hidden';
+ 
+-		if (this.sectionProperties.commentMarkerSubSection === null && app.map._docLayer._docType === 'presentation' || app.map._docLayer._docType === 'drawing')
++		// 한자리: PPT의 답글은 맨 위 코멘트의 표식 하나를 함께 쓴다
++		if (this.sectionProperties.commentMarkerSubSection === null && app.map._docLayer._docType === 'presentation' && !Number(this.sectionProperties.data.parentId) || app.map._docLayer._docType === 'drawing')
+ 			this.createMarkerSubSection();
+ 
+ 		this.doPendingInitializationInView();
+@@ -1412,7 +1413,8 @@
+ 			if (isAuthor && isShown('.uno:EditAnnotation'))
+ 				entries.push({ text: _('Modify'), type: 'action', id: 'modify', pos: String(pos++) });
+ 
+-			if (docLayer._docType === 'text' && isShown('.uno:ReplyComment'))
++			if ((docLayer._docType === 'text' && isShown('.uno:ReplyComment'))
++				|| (docLayer._docType === 'presentation' && isShown('.uno:ReplyToAnnotation')))
+ 				entries.push({ text: _('Reply'), type: 'action', id: 'reply', pos: String(pos++) });
+ 
+ 			if (canRemove && isShown(removeUno))
+@@ -1424,7 +1426,9 @@
+ 
+ 			const isNonWriterComponent = ['spreadsheet', 'drawing', 'presentation'].includes(docLayer._docType);
+ 			if (canModerate
+-				&& (docLayer._docType === 'text' || (isNonWriterComponent && data.threaded))
++				// 한자리: pptx에서는 맨 위 코멘트만 해결할 수 있다(답글의 상태는 파일에 안 남는다)
++				&& (docLayer._docType === 'text' || (isNonWriterComponent && data.threaded
++					&& !(docLayer._docType === 'presentation' && Number(data.parentId))))
+ 				&& isShown('.uno:ResolveComment'))
+ 				entries.push({
+ 					text: data.resolved === 'false' ? _('Resolve') : _('Unresolve'),
+diff --git a/engine/sd/source/ui/annotations/annotationmanager.cxx b/engine/sd/source/ui/annotations/annotationmanager.cxx
+--- a/engine/sd/source/ui/annotations/annotationmanager.cxx
++++ b/engine/sd/source/ui/annotations/annotationmanager.cxx
+@@ -707,81 +707,54 @@
+             sReplyText = static_cast<const SvxPostItTextItem*>( pPoolItem )->GetValue();
+     }
+ 
+-    auto* pTextApi = getTextApiObject( xAnnotation );
+-    if( !pTextApi )
++    SdPage* pPage = xAnnotation ? static_cast<SdPage*>(xAnnotation->getPage()) : nullptr;
++    if (!pPage)
+         return;
+ 
+-    if (mpDoc->IsUndoEnabled())
+-        mpDoc->BegUndo(SdResId(STR_ANNOTATION_REPLY));
+-
+-    if (xAnnotation)
+-    {
+-        auto pSdAnnotation = static_cast<sd::Annotation*>(xAnnotation.get());
+-        pSdAnnotation->createChangeUndo();
+-    }
+-
+-    ::Outliner aOutliner( GetAnnotationPool(),OutlinerMode::TextObject );
+-
+-    SdDrawDocument::SetCalcFieldValueHdl( &aOutliner );
+-    aOutliner.SetUpdateLayout( true );
+-
+-    OUString aStr(SdResId(STR_ANNOTATION_REPLY));
+-    OUString sAuthor( xAnnotation->getAuthor() );
+-    if( sAuthor.isEmpty() )
+-        sAuthor = SdResId( STR_ANNOTATION_NOAUTHOR );
+-
+-    aStr = aStr.replaceFirst("%1", sAuthor) +
+-        " (" + getAnnotationDateTimeString( xAnnotation ) + "): \"";
+-
+-    OUString sQuote( pTextApi->GetText() );
++    // 글머리: 원본은 답글을 원래 코멘트의 글에 인용문으로 합쳤다. 기존 한자리와 PowerPoint처럼 따로 단다.
++    // 파일에는 답글이 한 단계뿐이라 답글에 단 답글도 맨 위 코멘트에 단다.
++    if (rtl::Reference<sdr::annotation::Annotation> xRoot
++        = GetAnnotationById(xAnnotation->GetParentId()))
++        xAnnotation = xRoot;
+ 
+-    if( sQuote.isEmpty() )
+-        sQuote = u"..."_ustr;
+-    aStr += sQuote + "\"\n";
+-
+-    for( sal_Int32 nIdx = 0; nIdx >= 0; )
+-        aOutliner.Insert(aStr.getToken(0, '\n', nIdx), EE_PARA_MAX, -1);
++    if (mpDoc->IsUndoEnabled())
++        mpDoc->BegUndo(SdResId(STR_ANNOTATION_UNDO_INSERT));
+ 
+-    if( aOutliner.GetParagraphCount() > 1 )
++    if (!xAnnotation->IsThreaded())
+     {
+-        SfxItemSet aAnswerSet( aOutliner.GetEmptyItemSet() );
+-        aAnswerSet.Put(SvxPostureItem(ITALIC_NORMAL,EE_CHAR_ITALIC));
+-
+-        ESelection aSel;
+-        aSel.end.nPara = aOutliner.GetParagraphCount() - 2;
+-        aSel.end.nIndex = aOutliner.GetText( aSel.end.nPara ).getLength();
+-
+-        aOutliner.QuickSetAttribs( aAnswerSet, aSel );
++        static_cast<sd::Annotation*>(xAnnotation.get())->createChangeUndo();
++        xAnnotation->SetThreaded(true);
++        KitCommentNotifyAll(sdr::annotation::CommentNotificationType::Modify, *xAnnotation);
+     }
+ 
+-    if (!sReplyText.isEmpty())
+-        aOutliner.Insert(sReplyText);
++    rtl::Reference<sdr::annotation::Annotation> xReply = pPage->createAnnotation();
++    xReply->SetThreaded(true);
++    xReply->SetParentId(xAnnotation->GetId());
+ 
+-    std::optional< OutlinerParaObject > pOPO( aOutliner.CreateParaObject() );
+-    pTextApi->SetText(*pOPO);
++    uno::Reference<text::XText> xText(xReply->getTextRange());
++    xText->setString(sReplyText);
+ 
+-    OUString sReplyAuthor;
+     if (comphelper::COKit::isActive())
+-        sReplyAuthor = mrBase.GetKitAuthor();
++        xReply->setAuthor(mrBase.GetKitAuthor());
+     else
+     {
+         SvtUserOptions aUserOptions;
+-        sReplyAuthor = aUserOptions.GetFullName();
+-        xAnnotation->setInitials( aUserOptions.GetID() );
++        xReply->setAuthor(aUserOptions.GetFullName());
++        xReply->setInitials(aUserOptions.GetID());
+     }
++    stampWithCurrentTime(xReply);
++    xReply->setPosition(xAnnotation->getPosition());
++    xReply->setSize(xAnnotation->getSize());
+ 
+-    xAnnotation->setAuthor( sReplyAuthor );
+-    // set current time to reply
+-    stampWithCurrentTime(xAnnotation);
++    pPage->addAnnotation(xReply, -1);
+ 
+-    // Tell our COKit clients about this (comment modification)
+-    KitCommentNotifyAll(sdr::annotation::CommentNotificationType::Modify, *xAnnotation);
+-
+-    if( mpDoc->IsUndoEnabled() )
++    if (mpDoc->IsUndoEnabled())
+         mpDoc->EndUndo();
+ 
++    KitCommentNotifyAll(sdr::annotation::CommentNotificationType::Add, *xReply);
++
+     UpdateTags(true);
+-    SelectAnnotation( xAnnotation, isVisibleAnnotations() );
++    SelectAnnotation(xReply, isVisibleAnnotations());
+ }
+ 
+ void AnnotationManagerImpl::DeleteAnnotation(rtl::Reference<sdr::annotation::Annotation> const& xAnnotation )
+@@ -793,6 +766,14 @@
+         if( mpDoc->IsUndoEnabled() )
+             mpDoc->BegUndo( SdResId( STR_ANNOTATION_UNDO_DELETE ) );
+ 
++        // 글머리: 코멘트를 지우면 그 답글도 지운다. 남기면 저마다 따로 된 코멘트가 된다
++        const sdr::annotation::AnnotationVector aAnnotations(pPage->getAnnotations());
++        for (auto const& xReply : aAnnotations)
++        {
++            if (xReply->GetParentId() == xAnnotation->GetId())
++                pPage->removeAnnotation(xReply);
++        }
++
+         pPage->removeAnnotation( xAnnotation );
+ 
+         if( mpDoc->IsUndoEnabled() )
+diff --git a/engine/svx/source/svdraw/svdpage.cxx b/engine/svx/source/svdraw/svdpage.cxx
+--- a/engine/svx/source/svdraw/svdpage.cxx
++++ b/engine/svx/source/svdraw/svdpage.cxx
+@@ -20,6 +20,7 @@
+ #include <memory>
+ #include <cassert>
+ #include <set>
++#include <unordered_map>
+ #include <unordered_set>
+ 
+ #include <svx/svdpage.hxx>
+@@ -201,6 +202,10 @@
+         ? getSdrPageFromSdrObjList()->getSdrModelFromSdrPage()
+         : getSdrObjectFromSdrObjList()->getSdrModelFromSdrObject());
+ 
++    // 글머리: 복제한 코멘트는 새 번호를 받으므로 답글이 가리키는 번호도 새 번호로 바꾼다
++    std::unordered_map<sal_uInt64, sal_uInt64> aNewAnnotationIds;
++    std::vector<rtl::Reference<sdr::annotation::Annotation>> aNewAnnotations;
++
+     for (const rtl::Reference<SdrObject>& pSourceObject : rSrcList)
+     {
+         rtl::Reference<SdrObject> pTargetObject(pSourceObject->CloneSdrObject(rTargetSdrModel));
+@@ -218,6 +223,9 @@
+                 xNewAnnotation = pSourceObject->getAnnotationData()->mxAnnotation->clone(pPage);
+                 pTargetObject->getAnnotationData()->mxAnnotation = xNewAnnotation;
+                 pPage->addAnnotationNoNotify(xNewAnnotation, -1);
++                aNewAnnotationIds[pSourceObject->getAnnotationData()->mxAnnotation->GetId()]
++                    = xNewAnnotation->GetId();
++                aNewAnnotations.push_back(xNewAnnotation);
+             }
+         }
+ #ifdef DBG_UTIL
+@@ -228,6 +236,12 @@
+ #endif
+     }
+ 
++    for (auto const& xAnnotation : aNewAnnotations)
++    {
++        const auto aParent = aNewAnnotationIds.find(xAnnotation->GetParentId());
++        xAnnotation->SetParentId(aParent == aNewAnnotationIds.end() ? 0 : aParent->second);
++    }
++
+     // Wires up the connections
+     aCloneList.CopyConnections();
+ #ifdef DBG_UTIL
