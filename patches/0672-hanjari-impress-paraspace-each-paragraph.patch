@@ -1,0 +1,98 @@
+diff --git a/engine/sd/source/ui/view/drtxtob1.cxx b/engine/sd/source/ui/view/drtxtob1.cxx
+--- a/engine/sd/source/ui/view/drtxtob1.cxx
++++ b/engine/sd/source/ui/view/drtxtob1.cxx
+@@ -25,7 +25,11 @@
+ #include <svx/sdtagitm.hxx>
+ #include <svx/selectioncontroller.hxx>
+ #include <svx/strings.hrc>
++#include <svx/sdr/properties/properties.hxx>
++#include <svx/svdetc.hxx>
++#include <svx/svditer.hxx>
+ #include <svx/svdoashp.hxx>
++#include <svx/svdotable.hxx>
+ #include <svx/svdoutl.hxx>
+ #include <svx/svdundo.hxx>
+ 
+@@ -99,6 +103,73 @@
+            && !(pPage->hasAnimationNode() && pPage->getMainSequence()->hasEffect(rObj.getUnoShape()));
+ }
+ 
++// 글머리: 문단 위아래 간격을 1mm씩 늘리거나 줄인 값
++SvxULSpaceItem lcl_StepParaSpace(const SvxULSpaceItem& rOld, bool bIncrease)
++{
++    SvxULSpaceItem aNew(rOld);
++    const int nStep = bIncrease ? 100 : -100;
++    aNew.SetUpper(static_cast<sal_uInt16>(std::max(0, rOld.GetUpper() + nStep)));
++    aNew.SetLower(static_cast<sal_uInt16>(std::max(0, rOld.GetLower() + nStep)));
++    return aNew;
++}
++
++// 글머리: 통째로 고른 도형의 문단 간격을 문단마다 제 값에서 바꾼다. 표는 고른 칸만 바꿔야 해서 하지 않고 false를 돌려준다
++bool lcl_StepMarkedParaSpace(::sd::View& rView, bool bIncrease)
++{
++    const SdrMarkList& rMarkList = rView.GetMarkedObjectList();
++    std::vector<SdrTextObj*> aTextObjs;
++    for (size_t i = 0; i < rMarkList.GetMarkCount(); ++i)
++    {
++        SdrObjListIter aIter(*rMarkList.GetMark(i)->GetMarkedSdrObj()->getDiagramSubSelection());
++        while (aIter.IsMore())
++        {
++            SdrObject* pObj = aIter.Next();
++            if (dynamic_cast<sdr::table::SdrTableObj*>(pObj))
++                return false;
++            if (SdrTextObj* pTextObj = DynCastSdrTextObj(pObj))
++                aTextObjs.push_back(pTextObj);
++        }
++    }
++    if (aTextObjs.empty())
++        return false;
++
++    const bool bUndo = rView.IsUndoEnabled();
++    if (bUndo)
++        rView.BegUndo(SvxResId(STR_EditSetAttributes), rMarkList.GetMarkDescription());
++    for (SdrTextObj* pTextObj : aTextObjs)
++    {
++        if (bUndo)
++            rView.AddUndo(rView.GetDoc().GetSdrUndoFactory().CreateUndoAttrObject(*pTextObj, false, true));
++
++        const OutlinerParaObject* pText = pTextObj->GetOutlinerParaObject();
++        if (!pText)
++        {
++            pTextObj->SetMergedItem(lcl_StepParaSpace(pTextObj->GetMergedItem(EE_PARA_ULSPACE), bIncrease));
++            continue;
++        }
++
++        std::unique_ptr<SdrOutliner> pOutliner = SdrMakeOutliner(pText->GetOutlinerMode(), rView.GetDoc());
++        pOutliner->SetText(*pText);
++        const sal_Int32 nParaCount = pOutliner->GetParagraphCount();
++        for (sal_Int32 nPara = 0; nPara < nParaCount; ++nPara)
++        {
++            SfxItemSet aSet(pOutliner->GetParaAttribs(nPara));
++            const SvxULSpaceItem* pOld = aSet.GetItemIfSet(EE_PARA_ULSPACE, false);
++            SfxStyleSheet* pStyle = pOutliner->GetStyleSheet(nPara);
++            if (!pOld)
++                pOld = pStyle ? &pStyle->GetItemSet().Get(EE_PARA_ULSPACE) : &aSet.Get(EE_PARA_ULSPACE);
++            aSet.Put(lcl_StepParaSpace(*pOld, bIncrease));
++            pOutliner->SetParaAttribs(nPara, aSet);
++        }
++        // 도형 자신의 값은 첫 문단의 것이다(TextProperties::ItemSetChanged와 같게)
++        pTextObj->GetProperties().SetObjectItemDirect(pOutliner->GetParaAttribs(0).Get(EE_PARA_ULSPACE));
++        pTextObj->SetOutlinerParaObject(pOutliner->CreateParaObject(0, nParaCount));
++    }
++    if (bUndo)
++        rView.EndUndo();
++    return true;
++}
++
+ bool lcl_CanTurnMarked(const ::sd::View& rView)
+ {
+     const SdrMarkList& rMarkList = rView.GetMarkedObjectList();
+@@ -418,7 +489,7 @@
+                 pOLV->GetOutliner().UndoActionEnd();
+                 mrViewShell.Invalidate( SID_UNDO );
+             }
+-            else
++            else if (!lcl_StepMarkedParaSpace(*mpView, nSlot == SID_PARASPACE_INCREASE))
+             {
+                 // the following code could be enabled, if I get a correct
+                 // DontCare status from JOE.

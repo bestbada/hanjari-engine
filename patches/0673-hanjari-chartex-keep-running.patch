@@ -1,0 +1,64 @@
+diff --git a/engine/embeddedobj/source/commonembedding/embedobj.cxx b/engine/embeddedobj/source/commonembedding/embedobj.cxx
+--- a/engine/embeddedobj/source/commonembedding/embedobj.cxx
++++ b/engine/embeddedobj/source/commonembedding/embedobj.cxx
+@@ -33,6 +33,9 @@
+ #include <com/sun/star/awt/XTopWindow.hpp>
+ #include <com/sun/star/awt/XWindowPeer.hpp>
+ #include <com/sun/star/beans/XPropertySet.hpp>
++#include <com/sun/star/chart2/XChartDocument.hpp>
++#include <com/sun/star/chart2/XChartTypeContainer.hpp>
++#include <com/sun/star/chart2/XCoordinateSystemContainer.hpp>
+ #include <com/sun/star/container/XIndexAccess.hpp>
+ #include <com/sun/star/io/IOException.hpp>
+ #include <com/sun/star/util/XCloseable.hpp>
+@@ -70,6 +73,38 @@
+ 
+ namespace {
+ 
++// 글머리: ODF에 없는 새 차트 종류(깔때기·폭포 등)인지. 내렸다 다시 읽으면 차트가 사라진다
++bool lcl_IsChartLostInOdf( const cpo::uno::Reference< cpo::uno::XInterface >& xComponent )
++{
++    cpo::uno::Reference< css::chart2::XChartDocument > xChart( xComponent, cpo::uno::UNO_QUERY );
++    if ( !xChart.is() )
++        return false;
++    cpo::uno::Reference< css::chart2::XCoordinateSystemContainer > xDiagram(
++        xChart->getFirstDiagram(), cpo::uno::UNO_QUERY );
++    if ( !xDiagram.is() )
++        return false;
++    for ( const auto& xSystem : xDiagram->getCoordinateSystems() )
++    {
++        cpo::uno::Reference< css::chart2::XChartTypeContainer > xTypes( xSystem, cpo::uno::UNO_QUERY );
++        if ( !xTypes.is() )
++            continue;
++        for ( const auto& xType : xTypes->getChartTypes() )
++        {
++            const OUString aType( xType->getChartType() );
++            if ( aType == "com.sun.star.chart2.BoxWhiskerChartType"
++                 || aType == "com.sun.star.chart2.ClusteredColumnChartType"
++                 || aType == "com.sun.star.chart2.FunnelChartType"
++                 || aType == "com.sun.star.chart2.ParetoLineChartType"
++                 || aType == "com.sun.star.chart2.RegionMapChartType"
++                 || aType == "com.sun.star.chart2.SunburstChartType"
++                 || aType == "com.sun.star.chart2.TreemapChartType"
++                 || aType == "com.sun.star.chart2.WaterfallChartType" )
++                return true;
++        }
++    }
++    return false;
++}
++
+ // tdf#157943 / tdf#126742: locate the visible top-level frame loaded from
+ // sLinkURL, or null. Hidden frames are skipped (caller routes them to the
+ // warn path). Comparison mirrors LoadEnv::impl_searchAlreadyLoaded.
+@@ -691,6 +726,11 @@
+ 
+     sal_Int32 nOldState = m_nObjectState;
+ 
++    // 글머리: 새 차트는 내리지 않고 열린 채로 둔다
++    if ( nNewState == embed::EmbedStates::LOADED && nOldState != embed::EmbedStates::LOADED
++         && lcl_IsChartLostInOdf( m_xDocHolder->GetComponent() ) )
++        nNewState = embed::EmbedStates::RUNNING;
++
+     if ( m_nTargetState != -1 )
+     {
+         // means that the object is currently trying to reach the target state
