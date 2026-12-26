@@ -1,0 +1,25 @@
+diff --git a/engine/desktop/source/lib/init.cxx b/engine/desktop/source/lib/init.cxx
+--- a/engine/desktop/source/lib/init.cxx
++++ b/engine/desktop/source/lib/init.cxx
+@@ -5023,7 +5023,7 @@
+ 
+     if (name == u".uno:Save")
+     {
+-        return pViewShell->IsAllowChangeComments() || pViewShell->IsAllowManageRedlines();
++        return true; // 글머리: 보기 모드에서 닫을 때의 "저장". dispatch.cxx와 같이 바꾼다
+     }
+ 
+     if (name == u".uno:TransformDialog")
+diff --git a/engine/sfx2/source/control/dispatch.cxx b/engine/sfx2/source/control/dispatch.cxx
+--- a/engine/sfx2/source/control/dispatch.cxx
++++ b/engine/sfx2/source/control/dispatch.cxx
+@@ -1514,6 +1514,9 @@
+ static bool IsCommandAllowedInKitReadOnlyViewMode(std::u16string_view commandName,
+                                                   const SfxViewShell& viewShell)
+ {
++    // 글머리: 고친 문서를 보기 모드로 바꾼 뒤 닫을 때도 "저장"이 되어야 한다
++    if (commandName == u".uno:Save")
++        return true;
+     if (viewShell.IsAllowChangeComments()
+         && (IsCommentCommand(commandName) || commandName == u".uno:Save"))
+         return true;

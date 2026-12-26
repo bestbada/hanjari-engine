@@ -1,0 +1,23 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -4345,6 +4345,19 @@
+ 	filter: invert(.95)
+ }
+ 
++/* 글머리: filter를 준 그림은 고른 칸의 테두리를 덮으므로 테두리를 그림 위에 한 번 더 그린다 */
++[data-theme='dark'] #SpecialCharactersDialog .ui-iconview-entry.selected::after,
++[data-theme='dark'] #ColumnPage #column-iconview .ui-iconview-entry.selected::after {
++	content: '';
++	position: absolute;
++	inset: -1px;
++	z-index: 1;
++	pointer-events: none;
++	border-radius: var(--border-radius);
++	outline: 2px solid var(--color-primary);
++	outline-offset: -2px;
++}
++
+ /* Position and Size dialog - drawing area images */
+ [data-theme='dark'] #CTL_POSRECT img.ui-drawing-area,
+ [data-theme='dark'] #CTL_SIZERECT img.ui-drawing-area,

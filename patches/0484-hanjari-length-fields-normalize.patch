@@ -1,0 +1,105 @@
+diff --git a/engine/sc/source/ui/drawfunc/slicer.cxx b/engine/sc/source/ui/drawfunc/slicer.cxx
+--- a/engine/sc/source/ui/drawfunc/slicer.cxx
++++ b/engine/sc/source/ui/drawfunc/slicer.cxx
+@@ -1277,12 +1277,23 @@
+     std::unique_ptr<weld::Label> mxError;
+     std::unique_ptr<weld::Button> mxOk;
+ 
++    /// 길이 칸은 소수 자릿수만큼 곱한 값을 주고받는다
++    static void setLength(weld::MetricSpinButton& rField, tools::Long nValue)
++    {
++        rField.set_value(rField.normalize(nValue), FieldUnit::MM_100TH);
++    }
++
++    static tools::Long readLength(const weld::MetricSpinButton& rField)
++    {
++        return static_cast<tools::Long>(rField.denormalize(rField.get_value(FieldUnit::MM_100TH)));
++    }
++
+     std::unique_ptr<weld::MetricSpinButton> weldLength(const OUString& rId, tools::Long nMin,
+                                                        tools::Long nMax, tools::Long nValue)
+     {
+         auto xField = m_xBuilder->weld_metric_spin_button(rId, FieldUnit::CM);
+-        xField->set_range(nMin, nMax, FieldUnit::MM_100TH);
+-        xField->set_value(nValue, FieldUnit::MM_100TH);
++        xField->set_range(xField->normalize(nMin), xField->normalize(nMax), FieldUnit::MM_100TH);
++        setLength(*xField, nValue);
+         xField->save_value();
+         return xField;
+     }
+@@ -1290,9 +1301,7 @@
+     /// 창은 0.01 cm까지만 보이므로 손대지 않은 값은 처음 것을 쓴다
+     static tools::Long getLength(const weld::MetricSpinButton& rField, tools::Long nOld)
+     {
+-        return rField.get_value_changed_from_saved()
+-                   ? static_cast<tools::Long>(rField.get_value(FieldUnit::MM_100TH))
+-                   : nOld;
++        return rField.get_value_changed_from_saved() ? readLength(rField) : nOld;
+     }
+ 
+     tools::Long getWidth() const { return getLength(*mxWidth, maSettings.maRect.GetWidth()); }
+@@ -1310,7 +1319,7 @@
+             .mnCellWidth;
+     }
+ 
+-    void updateButtonWidth() { mxButtonWidth->set_value(getButtonWidth(), FieldUnit::MM_100TH); }
++    void updateButtonWidth() { setLength(*mxButtonWidth, getButtonWidth()); }
+ 
+     void updateNoData()
+     {
+@@ -1454,9 +1463,9 @@
+     if (mxRatio->get_active())
+     {
+         if (&rField == mxWidth.get())
+-            mxHeight->set_value(std::lround(getWidth() * mfRatio), FieldUnit::MM_100TH);
++            setLength(*mxHeight, std::lround(getWidth() * mfRatio));
+         else if (&rField == mxHeight.get() && mfRatio > 0)
+-            mxWidth->set_value(std::lround(getHeight() / mfRatio), FieldUnit::MM_100TH);
++            setLength(*mxWidth, std::lround(getHeight() / mfRatio));
+     }
+     updateButtonWidth();
+ }
+@@ -1464,12 +1473,10 @@
+ IMPL_LINK_NOARG(SettingsDialog, ButtonWidthHdl, weld::MetricSpinButton&, void)
+ {
+     // 단추의 너비는 저장되지 않는다. 그 너비가 나오게 슬라이서의 너비를 바꾼다
+-    const tools::Long nWanted
+-        = static_cast<tools::Long>(mxButtonWidth->get_value(FieldUnit::MM_100TH));
+-    mxWidth->set_value(getWidth() + (nWanted - getButtonWidth()) * mxColumns->get_value(),
+-                       FieldUnit::MM_100TH);
++    const tools::Long nWanted = readLength(*mxButtonWidth);
++    setLength(*mxWidth, getWidth() + (nWanted - getButtonWidth()) * mxColumns->get_value());
+     if (mxRatio->get_active())
+-        mxHeight->set_value(std::lround(getWidth() * mfRatio), FieldUnit::MM_100TH);
++        setLength(*mxHeight, std::lround(getWidth() * mfRatio));
+ }
+ 
+ IMPL_LINK_NOARG(SettingsDialog, ColumnsHdl, weld::SpinButton&, void) { updateButtonWidth(); }
+diff --git a/engine/sw/source/uibase/uiview/viewling.cxx b/engine/sw/source/uibase/uiview/viewling.cxx
+--- a/engine/sw/source/uibase/uiview/viewling.cxx
++++ b/engine/sw/source/uibase/uiview/viewling.cxx
+@@ -138,9 +138,11 @@
+     {
+         mxAuto->set_active(rItem.IsHyphen());
+         mxCaps->set_active(!rItem.IsNoCapsHyphenation());
+-        mxZone->set_range(0, 55870, FieldUnit::MM_100TH);
+-        mxZone->set_value(o3tl::convert(tools::Long(rItem.GetTextHyphenZone()),
+-                                        o3tl::Length::twip, o3tl::Length::mm100),
++        // 길이 칸은 소수 자릿수만큼 곱한 값을 주고받는다
++        mxZone->set_range(0, mxZone->normalize(55870), FieldUnit::MM_100TH);
++        mxZone->set_value(mxZone->normalize(o3tl::convert(tools::Long(rItem.GetTextHyphenZone()),
++                                                          o3tl::Length::twip,
++                                                          o3tl::Length::mm100)),
+                           FieldUnit::MM_100TH);
+         mxZone->save_value();
+         mxLimit->set_range(0, 255);
+@@ -155,7 +157,8 @@
+         // 창은 0.01 cm까지만 보이므로 손대지 않은 값은 그대로 둔다
+         if (mxZone->get_value_changed_from_saved())
+             aItem.GetTextHyphenZone() = static_cast<sal_uInt16>(o3tl::convert(
+-                mxZone->get_value(FieldUnit::MM_100TH), o3tl::Length::mm100, o3tl::Length::twip));
++                mxZone->denormalize(mxZone->get_value(FieldUnit::MM_100TH)), o3tl::Length::mm100,
++                o3tl::Length::twip));
+         aItem.GetMaxHyphens() = static_cast<sal_uInt8>(mxLimit->get_value());
+         return aItem;
+     }

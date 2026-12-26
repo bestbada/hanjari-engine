@@ -1,0 +1,22 @@
+diff --git a/engine/sc/source/ui/view/drawview.cxx b/engine/sc/source/ui/view/drawview.cxx
+--- a/engine/sc/source/ui/view/drawview.cxx
++++ b/engine/sc/source/ui/view/drawview.cxx
+@@ -19,6 +19,7 @@
+ 
+ #include <com/sun/star/embed/XEmbeddedObject.hpp>
+ 
++#include <editeng/outliner.hxx>
+ #include <svx/svditer.hxx>
+ #include <svx/svdograf.hxx>
+ #include <svx/svdogrp.hxx>
+@@ -551,6 +552,10 @@
+         pGivenOutliner, pGivenOutlinerView, bDontDeleteOutliner,
+         bOnlyOneView, bGrabFocus );
+ 
++    // 글머리: 기존 한자리의 엑셀은 도형 글을 자동 고침하지 않는다(첫 글자 대문자, 둥근 따옴표 등)
++    if (SdrOutliner* pOutliner = bRet ? GetTextEditOutliner() : nullptr)
++        pOutliner->SetControlWord(pOutliner->GetControlWord() & ~EEControlBits::AUTOCORRECT);
++
+     ScTabViewShell* pViewSh = rViewData.GetViewShell();
+ 
+     if (comphelper::COKit::isActive())

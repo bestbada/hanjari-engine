@@ -1,0 +1,15 @@
+diff --git a/engine/sfx2/source/view/viewsh.cxx b/engine/sfx2/source/view/viewsh.cxx
+--- a/engine/sfx2/source/view/viewsh.cxx
++++ b/engine/sfx2/source/view/viewsh.cxx
+@@ -5801,7 +5801,10 @@
+ 
+ void SfxViewShell::viewCallback(COKitCallbackType eType, const OString& pPayload) const
+ {
+-    if (ignoreCOKitViewCallback(eType, pImpl.get()))
++    // 글머리: 슬라이서 목록의 자리는 시트를 그리는 중에 알리므로, 그리는 중의 알림을 버리는 데서 뺀다
++    const bool bSlicers = eType == COKitCallbackType::STATE_CHANGED
++                          && pPayload.startsWith(".uno:HanjariSlicers");
++    if (!bSlicers && ignoreCOKitViewCallback(eType, pImpl.get()))
+         return;
+     if (pImpl->m_pCOKitViewCallback)
+         pImpl->m_pCOKitViewCallback->viewCallback(eType, pPayload);

@@ -1,0 +1,19 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6592,6 +6592,15 @@
+ 	min-width: 0;
+ }
+ 
++/* 글머리: Widget.Edit이 준 fit-content면 칸이 열보다 넓어진다 */
++.hanjari-phone #ConditionalFormatDialog #grid2 > :is(#edcolscalemin, #edcolscalemiddle, #edcolscalemax) {
++	width: auto !important;
++}
++
++.hanjari-phone #ConditionalFormatDialog #grid2 > :is(#edcolscalemin, #edcolscalemiddle, #edcolscalemax) > .ui-edit {
++	min-width: 0;
++}
++
+ .hanjari-phone #ConditionalFormatDialog #grid2 > .menubutton > [id*='-value'] {
+ 	min-width: 0;
+ 	overflow: hidden;
