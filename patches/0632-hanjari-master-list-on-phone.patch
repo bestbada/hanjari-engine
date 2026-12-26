@@ -1,0 +1,12 @@
+diff --git a/engine/solenv/bin/native-code.py b/engine/solenv/bin/native-code.py
+--- a/engine/solenv/bin/native-code.py
++++ b/engine/solenv/bin/native-code.py
+@@ -761,6 +761,8 @@
+     "com_sun_star_comp_sd_InsertSlideController_get_implementation",
+     "com_sun_star_comp_sd_SlideLayoutController_get_implementation",
+     "com_sun_star_comp_sd_DisplayModeController_get_implementation",
++# 빠지면 PPT 디자인 탭의 디자인(마스터) 목록이 빈 칸으로 남는다
++    "com_sun_star_comp_sd_SlideMasterPagesToolBoxControl_get_implementation",
+     "com_sun_star_comp_sd_SlideTransitionsToolBoxControl_get_implementation",
+     "RandomAnimationNode_get_implementation",
+     "org_openoffice_comp_Draw_framework_PanelFactory_get_implementation",

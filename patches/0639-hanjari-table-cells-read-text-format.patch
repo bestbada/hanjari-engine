@@ -1,0 +1,109 @@
+diff --git a/engine/svx/source/inc/cell.hxx b/engine/svx/source/inc/cell.hxx
+--- a/engine/svx/source/inc/cell.hxx
++++ b/engine/svx/source/inc/cell.hxx
+@@ -78,6 +78,9 @@
+     /** 한자리: 칸 자신에 적힌 글자·문단 서식만 지운다. 바탕, 테두리, 글 방향과 회전은 그대로 둔다 */
+     SVX_DLLPRIVATE void ClearTextItems();
+ 
++    /** 글머리: 칸의 서식에 글 조각마다 적힌 서식까지 합쳐 rAttr에 더한다. 파일에서 온 굵기·크기·색은 글 조각에만 있다 */
++    SVX_DLLPRIVATE void MergeAttributes(SfxItemSet& rAttr, bool bOnlyHardAttr);
++
+     SVX_DLLPRIVATE sal_Int32 calcPreferredWidth( const Size aSize );
+     SVX_DLLPRIVATE sal_Int32 getMinimumWidth() const;
+     SVX_DLLPRIVATE sal_Int32 getMinimumHeight();
+diff --git a/engine/svx/source/table/cell.cxx b/engine/svx/source/table/cell.cxx
+--- a/engine/svx/source/table/cell.cxx
++++ b/engine/svx/source/table/cell.cxx
+@@ -31,6 +31,7 @@
+ #include <svl/grabbagitem.hxx>
+ #include <svl/style.hxx>
+ #include <svl/itemset.hxx>
++#include <svl/whiter.hxx>
+ #include <editeng/eeitem.hxx>
+ 
+ #include <utility>
+@@ -40,6 +41,7 @@
+ #include <sdr/properties/textproperties.hxx>
+ #include <sdr/properties/cellproperties.hxx>
+ #include <editeng/outlobj.hxx>
++#include <editeng/editeng.hxx>
+ #include <editeng/writingmodeitem.hxx>
+ #include <svx/sdtfchim.hxx>
+ #include <svx/svdotable.hxx>
+@@ -810,6 +812,44 @@
+ }
+ 
+ 
++void Cell::MergeAttributes(SfxItemSet& rAttr, bool bOnlyHardAttr)
++{
++    auto aMerge = [&rAttr, bOnlyHardAttr](const SfxItemSet& rSet) {
++        SfxWhichIter aIter(rSet);
++        for (sal_uInt16 nWhich = aIter.FirstWhich(); nWhich; nWhich = aIter.NextWhich())
++        {
++            const SfxItemState eState = aIter.GetItemState(false);
++            if (SfxItemState::INVALID == eState)
++                rAttr.InvalidateItem(nWhich);
++            else if (!bOnlyHardAttr || SfxItemState::SET == eState)
++                rAttr.MergeValue(rSet.Get(nWhich));
++        }
++    };
++
++    const SfxItemSet& rCellSet = GetItemSet();
++    const OutlinerParaObject* pParaObject = GetOutlinerParaObject();
++    if (!pParaObject)
++    {
++        aMerge(rCellSet);
++        return;
++    }
++
++    SdrOutliner& rOutliner = static_cast<SdrTextObj&>(GetObject()).ImpGetDrawOutliner();
++    rOutliner.SetText(*pParaObject);
++    const EditEngine& rEngine = rOutliner.GetEditEngine();
++    const sal_Int32 nParaCount = rOutliner.GetParagraphCount();
++    for (sal_Int32 nPara = 0; nPara < nParaCount; ++nPara)
++    {
++        SfxItemSet aSet(rCellSet);
++        // false: 한 문단 안에 섞인 서식은 섞인 채로 넘긴다
++        aSet.Put(rEngine.GetAttribs(nPara, 0, rEngine.GetTextLen(nPara),
++                                    GetAttribsFlags::PARAATTRIBS | GetAttribsFlags::CHARATTRIBS),
++                 false);
++        aMerge(aSet);
++    }
++    rOutliner.Clear();
++}
++
+ void Cell::AddUndo()
+ {
+     SdrObject& rObj = GetObject();
+diff --git a/engine/svx/source/table/tablecontroller.cxx b/engine/svx/source/table/tablecontroller.cxx
+--- a/engine/svx/source/table/tablecontroller.cxx
++++ b/engine/svx/source/table/tablecontroller.cxx
+@@ -2673,27 +2673,7 @@
+             CellRef xCell( mxTable->getCell( nCol, nRow ) );
+             if( xCell.is() && !xCell->isMerged() )
+             {
+-                const SfxItemSet& rSet = xCell->GetItemSet();
+-                SfxWhichIter aIter(rSet);
+-                sal_uInt16 nWhich(aIter.FirstWhich());
+-                while(nWhich)
+-                {
+-                    SfxItemState nState = aIter.GetItemState(false);
+-                    if(!bOnlyHardAttr)
+-                    {
+-                        if(SfxItemState::INVALID == nState)
+-                            rAttr.InvalidateItem(nWhich);
+-                        else
+-                            rAttr.MergeValue(rSet.Get(nWhich));
+-                    }
+-                    else if(SfxItemState::SET == nState)
+-                    {
+-                        const SfxPoolItem& rItem = rSet.Get(nWhich);
+-                        rAttr.MergeValue(rItem);
+-                    }
+-
+-                    nWhich = aIter.NextWhich();
+-                }
++                xCell->MergeAttributes(rAttr, bOnlyHardAttr);
+             }
+         }
+     }

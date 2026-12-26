@@ -1,0 +1,15 @@
+diff --git a/engine/vcl/source/control/edit.cxx b/engine/vcl/source/control/edit.cxx
+--- a/engine/vcl/source/control/edit.cxx
++++ b/engine/vcl/source/control/edit.cxx
+@@ -353,6 +353,11 @@
+             // indicates that no non-native drawing of background should take place
+             mpWindowImpl->mnNativeBackground = ControlPart::Entire;
+         }
++        else
++        {
++            // 글머리: 네이티브 그리기를 끄고 그리는 컨트롤(VCLXWindow::draw)은 바탕을 직접 칠해야 한다
++            mpWindowImpl->mnNativeBackground = ControlPart::NONE;
++        }
+     }
+     else if (ImplUseNativeBorder(rRenderContext, GetStyle()))
+     {

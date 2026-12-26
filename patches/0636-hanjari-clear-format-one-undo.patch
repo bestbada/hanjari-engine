@@ -1,0 +1,19 @@
+diff --git a/engine/svx/source/svdraw/svdedxv.cxx b/engine/svx/source/svdraw/svdedxv.cxx
+--- a/engine/svx/source/svdraw/svdedxv.cxx
++++ b/engine/svx/source/svdraw/svdedxv.cxx
+@@ -2891,11 +2891,15 @@
+         if (!bNoEEItems)
+         {
+             // and now the attributes to the EditEngine
++            // 글머리: 지우기와 넣기를 한 묶음으로 두어 실행 취소 한 번에 돌아오게 한다
+             if (bReplaceAll)
+             {
++                mpTextEditOutlinerView->GetOutliner().UndoActionStart(OLUNDO_ATTR);
+                 mpTextEditOutlinerView->RemoveAttribs(true);
+             }
+             mpTextEditOutlinerView->SetAttribs(rSet);
++            if (bReplaceAll)
++                mpTextEditOutlinerView->GetOutliner().UndoActionEnd();
+ 
+             const Outliner& rTEOutliner = mpTextEditOutlinerView->GetOutliner();
+             if (rTEOutliner.IsModified())

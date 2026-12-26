@@ -1,0 +1,12 @@
+diff --git a/browser/src/control/Control.Toolbar.js b/browser/src/control/Control.Toolbar.js
+--- a/browser/src/control/Control.Toolbar.js
++++ b/browser/src/control/Control.Toolbar.js
+@@ -60,6 +60,8 @@
+ 		// 0x7f maps to all flags except DISABLE set
+ 		valid = 0x7f;
+ 	}
++	// 글머리: 1을 그대로 보내면 1 twip이라 저장본에서 가장 가는 선(hair)이 된다. 기존처럼 thin(0.75pt = 15 twip)으로 보낸다
++	[left, right, bottom, top, horiz, vert] = [left, right, bottom, top, horiz, vert].map((on) => on * 15);
+ 	const params = {
+ 		OuterBorder: {
+ 			type: '[]any',

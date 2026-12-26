@@ -1,0 +1,187 @@
+diff --git a/engine/include/svx/svdtext.hxx b/engine/include/svx/svdtext.hxx
+--- a/engine/include/svx/svdtext.hxx
++++ b/engine/include/svx/svdtext.hxx
+@@ -54,6 +54,9 @@
+     // return a text-specific ItemSet
+     const SfxItemSet& GetItemSet() const;
+ 
++    /** 글머리: 도형(표는 칸)의 서식에 글 조각마다 적힌 글자 서식까지 합쳐 rAttr에 더한다. 파일에서 온 굵기·크기·색은 글 조각에만 있다 */
++    SAL_DLLPRIVATE void MergeAttributes(SfxItemSet& rAttr, bool bOnlyHardAttr);
++
+     /** The fill right under this text: the fill of its table cell, or of its object for any
+         other text. Empty when there is none, and the text then sits on whatever lies behind it.
+     */
+diff --git a/engine/svx/source/inc/cell.hxx b/engine/svx/source/inc/cell.hxx
+--- a/engine/svx/source/inc/cell.hxx
++++ b/engine/svx/source/inc/cell.hxx
+@@ -78,9 +78,6 @@
+     /** 한자리: 칸 자신에 적힌 글자·문단 서식만 지운다. 바탕, 테두리, 글 방향과 회전은 그대로 둔다 */
+     SVX_DLLPRIVATE void ClearTextItems();
+ 
+-    /** 글머리: 칸의 서식에 글 조각마다 적힌 서식까지 합쳐 rAttr에 더한다. 파일에서 온 굵기·크기·색은 글 조각에만 있다 */
+-    SVX_DLLPRIVATE void MergeAttributes(SfxItemSet& rAttr, bool bOnlyHardAttr);
+-
+     SVX_DLLPRIVATE sal_Int32 calcPreferredWidth( const Size aSize );
+     SVX_DLLPRIVATE sal_Int32 getMinimumWidth() const;
+     SVX_DLLPRIVATE sal_Int32 getMinimumHeight();
+diff --git a/engine/svx/source/svdraw/svdedtv1.cxx b/engine/svx/source/svdraw/svdedtv1.cxx
+--- a/engine/svx/source/svdraw/svdedtv1.cxx
++++ b/engine/svx/source/svdraw/svdedtv1.cxx
+@@ -1554,6 +1554,28 @@
+     if(rMarkList.GetMarkCount())
+     {
+         rTargetSet.Put(GetAttrFromMarked(bOnlyHardAttr), false);
++
++        // 글머리: 도형을 통째로 고른 때도 글 조각에 적힌 굵기·크기·색을 보여 준다
++        SfxItemSetFixed<EE_CHAR_START, EE_CHAR_END> aTextSet(GetModel().GetItemPool());
++        for (size_t nMark = 0; nMark < rMarkList.GetMarkCount(); ++nMark)
++        {
++            const SdrObject* pMarked = rMarkList.GetMark(nMark)->GetMarkedSdrObj();
++            if (!pMarked)
++                continue;
++            SdrObjListIter aIter(*pMarked);
++            while (aIter.IsMore())
++            {
++                SdrTextObj* pTextObj = DynCastSdrTextObj(aIter.Next());
++                const sal_Int32 nTextCount = pTextObj ? pTextObj->getTextCount() : 0;
++                for (sal_Int32 nText = 0; nText < nTextCount; ++nText)
++                {
++                    SdrText* pText = pTextObj->getText(nText);
++                    if (pText && pText->GetOutlinerParaObject())
++                        pText->MergeAttributes(aTextSet, bOnlyHardAttr);
++                }
++            }
++        }
++        rTargetSet.Put(aTextSet, false);
+     }
+     else
+     {
+diff --git a/engine/svx/source/svdraw/svdtext.cxx b/engine/svx/source/svdraw/svdtext.cxx
+--- a/engine/svx/source/svdraw/svdtext.cxx
++++ b/engine/svx/source/svdraw/svdtext.cxx
+@@ -19,10 +19,13 @@
+ 
+ #include <svx/svdotext.hxx>
+ #include <svx/svdetc.hxx>
++#include <editeng/editeng.hxx>
++#include <editeng/eeitem.hxx>
+ #include <editeng/outlobj.hxx>
+ #include <svx/svdoutl.hxx>
+ #include <svx/svdmodel.hxx>
+ #include <svl/itemset.hxx>
++#include <svl/whiter.hxx>
+ #include <svx/svdetc.hxx>
+ #include <osl/diagnose.h>
+ #include <libxml/xmlwriter.h>
+@@ -70,6 +73,47 @@
+     return const_cast< SdrText* >(this)->GetObjectItemSet();
+ }
+ 
++void SdrText::MergeAttributes(SfxItemSet& rAttr, bool bOnlyHardAttr)
++{
++    auto aMerge = [&rAttr, bOnlyHardAttr](const SfxItemSet& rSet) {
++        SfxWhichIter aIter(rSet);
++        for (sal_uInt16 nWhich = aIter.FirstWhich(); nWhich; nWhich = aIter.NextWhich())
++        {
++            const SfxItemState eState = aIter.GetItemState(false);
++            if (SfxItemState::INVALID == eState)
++                rAttr.InvalidateItem(nWhich);
++            else if (!bOnlyHardAttr || SfxItemState::SET == eState)
++                rAttr.MergeValue(rSet.Get(nWhich));
++        }
++    };
++
++    const SfxItemSet& rBaseSet = GetItemSet();
++    const OutlinerParaObject* pParaObject = GetOutlinerParaObject();
++    if (!pParaObject)
++    {
++        aMerge(rBaseSet);
++        return;
++    }
++
++    SdrOutliner& rOutliner = mrObject.ImpGetDrawOutliner();
++    rOutliner.SetText(*pParaObject);
++    const EditEngine& rEngine = rOutliner.GetEditEngine();
++    const sal_Int32 nParaCount = rOutliner.GetParagraphCount();
++    for (sal_Int32 nPara = 0; nPara < nParaCount; ++nPara)
++    {
++        // 글자 서식만 덧쓴다. 문단 서식이 섞였다고 넘기면 문단 간격 늘리기 같은 명령이 아무 일도 안 한다
++        SfxItemSetFixed<EE_CHAR_START, EE_CHAR_END> aCharSet(*rBaseSet.GetPool());
++        // false: 한 문단 안에 섞인 서식은 섞인 채로 넘긴다
++        aCharSet.Put(rEngine.GetAttribs(nPara, 0, rEngine.GetTextLen(nPara),
++                                        GetAttribsFlags::PARAATTRIBS | GetAttribsFlags::CHARATTRIBS),
++                     false);
++        SfxItemSet aSet(rBaseSet);
++        aSet.Put(aCharSet, false);
++        aMerge(aSet);
++    }
++    rOutliner.Clear();
++}
++
+ std::optional<DraftFill> SdrText::GetTextSurface() const
+ {
+     // A table cell answers GetItemSet() with its own items, so the fill found here is the fill
+diff --git a/engine/svx/source/table/cell.cxx b/engine/svx/source/table/cell.cxx
+--- a/engine/svx/source/table/cell.cxx
++++ b/engine/svx/source/table/cell.cxx
+@@ -31,7 +31,6 @@
+ #include <svl/grabbagitem.hxx>
+ #include <svl/style.hxx>
+ #include <svl/itemset.hxx>
+-#include <svl/whiter.hxx>
+ #include <editeng/eeitem.hxx>
+ 
+ #include <utility>
+@@ -41,7 +40,6 @@
+ #include <sdr/properties/textproperties.hxx>
+ #include <sdr/properties/cellproperties.hxx>
+ #include <editeng/outlobj.hxx>
+-#include <editeng/editeng.hxx>
+ #include <editeng/writingmodeitem.hxx>
+ #include <svx/sdtfchim.hxx>
+ #include <svx/svdotable.hxx>
+@@ -812,44 +810,6 @@
+ }
+ 
+ 
+-void Cell::MergeAttributes(SfxItemSet& rAttr, bool bOnlyHardAttr)
+-{
+-    auto aMerge = [&rAttr, bOnlyHardAttr](const SfxItemSet& rSet) {
+-        SfxWhichIter aIter(rSet);
+-        for (sal_uInt16 nWhich = aIter.FirstWhich(); nWhich; nWhich = aIter.NextWhich())
+-        {
+-            const SfxItemState eState = aIter.GetItemState(false);
+-            if (SfxItemState::INVALID == eState)
+-                rAttr.InvalidateItem(nWhich);
+-            else if (!bOnlyHardAttr || SfxItemState::SET == eState)
+-                rAttr.MergeValue(rSet.Get(nWhich));
+-        }
+-    };
+-
+-    const SfxItemSet& rCellSet = GetItemSet();
+-    const OutlinerParaObject* pParaObject = GetOutlinerParaObject();
+-    if (!pParaObject)
+-    {
+-        aMerge(rCellSet);
+-        return;
+-    }
+-
+-    SdrOutliner& rOutliner = static_cast<SdrTextObj&>(GetObject()).ImpGetDrawOutliner();
+-    rOutliner.SetText(*pParaObject);
+-    const EditEngine& rEngine = rOutliner.GetEditEngine();
+-    const sal_Int32 nParaCount = rOutliner.GetParagraphCount();
+-    for (sal_Int32 nPara = 0; nPara < nParaCount; ++nPara)
+-    {
+-        SfxItemSet aSet(rCellSet);
+-        // false: 한 문단 안에 섞인 서식은 섞인 채로 넘긴다
+-        aSet.Put(rEngine.GetAttribs(nPara, 0, rEngine.GetTextLen(nPara),
+-                                    GetAttribsFlags::PARAATTRIBS | GetAttribsFlags::CHARATTRIBS),
+-                 false);
+-        aMerge(aSet);
+-    }
+-    rOutliner.Clear();
+-}
+-
+ void Cell::AddUndo()
+ {
+     SdrObject& rObj = GetObject();

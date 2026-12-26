@@ -1,0 +1,14 @@
+diff --git a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+--- a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
++++ b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+@@ -4031,7 +4031,9 @@
+         // still says which is which. The text area of a slide or a layout states the kind the
+         // document named, and none where the document named none, which is an area for any
+         // object.
+-        const bool bTextArea = (mePageType == PageType::LAYOUT || mePageType == PageType::NORMAL)
++        // 글머리: 레이아웃도 MASTER로 쓴다. 빼먹으면 내용 자리(표·차트·그림)가 글만 넣는 body가 된다
++        const bool bTextArea = (mePageType == PageType::LAYOUT || mePageType == PageType::NORMAL
++                                || (mePageType == PageType::MASTER && !mbSlideMasterPart))
+                                && ePlaceholder == Outliner;
+         const OString aStatedKind = bTextArea ? statedPlaceholderKind(xShape) : OString(pType);
+         mpFS->singleElementNS(XML_p, XML_ph, XML_type,

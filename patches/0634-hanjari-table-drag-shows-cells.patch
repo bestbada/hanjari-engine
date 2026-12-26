@@ -1,0 +1,13 @@
+diff --git a/browser/src/app/DocumentView.ts b/browser/src/app/DocumentView.ts
+--- a/browser/src/app/DocumentView.ts
++++ b/browser/src/app/DocumentView.ts
+@@ -293,6 +293,9 @@
+ 			)
+ 				this.selectionSection.setShowSection(true);
+ 			else this.selectionSection.setShowSection(false);
++
++			// 글머리: 이미 고른 것이 커지기만 하면(PPT 표의 칸을 끌 때) 다시 그리게 하는 곳이 없어 첫 칸만 칠해진 채 남는다
++			app.sectionContainer.requestReDraw();
+ 		} else if (rectangles.length === 0) {
+ 			this.hasTextSelection = false;
+ 			this._selectionFragmented = false;
