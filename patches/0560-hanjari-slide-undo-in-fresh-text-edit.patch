@@ -1,0 +1,48 @@
+diff --git a/engine/sd/source/ui/view/viewshel.cxx b/engine/sd/source/ui/view/viewshel.cxx
+--- a/engine/sd/source/ui/view/viewshel.cxx
++++ b/engine/sd/source/ui/view/viewshel.cxx
+@@ -1315,7 +1315,10 @@
+         else if( pView->IsTextEdit() )
+         {
+             SdrOutliner* pOL = pView->GetTextEditOutliner();
+-            if( pOL )
++            // 글머리: 글 편집에 막 들어와 되돌릴 것이 없으면 문서의 것을 쓴다. 칸에 커서를 두고 행을 지우면
++            // 바로 편집이 다시 시작되어 지운 행을 되돌릴 수 없었다
++            if (pOL && (!comphelper::COKit::isActive() || pOL->GetUndoManager().GetUndoActionCount()
++                        || pOL->GetUndoManager().GetRedoActionCount()))
+                 return &pOL->GetUndoManager();
+         }
+     }
+@@ -1399,6 +1402,16 @@
+ 
+ }
+ 
++/// 글머리: 문서의 것을 되돌리기 전에 글 편집을 끝낸다. 되돌리면 편집 중인 개체가 사라질 수 있다
++static void endTextEditForDocumentUndo(const ViewShell& rShell, const SfxUndoManager* pUndoManager)
++{
++    const std::shared_ptr<ViewShell> pMain = rShell.GetViewShellBase().GetMainViewShell();
++    ::sd::View* pView = pMain ? pMain->GetView() : rShell.GetView();
++    if (pView && pView->IsTextEdit() && rShell.GetDocSh()
++        && pUndoManager == rShell.GetDocSh()->GetUndoManager())
++        pView->SdrEndTextEdit(true);
++}
++
+ void ViewShell::ImpSidUndo(SfxRequest& rReq)
+ {
+     //The xWatcher keeps the SlideSorter selection in sync
+@@ -1444,6 +1457,7 @@
+                 }
+             }
+ 
++            endTextEditForDocumentUndo(*this, pUndoManager);
+             try
+             {
+                 // when UndoStack is cleared by ModifyPageUndoAction
+@@ -1517,6 +1531,7 @@
+                 }
+             }
+ 
++            endTextEditForDocumentUndo(*this, pUndoManager);
+             try
+             {
+                 // when UndoStack is cleared by ModifyPageRedoAction

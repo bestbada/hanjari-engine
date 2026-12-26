@@ -1,0 +1,55 @@
+diff --git a/engine/sc/source/ui/drawfunc/fuconcustomshape.cxx b/engine/sc/source/ui/drawfunc/fuconcustomshape.cxx
+--- a/engine/sc/source/ui/drawfunc/fuconcustomshape.cxx
++++ b/engine/sc/source/ui/drawfunc/fuconcustomshape.cxx
+@@ -27,6 +27,8 @@
+ #include <svx/svdpage.hxx>
+ #include <svx/svdoashp.hxx>
+ #include <svx/xfillit0.hxx>
++#include <svx/sdooitm.hxx>
++#include <svx/sdtditm.hxx>
+ #include <editeng/eeitem.hxx>
+ #include <svx/sdtagitm.hxx>
+ #include <vcl/ptrstyle.hxx>
+@@ -185,6 +187,12 @@
+         pObj->SetMergedItem( SdrTextVertAdjustItem( SDRTEXTVERTADJUST_CENTER ) );
+         pObj->SetMergedItem( SdrTextHorzAdjustItem( SDRTEXTHORZADJUST_BLOCK ) );
+         pObj->SetMergedItem( makeSdrTextAutoGrowHeightItem( false ) );
++        // 글머리: 기존 한자리처럼 도형 너비에서 줄을 바꾸고 기본 여백(0.254, 0.127cm)을 둔다
++        pObj->SetMergedItem( SdrOnOffItem( SDRATTR_TEXT_WORDWRAP, true ) );
++        pObj->SetMergedItem( makeSdrTextLeftDistItem( 254 ) );
++        pObj->SetMergedItem( makeSdrTextRightDistItem( 254 ) );
++        pObj->SetMergedItem( makeSdrTextUpperDistItem( 127 ) );
++        pObj->SetMergedItem( makeSdrTextLowerDistItem( 127 ) );
+         static_cast<SdrObjCustomShape*>(pObj)->MergeDefaultAttributes( &aCustomShape );
+     }
+ }
+diff --git a/engine/sw/source/uibase/ribbar/concustomshape.cxx b/engine/sw/source/uibase/ribbar/concustomshape.cxx
+--- a/engine/sw/source/uibase/ribbar/concustomshape.cxx
++++ b/engine/sw/source/uibase/ribbar/concustomshape.cxx
+@@ -34,6 +34,8 @@
+ #include <svx/svdpage.hxx>
+ #include <svx/svdoashp.hxx>
+ #include <svx/xfillit0.hxx>
++#include <svx/sdooitm.hxx>
++#include <svx/sdtditm.hxx>
+ #include <editeng/adjustitem.hxx>
+ 
+ using namespace com::sun::star;
+@@ -145,10 +147,16 @@
+     }
+     if ( !bAttributesAppliedFromGallery )
+     {
+-        pObj->SetMergedItem( SvxAdjustItem( SvxAdjust::Center, RES_PARATR_ADJUST ) );
++        pObj->SetMergedItem( SvxAdjustItem( SvxAdjust::Center, EE_PARA_JUST ) );
+         pObj->SetMergedItem( SdrTextVertAdjustItem( SDRTEXTVERTADJUST_CENTER ) );
+         pObj->SetMergedItem( SdrTextHorzAdjustItem( SDRTEXTHORZADJUST_BLOCK ) );
+         pObj->SetMergedItem( makeSdrTextAutoGrowHeightItem( false ) );
++        // 글머리: 기존 한자리처럼 도형 너비에서 줄을 바꾸고 기본 여백(0.254, 0.127cm, 단위 twip)을 둔다
++        pObj->SetMergedItem( SdrOnOffItem( SDRATTR_TEXT_WORDWRAP, true ) );
++        pObj->SetMergedItem( makeSdrTextLeftDistItem( 144 ) );
++        pObj->SetMergedItem( makeSdrTextRightDistItem( 144 ) );
++        pObj->SetMergedItem( makeSdrTextUpperDistItem( 72 ) );
++        pObj->SetMergedItem( makeSdrTextLowerDistItem( 72 ) );
+         static_cast<SdrObjCustomShape*>(pObj)->MergeDefaultAttributes( &m_aCustomShape );
+     }
+ }

@@ -1,0 +1,14 @@
+diff --git a/engine/sc/source/ui/unoobj/docuno.cxx b/engine/sc/source/ui/unoobj/docuno.cxx
+--- a/engine/sc/source/ui/unoobj/docuno.cxx
++++ b/engine/sc/source/ui/unoobj/docuno.cxx
+@@ -4352,7 +4352,9 @@
+         else if ( aPropertyName == SC_UNO_REFERENCEDEVICE )
+         {
+             rtl::Reference<VCLXDevice> pXDev = new VCLXDevice();
+-            pXDev->SetOutputDevice( rDoc.GetRefDevice() );
++            // 글머리: xlsx를 읽을 때의 숫자 폭을 쓸 때(XclRoot::SetCharWidth)와 같은 장치로 잰다. 다르면 저장하고
++            // 열 때마다 열이 좁아진다
++            pXDev->SetOutputDevice( rDoc.GetRefDevice( comphelper::COKit::isActive() ) );
+             aRet <<= uno::Reference< awt::XDevice >( pXDev );
+         }
+         else if ( aPropertyName == "BuildId" )

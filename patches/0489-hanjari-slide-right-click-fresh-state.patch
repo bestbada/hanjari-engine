@@ -1,0 +1,15 @@
+diff --git a/engine/sd/source/ui/view/viewshel.cxx b/engine/sd/source/ui/view/viewshel.cxx
+--- a/engine/sd/source/ui/view/viewshel.cxx
++++ b/engine/sd/source/ui/view/viewshel.cxx
+@@ -610,6 +610,11 @@
+                 pTextFunction->InvalidateBindings();
+         }
+     }
++
++    // 글머리: 우클릭 메뉴는 누르는 순간 열린다. 막 고른 표의 명령이 메뉴에 들게 잠가 둔 셸 갱신을 먼저 한다
++    if (comphelper::COKit::isActive() && rMEvt.IsRight())
++        if (auto pLock = mpImpl->mpUpdateLockForMouse.lock())
++            pLock->Release(true);
+ }
+ 
+ void ViewShell::SetCursorMm100Position(const Point& rPosition, bool bPoint, bool bClearMark)
