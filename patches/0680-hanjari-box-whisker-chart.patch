@@ -1,0 +1,587 @@
+diff --git a/engine/chart2/Library_chart2.mk b/engine/chart2/Library_chart2.mk
+--- a/engine/chart2/Library_chart2.mk
++++ b/engine/chart2/Library_chart2.mk
+@@ -261,6 +261,7 @@
+     chart2/source/view/charttypes/HistogramChart \
+     chart2/source/view/charttypes/ParetoCalc \
+     chart2/source/view/charttypes/BarPositionHelper \
++    chart2/source/view/charttypes/BoxWhiskerChart \
+     chart2/source/view/charttypes/BubbleChart \
+     chart2/source/view/charttypes/CandleStickChart \
+     chart2/source/view/charttypes/CorrelationCircleChart \
+diff --git a/engine/chart2/source/tools/ChartTypeHelper.cxx b/engine/chart2/source/tools/ChartTypeHelper.cxx
+--- a/engine/chart2/source/tools/ChartTypeHelper.cxx
++++ b/engine/chart2/source/tools/ChartTypeHelper.cxx
+@@ -211,6 +211,7 @@
+             || aChartTypeName.match(CHART2_SERVICE_NAME_CHARTTYPE_CLUSTEREDCOLUMN)
+             || aChartTypeName.match(CHART2_SERVICE_NAME_CHARTTYPE_BAR)
+             || aChartTypeName.match(CHART2_SERVICE_NAME_CHARTTYPE_HISTOGRAM)
++            || aChartTypeName.match(CHART2_SERVICE_NAME_CHARTTYPE_BOXWHISKER)
+             || aChartTypeName.match(CHART2_SERVICE_NAME_CHARTTYPE_CANDLESTICK) )
+             return true;
+     }
+diff --git a/engine/chart2/source/view/charttypes/BoxWhiskerChart.cxx b/engine/chart2/source/view/charttypes/BoxWhiskerChart.cxx
+new file mode 100644
+--- /dev/null
++++ b/engine/chart2/source/view/charttypes/BoxWhiskerChart.cxx
+@@ -0,0 +1,322 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#include "BoxWhiskerChart.hxx"
++
++#include <ChartType.hxx>
++#include <CommonConverters.hxx>
++#include <ObjectIdentifier.hxx>
++#include <PropertyMapper.hxx>
++#include <ShapeFactory.hxx>
++#include <VDataSeries.hxx>
++
++#include <com/sun/star/beans/XPropertySet.hpp>
++#include <com/sun/star/drawing/LineStyle.hpp>
++
++#include <comphelper/diagnose_ex.hxx>
++#include <svx/unoshape.hxx>
++#include <tools/color.hxx>
++
++#include <algorithm>
++#include <cmath>
++#include <limits>
++#include <utility>
++#include <vector>
++
++namespace chart
++{
++using namespace ::com::sun::star;
++using namespace ::cpo;
++
++namespace
++{
++constexpr double fNaN = std::numeric_limits<double>::quiet_NaN();
++
++/// 차례로 놓인 값의 사분위(fPart는 0.25나 0.75). 정할 수 없으면 NaN.
++double lcl_quartile(const std::vector<double>& rSorted, double fPart, bool bExclusive)
++{
++    const double fLast = rSorted.size() - 1.0;
++    if (bExclusive && rSorted.size() == 2)
++        return fPart < 0.5 ? rSorted.front() : rSorted.back();
++    const double fPos = bExclusive ? fPart * (rSorted.size() + 1.0) - 1.0 : fPart * fLast;
++    if (fPos < 0.0 || fPos > fLast)
++        return fNaN;
++    const size_t nLow = static_cast<size_t>(fPos);
++    const size_t nHigh = std::min(nLow + 1, rSorted.size() - 1);
++    return rSorted[nLow] + (rSorted[nHigh] - rSorted[nLow]) * (fPos - nLow);
++}
++
++bool lcl_flag(const uno::Reference<beans::XPropertySet>& xProps, const OUString& rName,
++              bool bDefault)
++{
++    xProps->getPropertyValue(rName) >>= bDefault; // 비었으면 그대로
++    return bDefault;
++}
++
++/// 계열의 테두리 서식을 선에 준다. 안 적힌 계열은 채운 색을 어둡게 한 가는 선.
++void lcl_setLine(SvxShape& rShape, const uno::Reference<beans::XPropertySet>& xProps)
++{
++    drawing::LineStyle eBorder = drawing::LineStyle_NONE;
++    xProps->getPropertyValue(u"BorderStyle"_ustr) >>= eBorder;
++    if (eBorder != drawing::LineStyle_NONE)
++    {
++        static const tPropertyNameMap aBorderMap{
++            { u"LineColor"_ustr, u"BorderColor"_ustr },
++            { u"LineComplexColor"_ustr, u"BorderComplexColor"_ustr },
++            { u"LineDashName"_ustr, u"BorderDashName"_ustr },
++            { u"LineStyle"_ustr, u"BorderStyle"_ustr },
++            { u"LineTransparence"_ustr, u"BorderTransparency"_ustr },
++            { u"LineWidth"_ustr, u"BorderWidth"_ustr }
++        };
++        PropertyMapper::setMappedProperties(rShape, xProps, aBorderMap);
++        return;
++    }
++    sal_Int32 nFill = 0;
++    xProps->getPropertyValue(u"Color"_ustr) >>= nFill;
++    const Color aFill(ColorTransparency, nFill);
++    const Color aDark(aFill.GetRed() * 7 / 10, aFill.GetGreen() * 7 / 10,
++                      aFill.GetBlue() * 7 / 10);
++    rShape.SvxShape::setPropertyValue(u"LineStyle"_ustr, uno::Any(drawing::LineStyle_SOLID));
++    rShape.SvxShape::setPropertyValue(u"LineColor"_ustr, uno::Any(sal_Int32(aDark)));
++    rShape.SvxShape::setPropertyValue(u"LineWidth"_ustr, uno::Any(sal_Int32(26))); // 0.75pt
++}
++}
++
++BoxWhiskerChart::BoxWhiskerChart(const rtl::Reference<ChartType>& xChartTypeModel,
++                                 sal_Int32 nDimensionCount)
++    : VSeriesPlotter(xChartTypeModel, nDimensionCount)
++{
++    PlotterBase::m_pPosHelper = &m_aMainPosHelper;
++    VSeriesPlotter::m_pMainPosHelper = &m_aMainPosHelper;
++    try
++    {
++        uno::Sequence<sal_Int32> aGaps;
++        m_xChartTypeModel->getPropertyValue(u"GapwidthSequence"_ustr) >>= aGaps;
++        if (aGaps.hasElements())
++            m_fGap = aGaps[0] / 100.0;
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("chart2", "");
++    }
++}
++
++BoxWhiskerChart::~BoxWhiskerChart() {}
++
++drawing::Direction3D BoxWhiskerChart::getPreferredDiagramAspectRatio() const
++{
++    return drawing::Direction3D(-1, -1, -1);
++}
++
++LegendSymbolStyle BoxWhiskerChart::getLegendSymbolStyle() { return LegendSymbolStyle::Box; }
++
++bool BoxWhiskerChart::isSeparateStackingForDifferentSigns(sal_Int32) { return false; }
++
++void BoxWhiskerChart::addSeries(std::unique_ptr<VDataSeries> pSeries, sal_Int32 /*zSlot*/,
++                                sal_Int32 xSlot, sal_Int32 ySlot)
++{
++    const VDataSequence& rCategories = pSeries->getCalculatedYValues();
++    for (sal_Int32 i = 0; i < rCategories.getLength(); ++i)
++        m_nCategories = std::max(m_nCategories, sal_Int32(rCategories.getValue(i)) + 1);
++    VSeriesPlotter::addSeries(std::move(pSeries), 0, xSlot, ySlot);
++}
++
++double BoxWhiskerChart::getMinimumX() { return 1.0; }
++
++double BoxWhiskerChart::getMaximumX() { return std::max<sal_Int32>(m_nCategories, 1); }
++
++std::pair<double, double>
++BoxWhiskerChart::getMinimumAndMaximumYInRange(double /*fMinimumX*/, double /*fMaximumX*/,
++                                              sal_Int32 nAxisIndex)
++{
++    // 기본 구현은 행 번호를 분류 번호로 알아서 앞쪽 몇 행만 본다.
++    double fMinimum = std::numeric_limits<double>::infinity();
++    double fMaximum = -fMinimum;
++    for (const VDataSeries* pSeries : getAllSeries())
++    {
++        if (pSeries->getAttachedAxisIndex() != nAxisIndex)
++            continue;
++        for (sal_Int32 i = 0; i < pSeries->getTotalPointCount(); ++i)
++        {
++            const double fValue = pSeries->getYValue(i);
++            if (!std::isfinite(fValue))
++                continue;
++            fMinimum = std::min(fMinimum, fValue);
++            fMaximum = std::max(fMaximum, fValue);
++        }
++    }
++    if (fMinimum > fMaximum)
++        return { fNaN, fNaN };
++    return { fMinimum, fMaximum };
++}
++
++void BoxWhiskerChart::createShapes()
++{
++    if (m_aZSlots.empty() || m_nDimension != 2 || !m_xLogicTarget.is() || !m_xFinalTarget.is())
++        return;
++
++    rtl::Reference<SvxShapeGroupAnyD> xSeriesTarget = createGroupShape(m_xLogicTarget);
++    for (auto const& rZSlot : m_aZSlots)
++    {
++        m_aMainPosHelper.updateSeriesCount(rZSlot.size());
++        // 상자는 서로 붙고, 분류 사이의 틈은 상자 묶음의 폭에 비례한다.
++        m_aMainPosHelper.setInnerDistance(0.02);
++        m_aMainPosHelper.setOuterDistance(m_fGap * rZSlot.size());
++        double fSlotX = 0.0;
++        for (auto const& rXSlot : rZSlot)
++        {
++            for (std::unique_ptr<VDataSeries> const& pSeries : rXSlot.m_aSeriesVector)
++                createBoxes(*pSeries, fSlotX, xSeriesTarget);
++            fSlotX += 1.0;
++        }
++    }
++}
++
++void BoxWhiskerChart::createBoxes(VDataSeries& rSeries, double fSlotX,
++                                  const rtl::Reference<SvxShapeGroupAnyD>& xSeriesTarget)
++{
++    typedef std::vector<std::vector<drawing::Position3D>> Lines;
++
++    const uno::Reference<beans::XPropertySet>& xSeriesProps = rSeries.getPropertiesOfSeries();
++    const bool bMeanLine = lcl_flag(xSeriesProps, u"MeanLine"_ustr, false);
++    const bool bMeanMarker = lcl_flag(xSeriesProps, u"MeanMarker"_ustr, true);
++    const bool bInner = lcl_flag(xSeriesProps, u"Nonoutliers"_ustr, true);
++    const bool bOutliers = lcl_flag(xSeriesProps, u"Outliers"_ustr, true);
++    OUString aMethod;
++    xSeriesProps->getPropertyValue(u"QuartileMethod"_ustr) >>= aMethod;
++    const bool bExclusive = aMethod != "inclusive";
++
++    std::vector<std::vector<double>> aBoxes(m_nCategories);
++    std::vector<sal_Int32> aFirstRows(m_nCategories, 0);
++    const VDataSequence& rCategories = rSeries.getCalculatedYValues();
++    for (sal_Int32 i = 0; i < std::min(rCategories.getLength(), rSeries.getTotalPointCount()); ++i)
++    {
++        const double fValue = rSeries.getYValue(i);
++        if (!std::isfinite(fValue))
++            continue;
++        const sal_Int32 nBox = sal_Int32(rCategories.getValue(i));
++        if (aBoxes[nBox].empty())
++            aFirstRows[nBox] = i;
++        aBoxes[nBox].push_back(fValue);
++    }
++
++    rtl::Reference<SvxShapeGroupAnyD> xSeriesGroup = getSeriesGroupShape(&rSeries, xSeriesTarget);
++    const double fHalf = m_aMainPosHelper.getScaledSlotWidth() / 2.0;
++    std::vector<drawing::Position3D> aMeans;
++
++    for (sal_Int32 nBox = 0; nBox < m_nCategories; ++nBox)
++    {
++        std::vector<double>& rValues = aBoxes[nBox];
++        const double fX = nBox + 1.0;
++        if (rValues.empty() || fX < m_aMainPosHelper.getLogicMinX()
++            || fX > m_aMainPosHelper.getLogicMaxX())
++            continue;
++        std::sort(rValues.begin(), rValues.end());
++
++        const double fCenter = m_aMainPosHelper.getScaledSlotPos(fX, fSlotX);
++        auto scene = [&](double fOffset, double fY) {
++            m_aMainPosHelper.clipLogicValues(nullptr, &fY, nullptr);
++            m_aMainPosHelper.doLogicScaling(nullptr, &fY, nullptr);
++            return m_aMainPosHelper.transformScaledLogicToScene(fCenter + fOffset, fY, 0, true);
++        };
++        auto visible = [&](double fY) { return m_aMainPosHelper.isLogicVisible(fX, fY, 1.5); };
++
++        const uno::Reference<beans::XPropertySet> xProps
++            = rSeries.getPropertiesOfPoint(aFirstRows[nBox]);
++        rtl::Reference<SvxShapeGroupAnyD> xGroup = createGroupShape(
++            xSeriesGroup,
++            ObjectIdentifier::createPointCID(rSeries.getPointCID_Stub(), aFirstRows[nBox]));
++
++        const size_t nCount = rValues.size();
++        const double fMedian = (rValues[(nCount - 1) / 2] + rValues[nCount / 2]) / 2.0;
++        const double fLow = lcl_quartile(rValues, 0.25, bExclusive);
++        const double fHigh = lcl_quartile(rValues, 0.75, bExclusive);
++        double fMinimum = rValues.front();
++        double fMaximum = rValues.back();
++        Lines aLines;
++
++        if (!std::isnan(fLow) && !std::isnan(fHigh))
++        {
++            const double fReach = 1.5 * (fHigh - fLow);
++            fMinimum = *std::find_if(rValues.begin(), rValues.end(),
++                                     [&](double f) { return f >= fLow - fReach; });
++            fMaximum = *std::find_if(rValues.rbegin(), rValues.rend(),
++                                     [&](double f) { return f <= fHigh + fReach; });
++
++            const drawing::Position3D aA = scene(-fHalf, fLow);
++            const drawing::Position3D aB = scene(fHalf, fHigh);
++            const drawing::Position3D aTopLeft(std::min(aA.PositionX, aB.PositionX),
++                                               std::min(aA.PositionY, aB.PositionY), 0.0);
++            awt::Size aSize = Direction3DToAWTSize(
++                drawing::Direction3D(std::abs(aB.PositionX - aA.PositionX),
++                                     std::abs(aB.PositionY - aA.PositionY), 0.0));
++            aSize.Height = std::max<sal_Int32>(aSize.Height, 1); // 0이면 끝없이 커진다
++            rtl::Reference<SvxShapeRect> xBox = ShapeFactory::createRectangle(
++                xGroup, aSize, Position3DToAWTPoint(aTopLeft), tNameSequence(), tAnySequence());
++            PropertyMapper::setMappedProperties(
++                *xBox, xProps, PropertyMapper::getPropertyNameMapForFilledSeriesProperties());
++            lcl_setLine(*xBox, xProps);
++
++            const std::pair<double, double> aWhiskers[]{ { fLow, fMinimum }, { fHigh, fMaximum } };
++            for (const auto& [fFrom, fTo] : aWhiskers)
++            {
++                // 상자 안에 있는 끝은 수염이 없는 것
++                if (fTo == fFrom || (fTo > fLow && fTo < fHigh))
++                    continue;
++                aLines.push_back({ scene(0.0, fFrom), scene(0.0, fTo) });
++                if (visible(fTo))
++                    aLines.push_back({ scene(-fHalf / 3.0, fTo), scene(fHalf / 3.0, fTo) });
++            }
++        }
++        if (visible(fMedian))
++            aLines.push_back({ scene(-fHalf, fMedian), scene(fHalf, fMedian) });
++
++        double fMean = 0.0;
++        for (double fValue : rValues)
++            fMean += fValue / nCount;
++        const double fMark = 60.0; // 표시의 반 폭, 1/100 mm
++        if (visible(fMean))
++        {
++            const drawing::Position3D aPos = scene(0.0, fMean);
++            aMeans.push_back(aPos);
++            if (bMeanMarker)
++            {
++                for (double fSign : { 1.0, -1.0 })
++                    aLines.push_back(
++                        { drawing::Position3D(aPos.PositionX - fMark,
++                                              aPos.PositionY - fSign * fMark, aPos.PositionZ),
++                          drawing::Position3D(aPos.PositionX + fMark,
++                                              aPos.PositionY + fSign * fMark, aPos.PositionZ) });
++            }
++        }
++        if (!aLines.empty())
++            lcl_setLine(*ShapeFactory::createLine2D(xGroup, aLines), xProps);
++
++        for (size_t i = 0; i < nCount; ++i)
++        {
++            const double fValue = rValues[i];
++            const bool bOutside = fValue < fMinimum || fValue > fMaximum;
++            const bool bEnd = fValue == fMinimum || fValue == fMaximum;
++            // 같은 값은 같은 자리에 겹치므로 하나만
++            if (bEnd || !(bOutside ? bOutliers : bInner) || !visible(fValue)
++                || (i > 0 && rValues[i - 1] == fValue))
++                continue;
++            rtl::Reference<SvxShapeCircle> xPoint = ShapeFactory::createCircle2D(
++                xGroup, scene(0.0, fValue), drawing::Direction3D(2 * fMark, 2 * fMark, 0.0));
++            PropertyMapper::setMappedProperties(
++                *xPoint, xProps, PropertyMapper::getPropertyNameMapForFilledSeriesProperties());
++            lcl_setLine(*xPoint, xProps);
++        }
++    }
++
++    if (bMeanLine && aMeans.size() > 1)
++        lcl_setLine(*ShapeFactory::createLine2D(xSeriesGroup, Lines{ aMeans }), xSeriesProps);
++}
++
++} // namespace chart
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/chart2/source/view/charttypes/BoxWhiskerChart.hxx b/engine/chart2/source/view/charttypes/BoxWhiskerChart.hxx
+new file mode 100644
+--- /dev/null
++++ b/engine/chart2/source/view/charttypes/BoxWhiskerChart.hxx
+@@ -0,0 +1,48 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#pragma once
++
++#include "BarPositionHelper.hxx"
++#include <VSeriesPlotter.hxx>
++
++namespace chart
++{
++/** 글머리: 상자 수염 차트. 분류 하나에 계열마다 상자 하나가 나란히 선다.
++
++    행이 몇째 분류의 것인지는 ParetoCalc가 셈한 값(getCalculatedYValues)으로 싣는다. */
++class BoxWhiskerChart : public VSeriesPlotter
++{
++public:
++    BoxWhiskerChart(const rtl::Reference<ChartType>& xChartTypeModel, sal_Int32 nDimensionCount);
++    virtual ~BoxWhiskerChart() override;
++
++    virtual void createShapes() override;
++    virtual void addSeries(std::unique_ptr<VDataSeries> pSeries, sal_Int32 zSlot, sal_Int32 xSlot,
++                           sal_Int32 ySlot) override;
++    virtual css::drawing::Direction3D getPreferredDiagramAspectRatio() const override;
++    virtual LegendSymbolStyle getLegendSymbolStyle() override;
++
++    // MinimumAndMaximumSupplier
++    virtual double getMinimumX() override;
++    virtual double getMaximumX() override;
++    virtual std::pair<double, double>
++    getMinimumAndMaximumYInRange(double fMinimumX, double fMaximumX, sal_Int32 nAxisIndex) override;
++    virtual bool isSeparateStackingForDifferentSigns(sal_Int32 nDimensionIndex) override;
++
++private:
++    void createBoxes(VDataSeries& rSeries, double fSlotX,
++                     const rtl::Reference<SvxShapeGroupAnyD>& xSeriesTarget);
++
++    BarPositionHelper m_aMainPosHelper;
++    sal_Int32 m_nCategories = 0;
++    double m_fGap = 1.0;
++};
++
++} // namespace chart
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/chart2/source/view/charttypes/ParetoCalc.cxx b/engine/chart2/source/view/charttypes/ParetoCalc.cxx
+--- a/engine/chart2/source/view/charttypes/ParetoCalc.cxx
++++ b/engine/chart2/source/view/charttypes/ParetoCalc.cxx
+@@ -32,6 +32,7 @@
+ 
+ #include <algorithm>
+ #include <cmath>
++#include <unordered_map>
+ #include <utility>
+ 
+ namespace chart
+@@ -55,6 +56,35 @@
+     return new LabeledDataSequence(xSequence);
+ }
+ 
++uno::Reference<chart2::data::XDataSequence>
++lcl_rawValues(const rtl::Reference<DataSeries>& xSeries)
++{
++    uno::Reference<chart2::data::XDataSequence> xRaw;
++    for (const auto& xSequence : xSeries->getDataSequences2())
++    {
++        if (xSequence.is() && DataSeriesHelper::getRole(xSequence) == "values-y")
++            xRaw = xSequence->getValues();
++    }
++    return xRaw;
++}
++
++uno::Sequence<OUString> lcl_categories(const rtl::Reference<BaseCoordinateSystem>& xCooSys)
++{
++    uno::Sequence<OUString> aCategories;
++    if (rtl::Reference<Axis> xAxis = xCooSys->getAxisByDimension2(0, 0))
++    {
++        const chart2::ScaleData aScale = xAxis->getScaleData();
++        if (aScale.Categories.is())
++        {
++            uno::Reference<chart2::data::XTextualDataSequence> xText(
++                aScale.Categories->getValues(), uno::UNO_QUERY);
++            if (xText.is())
++                aCategories = xText->getTextualData();
++        }
++    }
++    return aCategories;
++}
++
+ /// 히스토그램과 같은 자동 묶음
+ std::vector<Bar> lcl_bins(const uno::Reference<chart2::data::XDataSequence>& xRaw)
+ {
+@@ -118,7 +148,10 @@
+     {
+         for (const rtl::Reference<BaseCoordinateSystem>& xCooSys :
+              xDiagram->getBaseCoordinateSystems())
++        {
+             calculate(xCooSys);
++            calculateBoxes(xCooSys);
++        }
+     }
+     catch (const uno::Exception&)
+     {
+@@ -152,27 +185,11 @@
+     if (!xBars.is() || !xLine.is())
+         return;
+ 
+-    uno::Reference<chart2::data::XDataSequence> xRaw;
+-    for (const auto& xSequence : xBars->getDataSequences2())
+-    {
+-        if (xSequence.is() && DataSeriesHelper::getRole(xSequence) == "values-y")
+-            xRaw = xSequence->getValues();
+-    }
++    const uno::Reference<chart2::data::XDataSequence> xRaw = lcl_rawValues(xBars);
+     if (!xRaw.is())
+         return;
+ 
+-    uno::Sequence<OUString> aCategories;
+-    if (rtl::Reference<Axis> xAxis = xCooSys->getAxisByDimension2(0, 0))
+-    {
+-        const chart2::ScaleData aScale = xAxis->getScaleData();
+-        if (aScale.Categories.is())
+-        {
+-            uno::Reference<chart2::data::XTextualDataSequence> xText(
+-                aScale.Categories->getValues(), uno::UNO_QUERY);
+-            if (xText.is())
+-                aCategories = xText->getTextualData();
+-        }
+-    }
++    const uno::Sequence<OUString> aCategories = lcl_categories(xCooSys);
+ 
+     // 묶음(cx:binning)이 적힌 계열에만 이 속성이 있다.
+     const bool bBinned = xBars->getPropertyValue(u"IntervalClosed"_ustr).hasValue();
+@@ -208,6 +225,55 @@
+     xLine->setCalculatedValues(xShares);
+ }
+ 
++void ParetoCalc::calculateBoxes(const rtl::Reference<BaseCoordinateSystem>& xCooSys)
++{
++    std::vector<rtl::Reference<DataSeries>> aSeries;
++    sal_Int32 nRows = 0;
++    for (const rtl::Reference<ChartType>& xChartType : xCooSys->getChartTypes2())
++    {
++        if (xChartType->getChartType() != CHART2_SERVICE_NAME_CHARTTYPE_BOXWHISKER)
++            continue;
++        for (const rtl::Reference<DataSeries>& xSeries : xChartType->getDataSeries2())
++        {
++            aSeries.push_back(xSeries);
++            const uno::Reference<chart2::data::XDataSequence> xRaw = lcl_rawValues(xSeries);
++            if (xRaw.is())
++                nRows = std::max(nRows, xRaw->getData().getLength());
++        }
++    }
++    if (aSeries.empty() || nRows == 0)
++        return;
++
++    std::vector<OUString> aNames;
++    std::vector<double> aRows;
++    const uno::Sequence<OUString> aCategories = lcl_categories(xCooSys);
++    if (lcl_isNumbered(aCategories))
++    {
++        aNames.push_back(u"1"_ustr); // 분류가 없으면 계열마다 상자 하나
++        aRows.assign(nRows, 0.0);
++    }
++    else if (aCategories.getLength() != nRows)
++        return; // 여러 단 분류. 틀린 그림보다 안내 글이 낫다.
++    else
++    {
++        std::unordered_map<OUString, double> aIndex;
++        for (const OUString& rName : aCategories)
++        {
++            const auto [it, bNew] = aIndex.emplace(rName, double(aNames.size()));
++            if (bNew)
++                aNames.push_back(rName);
++            aRows.push_back(it->second);
++        }
++    }
++
++    const auto xNames = lcl_sequence(aNames);
++    const auto xRows = lcl_sequence(aRows);
++    m_aFilled.insert(m_aFilled.end(), aSeries.begin(), aSeries.end());
++    aSeries.front()->setCalculatedCategories(xNames);
++    for (const rtl::Reference<DataSeries>& xSeries : aSeries)
++        xSeries->setCalculatedValues(xRows);
++}
++
+ } // namespace chart
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx b/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
+--- a/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
++++ b/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
+@@ -57,6 +57,7 @@
+ #include "PieChart.hxx"
+ #include "AreaChart.hxx"
+ #include "CandleStickChart.hxx"
++#include "BoxWhiskerChart.hxx"
+ #include "BubbleChart.hxx"
+ #include "CorrelationCircleChart.hxx"
+ #include "NetChart.hxx"
+@@ -2937,6 +2938,9 @@
+         pRet = new AreaChart(xChartTypeModel,nDimensionCount,false,true);
+     else if( aChartType.equalsIgnoreAsciiCase(CHART2_SERVICE_NAME_CHARTTYPE_BUBBLE) )
+         pRet = new BubbleChart(xChartTypeModel,nDimensionCount);
++    else if (nDimensionCount == 2 && lcl_hasCalculatedValues(xChartTypeModel)
++             && aChartType == CHART2_SERVICE_NAME_CHARTTYPE_BOXWHISKER)
++        pRet = new BoxWhiskerChart(xChartTypeModel, nDimensionCount);
+     else if( aChartType.equalsIgnoreAsciiCase(CHART2_SERVICE_NAME_CHARTTYPE_CORRELATIONCIRCLE) )
+         pRet = new CorrelationCircleChart(xChartTypeModel,nDimensionCount);
+     else if( aChartType.equalsIgnoreAsciiCase(CHART2_SERVICE_NAME_CHARTTYPE_PIE) )
+diff --git a/engine/chart2/source/view/inc/ParetoCalc.hxx b/engine/chart2/source/view/inc/ParetoCalc.hxx
+--- a/engine/chart2/source/view/inc/ParetoCalc.hxx
++++ b/engine/chart2/source/view/inc/ParetoCalc.hxx
+@@ -19,6 +19,8 @@
+ 
+ /** 글머리: 파레토 차트의 막대(큰 것부터)와 누적 선의 값을 셈해 계열에 싣는다.
+ 
++    상자 수염 차트에는 분류의 이름(같은 이름은 하나)과, 행마다 몇째 분류인지를 싣는다.
++
+     파일에는 원래 값만 있고 저장도 원래 값으로 한다. 그래서 화면을 만드는 동안에만 싣고
+     없어질 때 지운다. 셈하지 못하면 아무것도 싣지 않아 안내 글이 그대로 나온다. */
+ class ParetoCalc
+@@ -31,6 +33,7 @@
+ 
+ private:
+     void calculate(const rtl::Reference<BaseCoordinateSystem>& xCooSys);
++    void calculateBoxes(const rtl::Reference<BaseCoordinateSystem>& xCooSys);
+ 
+     std::vector<rtl::Reference<DataSeries>> m_aFilled;
+ };
