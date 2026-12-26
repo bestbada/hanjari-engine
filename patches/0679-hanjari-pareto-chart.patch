@@ -1,0 +1,400 @@
+diff --git a/engine/chart2/Library_chart2.mk b/engine/chart2/Library_chart2.mk
+--- a/engine/chart2/Library_chart2.mk
++++ b/engine/chart2/Library_chart2.mk
+@@ -259,6 +259,7 @@
+     chart2/source/view/charttypes/AreaChart \
+     chart2/source/view/charttypes/BarChart \
+     chart2/source/view/charttypes/HistogramChart \
++    chart2/source/view/charttypes/ParetoCalc \
+     chart2/source/view/charttypes/BarPositionHelper \
+     chart2/source/view/charttypes/BubbleChart \
+     chart2/source/view/charttypes/CandleStickChart \
+diff --git a/engine/chart2/source/tools/ChartTypeHelper.cxx b/engine/chart2/source/tools/ChartTypeHelper.cxx
+--- a/engine/chart2/source/tools/ChartTypeHelper.cxx
++++ b/engine/chart2/source/tools/ChartTypeHelper.cxx
+@@ -208,6 +208,7 @@
+     {
+         OUString aChartTypeName = xChartType->getChartType();
+         if( aChartTypeName.match(CHART2_SERVICE_NAME_CHARTTYPE_COLUMN)
++            || aChartTypeName.match(CHART2_SERVICE_NAME_CHARTTYPE_CLUSTEREDCOLUMN)
+             || aChartTypeName.match(CHART2_SERVICE_NAME_CHARTTYPE_BAR)
+             || aChartTypeName.match(CHART2_SERVICE_NAME_CHARTTYPE_HISTOGRAM)
+             || aChartTypeName.match(CHART2_SERVICE_NAME_CHARTTYPE_CANDLESTICK) )
+diff --git a/engine/chart2/source/view/charttypes/AreaChart.cxx b/engine/chart2/source/view/charttypes/AreaChart.cxx
+--- a/engine/chart2/source/view/charttypes/AreaChart.cxx
++++ b/engine/chart2/source/view/charttypes/AreaChart.cxx
+@@ -29,11 +29,13 @@
+ #include <Clipping.hxx>
+ #include <Stripe.hxx>
+ #include <DateHelper.hxx>
++#include <servicenames_charttypes.hxx>
+ #include <unonames.hxx>
+ 
+ #include <com/sun/star/chart2/Symbol.hpp>
+ #include <com/sun/star/chart/DataLabelPlacement.hpp>
+ #include <com/sun/star/chart/MissingValueTreatment.hpp>
++#include <com/sun/star/drawing/LineStyle.hpp>
+ 
+ #include <basegfx/curve/BSpline.hxx>
+ #include <basegfx/curve/CubicSpline.hxx>
+@@ -547,6 +549,25 @@
+         PropertyMapper::setMappedProperties( *xShape
+                 , pSeries->getPropertiesOfSeries()
+                 , PropertyMapper::getPropertyNameMapForLineSeriesProperties() );
++        // 글머리: 파레토 선은 면 계열로 읽혀서 파일에 적힌 선 서식이 테두리에 들어 있다.
++        if (m_xChartTypeModel->getChartType() == CHART2_SERVICE_NAME_CHARTTYPE_PARETOLINE)
++        {
++            const uno::Reference<beans::XPropertySet>& xProps = pSeries->getPropertiesOfSeries();
++            drawing::LineStyle eBorder = drawing::LineStyle_NONE;
++            xProps->getPropertyValue(u"BorderStyle"_ustr) >>= eBorder;
++            if (eBorder != drawing::LineStyle_NONE)
++            {
++                static const tPropertyNameMap aBorderMap{
++                    { u"LineColor"_ustr, u"BorderColor"_ustr },
++                    { u"LineComplexColor"_ustr, u"BorderComplexColor"_ustr },
++                    { u"LineDashName"_ustr, u"BorderDashName"_ustr },
++                    { u"LineStyle"_ustr, u"BorderStyle"_ustr },
++                    { u"LineTransparence"_ustr, u"BorderTransparency"_ustr },
++                    { u"LineWidth"_ustr, u"BorderWidth"_ustr }
++                };
++                PropertyMapper::setMappedProperties(*xShape, xProps, aBorderMap);
++            }
++        }
+         //because of this name this line will be used for marking
+         ::chart::ShapeFactory::setShapeName(xShape, u"MarkHandles"_ustr);
+     }
+diff --git a/engine/chart2/source/view/charttypes/ParetoCalc.cxx b/engine/chart2/source/view/charttypes/ParetoCalc.cxx
+new file mode 100644
+--- /dev/null
++++ b/engine/chart2/source/view/charttypes/ParetoCalc.cxx
+@@ -0,0 +1,213 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#include <ParetoCalc.hxx>
++
++#include <Axis.hxx>
++#include <BaseCoordinateSystem.hxx>
++#include <CachedDataSequence.hxx>
++#include <ChartType.hxx>
++#include <DataSeries.hxx>
++#include <DataSeriesHelper.hxx>
++#include <Diagram.hxx>
++#include <HistogramDataSequence.hxx>
++#include <LabeledDataSequence.hxx>
++#include <servicenames_charttypes.hxx>
++
++#include <com/sun/star/chart2/ScaleData.hpp>
++#include <com/sun/star/chart2/data/XDataSequence.hpp>
++#include <com/sun/star/chart2/data/XLabeledDataSequence.hpp>
++#include <com/sun/star/chart2/data/XTextualDataSequence.hpp>
++#include <com/sun/star/lang/EventObject.hpp>
++#include <com/sun/star/lang/XInitialization.hpp>
++#include <com/sun/star/util/XModifyBroadcaster.hpp>
++
++#include <comphelper/diagnose_ex.hxx>
++#include <comphelper/propertyvalue.hxx>
++#include <comphelper/sequence.hxx>
++
++#include <algorithm>
++#include <cmath>
++#include <utility>
++
++namespace chart
++{
++using namespace ::com::sun::star;
++using namespace ::cpo;
++
++namespace
++{
++/// 막대 하나의 이름과 크기
++typedef std::pair<OUString, double> Bar;
++
++template <class T>
++uno::Reference<chart2::data::XLabeledDataSequence> lcl_sequence(const std::vector<T>& rValues)
++{
++    // Role은 넣지 않는다. 넣으면 분류 제공자가 그것을 셀 범위로 안다.
++    uno::Reference<chart2::data::XDataSequence> xSequence(new CachedDataSequence());
++    uno::Reference<lang::XInitialization> xInit(xSequence, uno::UNO_QUERY_THROW);
++    xInit->initialize({ uno::Any(comphelper::makePropertyValue(
++        u"DataSequence"_ustr, comphelper::containerToSequence(rValues))) });
++    return new LabeledDataSequence(xSequence);
++}
++
++/// 히스토그램과 같은 자동 묶음
++std::vector<Bar> lcl_bins(const uno::Reference<chart2::data::XDataSequence>& xRaw)
++{
++    rtl::Reference<HistogramDataSequence> xCounts(new HistogramDataSequence(xRaw, false));
++    rtl::Reference<HistogramDataSequence> xNames(new HistogramDataSequence(xRaw, true));
++    const uno::Sequence<double> aCounts = xCounts->getNumericalData();
++    const uno::Sequence<OUString> aNames = xNames->getTextualData();
++
++    // 원래 값이 듣는 이로 쥐고 있으면 그릴 때마다 쌓인다.
++    uno::Reference<util::XModifyBroadcaster> xBroadcaster(xRaw, uno::UNO_QUERY);
++    for (const rtl::Reference<HistogramDataSequence>& xSequence : { xCounts, xNames })
++    {
++        if (xBroadcaster.is())
++            xBroadcaster->removeModifyListener(xSequence);
++        xSequence->disposing(lang::EventObject());
++    }
++
++    std::vector<Bar> aBars;
++    for (sal_Int32 i = 0; i < std::min(aCounts.getLength(), aNames.getLength()); ++i)
++        aBars.emplace_back(aNames[i], aCounts[i]);
++    return aBars;
++}
++
++/// 가져오기는 분류가 없는 문서에 1, 2, 3...을 넣는다.
++bool lcl_isNumbered(const uno::Sequence<OUString>& rCategories)
++{
++    for (sal_Int32 i = 0; i < rCategories.getLength(); ++i)
++        if (rCategories[i] != OUString::number(i + 1))
++            return false;
++    return true;
++}
++
++/// 이름이 같은 값끼리 더한다. 차례는 처음 나온 차례.
++std::vector<Bar> lcl_sums(const uno::Reference<chart2::data::XDataSequence>& xRaw,
++                          const uno::Sequence<OUString>& rCategories)
++{
++    std::vector<Bar> aBars;
++    const uno::Sequence<uno::Any> aValues = xRaw->getData();
++    if (aValues.getLength() != rCategories.getLength())
++        return aBars; // 여러 단 분류 등. 틀린 그림보다 안내 글이 낫다.
++    for (sal_Int32 i = 0; i < aValues.getLength(); ++i)
++    {
++        double fValue = 0.0;
++        if (!(aValues[i] >>= fValue) || !std::isfinite(fValue))
++            continue;
++        const OUString& rName = rCategories[i];
++        auto it = std::find_if(aBars.begin(), aBars.end(),
++                               [&rName](const Bar& rBar) { return rBar.first == rName; });
++        if (it == aBars.end())
++            aBars.emplace_back(rName, fValue);
++        else
++            it->second += fValue;
++    }
++    return aBars;
++}
++}
++
++ParetoCalc::ParetoCalc(const rtl::Reference<Diagram>& xDiagram)
++{
++    try
++    {
++        for (const rtl::Reference<BaseCoordinateSystem>& xCooSys :
++             xDiagram->getBaseCoordinateSystems())
++            calculate(xCooSys);
++    }
++    catch (const uno::Exception&)
++    {
++        TOOLS_WARN_EXCEPTION("chart2", "파레토를 셈하지 못함");
++    }
++}
++
++ParetoCalc::~ParetoCalc()
++{
++    for (const rtl::Reference<DataSeries>& xSeries : m_aFilled)
++        xSeries->clearCalculatedSequences();
++}
++
++void ParetoCalc::calculate(const rtl::Reference<BaseCoordinateSystem>& xCooSys)
++{
++    rtl::Reference<DataSeries> xBars, xLine;
++    for (const rtl::Reference<ChartType>& xChartType : xCooSys->getChartTypes2())
++    {
++        const OUString aType = xChartType->getChartType();
++        const bool bBars = aType == CHART2_SERVICE_NAME_CHARTTYPE_CLUSTEREDCOLUMN;
++        if (!bBars && aType != CHART2_SERVICE_NAME_CHARTTYPE_PARETOLINE)
++            continue;
++        for (const rtl::Reference<DataSeries>& xSeries : xChartType->getDataSeries2())
++        {
++            rtl::Reference<DataSeries>& rFound = bBars ? xBars : xLine;
++            if (rFound.is() || xSeries->getCalculatedValues().is())
++                return; // 막대 하나와 선 하나인 것만 그린다.
++            rFound = xSeries;
++        }
++    }
++    if (!xBars.is() || !xLine.is())
++        return;
++
++    uno::Reference<chart2::data::XDataSequence> xRaw;
++    for (const auto& xSequence : xBars->getDataSequences2())
++    {
++        if (xSequence.is() && DataSeriesHelper::getRole(xSequence) == "values-y")
++            xRaw = xSequence->getValues();
++    }
++    if (!xRaw.is())
++        return;
++
++    uno::Sequence<OUString> aCategories;
++    if (rtl::Reference<Axis> xAxis = xCooSys->getAxisByDimension2(0, 0))
++    {
++        const chart2::ScaleData aScale = xAxis->getScaleData();
++        if (aScale.Categories.is())
++        {
++            uno::Reference<chart2::data::XTextualDataSequence> xText(
++                aScale.Categories->getValues(), uno::UNO_QUERY);
++            if (xText.is())
++                aCategories = xText->getTextualData();
++        }
++    }
++
++    // 묶음(cx:binning)이 적힌 계열에만 이 속성이 있다.
++    const bool bBinned = xBars->getPropertyValue(u"IntervalClosed"_ustr).hasValue();
++    std::vector<Bar> aBars
++        = bBinned || lcl_isNumbered(aCategories) ? lcl_bins(xRaw) : lcl_sums(xRaw, aCategories);
++    std::stable_sort(aBars.begin(), aBars.end(),
++                     [](const Bar& rA, const Bar& rB) { return rA.second > rB.second; });
++
++    double fTotal = 0.0;
++    for (const Bar& rBar : aBars)
++        fTotal += rBar.second;
++    if (!(fTotal > 0.0))
++        return;
++
++    std::vector<OUString> aNames;
++    std::vector<double> aSizes, aShares;
++    double fSum = 0.0;
++    for (const Bar& rBar : aBars)
++    {
++        fSum += rBar.second;
++        aNames.push_back(rBar.first);
++        aSizes.push_back(rBar.second);
++        aShares.push_back(fSum / fTotal);
++    }
++
++    const auto xNames = lcl_sequence(aNames);
++    const auto xSizes = lcl_sequence(aSizes);
++    const auto xShares = lcl_sequence(aShares);
++    m_aFilled.push_back(xBars);
++    m_aFilled.push_back(xLine);
++    xBars->setCalculatedCategories(xNames);
++    xBars->setCalculatedValues(xSizes);
++    xLine->setCalculatedValues(xShares);
++}
++
++} // namespace chart
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx b/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
+--- a/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
++++ b/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
+@@ -2899,6 +2899,13 @@
+     return aResult;
+ }
+ 
++/// 글머리: ParetoCalc가 값을 실은 것만 그린다.
++static bool lcl_hasCalculatedValues( const rtl::Reference<ChartType>& xChartType )
++{
++    const std::vector<rtl::Reference<DataSeries>>& rSeries = xChartType->getDataSeries2();
++    return !rSeries.empty() && rSeries.front()->getCalculatedValues().is();
++}
++
+ VSeriesPlotter* VSeriesPlotter::createSeriesPlotter(
+     const rtl::Reference<ChartType>& xChartTypeModel
+     , sal_Int32 nDimensionCount
+@@ -2916,6 +2923,12 @@
+         pRet = new BarChart(xChartTypeModel,nDimensionCount);
+     else if (aChartType.equalsIgnoreAsciiCase(CHART2_SERVICE_NAME_CHARTTYPE_HISTOGRAM))
+         pRet = new HistogramChart(xChartTypeModel, nDimensionCount);
++    else if (nDimensionCount == 2 && lcl_hasCalculatedValues(xChartTypeModel)
++             && aChartType == CHART2_SERVICE_NAME_CHARTTYPE_CLUSTEREDCOLUMN)
++        pRet = new HistogramChart(xChartTypeModel, nDimensionCount);
++    else if (nDimensionCount == 2 && lcl_hasCalculatedValues(xChartTypeModel)
++             && aChartType == CHART2_SERVICE_NAME_CHARTTYPE_PARETOLINE)
++        pRet = new AreaChart(xChartTypeModel, nDimensionCount, true, true);
+     else if( aChartType.equalsIgnoreAsciiCase( CHART2_SERVICE_NAME_CHARTTYPE_AREA ) )
+         pRet = new AreaChart(xChartTypeModel,nDimensionCount,true);
+     else if( aChartType.equalsIgnoreAsciiCase( CHART2_SERVICE_NAME_CHARTTYPE_LINE ) )
+diff --git a/engine/chart2/source/view/inc/ParetoCalc.hxx b/engine/chart2/source/view/inc/ParetoCalc.hxx
+new file mode 100644
+--- /dev/null
++++ b/engine/chart2/source/view/inc/ParetoCalc.hxx
+@@ -0,0 +1,40 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#pragma once
++
++#include <rtl/ref.hxx>
++
++#include <vector>
++
++namespace chart
++{
++class BaseCoordinateSystem;
++class DataSeries;
++class Diagram;
++
++/** 글머리: 파레토 차트의 막대(큰 것부터)와 누적 선의 값을 셈해 계열에 싣는다.
++
++    파일에는 원래 값만 있고 저장도 원래 값으로 한다. 그래서 화면을 만드는 동안에만 싣고
++    없어질 때 지운다. 셈하지 못하면 아무것도 싣지 않아 안내 글이 그대로 나온다. */
++class ParetoCalc
++{
++public:
++    explicit ParetoCalc(const rtl::Reference<Diagram>& xDiagram);
++    ~ParetoCalc();
++    ParetoCalc(const ParetoCalc&) = delete;
++    ParetoCalc& operator=(const ParetoCalc&) = delete;
++
++private:
++    void calculate(const rtl::Reference<BaseCoordinateSystem>& xCooSys);
++
++    std::vector<rtl::Reference<DataSeries>> m_aFilled;
++};
++
++} // namespace chart
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/chart2/source/view/main/SeriesPlotterContainer.cxx b/engine/chart2/source/view/main/SeriesPlotterContainer.cxx
+--- a/engine/chart2/source/view/main/SeriesPlotterContainer.cxx
++++ b/engine/chart2/source/view/main/SeriesPlotterContainer.cxx
+@@ -35,6 +35,7 @@
+ #include <ChartColorScheme.hxx>
+ #include <DataSeriesHelper.hxx>
+ #include <ExplicitCategoriesProvider.hxx>
++#include <ParetoCalc.hxx>
+ #include <unonames.hxx>
+ 
+ #include <com/sun/star/chart/ChartAxisPosition.hpp>
+@@ -184,6 +185,8 @@
+     // - add series to plotter (thus each charttype can provide minimum and maximum values for autoscaling)
+     // - add plotter to coordinate systems
+ 
++    const ParetoCalc aParetoCalc(xDiagram); // 분류 제공자와 VDataSeries가 만들어지기 전에
++
+     //iterate through all coordinate systems
+     uno::Reference<XColorScheme> xColorScheme;
+     if (!rChartModel.usesColorPalette())
+@@ -277,7 +280,11 @@
+             for (std::size_t nS = 0; nS < aSeriesList.size(); ++nS)
+             {
+                 rtl::Reference<DataSeries> const& xDataSeries = aSeriesList[nS];
+-                if (!bIncludeHiddenCells && !xDataSeries->hasUnhiddenData())
++                // 파레토의 선은 파일에 자기 값이 없고 셈한 값만 있다.
++                const bool bParetoLine
++                    = xDataSeries->getCalculatedValues().is()
++                      && xChartType->getChartType() == CHART2_SERVICE_NAME_CHARTTYPE_PARETOLINE;
++                if (!bIncludeHiddenCells && !bParetoLine && !xDataSeries->hasUnhiddenData())
+                     continue;
+                 bool bChartexHidden = false;
+                 xDataSeries->getPropertyValue(u"ChartexHidden"_ustr) >>= bChartexHidden;
+@@ -285,6 +292,8 @@
+                     continue;
+ 
+                 std::unique_ptr<VDataSeries> pSeries(new VDataSeries(xDataSeries));
++                if (bParetoLine)
++                    pSeries->useCalculatedYForRendering();
+ 
+                 pSeries->setGlobalSeriesIndex(nGlobalSeriesIndex);
+                 nGlobalSeriesIndex++;
