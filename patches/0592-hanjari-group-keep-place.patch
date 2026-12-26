@@ -1,0 +1,27 @@
+diff --git a/engine/sw/source/core/doc/docdraw.cxx b/engine/sw/source/core/doc/docdraw.cxx
+--- a/engine/sw/source/core/doc/docdraw.cxx
++++ b/engine/sw/source/core/doc/docdraw.cxx
+@@ -87,6 +87,9 @@
+         Point aAnchorPos;
+         if ( pAnchorFrame )
+         {
++            // 글머리: 묶기 전 도형들이 글을 밀던 폭이 남아 있으면 묶음이 그만큼 옆으로 간다
++            if ( pAnchorFrame->IsTextFrame() )
++                const_cast<SwTextFrame*>(static_cast<const SwTextFrame*>(pAnchorFrame))->CalcBaseOfstForFly();
+             // #i45952#
+             aAnchorPos = pAnchorFrame->GetFrameAnchorPos( ::HasWrap( &_rSdrObj ) );
+             bVert = pAnchorFrame->IsVertical();
+diff --git a/engine/sw/source/core/inc/txtfrm.hxx b/engine/sw/source/core/inc/txtfrm.hxx
+--- a/engine/sw/source/core/inc/txtfrm.hxx
++++ b/engine/sw/source/core/inc/txtfrm.hxx
+@@ -322,7 +322,9 @@
+     void ChgThisLines(); // Must always be called if the Line count could have changed
+ 
+     // required for 'new' relative anchor position
+-    void CalcBaseOfstForFly();
++public:
++    void CalcBaseOfstForFly(); // 글머리: docdraw.cxx도 쓴다
++private:
+ 
+     /** method to determine height of last line, needed for proportional line spacing
+ 

@@ -1,0 +1,21 @@
+diff --git a/engine/tools/source/fsys/urlobj.cxx b/engine/tools/source/fsys/urlobj.cxx
+--- a/engine/tools/source/fsys/urlobj.cxx
++++ b/engine/tools/source/fsys/urlobj.cxx
+@@ -2034,6 +2034,17 @@
+         return false;
+     }
+ 
++    // 같은 것이 드라이브(/C:/)뿐이고 두 폴더 넘게 올라가야 하면 온전한 주소로 둔다. 상대로 쓰면 문서를 다른 폴더로
++    // 옮길 때 끊어진다. 한 폴더만 올라가는 것(E:/보고 → ../자료)은 함께 옮기는 폴더로 보고 상대로 쓴다
++    if (m_eScheme == INetProtocol::File
++        && nMatch == 4
++        && aSubject.hasDosVolume(eStyle)
++        && std::count(pBasePathBegin + nMatch, pBasePathEnd, u'/') > 1)
++    {
++        rTheRelURIRef = aSubject.GetMainURL(eDecodeMechanism, eCharset);
++        return false;
++    }
++
+     // For every slash in the base path after nMatch, a prefix of "../" is
+     // added to the new relative URL (if the common prefix of the two paths is
+     // only "/"---but see handling of file URLs above---, the complete subject

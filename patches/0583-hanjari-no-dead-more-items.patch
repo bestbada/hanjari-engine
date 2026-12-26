@@ -1,0 +1,14 @@
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -1470,6 +1470,10 @@
+ 		'about',
+ 		// 슬라이드 번호(hj-slidenumber)가 대신한다
+ 		'insert-insert-slide-field',
++		// 엔진의 단추 줄이 일부러 안 그리는 것(처리가 빈 함수). 메뉴에 옮기면 눌러도 아무 일이 없다
++		'home-row-operations',
++		'home-column-operations',
++		'review-protect-changes',
+ 	];
+ 	// 엔진 명령이 아니라 화면이 하는 일
+ 	const SCREEN = ['keyboard-shortcuts', 'fullscreen'];

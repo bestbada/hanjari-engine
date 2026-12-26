@@ -1,0 +1,22 @@
+diff --git a/engine/svx/source/svdraw/svdedtv2.cxx b/engine/svx/source/svdraw/svdedtv2.cxx
+--- a/engine/svx/source/svdraw/svdedtv2.cxx
++++ b/engine/svx/source/svdraw/svdedtv2.cxx
+@@ -877,7 +877,8 @@
+         if(eHor == SvxDistributeHorizontal::Distance)
+         {
+             // calculate room in-between
+-            sal_Int32 nWidth = GetAllMarkedBoundRect().GetWidth() + 1;
++            // 개체의 폭에 선 굵기가 없으므로 전체 폭에도 없어야 간격이 고르다
++            sal_Int32 nWidth = GetAllMarkedRect().GetWidth() + 1;
+             double fStepWidth = (static_cast<double>(nWidth) - static_cast<double>(nFullLength)) / static_cast<double>(aEntryList.size() - 1);
+             double fStepStart = static_cast<double>(aEntryList[ 0 ].mnPos);
+             fStepStart += fStepWidth + static_cast<double>((aEntryList[ 0 ].mnLength + aEntryList[ 1 ].mnLength) / 2);
+@@ -968,7 +969,7 @@
+         if(eVer == SvxDistributeVertical::Distance)
+         {
+             // calculate room in-between
+-            sal_Int32 nHeight = GetAllMarkedBoundRect().GetHeight() + 1;
++            sal_Int32 nHeight = GetAllMarkedRect().GetHeight() + 1;
+             double fStepWidth = (static_cast<double>(nHeight) - static_cast<double>(nFullLength)) / static_cast<double>(aEntryList.size() - 1);
+             double fStepStart = static_cast<double>(aEntryList[ 0 ].mnPos);
+             fStepStart += fStepWidth + static_cast<double>((aEntryList[ 0 ].mnLength + aEntryList[ 1 ].mnLength) / 2);

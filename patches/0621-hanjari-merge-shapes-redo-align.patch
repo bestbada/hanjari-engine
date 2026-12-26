@@ -1,0 +1,42 @@
+diff --git a/engine/sw/source/core/frmedt/feshview.cxx b/engine/sw/source/core/frmedt/feshview.cxx
+--- a/engine/sw/source/core/frmedt/feshview.cxx
++++ b/engine/sw/source/core/frmedt/feshview.cxx
+@@ -2895,27 +2895,22 @@
+ 
+     IDocumentContentOperations& rOperations = pFormat->GetDoc().getIDocumentContentOperations();
+     const SwNode& rTarget = pTextBox->GetContent().GetContentIdx()->GetNode();
+-    bool bFirst = true;
+-    for (const SwNode* pSource : rSources)
++    // 글마다 빈 단락을 먼저 만든다. 글을 넣은 뒤에 만들면 앞 글의 정렬 등을 물려받고, 그것을 노드에서
++    // 바로 지우면 실행 취소에 안 남아 다시 실행했을 때 되살아난다
++    SwPosition aAppend(rTarget, SwNodeOffset(1));
++    for (size_t n = 1; n < rSources.size(); ++n)
++        rOperations.AppendTextNode(aAppend);
++    // 뒤에서부터 넣어야 앞 단락의 자리가 안 밀린다
++    for (size_t n = rSources.size(); n-- > 0;)
+     {
+-        SwNodeIndex aFirst(*pSource);
+-        SwNodeIndex aLast(*pSource->EndOfSectionNode());
+-        SwNodeIndex aEnd(*rTarget.EndOfSectionNode());
++        SwNodeIndex aFirst(*rSources[n]);
++        SwNodeIndex aLast(*rSources[n]->EndOfSectionNode());
+         const SwContentNode* pFirst = SwNodes::GoNext(&aFirst);
+         const SwContentNode* pLast = SwNodes::GoPrevious(&aLast);
+-        const SwContentNode* pEnd = SwNodes::GoPrevious(&aEnd);
+-        if (!pFirst || !pLast || !pEnd)
++        if (!pFirst || !pLast)
+             continue;
+ 
+-        SwPosition aTarget(*pEnd, pEnd->Len());
+-        if (!bFirst)
+-        {
+-            // 앞 글의 정렬 등이 새 단락에 이어지지 않게 한다
+-            rOperations.AppendTextNode(aTarget);
+-            if (SwTextNode* pNew = aTarget.GetNode().GetTextNode())
+-                pNew->ResetAllAttr();
+-        }
+-        bFirst = false;
++        SwPosition aTarget(rTarget, SwNodeOffset(1 + n));
+         SwPaM aSource(*pFirst, 0, *pLast, pLast->Len());
+         rOperations.CopyRange(aSource, aTarget, SwCopyFlags::CheckPosInFly);
+     }

@@ -1,0 +1,15 @@
+diff --git a/browser/src/canvas/sections/ShapeHandleSubSection.ts b/browser/src/canvas/sections/ShapeHandleSubSection.ts
+--- a/browser/src/canvas/sections/ShapeHandleSubSection.ts
++++ b/browser/src/canvas/sections/ShapeHandleSubSection.ts
+@@ -45,6 +45,11 @@
+ 		);
+ 	}
+ 
++	// 글머리: 작은 도형은 조절 점으로 거의 덮이므로, 그 위의 우클릭·길게 누르기도 도형의 메뉴로 넘긴다
++	onContextMenu(point: cool.SimplePoint, e: MouseEvent): void {
++		MouseControl.contextMenuFrom(this, point, e);
++	}
++
+ 	onTextCursorVisibility(event: any): void {
+ 		if (event.detail.visible) {
+ 			this.setShowSection(false);

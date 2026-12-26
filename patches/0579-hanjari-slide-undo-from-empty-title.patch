@@ -1,0 +1,22 @@
+diff --git a/engine/sd/source/ui/view/viewshel.cxx b/engine/sd/source/ui/view/viewshel.cxx
+--- a/engine/sd/source/ui/view/viewshel.cxx
++++ b/engine/sd/source/ui/view/viewshel.cxx
+@@ -1409,7 +1409,18 @@
+     ::sd::View* pView = pMain ? pMain->GetView() : rShell.GetView();
+     if (pView && pView->IsTextEdit() && rShell.GetDocSh()
+         && pUndoManager == rShell.GetDocSh()->GetUndoManager())
++    {
++        // 빈 제목은 편집이 끝나며 안내 글을 되돌린 기록이 남아, 그것이 먼저 되돌려지고 다시 실행할 것도
++        // 지워진다. 조합 중인 글처럼 글이 있으면 기록을 남겨야 한다
++        const SdrOutliner* pOutliner = pView->GetTextEditOutliner();
++        const bool bEmpty = pOutliner && !pOutliner->GetEditEngine().HasText();
++        SdrModel& rModel = pView->GetModel();
++        const bool bUndo = rModel.IsUndoEnabled();
++        if (bEmpty)
++            rModel.EnableUndo(false);
+         pView->SdrEndTextEdit(true);
++        rModel.EnableUndo(bUndo);
++    }
+ }
+ 
+ void ViewShell::ImpSidUndo(SfxRequest& rReq)

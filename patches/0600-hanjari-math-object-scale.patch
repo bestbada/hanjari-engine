@@ -1,0 +1,50 @@
+diff --git a/engine/oox/source/drawingml/shape.cxx b/engine/oox/source/drawingml/shape.cxx
+--- a/engine/oox/source/drawingml/shape.cxx
++++ b/engine/oox/source/drawingml/shape.cxx
+@@ -101,6 +101,7 @@
+ #include <com/sun/star/drawing/XEnhancedCustomShapeDefaulter.hpp>
+ #include <com/sun/star/drawing/EnhancedCustomShapeTextPathMode.hpp>
+ #include <com/sun/star/drawing/ConnectorType.hpp>
++#include <com/sun/star/embed/Aspects.hpp>
+ #include <com/sun/star/embed/XEmbeddedObject.hpp>
+ #include <com/sun/star/text/XText.hpp>
+ #include <com/sun/star/table/BorderLine2.hpp>
+@@ -1599,6 +1600,7 @@
+ 
+     formulaimport::XmlStreamBuilder * pMathXml(nullptr);
+     uno::Reference<cpo::uno::XInterface> xMathModel;
++    uno::Reference<embed::XEmbeddedObject> xMathObject;
+     if (mpTextBody)
+     {
+         // 글머리: 수식 하나뿐이면 개체로, 글과 섞였으면 원본을 간직한 글로 만든다. SmartArt는 저장할 때
+@@ -2113,11 +2115,12 @@
+             // inserted into the document, so delay the actual import until here
+             SvGlobalName name(SO3_SM_CLASSID);
+             mxShape->setPropertyValue(u"CLSID"_ustr, cpo::uno::Any(name.GetHexName()));
+-            uno::Reference<embed::XEmbeddedObject> const xObj(
+-                mxShape->getPropertyValue(u"EmbeddedObject"_ustr), uno::UNO_QUERY);
+-            if (xObj.is())
++            // 글머리: "EmbeddedObject"는 빈 수식의 크기로 배율을 잡아 두어, 뒤에 수식이 그 배율로 눌린다
++            xMathObject.set(
++                mxShape->getPropertyValue(u"EmbeddedObjectNoNewClient"_ustr), uno::UNO_QUERY);
++            if (xMathObject.is())
+             {
+-                xMathModel = xObj->getComponent();
++                xMathModel = xMathObject->getComponent();
+                 // 글머리: 수식 부품을 못 불러와도 죽지 않는다
+                 if (auto* const pMagic = dynamic_cast<oox::FormulaImExportBase*>(xMathModel.get()))
+                     pMagic->readFormulaOoxml(*pMathXml);
+@@ -2941,6 +2944,13 @@
+                                    aBoxPos.Y + (aBoxSize.Height - aFormulaSize.Height()) / 2));
+                 }
+             }
++            // 글머리: 글자 크기를 바꾼 뒤의 크기를 개체에도 적는다. 배율은 나중에 이것과 도형의 크기로 잡힌다
++            const ::Size aVisualSize = pMagic->getFormulaSize();
++            if (aVisualSize.Width() > 0 && aVisualSize.Height() > 0)
++                xMathObject->setVisualAreaSize(
++                    embed::Aspects::MSOLE_CONTENT,
++                    awt::Size(o3tl::convert(aVisualSize.Width(), o3tl::Length::mm100, o3tl::Length::twip),
++                              o3tl::convert(aVisualSize.Height(), o3tl::Length::mm100, o3tl::Length::twip)));
+         }
+ 
+         // The frame the shape states, kept for the text to be measured against below. It is taken

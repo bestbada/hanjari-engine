@@ -1,0 +1,51 @@
+diff --git a/browser/src/control/Control.HanjariContextMenu.js b/browser/src/control/Control.HanjariContextMenu.js
+--- a/browser/src/control/Control.HanjariContextMenu.js
++++ b/browser/src/control/Control.HanjariContextMenu.js
+@@ -584,6 +584,31 @@
+ 					list.slice(i).some((x) => x.type !== 'separator')),
+ 		);
+ 
++	// 리본의 "가이드"와 "눈금선" 목록도 기존 한자리처럼 우클릭 메뉴와 같다
++	const below = (name) =>
++		TABLES.presentationSlide.find((row) => row[0] === name)[1];
++	for (const [id, rows] of [
++		['HanjariGuides', below('가이드')],
++		['HanjariGrid', below('눈금 선')],
++	])
++		JSDialog.MenuDefinitions.set(
++			id,
++			rows.map((row, i) => {
++				if (row === '|') return { type: 'separator' };
++				const at = row.indexOf('=');
++				const command = uno(row.slice(at + 1).replace('!', ''));
++				return {
++					id: id + i,
++					text: row.slice(0, at),
++					uno: command,
++					// 목록을 열 때마다 다시 읽는다
++					get checked() {
++						return isOn(command);
++					},
++				};
++			}),
++		);
++
+ 	/** 표대로 묶는다. have(명령)는 원래 메뉴의 항목, make(이름, 명령, 항목, 꺼짐)와 group(이름, 아래)은 그 메뉴의 꼴로 만든다. */
+ 	function arrange(table, have, make, group) {
+ 		const used = new Set();
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -319,10 +319,8 @@
+ 			['이 표 업데이트', '.uno:UpdateCurIndex'],
+ 			['모든 표 업데이트', '.uno:UpdateAllIndexes'],
+ 		],
+-		HanjariGuides: [
+-			['가이드 표시', '.uno:HelplinesVisible'],
+-			['가이드에 맞추기', '.uno:HelplinesUse'],
+-		],
++		// 이 둘의 목록은 Control.HanjariContextMenu.js가 우클릭 메뉴와 같은 것으로 바꾼다
++		HanjariGuides: [['가이드 표시', '.uno:HelplinesVisible']],
+ 		HanjariGrid: [
+ 			['눈금선 표시', '.uno:GridVisible'],
+ 			['눈금선에 맞추기', '.uno:GridUse'],

@@ -1,0 +1,14 @@
+diff --git a/engine/svx/source/sdr/contact/viewobjectcontactofunocontrol.cxx b/engine/svx/source/sdr/contact/viewobjectcontactofunocontrol.cxx
+--- a/engine/svx/source/sdr/contact/viewobjectcontactofunocontrol.cxx
++++ b/engine/svx/source/sdr/contact/viewobjectcontactofunocontrol.cxx
+@@ -1686,7 +1686,9 @@
+             SdrPageView* pPageView(GetObjectContact().TryToGetSdrPageView());
+             const SfxViewShell* pViewShell(pPageView ? pPageView->GetView().GetSfxViewShell()
+                                                      : nullptr);
+-            if (pViewShell && pViewShell->drawsFromObjects())
++            // 글머리: 엑셀은 타일을 다른 보기(mpKitDrawView)로 그려 고르는 보기는 늘 이 상태다
++            if ((pViewShell && pViewShell->drawsFromObjects())
++                || GetObjectContact().supportsGridOffsets())
+             {
+                 const basegfx::B2DRange aArea(
+                     vcl::unotools::b2DRectangleFromRectangle(getSdrObject().GetLogicRect()));

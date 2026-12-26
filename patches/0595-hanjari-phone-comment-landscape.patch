@@ -1,0 +1,24 @@
+diff --git a/browser/src/canvas/sections/CommentSection.ts b/browser/src/canvas/sections/CommentSection.ts
+--- a/browser/src/canvas/sections/CommentSection.ts
++++ b/browser/src/canvas/sections/CommentSection.ts
+@@ -542,7 +542,9 @@
+ 
+ 			// A comment taller than the view would be pushed up by the line above until
+ 			// its top slips under the toolbar; keep the top below the toolbar.
+-			if (clampY && top < canvasContainerBounds.top + margin) {
++			// 글머리: 폰에서 쓰는 중이면(가로 화면과 자판) 위의 이름 대신 아래의 쓰기 칸과 단추를 보인다
++			if (clampY && top < canvasContainerBounds.top + margin
++				&& !(this.isEdit() && document.documentElement.classList.contains('hanjari-phone'))) {
+ 				top = canvasContainerBounds.top + margin;
+ 			}
+ 		}
+@@ -1198,7 +1200,8 @@
+ 			}
+ 		}
+ 		if (pos[1] + card.offsetHeight > viewHeight)
+-			pos[1] = Math.max(0, Math.floor(viewHeight - card.offsetHeight));
++			pos[1] = Math.max(this.isEdit() && document.documentElement.classList.contains('hanjari-phone') ? -card.offsetHeight : 0,
++				Math.floor(viewHeight - card.offsetHeight));
+ 	}
+ 
+ 	// True when the comment was put on display, false when it belongs to another

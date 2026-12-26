@@ -1,0 +1,18 @@
+diff --git a/engine/sc/source/filter/excel/xestyle.cxx b/engine/sc/source/filter/excel/xestyle.cxx
+--- a/engine/sc/source/filter/excel/xestyle.cxx
++++ b/engine/sc/source/filter/excel/xestyle.cxx
+@@ -1679,6 +1679,14 @@
+             case SvxBorderLineStyle::DASH_DOT_DOT:
+                 nStyleIndex = Idx_DashDotDot;
+                 break;
++            // 글머리: 엑셀의 이중선은 한 가지뿐이라 두 줄로 된 선은 모두 이중선으로 적는다
++            case SvxBorderLineStyle::DOUBLE:
++            case SvxBorderLineStyle::THINTHICK_SMALLGAP:
++            case SvxBorderLineStyle::THINTHICK_MEDIUMGAP:
++            case SvxBorderLineStyle::THINTHICK_LARGEGAP:
++            case SvxBorderLineStyle::THICKTHIN_SMALLGAP:
++            case SvxBorderLineStyle::THICKTHIN_MEDIUMGAP:
++            case SvxBorderLineStyle::THICKTHIN_LARGEGAP:
+             case SvxBorderLineStyle::DOUBLE_THIN:
+                 // the "nOuterWidth" is not right for this line type
+                 // but at the moment width it not important for that

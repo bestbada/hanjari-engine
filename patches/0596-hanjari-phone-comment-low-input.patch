@@ -1,0 +1,14 @@
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -132,6 +132,10 @@
+ html.hanjari-phone #ChartDataDialog #datagrid.ui-treeview { min-width: 0 !important; max-width: calc(100vw - 32px); box-sizing: border-box; }
+ /* 폰에는 Ctrl 글쇠가 없고 바로 아래에 저장 단추가 있다 */
+ html.hanjari-phone .cool-annotation-edit > p:has(> small) { display: none; }
++/* 가로 화면에서 자판이 올라오면 쓰기 칸과 단추만 겨우 들어간다. 칸이 더 커지면 긴 글의 첫 줄을 볼 수 없다 */
++@media (max-height: 260px) {
++	html.hanjari-phone .cool-annotation-edit > .cool-annotation-textarea { max-height: calc(var(--default-font-size) * 4); }
++}
+ 
+ /* 수식을 고치는 동안 뜨는 도구 모음(HanjariMathBar.ts) */
+ #hanjari-math-bar { position: fixed; z-index: 12; box-sizing: border-box; max-width: calc(100vw - 8px); border: 1px solid var(--color-toolbar-border); border-radius: var(--border-radius); background: var(--color-background-lighter); color: var(--color-main-text); box-shadow: 0 6px 18px var(--color-box-shadow-light); }

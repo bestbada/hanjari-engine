@@ -1,0 +1,43 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -389,11 +389,22 @@
+         mHardwareKeyboardAttached = attached;
+         Log.i(TAG, "Hardware keyboard " + (attached ? "attached" : "detached"));
+ 
++        focusEditorForHardwareKeyboard();
++
+         if (documentLoaded)
+             callFakeWebsocketOnMessage(attached ? "mobile: hardwarekeyboardattached"
+                                                 : "mobile: hardwarekeyboarddetached");
+     }
+ 
++    /**
++     * 글머리: 파일을 손가락으로 눌러 열면 안드로이드가 편집 화면에 초점을 안 준다. 그대로 물리 자판으로 치면
++     * 첫 글쇠에 초점이 옮겨 오는 동안 뒤 글자가 빠진다. 화면 자판만 쓸 때는 자판이 저절로 뜨지 않게 그대로 둔다.
++     */
++    private void focusEditorForHardwareKeyboard() {
++        if (mHardwareKeyboardAttached && mWebView != null && getCurrentFocus() == null)
++            mWebView.requestFocus();
++    }
++
+     @Override
+     protected void onCreate(Bundle savedInstanceState) {
+         super.onCreate(savedInstanceState);
+@@ -1467,6 +1478,8 @@
+     @Override
+     public void onWindowFocusChanged(boolean hasFocus) {
+         super.onWindowFocusChanged(hasFocus);
++        if (hasFocus)
++            focusEditorForHardwareKeyboard();
+         if (hasFocus && documentLoaded)
+             postMobileMessageNative(mDocumentId, "platformclipboardstate");
+     }
+@@ -1943,6 +1956,7 @@
+         }
+ 
+         // load the page
++        focusEditorForHardwareKeyboard();
+         mWebView.loadUrl(finalUrlToLoad);
+ 
+         documentLoaded = true;

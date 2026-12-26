@@ -1,0 +1,75 @@
+diff --git a/engine/sd/sdi/drtxtob.sdi b/engine/sd/sdi/drtxtob.sdi
+--- a/engine/sd/sdi/drtxtob.sdi
++++ b/engine/sd/sdi/drtxtob.sdi
+@@ -191,6 +191,13 @@
+ //      AutoUpdate;
+     ]
+ 
++    SID_ATTR_PARA_LINESPACE_115  // ole : ?, status : ?
++    [
++        ExecMethod = Execute;
++        StateMethod = GetAttrState;
++//      AutoUpdate;
++    ]
++
+     SID_ATTR_PARA_LINESPACE_15  // ole : ?, status : ?
+     [
+         ExecMethod = Execute;
+diff --git a/engine/sd/source/ui/func/fuparagr.cxx b/engine/sd/source/ui/func/fuparagr.cxx
+--- a/engine/sd/source/ui/func/fuparagr.cxx
++++ b/engine/sd/source/ui/func/fuparagr.cxx
+@@ -139,6 +139,7 @@
+     // invalidate slots
+     static const sal_uInt16 SidArray[] = {
+         SID_ATTR_TABSTOP,
++        SID_ATTR_PARA_LINESPACE_115,
+         SID_ATTR_PARA_ADJUST_LEFT,
+         SID_ATTR_PARA_ADJUST_RIGHT,
+         SID_ATTR_PARA_ADJUST_CENTER,
+diff --git a/engine/sd/source/ui/func/futext.cxx b/engine/sd/source/ui/func/futext.cxx
+--- a/engine/sd/source/ui/func/futext.cxx
++++ b/engine/sd/source/ui/func/futext.cxx
+@@ -90,6 +90,7 @@
+     SID_ATTR_CHAR_COLOR,              //   10017
+     SID_ATTR_CHAR_KERNING,            //   10018
+     SID_ATTR_CHAR_CASEMAP,            //   10019
++    SID_ATTR_PARA_LINESPACE_115,      //   10026
+     SID_ATTR_PARA_ADJUST_LEFT,        //   10028
+     SID_ATTR_PARA_ADJUST_RIGHT,       //   10029
+     SID_ATTR_PARA_ADJUST_CENTER,      //   10030
+diff --git a/engine/sd/source/ui/view/drtxtob1.cxx b/engine/sd/source/ui/view/drtxtob1.cxx
+--- a/engine/sd/source/ui/view/drtxtob1.cxx
++++ b/engine/sd/source/ui/view/drtxtob1.cxx
+@@ -808,6 +808,13 @@
+                         aNewAttr.Put( aItem );
+                     }
+                     break;
++                    case SID_ATTR_PARA_LINESPACE_115:
++                    {
++                        SvxLineSpacingItem aItem( LINE_SPACE_DEFAULT_HEIGHT, EE_PARA_SBL );
++                        aItem.SetPropLineSpace( 115 );
++                        aNewAttr.Put( aItem );
++                    }
++                    break;
+                     case SID_ATTR_PARA_LINESPACE_15:
+                     {
+                         SvxLineSpacingItem aItem( LINE_SPACE_DEFAULT_HEIGHT, EE_PARA_SBL );
+diff --git a/engine/sd/source/ui/view/drtxtob.cxx b/engine/sd/source/ui/view/drtxtob.cxx
+--- a/engine/sd/source/ui/view/drtxtob.cxx
++++ b/engine/sd/source/ui/view/drtxtob.cxx
+@@ -506,6 +506,7 @@
+         rSet.DisableItem( SID_ATTR_PARA_ADJUST_START );
+         rSet.DisableItem( SID_ATTR_PARA_ADJUST_END );
+         rSet.DisableItem( SID_ATTR_PARA_LINESPACE_10 );
++        rSet.DisableItem( SID_ATTR_PARA_LINESPACE_115 );
+         rSet.DisableItem( SID_ATTR_PARA_LINESPACE_15 );
+         rSet.DisableItem( SID_ATTR_PARA_LINESPACE_20 );
+         rSet.DisableItem( SID_DEC_INDENT );
+@@ -684,6 +685,7 @@
+             rSet.InvalidateItem(SID_ATTR_PARA_LRSPACE);
+         }
+         sal_uInt16 nLineSpace = aAttrSet.Get( EE_PARA_SBL ).GetPropLineSpace();
++        rSet.Put( SfxBoolItem( SID_ATTR_PARA_LINESPACE_115, nLineSpace == 115 ) );
+         switch( nLineSpace )
+         {
+             case 100:

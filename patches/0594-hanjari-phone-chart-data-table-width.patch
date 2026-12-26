@@ -1,0 +1,13 @@
+diff --git a/browser/css/hanjari-ribbon.css b/browser/css/hanjari-ribbon.css
+--- a/browser/css/hanjari-ribbon.css
++++ b/browser/css/hanjari-ribbon.css
+@@ -129,8 +129,7 @@
+ /* 아래 메뉴가 남은 자리에 맞춰 줄어 글이 꺾인다. 안 꺾으면 넘친 만큼 옆으로 옮겨진다 */
+ html.hanjari-phone [id^='jsd-context-menu'][id$='-entries'] .ui-combobox-entry { white-space: nowrap; }
+ /* 차트의 데이터 표가 창보다 넓어 창째로 밀린다. 표만 옆으로 민다 */
+-html.hanjari-phone #ChartDataDialog #datagridwin.ui-scrollwindow { width: calc(100vw - 32px); min-width: 0 !important; }
+-html.hanjari-phone #ChartDataDialog #datagrid.ui-treeview { min-width: 0 !important; max-width: 100%; box-sizing: border-box; }
++html.hanjari-phone #ChartDataDialog #datagrid.ui-treeview { min-width: 0 !important; max-width: calc(100vw - 32px); box-sizing: border-box; }
+ /* 폰에는 Ctrl 글쇠가 없고 바로 아래에 저장 단추가 있다 */
+ html.hanjari-phone .cool-annotation-edit > p:has(> small) { display: none; }
+ 

@@ -1,0 +1,24 @@
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -261,8 +261,9 @@
+ 			['아래쪽 맞춤', '.uno:CellVertBottom'],
+ 		],
+ 		HanjariShow: [
+-			['처음부터 보기', '.uno:Presentation'],
+-			['현재 슬라이드부터 보기', '.uno:PresentationCurrentSlide'],
++			// 쇼는 화면이 연다. 엔진 명령(.uno:Presentation)으로 보내면 아무 일도 안 난다
++			['처음부터 보기', 'fullscreen-presentation'],
++			['현재 슬라이드부터 보기', 'presentation-currentslide'],
+ 			[
+ 				'발표자 보기',
+ 				'presenterconsole',
+@@ -1487,7 +1488,7 @@
+ 		HanjariDeleteNote: 'hanjaricommentdelete',
+ 		HanjariDeleteSlideNote: 'hanjaricommentdelete',
+ 		HanjariMergeCells: '.uno:ToggleMergeCells',
+-		HanjariShow: '.uno:PresentationCurrentSlide',
++		HanjariShow: 'presentation-currentslide',
+ 		HanjariGuides: '.uno:HelplinesVisible',
+ 		HanjariGrid: '.uno:GridVisible',
+ 	};

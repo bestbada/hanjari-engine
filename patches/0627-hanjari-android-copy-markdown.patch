@@ -1,0 +1,73 @@
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -2418,6 +2418,9 @@
+                 });
+                 return false;
+             }
++            case "COPYMARKDOWN":
++                SystemClipboard.copyMarkdown();
++                return false;
+             case "LIGHT_SCREEN": {
+                 getMainHandler().post(new Runnable() {
+                     @Override
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/SystemClipboard.java b/android/lib/src/main/java/org/libreoffice/androidlib/SystemClipboard.java
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/SystemClipboard.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/SystemClipboard.java
+@@ -62,6 +62,9 @@
+     private static File sParsedFile;
+     private static LokClipboardData sParsedData;
+ 
++    /// 글머리: 마지막 복사의 Markdown 글. "Markdown 복사"가 쓴다
++    private static volatile byte[] sMarkdown;
++
+     public static void initialize(Context context) {
+         sContext = context.getApplicationContext();
+         if (sPrefix.equals(SIGNATURE_PREFIX)) {
+@@ -86,6 +89,7 @@
+             entry.data = data[i];
+             clipboardData.clipboardEntries.add(entry);
+         }
++        sMarkdown = entryBytes(clipboardData, "text/markdown");
+ 
+         // The full content always goes to a file: a later process of the app reads it
+         // back from there. The HTML and the plain text also go to files of their own
+@@ -150,6 +154,21 @@
+         }
+     }
+ 
++    /// 글머리: "Markdown 복사". 엔진이 방금 복사한 것의 Markdown을 보통 글로 넣는다
++    public static void copyMarkdown() {
++        byte[] markdown = sMarkdown;
++        // 고른 것이 없어 복사가 안 됐으면, 다른 앱에서 복사해 둔 것을 옛 글로 덮지 않는다
++        if (markdown == null || !ownsClipboard())
++            return;
++        try {
++            sClipboardManager.setPrimaryClip(
++                ClipData.newPlainText("", new String(markdown, StandardCharsets.UTF_8)));
++        } catch (RuntimeException e) {
++            // 너무 큰 글은 안드로이드가 받지 않는다. 보통 복사가 그대로 남는다
++            Log.w(TAG, "copyMarkdown failed: " + e);
++        }
++    }
++
+     /// true while the system clipboard still holds the copy this process made last
+     @UsedByNative // AndroidClipboard.cpp clipboardProviderOwns
+     public static boolean ownsClipboard() {
+diff --git a/browser/src/map/Clipboard.js b/browser/src/map/Clipboard.js
+--- a/browser/src/map/Clipboard.js
++++ b/browser/src/map/Clipboard.js
+@@ -1121,7 +1121,12 @@
+ 			// clipboard through the installed clipboard provider, so there is no
+ 			// write to make here; just confirm the copy went through. No
+ 			// progress indicator here: the engine is local.
+-			await check_;
++			const asMarkdown = this._copyAsMarkdown;
++			this._copyAsMarkdown = false;
++			const done = await check_;
++			// 글머리: 앱에서는 방금 복사한 것을 Markdown 글로 바꿔 넣는 일을 앱 쪽이 한다
++			if (asMarkdown && done !== null && (window.ThisIsTheWindowsApp || window.ThisIsTheAndroidApp))
++				window.postMobileMessage('COPYMARKDOWN');
+ 			return;
+ 		}
+ 

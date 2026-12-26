@@ -1,0 +1,36 @@
+diff --git a/engine/sw/source/uibase/uiview/viewdlg2.cxx b/engine/sw/source/uibase/uiview/viewdlg2.cxx
+--- a/engine/sw/source/uibase/uiview/viewdlg2.cxx
++++ b/engine/sw/source/uibase/uiview/viewdlg2.cxx
+@@ -85,10 +85,10 @@
+             SdrView* pDrawView = rSh.GetDrawView();
+ 
+             // 고른 개체가 있으면(방금 넣은 SmartArt 등) 풀고 그 개체가 놓인 자리 뒤에 넣는다
++            std::optional<SwPosition> oBehind;
+             const SdrMarkList& rMarkList = pDrawView->GetMarkedObjectList();
+             if (rMarkList.GetMarkCount())
+             {
+-                std::optional<SwPosition> oBehind;
+                 if (const SwFrameFormat* pSelected
+                     = ::FindFrameFormat(rMarkList.GetMark(0)->GetMarkedSdrObj()))
+                 {
+@@ -96,7 +96,8 @@
+                     const SwPosition* pAnchor = rAnchor.GetContentAnchor();
+                     if (pAnchor && pAnchor->GetNode().IsTextNode())
+                     {
+-                        oBehind = *pAnchor;
++                        // 문단에 묶인 개체의 닻은 글자 자리가 비어 있어, 그대로 쓰면 이웃 문단에 들어간다
++                        oBehind.emplace(*pAnchor->GetNode().GetContentNode(), pAnchor->GetContentIndex());
+                         if (rAnchor.GetAnchorId() == RndStdIds::FLY_AS_CHAR)
+                             oBehind->AdjustContent(1);
+                     }
+@@ -122,8 +123,9 @@
+ 
+             rSh.StartAllAction();
+             rSh.StartUndo();
++            const SwPaM aInsertAt(oBehind ? *oBehind : *rSh.GetCursor()->GetPoint());
+             SwFrameFormat* pFormat = rSh.GetDoc()->getIDocumentContentOperations().InsertDrawObj(
+-                *rSh.GetCursor(), *pGroup, aSet);
++                aInsertAt, *pGroup, aSet);
+             const bool bDone = pFormat && pGroup->FillDiagramFrame(rReq);
+             rSh.EndUndo();
+             // 읽지 못한 내용이면 빈 틀을 남기지 않는다. 넣은 일이 실행 취소에 적혔을 때만 되돌리고,

@@ -1,0 +1,11 @@
+diff --git a/engine/sw/uiconfig/swriter/ui/dropcapspage.ui b/engine/sw/uiconfig/swriter/ui/dropcapspage.ui
+--- a/engine/sw/uiconfig/swriter/ui/dropcapspage.ui
++++ b/engine/sw/uiconfig/swriter/ui/dropcapspage.ui
+@@ -258,6 +258,7 @@
+                   <object class="GtkEntry" id="entryEDT_TEXT">
+                     <property name="visible">True</property>
+                     <property name="can-focus">True</property>
++                    <property name="hexpand">True</property>
+                     <property name="max-length">9</property>
+                     <property name="activates-default">True</property>
+                     <property name="truncate-multiline">True</property>

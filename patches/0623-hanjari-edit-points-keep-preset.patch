@@ -1,0 +1,71 @@
+diff --git a/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx b/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx
+--- a/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx
++++ b/engine/svx/source/customshapes/EnhancedCustomShape2d.cxx
+@@ -2852,12 +2852,44 @@
+     return bShown;
+ }
+ 
++// 점으로 바꾸며 덮어쓰는 값
++constexpr OUString aPointGeometryNames[]
++    = { u"Type"_ustr, u"ViewBox"_ustr, u"Path"_ustr, u"AdjustmentValues"_ustr,
++        u"Equations"_ustr, u"Handles"_ustr };
++
+ std::optional<SdrCustomShapeGeometryItem>
+ EnhancedCustomShape2d::MakePointGeometry(bool bShowPoints)
+ {
+     SdrCustomShapeGeometryItem aItem(
+         mrSdrObjCustomShape.GetMergedItem(SDRATTR_CUSTOMSHAPE_GEOMETRY));
+ 
++    if (!bShowPoints)
++    {
++        // 켜 둔 동안 점을 안 옮겼으면 별, 둥근 사각형 같은 원래 도형으로 되돌린다
++        cpo::uno::Sequence<beans::PropertyValue> aOriginal;
++        if (const Any* pAny = aItem.GetPropertyValueByName(u"HanjariOriginal"_ustr))
++            *pAny >>= aOriginal;
++        const Any* pShown = aItem.GetPropertyValueByName(u"HanjariShown"_ustr);
++        const Any* pNow = aItem.GetPropertyValueByName(u"AdjustmentValues"_ustr);
++        const bool bUnmoved = aOriginal.hasElements() && pShown && pNow && *pShown == *pNow;
++        aItem.ClearPropertyValue(u"HanjariOriginal"_ustr);
++        aItem.ClearPropertyValue(u"HanjariShown"_ustr);
++        if (bUnmoved)
++        {
++            aItem.ClearPropertyValue(u"HanjariPoints"_ustr);
++            // 있는 값은 지우지 않고 바꿔야 Path 안의 이름표까지 새로 적힌다
++            for (const OUString& rName : aPointGeometryNames)
++            {
++                if (std::none_of(aOriginal.begin(), aOriginal.end(),
++                                 [&rName](const auto& rOld) { return rOld.Name == rName; }))
++                    aItem.ClearPropertyValue(rName);
++            }
++            for (const beans::PropertyValue& rOld : aOriginal)
++                aItem.SetPropertyValue(rOld);
++            return aItem;
++        }
++    }
++
+     bool bExtrusion = false;
+     if (const Any* pAny = aItem.GetPropertyValueByName(u"Extrusion"_ustr, u"Extrusion"_ustr))
+         *pAny >>= bExtrusion;
+@@ -3060,6 +3092,22 @@
+         aProperty.Value = rValue;
+         aItem.SetPropertyValue(aProperty);
+     };
++    if (bShowPoints)
++    {
++        std::vector<beans::PropertyValue> aOriginal;
++        for (const OUString& rName : aPointGeometryNames)
++        {
++            if (const Any* pAny = aItem.GetPropertyValueByName(rName))
++            {
++                beans::PropertyValue aProperty;
++                aProperty.Name = rName;
++                aProperty.Value = *pAny;
++                aOriginal.push_back(aProperty);
++            }
++        }
++        aSet(u"HanjariOriginal"_ustr, Any(comphelper::containerToSequence(aOriginal)));
++        aSet(u"HanjariShown"_ustr, Any(comphelper::containerToSequence(aAdjustments)));
++    }
+     aSet(u"Type"_ustr, Any(u"non-primitive"_ustr));
+     aSet(u"ViewBox"_ustr,
+          Any(awt::Rectangle(0, 0, m_aLogicRect.GetWidth(), m_aLogicRect.GetHeight())));

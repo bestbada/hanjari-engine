@@ -1,0 +1,15 @@
+diff --git a/browser/src/control/jsdialog/Definitions.Menu.ts b/browser/src/control/jsdialog/Definitions.Menu.ts
+--- a/browser/src/control/jsdialog/Definitions.Menu.ts
++++ b/browser/src/control/jsdialog/Definitions.Menu.ts
+@@ -134,9 +134,9 @@
+ }
+ 
+ enum UNO_BorderLineStyle {
+-	// Matches table::BorderLineStyle::DOUBLE in UNO IDL
++	// Matches table::BorderLineStyle in UNO IDL (1 is DOTTED)
+ 	NONE = 32767,
+-	SOLID = 1,
++	SOLID = 0,
+ 	DOUBLE = 3,
+ }
+ 

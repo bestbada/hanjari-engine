@@ -1,0 +1,44 @@
+diff --git a/engine/oox/source/core/xmlfilterbase.cxx b/engine/oox/source/core/xmlfilterbase.cxx
+--- a/engine/oox/source/core/xmlfilterbase.cxx
++++ b/engine/oox/source/core/xmlfilterbase.cxx
+@@ -70,6 +70,7 @@
+ #include <comphelper/sequenceashashmap.hxx>
+ 
+ #include <oox/crypto/DocumentEncryption.hxx>
++#include <svl/urihelper.hxx>
+ #include <tools/urlobj.hxx>
+ #include <com/sun/star/util/Date.hpp>
+ #include <com/sun/star/util/Duration.hpp>
+@@ -591,9 +592,16 @@
+     else
+         nId = mnRelId++;
+ 
++    // 읽을 때 문서 기준으로 푼 주소를 되돌린다. 그대로 쓰면 연결이 끊기고 편집 중인 자리(앱 캐시)가 문서에 남는다.
++    // 다른 통합 문서 참조는 엑셀 쪽이 이미 정해서 보낸다
++    OUString aTarget( rTarget );
++    if( bExternal && aTarget.startsWithIgnoreAsciiCase( "file:" ) && rType.indexOf( "xternalLinkPath" ) < 0 )
++        aTarget = URIHelper::MakeRelative(
++            getMediaDescriptor().getUnpackedValueOrDefault( u"DocumentBaseURL"_ustr, OUString() ), aTarget );
++
+     Reference< XRelationshipAccess > xRelations( rOutputStream, UNO_QUERY );
+     if( xRelations.is() )
+-        return lclAddRelation( xRelations, nId, rType, rTarget, bExternal );
++        return lclAddRelation( xRelations, nId, rType, aTarget, bExternal );
+ 
+     return OUString();
+ }
+diff --git a/engine/tools/source/fsys/urlobj.cxx b/engine/tools/source/fsys/urlobj.cxx
+--- a/engine/tools/source/fsys/urlobj.cxx
++++ b/engine/tools/source/fsys/urlobj.cxx
+@@ -2026,8 +2026,9 @@
+     // relative (it could be, but some people do not like that):
+     if (m_eScheme == INetProtocol::File
+         && nMatch <= 1
+-        && hasDosVolume(eStyle)
+-        && aSubject.hasDosVolume(eStyle)) //TODO! ok to use eStyle for these?
++        // 폰의 문서는 드라이브가 없는 자리에 있다. PC의 C:/로 가는 연결을 ../../C:/로 쓰면 아무 데서도 안 열린다
++        && (hasDosVolume(eStyle)
++            || aSubject.hasDosVolume(eStyle))) //TODO! ok to use eStyle for these?
+     {
+         rTheRelURIRef = aSubject.GetMainURL(eDecodeMechanism, eCharset);
+         return false;

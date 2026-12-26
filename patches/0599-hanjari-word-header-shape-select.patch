@@ -1,0 +1,21 @@
+diff --git a/engine/sw/source/uibase/docvw/edtwin.cxx b/engine/sw/source/uibase/docvw/edtwin.cxx
+--- a/engine/sw/source/uibase/docvw/edtwin.cxx
++++ b/engine/sw/source/uibase/docvw/edtwin.cxx
+@@ -3250,7 +3250,16 @@
+     else
+     {
+         if ( rSh.IsHeaderFooterEdit( ) )
+-            rSh.ToggleHeaderFooterEdit( );
++        {
++            // 글머리: 본문 자리까지 내려온 머리말·꼬리말 도형을 누른 것이면 나가지 않고 고르게 둔다.
++            // 워터마크나 배경 그림처럼 글 뒤에 깔린 것은 본문을 덮어 나갈 길을 막으므로 뺀다
++            const SdrObject* pHit = rSh.GetObjAt( aDocPos );
++            const SwContact* pHitContact = GetUserCall( pHit );
++            if ( !pHitContact || pHitContact->ObjAnchoredAtPage()
++                 || pHit->GetLayer() == rSh.GetDoc()->getIDocumentDrawModelAccess().GetHellId()
++                 || !rSh.ShouldObjectBeSelected( aDocPos ) )
++                rSh.ToggleHeaderFooterEdit( );
++        }
+         else
+         {
+             // Make sure that the separators are hidden

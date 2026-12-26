@@ -1,0 +1,48 @@
+diff --git a/engine/include/svtools/colorcfg.hxx b/engine/include/svtools/colorcfg.hxx
+--- a/engine/include/svtools/colorcfg.hxx
++++ b/engine/include/svtools/colorcfg.hxx
+@@ -169,7 +169,7 @@
+         { std::u16string_view(u"CalcPageBreakManual"), false },
+         { std::u16string_view(u"CalcPageBreakAutomatic"), false },
+         { std::u16string_view(u"CalcHiddenColRow"), true },
+-        { std::u16string_view(u"CalcTextOverflow"), true },
++        { std::u16string_view(u"CalcTextOverflow"), false },
+         { std::u16string_view(u"CalcComments"), false },
+         { std::u16string_view(u"CalcDetective"), false },
+         { std::u16string_view(u"CalcDetectiveError"), false },
+diff --git a/engine/sc/source/ui/view/output2.cxx b/engine/sc/source/ui/view/output2.cxx
+--- a/engine/sc/source/ui/view/output2.cxx
++++ b/engine/sc/source/ui/view/output2.cxx
+@@ -604,6 +604,11 @@
+             return false;
+         case sc::NumberFit::Hash:
+             SetHashText();
++            // 글머리: 엑셀과 기존 한자리처럼 칸 너비만큼 #으로 채운다
++            if (const std::optional<OUString> oFilled = sc::fillWithRepeatCharacter(
++                    aString, 0, '#', double(nWidth - GetFmtTextWidth(aString)), 1.0,
++                    [this](const OUString& rText) { return double(GetFmtTextWidth(rText)); }))
++                SetAutoText(*oFilled);
+             return true;
+         case sc::NumberFit::Fits:
+             break;
+@@ -1848,7 +1853,7 @@
+                 // Adjust the decimals to fit the available column width.
+                 bHasHashText = aVars.SetTextToWidthOrHash( aCell, aAreaParam.mnColWidth - nTotalMargin );
+ 
+-            if ( bHasHashText )
++            if ( bHasHashText && mbMarkClipped )
+             {
+                 tools::Long nMarkPixel = SC_CLIPMARK_SIZE * mnPPTX;
+ 
+diff --git a/engine/sc/source/ui/view/output.cxx b/engine/sc/source/ui/view/output.cxx
+--- a/engine/sc/source/ui/view/output.cxx
++++ b/engine/sc/source/ui/view/output.cxx
+@@ -2746,7 +2746,7 @@
+ 
+ void ScOutputData::DrawClipMarks()
+ {
+-    if (!mbAnyClipped)
++    if (!mbAnyClipped || !mbMarkClipped)
+         return;
+ 
+     ScModule* mod = ScModule::get();

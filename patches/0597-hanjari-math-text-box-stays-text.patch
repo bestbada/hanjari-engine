@@ -1,0 +1,22 @@
+diff --git a/engine/oox/source/drawingml/shape.cxx b/engine/oox/source/drawingml/shape.cxx
+--- a/engine/oox/source/drawingml/shape.cxx
++++ b/engine/oox/source/drawingml/shape.cxx
+@@ -1458,6 +1458,18 @@
+         || !mpEffectPropertiesPtr->m_Effects.empty() )
+         return false;
+ 
++    // 글머리: 크기만 있고 언어가 없는 것은 우리가 저장한 글 속 수식이다(오피스는 언어를 늘 적고, 우리 수식
++    // 개체는 둘 다 안 적는다). 개체로 바꾸면 상자 가운데로 옮겨지므로 글로 둔다
++    const auto hasStated = [this]( sal_Int32 nAttribute )
++    {
++        const std::vector<OUString> aValues = mpTextBody->getParagraphs()[0]->GetMathXml().tagAttributesWithin(
++            M_TOKEN( oMath ), A_TOKEN( rPr ), nAttribute );
++        return std::any_of( aValues.begin(), aValues.end(),
++                            []( const OUString& rValue ) { return !rValue.isEmpty(); } );
++    };
++    if( hasStated( XML_sz ) && !hasStated( XML_lang ) )
++        return false;
++
+     formulaimport::XmlStream aStream( mpTextBody->getParagraphs()[0]->GetMathXml() );
+     std::vector<sal_Int32> aOpen;
+     sal_Int32 nFormulas = 0;

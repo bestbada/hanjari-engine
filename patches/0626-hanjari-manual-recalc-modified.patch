@@ -1,0 +1,31 @@
+diff --git a/engine/sc/source/ui/docshell/docsh4.cxx b/engine/sc/source/ui/docshell/docsh4.cxx
+--- a/engine/sc/source/ui/docshell/docsh4.cxx
++++ b/engine/sc/source/ui/docshell/docsh4.cxx
+@@ -503,6 +503,9 @@
+             break;
+         case FID_RECALC:
+             DoRecalc( rReq.IsAPI() );
++            // 글머리: 수동 계산 문서는 다시 계산해야 저장본의 값이 바뀐다. 바뀐 것으로 쳐야 저장된다
++            if (!m_pDocument->GetAutoCalc())
++                SetModified();
+             rReq.Done();
+             break;
+         case FID_HARD_RECALC:
+@@ -516,6 +519,8 @@
+                     = std::chrono::duration_cast<std::chrono::microseconds>(*oCalcDuration).count();
+                 rReq.SetReturnValue(
+                     SfxStringItem(FID_HARD_RECALC, OUString::number(nMicroseconds)));
++                if (!m_pDocument->GetAutoCalc())
++                    SetModified();
+             }
+             rReq.Done();
+             break;
+@@ -538,6 +543,8 @@
+                     = std::chrono::duration_cast<std::chrono::microseconds>(*oCalcDuration).count();
+                 rReq.SetReturnValue(
+                     SfxStringItem(FID_CALCULATE_SHEET, OUString::number(nMicroseconds)));
++                if (!m_pDocument->GetAutoCalc())
++                    SetModified();
+             }
+             rReq.Done();
+             break;
