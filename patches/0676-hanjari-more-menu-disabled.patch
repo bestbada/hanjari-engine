@@ -1,0 +1,18 @@
+diff --git a/browser/src/control/Notebookbar.HanjariRibbon.js b/browser/src/control/Notebookbar.HanjariRibbon.js
+--- a/browser/src/control/Notebookbar.HanjariRibbon.js
++++ b/browser/src/control/Notebookbar.HanjariRibbon.js
+@@ -1907,7 +1907,13 @@
+ 			};
+ 		const command = n.command || n.id;
+ 		return Object.assign(
+-			{ id: 'more-' + n.id, text: n.text },
++			{
++				id: 'more-' + n.id,
++				text: n.text,
++				// 단추였을 때처럼, 엔진이 지금 못 쓴다고 알린 것은 회색으로 둔다
++				isEnabled: () =>
++					app.map.stateChangeHandler.getItemValue(command) !== 'disabled',
++			},
+ 			command.startsWith('.uno:') ? { uno: command } : { action: command },
+ 		);
+ 	};

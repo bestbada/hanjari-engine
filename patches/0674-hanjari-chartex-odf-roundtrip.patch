@@ -1,0 +1,128 @@
+diff --git a/engine/chart2/source/controller/chartapiwrapper/ChartDocumentWrapper.cxx b/engine/chart2/source/controller/chartapiwrapper/ChartDocumentWrapper.cxx
+--- a/engine/chart2/source/controller/chartapiwrapper/ChartDocumentWrapper.cxx
++++ b/engine/chart2/source/controller/chartapiwrapper/ChartDocumentWrapper.cxx
+@@ -90,6 +90,7 @@
+     SERVICE_NAME_XY_DIAGRAM,
+     SERVICE_NAME_BUBBLE_DIAGRAM,
+     SERVICE_NAME_CORRELATION_CIRCLE_DIAGRAM,
++    SERVICE_NAME_CHARTEX_DIAGRAM,
+ 
+     SERVICE_NAME_DASH_TABLE,
+     SERVICE_NAME_GRADIENT_TABLE,
+@@ -120,6 +121,13 @@
+         {u"com.sun.star.chart.XYDiagram"_ustr,                      SERVICE_NAME_XY_DIAGRAM},
+         {u"com.sun.star.chart.BubbleDiagram"_ustr,                  SERVICE_NAME_BUBBLE_DIAGRAM},
+         {u"com.sun.star.chart.CorrelationCircleDiagram"_ustr,       SERVICE_NAME_CORRELATION_CIRCLE_DIAGRAM},
++        {u"com.sun.star.chart.BoxWhiskerDiagram"_ustr, SERVICE_NAME_CHARTEX_DIAGRAM},
++        {u"com.sun.star.chart.ClusteredColumnDiagram"_ustr, SERVICE_NAME_CHARTEX_DIAGRAM},
++        {u"com.sun.star.chart.FunnelDiagram"_ustr, SERVICE_NAME_CHARTEX_DIAGRAM},
++        {u"com.sun.star.chart.RegionMapDiagram"_ustr, SERVICE_NAME_CHARTEX_DIAGRAM},
++        {u"com.sun.star.chart.SunburstDiagram"_ustr, SERVICE_NAME_CHARTEX_DIAGRAM},
++        {u"com.sun.star.chart.TreemapDiagram"_ustr, SERVICE_NAME_CHARTEX_DIAGRAM},
++        {u"com.sun.star.chart.WaterfallDiagram"_ustr, SERVICE_NAME_CHARTEX_DIAGRAM},
+ 
+         {u"com.sun.star.drawing.DashTable"_ustr,                    SERVICE_NAME_DASH_TABLE},
+         {u"com.sun.star.drawing.GradientTable"_ustr,                SERVICE_NAME_GRADIENT_TABLE},
+@@ -1285,6 +1293,18 @@
+                     bCreateDiagram = true;
+                 }
+                 break;
++            case SERVICE_NAME_CHARTEX_DIAGRAM:
++                if( xChartTypeManager.is())
++                {
++                    // 글머리: 새 차트(깔때기·폭포 등). "com.sun.star.chart.FunnelDiagram"의 틀은 "Funnel"
++                    constexpr sal_Int32 nPrefix = std::u16string_view(u"com.sun.star.chart.").size();
++                    constexpr sal_Int32 nSuffix = std::u16string_view(u"Diagram").size();
++                    xTemplate = xChartTypeManager->createTemplate(
++                        OUString::Concat(u"com.sun.star.chart2.template.")
++                        + aServiceSpecifier.subView( nPrefix, aServiceSpecifier.getLength() - nPrefix - nSuffix ));
++                    bCreateDiagram = true;
++                }
++                break;
+ 
+             case SERVICE_NAME_DASH_TABLE:
+             case SERVICE_NAME_GRADIENT_TABLE:
+diff --git a/engine/chart2/source/controller/chartapiwrapper/DiagramWrapper.cxx b/engine/chart2/source/controller/chartapiwrapper/DiagramWrapper.cxx
+--- a/engine/chart2/source/controller/chartapiwrapper/DiagramWrapper.cxx
++++ b/engine/chart2/source/controller/chartapiwrapper/DiagramWrapper.cxx
+@@ -533,6 +533,10 @@
+         if( aName.find( u"Pie" ) != std::u16string_view::npos )
+             return u"com.sun.star.chart.PieDiagram"_ustr;
+ 
++        // 글머리: 아래의 "Column"에 걸려 막대로 바뀌지 않게 먼저 본다
++        if( aName == u"ClusteredColumn" )
++            return u"com.sun.star.chart.ClusteredColumnDiagram"_ustr;
++
+         // "Column" "StackedColumn" "PercentStackedColumn" "ThreeDColumnDeep"
+         // "ThreeDColumnFlat" "StackedThreeDColumnFlat"
+         // "PercentStackedThreeDColumnFlat" "Bar" "StackedBar"
+@@ -610,6 +614,7 @@
+         {u"com.sun.star.chart2.FunnelChartType"_ustr, u"com.sun.star.chart.FunnelDiagram"_ustr},
+         {u"com.sun.star.chart2.BoxWhiskerChartType"_ustr, u"com.sun.star.chart.BoxWhiskerDiagram"_ustr},
+         {u"com.sun.star.chart2.ClusteredColumnChartType"_ustr, u"com.sun.star.chart.ClusteredColumnDiagram"_ustr},
++        {u"com.sun.star.chart2.RegionMapChartType"_ustr, u"com.sun.star.chart.RegionMapDiagram"_ustr},
+         {u"com.sun.star.chart2.SunburstChartType"_ustr, u"com.sun.star.chart.SunburstDiagram"_ustr},
+         {u"com.sun.star.chart2.TreemapChartType"_ustr, u"com.sun.star.chart.TreemapDiagram"_ustr},
+         {u"com.sun.star.chart2.WaterfallChartType"_ustr, u"com.sun.star.chart.WaterfallDiagram"_ustr}
+diff --git a/engine/xmloff/source/chart/SchXMLChartContext.cxx b/engine/xmloff/source/chart/SchXMLChartContext.cxx
+--- a/engine/xmloff/source/chart/SchXMLChartContext.cxx
++++ b/engine/xmloff/source/chart/SchXMLChartContext.cxx
+@@ -394,10 +394,10 @@
+                     else if( XML_NAMESPACE_OOO == nClassPrefix )
+                     {
+                         // service is taken from add-in-name attribute
+-                        bHasAddin = true;
+-
+                         aOldChartTypeName = sClassName;
+-                        maChartTypeServiceName = sClassName;
++                        // 글머리: 새 차트(깔때기·폭포 등)도 이 꼴로 적히지만 추가 기능이 아니다
++                        maChartTypeServiceName = SchXMLTools::GetNewChartTypeName( sClassName );
++                        bHasAddin = maChartTypeServiceName == sClassName;
+                     }
+                 }
+                 break;
+diff --git a/engine/xmloff/source/chart/SchXMLExport.cxx b/engine/xmloff/source/chart/SchXMLExport.cxx
+--- a/engine/xmloff/source/chart/SchXMLExport.cxx
++++ b/engine/xmloff/source/chart/SchXMLExport.cxx
+@@ -2963,9 +2963,13 @@
+                                 enum XMLTokenEnum eCTToken(
+                                     SchXMLTools::getTokenByChartType( aChartType, false /* bUseOldNames */ ));
+                                 //@todo: get token for current charttype
++                                // 글머리: 이름표가 없는 종류는 서비스 이름으로 적어야 다시 읽을 때 계열이 남는다
+                                 mrExport.AddAttribute( XML_NAMESPACE_CHART, XML_CLASS,
+-                                                       mrExport.GetNamespaceMap().GetQNameByKey(
+-                                                           XML_NAMESPACE_CHART, GetXMLToken( eCTToken )));
++                                                       eCTToken == XML_ADD_IN
++                                                       ? mrExport.GetNamespaceMap().GetQNameByKey(
++                                                             XML_NAMESPACE_OOO, aChartType )
++                                                       : mrExport.GetNamespaceMap().GetQNameByKey(
++                                                             XML_NAMESPACE_CHART, GetXMLToken( eCTToken )));
+ 
+                                 // open series element until end of for loop
+                                 pSeries.reset(new SvXMLElementExport( mrExport, XML_NAMESPACE_CHART, XML_SERIES, true, true ));
+diff --git a/engine/xmloff/source/chart/SchXMLTools.cxx b/engine/xmloff/source/chart/SchXMLTools.cxx
+--- a/engine/xmloff/source/chart/SchXMLTools.cxx
++++ b/engine/xmloff/source/chart/SchXMLTools.cxx
+@@ -191,7 +191,21 @@
+         {u"com.sun.star.chart.BubbleDiagram"_ustr,
+          u"com.sun.star.chart2.BubbleChartType"_ustr},
+         {u"com.sun.star.chart.CorrelationCircleDiagram"_ustr,
+-         u"com.sun.star.chart2.CorrelationCircleChartType"_ustr}};
++         u"com.sun.star.chart2.CorrelationCircleChartType"_ustr},
++        {u"com.sun.star.chart.BoxWhiskerDiagram"_ustr,
++         u"com.sun.star.chart2.BoxWhiskerChartType"_ustr},
++        {u"com.sun.star.chart.ClusteredColumnDiagram"_ustr,
++         u"com.sun.star.chart2.ClusteredColumnChartType"_ustr},
++        {u"com.sun.star.chart.FunnelDiagram"_ustr,
++         u"com.sun.star.chart2.FunnelChartType"_ustr},
++        {u"com.sun.star.chart.RegionMapDiagram"_ustr,
++         u"com.sun.star.chart2.RegionMapChartType"_ustr},
++        {u"com.sun.star.chart.SunburstDiagram"_ustr,
++         u"com.sun.star.chart2.SunburstChartType"_ustr},
++        {u"com.sun.star.chart.TreemapDiagram"_ustr,
++         u"com.sun.star.chart2.TreemapChartType"_ustr},
++        {u"com.sun.star.chart.WaterfallDiagram"_ustr,
++         u"com.sun.star.chart2.WaterfallChartType"_ustr}};
+     return g_aChartTypeNameMap;
+ }
+ 

@@ -1,0 +1,13 @@
+diff --git a/browser/src/control/Control.JSDialog.js b/browser/src/control/Control.JSDialog.js
+--- a/browser/src/control/Control.JSDialog.js
++++ b/browser/src/control/Control.JSDialog.js
+@@ -1462,6 +1462,9 @@
+ 			// which is the dialog opening in this case
+ 			if (this.map && !instance.isDropdown)
+ 				this.map._progressBar.end();
++			// 글머리: 안드로이드의 "불러오는 중" 창은 앱이 띄운 것이라 따로 닫아야 물음을 덮지 않는다
++			if (window.ThisIsTheAndroidApp && this.map && !this.map._docLoaded && !instance.isDropdown)
++				window.postMobileMessage('hideProgressbar');
+ 
+ 			// A newly opened dialog takes the input, so a busy popup that is up or about to
+ 			// come up goes away and does not cover it.

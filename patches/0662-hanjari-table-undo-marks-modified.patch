@@ -1,0 +1,12 @@
+diff --git a/engine/svx/source/table/tableundo.cxx b/engine/svx/source/table/tableundo.cxx
+--- a/engine/svx/source/table/tableundo.cxx
++++ b/engine/svx/source/table/tableundo.cxx
+@@ -121,6 +121,8 @@
+         pObj->NbcReformatText();
+         // 글머리: 칸의 글을 UNO로 읽는 쪽(저장)은 이 소식이 와야 새로 읽는다. 없으면 되돌린 것이 저장되지 않는다
+         pObj->BroadcastObjectChange();
++        // 저장한 뒤 되돌리면 "저장 안 됨"이 켜져야 한다. 없으면 저장을 눌러도 파일에 안 써진다
++        pObj->SetChanged();
+     }
+ }
+ 
