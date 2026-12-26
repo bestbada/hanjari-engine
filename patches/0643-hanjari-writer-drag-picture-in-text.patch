@@ -1,0 +1,98 @@
+diff --git a/engine/sw/source/uibase/shells/frmsh.cxx b/engine/sw/source/uibase/shells/frmsh.cxx
+--- a/engine/sw/source/uibase/shells/frmsh.cxx
++++ b/engine/sw/source/uibase/shells/frmsh.cxx
+@@ -84,6 +84,14 @@
+ #include <grfatr.hxx>
+ #include <fldmgr.hxx>
+ #include <flyfrm.hxx>
++#include <dflyobj.hxx>
++#include <rootfrm.hxx>
++#include <crstate.hxx>
++#include <ndtxt.hxx>
++#include <txatbase.hxx>
++#include <fmtflcnt.hxx>
++#include <swundo.hxx>
++#include <SwRewriter.hxx>
+ #include <pagefrm.hxx>
+ 
+ using ::editeng::SvxBorderLine;
+@@ -266,6 +274,64 @@
+     lcl_ChangeSelectedFlyFrames(rSh, [aMove](SdrView& rView) { rView.MoveMarkedObj(aMove); });
+ }
+ 
++// 글머리: 글 속에 든 그림을 끌면 기존 한자리처럼 놓은 자리의 글로 옮긴다. 엔진의 끌기는 줄
++// 안에서 위아래로만 옮기고, 그 값은 docx에 저장되지 않는다. 맡지 않을 때만 false
++static bool lcl_MoveFlyInText(SwWrtShell& rSh, const Point& rTopLeft)
++{
++    const SwFlyFrame* pFly = rSh.GetSelectedFlyFrame();
++    if (!pFly || pFly->GetFormat()->GetAnchor().GetAnchorId() != RndStdIds::FLY_AS_CHAR
++        || !pFly->GetFormat()->GetAnchor().GetContentAnchor())
++        return false;
++    const SwPosition aOld(*pFly->GetFormat()->GetAnchor().GetContentAnchor());
++    // 캡션 틀 속의 그림은 캡션과 떨어지지 않게 둔다
++    if (aOld.GetNode().FindFlyStartNode())
++        return false;
++
++    // shortcut: 손가락 자리는 오지 않아 그림 가운데를 놓은 자리로 본다, 어긋나면 누른 자리를 함께 보낼 것
++    const SwRect aRect(pFly->getFrameArea());
++    const Point aDrop(rTopLeft.X() + aRect.Width() / 2, rTopLeft.Y() + aRect.Height() / 2);
++    SwPosition aPos(aOld);
++    Point aPt(aDrop);
++    SwCursorMoveState aState(CursorMoveState::SetOnlyText);
++    rSh.GetLayout()->GetModelPositionForViewPoint(&aPos, aPt, &aState);
++    SwTextNode* pNode = aPos.GetNode().GetTextNode();
++    if (!pNode || pNode->IsProtect() || pNode->FindFlyStartNode()
++        || rSh.GetDoc()->IsInHeaderFooter(*pNode) != rSh.GetDoc()->IsInHeaderFooter(aOld.GetNode())
++        || (aPos.GetNode() == aOld.GetNode()
++            && (aPos.GetContentIndex() == aOld.GetContentIndex()
++                || aPos.GetContentIndex() == aOld.GetContentIndex() + 1)))
++        return true; // 놓을 수 없거나 제자리
++
++    SwRewriter aRewriter;
++    aRewriter.AddRule(UndoArg1, rSh.GetSelDescr());
++    rSh.StartAllAction();
++    rSh.StartUndo(SwUndoId::UI_DRAG_AND_MOVE, &aRewriter);
++    const bool bMoved
++        = rSh.SwFEShell::Copy(rSh, aRect.Pos(), aDrop, /*bIsMove=*/true, /*bSelectInsert=*/false);
++    rSh.EndUndo();
++    rSh.EndAllAction();
++    if (!bMoved)
++        return true;
++
++    // 옮긴 그림을 다시 고른다. 이름은 겹칠 수 있어 글자 자리로 찾는다
++    rSh.LeaveSelFrameMode();
++    for (sal_Int32 nIndex : { aPos.GetContentIndex() - 1, aPos.GetContentIndex() })
++    {
++        const SwTextAttr* pAttr
++            = nIndex < 0 ? nullptr : pNode->GetTextAttrForCharAt(nIndex, RES_TXTATR_FLYCNT);
++        SwFrameFormat* pFormat = pAttr ? pAttr->GetFlyCnt().GetFrameFormat() : nullptr;
++        if (!pFormat || pFormat->Which() != RES_FLYFRMFMT)
++            continue;
++        if (SwFlyFrame* pNew = static_cast<SwFlyFrameFormat*>(pFormat)->GetFrame())
++        {
++            rSh.SelectObj(pNew->getFrameArea().Pos(), 0, pNew->GetVirtDrawObj());
++            rSh.EnterSelFrameMode();
++        }
++        break;
++    }
++    return true;
++}
++
+ void SwFrameShell::Execute(SfxRequest &rReq)
+ {
+     //First those who do not need FrameMgr.
+@@ -579,6 +645,14 @@
+                 }
+             }
+ 
++            // 끌기는 자리 둘만 보낸다
++            if (pArgs && pArgs->Count() == 2 && pArgs->HasItem(SID_ATTR_TRANSFORM_POS_X)
++                && pArgs->HasItem(SID_ATTR_TRANSFORM_POS_Y) && lcl_MoveFlyInText(rSh, aNewPos))
++            {
++                bUpdateMgr = false;
++                break;
++            }
++
+             if (bApplyNewPos)
+             {
+                 aMgr.SetAbsPos(aNewPos);

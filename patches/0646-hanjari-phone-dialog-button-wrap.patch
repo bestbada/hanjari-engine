@@ -1,0 +1,13 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6292,7 +6292,8 @@
+ 	}
+ 
+ 	/* 탭이 없는 창도 같다(암호, 콘텐츠 컨트롤 속성). 긴 이름은 낱말 사이에서 줄을 바꾼다 */
+-	.hanjari-phone .lokdialog_container label.ui-text {
++	.hanjari-phone .lokdialog_container label.ui-text,
++	.hanjari-phone .lokdialog_container .ui-pushbutton {
+ 		word-break: keep-all;
+ 	}
+ 

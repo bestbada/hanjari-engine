@@ -1,0 +1,172 @@
+diff --git a/browser/src/control/jsdialog/Definitions.Menu.ts b/browser/src/control/jsdialog/Definitions.Menu.ts
+--- a/browser/src/control/jsdialog/Definitions.Menu.ts
++++ b/browser/src/control/jsdialog/Definitions.Menu.ts
+@@ -204,6 +204,7 @@
+ 	STATISTICAL = 8,
+ 	SPREADSHEET = 9,
+ 	TEXT = 10,
++	ADDIN = 11,
+ }
+ 
+ const financialFunctions: Array<FunctionNameAlias> = [
+@@ -1364,17 +1365,41 @@
+ 	'FORECAST.ETS.ADD': 'FORECAST.ETS',
+ 	'FORECAST.ETS.PI.ADD': 'FORECAST.ETS.CONFINT',
+ 	'FORECAST.ETS.STAT.ADD': 'FORECAST.ETS.STAT',
++	FORMULA: 'FORMULATEXT',
++	SKEWP: 'SKEW.P',
+ };
++// 한자리: 기존 목록과 엔진에는 있는데 위의 표에 빠진 것. 짧은 것은 부르는 자리에서 바로 넘긴다
++const missingLookupFunctions = [
++	'CHOOSECOLS', 'CHOOSEROWS', 'DROP', 'EXPAND', 'HSTACK',
++	'TAKE', 'TEXTSPLIT', 'TOCOL', 'TOROW', 'VSTACK', 'WRAPCOLS',
++	'WRAPROWS', 'XMATCH',
++];
++const engineeringFunctions = [
++	'BESSELI', 'BESSELJ', 'BESSELK', 'BESSELY', 'BIN2DEC',
++	'BIN2HEX', 'BIN2OCT', 'COMPLEX', 'CONVERT', 'DEC2BIN',
++	'DEC2HEX', 'DEC2OCT', 'DELTA', 'ERF', 'ERFC', 'FACTDOUBLE',
++	'GESTEP', 'HEX2BIN', 'HEX2DEC', 'HEX2OCT', 'IMABS',
++	'IMAGINARY', 'IMARGUMENT', 'IMCONJUGATE', 'IMCOS', 'IMCOSH',
++	'IMCOT', 'IMCSC', 'IMCSCH', 'IMDIV', 'IMEXP', 'IMLN',
++	'IMLOG10', 'IMLOG2', 'IMPOWER', 'IMPRODUCT', 'IMREAL',
++	'IMSEC', 'IMSECH', 'IMSIN', 'IMSINH', 'IMSQRT', 'IMSUB',
++	'IMSUM', 'IMTAN', 'OCT2BIN', 'OCT2DEC', 'OCT2HEX',
++];
+ 
+ function getFunctionsMenuArray(
+ 	funcs: Array<FunctionNameAlias>,
+ 	category: number,
++	missing: string[] = [],
+ ): Array<MenuDefinition> {
+ 	var functionsMenu: Array<MenuDefinition> = [];
+-	for (var func of funcs) {
++	for (var func of funcs.concat(
++		missing.map((en) => ({ en }) as FunctionNameAlias),
++	)) {
+ 		if (engineOnlyFunctions.test(func.en)) continue;
+ 		const localizedFunc =
+ 			excelFunctionNames[func.en] || getLocalizedFuncName(func);
++		// 원본의 표에 같은 이름이 두세 번 있다(F.DIST, NORMSDIST 등)
++		if (functionsMenu.some((e) => e.text === localizedFunc)) continue;
+ 		functionsMenu.push({
+ 			text: localizedFunc,
+ 			uno:
+@@ -1384,12 +1409,15 @@
+ 				category,
+ 		} as MenuDefinition);
+ 	}
+-	return functionsMenu;
++	return functionsMenu.sort((a, b) => (a.text < b.text ? -1 : 1));
+ }
+ 
+ menuDefinitions.set(
+ 	'FinancialFunctionsMenu',
+-	getFunctionsMenuArray(financialFunctions, functionCategories.FINANCIAL),
++	getFunctionsMenuArray(financialFunctions, functionCategories.FINANCIAL, [
++		'COUPNCD',
++		'VDB',
++	]),
+ );
+ menuDefinitions.set(
+ 	'LogicalFunctionsMenu',
+@@ -1397,7 +1425,12 @@
+ );
+ menuDefinitions.set(
+ 	'TextFunctionsMenu',
+-	getFunctionsMenuArray(textFunctions, functionCategories.TEXT),
++	getFunctionsMenuArray(textFunctions, functionCategories.TEXT, [
++		'ARRAYTOTEXT',
++		'EXACT',
++		'TEXTAFTER',
++		'TEXTBEFORE',
++	]),
+ );
+ menuDefinitions.set(
+ 	'DateAndTimeFunctionsMenu',
+@@ -1405,7 +1438,11 @@
+ );
+ menuDefinitions.set(
+ 	'LookupAndRefFunctionsMenu',
+-	getFunctionsMenuArray(lookupFunctions, functionCategories.SPREADSHEET).concat(
++	getFunctionsMenuArray(
++		lookupFunctions,
++		functionCategories.SPREADSHEET,
++		missingLookupFunctions,
++	).concat(
+ 		getFunctionsMenuArray(refFunctions, functionCategories.INFORMATION),
+ 	),
+ );
+@@ -1415,12 +1452,25 @@
+ 		mathAndTrigFunctions,
+ 		functionCategories.MATHEMATICAL,
+ 	).concat(
+-		getFunctionsMenuArray(statisticalFunctions, functionCategories.STATISTICAL),
++		getFunctionsMenuArray(statisticalFunctions, functionCategories.STATISTICAL, [
++			'FDIST',
++			'FINV',
++			'MODE.MULT',
++			'POISSON',
++			'POISSON.DIST',
++		]),
+ 	),
+ );
+ menuDefinitions.set(
+ 	'MoreFunctionsMenu',
+-	getFunctionsMenuArray(databaseFunctions, functionCategories.DATABASE).concat(
++	getFunctionsMenuArray(databaseFunctions, functionCategories.DATABASE, [
++		'DSTDEVP',
++	]).concat(
++		getFunctionsMenuArray(
++			[],
++			functionCategories.ADDIN,
++			engineeringFunctions,
++		),
+ 		getFunctionsMenuArray(informationFunctions, functionCategories.INFORMATION),
+ 		getFunctionsMenuArray(arrayFunctions, functionCategories.ARRAY),
+ 		getFunctionsMenuArray(spreadsheetFunctions, functionCategories.SPREADSHEET),
+diff --git a/engine/formula/inc/core_resource.hrc b/engine/formula/inc/core_resource.hrc
+--- a/engine/formula/inc/core_resource.hrc
++++ b/engine/formula/inc/core_resource.hrc
+@@ -2613,7 +2613,7 @@
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "GAMMALN.PRECISE") , ocGammaLn_MS },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "ERRORTYPE") , ocErrorType },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "ERROR.TYPE") , ocErrorType_ODF },
+-    { NC_("RID_STRLIST_FUNCTION_NAMES", "FORMULA") , ocFormula },
++    { NC_("RID_STRLIST_FUNCTION_NAMES", "FORMULATEXT") , ocFormula },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "ARABIC") , ocArabic },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "ATAN2") , ocArcTan2 },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "CEILING.MATH") , ocCeil_Math },
+@@ -2834,7 +2834,7 @@
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "STANDARDIZE") , ocStandard },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "AVEDEV") , ocAveDev },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "SKEW") , ocSkew },
+-    { NC_("RID_STRLIST_FUNCTION_NAMES", "SKEWP") , ocSkewp },
++    { NC_("RID_STRLIST_FUNCTION_NAMES", "SKEW.P") , ocSkewp },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "DEVSQ") , ocDevSq },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "MEDIAN") , ocMedian },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "MODE") , ocModalValue },
+diff --git a/engine/sc/source/core/data/funcdesc.cxx b/engine/sc/source/core/data/funcdesc.cxx
+--- a/engine/sc/source/core/data/funcdesc.cxx
++++ b/engine/sc/source/core/data/funcdesc.cxx
+@@ -498,8 +498,9 @@
+         { ocIsoWeeknum, ENTRY(ocISOWEEKNUM_ARY), 0, ID_FUNCTION_GRP_DATETIME, HID_FUNC_ISOWEEKNUM, 1, { 0 }, 0 },
+         { ocNot, ENTRY(ocNOT_ARY), 0, ID_FUNCTION_GRP_LOGIC, HID_FUNC_NICHT, 1, { 0 }, 0 },
+         { ocArcTan2, ENTRY(ocARC_TAN_2_ARY), 0, ID_FUNCTION_GRP_MATH, HID_FUNC_ARCTAN2, 2, { 0, 0 }, 0 },
+-        { ocCeil, ENTRY(ocCEIL_ARY), 0, ID_FUNCTION_GRP_MATH, HID_FUNC_OBERGRENZE, 3, { 0, 1, 1 }, 0 },
+-        { ocFloor, ENTRY(ocFLOOR_ARY), 0, ID_FUNCTION_GRP_MATH, HID_FUNC_UNTERGRENZE, 3, { 0, 1, 1 }, 0 },
++        // 한자리: 엑셀에 없는 이름이라 함수 창에서 감춘다(플래그 2). ocFloor, ocConvertOOo도 같다
++        { ocCeil, ENTRY(ocCEIL_ARY), 2, ID_FUNCTION_GRP_MATH, HID_FUNC_OBERGRENZE, 3, { 0, 1, 1 }, 0 },
++        { ocFloor, ENTRY(ocFLOOR_ARY), 2, ID_FUNCTION_GRP_MATH, HID_FUNC_UNTERGRENZE, 3, { 0, 1, 1 }, 0 },
+         { ocRound, ENTRY(ocROUND_ARY), 0, ID_FUNCTION_GRP_MATH, HID_FUNC_RUNDEN, 2, { 0, 1 }, 0 },
+         { ocRoundUp, ENTRY(ocROUND_UP_ARY), 0, ID_FUNCTION_GRP_MATH, HID_FUNC_AUFRUNDEN, 2, { 0, 1 }, 0 },
+         { ocRoundDown, ENTRY(ocROUND_DOWN_ARY), 0, ID_FUNCTION_GRP_MATH, HID_FUNC_ABRUNDEN, 2, { 0, 1 }, 0 },
+@@ -673,7 +674,7 @@
+         { ocVarPA, ENTRY(ocVAR_P_A_ARY), 0, ID_FUNCTION_GRP_STATISTIC, HID_FUNC_VARIANZENA, VAR_ARGS, { 0 }, 0 },
+         { ocEasterSunday, ENTRY(ocEASTERSUNDAY_ARY), 0, ID_FUNCTION_GRP_DATETIME, HID_FUNC_OSTERSONNTAG, 1, { 0 }, 0 },
+         { ocDecimal, ENTRY(ocDECIMAL_ARY), 0, ID_FUNCTION_GRP_TEXT, HID_FUNC_DEZIMAL, 2, { 0, 0 }, 0 },
+-        { ocConvertOOo, ENTRY(ocCONVERT_OOO_ARY), 0, ID_FUNCTION_GRP_MATH, HID_FUNC_UMRECHNEN, 3, { 0, 0, 0 }, 0 },
++        { ocConvertOOo, ENTRY(ocCONVERT_OOO_ARY), 2, ID_FUNCTION_GRP_MATH, HID_FUNC_UMRECHNEN, 3, { 0, 0, 0 }, 0 },
+         { ocRoman, ENTRY(ocROMAN_ARY), 0, ID_FUNCTION_GRP_TEXT, HID_FUNC_ROEMISCH, 2, { 0, 1 }, 0 },
+         { ocMIRR, ENTRY(ocMIRR_ARY), 0, ID_FUNCTION_GRP_FINANCIAL, HID_FUNC_QIKV, 3, { 0, 0, 0 }, 0 },
+         { ocCell, ENTRY(ocCELL_ARY), 0, ID_FUNCTION_GRP_INFO, HID_FUNC_ZELLE, 2, { 0, 1 }, 0 },

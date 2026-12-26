@@ -1,0 +1,20 @@
+diff --git a/engine/sw/source/core/doc/notxtfrm.cxx b/engine/sw/source/core/doc/notxtfrm.cxx
+--- a/engine/sw/source/core/doc/notxtfrm.cxx
++++ b/engine/sw/source/core/doc/notxtfrm.cxx
+@@ -817,9 +817,14 @@
+                         if(GetUpper())
+                         {
+                             // 글머리: 돌려도 자리와 크기가 그대로면(정사각형 90도, 모든 그림 180도) 화면을 다시 그리라는
+-                            // 알림이 나가지 않았다. 그림 자리를 바로 알린다
++                            // 알림이 나가지 않았다. 직사각형은 그림 자리만 알려서, 옆으로 밀린 글이 옛 글과 겹쳐 보였다.
++                            // 쪽 전체를 알린다
+                             if (pVSh && comphelper::COKit::isActive())
+-                                pVSh->InvalidateWindows(GetUpper()->getFrameArea());
++                            {
++                                const SwPageFrame* pPage = FindPageFrame();
++                                pVSh->InvalidateWindows(pPage ? pPage->getFrameArea()
++                                                              : GetUpper()->getFrameArea());
++                            }
+                             GetUpper()->InvalidateAll_();
+                         }
+ 

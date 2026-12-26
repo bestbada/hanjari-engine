@@ -1,0 +1,33 @@
+diff --git a/browser/src/canvas/sections/CommentSection.ts b/browser/src/canvas/sections/CommentSection.ts
+--- a/browser/src/canvas/sections/CommentSection.ts
++++ b/browser/src/canvas/sections/CommentSection.ts
+@@ -2377,10 +2377,12 @@
+ 
+ 				var containerWidth: number = this.sectionProperties.container.getBoundingClientRect().width;
+ 				var cellPos = app.map._docLayer._cellRangeToTwipRect(this.sectionProperties.data.cellRange).toRectangle();
+-				this.size = [Math.round((cellPos[2]) * app.twipsToPixels + containerWidth), Math.round((cellPos[3]) * app.twipsToPixels)];
+-				// 마우스가 지나가기만 해도 화면이 밀리지 않게 한다. 상자는 화면 안에 놓인다(keepCalcCommentInView)
++				// 손가락에는 벗어나는 일이 없고, 넓히면 옆 칸을 누르는 것을 가로챈다
++				if ((<any>window).mode.desktopView())
++					this.size = [Math.round((cellPos[2]) * app.twipsToPixels + containerWidth), Math.round((cellPos[3]) * app.twipsToPixels)];
++				// 가리키거나 누른 칸은 이미 화면에 있다. 화면을 밀면 띄운 상자가 닫힌다. 상자는 화면 안에 놓인다(keepCalcCommentInView)
+ 				const list = this.sectionProperties.commentListSection;
+-				list.shownByHover = !(<any>window).mode.phoneView() && !(<any>window).mode.tabletView();
++				list.shownByHover = true;
+ 				list.selectById(this.sectionProperties.data.id);
+ 				this.show();
+ 				list.shownByHover = false;
+diff --git a/browser/src/canvas/sections/MouseControl.ts b/browser/src/canvas/sections/MouseControl.ts
+--- a/browser/src/canvas/sections/MouseControl.ts
++++ b/browser/src/canvas/sections/MouseControl.ts
+@@ -1676,6 +1676,10 @@
+ 				:	// 한자리: 체크박스일 수 있으면 자판을 미룬다. 아니면 CellCheckbox.tap이 연다
+ 					!this.mayToggleCheckbox && this.getMobileKeyboardVisibility(),
+ 			);
++
++			// 한자리: 손가락은 올려 둘 수 없으니 기존처럼 누른 칸의 코멘트를 띄운다. 칸을 고치는 중이면 식에 넣을 칸을 고르는 것이다
++			if (!(<any>window).mode.desktopView() && !app.file.textCursor.visible)
++				this.hoverCellComment(sendingPosition);
+ 		}
+ 
+ 		this.pendingClickInfo = clickInfo;

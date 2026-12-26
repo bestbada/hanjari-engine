@@ -1,0 +1,68 @@
+diff --git a/browser/src/control/jsdialog/Definitions.Menu.ts b/browser/src/control/jsdialog/Definitions.Menu.ts
+--- a/browser/src/control/jsdialog/Definitions.Menu.ts
++++ b/browser/src/control/jsdialog/Definitions.Menu.ts
+@@ -1356,13 +1356,25 @@
+ 	return funcNameList.en;
+ }
+ 
++// 한자리: 엔진만의 이름이라 기존 목록에 없다. 엑셀 이름의 같은 함수가 목록에 있거나(_ADD, _EXCEL2003, .XCL),
++// 엑셀이 못 읽는다(_OOO)
++const engineOnlyFunctions = /_(ADD|EXCEL2003|OOO)$|\.XCL$/;
++// 엔진의 이름표(core_resource.hrc)도 엑셀 이름으로 바꿨다
++const excelFunctionNames: Record<string, string> = {
++	'FORECAST.ETS.ADD': 'FORECAST.ETS',
++	'FORECAST.ETS.PI.ADD': 'FORECAST.ETS.CONFINT',
++	'FORECAST.ETS.STAT.ADD': 'FORECAST.ETS.STAT',
++};
++
+ function getFunctionsMenuArray(
+ 	funcs: Array<FunctionNameAlias>,
+ 	category: number,
+ ): Array<MenuDefinition> {
+ 	var functionsMenu: Array<MenuDefinition> = [];
+ 	for (var func of funcs) {
+-		const localizedFunc = getLocalizedFuncName(func);
++		if (engineOnlyFunctions.test(func.en)) continue;
++		const localizedFunc =
++			excelFunctionNames[func.en] || getLocalizedFuncName(func);
+ 		functionsMenu.push({
+ 			text: localizedFunc,
+ 			uno:
+diff --git a/engine/formula/inc/core_resource.hrc b/engine/formula/inc/core_resource.hrc
+--- a/engine/formula/inc/core_resource.hrc
++++ b/engine/formula/inc/core_resource.hrc
+@@ -2617,12 +2617,14 @@
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "ARABIC") , ocArabic },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "ATAN2") , ocArcTan2 },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "CEILING.MATH") , ocCeil_Math },
+-    { NC_("RID_STRLIST_FUNCTION_NAMES", "CEILING") , ocCeil },
+-    { NC_("RID_STRLIST_FUNCTION_NAMES", "CEILING.XCL") , ocCeil_MS },
++    // 한자리: 화면의 이름을 엑셀과 맞춘다. 엑셀의 CEILING은 ocCeil_MS이고, ocCeil은 xlsx에 CEILING.MATH로 적힌다. FLOOR도 같다.
++    // 파일에 적는 이름은 위의 다른 표를 쓰므로 바뀌지 않는다
++    { NC_("RID_STRLIST_FUNCTION_NAMES", "CEILING.ODF") , ocCeil },
++    { NC_("RID_STRLIST_FUNCTION_NAMES", "CEILING") , ocCeil_MS },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "CEILING.PRECISE") , ocCeil_Precise },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "ISO.CEILING") , ocCeil_ISO },
+-    { NC_("RID_STRLIST_FUNCTION_NAMES", "FLOOR") , ocFloor },
+-    { NC_("RID_STRLIST_FUNCTION_NAMES", "FLOOR.XCL") , ocFloor_MS },
++    { NC_("RID_STRLIST_FUNCTION_NAMES", "FLOOR.ODF") , ocFloor },
++    { NC_("RID_STRLIST_FUNCTION_NAMES", "FLOOR") , ocFloor_MS },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "FLOOR.MATH") , ocFloor_Math },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "FLOOR.PRECISE") , ocFloor_Precise },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "ROUND") , ocRound },
+@@ -2881,12 +2883,12 @@
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "LINEST") , ocLinest },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "LOGEST") , ocLogest },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST") , ocForecast },
+-    { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST.ETS.ADD") , ocForecast_ETS_ADD },
++    { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST.ETS") , ocForecast_ETS_ADD },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST.ETS.SEASONALITY") , ocForecast_ETS_SEA },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST.ETS.MULT") , ocForecast_ETS_MUL },
+-    { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST.ETS.PI.ADD") , ocForecast_ETS_PIA },
++    { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST.ETS.CONFINT") , ocForecast_ETS_PIA },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST.ETS.PI.MULT") , ocForecast_ETS_PIM },
+-    { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST.ETS.STAT.ADD") , ocForecast_ETS_STA },
++    { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST.ETS.STAT") , ocForecast_ETS_STA },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST.ETS.STAT.MULT") , ocForecast_ETS_STM },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "FORECAST.LINEAR") , ocForecast_LIN },
+     { NC_("RID_STRLIST_FUNCTION_NAMES", "CHIINV") , ocChiInv },
