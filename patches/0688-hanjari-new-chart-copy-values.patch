@@ -1,0 +1,198 @@
+diff --git a/engine/comphelper/source/container/embeddedobjectcontainer.cxx b/engine/comphelper/source/container/embeddedobjectcontainer.cxx
+--- a/engine/comphelper/source/container/embeddedobjectcontainer.cxx
++++ b/engine/comphelper/source/container/embeddedobjectcontainer.cxx
+@@ -17,6 +17,11 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <com/sun/star/chart2/XChartDocument.hpp>
++#include <com/sun/star/chart2/XChartTypeContainer.hpp>
++#include <com/sun/star/chart2/XCoordinateSystemContainer.hpp>
++#include <com/sun/star/chart2/XDataSeriesContainer.hpp>
++#include <com/sun/star/chart2/data/XDataSource.hpp>
+ #include <com/sun/star/container/XChild.hpp>
+ #include <com/sun/star/container/XNameAccess.hpp>
+ #include <com/sun/star/embed/EmbeddedObjectCreator.hpp>
+@@ -51,8 +56,11 @@
+ #include <officecfg/Office/Common.hxx>
+ 
+ #include <algorithm>
++#include <initializer_list>
+ #include <optional>
++#include <string_view>
+ #include <unordered_map>
++#include <vector>
+ 
+ 
+ using namespace ::com::sun::star;
+@@ -682,6 +690,161 @@
+     return bResult;
+ }
+ 
++namespace
++{
++void lcl_CopyValues(const uno::Reference<beans::XPropertySet>& xFrom,
++                    const uno::Reference<beans::XPropertySet>& xTo,
++                    std::initializer_list<OUString> aNames)
++{
++    if (!xFrom.is() || !xTo.is())
++        return;
++    for (const OUString& rName : aNames)
++    {
++        try
++        {
++            const cpo::uno::Any aValue = xFrom->getPropertyValue(rName);
++            if (aValue.hasValue())
++                xTo->setPropertyValue(rName, aValue);
++        }
++        catch (const cpo::uno::Exception&)
++        {
++            // 이 개체에는 없는 속성
++        }
++    }
++}
++
++struct ChartParts
++{
++    std::vector<uno::Reference<cpo::uno::XInterface>> aSeries;
++    std::vector<uno::Reference<beans::XPropertySet>> aAxes;
++    std::vector<uno::Reference<beans::XPropertySet>> aCategories;
++};
++
++ChartParts lcl_GetChartParts(const uno::Reference<chart2::XChartDocument>& xChart)
++{
++    ChartParts aRet;
++    uno::Reference<chart2::XCoordinateSystemContainer> xDiagram(xChart->getFirstDiagram(),
++                                                                uno::UNO_QUERY);
++    if (!xDiagram.is())
++        return aRet;
++    for (const auto& xSystem : xDiagram->getCoordinateSystems())
++    {
++        uno::Reference<chart2::XChartTypeContainer> xTypes(xSystem, uno::UNO_QUERY_THROW);
++        for (const auto& xType : xTypes->getChartTypes())
++        {
++            uno::Reference<chart2::XDataSeriesContainer> xSeries(xType, uno::UNO_QUERY_THROW);
++            for (const auto& xOne : xSeries->getDataSeries())
++                aRet.aSeries.push_back(xOne);
++        }
++        for (sal_Int32 nDimension = 0; nDimension < std::min<sal_Int32>(xSystem->getDimension(), 2);
++             ++nDimension)
++        {
++            uno::Reference<chart2::XAxis> xAxis = xSystem->getAxisByDimension(nDimension, 0);
++            aRet.aAxes.push_back(xAxis);
++            uno::Reference<beans::XPropertySet> xValues;
++            if (xAxis.is())
++            {
++                const chart2::ScaleData aScale = xAxis->getScaleData();
++                if (aScale.Categories.is())
++                    xValues = aScale.Categories->getValues();
++            }
++            aRet.aCategories.push_back(xValues);
++        }
++    }
++    return aRet;
++}
++
++uno::Reference<beans::XPropertySet>
++lcl_GetSequence(const uno::Reference<cpo::uno::XInterface>& xSeries, std::u16string_view aRole)
++{
++    uno::Reference<chart2::data::XDataSource> xSource(xSeries, uno::UNO_QUERY_THROW);
++    for (const auto& xSequence : xSource->getDataSequences())
++    {
++        uno::Reference<beans::XPropertySet> xValues(xSequence->getValues());
++        OUString aFound;
++        if (xValues.is() && (xValues->getPropertyValue(u"Role"_ustr) >>= aFound) && aFound == aRole)
++            return xValues;
++    }
++    return nullptr;
++}
++
++/** 글머리: 새 차트(깔때기·폭포 등)의 값 가운데 ODF에 적을 자리가 없는 것을 사본에 옮긴다.
++
++    복사는 ODF로 저장했다 다시 읽는 것이라, 이것이 없으면 옮기거나 복사한 차트를 저장할 때
++    숨긴 계열이 보이고 묶음·부분합 설정이 빠진다. */
++void lcl_CopyNewChartValues(const uno::Reference<embed::XEmbeddedObject>& xFrom,
++                            const uno::Reference<embed::XEmbeddedObject>& xTo)
++{
++    // 새 차트는 한 번 열리면 내려가지 않는다(embedobj.cxx)
++    if (!xFrom.is() || !xTo.is() || xFrom->getCurrentState() == embed::EmbedStates::LOADED)
++        return;
++    try
++    {
++        uno::Reference<chart2::XChartDocument> xOld(xFrom->getComponent(), uno::UNO_QUERY);
++        if (!xOld.is())
++            return;
++        const ChartParts aOld = lcl_GetChartParts(xOld);
++
++        // 파일에서 온 새 차트만 값의 자료열에 이 표시가 있다
++        const bool bNewChart = std::any_of(
++            aOld.aSeries.begin(), aOld.aSeries.end(), [](const auto& xSeries) {
++                sal_Int32 nType = -1;
++                uno::Reference<beans::XPropertySet> xValues = lcl_GetSequence(xSeries, u"values-y");
++                return xValues.is() && (xValues->getPropertyValue(u"ChartExDimType"_ustr) >>= nType)
++                       && nType >= 0;
++            });
++        if (!bNewChart)
++            return;
++
++        if (xTo->getCurrentState() == embed::EmbedStates::LOADED)
++            xTo->changeState(embed::EmbedStates::RUNNING);
++        uno::Reference<chart2::XChartDocument> xNew(xTo->getComponent(), uno::UNO_QUERY_THROW);
++        const ChartParts aNew = lcl_GetChartParts(xNew);
++        if (aOld.aSeries.size() != aNew.aSeries.size() || aOld.aAxes.size() != aNew.aAxes.size())
++            return;
++
++        // 엑셀의 식 이름은 통합 문서의 이름을 가리켜 사본과 나눠 쓸 수 없다. 저장할 때 새로 만든다
++        const std::initializer_list<OUString> aSequenceNames
++            = { u"ChartExDimType"_ustr, u"ChartExFormula"_ustr, u"ChartExNFormula"_ustr };
++        const bool bOwnData = xOld->hasInternalDataProvider() && xNew->hasInternalDataProvider();
++
++        for (size_t i = 0; i < aOld.aSeries.size(); ++i)
++        {
++            lcl_CopyValues(
++                uno::Reference<beans::XPropertySet>(aOld.aSeries[i], uno::UNO_QUERY),
++                uno::Reference<beans::XPropertySet>(aNew.aSeries[i], uno::UNO_QUERY),
++                { u"ChartexAxisIds"_ustr, u"ChartexHidden"_ustr, u"ChartexOwnerIdx"_ustr,
++                  u"ConnectorLines"_ustr, u"GeoCacheBinary"_ustr, u"GeoCacheClearData"_ustr,
++                  u"GeoCacheProvider"_ustr, u"GeographyAttribution"_ustr,
++                  u"GeographyCultureLanguage"_ustr, u"GeographyCultureRegion"_ustr,
++                  u"GeographyProjectionType"_ustr, u"GeographyViewedRegionType"_ustr,
++                  u"HasDataLabels"_ustr, u"HasExplicitFill"_ustr, u"HasGeography"_ustr,
++                  u"IntervalClosed"_ustr, u"MeanLine"_ustr, u"MeanMarker"_ustr,
++                  u"Nonoutliers"_ustr, u"Outliers"_ustr, u"ParentLabelLayout"_ustr,
++                  u"QuartileMethod"_ustr, u"RegionLabelLayout"_ustr, u"SubtotalIndices"_ustr });
++            if (bOwnData)
++                for (const OUString& rRole : { u"values-y"_ustr, u"values-size"_ustr })
++                    lcl_CopyValues(lcl_GetSequence(aOld.aSeries[i], rRole),
++                                   lcl_GetSequence(aNew.aSeries[i], rRole), aSequenceNames);
++        }
++        for (size_t i = 0; i < aOld.aAxes.size(); ++i)
++        {
++            lcl_CopyValues(aOld.aAxes[i], aNew.aAxes[i],
++                           { u"AxisId"_ustr, u"CatNotVal"_ustr, u"ChartexMajorUnit"_ustr,
++                             u"ChartexMinorUnit"_ustr, u"ChartexUnit"_ustr, u"ChartexValMax"_ustr,
++                             u"ChartexValMin"_ustr, u"HasExplicitSpPr"_ustr,
++                             u"HasExplicitTxPr"_ustr });
++            if (bOwnData)
++                lcl_CopyValues(aOld.aCategories[i], aNew.aCategories[i], aSequenceNames);
++        }
++    }
++    catch (const cpo::uno::Exception&)
++    {
++        SAL_WARN("comphelper.container", "새 차트의 값을 사본에 옮기지 못함");
++    }
++}
++}
++
+ uno::Reference < embed::XEmbeddedObject > EmbeddedObjectContainer::CopyAndGetEmbeddedObject(
+     EmbeddedObjectContainer& rSrc, const uno::Reference <embed::XEmbeddedObject>& xObj, OUString& rName,
+     const OUString& rSrcShellID, const OUString& rDestShellID )
+@@ -828,6 +991,8 @@
+         catch (const cpo::uno::Exception&)
+         {
+         }
++
++        lcl_CopyNewChartValues( xObj, xResult );
+     }
+ 
+     return xResult;

@@ -1,0 +1,81 @@
+diff --git a/engine/oox/source/drawingml/chart/objectformatter.cxx b/engine/oox/source/drawingml/chart/objectformatter.cxx
+--- a/engine/oox/source/drawingml/chart/objectformatter.cxx
++++ b/engine/oox/source/drawingml/chart/objectformatter.cxx
+@@ -734,6 +734,45 @@
+     ObjectTypeFormatter* getTypeFormatter( ObjectType eObjType );
+ };
+ 
++/// 글머리: 문서에 테마 파일이 없을 때 차트의 자동 서식이 쓰는 테마. 없으면 색을 안 적은 막대와
++/// 선이 안 보인다. 색은 기존 한자리의 기본 테마와 같다.
++static const Theme& lcl_getDefaultTheme()
++{
++    static const Theme aTheme = []
++    {
++        Theme aNew;
++        static constexpr std::pair<sal_Int32, sal_uInt32> aColors[]
++            = { { XML_dk1, 0x000000 },     { XML_lt1, 0xffffff },     { XML_dk2, 0x1f497d },
++                { XML_lt2, 0xeeece1 },     { XML_accent1, 0x4f81bd }, { XML_accent2, 0xc0504d },
++                { XML_accent3, 0x9bbb59 }, { XML_accent4, 0x8064a2 }, { XML_accent5, 0x4bacc6 },
++                { XML_accent6, 0xf79646 }, { XML_hlink, 0x0000ff },   { XML_folHlink, 0x800080 } };
++        for (const auto& [nToken, nColor] : aColors)
++            aNew.getClrScheme().setColor(nToken, ::Color(ColorTransparency, nColor));
++
++        auto pFill = std::make_shared<FillProperties>();
++        pFill->moFillType = XML_solidFill;
++        pFill->maFillColor.setSchemeClr(XML_phClr);
++        aNew.getFillStyleList().push_back(pFill);
++        aNew.getBgFillStyleList().push_back(pFill);
++
++        for (sal_Int32 nWidth : { 9525, 25400, 38100 }) // EMU
++        {
++            auto pLine = std::make_shared<LineProperties>();
++            pLine->maLineFill = *pFill;
++            pLine->moLineWidth = nWidth;
++            aNew.getLineStyleList().push_back(pLine);
++        }
++        return aNew;
++    }();
++    return aTheme;
++}
++
++static const Theme* lcl_getTheme( const XmlFilterBase& rFilter )
++{
++    const Theme* pTheme = rFilter.getCurrentTheme();
++    return pTheme ? pTheme : &lcl_getDefaultTheme();
++}
++
+ DetailFormatterBase::DetailFormatterBase( ObjectFormatterData& rData, const AutoFormatEntry* pAutoFormatEntry ) :
+     mrData( rData ),
+     mnPhClr( ColorTransparency, 0xffffffff )
+@@ -818,7 +857,12 @@
+ ::Color DetailFormatterBase::getSchemeColor( sal_Int32 nColorToken, sal_Int32 nModToken, sal_Int32 nModValue ) const
+ {
+     Color aColor;
+-    aColor.setSchemeClr( nColorToken );
++    ::Color nDefault;
++    if( !mrData.mrFilter.getCurrentTheme()
++        && lcl_getDefaultTheme().getClrScheme().getColor( nColorToken, nDefault ) )
++        aColor.setSrgbClr( nDefault );
++    else
++        aColor.setSchemeClr( nColorToken );
+     if( nModToken != XML_TOKEN_INVALID )
+         aColor.addTransformation( nModToken, nModValue );
+     return aColor.getColor( mrData.mrFilter.getGraphicHelper() );
+@@ -832,7 +876,7 @@
+ 
+     mxAutoLine = std::make_shared<LineProperties>();
+     mxAutoLine->maLineFill.moFillType = XML_noFill;
+-    if( const Theme* pTheme = mrData.mrFilter.getCurrentTheme() )
++    if( const Theme* pTheme = lcl_getTheme( mrData.mrFilter ) )
+         if( const LineProperties* pLineProps = pTheme->getLineStyle( pAutoFormatEntry->mnThemedIdx ) )
+             *mxAutoLine = *pLineProps;
+     // set automatic border property for chartarea, because of tdf#81437 and tdf#82217, except for Impress (tdf#150176)
+@@ -872,7 +916,7 @@
+     mxAutoFill = std::make_shared<FillProperties>();
+     if( eObjType != OBJECTTYPE_CHARTSPACE )
+         mxAutoFill->moFillType = XML_noFill;
+-    if( const Theme* pTheme = mrData.mrFilter.getCurrentTheme() )
++    if( const Theme* pTheme = lcl_getTheme( mrData.mrFilter ) )
+         if( const FillProperties* pFillProps = pTheme->getFillStyle( pAutoFormatEntry->mnThemedIdx ) )
+             *mxAutoFill = *pFillProps;
+ }
