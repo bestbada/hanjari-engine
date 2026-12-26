@@ -1,0 +1,73 @@
+diff --git a/engine/sw/source/uibase/uiview/viewdlg2.cxx b/engine/sw/source/uibase/uiview/viewdlg2.cxx
+--- a/engine/sw/source/uibase/uiview/viewdlg2.cxx
++++ b/engine/sw/source/uibase/uiview/viewdlg2.cxx
+@@ -23,6 +23,10 @@
+ #include <svx/svdogrp.hxx>
+ #include <hintids.hxx>
+ #include <fmtanchr.hxx>
++#include <dcontact.hxx>
++#include <frmfmt.hxx>
++#include <node.hxx>
++#include <pam.hxx>
+ #include <doc.hxx>
+ #include <IDocumentContentOperations.hxx>
+ #include <IDocumentDrawModelAccess.hxx>
+@@ -51,6 +55,7 @@
+ #include <strings.hrc>
+ 
+ #include <memory>
++#include <optional>
+ 
+ #include <svl/stritem.hxx>
+ 
+@@ -79,6 +84,32 @@
+                 rSh.MakeDrawView();
+             SdrView* pDrawView = rSh.GetDrawView();
+ 
++            // 고른 개체가 있으면(방금 넣은 SmartArt 등) 풀고 그 개체가 놓인 자리 뒤에 넣는다
++            const SdrMarkList& rMarkList = pDrawView->GetMarkedObjectList();
++            if (rMarkList.GetMarkCount())
++            {
++                std::optional<SwPosition> oBehind;
++                if (const SwFrameFormat* pSelected
++                    = ::FindFrameFormat(rMarkList.GetMark(0)->GetMarkedSdrObj()))
++                {
++                    const SwFormatAnchor& rAnchor = pSelected->GetAnchor();
++                    const SwPosition* pAnchor = rAnchor.GetContentAnchor();
++                    if (pAnchor && pAnchor->GetNode().IsTextNode())
++                    {
++                        oBehind = *pAnchor;
++                        if (rAnchor.GetAnchorId() == RndStdIds::FLY_AS_CHAR)
++                            oBehind->AdjustContent(1);
++                    }
++                }
++                rSh.UnSelectFrame();
++                rSh.LeaveSelFrameMode();
++                if (oBehind)
++                {
++                    rSh.ClearMark();
++                    rSh.SetSelection(SwPaM(*oBehind));
++                }
++            }
++
+             const tools::Long nTextWidth = rSh.GetAnyCurRect(CurRectType::PagePrt).Width();
+             const tools::Long nWidth = nTextWidth > 0 ? std::min<tools::Long>(8640, nTextWidth) : 8640;
+             rtl::Reference<SdrObjGroup> pGroup(SdrObjGroup::CreateDiagramFrame(
+diff --git a/engine/sw/source/uibase/uiview/viewstat.cxx b/engine/sw/source/uibase/uiview/viewstat.cxx
+--- a/engine/sw/source/uibase/uiview/viewstat.cxx
++++ b/engine/sw/source/uibase/uiview/viewstat.cxx
+@@ -161,6 +161,14 @@
+                 }
+                 break;
+             case SID_INSERT_SMARTART:
++                // 글머리: 넣으면 그 개체가 골라진 채라, 개체를 골랐을 때도 켜야 이어서 또 넣을 수 있다
++                if( !( m_nSelectionType & ( SelectionType::Text | SelectionType::NumberList
++                    | SelectionType::DrawObject | SelectionType::Frame
++                    | SelectionType::Graphic | SelectionType::Ole ) ) )
++                {
++                    rSet.DisableItem(nWhich);
++                }
++                break;
+             case SID_INSERT_SIGNATURELINE:
+                 if( !( m_nSelectionType & SelectionType::Text ||
+                     m_nSelectionType & SelectionType::NumberList ) )

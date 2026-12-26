@@ -1,0 +1,31 @@
+diff --git a/browser/src/canvas/sections/URLPopUpSection.ts b/browser/src/canvas/sections/URLPopUpSection.ts
+--- a/browser/src/canvas/sections/URLPopUpSection.ts
++++ b/browser/src/canvas/sections/URLPopUpSection.ts
+@@ -55,8 +55,14 @@
+ 
+ 		const divBoundingRectangle = this.sectionProperties.objectDiv.getBoundingClientRect();
+ 
+-		const left = Math.round((this.sectionProperties.documentPosition.vX / app.dpiScale)) + 'px';
+-		const top = Math.round((this.sectionProperties.documentPosition.vY / app.dpiScale) - divBoundingRectangle.height) + 'px';
++		// 글머리: 화면 밖으로 나가면 단추를 누를 수 없으므로, 오른쪽은 당기고 위쪽은 줄 아래에 띄운다
++		const x = this.sectionProperties.documentPosition.vX / app.dpiScale;
++		const y = this.sectionProperties.documentPosition.vY / app.dpiScale;
++		const room = Math.max(0, this.sectionProperties.objectDiv.parentElement.clientWidth - divBoundingRectangle.width);
++		const above = y - divBoundingRectangle.height;
++
++		const left = Math.round(Math.min(x, room)) + 'px';
++		const top = Math.round(above < 0 ? y + URLPopUpSection.popupVerticalMargin * 2 : above) + 'px';
+ 
+ 		if (this.sectionProperties.objectDiv.style.left !== left)
+ 			this.sectionProperties.objectDiv.style.left = left;
+@@ -275,7 +281,9 @@
+ 			originalTop = section.sectionProperties.documentPosition.pY + (URLPopUpSection.popupVerticalMargin * 2 * app.dpiScale);
+ 		}
+ 
+-		if (checkLeft < 0) originalLeft = app.activeDocument.activeLayout.viewedRectangle.pX1;
++		const overRight = checkLeft + section.getPopUpWidth() * app.dpiScale - app.activeDocument.activeLayout.viewedRectangle.pWidth;
++		if (overRight > 0) originalLeft -= overRight;
++		if (checkLeft < 0 || checkLeft < overRight) originalLeft = app.activeDocument.activeLayout.viewedRectangle.pX1;
+ 
+ 		section.size = [section.getPopUpWidth() * app.dpiScale, section.getPopUpHeight() * app.dpiScale];
+ 		section.setPosition(originalLeft, originalTop);

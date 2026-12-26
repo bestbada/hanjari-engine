@@ -1,0 +1,29 @@
+diff --git a/browser/src/docdispatcher.ts b/browser/src/docdispatcher.ts
+--- a/browser/src/docdispatcher.ts
++++ b/browser/src/docdispatcher.ts
+@@ -195,8 +195,11 @@
+ 		};
+ 
+ 		this.actionsMap['save'] = function (source?: string) {
+-			// Save only when not read-only.
+-			if (!app.map.isReadOnlyMode() && !app.map['wopi'].HideSaveOption) {
++			// 글머리: 고친 뒤 보기 모드로 바꿨어도 저장한다. 엔진도 보기 모드의 저장을 받는다(0481)
++			if (
++				(!app.map.isReadOnlyMode() || app.map.hasUnsavedChanges()) &&
++				!app.map['wopi'].HideSaveOption
++			) {
+ 				app.map.fire('postMessage', {
+ 					msgId: 'UI_Save',
+ 					args: { source: source || 'toolbar' },
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -193,7 +193,7 @@
+ 	_setAutoSave: function(on) {
+ 		if (on === !!this._autoSaveTimer) return;
+ 		const save = () => {
+-			if (this._map.isEditMode() && (this._map._unsavedByUser || app.file.modified))
++			if (this._map._unsavedByUser || app.file.modified)
+ 				this._map.save(true /* dontTerminateEdit */, false /* dontSaveIfUnmodified */);
+ 		};
+ 		clearInterval(this._autoSaveTimer);

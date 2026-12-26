@@ -1,0 +1,22 @@
+diff --git a/engine/formula/source/ui/dlg/formula.cxx b/engine/formula/source/ui/dlg/formula.cxx
+--- a/engine/formula/source/ui/dlg/formula.cxx
++++ b/engine/formula/source/ui/dlg/formula.cxx
+@@ -26,6 +26,7 @@
+ 
+ #include <unotools/charclass.hxx>
+ #include <comphelper/diagnose_ex.hxx>
++#include <comphelper/kit.hxx>
+ 
+ #include "funcpage.hxx"
+ #include <formula/formula.hxx>
+@@ -488,7 +489,9 @@
+ 
+         // Make this debuggable by assigning to a variable that can be changed
+         // from within the debugger.
+-        bool bInput = Application::AnyInput( VclInputFlags::KEYBOARD );
++        // 글머리: 건너뛰면 뒤에 다시 계산하는 곳이 없어 앞 글자의 결과가 남는다. 앱에서는 늘 계산한다
++        bool bInput = !comphelper::COKit::isActive()
++                      && Application::AnyInput( VclInputFlags::KEYBOARD );
+         if ( !bInput )
+         {
+             bResult = m_pHelper->calculateValue( rStrExp, rStrResult, bForceMatrixFormula || m_xBtnMatrix->get_active());

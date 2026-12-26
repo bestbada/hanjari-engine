@@ -1,0 +1,105 @@
+diff --git a/engine/include/svx/sdr/contact/viewobjectcontact.hxx b/engine/include/svx/sdr/contact/viewobjectcontact.hxx
+--- a/engine/include/svx/sdr/contact/viewobjectcontact.hxx
++++ b/engine/include/svx/sdr/contact/viewobjectcontact.hxx
+@@ -66,6 +66,9 @@
+     // can be used from the OC to late-invalidates
+     bool                                            mbLazyInvalidate : 1;
+ 
++    // 글머리: 지금 캐시가 그리기 밖에서(redirector 없이) 만든 것인지
++    bool                                            mbMadeWithoutRedirector : 1;
++
+ protected:
+     // make redirector a protected friend, it needs to call createPrimitives as default action
+     friend class ViewObjectContactRedirector;
+diff --git a/engine/sc/source/core/data/table5.cxx b/engine/sc/source/core/data/table5.cxx
+--- a/engine/sc/source/core/data/table5.cxx
++++ b/engine/sc/source/core/data/table5.cxx
+@@ -24,6 +24,7 @@
+ #include <column.hxx>
+ #include <document.hxx>
+ #include <drwlayer.hxx>
++#include <slicer.hxx>
+ #include <global.hxx>
+ #include <stlpool.hxx>
+ #include <tabprotection.hxx>
+@@ -545,7 +546,11 @@
+             if (pData)
+             {
+                 if (bHidden)
+-                    aObj->SetVisible(false);
++                {
++                    // 글머리: 슬라이서가 제가 거른 줄과 함께 숨으면 거르기를 풀 수 없다
++                    if (pData->mbResizeWithCell || !sc::slicer::IsSlicer(*aObj))
++                        aObj->SetVisible(false);
++                }
+                 else if (!GetDoc().ColHidden(pData->maStart.Col(), pData->maStart.Tab()))
+                 {
+                     // Only change visibility if object is not hidden by a hidden col
+diff --git a/engine/sc/source/ui/drawfunc/slicer.cxx b/engine/sc/source/ui/drawfunc/slicer.cxx
+--- a/engine/sc/source/ui/drawfunc/slicer.cxx
++++ b/engine/sc/source/ui/drawfunc/slicer.cxx
+@@ -1549,6 +1549,11 @@
+                                                                      rVisitor);
+ }
+ 
++bool IsSlicer(const SdrObject& rObj)
++{
++    return !getProps(rObj).empty();
++}
++
+ bool IsLive(ScDocument& rDoc, const SdrObject& rObj)
+ {
+     return findSource(rDoc, rObj, getProps(rObj)).isValid();
+diff --git a/engine/sc/source/ui/inc/slicer.hxx b/engine/sc/source/ui/inc/slicer.hxx
+--- a/engine/sc/source/ui/inc/slicer.hxx
++++ b/engine/sc/source/ui/inc/slicer.hxx
+@@ -64,6 +64,9 @@
+         drawinglayer::primitive2d::Primitive2DDecompositionVisitor& rVisitor) override;
+ };
+ 
++/// 슬라이서로 읽은 도형인지. 이어진 표가 아직 없어도 참이다
++bool IsSlicer(const SdrObject& rObj);
++
+ /// 이어진 표나 피벗이 있는 슬라이서 도형인지
+ bool IsLive(ScDocument& rDoc, const SdrObject& rObj);
+ 
+diff --git a/engine/svx/source/sdr/contact/viewobjectcontact.cxx b/engine/svx/source/sdr/contact/viewobjectcontact.cxx
+--- a/engine/svx/source/sdr/contact/viewobjectcontact.cxx
++++ b/engine/svx/source/sdr/contact/viewobjectcontact.cxx
+@@ -155,7 +155,8 @@
+ :   mrObjectContact(rObjectContact),
+     mrViewContact(rViewContact),
+     mnActionChangedCount(0),
+-    mbLazyInvalidate(false)
++    mbLazyInvalidate(false),
++    mbMadeWithoutRedirector(false)
+ {
+     // make the ViewContact remember me
+     mrViewContact.AddViewObjectContact(*this);
+@@ -542,12 +543,15 @@
+ 
+ drawinglayer::primitive2d::Primitive2DContainer const & ViewObjectContact::getPrimitive2DSequence(const DisplayInfo& rDisplayInfo) const
+ {
++    ViewObjectContactRedirector* pRedirector = GetObjectContact().GetViewObjectContactRedirector();
++
+     // only some of the top-level apps are any good at reliably invalidating us (e.g. writer is not)
+     SdrObject* pSdrObj(mrViewContact.TryToGetSdrObject());
+ 
+     if (nullptr != pSdrObj && pSdrObj->getSdrModelFromSdrObject().IsVOCInvalidationIsReliable())
+     {
+-        if (!mxPrimitive2DSequence.empty())
++        // 글머리: 그리기 밖에서 만든 것을 그릴 때 쓰면 슬라이서가 빈 상자로 보인다
++        if (!mxPrimitive2DSequence.empty() && !(pRedirector && mbMadeWithoutRedirector))
+             return mxPrimitive2DSequence;
+     }
+ 
+@@ -555,8 +559,7 @@
+     drawinglayer::primitive2d::Primitive2DContainer xNewPrimitiveSequence;
+ 
+     // take care of redirectors and create new list
+-    ViewObjectContactRedirector* pRedirector = GetObjectContact().GetViewObjectContactRedirector();
+-
++    const_cast< ViewObjectContact* >(this)->mbMadeWithoutRedirector = !pRedirector;
+     if(pRedirector)
+     {
+         pRedirector->createRedirectedPrimitive2DSequence(*this, rDisplayInfo, xNewPrimitiveSequence);
