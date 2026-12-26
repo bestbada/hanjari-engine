@@ -1,0 +1,295 @@
+diff --git a/engine/sw/inc/dbfld.hxx b/engine/sw/inc/dbfld.hxx
+--- a/engine/sw/inc/dbfld.hxx
++++ b/engine/sw/inc/dbfld.hxx
+@@ -111,6 +111,7 @@
+ 
+     /// access to the command string
+     void                SetFieldCode(const OUString& rStr) { m_sFieldCode = rStr; }
++    const OUString&     GetFieldCode() const { return m_sFieldCode; }
+ 
+     /// DBName
+     const SwDBData&  GetDBData() const { return static_cast<SwDBFieldType*>(GetTyp())->GetDBData(); }
+diff --git a/engine/sw/source/core/fields/dbfld.cxx b/engine/sw/source/core/fields/dbfld.cxx
+--- a/engine/sw/source/core/fields/dbfld.cxx
++++ b/engine/sw/source/core/fields/dbfld.cxx
+@@ -258,6 +258,10 @@
+     SwFieldType* pOld = SwValueField::ChgTyp( pNewType );
+ 
+     static_cast<SwDBFieldType*>(pNewType)->AddRef();
++    // 다른 열을 가리키게 되면 Word의 옛 명령은 맞지 않는다(문서끼리 복사할 때는 열이 같다)
++    if (static_cast<SwDBFieldType*>(pOld)->GetColumnName()
++        != static_cast<SwDBFieldType*>(pNewType)->GetColumnName())
++        m_sFieldCode.clear();
+     static_cast<SwDBFieldType*>(pOld)->ReleaseRef();
+ 
+     return pOld;
+diff --git a/engine/sw/source/core/unocore/unofield.cxx b/engine/sw/source/core/unocore/unofield.cxx
+--- a/engine/sw/source/core/unocore/unofield.cxx
++++ b/engine/sw/source/core/unocore/unofield.cxx
+@@ -1742,6 +1742,7 @@
+                 xField.reset(new SwDBField(static_cast<SwDBFieldType*>(pFieldType),
+                         m_pImpl->m_pProps->nFormat));
+                 static_cast<SwDBField*>(xField.get())->InitContent(m_pImpl->m_pProps->sPar1);
++                static_cast<SwDBField*>(xField.get())->SetFieldCode(m_pImpl->m_pProps->sPar2);
+                 SwDBFieldSubType  nSubType = static_cast<SwDBField*>(xField.get())->GetSubType();
+                 if (m_pImpl->m_pProps->bBool2)
+                     nSubType &= ~SwDBFieldSubType::Invisible;
+diff --git a/engine/sw/source/filter/ww8/docxattributeoutput.cxx b/engine/sw/source/filter/ww8/docxattributeoutput.cxx
+--- a/engine/sw/source/filter/ww8/docxattributeoutput.cxx
++++ b/engine/sw/source/filter/ww8/docxattributeoutput.cxx
+@@ -3150,10 +3150,23 @@
+     if (m_pRedlineData.size() && m_pRedlineData.back() && m_pRedlineData.back()->GetType() == RedlineType::Delete)
+         nTextToken = XML_delInstrText;
+ 
+-    m_pSerializer->startElementNS(XML_w, nTextToken, FSNS(XML_xml, XML_space), "preserve");
+-    m_pSerializer->writeEscaped( rCmd );
+-    m_pSerializer->endElementNS( XML_w, nTextToken );
+-
++    // 글머리: U+E013과 U+E015 사이는 명령 안에 든 필드다(DomainMapper_Impl::CloseFieldCommand)
++    for (size_t nStart = 0;;)
++    {
++        const size_t nEnd = rCmd.find_first_of(u"\uE013\uE015", nStart);
++        const std::u16string_view sText = rCmd.substr(nStart, nEnd - nStart);
++        if (!sText.empty() || rCmd.empty())
++        {
++            m_pSerializer->startElementNS(XML_w, nTextToken, FSNS(XML_xml, XML_space), "preserve");
++            m_pSerializer->writeEscaped( sText );
++            m_pSerializer->endElementNS( XML_w, nTextToken );
++        }
++        if (nEnd == std::u16string_view::npos)
++            break;
++        m_pSerializer->singleElementNS(XML_w, XML_fldChar, FSNS(XML_w, XML_fldCharType),
++                                       rCmd[nEnd] == u'\xE013' ? "begin" : "end");
++        nStart = nEnd + 1;
++    }
+ }
+ 
+ void DocxAttributeOutput::CmdField_Impl( const SwTextNode* pNode, sal_Int32 nPos, FieldInfos const & rInfos, bool bWriteRun )
+diff --git a/engine/sw/source/filter/ww8/wrtw8nds.cxx b/engine/sw/source/filter/ww8/wrtw8nds.cxx
+--- a/engine/sw/source/filter/ww8/wrtw8nds.cxx
++++ b/engine/sw/source/filter/ww8/wrtw8nds.cxx
+@@ -2653,6 +2653,9 @@
+                             if ( it != pFieldmark->GetParameters()->end() )
+                             {
+                                 it->second >>= sCode;
++                                // 글머리: 명령 안에 든 필드는 docx에서만 필드로 다시 쓴다
++                                if (GetExportFormat() != MSWordExportBase::ExportFormat::DOCX)
++                                    sCode = sCode.replace(u'\xE013', '{').replace(u'\xE015', '}');
+                             }
+                         }
+ 
+diff --git a/engine/sw/source/filter/ww8/ww8atr.cxx b/engine/sw/source/filter/ww8/ww8atr.cxx
+--- a/engine/sw/source/filter/ww8/ww8atr.cxx
++++ b/engine/sw/source/filter/ww8/ww8atr.cxx
+@@ -3014,8 +3014,11 @@
+         break;
+     case SwFieldIds::Database:
+         {
+-            OUString sStr = FieldString(ww::eMERGEFIELD)
+-                + EscapeToken(static_cast<SwDBFieldType *>(pField->GetTyp())->GetColumnName()) + " ";
++            // 읽을 때의 명령이 있으면 스위치까지 그대로 다시 쓴다
++            OUString sStr = static_cast<const SwDBField*>(pField)->GetFieldCode();
++            if (sStr.isEmpty())
++                sStr = FieldString(ww::eMERGEFIELD)
++                    + EscapeToken(static_cast<SwDBFieldType *>(pField->GetTyp())->GetColumnName()) + " ";
+             GetExport().OutputField(pField, ww::eMERGEFIELD, sStr);
+         }
+         break;
+diff --git a/engine/sw/source/filter/ww8/ww8par5.cxx b/engine/sw/source/filter/ww8/ww8par5.cxx
+--- a/engine/sw/source/filter/ww8/ww8par5.cxx
++++ b/engine/sw/source/filter/ww8/ww8par5.cxx
+@@ -878,10 +878,10 @@
+         &SwWW8ImplReader::Read_F_InputVar,          // 38
+         &SwWW8ImplReader::Read_F_Input,             // 39
+         nullptr,
+-        &SwWW8ImplReader::Read_F_DBNext,            // 41
++        nullptr,                                    // 41 NEXT: 원문 그대로 남긴다
+         nullptr,
+         nullptr,
+-        &SwWW8ImplReader::Read_F_DBNum,             // 44
++        nullptr,                                    // 44 MERGEREC: 원문 그대로 남긴다
+         nullptr,
+         nullptr,
+         nullptr,
+@@ -2569,7 +2569,7 @@
+ // "SERIALPRINT"
+ eF_ResT SwWW8ImplReader::Read_F_DBField( WW8FieldDesc* pF, OUString& rStr )
+ {
+-#if !HAVE_FEATURE_DBCONNECTIVITY || ENABLE_FUZZERS
++#if ENABLE_FUZZERS // 글머리: 데이터베이스 없이 만든 Windows판에서도 병합 필드를 읽는다
+     (void) pF;
+     (void) rStr;
+ #else
+@@ -2606,32 +2606,6 @@
+ #endif
+     return eF_ResT::OK;
+ }
+-
+-// "NEXT"
+-eF_ResT SwWW8ImplReader::Read_F_DBNext( WW8FieldDesc*, OUString& )
+-{
+-#if HAVE_FEATURE_DBCONNECTIVITY && !ENABLE_FUZZERS
+-    SwDBNextSetFieldType aN;
+-    SwFieldType* pFT = m_rDoc.getIDocumentFieldsAccess().InsertFieldType( aN );
+-    SwDBNextSetField aField( static_cast<SwDBNextSetFieldType*>(pFT), OUString(),
+-                            SwDBData() );       // Database: nothing
+-    m_rDoc.getIDocumentContentOperations().InsertPoolItem( *m_pPaM, SwFormatField( aField ) );
+-#endif
+-    return eF_ResT::OK;
+-}
+-
+-// "DATASET"
+-eF_ResT SwWW8ImplReader::Read_F_DBNum( WW8FieldDesc*, OUString& )
+-{
+-#if HAVE_FEATURE_DBCONNECTIVITY && !ENABLE_FUZZERS
+-    SwDBSetNumberFieldType aN;
+-    SwFieldType* pFT = m_rDoc.getIDocumentFieldsAccess().InsertFieldType( aN );
+-    SwDBSetNumberField aField( static_cast<SwDBSetNumberFieldType*>(pFT),
+-                           SwDBData() );            // Datenbase: nothing
+-    m_rDoc.getIDocumentContentOperations().InsertPoolItem( *m_pPaM, SwFormatField( aField ) );
+-#endif
+-    return eF_ResT::OK;
+-}
+ 
+ /*
+     EQ , only the usage for
+diff --git a/engine/sw/source/filter/ww8/ww8par.hxx b/engine/sw/source/filter/ww8/ww8par.hxx
+--- a/engine/sw/source/filter/ww8/ww8par.hxx
++++ b/engine/sw/source/filter/ww8/ww8par.hxx
+@@ -1906,8 +1906,6 @@
+ 
+     eF_ResT Read_F_Macro( WW8FieldDesc*, OUString& rStr);
+     eF_ResT Read_F_DBField( WW8FieldDesc*, OUString& rStr );
+-    eF_ResT Read_F_DBNext( WW8FieldDesc*, OUString& );
+-    eF_ResT Read_F_DBNum( WW8FieldDesc*, OUString& );
+     eF_ResT Read_F_Equation( WW8FieldDesc*, OUString& );
+     void Read_SubF_Ruby( msfilter::util::WW8ReadFieldParams& rReadParam);
+     eF_ResT Read_F_IncludePicture( WW8FieldDesc*, OUString& rStr );
+diff --git a/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx b/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx
+--- a/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx
++++ b/engine/sw/source/writerfilter/dmapper/DomainMapper_Impl.cxx
+@@ -285,6 +285,23 @@
+     return rFieldStack[rFieldStack.size() - 2];
+ }
+ 
++/// 글머리: 메일 머지의 조건 필드(IF·NEXTIF·SKIPIF)의 명령 안에 든 필드인지. 그런 필드는 문서에
++/// 넣지 않고 명령 글에 그대로 적어 두어, 저장할 때 원래대로 다시 쓴다.
++static bool IsInsideConditionCommand(const std::deque<FieldContextPtr>& rFieldStack)
++{
++    for (size_t n = 0; n + 1 < rFieldStack.size(); ++n)
++    {
++        if (rFieldStack[n]->IsCommandCompleted())
++            continue;
++        const OUString aCommand = rFieldStack[n]->GetCommand().trim();
++        if (aCommand.startsWithIgnoreAsciiCase("IF ") || aCommand.equalsIgnoreAsciiCase("IF")
++            || aCommand.startsWithIgnoreAsciiCase("NEXTIF")
++            || aCommand.startsWithIgnoreAsciiCase("SKIPIF"))
++            return true;
++    }
++    return false;
++}
++
+ /// Decides if the pInner field inside pOuter is allowed in Writer core, depending on their type.
+ static bool IsFieldNestingAllowed(const FieldContextPtr& pOuter, const FieldContextPtr& pInner)
+ {
+@@ -294,7 +311,8 @@
+     }
+ 
+     std::optional<FieldId> oOuterFieldId = pOuter->GetFieldId();
+-    if (!oOuterFieldId)
++    // 글머리: 명령을 원문 그대로 남긴 IF(번호가 없음)의 결과에는 필드가 들어갈 수 있다
++    if (!oOuterFieldId && !pOuter->IsCommandCompleted())
+     {
+         OUString aCommand = pOuter->GetCommand();
+ 
+@@ -7023,10 +7041,11 @@
+         {u"LASTSAVEDBY"_ustr,     {"DocInfo.ChangeAuthor",    FIELD_LASTSAVEDBY   }},
+         {u"MACROBUTTON"_ustr,     {"Macro",                   FIELD_MACROBUTTON   }},
+         {u"MERGEFIELD"_ustr,      {"Database",                FIELD_MERGEFIELD    }},
+-        {u"MERGEREC"_ustr,        {"DatabaseNumberOfSet",     FIELD_MERGEREC      }},
++// 글머리: MERGEREC·NEXT·NEXTIF를 Writer 필드로 바꾸면 저장할 때 사라지므로 원문 그대로 남긴다
++//      {"MERGEREC",        {"DatabaseNumberOfSet",     FIELD_MERGEREC      }},
+ //      {"MERGESEQ",        {"",                        FIELD_MERGESEQ      }},
+-        {u"NEXT"_ustr,            {"DatabaseNextSet",         FIELD_NEXT          }},
+-        {u"NEXTIF"_ustr,          {"DatabaseNextSet",         FIELD_NEXTIF        }},
++//      {"NEXT",            {"DatabaseNextSet",         FIELD_NEXT          }},
++//      {"NEXTIF",          {"DatabaseNextSet",         FIELD_NEXTIF        }},
+         {u"PAGE"_ustr,            {"PageNumber",              FIELD_PAGE          }},
+         {u"PAGEREF"_ustr,         {"GetReference",            FIELD_PAGEREF       }},
+         {u"PRINTDATE"_ustr,       {"DocInfo.PrintDateTime",   FIELD_PRINTDATE     }},
+@@ -8261,6 +8280,14 @@
+     if (!pContext->GetCommandIsEmpty(false))
+         pContext->SetCommandType(false);
+ 
++    if (IsInsideConditionCommand(m_StreamStateStack.top().m_aFieldStack))
++    {
++        GetParentFieldContext(m_StreamStateStack.top().m_aFieldStack)->AppendCommand(
++            Concat2View(u"\uE013" + pContext->GetCommand() + u"\uE015")); // DoWriteCmd가 다시 나눈다
++        pContext->SetCommandCompleted();
++        return;
++    }
++
+     const FieldConversionMap_t& aFieldConversionMap = lcl_GetFieldConversion();
+ 
+     try
+@@ -8297,6 +8324,7 @@
+ 
+         FieldConversionMap_t::const_iterator const aIt = aFieldConversionMap.find(sType);
+         if (aIt != aFieldConversionMap.end()
++            && pContext->GetCommand().indexOf(u'\xE013') < 0 // 필드가 든 IF는 원문과 결과를 그대로
+             && (!m_bForceGenericFields
+                 // these need to convert ffData to properties...
+                     || (aIt->second.eFieldId == FIELD_FORMCHECKBOX)
+@@ -8759,11 +8787,11 @@
+                     rtl::Reference<SwXFieldMaster> xMaster =
+                         FindOrCreateFieldMaster("com.sun.star.text.FieldMaster.Database", sFirstParam);
+ 
+-//                    xFieldInterface->setPropertyValue(
+-//                             "FieldCode",
+-//                             uno::makeAny( pContext->GetCommand().copy( nIndex + 1 )));
+                     if (!xFieldInterface)
+                         throw cpo::uno::Exception();
++                    // 스위치(서식 등)를 저장할 때 다시 쓰려고 명령을 그대로 둔다
++                    xFieldInterface->setPropertyValue(u"FieldCode"_ustr,
++                                                      cpo::uno::Any(pContext->GetCommand()));
+                     xFieldInterface->attachTextFieldMaster( xMaster );
+                 }
+                 break;
+@@ -9202,6 +9230,8 @@
+ {
+     bool bRet = false;
+     OSL_ENSURE(IsOpenField(), "field stack empty?");
++    if (IsInsideConditionCommand(m_StreamStateStack.top().m_aFieldStack))
++        return true; // AppendFieldResult가 버린다
+     FieldContextPtr pContext = GetTopFieldContext();
+     OSL_ENSURE( pContext, "no field context available");
+     if( pContext )
+@@ -9235,7 +9265,7 @@
+     assert(IsOpenField());
+     FieldContextPtr pContext = GetTopFieldContext();
+     SAL_WARN_IF(!pContext, "writerfilter.dmapper", "no field context");
+-    if (!pContext)
++    if (!pContext || IsInsideConditionCommand(m_StreamStateStack.top().m_aFieldStack))
+         return;
+ 
+     const PropertyMapPtr pCharProps = GetTopContextOfType(CONTEXT_CHARACTER);
+@@ -9285,7 +9315,7 @@
+     {
+         std::vector<OUString> aParentParts = pParentContext->GetCommandParts();
+         // Conditional text fields don't support nesting in Writer.
+-        if (!aParentParts.empty() && aParentParts[0] == "IF")
++        if (!aParentParts.empty() && aParentParts[0] == "IF" && pParentContext->GetFieldId())
+         {
+             return;
+         }
+@@ -9639,7 +9669,9 @@
+                                 }
+                             }
+                         }
+-                        else if (m_nStartGenericField != 0)
++                        else if (m_nStartGenericField != 0
++                                 && !IsInsideConditionCommand(
++                                     m_StreamStateStack.top().m_aFieldStack))
+                         {
+                             --m_nStartGenericField;
+                             if (xCrsr.is())

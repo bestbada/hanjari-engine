@@ -1,0 +1,518 @@
+diff --git a/engine/sw/source/uibase/dbui/filemailmerge.cxx b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+--- a/engine/sw/source/uibase/dbui/filemailmerge.cxx
++++ b/engine/sw/source/uibase/dbui/filemailmerge.cxx
+@@ -8,6 +8,7 @@
+ // 데이터베이스 부품 없이 표 파일(xlsx·xls·ods·csv)로 하는 메일 머지
+ 
+ #include <filemailmerge.hxx>
++#include "mergecondition.hxx"
+ 
+ #include <com/sun/star/container/XIndexAccess.hpp>
+ #include <com/sun/star/document/MacroExecMode.hpp>
+@@ -44,11 +45,14 @@
+ #include <unotools/tempfile.hxx>
+ #include <vcl/svapp.hxx>
+ #include <vcl/weld.hxx>
++#include <xmloff/odffields.hxx>
+ 
+ #include <IDocumentContentOperations.hxx>
+ #include <IDocumentFieldsAccess.hxx>
++#include <IDocumentMarkAccess.hxx>
+ #include <IDocumentState.hxx>
+ #include <IDocumentUndoRedo.hxx>
++#include <IMark.hxx>
+ #include <dbfld.hxx>
+ #include <doc.hxx>
+ #include <docsh.hxx>
+@@ -72,6 +76,7 @@
+ #include <memory>
+ #include <optional>
+ #include <string_view>
++#include <tuple>
+ 
+ using namespace css;
+ using namespace ::cpo;
+@@ -392,11 +397,138 @@
+     return lcl_FindField(rTable.aFields, rType.GetColumnName());
+ }
+ 
++/// 지금 채우는 레코드. NEXT를 만나면 nRow가 다음으로 간다.
++struct MergeRecord
++{
++    const MergeTable& rTable;
++    size_t nRow;
++    size_t nLast; ///< 병합할 마지막 줄. 넘어가면 값은 비어 있다.
++    size_t nSequence; ///< 결과 문서에서 몇 번째 레코드인지(1부터)
++
++    OUString GetValue(sal_Int32 nColumn) const
++    {
++        return nRow <= nLast ? rTable.aRows[nRow][nColumn] : OUString();
++    }
++};
++
++struct RuleResult
++{
++    OUString aText;
++    bool bNextRecord = false;
++    bool bSkipRecord = false;
++};
++
++/// 원문 그대로 남아 있는 Word 필드(NEXT·IF …)를 이 레코드로 계산한다. 다른 필드거나 계산할 수
++/// 없으면 비어 있다.
++std::optional<RuleResult> lcl_RunRule(const mark::Fieldmark& rMark, const MergeRecord& rRecord)
++{
++    if (rMark.GetFieldname() != ODF_UNHANDLED)
++        return {};
++    const auto it = rMark.GetParameters()->find(ODF_CODE_PARAM);
++    OUString aCode;
++    if (it == rMark.GetParameters()->end() || !(it->second >>= aCode))
++        return {};
++
++    const mergecondition::Lookup aLookup
++        = [&rRecord](std::u16string_view aField) -> std::optional<std::u16string> {
++        const std::u16string aKey = mergecondition::keyword(aField);
++        if (aKey == u"MERGEREC")
++            return std::u16string(OUString::number(rRecord.nRow + 1));
++        if (aKey == u"MERGESEQ")
++            return std::u16string(OUString::number(rRecord.nSequence));
++        if (aKey != u"MERGEFIELD")
++            return {};
++        const auto oTokens = mergecondition::split(
++            aField, [](std::u16string_view) { return std::optional<std::u16string>(); });
++        if (!oTokens || oTokens->size() < 2)
++            return {};
++        const sal_Int32 nColumn
++            = lcl_FindField(rRecord.rTable.aFields, OUString((*oTokens)[1]));
++        if (nColumn == -1)
++            return {};
++        return std::u16string(rRecord.GetValue(nColumn));
++    };
++
++    const std::u16string aKey = mergecondition::keyword(aCode);
++    RuleResult aRet;
++    if (aKey == u"NEXT")
++        aRet.bNextRecord = true;
++    else if (aKey == u"NEXTIF" || aKey == u"SKIPIF")
++    {
++        const std::optional<bool> oTrue = mergecondition::evaluateCondition(aCode, aLookup);
++        if (!oTrue)
++            return {};
++        (aKey == u"NEXTIF" ? aRet.bNextRecord : aRet.bSkipRecord) = *oTrue;
++    }
++    else
++    {
++        const std::optional<std::u16string> oText = aKey == u"IF"
++                                                        ? mergecondition::evaluateIf(aCode, aLookup)
++                                                        : aLookup(aCode);
++        if (!oText)
++            return {};
++        aRet.aText = OUString(*oText);
++    }
++    return aRet;
++}
++
++std::vector<mark::Fieldmark*> lcl_GetFieldmarks(SwDoc& rDoc)
++{
++    const IDocumentMarkAccess& rMarks = *rDoc.getIDocumentMarkAccess();
++    return { rMarks.getFieldmarksBegin(), rMarks.getFieldmarksEnd() };
++}
++
++/// 필드마크의 결과를 이 글로 바꾸고 필드마크는 지운다. 글은 앞 결과의 서식을 따른다.
++void lcl_ReplaceFieldmark(SwDoc& rDoc, const mark::Fieldmark* pMark, const OUString& rText)
++{
++    IDocumentContentOperations& rContent = rDoc.getIDocumentContentOperations();
++    SwPaM aOld(pMark->GetMarkStart(), pMark->GetMarkEnd());
++    rDoc.getIDocumentMarkAccess()->deleteMark(pMark); // 앞뒤 표식 글자도 지운다
++    const bool bEmpty = *aOld.GetPoint() == *aOld.GetMark();
++    const sal_Int32 nEnd = aOld.End()->GetContentIndex();
++    if (!rText.isEmpty())
++    {
++        SwPaM aInsertPam(*aOld.End());
++        rContent.InsertString(aInsertPam, rText);
++    }
++    if (bEmpty)
++        return;
++    aOld.End()->SetContent(nEnd); // 넣은 글만큼 밀린 것을 되돌린다
++    rContent.DeleteAndJoin(aOld);
++}
++
+ /// 아직 필드로 남아 있는 병합 필드를 이 레코드의 글로 바꾼다. 목록에 없는 필드는 그대로 둔다.
+-void lcl_FillFields(SwDoc& rDoc, const MergeTable& rTable, const std::vector<OUString>& rRow)
++/// NEXT가 있으면 그 뒤는 다음 레코드로 채우고 rRecord도 그만큼 나아간다.
++void lcl_FillFields(SwDoc& rDoc, MergeRecord& rRecord)
+ {
++    const MergeTable& rTable = rRecord.rTable;
++    struct Found
++    {
++        SwNodeOffset nNode;
++        sal_Int32 nStart;
++        const SwTextField* pField;
++        sal_Int32 nColumn;
++        const mark::Fieldmark* pMark;
++    };
+     // 필드를 지우면 필드 종류도 사라질 수 있으므로 먼저 모두 모은다
+-    std::vector<std::pair<const SwTextField*, sal_Int32>> aFound;
++    std::vector<Found> aFound;
++    std::vector<const mark::Fieldmark*> aRules;
++    for (const mark::Fieldmark* pMark : lcl_GetFieldmarks(rDoc))
++        if (lcl_RunRule(*pMark, rRecord))
++            aRules.push_back(pMark);
++    // 결과가 통째로 바뀌는 필드 안에 든 것은 함께 사라지므로 따로 채우지 않는다
++    const auto isInsideRule = [&aRules](const SwPosition& rPos, const mark::Fieldmark* pSelf) {
++        return std::any_of(aRules.begin(), aRules.end(), [&](const mark::Fieldmark* pRule) {
++            return pRule != pSelf && pRule->GetMarkStart() <= rPos && rPos < pRule->GetMarkEnd();
++        });
++    };
++    for (const mark::Fieldmark* pRule : aRules)
++    {
++        const SwPosition& rStart = pRule->GetMarkStart();
++        if (!isInsideRule(rStart, pRule))
++            aFound.push_back(
++                { rStart.GetNodeIndex(), rStart.GetContentIndex(), nullptr, -1, pRule });
++    }
+     lcl_ForEachMergeField(rDoc, [&](SwDBFieldType& rType) {
+         const sal_Int32 nColumn = lcl_FindColumn(rTable, rType);
+         if (nColumn == -1)
+@@ -404,16 +536,37 @@
+         std::vector<SwFormatField*> aFormats;
+         rType.GatherFields(aFormats);
+         for (const SwFormatField* pFormat : aFormats)
+-            aFound.emplace_back(pFormat->GetTextField(), nColumn);
++        {
++            const SwTextField* pField = pFormat->GetTextField();
++            const SwTextNode& rNode = *pField->GetpTextNode();
++            if (!isInsideRule(SwPosition(rNode, pField->GetStart()), nullptr))
++                aFound.push_back(
++                    { rNode.GetIndex(), pField->GetStart(), pField, nColumn, nullptr });
++        }
++    });
++    // shortcut: 노드 차례라 머리말·글상자가 본문보다 먼저다, 글상자로 만든 라벨이 나오면 고정한 자리로 견줄 것
++    std::sort(aFound.begin(), aFound.end(), [](const Found& rLeft, const Found& rRight) {
++        return std::tie(rLeft.nNode, rLeft.nStart) < std::tie(rRight.nNode, rRight.nStart);
+     });
+ 
+     IDocumentContentOperations& rContent = rDoc.getIDocumentContentOperations();
+-    for (const auto& [pField, nColumn] : aFound)
++    for (const auto& [nNode, nStart, pField, nColumn, pMark] : aFound)
+     {
++        if (pMark)
++        {
++            if (const std::optional<RuleResult> oResult = lcl_RunRule(*pMark, rRecord))
++            {
++                lcl_ReplaceFieldmark(rDoc, pMark, oResult->aText);
++                if (oResult->bNextRecord)
++                    ++rRecord.nRow;
++            }
++            continue;
++        }
++        const OUString aValue = rRecord.GetValue(nColumn);
+         SwPaM aInsertPam(*pField->GetpTextNode(), pField->GetStart());
+         aInsertPam.SetMark();
+         aInsertPam.Move();
+-        if (rRow[nColumn].isEmpty())
++        if (aValue.isEmpty())
+         {
+             rContent.DeleteAndJoin(aInsertPam);
+             continue;
+@@ -422,15 +575,19 @@
+         SwPaM aDeletePam(*aInsertPam.GetMark(), *aInsertPam.GetPoint());
+         aDeletePam.Move(fnMoveBackward);
+         aInsertPam.DeleteMark();
+-        rContent.InsertString(aInsertPam, rRow[nColumn]);
++        rContent.InsertString(aInsertPam, aValue);
+         aDeletePam.Move();
+         rContent.DeleteAndJoin(aDeletePam);
+     }
+ }
+ 
+-bool lcl_HasFieldInHeaderFooter(SwDoc& rDoc)
++bool lcl_HasFieldInHeaderFooter(SwDoc& rDoc, const MergeRecord& rRecord)
+ {
+     bool bRet = false;
++    for (const mark::Fieldmark* pMark : lcl_GetFieldmarks(rDoc))
++        bRet = bRet
++               || (rDoc.IsInHeaderFooter(pMark->GetMarkStart().GetNode())
++                   && lcl_RunRule(*pMark, rRecord));
+     lcl_ForEachMergeField(rDoc, [&](SwDBFieldType& rType) {
+         std::vector<SwFormatField*> aFormats;
+         rType.GatherFields(aFormats);
+@@ -518,19 +675,36 @@
+     rTarget.SetInMailMerge(true);
+     rTarget.ReplaceDocumentProperties(rSource);
+ 
+-    const bool bOwnHeaders = lcl_HasFieldInHeaderFooter(rSource);
++    const bool bOwnHeaders
++        = lcl_HasFieldInHeaderFooter(rSource, MergeRecord{ rTable, nFrom, nTo, 1 });
++    const std::vector<mark::Fieldmark*> aSourceMarks = lcl_GetFieldmarks(rSource);
++    size_t nDone = 0;
+     // 쪽에 고정한 그림의 자리. 레코드는 늘 홀수 쪽에서 시작한다.
+     int nPages = 0;
+     const int nSourcePages = (rShell.GetPageCnt() + 1) / 2 * 2;
+     for (size_t n = nFrom; n <= nTo; ++n)
+     {
+-        const bool bFirst = n == nFrom;
++        MergeRecord aRecord{ rTable, n, nTo, nDone + 1 };
++        if (std::any_of(aSourceMarks.begin(), aSourceMarks.end(),
++                        [&aRecord](const mark::Fieldmark* pMark) {
++                            const std::optional<RuleResult> oResult = lcl_RunRule(*pMark, aRecord);
++                            return oResult && oResult->bSkipRecord;
++                        }))
++            continue;
++        const bool bFirst = nDone == 0;
+         const SwNodeIndex aStart
+-            = rTarget.AppendDoc(rSource, 0, /*bDeletePrevious=*/bFirst, nPages, n - nFrom + 1);
++            = rTarget.AppendDoc(rSource, 0, /*bDeletePrevious=*/bFirst, nPages, nDone + 1);
+         if (!bFirst)
+             lcl_StartRecordOnNewPage(rSource, rTarget, aStart, bOwnHeaders);
+-        lcl_FillFields(rTarget, rTable, rTable.aRows[n]);
++        lcl_FillFields(rTarget, aRecord);
++        n = aRecord.nRow; // NEXT로 이미 쓴 레코드는 건너뛴다
+         nPages += nSourcePages;
++        ++nDone;
++    }
++    if (nDone == 0) // SKIPIF가 모두 건너뛰었다
++    {
++        xShell->DoClose();
++        throw cpo::uno::RuntimeException(u"every record was skipped"_ustr);
+     }
+     return xShell;
+ }
+diff --git a/engine/sw/source/uibase/dbui/mergecondition.hxx b/engine/sw/source/uibase/dbui/mergecondition.hxx
+new file mode 100644
+--- /dev/null
++++ b/engine/sw/source/uibase/dbui/mergecondition.hxx
+@@ -0,0 +1,234 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#pragma once
++
++#include <functional>
++#include <optional>
++#include <string>
++#include <string_view>
++#include <vector>
++
++/** 글머리: Word의 메일 머지 필드 명령(IF·NEXTIF·SKIPIF)을 계산한다. 명령 안에 든 필드는
++    U+E013과 U+E015 사이에 있다(DomainMapper_Impl::CloseFieldCommand). */
++namespace sw::mergecondition
++{
++/// 명령 안에 든 필드의 값. 모르는 필드면 비어 있고, 그러면 바깥 필드도 계산하지 않는다.
++using Lookup = std::function<std::optional<std::u16string>(std::u16string_view)>;
++
++inline bool isOperator(char16_t c) { return c == '=' || c == '<' || c == '>'; }
++
++inline std::optional<std::u16string> evaluateIf(std::u16string_view aCommand, const Lookup& rLookup);
++
++/// 명령을 낱말로 나눈다. 스위치(\* …)부터는 버린다.
++inline std::optional<std::vector<std::u16string>> split(std::u16string_view s,
++                                                        const Lookup& rLookup)
++{
++    std::vector<std::u16string> aRet;
++    size_t i = 0;
++    std::u16string aToken;
++    // s[i]의 필드를 계산해 붙이고 그 뒤로 옮긴다
++    const auto appendField = [&]() -> bool {
++        const size_t nStart = i + 1;
++        for (int nDepth = 0; i < s.size(); ++i)
++        {
++            if (s[i] == u'\xE013')
++            {
++                if (++nDepth > 20) // Word도 스무 겹까지다. 남이 만든 문서가 스택을 넘기지 못하게
++                    return false;
++            }
++            else if (s[i] == u'\xE015' && --nDepth == 0)
++                break;
++        }
++        if (i == s.size())
++            return false;
++        const std::u16string_view aField = s.substr(nStart, i - nStart);
++        ++i;
++        std::optional<std::u16string> oValue = evaluateIf(aField, rLookup);
++        if (!oValue)
++            oValue = rLookup(aField);
++        if (oValue)
++            aToken += *oValue;
++        return oValue.has_value();
++    };
++    while (true)
++    {
++        while (i < s.size() && s[i] <= 0x20)
++            ++i;
++        if (i == s.size() || s[i] == '\\')
++            return aRet;
++        aToken.clear();
++        if (isOperator(s[i]))
++        {
++            while (i < s.size() && isOperator(s[i]))
++                aToken += s[i++];
++            aRet.push_back(aToken);
++            continue;
++        }
++        while (i < s.size() && s[i] > 0x20 && !isOperator(s[i]))
++        {
++            if (s[i] == u'\xE013')
++            {
++                if (!appendField())
++                    return {};
++            }
++            else if (s[i] == '"' || s[i] == u'\x201C')
++            {
++                const char16_t cClose = s[i++] == '"' ? u'"' : u'\x201D';
++                while (i < s.size() && s[i] != cClose)
++                {
++                    if (s[i] == u'\xE013')
++                    {
++                        if (!appendField())
++                            return {};
++                        continue;
++                    }
++                    if (s[i] == '\\' && i + 1 < s.size() && (s[i + 1] == '"' || s[i + 1] == '\\'))
++                        ++i;
++                    aToken += s[i++];
++                }
++                if (i == s.size())
++                    return {}; // 닫는 따옴표가 없다
++                ++i;
++            }
++            else
++                aToken += s[i++];
++        }
++        aRet.push_back(aToken);
++    }
++}
++
++/// "1,234.5" 같은 수
++inline std::optional<double> toNumber(std::u16string_view s)
++{
++    while (!s.empty() && s.front() <= 0x20)
++        s.remove_prefix(1);
++    while (!s.empty() && s.back() <= 0x20)
++        s.remove_suffix(1);
++    const bool bMinus = !s.empty() && s.front() == '-';
++    if (bMinus)
++        s.remove_prefix(1);
++    double fValue = 0, fScale = 0;
++    bool bDigit = false;
++    for (const char16_t c : s)
++    {
++        if (c >= '0' && c <= '9')
++        {
++            bDigit = true;
++            if (fScale == 0)
++                fValue = fValue * 10 + (c - '0');
++            else
++            {
++                fValue += (c - '0') * fScale;
++                fScale /= 10;
++            }
++        }
++        else if (c == '.' && fScale == 0)
++            fScale = 0.1;
++        else if (c != ',' || fScale != 0 || !bDigit)
++            return {};
++    }
++    if (!bDigit)
++        return {};
++    return bMinus ? -fValue : fValue;
++}
++
++/// *는 아무 글, ?는 한 글자
++inline bool matches(std::u16string_view aPattern, std::u16string_view aText)
++{
++    size_t p = 0, t = 0, nStar = std::u16string_view::npos, nRetry = 0;
++    while (t < aText.size())
++    {
++        if (p < aPattern.size() && aPattern[p] == '*')
++        {
++            nStar = p++;
++            nRetry = t;
++        }
++        else if (p < aPattern.size() && (aPattern[p] == '?' || aPattern[p] == aText[t]))
++        {
++            ++p;
++            ++t;
++        }
++        else if (nStar != std::u16string_view::npos)
++        {
++            p = nStar + 1;
++            t = ++nRetry;
++        }
++        else
++            return false;
++    }
++    while (p < aPattern.size() && aPattern[p] == '*')
++        ++p;
++    return p == aPattern.size();
++}
++
++inline std::optional<bool> compare(std::u16string_view aLeft, std::u16string_view aOperator,
++                                   std::u16string_view aRight)
++{
++    const std::optional<double> oLeft = toNumber(aLeft), oRight = toNumber(aRight);
++    int nOrder;
++    if (oLeft && oRight)
++        nOrder = *oLeft < *oRight ? -1 : *oLeft > *oRight ? 1 : 0;
++    else
++        nOrder = aLeft.compare(aRight);
++    const bool bEqual = oLeft && oRight ? nOrder == 0 : matches(aRight, aLeft);
++    if (aOperator == u"=")
++        return bEqual;
++    if (aOperator == u"<>")
++        return !bEqual;
++    if (aOperator == u"<")
++        return nOrder < 0;
++    if (aOperator == u">")
++        return nOrder > 0;
++    if (aOperator == u"<=")
++        return nOrder <= 0;
++    if (aOperator == u">=")
++        return nOrder >= 0;
++    return {};
++}
++
++/// 명령의 첫 낱말(대문자로)
++inline std::u16string keyword(std::u16string_view s)
++{
++    std::u16string aRet;
++    size_t i = 0;
++    while (i < s.size() && s[i] <= 0x20)
++        ++i;
++    for (; i < s.size() && ((s[i] >= 'a' && s[i] <= 'z') || (s[i] >= 'A' && s[i] <= 'Z')); ++i)
++        aRet += s[i] >= 'a' ? char16_t(s[i] - 'a' + 'A') : s[i];
++    return aRet;
++}
++
++/// NEXTIF·SKIPIF의 조건
++inline std::optional<bool> evaluateCondition(std::u16string_view aCommand, const Lookup& rLookup)
++{
++    const auto oTokens = split(aCommand, rLookup);
++    if (!oTokens || oTokens->size() < 4)
++        return {};
++    return compare((*oTokens)[1], (*oTokens)[2], (*oTokens)[3]);
++}
++
++/// IF가 보여 줄 글. IF가 아니거나 계산할 수 없으면 비어 있다.
++inline std::optional<std::u16string> evaluateIf(std::u16string_view aCommand,
++                                                const Lookup& rLookup)
++{
++    if (keyword(aCommand) != u"IF")
++        return {};
++    const auto oTokens = split(aCommand, rLookup);
++    if (!oTokens || oTokens->size() < 5)
++        return {};
++    const std::optional<bool> oTrue
++        = compare((*oTokens)[1], (*oTokens)[2], (*oTokens)[3]);
++    if (!oTrue)
++        return {};
++    if (*oTrue)
++        return (*oTokens)[4];
++    return oTokens->size() > 5 ? (*oTokens)[5] : std::u16string();
++}
++}
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
