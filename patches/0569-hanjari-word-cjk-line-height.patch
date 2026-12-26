@@ -1,0 +1,165 @@
+diff --git a/engine/include/vcl/fontcapabilities.hxx b/engine/include/vcl/fontcapabilities.hxx
+--- a/engine/include/vcl/fontcapabilities.hxx
++++ b/engine/include/vcl/fontcapabilities.hxx
+@@ -195,6 +195,9 @@
+     {
+         std::optional<std::bitset<UnicodeCoverage::MAX_UC_ENUM>> oUnicodeRange;
+         std::optional<std::bitset<CodePageCoverage::MAX_CP_ENUM>> oCodePageRange;
++        // 글머리: Word가 줄 높이를 셈할 때 쓰는 위·아래 값(글자 크기에 대한 비율, 모르면 0)
++        double fWordAscent = 0;
++        double fWordDescent = 0;
+     };
+ }
+ 
+diff --git a/engine/sw/source/core/inc/fntcache.hxx b/engine/sw/source/core/inc/fntcache.hxx
+--- a/engine/sw/source/core/inc/fntcache.hxx
++++ b/engine/sw/source/core/inc/fntcache.hxx
+@@ -76,6 +76,9 @@
+     sal_uInt16 m_nPropWidth;
+     sal_uInt16 m_nScrHangingBaseline;
+     sal_uInt16 m_nPrtHangingBaseline;
++    // 글머리: Word의 한·중·일 글꼴 줄 높이. USHRT_MAX는 아직 안 셈함, 0은 해당 없음
++    sal_uInt16 m_nWordCjkAscent = USHRT_MAX;
++    sal_uInt16 m_nWordCjkHeight = USHRT_MAX;
+     sal_uInt16 m_nZoom;
+     bool m_bSymbol : 1;
+     bool m_bPaintBlank : 1;
+@@ -102,6 +105,8 @@
+     sal_uInt16 GetFontHangingBaseline( const SwViewShell *pSh, const OutputDevice& rOut );
+ 
+     void GuessLeading( const SwViewShell& rSh, const FontMetric& rMet );
++    /// 글머리: Word 문서이고 한·중·일 글꼴이면 m_nWordCjkAscent·m_nWordCjkHeight를 채우고 true
++    bool HasWordCjkMetrics( const SwViewShell* pSh, const OutputDevice& rRefDev );
+ 
+     void SetDevFont( const SwViewShell *pSh, OutputDevice& rOut );
+     OutputDevice* GetPrt() const { return m_pPrinter; }
+diff --git a/engine/sw/source/core/txtnode/fntcache.cxx b/engine/sw/source/core/txtnode/fntcache.cxx
+--- a/engine/sw/source/core/txtnode/fntcache.cxx
++++ b/engine/sw/source/core/txtnode/fntcache.cxx
+@@ -31,6 +31,7 @@
+ #include <tools/lazydelete.hxx>
+ #include <vcl/glyphitemcache.hxx>
+ #include <vcl/fontcapabilities.hxx>
++#include <basegfx/numeric/ftools.hxx>
+ #include <com/sun/star/i18n/CharacterIteratorMode.hpp>
+ #include <com/sun/star/i18n/WordType.hpp>
+ #include <i18npool/breakiterator.hxx>
+@@ -274,27 +275,40 @@
+ // tdf#129808: Oddly, Word scales up ascent and line height for *fonts* that self-report
+ // coverage for certain specific CJK code pages, even when that font isn't used for CJK
+ // text. Apply this scale when necessary.
+-static sal_uInt16 lcl_ApplyCjkHeightAdjustment(sal_uInt16 nBase, const SwViewShell* pSh,
+-                                               const OutputDevice& rDev)
++// 글머리: 식은 기존 한자리와 같다. 줄 높이는 (위 + 아래)의 1.3배이고 늘어난 만큼은 위아래로 반씩 간다.
++// 글꼴이 적어 둔 줄 간격(external leading)은 더하지 않는다.
++bool SwFntObj::HasWordCjkMetrics(const SwViewShell* pSh, const OutputDevice& rRefDev)
+ {
+     if (!pSh || !pSh->getIDocumentSettingAccess().get(DocumentSettingId::MS_WORD_COMP_GRID_METRICS))
+-    {
+-        return nBase;
+-    }
++        return false;
+ 
+-    vcl::FontCapabilities stCaps;
+-    if (rDev.GetFontCapabilities(stCaps) && stCaps.oCodePageRange.has_value())
++    if (m_nWordCjkHeight == USHRT_MAX)
+     {
+-        if (stCaps.oCodePageRange->test(vcl::CodePageCoverage::CP932)
+-            || stCaps.oCodePageRange->test(vcl::CodePageCoverage::CP936)
+-            || stCaps.oCodePageRange->test(vcl::CodePageCoverage::CP949)
+-            || stCaps.oCodePageRange->test(vcl::CodePageCoverage::CP950))
++        m_nWordCjkAscent = m_nWordCjkHeight = 0;
++
++        // m_pPrtFont는 부르는 GetFontAscent·GetFontHeight가 이미 준비했다
++        const vcl::Font aOldFnt(rRefDev.GetFont());
++        const_cast<OutputDevice&>(rRefDev).SetFont(*m_pPrtFont);
++        vcl::FontCapabilities stCaps;
++        if (rRefDev.GetFontCapabilities(stCaps) && stCaps.oCodePageRange.has_value()
++            && (stCaps.oCodePageRange->test(vcl::CodePageCoverage::CP932)
++                || stCaps.oCodePageRange->test(vcl::CodePageCoverage::CP936)
++                || stCaps.oCodePageRange->test(vcl::CodePageCoverage::CP949)
++                || stCaps.oCodePageRange->test(vcl::CodePageCoverage::CP950)))
+         {
+-            return (nBase * 127) / 100;
++            const double fSize = m_pPrtFont->GetFontSize().Height();
++            const double fHeight = (stCaps.fWordAscent + stCaps.fWordDescent) * fSize;
++            if (fHeight > 0)
++            {
++                m_nWordCjkAscent = basegfx::fround<sal_uInt16>(stCaps.fWordAscent * fSize
++                                                               + fHeight * 0.15);
++                m_nWordCjkHeight = basegfx::fround<sal_uInt16>(fHeight * 1.3);
++            }
+         }
++        const_cast<OutputDevice&>(rRefDev).SetFont(aOldFnt);
+     }
+ 
+-    return nBase;
++    return m_nWordCjkHeight != 0;
+ }
+ 
+ // Returns the Ascent of the Font on the given output device;
+@@ -326,7 +340,8 @@
+         nRet = m_nPrtAscent;
+     }
+ 
+-    nRet = lcl_ApplyCjkHeightAdjustment(nRet, pSh, rRefDev);
++    if (HasWordCjkMetrics(pSh, rRefDev))
++        return m_nWordCjkAscent;
+ 
+ #if !defined(MACOSX) || USE_HEADLESS_CODE // #i89844# extleading is below the line for Mac Quartz
+     // TODO: move extleading below the line for all platforms too
+@@ -349,8 +364,7 @@
+         CreateScrFont( *pSh, rOut );
+         OSL_ENSURE( USHRT_MAX != m_nScrHeight, "nScrHeight is going berzerk" );
+ 
+-        nRet = lcl_ApplyCjkHeightAdjustment(m_nScrHeight, pSh, rRefDev)
+-               + GetFontLeading(pSh, rRefDev);
++        nRet = m_nScrHeight + GetFontLeading(pSh, rRefDev);
+     }
+     else
+     {
+@@ -373,10 +387,12 @@
+             const_cast<OutputDevice&>(rRefDev).SetFont( aOldFnt );
+         }
+ 
+-        nRet = lcl_ApplyCjkHeightAdjustment(m_nPrtHeight, pSh, rRefDev)
+-               + GetFontLeading(pSh, rRefDev);
++        nRet = m_nPrtHeight + GetFontLeading(pSh, rRefDev);
+     }
+ 
++    if (HasWordCjkMetrics(pSh, rRefDev))
++        nRet = m_nWordCjkHeight;
++
+     OSL_ENSURE( USHRT_MAX != nRet, "GetFontHeight returned USHRT_MAX" );
+     return nRet;
+ }
+@@ -2149,6 +2165,7 @@
+                 pFntObj->m_nExtLeading = USHRT_MAX;
+                 pFntObj->m_nPrtAscent = USHRT_MAX;
+                 pFntObj->m_nPrtHeight = USHRT_MAX;
++                pFntObj->m_nWordCjkHeight = USHRT_MAX;
+             }
+             m_pObj = pFntObj;
+         }
+diff --git a/engine/vcl/source/font/PhysicalFontFace.cxx b/engine/vcl/source/font/PhysicalFontFace.cxx
+--- a/engine/vcl/source/font/PhysicalFontFace.cxx
++++ b/engine/vcl/source/font/PhysicalFontFace.cxx
+@@ -288,6 +288,18 @@
+         RawFontData aData(GetRawFontData(HB_TAG('O', 'S', '/', '2')));
+         getTTCoverage(mxFontCapabilities->oUnicodeRange, mxFontCapabilities->oCodePageRange,
+                       aData.data(), aData.size());
++        // 글머리: OS/2 표에서 USE_TYPO_METRICS가 켜져 있으면 Typo 값, 아니면 Win 값
++        if (aData.size() >= 78 && UnitsPerEm())
++        {
++            const uint8_t* pOS2 = aData.data();
++            auto fnRead = [pOS2](int nPos) { return sal_uInt16(pOS2[nPos] << 8 | pOS2[nPos + 1]); };
++            const bool bTypo = fnRead(OS2_fsSelection_offset) & (1 << 7);
++            const double fUnits = UnitsPerEm();
++            mxFontCapabilities->fWordAscent
++                = (bTypo ? sal_Int16(fnRead(68)) : fnRead(74)) / fUnits;
++            mxFontCapabilities->fWordDescent
++                = (bTypo ? -sal_Int16(fnRead(70)) : fnRead(76)) / fUnits;
++        }
+     }
+ 
+     rFontCapabilities = *mxFontCapabilities;

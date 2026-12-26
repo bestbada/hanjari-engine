@@ -1,0 +1,33 @@
+diff --git a/engine/sw/source/core/doc/textboxhelper.cxx b/engine/sw/source/core/doc/textboxhelper.cxx
+--- a/engine/sw/source/core/doc/textboxhelper.cxx
++++ b/engine/sw/source/core/doc/textboxhelper.cxx
+@@ -555,6 +555,14 @@
+         pCustomShape->GetTextBounds(aRet);
+         if (nLocks)
+             xLockable->setActionLocks(nLocks);
++        // 글머리: 세로로 뒤집은 도형은 글을 그릴 때 도형 가운데 둘레로 180도 더 돌린다. 돌린 뒤에 제자리에
++        // 오도록 미리 반대쪽에 둔다(ViewContactOfSdrObjCustomShape::getCorrectedTextBoundRect와 같음)
++        if (pCustomShape->IsMirroredY() && !aRet.IsEmpty())
++        {
++            const tools::Rectangle& rSnap = pShape->GetSnapRect();
++            aRet.Move(rSnap.Left() + rSnap.Right() - aRet.Left() - aRet.Right(),
++                      rSnap.Top() + rSnap.Bottom() - aRet.Top() - aRet.Bottom());
++        }
+     }
+     else if (pShape)
+     {
+@@ -600,12 +608,8 @@
+         if (pObj->GetShearAngle())
+             return true;
+ 
+-        rAngle = pObj->GetRotateAngle();
+-        // 세로로 뒤집은 도형은 각도에 180도가 더해져 있다(ViewContactOfSdrObjCustomShape와 같은 처리)
+-        auto pCustomShape = dynamic_cast<const SdrObjCustomShape*>(pObj);
+-        if (pCustomShape && pCustomShape->IsMirroredY())
+-            rAngle += 18000_deg100;
+-        rAngle = NormAngle36000(rAngle);
++        // 세로로 뒤집은 도형은 각도에 180도가 더해져 있다. 글도 그만큼 거꾸로 선다(PPT·엑셀과 같음)
++        rAngle = NormAngle36000(pObj->GetRotateAngle());
+ 
+         // "글을 똑바로" 표시가 있으면 도형이 돌아도 글은 돌지 않는다
+         if (rAngle)
