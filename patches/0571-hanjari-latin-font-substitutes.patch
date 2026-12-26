@@ -1,0 +1,42 @@
+diff --git a/android/lib/fonts.conf b/android/lib/fonts.conf
+--- a/android/lib/fonts.conf
++++ b/android/lib/fonts.conf
+@@ -55,6 +55,38 @@
+ 	<alias binding="same"><family>Pretendard</family><accept><family>Noto Sans KR</family></accept></alias>
+ 
+ <!--
++  한자리: 폰에 없는 영문 글꼴. 적지 않으면 한글 글꼴(NanumGothic)로 보인다. 짝은 기존 한자리를 따라 같은 계열로 한다.
++-->
++	<alias binding="same"><family>Aptos</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Aptos Display</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Segoe UI</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Verdana</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Tahoma</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Trebuchet MS</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Century Gothic</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Franklin Gothic Medium</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Franklin Gothic Book</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Gill Sans MT</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Lucida Sans Unicode</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Microsoft Sans Serif</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Arial Black</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Impact</family><accept><family>Liberation Sans</family></accept></alias>
++	<alias binding="same"><family>Calibri Light</family><accept><family>Carlito</family></accept></alias>
++	<alias binding="same"><family>Candara</family><accept><family>Carlito</family></accept></alias>
++	<alias binding="same"><family>Corbel</family><accept><family>Carlito</family></accept></alias>
++	<alias binding="same"><family>Comic Sans MS</family><accept><family>Carlito</family></accept></alias>
++	<alias binding="same"><family>Georgia</family><accept><family>Caladea</family></accept></alias>
++	<alias binding="same"><family>Palatino Linotype</family><accept><family>Caladea</family></accept></alias>
++	<alias binding="same"><family>Book Antiqua</family><accept><family>Caladea</family></accept></alias>
++	<alias binding="same"><family>Constantia</family><accept><family>Caladea</family></accept></alias>
++	<alias binding="same"><family>Garamond</family><accept><family>Liberation Serif</family></accept></alias>
++	<alias binding="same"><family>Century</family><accept><family>Liberation Serif</family></accept></alias>
++	<alias binding="same"><family>Century Schoolbook</family><accept><family>Liberation Serif</family></accept></alias>
++	<alias binding="same"><family>Bookman Old Style</family><accept><family>Liberation Serif</family></accept></alias>
++	<alias binding="same"><family>Consolas</family><accept><family>Liberation Mono</family></accept></alias>
++	<alias binding="same"><family>Lucida Console</family><accept><family>Liberation Mono</family></accept></alias>
++
++<!--
+   Accept deprecated 'mono' alias, replacing it with 'monospace'
+ -->
+ 	<match target="pattern">

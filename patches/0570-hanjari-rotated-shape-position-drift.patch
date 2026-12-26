@@ -1,0 +1,62 @@
+diff --git a/engine/sw/source/writerfilter/dmapper/GraphicImport.cxx b/engine/sw/source/writerfilter/dmapper/GraphicImport.cxx
+--- a/engine/sw/source/writerfilter/dmapper/GraphicImport.cxx
++++ b/engine/sw/source/writerfilter/dmapper/GraphicImport.cxx
+@@ -79,6 +79,7 @@
+ #include <basegfx/polygon/b2dpolypolygon.hxx>
+ #include <o3tl/unit_conversion.hxx>
+ #include <oox/export/drawingml.hxx>
++#include <tools/UnitConversion.hxx>
+ #include <utility>
+ #include <unoframe.hxx>
+ #include <unotxdoc.hxx>
+@@ -456,6 +457,26 @@
+     }
+ }
+ 
++// 글머리: 돌린 도형을 읽을 때 생긴 반올림만큼(트윕) 도형을 얼마나 옮겨야 하는지 셈한다.
++// 저장할 때의 식(docxsdrexport.cxx의 lclMovePositionWithRotation)의 역이라야, 열고 저장하기를
++// 되풀이해도 자리가 한쪽으로 쌓여 밀리지 않는다.
++static Point lcl_getRotatedShapeRoundingDiff(const SdrObject& rObj, double fMSOLeft, double fMSOTop)
++{
++    const double fAngle = toRadians(NormAngle36000(rObj.GetRotateAngle()));
++    const double fSin = std::abs(std::sin(fAngle));
++    const double fCos = std::abs(std::cos(fAngle));
++    const double fWidth = rObj.GetLogicRect().getOpenWidth();
++    const double fHeight = rObj.GetLogicRect().getOpenHeight();
++    const double fLeft = fMSOLeft - (fSin * fHeight + fCos * fWidth - fWidth) / 2.0;
++    const double fTop = fMSOTop - (fSin * fWidth + fCos * fHeight - fHeight) / 2.0;
++    const Point aDiff(basegfx::fround<tools::Long>(fLeft) - rObj.GetSnapRect().Left(),
++                      basegfx::fround<tools::Long>(fTop) - rObj.GetSnapRect().Top());
++    // 반올림보다 크게 다르면 다른 까닭이 있는 자리이므로 건드리지 않는다
++    if (std::abs(aDiff.X()) > 4 || std::abs(aDiff.Y()) > 4)
++        return Point();
++    return aDiff;
++}
++
+ static bool lcl_bHasGroupSlantedChild(const SdrObject* pObj)
+ {
+     // Returns true, if a child object differs more than 0.02deg from horizontal or vertical.
+@@ -1321,6 +1342,23 @@
+                             aPoint.Y *= -1;
+                             xShape->setPosition(aPoint);
+                         }
++                        else if (const SdrObject* pRotated = SdrObject::getSdrObjectFromXShape(xShape);
++                                 pRotated && pRotated->GetObjIdentifier() == SdrObjKind::CustomShape
++                                 && pRotated->GetRotateAngle()
++                                 && pRotated->GetAnchorPos() == Point())
++                        {
++                            // 기준점이 (0,0)일 때만 setPosition이 돌아간 모서리(LogicRect)를 받는다.
++                            // 아니면 바깥 사각형(SnapRect)을 받으므로 도형이 크게 튄다.
++                            const Point aDiff = lcl_getRotatedShapeRoundingDiff(
++                                *pRotated, m_nLeftPosition.as_emu() / 635.0,
++                                m_nTopPosition.as_emu() / 635.0);
++                            if (aDiff.X() || aDiff.Y())
++                            {
++                                const Point aNew = pRotated->GetLogicRect().TopLeft() + aDiff;
++                                xShape->setPosition(awt::Point(convertTwipToMm100(aNew.X()),
++                                                               convertTwipToMm100(aNew.Y())));
++                            }
++                        }
+ 
+                         if (m_bLayoutInCell && bTextBox && m_rDomainMapper.IsInTable()
+                             && m_nHoriRelation == text::RelOrientation::PAGE_FRAME)
