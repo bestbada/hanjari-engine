@@ -1,0 +1,13 @@
+diff --git a/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx b/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx
+--- a/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx
++++ b/engine/sw/source/writerfilter/dmapper/DomainMapper.cxx
+@@ -192,6 +192,9 @@
+             rtl::Reference<SwXTextDefaults> xDefProps(GetTextDocument()->createTextDefaults());
+             xDefProps->setPropertyValue(getPropertyName(PROP_CHAR_FONT_NAME), cpo::uno::Any(u"Calibri"_ustr));
+             xDefProps->setPropertyValue(getPropertyName(PROP_CHAR_HEIGHT), cpo::uno::Any(double(11)));
++            // 글머리: 한글 쪽을 비워 두면 한글만 엔진의 기본 글꼴과 크기로 작게 나오고 줄이 벌어진다
++            xDefProps->setPropertyValue(getPropertyName(PROP_CHAR_FONT_NAME_ASIAN), cpo::uno::Any(u"Calibri"_ustr));
++            xDefProps->setPropertyValue(getPropertyName(PROP_CHAR_HEIGHT_ASIAN), cpo::uno::Any(double(11)));
+         }
+         catch (const cpo::uno::Exception&)
+         {

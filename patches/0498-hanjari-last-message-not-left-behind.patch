@@ -1,0 +1,24 @@
+diff --git a/browser/js/global.js b/browser/js/global.js
+--- a/browser/js/global.js
++++ b/browser/js/global.js
+@@ -1056,6 +1056,9 @@
+ 
+ 			if (that.msgInflight >= 4) // something went badly wrong.
+ 			{
++				// 글머리: 폰 앱에는 되풀이해 묻는 타이머가 없다. 여기서 그냥 돌아가면 마지막 메시지가
++				// 다음 메시지가 올 때까지 엔진 쪽에 남아, 창이 안 뜨거나 화면이 옛 상태로 멈춘다
++				that.sendAgain = true;
+ 				// We shouldn't get here because we throttle sending when we
+ 				// have something in flight, but if the server hangs, we
+ 				// will do up to 3 retries before we end up here and yield.
+@@ -1125,6 +1128,10 @@
+ 			});
+ 			req.addEventListener('loadend', function() {
+ 				that.msgInflight--;
++				if (that.sendAgain) {
++					that.sendAgain = false;
++					that.doSend();
++				}
+ 			});
+ 			const toSend = that.sendQueue;
+ 			that.sendQueue = [];
