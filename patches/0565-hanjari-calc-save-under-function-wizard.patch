@@ -1,0 +1,36 @@
+diff --git a/engine/sc/source/ui/view/tabvwsha.cxx b/engine/sc/source/ui/view/tabvwsha.cxx
+--- a/engine/sc/source/ui/view/tabvwsha.cxx
++++ b/engine/sc/source/ui/view/tabvwsha.cxx
+@@ -932,6 +932,13 @@
+         mrDoc.SetPattern(maPos, maOldPattern);
+     }
+ };
++
++/// 글머리: 저장본에 담을 치던 글이 있는 입력기. 함수 마법사가 만들고 있는 수식은 확인을 눌러야 칸의
++/// 것이 된다. "=SUM()"처럼 인수가 빠진 것은 오류 표시도 없어, 담으면 Excel이 못 읽을 수 있다.
++ScInputHandler* lcl_getOpenCellEdit(ScTabViewShell& rViewShell)
++{
++    return rViewShell.GetFormEditData() ? nullptr : ScModule::get()->GetInputHdl(&rViewShell);
++}
+ }
+ 
+ std::shared_ptr<void> ScDocShell::HoldOpenEdit()
+@@ -939,8 +946,7 @@
+     ScTabViewShell* pViewShell = GetBestViewShell(false);
+     if (!pViewShell)
+         return {};
+-    return std::make_shared<ScOpenCellEditInSave>(GetDocument(),
+-                                                  ScModule::get()->GetInputHdl(pViewShell));
++    return std::make_shared<ScOpenCellEditInSave>(GetDocument(), lcl_getOpenCellEdit(*pViewShell));
+ }
+ 
+ void ScTabViewShell::ExecuteSave( SfxRequest& rReq )
+@@ -999,7 +1005,7 @@
+     // A save that keeps the cell edit open writes the text typed so far too.
+     std::optional<ScOpenCellEditInSave> oOpenCellEdit;
+     if (!bCommitChanges)
+-        oOpenCellEdit.emplace(GetViewData().GetDocument(), ScModule::get()->GetInputHdl(this));
++        oOpenCellEdit.emplace(GetViewData().GetDocument(), lcl_getOpenCellEdit(*this));
+ 
+     // otherwise as normal
+     GetViewData().GetDocShell()->ExecuteSlot( rReq );
