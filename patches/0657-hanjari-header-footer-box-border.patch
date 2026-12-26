@@ -1,0 +1,22 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -4328,6 +4328,18 @@
+ 	border-radius: var(--border-radius);
+ }
+ 
++/* 한자리: 엑셀 머리글/꼬리말 창의 왼쪽·가운데·오른쪽 칸. 바깥에 그으면 스크롤 상자에 잘려 안쪽에 긋는다 */
++img.ui-drawing-area[id^='textviewWND_'] {
++	outline: 1px solid var(--color-border-dark);
++	outline-offset: -1px;
++	border-radius: var(--border-radius);
++}
++
++img.ui-drawing-area[id^='textviewWND_']:focus-visible {
++	outline: 2px solid var(--color-primary);
++	outline-offset: -2px;
++}
++
+ /* Writer - Insert - Page Number - page preview image */
+ [data-theme='dark'] #PageNumberDialog #previewImage {
+ 	filter: invert(.95)
