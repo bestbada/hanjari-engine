@@ -1,0 +1,17 @@
+diff --git a/engine/sc/source/filter/excel/xehelper.cxx b/engine/sc/source/filter/excel/xehelper.cxx
+--- a/engine/sc/source/filter/excel/xehelper.cxx
++++ b/engine/sc/source/filter/excel/xehelper.cxx
+@@ -848,9 +848,11 @@
+ 
+                 // font color
+                 aNewData.maComplexColor = std::move(aComplexColor);
+-                Color aNewColor = aNewData.maComplexColor.getFinalColor();
++                // 글머리: 자동 색(COL_AUTO)의 RGB는 흰색이라 그대로 적으면 흰 종이에 흰 글이 된다. 종이에서 자동은 검정이다
++                auto getPaperColor = [](const Color& rColor) { return rColor == COL_AUTO ? COL_BLACK : rColor; };
++                Color aNewColor = getPaperColor(aNewData.maComplexColor.getFinalColor());
+ 
+-                if (!aFontData.maComplexColor.getFinalColor().IsRGBEqual(aNewColor))
++                if (!getPaperColor(aFontData.maComplexColor.getFinalColor()).IsRGBEqual(aNewColor))
+                 {
+                     aParaText.append("&K" + aNewColor.AsRGBHexString());
+                 }

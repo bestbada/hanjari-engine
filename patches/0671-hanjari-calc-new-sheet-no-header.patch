@@ -1,0 +1,20 @@
+diff --git a/engine/sc/source/core/data/stlpool.cxx b/engine/sc/source/core/data/stlpool.cxx
+--- a/engine/sc/source/core/data/stlpool.cxx
++++ b/engine/sc/source/core/data/stlpool.cxx
+@@ -29,6 +29,7 @@
+ #include <editeng/flditem.hxx>
+ #include <editeng/fontitem.hxx>
+ #include <svx/pageitem.hxx>
++#include <svl/eitem.hxx>
+ #include <svl/itemset.hxx>
+ #include <svl/zforlist.hxx>
+ #include <svl/IndexedStyleSheets.hxx>
+@@ -331,6 +332,8 @@
+ 
+     // distance to header/footer for the sheet
+     SvxSetItem aHFSetItem = pSet->Get( ATTR_PAGE_HEADERSET );
++    // 글머리: 기존 한자리와 엑셀의 새 시트에는 머리글과 바닥글이 없다. 창에서 글을 넣으면 켜진다(docsh4.cxx)
++    aHFSetItem.GetItemSet().Put( SfxBoolItem( ATTR_PAGE_ON, false ) );
+     aHFSetItem.SetWhich(ATTR_PAGE_HEADERSET);
+     pSet->Put( aHFSetItem );
+     aHFSetItem.SetWhich(ATTR_PAGE_FOOTERSET);
