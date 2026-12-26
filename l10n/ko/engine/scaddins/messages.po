@@ -2337,3 +2337,23 @@ msgstr "변환할 16진수(텍스트)입니다."
 msgctxt "ANALYSIS_Hex2Oct"
 msgid "The hexadecimal number to be converted (as text)"
 msgstr "변환할 16진수(텍스트)입니다."
+
+msgctxt "ANALYSIS_Seriessum"
+msgid "X"
+msgstr "값"
+
+msgctxt "ANALYSIS_Besseli"
+msgid "X"
+msgstr "값"
+
+msgctxt "ANALYSIS_Besselj"
+msgid "X"
+msgstr "값"
+
+msgctxt "ANALYSIS_Besselk"
+msgid "X"
+msgstr "값"
+
+msgctxt "ANALYSIS_Bessely"
+msgid "X"
+msgstr "값"
