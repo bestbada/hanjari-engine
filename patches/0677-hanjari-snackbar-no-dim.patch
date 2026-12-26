@@ -1,0 +1,14 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -6386,8 +6386,8 @@
+ 	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+ }
+ 
+-/* 찾기와 특수 문자는 문서를 보면서 쓰므로 뒤를 어둡게 하지 않는다 */
+-.hanjari-phone .lokdialog_container.ui-dialog:not(.modalpopup, :has(#FindReplaceDialog, #SpecialCharactersDialog)) {
++/* 찾기와 특수 문자, 아래에 뜨는 알림 줄은 문서를 보면서 쓰므로 뒤를 어둡게 하지 않는다 */
++.hanjari-phone .lokdialog_container.ui-dialog:not(.modalpopup, .snackbar, :has(#FindReplaceDialog, #SpecialCharactersDialog)) {
+ 	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2), 0 0 0 100vmax rgba(0, 0, 0, 0.2);
+ }
+ 

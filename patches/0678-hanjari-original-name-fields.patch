@@ -1,0 +1,356 @@
+diff --git a/android/lib/src/main/cpp/androidapp.cpp b/android/lib/src/main/cpp/androidapp.cpp
+--- a/android/lib/src/main/cpp/androidapp.cpp
++++ b/android/lib/src/main/cpp/androidapp.cpp
+@@ -63,6 +63,8 @@
+     /// Global reference.
+     jobject activity = nullptr;
+     std::string fileURL;
++    /// 글머리: 사용자가 연 파일의 이름이 든 주소. 없으면 빈 글
++    std::string originalURL;
+     State state = State::Opened;
+     int fakeClientFd = -1;
+     /// Our end of the pipe that stops the forwarding thread.
+@@ -209,7 +211,8 @@
+     }
+ }
+ 
+-static unsigned openDocument(JNIEnv* env, jobject activity, const std::string& fileURL)
++static unsigned openDocument(JNIEnv* env, jobject activity, const std::string& fileURL,
++                             const std::string& originalURL)
+ {
+     const unsigned documentId = appDocIdCounter++;
+     DocumentData::allocate(documentId);
+@@ -218,6 +221,7 @@
+     AndroidDocument& document = documents[documentId];
+     document.activity = env->NewGlobalRef(activity);
+     document.fileURL = fileURL;
++    document.originalURL = originalURL;
+     return documentId;
+ }
+ 
+@@ -359,6 +363,7 @@
+ static void connectDocument(JNIEnv* env, unsigned documentId)
+ {
+     std::string fileURL;
++    std::string originalURL;
+     // The thread below delivers to the activity the document was opened in.
+     jobject threadActivity = nullptr;
+     const int currentFakeClientFd = fakeSocketSocket();
+@@ -380,6 +385,7 @@
+         document.fakeClientFd = currentFakeClientFd;
+         document.closeNotificationFd = notificationPipe[0];
+         fileURL = document.fileURL;
++        originalURL = document.originalURL;
+         threadActivity = env->NewGlobalRef(document.activity);
+     }
+     const int threadNotificationFd = notificationPipe[1];
+@@ -444,7 +450,8 @@
+ 
+     // First we simply send it the URL and the document number. This corresponds to the
+     // GET request with Upgrade to WebSocket.
+-    const std::string handshake(fileURL + " " + std::to_string(documentId));
++    const std::string handshake(fileURL + " " + std::to_string(documentId)
++                                + (originalURL.empty() ? "" : " " + originalURL));
+     LOG_DBG("Actually sending to Online:" << handshake);
+ 
+     // Send the document URL to COOLWSD to setup the docBroker URL
+@@ -452,10 +459,13 @@
+ }
+ 
+ extern "C" JNIEXPORT jint JNICALL
+-Java_org_libreoffice_androidlib_LOActivity_openDocument(JNIEnv* env, jobject instance, jstring loadFileURL)
++Java_org_libreoffice_androidlib_LOActivity_openDocument(JNIEnv* env, jobject instance, jstring loadFileURL,
++                                                           jstring originalFileURL)
+ {
+     const char* url = env->GetStringUTFChars(loadFileURL, nullptr);
+-    const unsigned documentId = openDocument(env, instance, url);
++    const char* originalUrl = env->GetStringUTFChars(originalFileURL, nullptr);
++    const unsigned documentId = openDocument(env, instance, url, originalUrl);
++    env->ReleaseStringUTFChars(originalFileURL, originalUrl);
+     env->ReleaseStringUTFChars(loadFileURL, url);
+     LOG_DBG("Opened document " << documentId);
+     return documentId;
+@@ -467,6 +477,7 @@
+ {
+     unsigned connectedId = documentId;
+     std::string fileURL;
++    std::string originalURL;
+     bool connected = false;
+     {
+         const std::lock_guard<std::mutex> lock(documentsMutex);
+@@ -475,13 +486,14 @@
+         {
+             connected = it->second.state == AndroidDocument::State::Connected;
+             fileURL = it->second.fileURL;
++            originalURL = it->second.originalURL;
+         }
+     }
+     if (connected)
+     {
+         closeDocument(env, documentId);
+         waitForDocumentBroker(documentId);
+-        connectedId = openDocument(env, instance, fileURL);
++        connectedId = openDocument(env, instance, fileURL, originalURL);
+     }
+     forgetDocumentsWithoutEngine(env);
+     connectDocument(env, connectedId);
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -1713,6 +1713,9 @@
+                         keepUserSaved();
+                         getIntent().setData(intent.getData());
+                         mResolvedFile = null;
++                        final String original = getOriginalUrl();
++                        if (!original.isEmpty())
++                            postMobileMessageNative(mDocumentId, "originaldocumenturl url=" + Uri.encode(original));
+                         /** add the document to recents */
+                         addIntentToRecents(intent);
+                         callFakeWebsocketOnMessage("mobile: editmode");
+@@ -1919,7 +1922,7 @@
+         // setup the COOLWSD
+         startEngine(getApplicationContext());
+ 
+-        mDocumentId = openDocument(urlToLoad);
++        mDocumentId = openDocument(urlToLoad, getOriginalUrl());
+         mWebViewClient.setDocumentId(mDocumentId);
+ 
+         // trigger the load of the document
+@@ -2000,7 +2003,7 @@
+     private static native void initializeEngine(String dataDir, String cacheDir, String apkFile, AssetManager assetManager, String uiMode, String userName);
+ 
+     /** Returns the number the native side knows the document by. */
+-    private native int openDocument(String loadFileURL);
++    private native int openDocument(String loadFileURL, String originalFileURL);
+ 
+     /**
+      * Returns the number of the document the page is connected to, a new one when the page
+@@ -2570,6 +2573,17 @@
+     }
+ 
+     /**
++     * 글머리: 엔진은 파일 이름 필드 등에 연 파일의 이름을 넣는데, 여는 것은 임시 사본이다.
++     * 사본과 같은 폴더에 원래 이름을 붙인 주소를 준다. 폴더가 같아야 상대 링크의 뜻이 그대로다.
++     */
++    private String getOriginalUrl() {
++        final String name = mTempFile == null ? null : getFileName(true);
++        if (name == null || new File(name).getName().isEmpty())
++            return "";
++        return Uri.fromFile(new File(mTempFile.getParentFile(), new File(name).getName())).toString();
++    }
++
++    /**
+      * Returns the extension of the document's display name with its leading dot, such as ".odp",
+      * or null when the name has no extension made of letters and digits only.
+      */
+diff --git a/engine/editeng/source/items/flditem.cxx b/engine/editeng/source/items/flditem.cxx
+--- a/engine/editeng/source/items/flditem.cxx
++++ b/engine/editeng/source/items/flditem.cxx
+@@ -787,7 +787,7 @@
+                 if (comphelper::COKit::isActive())
+                 {
+                     aString = "/" + SfxResId(STR_GID_DOCUMENT) + "/" +
+-                        aURLObj.getName(INetURLObject::LAST_SEGMENT, true, INetURLObject::DecodeMechanism::Unambiguous);
++                        aURLObj.getName(INetURLObject::LAST_SEGMENT, true, INetURLObject::DecodeMechanism::WithCharset);
+                 }
+                 else
+                     aString = aURLObj.getFSysPath(FSysStyle::Detect);
+@@ -806,11 +806,11 @@
+             break;
+ 
+             case SvxFileFormat::NameOnly:
+-                aString = aURLObj.getBase(INetURLObject::LAST_SEGMENT,true,INetURLObject::DecodeMechanism::Unambiguous);
++                aString = aURLObj.getBase(INetURLObject::LAST_SEGMENT,true,INetURLObject::DecodeMechanism::WithCharset);
+             break;
+ 
+             case SvxFileFormat::NameAndExt:
+-                aString = aURLObj.getName(INetURLObject::LAST_SEGMENT,true,INetURLObject::DecodeMechanism::Unambiguous);
++                aString = aURLObj.getName(INetURLObject::LAST_SEGMENT,true,INetURLObject::DecodeMechanism::WithCharset);
+             break;
+         }
+     }
+diff --git a/engine/filter/source/config/cache/typedetection.cxx b/engine/filter/source/config/cache/typedetection.cxx
+--- a/engine/filter/source/config/cache/typedetection.cxx
++++ b/engine/filter/source/config/cache/typedetection.cxx
+@@ -983,6 +983,10 @@
+                     {
+                         INetURLObject aURL(rDescriptor.getUnpackedValueOrDefault(
+                             utl::MediaDescriptor::PROP_URL, OUString()));
++                        if (const OUString aOriginal = comphelper::COKit::getOriginalDocumentUrl(
++                                aURL.GetMainURL(INetURLObject::DecodeMechanism::NONE));
++                            !aOriginal.isEmpty())
++                            aURL.SetURL(aOriginal); // 글머리: 임시 사본이 아니라 사용자가 연 파일의 이름
+                         OUString aDocumentTitle
+                             = aURL.getName(INetURLObject::LAST_SEGMENT, true,
+                                            INetURLObject::DecodeMechanism::WithCharset);
+diff --git a/engine/filter/source/storagefilterdetect/filterdetect.cxx b/engine/filter/source/storagefilterdetect/filterdetect.cxx
+--- a/engine/filter/source/storagefilterdetect/filterdetect.cxx
++++ b/engine/filter/source/storagefilterdetect/filterdetect.cxx
+@@ -124,6 +124,10 @@
+             // The package is a broken one.
+             INetURLObject aParser(
+                 aMediaDesc.getUnpackedValueOrDefault(utl::MediaDescriptor::PROP_URL, OUString()));
++            if (const OUString aOriginal = comphelper::COKit::getOriginalDocumentUrl(
++                    aParser.GetMainURL(INetURLObject::DecodeMechanism::NONE));
++                !aOriginal.isEmpty())
++                aParser.SetURL(aOriginal); // 글머리: 임시 사본이 아니라 사용자가 연 파일의 이름
+             OUString aDocumentTitle = aParser.getName(INetURLObject::LAST_SEGMENT, true,
+                                                       INetURLObject::DecodeMechanism::WithCharset);
+             bool bRepairPackage = aMediaDesc.getUnpackedValueOrDefault(u"RepairPackage"_ustr, false);
+diff --git a/engine/include/sfx2/docfile.hxx b/engine/include/sfx2/docfile.hxx
+--- a/engine/include/sfx2/docfile.hxx
++++ b/engine/include/sfx2/docfile.hxx
+@@ -141,6 +141,8 @@
+     void                CompleteReOpen();
+     const OUString& GetName() const;
+     const INetURLObject& GetURLObject() const;
++    /// 글머리: 앱이 임시 사본을 열었으면 사용자가 연 파일의 주소, 아니면 GetURLObject()
++    INetURLObject GetOriginalURLObject() const;
+ 
+     void                CheckFileDate( const css::util::DateTime& aInitDate );
+     [[nodiscard]] bool  DocNeedsFileDateCheck() const;
+diff --git a/engine/sc/source/core/tool/editutil.cxx b/engine/sc/source/core/tool/editutil.cxx
+--- a/engine/sc/source/core/tool/editutil.cxx
++++ b/engine/sc/source/core/tool/editutil.cxx
+@@ -34,6 +34,7 @@
+ #include <svl/numformat.hxx>
+ #include <svl/inethist.hxx>
+ #include <sfx2/objsh.hxx>
++#include <tools/urlobj.hxx>
+ #include <sfx2/sfxresid.hxx>
+ #include <sfx2/strings.hrc>
+ #include <osl/diagnose.h>
+@@ -896,7 +897,10 @@
+     aLongDocName = rURLObj.GetMainURL(INetURLObject::DecodeMechanism::Unambiguous);
+     if (!aLongDocName.isEmpty())
+     {
+-        aShortDocName = rURLObj.GetLastName(INetURLObject::DecodeMechanism::Unambiguous);
++        const OUString aOriginal = comphelper::COKit::getOriginalDocumentUrl(
++            rURLObj.GetMainURL(INetURLObject::DecodeMechanism::NONE));
++        aShortDocName = (aOriginal.isEmpty() ? rURLObj : INetURLObject(aOriginal))
++                            .GetLastName(INetURLObject::DecodeMechanism::WithCharset);
+         // The path is useless in jailed kit mode, so present a view that the
+         // document is in a Documents toplevel directory for COKit::isActive()
+         if (comphelper::COKit::isActive())
+diff --git a/engine/sc/source/core/tool/interpr1.cxx b/engine/sc/source/core/tool/interpr1.cxx
+--- a/engine/sc/source/core/tool/interpr1.cxx
++++ b/engine/sc/source/core/tool/interpr1.cxx
+@@ -2555,7 +2555,7 @@
+                     ScDocShell* pShell = mrDoc.GetDocumentShell();
+                     if( pShell && pShell->GetMedium() )
+                     {
+-                        const INetURLObject& rURLObj = pShell->GetMedium()->GetURLObject();
++                        const INetURLObject rURLObj = pShell->GetMedium()->GetOriginalURLObject();
+                         OUString aTabName;
+                         mrDoc.GetName( nTab, aTabName );
+ 
+@@ -2570,7 +2570,7 @@
+                             // file name and table name: FILEPATH/[FILENAME]TABLE
+                             if (!comphelper::COKit::isActive())
+                                 aFuncResult = rURLObj.GetPartBeforeLastName();
+-                            aFuncResult += "[" + rURLObj.GetLastName(INetURLObject::DecodeMechanism::Unambiguous) +
++                            aFuncResult += "[" + rURLObj.GetLastName(INetURLObject::DecodeMechanism::WithCharset) +
+                                            "]" + aTabName;
+                         }
+                         else
+@@ -2580,7 +2580,7 @@
+                             if (!comphelper::COKit::isActive())
+                                 aFuncResult += rURLObj.GetMainURL(INetURLObject::DecodeMechanism::Unambiguous);
+                             else
+-                                aFuncResult += rURLObj.GetLastName(INetURLObject::DecodeMechanism::Unambiguous);
++                                aFuncResult += rURLObj.GetLastName(INetURLObject::DecodeMechanism::WithCharset);
+                             aFuncResult += "'#$" + aTabName;
+                         }
+                     }
+diff --git a/engine/sd/source/ui/app/sdmod2.cxx b/engine/sd/source/ui/app/sdmod2.cxx
+--- a/engine/sd/source/ui/app/sdmod2.cxx
++++ b/engine/sd/source/ui/app/sdmod2.cxx
+@@ -22,6 +22,7 @@
+ #include <editeng/flditem.hxx>
+ #include <editeng/CustomPropertyField.hxx>
+ #include <tools/debug.hxx>
++#include <tools/urlobj.hxx>
+ #include <sfx2/printer.hxx>
+ #include <sfx2/styfitem.hxx>
+ #include <svl/inethist.hxx>
+@@ -200,7 +201,11 @@
+         {
+             OUString aName;
+             if( pDocShell->HasName() )
+-                aName = pDocShell->GetMedium()->GetName();
++            {
++                const INetURLObject aURL = pDocShell->GetMedium()->GetOriginalURLObject();
++                aName = aURL.HasError() ? pDocShell->GetMedium()->GetName()
++                                        : aURL.GetMainURL( INetURLObject::DecodeMechanism::NONE );
++            }
+             else
+                 aName = pDocShell->GetName();
+ 
+diff --git a/engine/sfx2/source/doc/docfile.cxx b/engine/sfx2/source/doc/docfile.cxx
+--- a/engine/sfx2/source/doc/docfile.cxx
++++ b/engine/sfx2/source/doc/docfile.cxx
+@@ -3793,6 +3793,14 @@
+     return pImpl->m_aLogicName;
+ }
+ 
++INetURLObject SfxMedium::GetOriginalURLObject() const
++{
++    const INetURLObject& rURL = GetURLObject();
++    const OUString aOriginal = comphelper::COKit::getOriginalDocumentUrl(
++        rURL.GetMainURL(INetURLObject::DecodeMechanism::NONE));
++    return aOriginal.isEmpty() ? rURL : INetURLObject(aOriginal);
++}
++
+ const INetURLObject& SfxMedium::GetURLObject() const
+ {
+     std::unique_lock<std::recursive_mutex> chkEditLock;
+diff --git a/engine/sfx2/source/doc/objmisc.cxx b/engine/sfx2/source/doc/objmisc.cxx
+--- a/engine/sfx2/source/doc/objmisc.cxx
++++ b/engine/sfx2/source/doc/objmisc.cxx
+@@ -875,10 +875,11 @@
+     {
+         if ( nMaxLength == SFX_TITLE_FULLNAME )
+             return aURL.HasMark() ? INetURLObject( aURL.GetURLNoMark() ).PathToFileName() : aURL.PathToFileName();
++        const INetURLObject aNamed( IsDocShared() ? aURL : GetMedium()->GetOriginalURLObject() );
+         if ( nMaxLength == SFX_TITLE_FILENAME )
+-            return aURL.getName(INetURLObject::LAST_SEGMENT, true, INetURLObject::DecodeMechanism::WithCharset);
++            return aNamed.getName(INetURLObject::LAST_SEGMENT, true, INetURLObject::DecodeMechanism::WithCharset);
+         if ( pImpl->aTitle.isEmpty() )
+-            pImpl->aTitle = aURL.getBase( INetURLObject::LAST_SEGMENT,
++            pImpl->aTitle = aNamed.getBase( INetURLObject::LAST_SEGMENT,
+                                          true, INetURLObject::DecodeMechanism::WithCharset );
+     }
+     else
+@@ -2067,7 +2068,7 @@
+             return false;
+         }
+ 
+-        const OUString aDocName(pMedium->GetURLObject().getName(
++        const OUString aDocName(pMedium->GetOriginalURLObject().getName(
+             INetURLObject::LAST_SEGMENT, true, INetURLObject::DecodeMechanism::WithCharset));
+         RequestPackageReparation aRequest(aDocName);
+         xInteractionHandler->handle(aRequest.GetRequest());
+diff --git a/engine/sfx2/source/doc/sfxbasemodel.cxx b/engine/sfx2/source/doc/sfxbasemodel.cxx
+--- a/engine/sfx2/source/doc/sfxbasemodel.cxx
++++ b/engine/sfx2/source/doc/sfxbasemodel.cxx
+@@ -1984,7 +1984,7 @@
+         nError = m_pData->m_pObjectShell->GetErrorCode();
+         if ( nError == ERRCODE_IO_BROKENPACKAGE && xHandler.is() )
+         {
+-            const OUString aDocName( pMedium->GetURLObject().getName( INetURLObject::LAST_SEGMENT, true, INetURLObject::DecodeMechanism::WithCharset ) );
++            const OUString aDocName( pMedium->GetOriginalURLObject().getName( INetURLObject::LAST_SEGMENT, true, INetURLObject::DecodeMechanism::WithCharset ) );
+             if (!pMedium->IsRepairPackage())
+             {
+                 RequestPackageReparation aRequest( aDocName );
+diff --git a/engine/sw/source/core/fields/docufld.cxx b/engine/sw/source/core/fields/docufld.cxx
+--- a/engine/sw/source/core/fields/docufld.cxx
++++ b/engine/sw/source/core/fields/docufld.cxx
+@@ -440,7 +440,7 @@
+     const SwDocShell* pDShell = m_rDoc.GetDocShell();
+     if( pDShell && pDShell->HasName() )
+     {
+-        const INetURLObject& rURLObj = pDShell->GetMedium()->GetURLObject();
++        const INetURLObject rURLObj = pDShell->GetMedium()->GetOriginalURLObject();
+         // Note: The path is useless in jailed kit mode, so present a view that
+         // the document is in a Documents toplevel directory for COKit::isActive()
+         switch( nFormat & ~SwFileNameFormat::Fixed )
