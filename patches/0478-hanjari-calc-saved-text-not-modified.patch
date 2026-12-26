@@ -1,0 +1,27 @@
+diff --git a/engine/sc/source/ui/view/drawview.cxx b/engine/sc/source/ui/view/drawview.cxx
+--- a/engine/sc/source/ui/view/drawview.cxx
++++ b/engine/sc/source/ui/view/drawview.cxx
+@@ -588,8 +588,23 @@
+     if (IsTextEdit())
+         pViewSh->SetDrawTextUndo(nullptr);
+ 
++    // 글머리: 글이 바뀌면 그때 문서가 바뀐 것이 된다(OnTextEditModified). 저장한 뒤 글을 안 바꿨으면
++    // 편집이 끝나도 바뀐 것이 아니다.
++    ScDocShell* pDocSh = rViewData.GetDocShell();
++    const bool bAsSaved
++        = IsTextEdit() && pDocSh && pDocSh->IsEnableSetModified() && !pDocSh->IsModified();
++    if (bAsSaved)
++        pDocSh->EnableSetModified(false);
++
+     const SdrEndTextEditKind eRet = FmFormView::SdrEndTextEdit(bDontDeleteReally);
+ 
++    if (bAsSaved)
++    {
++        pDocSh->EnableSetModified();
++        if (eRet == SdrEndTextEditKind::Deleted) // 비어 있던 새 글상자가 지워졌다
++            pDocSh->SetDrawModified();
++    }
++
+     if (comphelper::COKit::isActive())
+         KitHelper::notifyOtherViews(pViewSh, COKitCallbackType::VIEW_LOCK, "rectangle", "EMPTY"_ostr);
+ 

@@ -1,0 +1,14 @@
+diff --git a/engine/sd/source/ui/func/fupoor.cxx b/engine/sd/source/ui/func/fupoor.cxx
+--- a/engine/sd/source/ui/func/fupoor.cxx
++++ b/engine/sd/source/ui/func/fupoor.cxx
+@@ -918,6 +918,10 @@
+     if (DynCastSdrTextObj(pObj) == nullptr || !pObj->HasTextEdit())
+         return false;
+ 
++    // 한자리: 그림에는 글을 넣지 않는다. 넣으면 저장본에서 그림이 글상자로 바뀐다
++    if (dynamic_cast<const SdrGrafObj*>(pObj) && !pObj->HasText())
++        return false;
++
+     // try to activate textedit mode for the selected object
+     SfxStringItem aInputString(SID_ATTR_CHAR, rText);
+ 

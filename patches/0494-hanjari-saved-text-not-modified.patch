@@ -1,0 +1,105 @@
+diff --git a/engine/sd/source/ui/docshell/docshel3.cxx b/engine/sd/source/ui/docshell/docshel3.cxx
+--- a/engine/sd/source/ui/docshell/docshel3.cxx
++++ b/engine/sd/source/ui/docshell/docshel3.cxx
+@@ -45,6 +45,7 @@
+ #include <sdmod.hxx>
+ #include <drawdoc.hxx>
+ #include <fusearch.hxx>
++#include <View.hxx>
+ #include <ViewShell.hxx>
+ #include <ViewShellBase.hxx>
+ #include <ViewShellManager.hxx>
+@@ -267,7 +268,10 @@
+                     FuText::SettleDiagramText(*mpViewShell);
+                     pText = pView->GetTextEditObject();
+                     if (pText)
++                    {
+                         pText->BroadcastObjectChange(); // 앞선 저장 때 읽어 둔 글을 다시 쓰지 않게
++                        mpViewShell->GetView()->RememberSavedText();
++                    }
+                 }
+                 else if (pView && bCommitChanges)
+                     pView->SdrEndTextEdit();
+diff --git a/engine/sd/source/ui/inc/View.hxx b/engine/sd/source/ui/inc/View.hxx
+--- a/engine/sd/source/ui/inc/View.hxx
++++ b/engine/sd/source/ui/inc/View.hxx
+@@ -42,6 +42,7 @@
+ class ImageMap;
+ class Graphic;
+ class SdrOutliner;
++class OutlinerParaObject;
+ 
+ namespace avmedia { class PlayerListener; }
+ namespace tools { class JsonWriter; }
+@@ -167,6 +168,9 @@
+     /// edits.
+     void CancelPendingTextEditChange();
+ 
++    /// 글머리: 글을 치던 채로 저장할 때 부른다. 그 뒤 글이 그대로면 편집이 끝나도 문서가 바뀐 것이 아니다.
++    void RememberSavedText();
++
+     Timer& GetTextEditModifiedTimer() { return maTextEditModifiedTimer; }
+ 
+     bool                    InsertData( const TransferableDataHelper& rDataHelper,
+@@ -316,6 +320,7 @@
+     Timer maTextEditModifiedTimer;
+     /// When the last lock message with "changed" went out, in system ticks, or 0.
+     sal_uInt64 mnTextEditModifiedTime;
++    std::unique_ptr<OutlinerParaObject> mpSavedText;
+     SearchContext maSearchContext;
+ };
+ 
+diff --git a/engine/sd/source/ui/view/sdview.cxx b/engine/sd/source/ui/view/sdview.cxx
+--- a/engine/sd/source/ui/view/sdview.cxx
++++ b/engine/sd/source/ui/view/sdview.cxx
+@@ -632,6 +632,14 @@
+ 
+ void View::CancelPendingTextEditChange() { maTextEditModifiedTimer.Stop(); }
+ 
++void View::RememberSavedText()
++{
++    mpSavedText.reset();
++    if (const SdrOutliner* pOutliner = GetTextEditOutliner())
++        if (std::optional<OutlinerParaObject> oText = pOutliner->CreateParaObject())
++            mpSavedText = std::make_unique<OutlinerParaObject>(*oText);
++}
++
+ IMPL_LINK_NOARG(View, TextEditModifiedHdl, Timer*, void)
+ {
+     // The timer stops here too, as it also runs when invoked directly, before its time.
+@@ -662,6 +670,16 @@
+ 
+     maMasterViewFilter.End();
+ 
++    // 글머리: 저장은 글 편집을 끝내지 않는다. 저장한 뒤 글을 안 바꿨는데 편집이 끝난다고
++    // "저장 안 됨"이 되면 안 되므로, 저장한 글과 같은지 본다.
++    bool bAsSaved = false;
++    if (mpSavedText && mpDocSh && !mpDocSh->IsModified() && GetTextEditOutliner())
++    {
++        std::optional<OutlinerParaObject> oText = GetTextEditOutliner()->CreateParaObject();
++        bAsSaved = oText && *oText == *mpSavedText;
++    }
++    mpSavedText.reset();
++
+     SdrTextObj* pObj = GetTextEditObject();
+ 
+     // RestoreDefaultText below puts the prompt back before the text edit ends, which leaves
+@@ -683,7 +701,7 @@
+ 
+     bool bDefaultTextRestored = RestoreDefaultText( pObj );
+     const bool bSaveSetModifiedEnabled = mpDocSh && mpDocSh->IsEnableSetModified();
+-    if (bDefaultTextRestored)
++    if (bDefaultTextRestored || bAsSaved)
+     {
+         if (bSaveSetModifiedEnabled)
+             mpDocSh->EnableSetModified(false);
+@@ -691,6 +709,9 @@
+ 
+     SdrEndTextEditKind eKind = FmFormView::SdrEndTextEdit(bDontDeleteReally);
+ 
++    if (bAsSaved && !bDefaultTextRestored && bSaveSetModifiedEnabled)
++        mpDocSh->EnableSetModified();
++
+     // The timer stops once the edit has ended. Ending the edit can change the text, for example
+     // when the prompt goes back into an empty placeholder, and the user made none of those changes.
+     maTextEditModifiedTimer.Stop();

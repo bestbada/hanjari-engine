@@ -1,0 +1,24 @@
+diff --git a/browser/css/jsdialogs.css b/browser/css/jsdialogs.css
+--- a/browser/css/jsdialogs.css
++++ b/browser/css/jsdialogs.css
+@@ -3503,7 +3503,8 @@
+ }
+ 
+ .ui-color-picker-entry {
+-	border: 1px solid transparent;
++	/* 글머리: 기존 한자리처럼 옅은 테두리를 둔다. 없으면 흰색 칸이 빈자리로 보인다 */
++	border: 1px solid rgba(0, 0, 0, 0.15);
+ 	cursor: pointer;
+ 	width: 24px;
+ 	height: 24px;
+@@ -3512,6 +3513,10 @@
+ 	margin: 0;
+ }
+ 
++[data-theme='dark'] .ui-color-picker-entry {
++	border-color: rgba(255, 255, 255, 0.1);
++}
++
+ .ui-color-picker-entry:checked {
+ 	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.7), inset 0 0 0 3px rgba(255, 255, 255, 0.8);
+ }

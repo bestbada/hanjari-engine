@@ -1,0 +1,66 @@
+diff --git a/engine/sc/source/ui/inc/drawview.hxx b/engine/sc/source/ui/inc/drawview.hxx
+--- a/engine/sc/source/ui/inc/drawview.hxx
++++ b/engine/sc/source/ui/inc/drawview.hxx
+@@ -46,6 +46,9 @@
+ 
+     virtual void    ModelHasChanged() override;
+ 
++    // 글머리: 도형 글을 치는 동안에도 문서가 바뀐 것이어야 저장과 "닫을 때 묻기"가 된다
++    virtual void    OnTextEditModified() override;
++
+     // add custom handles (used by other apps, e.g. AnchorPos)
+     virtual void AddCustomHdl() override;
+ 
+diff --git a/engine/sc/source/ui/view/drawview.cxx b/engine/sc/source/ui/view/drawview.cxx
+--- a/engine/sc/source/ui/view/drawview.cxx
++++ b/engine/sc/source/ui/view/drawview.cxx
+@@ -612,6 +612,13 @@
+     return pPage && rDoc.IsTabProtected(static_cast<SCTAB>(pPage->GetPageNum()));
+ }
+ 
++void ScDrawView::OnTextEditModified()
++{
++    ScDocShell* pDocSh = rViewData.GetDocShell();
++    if (pDocSh && !pDocSh->IsModified())
++        pDocSh->SetDrawModified();
++}
++
+ void ScDrawView::ModelHasChanged()
+ {
+     SdrObject* pEditObj = GetTextEditObject();
+diff --git a/engine/sw/source/core/draw/dview.cxx b/engine/sw/source/core/draw/dview.cxx
+--- a/engine/sw/source/core/draw/dview.cxx
++++ b/engine/sw/source/core/draw/dview.cxx
+@@ -55,6 +55,7 @@
+ #include <IDocumentUndoRedo.hxx>
+ #include <DocumentSettingManager.hxx>
+ #include <IDocumentLayoutAccess.hxx>
++#include <IDocumentState.hxx>
+ #include <VectorCollector.hxx>
+ 
+ #include <com/sun/star/embed/Aspects.hpp>
+@@ -1070,6 +1071,11 @@
+         pTmpRoot->EndAllAction();
+ }
+ 
++void SwDrawView::OnTextEditModified()
++{
++    m_rImp.GetShell().GetDoc()->getIDocumentState().SetModified();
++}
++
+ // Create a new view-local UndoManager manager for Writer
+ std::unique_ptr<SdrUndoManager> SwDrawView::createLocalTextUndoManager()
+ {
+diff --git a/engine/sw/source/core/inc/dview.hxx b/engine/sw/source/core/inc/dview.hxx
+--- a/engine/sw/source/core/inc/dview.hxx
++++ b/engine/sw/source/core/inc/dview.hxx
+@@ -67,6 +67,9 @@
+     void MoveRepeatedObjs( const SwAnchoredObject& _rMovedAnchoredObj,
+                             const std::vector<SdrObject*>& _rMovedChildObjs ) const;
+ 
++    // 글머리: 도형 글을 치는 동안에도 문서가 바뀐 것이어야 저장과 "닫을 때 묻기"가 된다
++    virtual void    OnTextEditModified() override;
++
+     // add custom handles (used by other apps, e.g. AnchorPos)
+     virtual void AddCustomHdl() override;
+ 
