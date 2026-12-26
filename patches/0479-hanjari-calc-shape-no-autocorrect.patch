@@ -5,7 +5,7 @@ diff --git a/engine/sc/source/ui/view/drawview.cxx b/engine/sc/source/ui/view/dr
  
  #include <com/sun/star/embed/XEmbeddedObject.hpp>
  
-+#include <editeng/outliner.hxx>
++#include <svx/svdoutl.hxx>
  #include <svx/svditer.hxx>
  #include <svx/svdograf.hxx>
  #include <svx/svdogrp.hxx>

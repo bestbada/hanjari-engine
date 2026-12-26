@@ -1,0 +1,124 @@
+diff --git a/engine/editeng/source/editeng/editeng.cxx b/engine/editeng/source/editeng/editeng.cxx
+--- a/engine/editeng/source/editeng/editeng.cxx
++++ b/engine/editeng/source/editeng/editeng.cxx
+@@ -336,6 +336,11 @@
+     getImpl().SetKernAsianPunctuation( b );
+ }
+ 
++void EditEngine::SetHanjariLineGap( bool b )
++{
++    getImpl().SetHanjariLineGap( b );
++}
++
+ void EditEngine::SetAddExtLeading( bool b )
+ {
+     getImpl().SetAddExtLeading( b );
+diff --git a/engine/editeng/source/editeng/impedit3.cxx b/engine/editeng/source/editeng/impedit3.cxx
+--- a/engine/editeng/source/editeng/impedit3.cxx
++++ b/engine/editeng/source/editeng/impedit3.cxx
+@@ -1764,6 +1764,7 @@
+         // set anyway, because a large font only after wrapping suddenly ends
+         // up in the next line => Font metrics too big.
+         FormatterFontMetric aFormatterMetrics;
++        sal_Int32 nMaxFontHeight = 0;
+         sal_Int32 nTPos = pLine->GetStart();
+         for ( sal_Int32 nP = pLine->GetStartPortion(); nP <= pLine->GetEndPortion(); nP++ )
+         {
+@@ -1791,6 +1792,7 @@
+                     }
+                 }
+                 RecalcFormatterFontMetrics( aFormatterMetrics, aTmpFont );
++                nMaxFontHeight = std::max<sal_Int32>( nMaxFontHeight, aTmpFont.GetFontHeight() );
+ 
+                 if(const auto* pRubyInfo = rTP.GetRubyInfos(); pRubyInfo)
+                 {
+@@ -1799,6 +1801,8 @@
+             }
+             nTPos = nTPos + rTP.GetLen();
+         }
++        if ( pLine->GetStart() || GetParaPortions().GetPos( &rParaPortion ) )
++            AddHanjariLineGap( aFormatterMetrics, nMaxFontHeight );
+         sal_uInt16 nLineHeight = aFormatterMetrics.GetHeight();
+         if ( nLineHeight > pLine->GetHeight() )
+             pLine->SetHeight( nLineHeight );
+@@ -2240,6 +2244,8 @@
+     rParaPortion.GetTextPortions().Append(pDummyPortion);
+     FormatterFontMetric aFormatterMetrics;
+     RecalcFormatterFontMetrics( aFormatterMetrics, aTmpFont );
++    if ( bLineBreak || GetParaPortions().GetPos( &rParaPortion ) )
++        AddHanjariLineGap( aFormatterMetrics, aTmpFont.GetFontHeight() );
+     pTmpLine->SetMaxAscent( aFormatterMetrics.nMaxAscent );
+     pTmpLine->SetShareDescent( aFormatterMetrics.nMaxShareDescent );
+     pTmpLine->SetHeight( static_cast<sal_uInt16>(pDummyPortion->GetSize().Height()) );
+@@ -3565,6 +3571,15 @@
+     }
+ }
+ 
++void ImpEditEngine::AddHanjariLineGap( FormatterFontMetric& rMetrics, sal_Int32 nFontHeight ) const
++{
++    // 나눔고딕(맑은 고딕 대신)은 줄 높이가 글자 크기와 같아 한글 줄이 붙는다. 글꼴이 적어 둔
++    // 간격(0.25배)만큼 띄운다. Calibri·Arial처럼 간격이 이미 든 글꼴은 1.1배를 넘어 안 걸린다.
++    if ( mbHanjariLineGap && !IsFixedCellHeight() && rMetrics.GetHeight() < nFontHeight * 1.1 )
++        rMetrics.nMaxAscent = static_cast<sal_uInt16>(
++            basegfx::fround( nFontHeight * 1.25 ) - rMetrics.nMaxDescent );
++}
++
+ void ImpEditEngine::RecalcFormatterFontMetrics( FormatterFontMetric& rCurMetrics, SvxFont& rFont )
+ {
+     // for line height at high / low first without Propr!
+diff --git a/engine/editeng/source/editeng/impedit.hxx b/engine/editeng/source/editeng/impedit.hxx
+--- a/engine/editeng/source/editeng/impedit.hxx
++++ b/engine/editeng/source/editeng/impedit.hxx
+@@ -750,6 +750,7 @@
+ 
+     bool mbKernAsianPunctuation : 1;
+     bool mbAddExtLeading : 1;
++    bool mbHanjariLineGap = false;
+     bool mbIsFormatting : 1;
+     bool mbFormatted : 1;
+     bool mbInSelection : 1;
+@@ -1499,6 +1500,10 @@
+     void ClearOverflowingParaNum() { mnOverflowingPara = -1; }
+ 
+ 
++    // 한자리: 줄 간격이 없는 글꼴의 둘째 줄부터 간격을 넣는다. 엑셀 칸만 켠다.
++    void                SetHanjariLineGap( bool b ) { mbHanjariLineGap = b; }
++    void                AddHanjariLineGap( FormatterFontMetric& rMetrics, sal_Int32 nFontHeight ) const;
++
+     void                SetAddExtLeading( bool b );
+     bool IsAddExtLeading() const { return mbAddExtLeading; }
+ 
+diff --git a/engine/include/editeng/editeng.hxx b/engine/include/editeng/editeng.hxx
+--- a/engine/include/editeng/editeng.hxx
++++ b/engine/include/editeng/editeng.hxx
+@@ -270,6 +270,7 @@
+     void            SetKernAsianPunctuation( bool bEnabled );
+ 
+     void            SetAddExtLeading( bool b );
++    void            SetHanjariLineGap( bool b );
+ 
+     SAL_DLLPRIVATE void            SetPolygon( const basegfx::B2DPolyPolygon& rPolyPolygon );
+     SAL_DLLPRIVATE void            SetPolygon( const basegfx::B2DPolyPolygon& rPolyPolygon, const basegfx::B2DPolyPolygon* pLinePolyPolygon);
+diff --git a/engine/sc/source/core/tool/editutil.cxx b/engine/sc/source/core/tool/editutil.cxx
+--- a/engine/sc/source/core/tool/editutil.cxx
++++ b/engine/sc/source/core/tool/editutil.cxx
+@@ -543,6 +543,9 @@
+     //  DefaultLanguage for InputHandler's EditEngine is updated later.
+ 
+     SetDefaultLanguage( ScGlobal::GetEditDefaultLanguage() );
++#ifdef ANDROID
++    SetHanjariLineGap( true );
++#endif
+ }
+ 
+ ScEditEngineDefaulter::ScEditEngineDefaulter( const ScEditEngineDefaulter& rOrg )
+@@ -551,6 +554,9 @@
+             EditEngine( m_pEnginePool.get() )
+ {
+     SetDefaultLanguage( ScGlobal::GetEditDefaultLanguage() );
++#ifdef ANDROID
++    SetHanjariLineGap( true );
++#endif
+ }
+ 
+ ScEditEngineDefaulter::~ScEditEngineDefaulter()

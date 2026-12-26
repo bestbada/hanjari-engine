@@ -1,0 +1,27 @@
+diff --git a/engine/sc/source/ui/view/tabvwshb.cxx b/engine/sc/source/ui/view/tabvwshb.cxx
+--- a/engine/sc/source/ui/view/tabvwshb.cxx
++++ b/engine/sc/source/ui/view/tabvwshb.cxx
+@@ -856,9 +856,22 @@
+                     ScUndoRedoContext aUndoRedoContext;
+                     aUndoRedoContext.SetUndoOffset(nUndoOffset);
+ 
++                    // 글머리: 도형 글을 고치는 중이면 Undo()로 불러야 커서와 글 배치도 따라온다
++                    const bool bTextEdit = pUndoManager != GetUndoManager();
+                     for (sal_uInt16 i=0; i<nCount; i++)
+                     {
+-                        if ( bIsUndo )
++                        if ( bTextEdit )
++                        {
++                            // 되돌릴 것이 없을 때 부르면 편집이 끝나며 이 관리자가 지워진다
++                            if ( !( bIsUndo ? pUndoManager->GetUndoActionCount()
++                                            : pUndoManager->GetRedoActionCount() ) )
++                                break;
++                            if ( bIsUndo )
++                                pUndoManager->Undo();
++                            else
++                                pUndoManager->Redo();
++                        }
++                        else if ( bIsUndo )
+                             pUndoManager->UndoWithContext(aUndoRedoContext);
+                         else
+                             pUndoManager->RedoWithContext(aUndoRedoContext);
