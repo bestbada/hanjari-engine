@@ -1,0 +1,32 @@
+diff --git a/browser/src/control/jsdialog/Definitions.Menu.ts b/browser/src/control/jsdialog/Definitions.Menu.ts
+--- a/browser/src/control/jsdialog/Definitions.Menu.ts
++++ b/browser/src/control/jsdialog/Definitions.Menu.ts
+@@ -144,6 +144,7 @@
+ // changed. Those entries only restyle a border that is already there, so core
+ // reports the line style command as disabled while the selection has no
+ // border, and enabled once one exists.
++// 한자리: 엑셀은 테두리가 없어도 켜 둔다. 고른 선은 다음에 긋는 테두리에 쓰인다(formatsh.cxx)
+ function canStyleCellBorder(): boolean {
+ 	const items = window.L.Map.THIS['stateChangeHandler'];
+ 	return !!items && items.getItemValue('.uno:LineStyle') === 'enabled';
+diff --git a/engine/sc/source/ui/view/formatsh.cxx b/engine/sc/source/ui/view/formatsh.cxx
+--- a/engine/sc/source/ui/view/formatsh.cxx
++++ b/engine/sc/source/ui/view/formatsh.cxx
+@@ -1352,7 +1352,7 @@
+                     else
+                     {
+                         Color           aColorBlack( COL_BLACK );
+-                        ::editeng::SvxBorderLine aDefLine( &aColorBlack, 20,
++                        ::editeng::SvxBorderLine aDefLine( &aColorBlack, 15,
+                                 SvxBorderLineStyle::SOLID );
+                         pTabViewShell->SetDefaultFrameLine( &aDefLine );
+                         pTabViewShell->SetSelectionFrameLines( nullptr, false );
+@@ -1375,7 +1375,7 @@
+                     }
+                     else
+                     {
+-                        ::editeng::SvxBorderLine aDefLine( &aColor, 20, SvxBorderLineStyle::SOLID );
++                        ::editeng::SvxBorderLine aDefLine( &aColor, 15, SvxBorderLineStyle::SOLID );
+                         pTabViewShell->SetDefaultFrameLine( &aDefLine );
+                         pTabViewShell->SetSelectionFrameLines( &aDefLine, false );
+                     }

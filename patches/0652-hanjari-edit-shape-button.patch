@@ -1,0 +1,25 @@
+diff --git a/browser/css/jssidebar.css b/browser/css/jssidebar.css
+--- a/browser/css/jssidebar.css
++++ b/browser/css/jssidebar.css
+@@ -257,6 +257,21 @@
+ 	margin: 5px 0 !important;
+ }
+ 
++/* 한자리: "도형 편집" 단추. 정사각형 단추에 그림과 이름이 세로로 들어가 그림 위와 둘째 낱말이 잘렸다 */
++.sidebar[id^='editshapetoolbar'] .unotoolbutton .unobutton {
++	display: flex;
++	flex-direction: row;
++	align-items: center;
++	gap: 6px;
++	width: auto;
++	height: auto;
++}
++.sidebar[id^='editshapetoolbar'] .unotoolbutton .unolabel {
++	width: auto;
++	max-width: none;
++	white-space: nowrap;
++}
++
+ /* #decimalplaces */
+ #NumberFormatPropertyPanel .jsdialog.sidebar.spinfieldcontainer {
+ 	margin: unset;

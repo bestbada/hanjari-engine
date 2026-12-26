@@ -1,11 +1,11 @@
 글머리: 높이가 0인 스크롤 막대가 대화 상자의 배치를 끝없이 되풀이시키지 않게 함(윈80)
 
-ScrollBar::ImplCalc는 앞 크기를 조각(단추·쪽·손잡이)의 자리를 다 잡은 뒤의 값으로, 새 크기를 자리를 잡기 전의 값으로 견주었다. 막대가 눌려 높이가 0이면 둘이 늘 달라(실측 16x5와 0x0) 배치할 때마다 다시 배치를 걸고, 순위가 낮은 JSDialogNotifyIdle이 차례를 못 받는다. 둘 다 자리를 잡은 뒤에 잰다.
+ScrollBar::ImplCalc는 막대의 크기(손잡이의 길이 포함)가 앞과 다르면 배치를 다시 부른다. 함수 마법사의 수식 칸은 한 번 배치할 때 막대의 길이가 두 번 바뀌어 늘 달랐고, 배치가 끝없이 되풀이되었다. 배치가 정하는 길이는 빼고 두께만 견준다.
+
 diff --git a/engine/vcl/source/control/scrbar.cxx b/engine/vcl/source/control/scrbar.cxx
-index fbd2a7a..47f9abf 100644
 --- a/engine/vcl/source/control/scrbar.cxx
 +++ b/engine/vcl/source/control/scrbar.cxx
-@@ -237,11 +237,11 @@ void ScrollBar::ImplCalc( bool bUpdate )
+@@ -237,11 +237,11 @@
  {
      const Size aSize = GetOutputSizePixel();
      const tools::Long nMinThumbSize = GetSettings().GetStyleSettings().GetMinThumbSize();
@@ -19,7 +19,7 @@ index fbd2a7a..47f9abf 100644
          tools::Rectangle aBtn1Region, aBtn2Region, aTrackRegion, aBoundingRegion;
          const bool bSwapArrows = mbSwapArrows || IsRTLEnabled();
  
-@@ -328,12 +328,6 @@ void ScrollBar::ImplCalc( bool bUpdate )
+@@ -328,12 +328,6 @@
          }
  
          mbCalcSize = false;
@@ -32,15 +32,22 @@ index fbd2a7a..47f9abf 100644
      }
  
      if ( mnThumbPixRange )
-@@ -374,6 +368,11 @@ void ScrollBar::ImplCalc( bool bUpdate )
+@@ -374,6 +368,18 @@
          bUpdate = false;
      }
      ImplUpdateRects( bUpdate );
 +
-+    // 글머리: 크기는 조각의 자리를 다 잡은 뒤에 견준다. 자리를 잡기 전의 값과 견주면 높이가 0인 막대에서
-+    // 늘 달라, 배치를 끝없이 다시 하느라 대화 상자의 답이 화면으로 나가지 못한다(함수 마법사, 윈80).
-+    if (bCalcSize && aOldSize != getCurrentCalcSize())
-+        queue_resize();
++    // 글머리: 두께만 견준다. 길이는 배치가 정하는 값이라, 한 번 배치할 때 길이가 두 번 바뀌는 막대에서는
++    // 늘 달라 배치를 끝없이 다시 하고 대화 상자가 멈춘다(함수 마법사, 윈80). 0은 눌려서 못 잰 것이다.
++    if (bCalcSize)
++    {
++        const Size aNewSize = getCurrentCalcSize();
++        const bool bHorz = GetStyle() & WB_HORZ;
++        const tools::Long nOld = bHorz ? aOldSize.Height() : aOldSize.Width();
++        const tools::Long nNew = bHorz ? aNewSize.Height() : aNewSize.Width();
++        if (nOld > 0 && nNew > 0 && nOld != nNew)
++            queue_resize();
++    }
  }
  
  void ScrollBar::Draw( OutputDevice* pDev, const Point& rPos, SystemTextColorFlags nFlags )

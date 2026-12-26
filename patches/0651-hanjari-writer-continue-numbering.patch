@@ -1,0 +1,15 @@
+diff --git a/engine/sw/source/uibase/shells/textsh1.cxx b/engine/sw/source/uibase/shells/textsh1.cxx
+--- a/engine/sw/source/uibase/shells/textsh1.cxx
++++ b/engine/sw/source/uibase/shells/textsh1.cxx
+@@ -1962,7 +1962,10 @@
+                             if (!rWrtSh.IsNumRuleStart(&aPaM))
+                                 continue;
+                             // Only remove restart-numbering if the rule is actually going to change
+-                            if (SwDoc::GetNumRuleAtPos(*aPaM.Start(), rWrtSh.GetLayout()) != pRule)
++                            // 한자리: 고른 글 없이 한 단락에서 부르면 같은 목록이어도 이어 매긴다.
++                            // 아니면 "번호 다시 시작"을 한 단락에서 아무 일도 안 일어난다
++                            if (!rWrtSh.HasSelection()
++                                || SwDoc::GetNumRuleAtPos(*aPaM.Start(), rWrtSh.GetLayout()) != pRule)
+                                 rWrtSh.SetNumRuleStart(false, &aPaM);
+                         }
+                     }
