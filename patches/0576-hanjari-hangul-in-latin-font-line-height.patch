@@ -1,0 +1,100 @@
+diff --git a/engine/sw/source/core/inc/swfont.hxx b/engine/sw/source/core/inc/swfont.hxx
+--- a/engine/sw/source/core/inc/swfont.hxx
++++ b/engine/sw/source/core/inc/swfont.hxx
+@@ -345,6 +345,9 @@
+         { return m_aSub[m_nActual].GetAscent( pSh, rOut ); }
+     sal_uInt16 GetHeight( SwViewShell const *pSh, const OutputDevice& rOut )
+         { return m_aSub[m_nActual].GetHeight( pSh, rOut ); }
++    /// 글머리: Word 문서에서 한글 자리에 한글이 없는 글꼴이 적혀 있으면, 대신 그릴 한글 글꼴만큼 높인다
++    void GrowToCjkFallback( SwViewShell const *pSh, const OutputDevice& rOut,
++                            sal_uInt16& rAscent, sal_uInt16& rHeight );
+ 
+     sal_uInt16 GetHangingBaseline( SwViewShell const *pSh, const OutputDevice& rOut )
+         { return m_nActual == SwFontScript::CTL ? m_aSub[m_nActual].GetHangingBaseline( pSh, rOut ) : 0; }
+diff --git a/engine/sw/source/core/text/itrform2.cxx b/engine/sw/source/core/text/itrform2.cxx
+--- a/engine/sw/source/core/text/itrform2.cxx
++++ b/engine/sw/source/core/text/itrform2.cxx
+@@ -47,6 +47,8 @@
+ #include "pordrop.hxx"
+ #include "redlnitr.hxx"
+ #include <sortedobjs.hxx>
++#include <breakit.hxx>
++#include <i18npool/breakiterator.hxx>
+ #include <fmtanchr.hxx>
+ #include <pagefrm.hxx>
+ #include <tgrditem.hxx>
+@@ -854,6 +856,19 @@
+     }
+ }
+ 
++/// 글머리: 이 자리부터 처음 나오는 뚜렷한 글자가 한·중·일 글자인지(숫자·기호·빈칸은 건너뜀)
++static bool lcl_StartsWithCjk( const SwTextFormatInfo& rInf )
++{
++    const OUString& rText = rInf.GetText();
++    for ( sal_Int32 i = sal_Int32(rInf.GetIdx()); i < rText.getLength(); ++i )
++    {
++        const sal_Int16 nType = g_pBreakIt->GetBreakIter()->getScriptType( rText, i );
++        if ( nType != css::i18n::ScriptType::WEAK )
++            return nType == css::i18n::ScriptType::ASIAN;
++    }
++    return false;
++}
++
+ void SwTextFormatter::CalcAscent( SwTextFormatInfo &rInf, SwLinePortion *pPor )
+ {
+     bool bCalc = false;
+@@ -937,8 +952,13 @@
+             || !rInf.GetLast()->InTextGrp() )
+         {
+             pPor->SetHangingBaseline( rInf.GetHangingBaseline() );
+-            pPor->SetAscent( rInf.GetAscent()  );
+-            pPor->Height(rInf.GetTextHeight());
++            sal_uInt16 nAscent = rInf.GetAscent();
++            sal_uInt16 nHeight = rInf.GetTextHeight();
++            if ( pPor->InTextGrp() && rInf.GetFont()->GetActual() == SwFontScript::CJK
++                 && lcl_StartsWithCjk( rInf ) )
++                rInf.GetFont()->GrowToCjkFallback( rInf.GetVsh(), *rInf.GetOut(), nAscent, nHeight );
++            pPor->SetAscent( nAscent );
++            pPor->Height( nHeight );
+             bCalc = true;
+         }
+         else
+diff --git a/engine/sw/source/core/txtnode/swfont.cxx b/engine/sw/source/core/txtnode/swfont.cxx
+--- a/engine/sw/source/core/txtnode/swfont.cxx
++++ b/engine/sw/source/core/txtnode/swfont.cxx
+@@ -1006,6 +1006,35 @@
+     return nHeight; // + nLeading;
+ }
+ 
++void SwFont::GrowToCjkFallback( SwViewShell const *pSh, const OutputDevice& rOut,
++                                sal_uInt16& rAscent, sal_uInt16& rHeight )
++{
++    if ( !pSh || m_nActual != SwFontScript::CJK
++         || !pSh->getIDocumentSettingAccess().get(DocumentSettingId::MS_WORD_COMP_GRID_METRICS) )
++        return;
++
++    SwSubFont& rSub = m_aSub[SwFontScript::CJK];
++    if ( rSub.IsSymbol( pSh ) )
++        return;
++    {
++        SwFntAccess aFntAccess( rSub.m_nFontCacheId, rSub.m_nFontIndex, &rSub, pSh );
++        // 높이를 먼저 물어야 HasWordCjkMetrics가 쓰는 글꼴이 준비된다
++        aFntAccess.Get()->GetFontHeight( pSh, rOut );
++        if ( aFntAccess.Get()->HasWordCjkMetrics( pSh, pSh->GetRefDev() ) )
++            return;
++    }
++
++    // shortcut: 실제로 대신 그린 글꼴을 묻지 않고 맑은 고딕으로 셈한다. 일본어·중국어 문서까지 맞추려면 언어로 고른다
++    SwSubFont aKorean( rSub );
++    aKorean.SetName( u"맑은 고딕"_ustr );
++    aKorean.SetStyleName( OUString() );
++    const sal_uInt16 nAscent = aKorean.GetAscent( pSh, rOut );
++    const sal_uInt16 nHeight = aKorean.GetHeight( pSh, rOut );
++    const sal_uInt16 nDescent = std::max( rHeight - rAscent, nHeight - nAscent );
++    rAscent = std::max( rAscent, nAscent );
++    rHeight = rAscent + nDescent;
++}
++
+ sal_uInt16 SwSubFont::GetHangingBaseline( SwViewShell const *pSh, const OutputDevice& rOut )
+ {
+     SwFntAccess aFntAccess( m_nFontCacheId, m_nFontIndex, this, pSh );

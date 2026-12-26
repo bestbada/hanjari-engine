@@ -1,0 +1,15 @@
+diff --git a/engine/sd/source/ui/view/sdview.cxx b/engine/sd/source/ui/view/sdview.cxx
+--- a/engine/sd/source/ui/view/sdview.cxx
++++ b/engine/sd/source/ui/view/sdview.cxx
+@@ -675,6 +675,11 @@
+ 
+     mnTextEditModifiedTime = ::tools::Time::GetSystemTicks();
+ 
++    // 글머리: 글머리표나 편집 안의 실행 취소는 편집이 끝나야 문서가 바뀐 것이 되어, 그 전에 닫으면
++    // 저장할지 묻지 않았다
++    if (mpDocSh && !mpDocSh->IsModified() && !IsTextAsSaved())
++        mpDocSh->SetModified();
++
+     // The lock message comes again with "changed", to the other views and to this one, as the
+     // user of this view typed or formatted the text. The area of the text may have grown by then.
+     ViewShellBase& rBase = mpViewSh->GetViewShellBase();
