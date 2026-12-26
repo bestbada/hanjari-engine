@@ -1,0 +1,15 @@
+diff --git a/browser/src/canvas/sections/CommentSection.ts b/browser/src/canvas/sections/CommentSection.ts
+--- a/browser/src/canvas/sections/CommentSection.ts
++++ b/browser/src/canvas/sections/CommentSection.ts
+@@ -228,6 +228,11 @@
+ 		var events = ['click', 'dblclick', 'mousedown', 'mouseup', 'mouseover', 'mouseout', 'keydown', 'keypress', 'keyup', 'touchstart', 'touchmove', 'touchend'];
+ 		window.L.DomEvent.on(this.sectionProperties.container, 'click', this.onMouseClick, this);
+ 		window.L.DomEvent.on(this.sectionProperties.container, 'keydown', this.onCommentKeyDown, this);
++		// 글머리: 엔진은 코멘트의 글과 링크만 받는다. 기존 한자리처럼 입력칸에서 굵게 같은 서식(Ctrl+B)을 막는다
++		this.sectionProperties.container.addEventListener('beforeinput', (e: InputEvent) => {
++			if (e.inputType.startsWith('format'))
++				e.preventDefault();
++		});
+ 
+ 		// Events on a comment card stay inside the card. This is where the idle handler
+ 		// hears about the ones that show the user is still working.

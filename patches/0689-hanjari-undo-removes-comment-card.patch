@@ -1,0 +1,21 @@
+diff --git a/engine/sd/source/core/annotations/Annotation.cxx b/engine/sd/source/core/annotations/Annotation.cxx
+--- a/engine/sd/source/core/annotations/Annotation.cxx
++++ b/engine/sd/source/core/annotations/Annotation.cxx
+@@ -374,6 +374,8 @@
+     if (mbInsert)
+     {
+         pPage->removeAnnotationNoNotify(mxAnnotation);
++        // 글머리: 알리지 않으면 화면에 카드가 남는다
++        KitCommentNotifyAll(sdr::annotation::CommentNotificationType::Remove, *mxAnnotation);
+     }
+     else
+     {
+@@ -397,6 +399,8 @@
+     else
+     {
+         pPage->removeAnnotationNoNotify(mxAnnotation);
++        // 글머리: 알리지 않으면 화면에 카드가 남는다
++        KitCommentNotifyAll(sdr::annotation::CommentNotificationType::Remove, *mxAnnotation);
+     }
+ }
+ 
