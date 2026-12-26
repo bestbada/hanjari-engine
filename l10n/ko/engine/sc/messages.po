@@ -15587,7 +15587,7 @@ msgstr "이항 분포의 값입니다."
 
 msgctxt "ocBINOM_DIST"
 msgid "X"
-msgstr "X"
+msgstr "성공 횟수"
 
 msgctxt "ocBINOM_DIST"
 msgid "The number of successes in a series of trials."
@@ -15623,7 +15623,7 @@ msgstr "이항 분포의 값입니다."
 
 msgctxt "ocBINOM_DIST_MS"
 msgid "X"
-msgstr "X"
+msgstr "성공 횟수"
 
 msgctxt "ocBINOM_DIST_MS"
 msgid "The number of successes in a series of trials."
@@ -15659,7 +15659,7 @@ msgstr "음이항 분포의 값입니다."
 
 msgctxt "ocNEG_BINOM_VERT"
 msgid "X"
-msgstr "X"
+msgstr "실패 횟수"
 
 msgctxt "ocNEG_BINOM_VERT"
 msgid "The number of failures in the trial range."
@@ -15687,7 +15687,7 @@ msgstr "음이항 분포의 값입니다."
 
 msgctxt "ocNEG_BINOM_DIST_MS"
 msgid "X"
-msgstr "X"
+msgstr "실패 횟수"
 
 msgctxt "ocNEG_BINOM_DIST_MS"
 msgid "The number of failures in the trial range."
@@ -16631,7 +16631,7 @@ msgstr "초기하 분포값입니다."
 
 msgctxt "ocHYP_GEOM_DIST"
 msgid "X"
-msgstr "X"
+msgstr "표본 성공 횟수"
 
 msgctxt "ocHYP_GEOM_DIST"
 msgid "The number of successes in the sample."
@@ -16675,7 +16675,7 @@ msgstr "초기하 분포값입니다."
 
 msgctxt "ocHYP_GEOM_DIST_MS"
 msgid "X"
-msgstr "X"
+msgstr "표본 성공 횟수"
 
 msgctxt "ocHYP_GEOM_DIST_MS"
 msgid "The number of successes in the sample."
