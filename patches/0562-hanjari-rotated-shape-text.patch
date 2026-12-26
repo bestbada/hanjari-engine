@@ -1,0 +1,429 @@
+diff --git a/engine/include/vcl/gdimtf.hxx b/engine/include/vcl/gdimtf.hxx
+--- a/engine/include/vcl/gdimtf.hxx
++++ b/engine/include/vcl/gdimtf.hxx
+@@ -115,7 +115,7 @@
+     void            Move( tools::Long nX, tools::Long nY, tools::Long nDPIX, tools::Long nDPIY );
+     void            ScaleActions(double fScaleX, double fScaleY);
+     void            Scale( double fScaleX, double fScaleY );
+-    SAL_DLLPRIVATE void Rotate( Degree10 nAngle10 );
++    void            Rotate( Degree10 nAngle10 );
+     void            Clip( const tools::Rectangle& );
+     bool            HasTransparentActions() const;
+ 
+@@ -162,7 +162,7 @@
+     /**
+      * @param nAction the action to replace
+      */
+-    SAL_DLLPRIVATE void ReplaceAction( rtl::Reference<MetaAction> pAction, size_t nAction );
++    void            ReplaceAction( rtl::Reference<MetaAction> pAction, size_t nAction );
+ 
+     MetaAction*     FirstAction();
+     MetaAction*     NextAction();
+diff --git a/engine/oox/source/shape/WpsContext.cxx b/engine/oox/source/shape/WpsContext.cxx
+--- a/engine/oox/source/shape/WpsContext.cxx
++++ b/engine/oox/source/shape/WpsContext.cxx
+@@ -769,46 +769,13 @@
+                     mxShape->setPropertyValue(u"WritingMode"_ustr,
+                                                    cpo::uno::Any(text::WritingMode2::STACKED));
+                 }
+-                else if (nVert != XML_horz) // cases XML_vert and XML_vert270
+-                {
+-                    // Hack to get same rendering as after the fix for tdf#87924. If shape rotation
+-                    // plus text direction results in upright text, use horizontal text direction.
+-                    // Remove hack when frame is able to rotate.
+-
+-                    // Need transformation matrix since RotateAngle does not contain flip.
+-                    drawing::HomogenMatrix3 aMatrix;
+-                    mxShape->getPropertyValue(u"Transformation"_ustr) >>= aMatrix;
+-                    basegfx::B2DHomMatrix aTransformation;
+-                    aTransformation.set(0, 0, aMatrix.Line1.Column1);
+-                    aTransformation.set(0, 1, aMatrix.Line1.Column2);
+-                    aTransformation.set(0, 2, aMatrix.Line1.Column3);
+-                    aTransformation.set(1, 0, aMatrix.Line2.Column1);
+-                    aTransformation.set(1, 1, aMatrix.Line2.Column2);
+-                    aTransformation.set(1, 2, aMatrix.Line2.Column3);
+-                    // For this to be a valid 2D transform matrix, the last row must be [0,0,1]
+-                    assert(aMatrix.Line3.Column1 == 0);
+-                    assert(aMatrix.Line3.Column2 == 0);
+-                    assert(aMatrix.Line3.Column3 == 1);
+-                    basegfx::B2DTuple aScale;
+-                    basegfx::B2DTuple aTranslate;
+-                    double fRotate = 0;
+-                    double fShearX = 0;
+-                    aTransformation.decompose(aScale, aTranslate, fRotate, fShearX);
+-                    auto nRotate(static_cast<sal_uInt16>(NormAngle360(basegfx::rad2deg(fRotate))));
+-                    if ((nVert == XML_vert && nRotate == 270)
+-                        || (nVert == XML_vert270 && nRotate == 90))
+-                    {
+-                        mxShape->setPropertyValue(u"WritingMode"_ustr,
+-                                                       cpo::uno::Any(text::WritingMode2::LR_TB));
+-                        // ToDo: Remember original vert value and remove hack on export.
+-                    }
+-                    else if (nVert == XML_vert)
+-                        mxShape->setPropertyValue(u"WritingMode"_ustr,
+-                                                       cpo::uno::Any(text::WritingMode2::TB_RL90));
+-                    else // nVert == XML_vert270
+-                        mxShape->setPropertyValue(u"WritingMode"_ustr,
+-                                                       cpo::uno::Any(text::WritingMode2::BT_LR));
+-                }
++                // 글머리: 돌린 도형의 글도 함께 돌려 그리므로 글 방향은 파일에 적힌 그대로 둔다
++                else if (nVert == XML_vert)
++                    mxShape->setPropertyValue(u"WritingMode"_ustr,
++                                                   cpo::uno::Any(text::WritingMode2::TB_RL90));
++                else if (nVert == XML_vert270)
++                    mxShape->setPropertyValue(u"WritingMode"_ustr,
++                                                   cpo::uno::Any(text::WritingMode2::BT_LR));
+ 
+                 if (bool bUpright = rAttribs.getBool(XML_upright, false))
+                 {
+diff --git a/engine/sw/inc/textboxhelper.hxx b/engine/sw/inc/textboxhelper.hxx
+--- a/engine/sw/inc/textboxhelper.hxx
++++ b/engine/sw/inc/textboxhelper.hxx
+@@ -18,6 +18,7 @@
+ #include <cpo/uno/Type.h>
+ #include <com/sun/star/text/TextContentAnchorType.hpp>
+ #include <svx/swframetypes.hxx>
++#include <tools/degree.hxx>
+ 
+ #include "swdllapi.h"
+ 
+@@ -28,6 +29,9 @@
+ class SwFormatAnchor;
+ class SwFormatContent;
+ class SwDoc;
++class SwRect;
++class SwViewShell;
++class Point;
+ namespace tools
+ {
+ class Rectangle;
+@@ -133,6 +137,12 @@
+     getUnoTextFrame(cpo::uno::Reference<css::drawing::XShape> const& xShape);
+     /// Return the textbox rectangle of a draw shape (in relative twips).
+     static tools::Rectangle getRelativeTextRectangle(SdrObject* pShape);
++    /// 글머리: rBox가 글상자면 그 글을 돌려 그릴 각도와 축(도형의 가운데)을 준다. 글상자가 아니면 false.
++    static bool getTextBoxRotation(const SwFrameFormat& rBox, Degree100& rAngle, Point& rCenter);
++    /// 글머리: rSh의 커서가 들어 있는 틀. 개체를 고르고 있거나 커서가 틀 밖이면 nullptr.
++    SAL_RET_MAYBENULL static const SwFrameFormat* getEditedFly(const SwViewShell& rSh);
++    /// 글머리: rFly를 rCenter 둘레로 어느 각도로 돌려도 덮는 정사각형.
++    static SwRect getRotationArea(const SwRect& rFly, const Point& rCenter);
+ 
+     /**
+      * Is the frame format a text box?
+diff --git a/engine/sw/inc/view.hxx b/engine/sw/inc/view.hxx
+--- a/engine/sw/inc/view.hxx
++++ b/engine/sw/inc/view.hxx
+@@ -34,6 +34,7 @@
+ #include "shellid.hxx"
+ #include "viewsh.hxx"
+ #include "names.hxx"
++#include "swrect.hxx"
+ 
+ #include <svx/sdr/overlay/overlayobject.hxx>
+ 
+@@ -185,6 +186,8 @@
+     static std::unique_ptr<SearchAttrItemList> s_xReplaceList;
+ 
+     Timer               m_aTimer;         // for delayed ChgLnks during an action
++    // 글머리: 글을 고치고 있어 똑바로 그린 돌린 도형의 자리(없으면 빈 값)
++    SwRect              m_aRotatedTextEdit;
+     OUString            m_sSwViewData,
+     //and the new cursor position if the user double click in the PagePreview
+                         m_sNewCursorPos;
+diff --git a/engine/sw/source/core/doc/textboxhelper.cxx b/engine/sw/source/core/doc/textboxhelper.cxx
+--- a/engine/sw/source/core/doc/textboxhelper.cxx
++++ b/engine/sw/source/core/doc/textboxhelper.cxx
+@@ -34,6 +34,12 @@
+ #include <frmfmt.hxx>
+ #include <frameformats.hxx>
+ #include <dflyobj.hxx>
++#include <crsrsh.hxx>
++#include <dview.hxx>
++#include <node.hxx>
++#include <pam.hxx>
++#include <swrect.hxx>
++#include <viewimp.hxx>
+ #include <swtable.hxx>
+ #include <swunohelper.hxx>
+ 
+@@ -52,6 +58,7 @@
+ #include <frmatr.hxx>
+ #include <unotextbodyhf.hxx>
+ 
++#include <com/sun/star/beans/PropertyValue.hpp>
+ #include <com/sun/star/document/XActionLockable.hpp>
+ #include <com/sun/star/lang/IndexOutOfBoundsException.hpp>
+ #include <com/sun/star/text/SizeType.hpp>
+@@ -65,6 +72,9 @@
+ #include <com/sun/star/style/ParagraphAdjust.hpp>
+ #include <unotxdoc.hxx>
+ 
++#include <algorithm>
++#include <cmath>
++
+ using namespace com::sun::star;
+ using namespace ::cpo;
+ 
+@@ -573,6 +583,70 @@
+     return aRet;
+ }
+ 
++bool SwTextBoxHelper::getTextBoxRotation(const SwFrameFormat& rBox, Degree100& rAngle,
++                                         Point& rCenter)
++{
++    if (!isTextBox(&rBox, RES_FLYFRMFMT))
++        return false;
++
++    for (const auto& [pObj, pBox] : rBox.GetOtherTextBoxFormats()->GetAllTextBoxes())
++    {
++        if (pBox != &rBox || !pObj)
++            continue;
++
++        rAngle = 0_deg100;
++        rCenter = pObj->GetSnapRect().Center();
++        // 기울인 도형은 돌리기만으로 맞출 수 없어 그대로 둔다
++        if (pObj->GetShearAngle())
++            return true;
++
++        rAngle = pObj->GetRotateAngle();
++        // 세로로 뒤집은 도형은 각도에 180도가 더해져 있다(ViewContactOfSdrObjCustomShape와 같은 처리)
++        auto pCustomShape = dynamic_cast<const SdrObjCustomShape*>(pObj);
++        if (pCustomShape && pCustomShape->IsMirroredY())
++            rAngle += 18000_deg100;
++        rAngle = NormAngle36000(rAngle);
++
++        // "글을 똑바로" 표시가 있으면 도형이 돌아도 글은 돌지 않는다
++        if (rAngle)
++        {
++            cpo::uno::Any aAny;
++            pObj->GetGrabBagItem(aAny);
++            uno::Sequence<beans::PropertyValue> aGrabBag;
++            aAny >>= aGrabBag;
++            for (const auto& rProp : aGrabBag)
++            {
++                bool bUpright = false;
++                if (rProp.Name == "Upright" && (rProp.Value >>= bUpright) && bUpright)
++                    rAngle = 0_deg100;
++            }
++        }
++        return true;
++    }
++    return false;
++}
++
++const SwFrameFormat* SwTextBoxHelper::getEditedFly(const SwViewShell& rSh)
++{
++    auto pCursorShell = dynamic_cast<const SwCursorShell*>(&rSh);
++    if (!pCursorShell || !pCursorShell->GetCursor_())
++        return nullptr;
++    const SwDrawView* pDrawView = rSh.Imp()->GetDrawView();
++    if (pDrawView && pDrawView->GetMarkedObjectList().GetMarkCount())
++        return nullptr;
++    return pCursorShell->GetCursor_()->GetPointNode().GetFlyFormat();
++}
++
++SwRect SwTextBoxHelper::getRotationArea(const SwRect& rFly, const Point& rCenter)
++{
++    const double fX = std::max(std::abs(double(rFly.Left() - rCenter.X())),
++                               std::abs(double(rFly.Right() - rCenter.X())));
++    const double fY = std::max(std::abs(double(rFly.Top() - rCenter.Y())),
++                               std::abs(double(rFly.Bottom() - rCenter.Y())));
++    const tools::Long nRadius = static_cast<tools::Long>(std::hypot(fX, fY)) + 1;
++    return SwRect(rCenter.X() - nRadius, rCenter.Y() - nRadius, 2 * nRadius, 2 * nRadius);
++}
++
+ void SwTextBoxHelper::syncProperty(SwFrameFormat* pShape, std::u16string_view rPropertyName,
+                                    const cpo::uno::Any& rValue, SdrObject* pObj)
+ {
+diff --git a/engine/sw/source/core/draw/dflyobj.cxx b/engine/sw/source/core/draw/dflyobj.cxx
+--- a/engine/sw/source/core/draw/dflyobj.cxx
++++ b/engine/sw/source/core/draw/dflyobj.cxx
+@@ -28,6 +28,7 @@
+ #include <svx/svdpage.hxx>
+ #include <vcl/canvastools.hxx>
+ #include <vcl/gdimtf.hxx>
++#include <vcl/metaact.hxx>
+ #include <vcl/svapp.hxx>
+ #include <vcl/ptrstyle.hxx>
+ 
+@@ -232,6 +233,20 @@
+ 
+         basegfx::B2DRange SwVirtFlyDrawObjPrimitive::getB2DRange(const geometry::ViewInformation2D& /*rViewInformation*/) const
+         {
++            // 글머리: 돌린 도형의 글은 틀 밖에도 그려진다. 이 범위로 그릴 타일을 고르므로 넓혀 준다. 각도가
++            // 바뀌어도 범위가 새로 잡히지 않을 수 있어 각도와 상관없이 넓힌다.
++            const SwFlyFrame* pFly = getSwVirtFlyDrawObj().GetFlyFrame();
++            Degree100 nAngle;
++            Point aCenter;
++            if (pFly && pFly->GetFormat()
++                && SwTextBoxHelper::getTextBoxRotation(*pFly->GetFormat(), nAngle, aCenter))
++            {
++                const SwRect aArea(SwTextBoxHelper::getRotationArea(pFly->getFrameArea(), aCenter));
++                basegfx::B2DRange aRange(getOuterRange());
++                aRange.expand(basegfx::B2DTuple(aArea.Left(), aArea.Top()));
++                aRange.expand(basegfx::B2DTuple(aArea.Right(), aArea.Bottom()));
++                return aRange;
++            }
+             return getOuterRange();
+         }
+ 
+@@ -527,6 +542,71 @@
+ }
+ // <--
+ 
++// 글머리: 글상자의 글을 rCenter 둘레로 nAngle만큼 돌려 그린다. 글틀은 스스로 돌지 못하므로 그리기를
++// 기록한 뒤 기록을 돌려 다시 그린다.
++static void lcl_PaintRotatedFly(const SwFlyFrame& rFly, OutputDevice& rOut, const SwRect& rRect,
++                                Degree100 nAngle, const Point& rCenter)
++{
++    GDIMetaFile aMtf;
++    GDIMetaFile* const pOldMtf = rOut.GetConnectMetaFile();
++    vcl::ExtOutDevData* const pOldExtData = rOut.GetExtOutDevData();
++    const bool bOldOutput = rOut.IsOutputEnabled();
++
++    // 기록하는 동안 바뀐 글꼴·색은 되돌린다. 다시 그릴 때 기록을 시작한 때와 같은 상태여야 한다.
++    rOut.Push();
++    // PaintSwFrame은 지금의 잘림 영역과 겹치는 곳만 그리는데, 돌리면 그 밖의 글도 들어온다
++    rOut.SetClipRegion();
++    // PDF의 태그는 이어진 기록의 번호를 쓰므로 임시 기록에서는 붙이지 않는다
++    rOut.SetExtOutDevData(nullptr);
++    rOut.SetConnectMetaFile(nullptr);
++    rOut.EnableOutput(false);
++    aMtf.Record(&rOut);
++    // 이미 같은 글꼴이면 기록에 남지 않아 돌지 않으므로 처음 글꼴을 적어 둔다
++    aMtf.AddAction(new MetaFontAction(rOut.GetFont()));
++    rFly.PaintSwFrame(rOut, rRect);
++    aMtf.Stop();
++    rOut.EnableOutput(bOldOutput);
++    rOut.SetConnectMetaFile(pOldMtf);
++    rOut.SetExtOutDevData(pOldExtData);
++    rOut.Pop();
++
++    // Rotate()는 PrefMapMode의 원점을 축으로 돌린다. rCenter가 제자리에 오도록 옮긴다.
++    aMtf.SetPrefMapMode(rOut.GetMapMode());
++    aMtf.SetPrefSize(Size(1, 1));
++    const Point aOrigin(rOut.GetMapMode().GetOrigin());
++    const Degree10 nAngle10 = to<Degree10>(nAngle);
++    const double fSin = sin(toRadians(nAngle10));
++    const double fCos = cos(toRadians(nAngle10));
++    const double fX = rCenter.X() - aOrigin.X();
++    const double fY = rCenter.Y() - aOrigin.Y();
++    aMtf.Rotate(nAngle10);
++    aMtf.Move(basegfx::fround<tools::Long>(fX - (fCos * fX + fSin * fY)),
++              basegfx::fround<tools::Long>(fY - (fCos * fY - fSin * fX)));
++
++    // 틀은 잘림 영역을 지우고 새로 정하며 그린다. 그대로 다시 그리면 지금의 잘림 영역(쪽의 경계)
++    // 밖까지 그려지므로 기록 속의 잘림 영역을 모두 그것과 겹친다.
++    if (rOut.IsClipRegion())
++    {
++        const vcl::Region aOuterClip(rOut.GetClipRegion());
++        for (size_t i = 0; i < aMtf.GetActionSize(); ++i)
++        {
++            MetaAction* pAction = aMtf.GetAction(i);
++            if (pAction->GetType() != MetaActionType::CLIPREGION)
++                continue;
++            auto pClip = static_cast<MetaClipRegionAction*>(pAction);
++            vcl::Region aClip(aOuterClip);
++            if (pClip->IsClipping())
++                aClip.Intersect(pClip->GetRegion());
++            aMtf.ReplaceAction(new MetaClipRegionAction(std::move(aClip), true), i);
++        }
++    }
++
++    rOut.Push();
++    aMtf.WindStart();
++    aMtf.Play(rOut);
++    rOut.Pop();
++}
++
+ void SwVirtFlyDrawObj::wrap_DoPaintObject(
+     drawinglayer::geometry::ViewInformation2D const& rViewInformation) const
+ {
+@@ -565,8 +645,27 @@
+     // needed and consideration of paint for meta file creation .
+     RestoreMapMode aRestoreMapModeIfNeeded( pShell );
+ 
++    OutputDevice& rOut = *pShell->GetOut();
++    const SwRect aPageArea(m_pFlyFrame->GetPageFrame()->getFrameArea());
++
++    // 글머리: 돌린 도형의 글은 도형과 함께 돌려 그린다. 커서와 고른 영역은 돌지 않으므로 그 글을
++    // 고치는 동안에는 화면에서만 똑바로 그린다(SwView::AttrChangedNotify가 들고 날 때 다시 그림).
++    const SwFrameFormat& rFormat = *m_pFlyFrame->GetFormat();
++    Degree100 nAngle;
++    Point aCenter;
++    if (SwTextBoxHelper::getTextBoxRotation(rFormat, nAngle, aCenter) && nAngle)
++    {
++        const bool bScreen = !rOut.GetConnectMetaFile() && rOut.GetOutDevType() != OUTDEV_PRINTER
++                             && !pShell->GetViewOptions()->IsPDFExport();
++        if (!bScreen || SwTextBoxHelper::getEditedFly(*pShell) != &rFormat)
++        {
++            lcl_PaintRotatedFly(*m_pFlyFrame, rOut, aPageArea, nAngle, aCenter);
++            return;
++        }
++    }
++
+     // paint the FlyFrame (use standard VCL-Paint)
+-    m_pFlyFrame->PaintSwFrame( *pShell->GetOut(), m_pFlyFrame->GetPageFrame()->getFrameArea());
++    m_pFlyFrame->PaintSwFrame( rOut, aPageArea );
+ }
+ 
+ void SwVirtFlyDrawObj::TakeObjInfo( SdrObjTransformInfoRec& rInfo ) const
+diff --git a/engine/sw/source/uibase/uiview/view.cxx b/engine/sw/source/uibase/uiview/view.cxx
+--- a/engine/sw/source/uibase/uiview/view.cxx
++++ b/engine/sw/source/uibase/uiview/view.cxx
+@@ -57,6 +57,8 @@
+ #include <inputwin.hxx>
+ #include <uivwimp.hxx>
+ #include <edtwin.hxx>
++#include <textboxhelper.hxx>
++#include <frmfmt.hxx>
+ #include <textsh.hxx>
+ #include <listsh.hxx>
+ #include <tabsh.hxx>
+@@ -662,6 +664,24 @@
+         return;
+     }
+ 
++    // 글머리: 돌린 도형의 글은 고치는 동안에만 똑바로 그린다. 들어가거나 나온 때에 그 자리를 다시 그린다.
++    SwRect aRotatedTextEdit;
++    if (const SwFrameFormat* pFly = SwTextBoxHelper::getEditedFly(*m_pWrtShell))
++    {
++        Degree100 nAngle;
++        Point aCenter;
++        if (SwTextBoxHelper::getTextBoxRotation(*pFly, nAngle, aCenter) && nAngle)
++            aRotatedTextEdit = SwTextBoxHelper::getRotationArea(pFly->FindLayoutRect(), aCenter);
++    }
++    if (aRotatedTextEdit != m_aRotatedTextEdit)
++    {
++        if (m_aRotatedTextEdit.HasArea())
++            GetEditWin().Invalidate(m_aRotatedTextEdit.SVRect());
++        if (aRotatedTextEdit.HasArea())
++            GetEditWin().Invalidate(aRotatedTextEdit.SVRect());
++        m_aRotatedTextEdit = aRotatedTextEdit;
++    }
++
+     //Opt: Not if PaintLocked. During unlock a notify will be once more triggered.
+     const bool bInputRunning = lcl_isInputRunning(*this);
+     if( !m_pWrtShell->IsPaintLocked() && !bInputRunning &&
+diff --git a/engine/vcl/source/gdi/gdimtf.cxx b/engine/vcl/source/gdi/gdimtf.cxx
+--- a/engine/vcl/source/gdi/gdimtf.cxx
++++ b/engine/vcl/source/gdi/gdimtf.cxx
+@@ -1163,7 +1163,8 @@
+             {
+                 MetaClipRegionAction* pAct = static_cast<MetaClipRegionAction*>(pAction);
+ 
+-                if( pAct->IsClipping() && pAct->GetRegion().HasPolyPolygonOrB2DPolyPolygon() )
++                // 글머리: 네모 영역도 돌린다. 그대로 두면 돌린 글이 안 돌린 네모로 잘린다
++                if( pAct->IsClipping() && !pAct->GetRegion().IsNull() )
+                     aMtf.AddAction( new MetaClipRegionAction( vcl::Region( ImplGetRotatedPolyPolygon( pAct->GetRegion().GetAsPolyPolygon(), aRotAnchor, aRotOffset, fSin, fCos ) ), true ) );
+                 else
+                 {
+@@ -1186,7 +1187,7 @@
+                 MetaISectRegionClipRegionAction*    pAct = static_cast<MetaISectRegionClipRegionAction*>(pAction);
+                 const vcl::Region&                  rRegion = pAct->GetRegion();
+ 
+-                if( rRegion.HasPolyPolygonOrB2DPolyPolygon() )
++                if( !rRegion.IsNull() ) // 글머리: 네모 영역도 돌린다
+                     aMtf.AddAction( new MetaISectRegionClipRegionAction( vcl::Region( ImplGetRotatedPolyPolygon( rRegion.GetAsPolyPolygon(), aRotAnchor, aRotOffset, fSin, fCos ) ) ) );
+                 else
+                 {

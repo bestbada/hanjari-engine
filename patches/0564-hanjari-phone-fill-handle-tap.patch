@@ -1,0 +1,68 @@
+diff --git a/browser/src/canvas/sections/CellFillMarkerSection.ts b/browser/src/canvas/sections/CellFillMarkerSection.ts
+--- a/browser/src/canvas/sections/CellFillMarkerSection.ts
++++ b/browser/src/canvas/sections/CellFillMarkerSection.ts
+@@ -18,6 +18,8 @@
+ 	drawingOrder: number = app.CSections.CellFillMarker.drawingOrder;
+ 	zIndex: number = app.CSections.CellFillMarker.zIndex;
+ 	_showSection: boolean = true; // Store the internal show/hide section through forced text-editing hides...
++	// 글머리: 손잡이를 눌렀지만 아직 끌지 않은 손가락. 끌기 시작할 때 엔진에 보낸다.
++	private heldPress: MouseEvent | null = null;
+ 
+ 	constructor() {
+ 		super(app.CSections.CellFillMarker.name);
+@@ -34,4 +36,55 @@
+ 
+ 		this._showSection = show ?? prevShowSection;
+ 	}
++
++	// 글머리: 폰에서는 손잡이가 칸의 아래쪽 가운데를 덮는다. 누르기만 한 것까지 엔진에 보내면 채우기로
++	// 여겨 "셀 복사" 메뉴가 뜨고 칸을 두 번 눌러도 고칠 수 없다. 끌 때만 채우고, 누른 것은 칸에 넘긴다.
++	private coversCell(): boolean {
++		return !(<any>window).mode.desktopView();
++	}
++
++	public onMouseDown(point: cool.SimplePoint, e: MouseEvent) {
++		if (this.coversCell()) this.heldPress = e;
++		else super.onMouseDown(point, e);
++	}
++
++	public onMouseMove(
++		point: cool.SimplePoint,
++		dragDistance: Array<number>,
++		e: MouseEvent,
++	) {
++		if (this.heldPress) {
++			if (!this.containerObject.isDraggingSomething()) return;
++			super.onMouseDown(point, this.heldPress);
++			this.heldPress = null;
++		}
++		super.onMouseMove(point, dragDistance, e);
++	}
++
++	public onMouseUp(point: cool.SimplePoint, e: MouseEvent) {
++		if (this.heldPress) this.heldPress = null;
++		else super.onMouseUp(point, e);
++	}
++
++	public onClick(point: cool.SimplePoint, e: MouseEvent) {
++		if (!this.coversCell()) return;
++
++		Util.ensureValue(app.activeDocument);
++		Util.ensureValue(app.activeDocument.mouseControl);
++		// 손잡이의 가운데가 칸의 아래 변이다. 그 아래를 눌러도 손잡이가 달린 칸을 누른 것으로 본다.
++		const insideCell = this.size[1] * 0.5 - 2 * app.dpiScale;
++		const docAnchor = app.sectionContainer.getDocumentAnchor();
++		app.activeDocument.mouseControl.onClick(
++			cool.SimplePoint.fromCorePixels([
++				point.pX + this.myTopLeft[0] - docAnchor[0],
++				Math.min(point.pY, insideCell) + this.myTopLeft[1] - docAnchor[1],
++			]),
++			e,
++		);
++	}
++
++	// 폰의 두 번 누르기는 onClick이 세어 칸을 고치게 한다
++	public onDoubleClick(point: cool.SimplePoint, e: MouseEvent) {
++		if (!this.coversCell()) super.onDoubleClick(point, e);
++	}
+ };

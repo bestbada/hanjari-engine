@@ -1,0 +1,19 @@
+diff --git a/engine/sw/source/core/doc/textboxhelper.cxx b/engine/sw/source/core/doc/textboxhelper.cxx
+--- a/engine/sw/source/core/doc/textboxhelper.cxx
++++ b/engine/sw/source/core/doc/textboxhelper.cxx
+@@ -552,7 +552,14 @@
+         aRet = pShape->GetCurrentBoundRect();
+     }
+ 
+-    if (pShape)
++    if (pShape && pShape->GetRotateAngle())
++    {
++        // 글머리: 부르는 곳은 이 값을 도형의 위치, 곧 돌린 뒤의 바깥 사각형에 더한다. 안 돌린 사각형을
++        // 기준으로 주면 두 사각형의 차이만큼 글이 왼쪽 위로 밀린다.
++        const tools::Rectangle& rSnapRect = pShape->GetSnapRect();
++        aRet.Move(-rSnapRect.Left(), -rSnapRect.Top());
++    }
++    else if (pShape)
+     {
+         // Relative, so count the logic (reference) rectangle, see the EnhancedCustomShape2d ctor.
+         Point aPoint(pShape->GetSnapRect().Center());

@@ -1,0 +1,102 @@
+diff --git a/engine/sw/source/uibase/docvw/edtwin.cxx b/engine/sw/source/uibase/docvw/edtwin.cxx
+--- a/engine/sw/source/uibase/docvw/edtwin.cxx
++++ b/engine/sw/source/uibase/docvw/edtwin.cxx
+@@ -57,13 +57,17 @@
+ #include <svx/statusitem.hxx>
+ #include <svx/svdview.hxx>
+ #include <svx/svdhdl.hxx>
++#include <svx/sdasitm.hxx>
++#include <svx/svdoashp.hxx>
+ #include <svx/svdoutl.hxx>
+ #include <svx/diagram/DiagramHelper_svx.hxx>
+ #include <editeng/editeng.hxx>
+ #include <editeng/editview.hxx>
+ #include <editeng/svxacorr.hxx>
+ #include <editeng/flditem.hxx>
++#include <editeng/adjustitem.hxx>
+ #include <editeng/colritem.hxx>
++#include <editeng/eeitem.hxx>
+ #include <unotools/charclass.hxx>
+ #include <unotools/datetime.hxx>
+ 
+@@ -90,6 +94,7 @@
+ #include <shdwcrsr.hxx>
+ #include <txatbase.hxx>
+ #include <fmtanchr.hxx>
++#include <fmtcntnt.hxx>
+ #include <fmtornt.hxx>
+ #include <fmthdft.hxx>
+ #include <frmfmt.hxx>
+@@ -174,6 +179,44 @@
+ 
+ QuickHelpData* SwEditWin::s_pQuickHlpData = nullptr;
+ 
++/// 글머리: 글이 빈 도형은 글을 치기 전에 글상자를 붙인다. 저장하고 다시 연 도형과 같아져 글머리표·번호가
++/// 되고 저장된다. 이미 글이 있으면 글상자로 옮길 때 서식이 사라지므로 그대로 둔다.
++static void lcl_addTextBoxToEmptyShape(SwWrtShell& rSh, SdrObject* pObj)
++{
++    auto pShape = dynamic_cast<SdrObjCustomShape*>(pObj);
++    if (!pShape || pShape->HasText() || pShape->getParentSdrObjectFromSdrObject()
++        || pShape->GetShearAngle())
++        return;
++    SwFrameFormat* pFormat = ::FindFrameFormat(pObj);
++    if (!pFormat || pFormat->Which() != RES_DRAWFRMFMT
++        || SwTextBoxHelper::isTextBox(pFormat, RES_DRAWFRMFMT, pObj)
++        || rSh.GetView().GetDocShell()->IsReadOnly()
++        || rSh.IsSelObjProtected(FlyProtectFlags::Content) != FlyProtectFlags::NONE)
++        return;
++    // 워드아트는 글상자를 못 쓴다(drawsh.cxx의 FN_ADD_TEXT_BOX와 같은 조건)
++    const SdrCustomShapeGeometryItem& rGeometry
++        = pShape->GetMergedItem(SDRATTR_CUSTOMSHAPE_GEOMETRY);
++    if (const cpo::uno::Any* pType = rGeometry.GetPropertyValueByName(u"Type"_ustr))
++        if (pType->get<OUString>().startsWith("fontwork-"))
++            return;
++
++    const SvxAdjust eAdjust = pShape->GetMergedItem(EE_PARA_JUST).GetAdjust();
++    rSh.StartAllAction();
++    rSh.StartUndo(SwUndoId::INSERT);
++    SwTextBoxHelper::create(pFormat, pObj, /*bCopyText=*/false);
++    SwTextBoxHelper::updateTextBoxMargin(pObj);
++    if (SwFrameFormat* pTextBox
++        = SwTextBoxHelper::getOtherTextBoxFormat(pFormat, RES_DRAWFRMFMT, pObj))
++    {
++        if (const SwNodeIndex* pStart = pTextBox->GetContent().GetContentIdx())
++            if (SwTextNode* pNode
++                = pStart->GetNodes()[pStart->GetIndex() + SwNodeOffset(1)]->GetTextNode())
++                pNode->SetAttr(SvxAdjustItem(eAdjust, RES_PARATR_ADJUST));
++    }
++    rSh.EndUndo(SwUndoId::INSERT);
++    rSh.EndAllAction();
++}
++
+ /// Check if the selected shape has a TextBox: if so, go into that instead.
+ static bool lcl_goIntoTextBox(SwEditWin& rEditWin, SwWrtShell& rSh)
+ {
+@@ -182,6 +225,8 @@
+         return false;
+ 
+     SdrObject* pSdrObject = pMark->GetMarkedSdrObj();
++    if (rSh.GetDrawView()->GetMarkedObjectList().GetMarkCount() == 1)
++        lcl_addTextBoxToEmptyShape(rSh, pSdrObject);
+     SwFrameFormat* pObjectFormat = ::FindFrameFormat(pSdrObject);
+     if (SwFrameFormat* pTextBoxFormat = SwTextBoxHelper::getOtherTextBoxFormat(pObjectFormat, RES_DRAWFRMFMT))
+     {
+@@ -5784,6 +5829,18 @@
+  */
+ void SwEditWin::EnterDrawTextMode( const Point& aDocPos )
+ {
++    // 글머리: 두 번 누르기 등으로 들어올 때도 글상자가 있으면 그 안으로 간다
++    SwWrtShell& rSh = m_rView.GetWrtShell();
++    if (rSh.HasDrawView() && !rSh.GetDrawView()->IsTextEdit()
++        && rSh.GetDrawView()->GetMarkedObjectList().GetMarkCount() == 1
++        && lcl_goIntoTextBox(*this, rSh))
++    {
++        rSh.UnSelectFrame();
++        rSh.LeaveSelFrameMode();
++        m_rView.AttrChangedNotify(nullptr);
++        rSh.MoveSection(GoCurrSection, fnSectionEnd);
++        return;
++    }
+     if ( m_rView.EnterDrawTextMode(aDocPos) )
+     {
+         if (m_rView.GetDrawFuncPtr())

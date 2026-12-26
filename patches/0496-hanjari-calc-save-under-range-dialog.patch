@@ -1,0 +1,182 @@
+diff --git a/engine/include/sfx2/dispatch.hxx b/engine/include/sfx2/dispatch.hxx
+--- a/engine/include/sfx2/dispatch.hxx
++++ b/engine/include/sfx2/dispatch.hxx
+@@ -145,8 +145,10 @@
+     bool                IsAppDispatcher() const;
+     bool                IsFlushed() const;
+     void                Flush();
+-    void                Lock( bool bLock );
++    // 글머리: bAllowSave면 잠근 동안에도 저장과 "바뀜" 상태는 지나간다
++    void                Lock( bool bLock, bool bAllowSave = false );
+     bool                IsLocked() const;
++    bool                IsLocked( sal_uInt16 nSlot ) const;
+     void                SetSlotFilter( SfxSlotFilterState nEnable = SfxSlotFilterState::DISABLED,
+                                        std::span<sal_uInt16 const> pSIDs = std::span<sal_uInt16 const>());
+ 
+diff --git a/engine/sc/source/ui/condformat/condformatdlgentry.cxx b/engine/sc/source/ui/condformat/condformatdlgentry.cxx
+--- a/engine/sc/source/ui/condformat/condformatdlgentry.cxx
++++ b/engine/sc/source/ui/condformat/condformatdlgentry.cxx
+@@ -18,6 +18,7 @@
+ #include <document.hxx>
+ #include <docsh.hxx>
+ 
++#include <comphelper/kit.hxx>
+ #include <o3tl/string_view.hxx>
+ #include <svl/style.hxx>
+ #include <sfx2/dispatch.hxx>
+@@ -484,7 +485,7 @@
+                                    { &aFamilyItem, &aRefItem }, { &aDialogParent });
+ 
+                 if (bLocked)
+-                    pDisp->Lock(true);
++                    pDisp->Lock(true, comphelper::COKit::isActive());
+ 
+                 // Find the new style and add it into the style list boxes
+                 SfxStyleSheetIterator aStyleIter(pDoc->GetStyleSheetPool(), SfxStyleFamily::Para);
+diff --git a/engine/sc/source/ui/miscdlgs/anyrefdg.cxx b/engine/sc/source/ui/miscdlgs/anyrefdg.cxx
+--- a/engine/sc/source/ui/miscdlgs/anyrefdg.cxx
++++ b/engine/sc/source/ui/miscdlgs/anyrefdg.cxx
+@@ -507,8 +507,9 @@
+             pDisp = pViewFrame->GetDispatcher();
+     }
+ 
++    // 글머리: 창이 떠 있어도 저장은 되고, "바뀜"이 꺼진 것으로 알리지 않는다
+     if (pDisp)
+-        pDisp->Lock(bLock);
++        pDisp->Lock(bLock, /*bAllowSave=*/true);
+ }
+ 
+ void ScFormulaReferenceHelper::ViewShellChanged()
+diff --git a/engine/sfx2/source/control/dispatch.cxx b/engine/sfx2/source/control/dispatch.cxx
+--- a/engine/sfx2/source/control/dispatch.cxx
++++ b/engine/sfx2/source/control/dispatch.cxx
+@@ -125,6 +125,7 @@
+     bool                 bFlushing;     // true during Flush //?
+     bool                 bUpdated;      // Update_Impl has run
+     bool                 bLocked;       // No Execute
++    bool                 bAllowSave;    // 글머리: 잠근 동안에도 저장은 지나간다
+     bool                 bInvalidateOnUnlock;   // because someone asked
+     bool                 bActive;       // not to be confused with set!
+     bool*                pInCallAliveFlag;   // view the Destructor Stack
+@@ -203,6 +204,12 @@
+     return xImp->bLocked;
+ }
+ 
++bool SfxDispatcher::IsLocked( sal_uInt16 nSlot ) const
++{
++    return xImp->bLocked
++           && !( xImp->bAllowSave && ( nSlot == SID_SAVEDOC || nSlot == SID_DOC_MODIFIED ) );
++}
++
+ /** With this method it can be determined if the SfxDispacher is the
+     applications dispatcher.
+ 
+@@ -281,6 +288,7 @@
+     xImp->bFlushing = false;
+     xImp->bUpdated = false;
+     xImp->bLocked = false;
++    xImp->bAllowSave = false;
+     xImp->bActive = false;
+     xImp->bNoUI = false;
+     xImp->bReadOnly = false;
+@@ -704,7 +712,7 @@
+     DBG_ASSERT( !xImp->bFlushing, "recursive call to dispatcher" );
+     DBG_ASSERT( xImp->aToDoStack.empty(), "unprepared InPlace _Execute" );
+ 
+-    if ( IsLocked() )
++    if ( IsLocked( rSlot.GetSlotId() ) )
+         return;
+ 
+     if ( bool(eCallMode & SfxCallMode::ASYNCHRON) ||
+@@ -760,7 +768,7 @@
+ SfxPoolItemHolder SfxDispatcher::Execute(sal_uInt16 nSlot, SfxCallMode nCall,
+         SfxItemSet const * pArgs, SfxItemSet const * pInternalArgs, sal_uInt16 nModi)
+ {
+-    if ( IsLocked() )
++    if ( IsLocked( nSlot ) )
+         return SfxPoolItemHolder();
+ 
+     SfxShell *pShell = nullptr;
+@@ -802,7 +810,7 @@
+ SfxPoolItemHolder SfxDispatcher::Execute(sal_uInt16 nSlot, SfxCallMode eCall,
+         const SfxPoolItem **pArgs, sal_uInt16 nModi, const SfxPoolItem **pInternalArgs)
+ {
+-    if ( IsLocked() )
++    if ( IsLocked( nSlot ) )
+         return SfxPoolItemHolder();
+ 
+     SfxShell *pShell = nullptr;
+@@ -850,7 +858,7 @@
+ SfxPoolItemHolder SfxDispatcher::Execute(sal_uInt16 nSlot, SfxCallMode eCall,
+         const SfxItemSet &rArgs)
+ {
+-    if ( IsLocked() )
++    if ( IsLocked( nSlot ) )
+         return SfxPoolItemHolder();
+ 
+     SfxShell *pShell = nullptr;
+@@ -899,7 +907,7 @@
+         std::initializer_list<SfxPoolItem const*> args,
+         std::initializer_list<SfxPoolItem const*> internalargs)
+ {
+-    if ( IsLocked() )
++    if ( IsLocked( nSlot ) )
+         return SfxPoolItemHolder();
+ 
+     SfxShell *pShell = nullptr;
+@@ -944,7 +952,7 @@
+     if ( pReq->IsCancelled() )
+         return;
+ 
+-    if ( !IsLocked() )
++    if ( !IsLocked( pReq->GetSlot() ) )
+     {
+         Flush();
+         SfxSlotServer aSvr;
+@@ -1559,7 +1567,7 @@
+ bool SfxDispatcher::FindServer_(sal_uInt16 nSlot, SfxSlotServer& rServer)
+ {
+     // Dispatcher locked? (nevertheless let SID_HELP_PI through)
+-    if ( IsLocked() )
++    if ( IsLocked( nSlot ) )
+     {
+         xImp->bInvalidateOnUnlock = true;
+         return false;
+@@ -1708,7 +1716,7 @@
+         const SfxSlot* pRealSlot)
+ {
+     const SfxSlot *pSlot = rSvr.GetSlot();
+-    if ( pSlot && IsLocked() )
++    if ( pSlot && IsLocked( pSlot->GetSlotId() ) )
+     {
+         xImp->bInvalidateOnUnlock = true;
+         return false;
+@@ -1947,7 +1955,7 @@
+     SfxDispatcher does not perform <SfxRequest>s and does no longer provide
+     status information. It behaves as if all the slots were disabled.
+ */
+-void SfxDispatcher::Lock( bool bLock )
++void SfxDispatcher::Lock( bool bLock, bool bAllowSave )
+ {
+     SfxBindings* pBindings = GetBindings();
+     if ( !bLock && xImp->bLocked && xImp->bInvalidateOnUnlock )
+@@ -1959,6 +1967,7 @@
+     else if ( pBindings )
+         pBindings->InvalidateAll(false);
+     xImp->bLocked = bLock;
++    xImp->bAllowSave = bAllowSave;
+     if ( !bLock )
+     {
+         for(size_t i = 0; i < xImp->aReqArr.size(); ++i)
+diff --git a/engine/sfx2/source/control/unoctitm.cxx b/engine/sfx2/source/control/unoctitm.cxx
+--- a/engine/sfx2/source/control/unoctitm.cxx
++++ b/engine/sfx2/source/control/unoctitm.cxx
+@@ -660,7 +660,7 @@
+         // #i102619# Retrieve metric from shell before execution - the shell could be destroyed after execution
+         if ( pDispatcher->GetBindings() )
+         {
+-            if ( !pDispatcher->IsLocked() )
++            if ( !pDispatcher->IsLocked( GetId() ) )
+             {
+                 const SfxSlot *pSlot = nullptr;
+                 if ( pDispatcher->GetShellAndSlot_Impl( GetId(), &pShell, &pSlot, false, false ) )
