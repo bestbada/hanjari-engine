@@ -1,0 +1,34 @@
+diff --git a/browser/src/canvas/sections/CommentListSection.ts b/browser/src/canvas/sections/CommentListSection.ts
+--- a/browser/src/canvas/sections/CommentListSection.ts
++++ b/browser/src/canvas/sections/CommentListSection.ts
+@@ -1911,10 +1911,10 @@
+ 			},
+ 			// send if html exists, and it's writer send just html, otherwise text
+ 			... (app.map._docLayer._docType === 'text' &&
+-			     annotation.sectionProperties.data.html) ?
++			     annotation.sectionProperties.data.replyHtml) ?
+ 				{ Html: {
+ 					type: 'string',
+-					value: annotation.sectionProperties.data.html
++					value: annotation.sectionProperties.data.replyHtml
+ 				} } :
+ 				{ Text: {
+ 					type: 'string',
+diff --git a/browser/src/canvas/sections/CommentSection.ts b/browser/src/canvas/sections/CommentSection.ts
+--- a/browser/src/canvas/sections/CommentSection.ts
++++ b/browser/src/canvas/sections/CommentSection.ts
+@@ -1738,11 +1738,13 @@
+ 		window.L.DomEvent.stopPropagation(e);
+ 		if ((<any>window).mode.phoneView()) {
+ 			this.sectionProperties.data.reply = this.sectionProperties.data.text;
++			this.sectionProperties.data.replyHtml = this.sectionProperties.data.html;
+ 			this.sectionProperties.commentListSection.saveReply(this);
+ 		} else {
+ 			this.removeLastBRTag(this.sectionProperties.nodeReplyText);
+ 			this.sectionProperties.data.reply = this.sectionProperties.nodeReplyText.innerText;
+-			this.sectionProperties.data.html = this.sectionProperties.nodeReplyText.innerHTML;
++			// 한자리: data.html은 답글을 다는 코멘트의 글이라, 여기에 답글을 담으면 다음에 다시 그릴 때 원래 글이 바뀐다
++			this.sectionProperties.data.replyHtml = this.sectionProperties.nodeReplyText.innerHTML;
+ 			// Assigning an empty string to .innerHTML property in some browsers will convert it to 'null'
+ 			// While in browsers like Chrome and Firefox, a null value is automatically converted to ''
+ 			// Better to assign '' here instead of null to keep the behavior same for all

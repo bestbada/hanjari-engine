@@ -1,0 +1,43 @@
+글머리: 삽입 > 파일의 텍스트로 암호 걸린 docx를 넣으면 빈 문단만 생기던 것(윈87)
+
+암호는 파일을 고를 때 물어 SfxMedium에 두는데 SwDOCXReader가 필터에 넘기지 않았고, 필터가 못 읽었다고 돌려준 값도 버렸다.
+
+diff --git a/engine/sw/source/filter/docx/swdocxreader.cxx b/engine/sw/source/filter/docx/swdocxreader.cxx
+--- a/engine/sw/source/filter/docx/swdocxreader.cxx
++++ b/engine/sw/source/filter/docx/swdocxreader.cxx
+@@ -34,6 +34,9 @@
+ #include <unotools/streamwrap.hxx>
+ #include <unotextrange.hxx>
+ #include <sfx2/docfile.hxx>
++#include <sfx2/frame.hxx>
++#include <sfx2/sfxsids.hrc>
++#include <svl/itemset.hxx>
+ #include <comphelper/diagnose_ex.hxx>
+ 
+ constexpr OUString AUTOTEXT_GALLERY = u"autoTxt"_ustr;
+@@ -77,9 +80,15 @@
+     //to update the properties, which throws cause the properties are uninitialized
+     pDocShell->SetLoading(SfxLoadedFlags::NONE);
+ 
++    // 글머리: 파일을 고를 때 받은 암호를 넘긴다. 없으면 필터가 암호 문서를 못 읽고 빈 문단만 남긴다.
++    cpo::uno::Any aEncryptionData;
++    if (const SfxUnoAnyItem* pItem = m_pMedium->GetItemSet().GetItem(SID_ENCRYPTIONDATA, false))
++        aEncryptionData = pItem->GetValue();
++
+     cpo::uno::Sequence<beans::PropertyValue> aDescriptor(comphelper::InitPropertySequence(
+     {
+         { u"InputStream"_ustr, cpo::uno::Any(xStream) },
++        { u"EncryptionData"_ustr, aEncryptionData },
+         { u"InsertMode"_ustr, cpo::uno::Any(true) },
+         { u"TextInsertModeRange"_ustr, cpo::uno::Any(uno::Reference<text::XTextRange>(xInsertTextRange)) }
+     }));
+@@ -87,7 +96,8 @@
+     uno::Reference<document::XFilter> xFilter(xInterface, uno::UNO_QUERY_THROW);
+     try
+     {
+-        xFilter->filter(aDescriptor);
++        if (!xFilter->filter(aDescriptor))
++            ret = ERR_SWG_READ_ERROR;
+     }
+     catch (cpo::uno::Exception const&)
+     {
