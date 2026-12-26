@@ -1,0 +1,155 @@
+diff --git a/engine/chart2/source/view/charttypes/HierarchyChart.cxx b/engine/chart2/source/view/charttypes/HierarchyChart.cxx
+--- a/engine/chart2/source/view/charttypes/HierarchyChart.cxx
++++ b/engine/chart2/source/view/charttypes/HierarchyChart.cxx
+@@ -21,9 +21,11 @@
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ #include <com/sun/star/chart2/DataPointLabel.hpp>
+ #include <com/sun/star/chart2/XColorScheme.hpp>
++#include <com/sun/star/drawing/Direction3D.hpp>
+ #include <com/sun/star/drawing/FillStyle.hpp>
+ #include <com/sun/star/drawing/LineStyle.hpp>
+ 
++#include <basegfx/matrix/b3dhommatrix.hxx>
+ #include <svx/unoshape.hxx>
+ 
+ #include <algorithm>
+@@ -287,6 +289,99 @@
+     }
+ }
+ 
++void SunburstChart::createShapes()
++{
++    VDataSeries* pSeries = getFirstSeries();
++    if (!pSeries || !m_xLogicTarget.is() || !m_xFinalTarget.is())
++        return;
++    const Node aTree = createTree(*pSeries);
++    if (aTree.aChildren.empty())
++    {
++        UnsupportedChart::createShapes();
++        return;
++    }
++
++    const HierarchyRect aRect = getPlotRect();
++    m_fCenterX = aRect.fX + aRect.fWidth / 2.0;
++    m_fCenterY = aRect.fY + aRect.fHeight / 2.0;
++    // 가운데 구멍도 고리 하나의 폭
++    m_fRingWidth = std::min(aRect.fWidth, aRect.fHeight) / 2.0 / (aTree.depth() + 1);
++    if (!(m_fRingWidth >= 1.0))
++        return;
++
++    rtl::Reference<SvxShapeGroupAnyD> xSeriesTarget = createGroupShape(m_xLogicTarget);
++    createRing(*pSeries, aTree, 0.0, 1.0, 1, getSeriesGroupShape(pSeries, xSeriesTarget));
++}
++
++void SunburstChart::createRing(VDataSeries& rSeries, const Node& rParent, double fFrom, double fTo,
++                               size_t nRing,
++                               const rtl::Reference<SvxShapeGroupAnyD>& xSeriesGroup)
++{
++    const double fInner = nRing * m_fRingWidth;
++    const double fOuter = fInner + m_fRingWidth;
++    ::basegfx::B3DHomMatrix aToScene;
++    aToScene.scale(fOuter, -fOuter, 1.0);
++    aToScene.translate(m_fCenterX, m_fCenterY, 0.0);
++
++    double fStart = fFrom;
++    for (const Node* pNode : rParent.sorted())
++    {
++        const double fEnd = fStart + (fTo - fFrom) * pNode->fValue / rParent.fValue;
++        const double fMiddle = (fStart + fEnd) * M_PI;
++        const double fHalfAngle = (fEnd - fStart) * M_PI;
++        // 각도는 3시에서 시계 반대 방향으로 재고, 0보다 작으면 호가 어긋난다
++        double fDegree = 450.0 - fEnd * 360.0;
++        if (fDegree >= 360.0)
++            fDegree -= 360.0;
++        const double fWidthDegree = std::min((fEnd - fStart) * 360.0, 360.0);
++        const double fBegin = fStart;
++        fStart = fEnd;
++        if (2.0 * fHalfAngle * fOuter < 1.0) // 1/100 mm보다 좁으면 안 보인다
++            continue;
++
++        rtl::Reference<SvxShapeGroupAnyD> xGroup = xSeriesGroup;
++        if (pNode->nRow >= 0)
++            xGroup = createGroupShape(
++                xSeriesGroup,
++                ObjectIdentifier::createPointCID(rSeries.getPointCID_Stub(), pNode->nRow));
++        rtl::Reference<SvxShapePolyPolygon> xPart = ShapeFactory::createPieSegment2D(
++            xGroup, fDegree, fWidthDegree, fInner / fOuter, 1.0, drawing::Direction3D(),
++            B3DHomMatrixToHomogenMatrix(aToScene));
++        if (xPart.is())
++            setFormat(*xPart, rSeries, *pNode);
++
++        // 이름표는 조각의 가운데. 조각을 벗어나면 뺀다.
++        const double fRadius = (fInner + fOuter) / 2.0;
++        const awt::Point aPos(
++            sal_Int32(std::lround(m_fCenterX + fRadius * std::sin(fMiddle))),
++            sal_Int32(std::lround(m_fCenterY - fRadius * std::cos(fMiddle))));
++        const rtl::Reference<SvxShapeText> xLabel
++            = createLabel(rSeries, *pNode, aPos, LABEL_ALIGN_CENTER);
++        if (xLabel.is())
++        {
++            const awt::Size aSize = xLabel->getSize();
++            bool bFits = true;
++            for (double fX : { -0.5, 0.5 })
++            {
++                for (double fY : { -0.5, 0.5 })
++                {
++                    const double fDX = aPos.X + fX * aSize.Width - m_fCenterX;
++                    const double fDY = aPos.Y + fY * aSize.Height - m_fCenterY;
++                    const double fDistance = std::hypot(fDX, fDY);
++                    const double fAngle
++                        = std::remainder(std::atan2(fDX, -fDY) - fMiddle, 2.0 * M_PI);
++                    if (fDistance < fInner || fDistance > fOuter || std::abs(fAngle) > fHalfAngle)
++                        bFits = false;
++                }
++            }
++            if (!bFits)
++                removeLabel(rSeries, xLabel);
++        }
++
++        createRing(rSeries, *pNode, fBegin, fEnd, nRing + 1, xSeriesGroup);
++    }
++}
++
+ } // namespace chart
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/chart2/source/view/charttypes/HierarchyChart.hxx b/engine/chart2/source/view/charttypes/HierarchyChart.hxx
+--- a/engine/chart2/source/view/charttypes/HierarchyChart.hxx
++++ b/engine/chart2/source/view/charttypes/HierarchyChart.hxx
+@@ -63,6 +63,24 @@
+                      const rtl::Reference<SvxShapeGroupAnyD>& xSeriesGroup);
+ };
+ 
++/// 글머리: 선버스트. 안쪽 고리가 바깥 단이고, 12시부터 시계 방향으로 큰 것부터.
++class SunburstChart final : public HierarchyChart
++{
++public:
++    using HierarchyChart::HierarchyChart;
++
++    virtual void createShapes() override;
++
++private:
++    /// fFrom과 fTo는 한 바퀴를 1로 본 자리
++    void createRing(VDataSeries& rSeries, const Node& rParent, double fFrom, double fTo,
++                    size_t nRing, const rtl::Reference<SvxShapeGroupAnyD>& xSeriesGroup);
++
++    double m_fCenterX = 0.0;
++    double m_fCenterY = 0.0;
++    double m_fRingWidth = 0.0;
++};
++
+ } // namespace chart
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx b/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
+--- a/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
++++ b/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
+@@ -2958,6 +2958,8 @@
+         pRet = new WaterfallChart(xChartTypeModel,nDimensionCount);
+     else if (nDimensionCount == 2 && aChartType == CHART2_SERVICE_NAME_CHARTTYPE_TREEMAP)
+         pRet = new TreemapChart(xChartTypeModel);
++    else if (nDimensionCount == 2 && aChartType == CHART2_SERVICE_NAME_CHARTTYPE_SUNBURST)
++        pRet = new SunburstChart(xChartTypeModel);
+     else
+         pRet = new UnsupportedChart(xChartTypeModel);
+     return pRet;

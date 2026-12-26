@@ -1,0 +1,543 @@
+diff --git a/engine/chart2/Library_chart2.mk b/engine/chart2/Library_chart2.mk
+--- a/engine/chart2/Library_chart2.mk
++++ b/engine/chart2/Library_chart2.mk
+@@ -267,6 +267,7 @@
+     chart2/source/view/charttypes/CorrelationCircleChart \
+     chart2/source/view/charttypes/CategoryPositionHelper \
+     chart2/source/view/charttypes/FunnelChart \
++    chart2/source/view/charttypes/HierarchyChart \
+     chart2/source/view/charttypes/NetChart \
+     chart2/source/view/charttypes/PieChart \
+     chart2/source/view/charttypes/WaterfallChart \
+diff --git a/engine/chart2/source/view/charttypes/HierarchyChart.cxx b/engine/chart2/source/view/charttypes/HierarchyChart.cxx
+new file mode 100644
+--- /dev/null
++++ b/engine/chart2/source/view/charttypes/HierarchyChart.cxx
+@@ -0,0 +1,292 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#include "HierarchyChart.hxx"
++
++#include <ChartType.hxx>
++#include <CommonConverters.hxx>
++#include <ExplicitCategoriesProvider.hxx>
++#include <FormattedStringHelper.hxx>
++#include <LabelPositionHelper.hxx>
++#include <ObjectIdentifier.hxx>
++#include <PlottingPositionHelper.hxx>
++#include <PropertyMapper.hxx>
++#include <ShapeFactory.hxx>
++#include <VDataSeries.hxx>
++
++#include <com/sun/star/beans/XPropertySet.hpp>
++#include <com/sun/star/chart2/DataPointLabel.hpp>
++#include <com/sun/star/chart2/XColorScheme.hpp>
++#include <com/sun/star/drawing/FillStyle.hpp>
++#include <com/sun/star/drawing/LineStyle.hpp>
++
++#include <svx/unoshape.hxx>
++
++#include <algorithm>
++#include <cmath>
++#include <vector>
++
++namespace chart
++{
++using namespace ::com::sun::star;
++using namespace ::cpo;
++
++HierarchyChart::HierarchyChart(const rtl::Reference<ChartType>& xChartTypeModel)
++    : UnsupportedChart(xChartTypeModel)
++{
++}
++
++LegendSymbolStyle HierarchyChart::getLegendSymbolStyle() { return LegendSymbolStyle::Box; }
++
++VDataSeries* HierarchyChart::getFirstSeries()
++{
++    const std::vector<VDataSeries*> aSeries = getAllSeries();
++    return aSeries.empty() ? nullptr : aSeries.front();
++}
++
++HierarchyChart::Node HierarchyChart::createTree(const VDataSeries& rSeries)
++{
++    // 바깥 단부터, 행마다 이름 하나
++    std::vector<std::vector<OUString>> aLevels;
++    if (m_pExplicitCategoriesProvider)
++    {
++        // 이것을 불러야 여러 단 분류가 채워진다
++        const uno::Sequence<OUString> aSimple
++            = m_pExplicitCategoriesProvider->getSimpleCategories();
++        const sal_Int32 nLevels = m_pExplicitCategoriesProvider->hasComplexCategories()
++                                      ? m_pExplicitCategoriesProvider->getCategoryLevelCount()
++                                      : 0;
++        for (sal_Int32 nLevel = nLevels - 1; nLevel >= 0; --nLevel)
++        {
++            const std::vector<ComplexCategory>* pLevel
++                = m_pExplicitCategoriesProvider->getCategoriesByLevel(nLevel);
++            if (!pLevel)
++                continue;
++            aLevels.emplace_back();
++            for (const ComplexCategory& rCategory : *pLevel)
++                aLevels.back().insert(aLevels.back().end(), std::max<sal_Int32>(rCategory.Count, 0),
++                                      rCategory.Text);
++        }
++        if (aLevels.empty())
++            aLevels.emplace_back(aSimple.begin(), aSimple.end());
++    }
++
++    Node aRoot;
++    for (sal_Int32 nRow = 0; nRow < rSeries.getTotalPointCount(); ++nRow)
++    {
++        const double fValue = rSeries.getYValue(nRow);
++        if (!std::isfinite(fValue) || fValue <= 0.0)
++            continue;
++        std::vector<OUString> aPath;
++        for (const std::vector<OUString>& rLevel : aLevels)
++        {
++            if (nRow < sal_Int32(rLevel.size()) && !rLevel[nRow].isEmpty())
++                aPath.push_back(rLevel[nRow]);
++        }
++        if (aPath.empty())
++            aPath.emplace_back();
++        aRoot.add(aPath, fValue, nRow);
++    }
++    return aRoot;
++}
++
++bool HierarchyChart::hasExplicitFill(const VDataSeries& rSeries)
++{
++    bool bRet = false;
++    rSeries.getPropertiesOfSeries()->getPropertyValue(u"HasExplicitFill"_ustr) >>= bRet;
++    return bRet;
++}
++
++void HierarchyChart::setFormat(SvxShape& rShape, const VDataSeries& rSeries, const Node& rNode)
++{
++    const uno::Reference<beans::XPropertySet> xProps
++        = rNode.nRow < 0 ? rSeries.getPropertiesOfSeries()
++                         : rSeries.getPropertiesOfPoint(rNode.nRow);
++    PropertyMapper::setMappedProperties(
++        rShape, xProps, PropertyMapper::getPropertyNameMapForFilledSeriesProperties());
++
++    if (m_xColorScheme.is() && !hasExplicitFill(rSeries)
++        && (rNode.nRow < 0 || !rSeries.hasPointOwnColor(rNode.nRow)))
++    {
++        rShape.SvxShape::setPropertyValue(u"FillStyle"_ustr, uno::Any(drawing::FillStyle_SOLID));
++        rShape.SvxShape::setPropertyValue(
++            u"FillColor"_ustr, uno::Any(m_xColorScheme->getColorByIndex(rNode.nBranch)));
++    }
++
++    drawing::LineStyle eBorder = drawing::LineStyle_NONE;
++    xProps->getPropertyValue(u"BorderStyle"_ustr) >>= eBorder;
++    if (eBorder == drawing::LineStyle_NONE)
++    {
++        rShape.SvxShape::setPropertyValue(u"LineStyle"_ustr, uno::Any(drawing::LineStyle_SOLID));
++        rShape.SvxShape::setPropertyValue(u"LineColor"_ustr, uno::Any(sal_Int32(0xffffff)));
++        rShape.SvxShape::setPropertyValue(u"LineWidth"_ustr, uno::Any(sal_Int32(35))); // 1pt
++    }
++}
++
++rtl::Reference<SvxShapeText> HierarchyChart::createLabel(VDataSeries& rSeries, const Node& rNode,
++                                                         const awt::Point& rPos,
++                                                         LabelAlignment eAlignment)
++{
++    // 가지는 첫 잎의 이름표 서식을 따른다
++    const Node* pLeaf = &rNode;
++    while (pLeaf->nRow < 0 && !pLeaf->aChildren.empty())
++        pLeaf = &pLeaf->aChildren.front();
++    const sal_Int32 nRow = pLeaf->nRow;
++
++    const chart2::DataPointLabel* pLabel = rSeries.getDataPointLabelIfLabel(nRow);
++    if (!pLabel)
++        return nullptr;
++    OUString aText;
++    if (pLabel->ShowCategoryName)
++        aText = rNode.aName;
++    if (pLabel->ShowNumber)
++    {
++        if (!aText.isEmpty())
++            aText += ", ";
++        aText += getLabelTextForValue(rSeries, nRow, rNode.fValue, false);
++    }
++    tNameSequence* pNames = nullptr;
++    tAnySequence* pValues = nullptr;
++    if (aText.isEmpty() || !rSeries.getTextLabelMultiPropertyLists(nRow, pNames, pValues))
++        return nullptr;
++
++    LabelPositionHelper::changeTextAdjustment(*pValues, *pNames, eAlignment);
++    rtl::Reference<SvxShapeText> xLabel
++        = ShapeFactory::createText(getLabelsGroupShape(rSeries, m_xFinalTarget), aText, *pNames,
++                                   *pValues, ShapeFactory::makeTransformation(rPos));
++    if (xLabel.is() && rNode.nRow >= 0)
++        ShapeFactory::setShapeName(
++            xLabel, ObjectIdentifier::createPointCID(rSeries.getLabelCID_Stub(), rNode.nRow));
++    return xLabel;
++}
++
++void HierarchyChart::removeLabel(VDataSeries& rSeries, const rtl::Reference<SvxShapeText>& xLabel)
++{
++    getLabelsGroupShape(rSeries, m_xFinalTarget)->remove(xLabel);
++}
++
++HierarchyRect HierarchyChart::getPlotRect() const
++{
++    double fMinX = m_pPosHelper->getLogicMinX();
++    double fMinY = m_pPosHelper->getLogicMinY();
++    double fMaxX = m_pPosHelper->getLogicMaxX();
++    double fMaxY = m_pPosHelper->getLogicMaxY();
++    m_pPosHelper->doLogicScaling(&fMinX, &fMinY, nullptr);
++    m_pPosHelper->doLogicScaling(&fMaxX, &fMaxY, nullptr);
++    const drawing::Position3D aA
++        = m_pPosHelper->transformScaledLogicToScene(fMinX, fMinY, 0.0, false);
++    const drawing::Position3D aB
++        = m_pPosHelper->transformScaledLogicToScene(fMaxX, fMaxY, 0.0, false);
++    return { std::min(aA.PositionX, aB.PositionX), std::min(aA.PositionY, aB.PositionY),
++             std::abs(aB.PositionX - aA.PositionX), std::abs(aB.PositionY - aA.PositionY) };
++}
++
++std::vector<ViewLegendEntry> HierarchyChart::createLegendEntries(
++    const awt::Size& rEntryKeyAspectRatio, chart2::LegendPosition /*eLegendPosition*/,
++    const uno::Reference<beans::XPropertySet>& xTextProperties,
++    const rtl::Reference<SvxShapeGroupAnyD>& xTarget,
++    const uno::Reference<uno::XComponentContext>& /*xContext*/, ChartModel& /*rModel*/)
++{
++    // 엑셀처럼 맨 위 가지마다 한 줄
++    std::vector<ViewLegendEntry> aRet;
++    VDataSeries* pSeries = getFirstSeries();
++    if (!pSeries || !xTarget.is())
++        return aRet;
++    bool bShow = true;
++    pSeries->getPropertiesOfSeries()->getPropertyValue(u"ShowLegendEntry"_ustr) >>= bShow;
++    if (!bShow)
++        return aRet;
++
++    const bool bOneColor = hasExplicitFill(*pSeries);
++    const OUString aCID = ObjectIdentifier::createClassifiedIdentifierForParticles(
++        pSeries->getSeriesParticle(),
++        ObjectIdentifier::createChildParticleWithIndex(OBJECTTYPE_LEGEND_ENTRY, 0));
++    const Node aTree = createTree(*pSeries);
++    for (const Node& rBranch : aTree.aChildren)
++    {
++        ViewLegendEntry aEntry;
++        aEntry.xSymbol = ShapeFactory::createGroup2D(xTarget);
++        rtl::Reference<SvxShapeGroup> xShape
++            = bOneColor ? createLegendSymbolForSeries(rEntryKeyAspectRatio, *pSeries, aEntry.xSymbol)
++                        : createLegendSymbolForPoint(rEntryKeyAspectRatio, *pSeries,
++                                                     rBranch.nBranch, aEntry.xSymbol);
++        if (xShape.is())
++            ShapeFactory::setShapeName(xShape, aCID);
++        aEntry.xLabel
++            = FormattedStringHelper::createFormattedString(rBranch.aName, xTextProperties);
++        aRet.push_back(aEntry);
++    }
++    return aRet;
++}
++
++void TreemapChart::createShapes()
++{
++    VDataSeries* pSeries = getFirstSeries();
++    if (!pSeries || !m_xLogicTarget.is() || !m_xFinalTarget.is())
++        return;
++    const Node aTree = createTree(*pSeries);
++    if (aTree.aChildren.empty())
++    {
++        UnsupportedChart::createShapes();
++        return;
++    }
++
++    const HierarchyRect aRect = getPlotRect();
++    if (!(aRect.fWidth >= 1.0 && aRect.fHeight >= 1.0))
++        return;
++
++    rtl::Reference<SvxShapeGroupAnyD> xSeriesTarget = createGroupShape(m_xLogicTarget);
++    createCells(*pSeries, aTree, aRect, getSeriesGroupShape(pSeries, xSeriesTarget));
++}
++
++void TreemapChart::createCells(VDataSeries& rSeries, const Node& rParent,
++                               const HierarchyRect& rRect,
++                               const rtl::Reference<SvxShapeGroupAnyD>& xSeriesGroup)
++{
++    const std::vector<const Node*> aNodes = rParent.sorted();
++    std::vector<double> aValues;
++    for (const Node* pNode : aNodes)
++        aValues.push_back(pNode->fValue);
++    const std::vector<HierarchyRect> aRects = squarify(aValues, rRect);
++
++    for (size_t i = 0; i < aNodes.size(); ++i)
++    {
++        const Node& rNode = *aNodes[i];
++        const HierarchyRect& rCell = aRects[i];
++        // 1/100 mm보다 작으면 안 보이고, 폭이 0인 도형은 끝없이 커진다
++        if (!(rCell.fWidth >= 1.0 && rCell.fHeight >= 1.0))
++            continue;
++        if (rNode.nRow < 0)
++        {
++            createCells(rSeries, rNode, rCell, xSeriesGroup);
++            continue;
++        }
++
++        rtl::Reference<SvxShapeGroupAnyD> xGroup = createGroupShape(
++            xSeriesGroup, ObjectIdentifier::createPointCID(rSeries.getPointCID_Stub(), rNode.nRow));
++        const awt::Point aPos(sal_Int32(std::lround(rCell.fX)), sal_Int32(std::lround(rCell.fY)));
++        const awt::Size aSize(
++            sal_Int32(std::lround(rCell.fX + rCell.fWidth)) - aPos.X,
++            sal_Int32(std::lround(rCell.fY + rCell.fHeight)) - aPos.Y);
++        rtl::Reference<SvxShapeRect> xCell
++            = ShapeFactory::createRectangle(xGroup, aSize, aPos, tNameSequence(), tAnySequence());
++        setFormat(*xCell, rSeries, rNode);
++
++        // 이름표는 칸의 왼쪽 아래. 칸보다 크면 뺀다.
++        const rtl::Reference<SvxShapeText> xLabel = createLabel(
++            rSeries, rNode, awt::Point(aPos.X, aPos.Y + aSize.Height), LABEL_ALIGN_RIGHT_TOP);
++        if (!xLabel.is())
++            continue;
++        const awt::Size aTextSize = xLabel->getSize();
++        if (aTextSize.Width > aSize.Width || aTextSize.Height > aSize.Height)
++            removeLabel(rSeries, xLabel);
++    }
++}
++
++} // namespace chart
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/chart2/source/view/charttypes/HierarchyChart.hxx b/engine/chart2/source/view/charttypes/HierarchyChart.hxx
+new file mode 100644
+--- /dev/null
++++ b/engine/chart2/source/view/charttypes/HierarchyChart.hxx
+@@ -0,0 +1,68 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#pragma once
++
++#include "HierarchyTree.hxx"
++#include "UnsupportedChart.hxx"
++
++#include <rtl/ustring.hxx>
++
++namespace chart
++{
++/** 글머리: 여러 단 분류를 나무로 그리는 차트의 바탕.
++
++    그릴 값이 없으면 UnsupportedChart의 안내 글을 그대로 보인다. */
++class HierarchyChart : public UnsupportedChart
++{
++public:
++    HierarchyChart(const rtl::Reference<ChartType>& xChartTypeModel);
++
++    virtual LegendSymbolStyle getLegendSymbolStyle() override;
++    virtual std::vector<ViewLegendEntry>
++    createLegendEntries(const css::awt::Size& rEntryKeyAspectRatio,
++                        css::chart2::LegendPosition eLegendPosition,
++                        const cpo::uno::Reference<css::beans::XPropertySet>& xTextProperties,
++                        const rtl::Reference<SvxShapeGroupAnyD>& xTarget,
++                        const cpo::uno::Reference<cpo::uno::XComponentContext>& xContext,
++                        ChartModel& rModel) override;
++
++protected:
++    typedef HierarchyNode<OUString> Node;
++
++    /// 엑셀처럼 첫 계열만 그린다. 없으면 nullptr.
++    VDataSeries* getFirstSeries();
++    Node createTree(const VDataSeries& rSeries);
++    /// 계열이나 점에 적힌 서식, 없으면 맨 위 가지마다 한 색. 테두리가 없으면 흰 선.
++    void setFormat(SvxShape& rShape, const VDataSeries& rSeries, const Node& rNode);
++    /// 켜져 있는 이름표. 꺼져 있거나 글이 없으면 빈 것.
++    rtl::Reference<SvxShapeText> createLabel(VDataSeries& rSeries, const Node& rNode,
++                                             const css::awt::Point& rPos, LabelAlignment eAlignment);
++    void removeLabel(VDataSeries& rSeries, const rtl::Reference<SvxShapeText>& xLabel);
++    /// 그림 영역을 화면 좌표(1/100 mm)로
++    HierarchyRect getPlotRect() const;
++
++private:
++    static bool hasExplicitFill(const VDataSeries& rSeries);
++};
++
++/// 글머리: 트리맵. 잎마다 값에 비례하는 칸.
++class TreemapChart final : public HierarchyChart
++{
++public:
++    using HierarchyChart::HierarchyChart;
++
++    virtual void createShapes() override;
++
++private:
++    void createCells(VDataSeries& rSeries, const Node& rParent, const HierarchyRect& rRect,
++                     const rtl::Reference<SvxShapeGroupAnyD>& xSeriesGroup);
++};
++
++} // namespace chart
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/chart2/source/view/charttypes/HierarchyTree.hxx b/engine/chart2/source/view/charttypes/HierarchyTree.hxx
+new file mode 100644
+--- /dev/null
++++ b/engine/chart2/source/view/charttypes/HierarchyTree.hxx
+@@ -0,0 +1,137 @@
++/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; fill-column: 100 -*- */
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
++ */
++
++#pragma once
++
++#include <algorithm>
++#include <cstddef>
++#include <vector>
++
++namespace chart
++{
++/// 글머리: 트리맵·선버스트가 그리는 나무. 잎은 자료 한 행이다.
++template <typename String> struct HierarchyNode
++{
++    String aName;
++    double fValue = 0.0; ///< 잎이면 그 행의 값, 가지면 아래 잎의 합
++    int nRow = -1; ///< 잎일 때만
++    size_t nBranch = 0; ///< 몇째 맨 위 가지에 속하는지(색)
++    std::vector<HierarchyNode> aChildren;
++
++    /// rPath는 바깥 단부터 잎까지의 이름. 가지는 이름이 같으면 합치고 잎은 행마다 따로 둔다.
++    void add(const std::vector<String>& rPath, double fRowValue, int nNewRow)
++    {
++        HierarchyNode* pNode = this;
++        pNode->fValue += fRowValue;
++        for (size_t i = 0; i < rPath.size(); ++i)
++        {
++            const bool bLeaf = i + 1 == rPath.size();
++            std::vector<HierarchyNode>& rChildren = pNode->aChildren;
++            auto it = rChildren.end();
++            if (!bLeaf)
++                it = std::find_if(rChildren.begin(), rChildren.end(), [&](const auto& rChild) {
++                    return rChild.nRow == -1 && rChild.aName == rPath[i];
++                });
++            if (it == rChildren.end())
++            {
++                HierarchyNode aNew;
++                aNew.aName = rPath[i];
++                aNew.nRow = bLeaf ? nNewRow : -1;
++                aNew.nBranch = i == 0 ? rChildren.size() : pNode->nBranch;
++                rChildren.push_back(aNew);
++                it = rChildren.end() - 1;
++            }
++            pNode = &*it;
++            pNode->fValue += fRowValue;
++        }
++    }
++
++    size_t depth() const
++    {
++        size_t nRet = 0;
++        for (const HierarchyNode& rChild : aChildren)
++            nRet = std::max(nRet, 1 + rChild.depth());
++        return nRet;
++    }
++
++    /// 큰 것부터. 같으면 처음 나온 순서.
++    std::vector<const HierarchyNode*> sorted() const
++    {
++        std::vector<const HierarchyNode*> aRet;
++        for (const HierarchyNode& rChild : aChildren)
++            aRet.push_back(&rChild);
++        std::stable_sort(aRet.begin(), aRet.end(),
++                         [](const auto* p, const auto* q) { return p->fValue > q->fValue; });
++        return aRet;
++    }
++};
++
++struct HierarchyRect
++{
++    double fX, fY, fWidth, fHeight;
++};
++
++/// 사각형을 값에 비례하는 칸으로 나눈다. 칸이 되도록 정사각형에 가깝게(squarified treemap).
++/// 값은 0보다 크고 큰 것부터 놓여 있어야 한다.
++inline std::vector<HierarchyRect> squarify(const std::vector<double>& rValues, HierarchyRect aRest)
++{
++    std::vector<HierarchyRect> aRet;
++    double fLeft = 0.0;
++    for (double fValue : rValues)
++        fLeft += fValue;
++
++    for (size_t nFrom = 0; nFrom < rValues.size();)
++    {
++        const double fShort = std::min(aRest.fWidth, aRest.fHeight);
++        const double fScale = aRest.fWidth * aRest.fHeight / fLeft;
++        // 짧은 변을 따라 놓는 한 줄에 몇 개를 넣을지
++        double fSum = 0.0, fWorst = 0.0;
++        size_t nTo = nFrom;
++        for (; nTo < rValues.size(); ++nTo)
++        {
++            const double fNewSum = fSum + rValues[nTo];
++            const double fThick = fNewSum * fScale / fShort;
++            const double fBig = rValues[nFrom] * fScale / (fThick * fThick);
++            const double fSmall = fThick * fThick / (rValues[nTo] * fScale);
++            const double fNewWorst = std::max(fBig, fSmall);
++            if (nTo > nFrom && !(fNewWorst <= fWorst))
++                break;
++            fWorst = fNewWorst;
++            fSum = fNewSum;
++        }
++
++        const bool bColumn = aRest.fWidth >= aRest.fHeight;
++        const double fThick = (bColumn ? aRest.fWidth : aRest.fHeight) * fSum / fLeft;
++        double fOffset = 0.0;
++        for (size_t i = nFrom; i < nTo; ++i)
++        {
++            const double fLength = fShort * rValues[i] / fSum;
++            if (bColumn)
++                aRet.push_back({ aRest.fX, aRest.fY + fOffset, fThick, fLength });
++            else
++                aRet.push_back({ aRest.fX + fOffset, aRest.fY, fLength, fThick });
++            fOffset += fLength;
++        }
++        if (bColumn)
++        {
++            aRest.fX += fThick;
++            aRest.fWidth -= fThick;
++        }
++        else
++        {
++            aRest.fY += fThick;
++            aRest.fHeight -= fThick;
++        }
++        fLeft -= fSum;
++        nFrom = nTo;
++    }
++    return aRet;
++}
++
++} // namespace chart
++
++/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+diff --git a/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx b/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
+--- a/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
++++ b/engine/chart2/source/view/charttypes/VSeriesPlotter.cxx
+@@ -62,6 +62,7 @@
+ #include "CorrelationCircleChart.hxx"
+ #include "NetChart.hxx"
+ #include "FunnelChart.hxx"
++#include "HierarchyChart.hxx"
+ #include "WaterfallChart.hxx"
+ #include "UnsupportedChart.hxx"
+ #include <unonames.hxx>
+@@ -2955,6 +2956,8 @@
+         pRet = new FunnelChart(xChartTypeModel,nDimensionCount);
+     else if( aChartType.equalsIgnoreAsciiCase(CHART2_SERVICE_NAME_CHARTTYPE_WATERFALL) )
+         pRet = new WaterfallChart(xChartTypeModel,nDimensionCount);
++    else if (nDimensionCount == 2 && aChartType == CHART2_SERVICE_NAME_CHARTTYPE_TREEMAP)
++        pRet = new TreemapChart(xChartTypeModel);
+     else
+         pRet = new UnsupportedChart(xChartTypeModel);
+     return pRet;

@@ -1,0 +1,45 @@
+diff --git a/engine/oox/source/ppt/presentationfragmenthandler.cxx b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+--- a/engine/oox/source/ppt/presentationfragmenthandler.cxx
++++ b/engine/oox/source/ppt/presentationfragmenthandler.cxx
+@@ -593,6 +593,11 @@
+     uno::Reference<xml::dom::XDocument> xMasterGuides;
+     const uno::Reference<xml::dom::XDocument> xOtherStyle
+         = readMasterPart(rFilter, rMasterFragmentPath, u"txStyles", u"otherStyle");
++    // 쓰는 슬라이드가 없어도 PowerPoint가 마스터를 지우지 않게 하는 표시
++    OUString sPreserve;
++    if (const auto xMaster = rFilter.importFragment(rMasterFragmentPath);
++        xMaster.is() && xMaster->getDocumentElement().is())
++        sPreserve = xMaster->getDocumentElement()->getAttribute(u"preserve"_ustr);
+ 
+     for (const OUString& aLayoutFragmentPath :
+          getLayoutFragmentPaths(rFilter, rMasterFragmentPath, *xMasterRelations))
+@@ -670,6 +675,8 @@
+             <<= nLayoutType > 0 ? TokenMap::getUnicodeTokenName(nLayoutType) : OUString();
+         if (xOtherStyle.is())
+             aGuides[u"OtherStyle"_ustr] <<= xOtherStyle;
++        if (!sPreserve.isEmpty())
++            aGuides[u"Preserve"_ustr] <<= sPreserve;
+         // 레이아웃의 바탕이 마스터의 것을 덮으면 마스터의 것은 모델에 남지 않는다. 그림은 관계가 딸려 있어 뺀다
+         if (pMasterBackground && pMasterBackground != pMasterPersistPtr->getBackgroundProperties()
+             && pMasterBackground->moFillType != XML_blipFill)
+diff --git a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+--- a/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
++++ b/engine/sd/source/filter/eppt/pptx-epptooxml.cxx
+@@ -3261,7 +3261,16 @@
+     addRelation(pFS->getOutputStream(), oox::getRelationship(Relationship::THEME),
+                 Concat2View("../theme/theme" + OUString::number(++mnThemeIdMax) + ".xml"));
+ 
+-    pFS->startElementNS(XML_p, XML_sldMaster, presentationNamespaces(*this));
++    const comphelper::SequenceAsHashMap aDocGrabBag(
++        mXModel->getPropertyValue(u"InteropGrabBag"_ustr));
++    const comphelper::SequenceAsHashMap aKeptPages(aDocGrabBag.getValue(u"OOXMasterGuides"_ustr));
++    const comphelper::SequenceAsHashMap aKeptMaster(aKeptPages.getValue(GetMasterPageKey(nPageNum)));
++    OUString sPreserve;
++    aKeptMaster.getValue(u"Preserve"_ustr) >>= sPreserve;
++    rtl::Reference<FastAttributeList> pMasterAttributes = presentationNamespaces(*this);
++    if (sPreserve == "1" || sPreserve == "true")
++        pMasterAttributes->add(XML_preserve, "1");
++    pFS->startElementNS(XML_p, XML_sldMaster, pMasterAttributes);
+ 
+     pFS->startElementNS(XML_p, XML_cSld);
+ 
