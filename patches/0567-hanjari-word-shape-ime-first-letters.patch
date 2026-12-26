@@ -1,0 +1,37 @@
+diff --git a/engine/sw/source/uibase/docvw/edtwin.cxx b/engine/sw/source/uibase/docvw/edtwin.cxx
+--- a/engine/sw/source/uibase/docvw/edtwin.cxx
++++ b/engine/sw/source/uibase/docvw/edtwin.cxx
+@@ -310,6 +310,9 @@
+         rSh.SetSelection(SwPaM(*oAnchor));
+     }
+     rEditWin.GetView().AttrChangedNotify(nullptr);
++    // 글상자를 붙이는 동안 미뤄진 셸 바꾸기를 지금 한다. 안 그러면 조합 중 앞 글자를 지우는
++    // 백스페이스가 도형 셸로 가서 버려진다
++    rEditWin.GetView().StopShellTimer();
+ }
+ 
+ class SwAnchorMarker
+@@ -2609,6 +2612,7 @@
+                             rSh.UnSelectFrame();
+                             rSh.LeaveSelFrameMode();
+                             m_rView.AttrChangedNotify(nullptr);
++                            m_rView.StopShellTimer();
+                             rSh.MoveSection( GoCurrSection, fnSectionEnd );
+                         }
+                         eKeyState = SwKeyState::InsChar;
+@@ -2632,6 +2636,7 @@
+             rSh.UnSelectFrame();
+             rSh.LeaveSelFrameMode();
+             m_rView.AttrChangedNotify(nullptr);
++            m_rView.StopShellTimer();
+             rSh.MoveSection( GoCurrSection, fnSectionEnd );
+             eKeyState = SwKeyState::End;
+         }
+@@ -5838,6 +5843,7 @@
+         rSh.UnSelectFrame();
+         rSh.LeaveSelFrameMode();
+         m_rView.AttrChangedNotify(nullptr);
++        m_rView.StopShellTimer();
+         rSh.MoveSection(GoCurrSection, fnSectionEnd);
+         return;
+     }

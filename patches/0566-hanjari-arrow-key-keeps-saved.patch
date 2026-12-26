@@ -1,0 +1,71 @@
+diff --git a/engine/sd/source/ui/inc/View.hxx b/engine/sd/source/ui/inc/View.hxx
+--- a/engine/sd/source/ui/inc/View.hxx
++++ b/engine/sd/source/ui/inc/View.hxx
+@@ -171,6 +171,8 @@
+     /// 글머리: 글을 치던 채로 저장할 때 부른다. 그 뒤 글이 그대로면 편집이 끝나도 문서가 바뀐 것이 아니다.
+     void RememberSavedText();
+ 
++    virtual bool KeyInput(const KeyEvent& rKEvt, vcl::Window* pWin) override;
++
+     Timer& GetTextEditModifiedTimer() { return maTextEditModifiedTimer; }
+ 
+     bool                    InsertData( const TransferableDataHelper& rDataHelper,
+@@ -321,6 +323,8 @@
+     /// When the last lock message with "changed" went out, in system ticks, or 0.
+     sal_uInt64 mnTextEditModifiedTime;
+     std::unique_ptr<OutlinerParaObject> mpSavedText;
++    /// 문서가 저장된 채이고 치던 글이 저장할 때와 같은지
++    bool IsTextAsSaved() const;
+     SearchContext maSearchContext;
+ };
+ 
+diff --git a/engine/sd/source/ui/view/sdview.cxx b/engine/sd/source/ui/view/sdview.cxx
+--- a/engine/sd/source/ui/view/sdview.cxx
++++ b/engine/sd/source/ui/view/sdview.cxx
+@@ -640,6 +640,32 @@
+             mpSavedText = std::make_unique<OutlinerParaObject>(*oText);
+ }
+ 
++bool View::IsTextAsSaved() const
++{
++    if (!mpSavedText || !mpDocSh || mpDocSh->IsModified() || !GetTextEditOutliner())
++        return false;
++    std::optional<OutlinerParaObject> oText = GetTextEditOutliner()->CreateParaObject();
++    return oText && *oText == *mpSavedText;
++}
++
++bool View::KeyInput(const KeyEvent& rKEvt, vcl::Window* pWin)
++{
++    // 글머리: 저장해도 편집기의 "글이 바뀜" 표시는 남아서, 커서만 옮겨도 문서가 "저장 안 됨"이 된다
++    const bool bKeepSaved = EditEngine::DoesKeyMoveCursor(rKEvt) && IsTextAsSaved()
++                            && mpDocSh->IsEnableSetModified();
++    if (bKeepSaved)
++        mpDocSh->EnableSetModified(false);
++    const bool bRet = FmFormView::KeyInput(rKEvt, pWin);
++    if (bKeepSaved)
++    {
++        mpDocSh->EnableSetModified();
++        // Ctrl+화살표처럼 글을 바꾸는 글쇠였으면 바뀐 것이다
++        if (!IsTextAsSaved())
++            mpDocSh->SetModified();
++    }
++    return bRet;
++}
++
+ IMPL_LINK_NOARG(View, TextEditModifiedHdl, Timer*, void)
+ {
+     // The timer stops here too, as it also runs when invoked directly, before its time.
+@@ -672,12 +698,7 @@
+ 
+     // 글머리: 저장은 글 편집을 끝내지 않는다. 저장한 뒤 글을 안 바꿨는데 편집이 끝난다고
+     // "저장 안 됨"이 되면 안 되므로, 저장한 글과 같은지 본다.
+-    bool bAsSaved = false;
+-    if (mpSavedText && mpDocSh && !mpDocSh->IsModified() && GetTextEditOutliner())
+-    {
+-        std::optional<OutlinerParaObject> oText = GetTextEditOutliner()->CreateParaObject();
+-        bAsSaved = oText && *oText == *mpSavedText;
+-    }
++    const bool bAsSaved = IsTextAsSaved();
+     mpSavedText.reset();
+ 
+     SdrTextObj* pObj = GetTextEditObject();

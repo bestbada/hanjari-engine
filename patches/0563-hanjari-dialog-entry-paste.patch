@@ -1,0 +1,75 @@
+diff --git a/browser/src/control/jsdialog/Widget.Combobox.js b/browser/src/control/jsdialog/Widget.Combobox.js
+--- a/browser/src/control/jsdialog/Widget.Combobox.js
++++ b/browser/src/control/jsdialog/Widget.Combobox.js
+@@ -422,6 +422,15 @@
+ 			content.focus();
+ 	});
+ 
++	// 글머리: 이모지 판처럼 글쇠 없이 들어온 글은 keyup이 없어 화면에만 보였다. 칸을 떠날 때 아직
++	// 안 보낸 값을 보낸다.
++	let sentValue = null;
++	content.addEventListener('change', function () {
++		if (data.changeOnEnterOnly || this.value === sentValue) return;
++		sentValue = this.value;
++		builder.callback('combobox', 'change', data, this.value, builder);
++	});
++
+ 	content.addEventListener('keyup', function (event) {
+ 		// Suggest the first entry that starts with what has been typed so far, with the
+ 		// suggested remainder selected: typing further replaces it, accepting it (Tab,
+@@ -452,6 +461,7 @@
+ 
+ 		const shouldTriggerChange = data.changeOnEnterOnly ? event.key === 'Enter' : true;
+ 		if (shouldTriggerChange) {
++			sentValue = this.value;
+ 			builder.callback('combobox', 'change', data, this.value, builder);
+ 			if (data.focusMapOnEnter && event.key === 'Enter') {
+ 				builder.map.focus();
+diff --git a/browser/src/control/jsdialog/Widget.Edit.ts b/browser/src/control/jsdialog/Widget.Edit.ts
+--- a/browser/src/control/jsdialog/Widget.Edit.ts
++++ b/browser/src/control/jsdialog/Widget.Edit.ts
+@@ -38,6 +38,8 @@
+ 	protected builder: JSBuilder;
+ 	protected callback: JSDialogCallback;
+ 	protected edit: EditWidgetControl;
++	// 글머리: 엔진에 마지막으로 보낸 값
++	private sentValue: string | null = null;
+ 
+ 	constructor(
+ 		parentContainer: HTMLElement,
+@@ -115,7 +117,27 @@
+ 		return result;
+ 	}
+ 
++	// 글머리: 이모지 판처럼 글쇠 없이 들어온 글은 keyup이 없어 화면에만 보였다. 칸을 떠날 때 아직
++	// 안 보낸 값을 보낸다. input마다 보내면 한글을 조합하는 중간 값이 더 가므로 그때는 안 보낸다.
++	protected onChange() {
++		const value = this.edit.input.value;
++		if (value === this.sentValue) return;
++		this.sentValue = value;
++		// onKeyUp처럼 값만 넘긴다
++		if (typeof this.callback === 'function')
++			(this.callback as (value: string) => void)(value);
++		else
++			this.builder.callback(
++				'edit',
++				'change',
++				this.edit.container,
++				value,
++				this.builder,
++			);
++	}
++
+ 	protected onKeyUp(e: KeyboardEvent) {
++		this.sentValue = this.edit.input.value;
+ 		var callbackToUse =
+ 			e.key === 'Enter' && this.data.changedCallback ?
+ 				this.data.changedCallback
+@@ -154,6 +176,7 @@
+ 
+ 	protected setupEventListeners() {
+ 		this.edit.input.addEventListener('keyup', this.onKeyUp.bind(this));
++		this.edit.input.addEventListener('change', this.onChange.bind(this));
+ 		this.edit.input.addEventListener('click', this.onClick.bind(this));
+ 		this.edit.input.addEventListener('blur', this.onBlur.bind(this));
+ 	}
